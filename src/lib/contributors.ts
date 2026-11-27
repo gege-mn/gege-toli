@@ -13,7 +13,8 @@ export interface Contributor {
 	name?: { bichig: Name } & Partial<Record<Exclude<Script, 'bichig'>, Name>>;
 }
 
-const PART: Record<Script, RegExp> = {
+/** One name part, as it must be written in each script. */
+export const NAME_PART: Readonly<Record<Script, RegExp>> = {
 	bichig: /^[\u1820-\u18AF][\u1800-\u18AF]*$/u,
 	cyrillic: /^[А-ЯЁӨҮ][а-яёөү]*(?:-[А-ЯЁӨҮ][а-яёөү]*)*$/u,
 	latin: /^\p{Lu}[\p{Ll}'’]*(?:[- ]\p{Lu}[\p{Ll}'’]*)*$/u
@@ -41,7 +42,7 @@ function nameProblems(script: Script, value: unknown): string[] {
 	}
 	for (const key of keys) {
 		const part = name[key];
-		if (typeof part !== 'string' || !PART[script].test(part)) {
+		if (typeof part !== 'string' || !NAME_PART[script].test(part)) {
 			out.push(`${script} ${key} name is not written in ${script}`);
 		}
 	}

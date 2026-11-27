@@ -14,7 +14,8 @@ any code that departs from it.
   SvelteKit's worker to add the `scheduled` handler for cron.
 - D1 binding `DB`; R2 binding `FILES` (bucket `gege-toli`); secrets
   `RAY_API_KEY`, `TURNSTILE_SECRET`; vars `ORIGIN`, `TURNSTILE_SITE_KEY`,
-  `MAIL_FROM`.
+  `MAIL_FROM`, `RAY_EMAIL_CHANNEL` (the Ray email channel config the sign-in
+  link goes out through; Ray needs one on every send).
 - Paraglide 2 for interface strings. `@gege-mn/mongol-bichig` (romanization ↔
   script), `@gege-mn/gege-linter` (checks submitted bichig),
   `@gege-mn/gege-converter` (drafts a bichig spelling from Cyrillic for
@@ -279,7 +280,15 @@ the chain.
 | anything, alone                                                         |             |          |        |   ✓   |
 
 - An entry that is `ruled` changes only when a second editor agrees
-  (`second_by`), unless the owner does it.
+  (`second_by`), unless the owner does it. Making an editor, and demoting or
+  blocking one, also waits for a second editor, so that no single editor can
+  remove the others. The second is always someone other than the first.
+- Nobody acts on themselves or on the owner. Promotion goes one step:
+  contributor to reviewer, reviewer to editor; `set-role` (any role, alone)
+  is the owner's. A reviewer does not mark their own suggestion `proposed`.
+- Every action that changes something needs a set name and accepted terms
+  (`ready`); seeing the review queue (reviewer+) and `/admin` (editor+) do
+  not.
 - Editor actions need a passkey check in the session within the last 12 hours.
 - Promotion to reviewer becomes possible at 50 accepted suggestions, 90 % of
   decided ones accepted, 30 days since the first; to editor at 180 days as
@@ -291,8 +300,11 @@ the chain.
 ## Accounts
 
 - Sign-in is a link by email: a 32-byte token, kept only as its SHA-256, good
-  for 15 minutes and once. In development the link is printed in the terminal
-  instead of mailed. Turnstile guards the form; requests are rate-limited per
+  for 15 minutes and once. In development (`ORIGIN` on localhost) the link is
+  printed in the terminal instead of mailed; a deployed site without
+  `RAY_API_KEY` or `RAY_EMAIL_CHANNEL` refuses to sign anyone in rather than
+  write working links into its logs. The mail is in Cyrillic for bichig and
+  Cyrillic visitors, in English for English ones. Turnstile guards the form; requests are rate-limited per
   address and per IP.
 - A session is a 32-byte token in the cookie `toli-session` (`HttpOnly`,
   `Secure`, `SameSite=Lax`, 30 days, renewed on use), kept as its SHA-256.
@@ -302,7 +314,9 @@ the chain.
   cannot be withdrawn; their name can be shown or replaced by their number
   (`display`), and that choice can be changed back.
 - Editors and the owner register a passkey and confirm it before editor
-  actions.
+  actions. The relying party is `ORIGIN`'s host name, "Gege Toli"; the user
+  handle is `toli:<number>`, never the address. A passkey challenge lives five
+  minutes, its id in the cookie `toli-challenge`.
 - The owner is contributor 1. `pnpm run db:owner` gives the address in
   `TOLI_OWNER_EMAIL` (`.dev.vars`, never committed) to contributor 1.
 
