@@ -1,0 +1,331 @@
+import { toScript } from '@gege-mn/mongol-bichig';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { changeEntry, getEntry } from '../entries.ts';
+import { eventsBySuggestion } from '../events.ts';
+import { freshDb } from '../test/db.ts';
+import { addComment, hideComment, vote } from './discussion.ts';
+import { diffProposal } from './proposal.ts';
+import {
+	getSuggestion,
+	listSuggestions,
+	openSuggestion,
+	openSuggestions,
+	recentSuggestions,
+	suggestionsByEntry,
+	suggestionsByPerson,
+	withdrawSuggestion
+} from './suggestions.ts';
+import {
+	as,
+	CARA,
+	CARL,
+	chainOk,
+	count,
+	ED,
+	fails,
+	NEW,
+	OWNER,
+	proposal,
+	reset,
+	REV,
+	review,
+	seed,
+	word
+} from './test/fixtures.ts';
+
+let db: D1Database;
+let dispose: () => Promise<void>;
+beforeAll(async () => ({ db, dispose } = await freshDb()));
+afterAll(() => dispose());
+beforeEach(() => reset(db));
+
+describe('openSuggestion', () => {
+	it('opens a new entry with its event and no version', async () => {
+		const s = await openSuggestion(db, as(CARA), {
+			proposal: proposal('aγula'),
+			evidence: '  a book, page 3  ',
+			comment: ''
+		});
+		expect(s).toMatchObject({
+			id: 1,
+			kind: 'new',
+			wordId: null,
+			actor: CARA,
+			state: 'open',
+			baseVersion: null,
+			evidence: 'a book, page 3',
+			comment: null,
+			proposal: proposal('aγula')
+		});
+		const [e] = (await eventsBySuggestion(db, 1)).items;
+		expect(e).toMatchObject({ type: 'suggestion.open', actor: CARA, wordId: null });
+		expect(e.data).toEqual({ kind: 'new', proposal: proposal('aγula') });
+		expect(s.createdAt).toBe(e.at);
+		await chainOk(db);
+	});
+
+	it('opens a change to an entry against its version, and keeps the proposal canonical', async () => {
+		const id = await seed(db, word('aγula'));
+		const scrambled = { cyrillic: ['агуул'], kind: 'stem', roman: 'aγula', lang: 'mn' };
+		const s = await openSuggestion(db, as(CARA), {
+			wordId: id,
+			proposal: { ...scrambled, bichig: toScript('aγula') }
+		});
+		expect(s).toMatchObject({ kind: 'edit', wordId: id, baseVersion: 1 });
+		expect(Object.keys(s.proposal)).toEqual(['lang', 'bichig', 'roman', 'cyrillic', 'kind']);
+		const [e] = (await eventsBySuggestion(db, s.id)).items;
+		expect(e.data).toEqual({ kind: 'edit', proposal: s.proposal, version: 1 });
+		expect(e.wordId).toBe(id);
+	});
+
+	it('refuses anyone not signed in, not ready, blocked or unknown', async () => {
+		const input = { proposal: proposal('aγula') };
+		expect((await fails(openSuggestion(db, null, input))).code).toBe('forbidden');
+		expect((await fails(openSuggestion(db, as(NEW), input))).code).toBe('forbidden');
+		// The session thinks they are ready; the database knows they are not.
+		expect((await fails(openSuggestion(db, as(NEW, { ready: true }), input))).code).toBe(
+			'forbidden'
+		);
+		await db.prepare("UPDATE users SET blocked_at = 'now' WHERE id = ?").bind(CARL).run();
+		expect(await fails(openSuggestion(db, as(CARL), input))).toEqual({
+			code: 'forbidden',
+			problems: ['blocked']
+		});
+		expect((await fails(openSuggestion(db, as(99), input))).code).toBe('forbidden');
+		expect(await count(db, 'suggestions')).toBe(0);
+		expect(await count(db, 'events')).toBe(0);
+	});
+
+	it('refuses a proposal that fails the checks or sets what it may not', async () => {
+		const bad = await fails(
+			openSuggestion(db, as(CARA), { proposal: proposal('aγula', { roman: 'ger' }) })
+		);
+		expect(bad).toEqual({ code: 'invalid', problems: ['roman does not spell bichig'] });
+		for (const key of ['id', 'status', 'review', 'replacedBy']) {
+			const out = await fails(
+				openSuggestion(db, as(CARA), { proposal: { ...proposal('aγula'), [key]: 1 } })
+			);
+			expect(out.problems).toContain(`a proposal does not set ${key}`);
+		}
+		expect((await fails(openSuggestion(db, as(CARA), { proposal: 'aγula' }))).problems).toEqual([
+			'not an object'
+		]);
+		const long = await fails(
+			openSuggestion(db, as(CARA), { proposal: proposal('aγula'), evidence: 'x'.repeat(2001) })
+		);
+		expect(long).toEqual({ code: 'invalid', problems: ['evidence is over 2000 characters'] });
+	});
+
+	it('refuses what the rules across entries would refuse', async () => {
+		await seed(db, word('ger'));
+		const out = await fails(
+			openSuggestion(db, as(CARA), {
+				proposal: proposal('aγula', { misspellings: [{ roman: 'ger', bichig: toScript('ger') }] })
+			})
+		);
+		expect(out).toEqual({ code: 'invalid', problems: ['misspelling ger is entry 1'] });
+	});
+
+	it('refuses an edit that changes nothing, comparing script, not romanization', async () => {
+		const id = await seed(db, word('ger', { cyrillic: ['гэр'] }));
+		const out = await fails(
+			openSuggestion(db, as(CARA), { wordId: id, proposal: proposal('γer', { cyrillic: ['гэр'] }) })
+		);
+		expect(out.code).toBe('unchanged');
+		expect(toScript('γer')).toBe(toScript('ger'));
+	});
+
+	it('takes the same words for a rejected entry: they ask to bring it back', async () => {
+		const id = await seed(db, word('ger', { status: 'rejected', review: review() }));
+		const s = await openSuggestion(db, as(CARA), { wordId: id, proposal: proposal('ger') });
+		expect(s.state).toBe('open');
+	});
+
+	it('allows one undecided suggestion per person per entry, and per spelling for new ones', async () => {
+		const id = await seed(db, word('aγula'));
+		const edit = { wordId: id, proposal: proposal('aγula', { cyrillic: ['агуул'] }) };
+		const first = await openSuggestion(db, as(CARA), edit);
+		expect(await fails(openSuggestion(db, as(CARA), edit))).toEqual({
+			code: 'duplicate',
+			problems: [`suggestion ${first.id} on this entry is open`]
+		});
+		expect((await openSuggestion(db, as(CARL), edit)).state).toBe('open');
+		await withdrawSuggestion(db, as(CARA), first.id);
+		expect((await openSuggestion(db, as(CARA), edit)).state).toBe('open');
+
+		await openSuggestion(db, as(CARA), { proposal: proposal('dalai') });
+		expect(
+			(await fails(openSuggestion(db, as(CARA), { proposal: proposal('dalai', { kind: 'form' }) })))
+				.code
+		).toBe('duplicate');
+		await chainOk(db);
+	});
+
+	it('refuses an entry that does not exist', async () => {
+		expect(
+			await fails(openSuggestion(db, as(CARA), { wordId: 9, proposal: proposal('aγula') }))
+		).toEqual({ code: 'not-found', problems: ['entry 9'] });
+	});
+});
+
+describe('withdrawSuggestion', () => {
+	it('lets the author withdraw an undecided suggestion, once, with an event', async () => {
+		const s = await openSuggestion(db, as(CARA), { proposal: proposal('aγula') });
+		expect((await fails(withdrawSuggestion(db, as(CARL), s.id))).code).toBe('forbidden');
+		expect((await fails(withdrawSuggestion(db, as(ED), s.id))).code).toBe('forbidden');
+		const done = await withdrawSuggestion(db, as(CARA), s.id);
+		expect(done.state).toBe('withdrawn');
+		expect(await fails(withdrawSuggestion(db, as(CARA), s.id))).toEqual({
+			code: 'state',
+			problems: [`suggestion ${s.id} is withdrawn`]
+		});
+		expect((await eventsBySuggestion(db, s.id)).items.map((e) => e.type)).toEqual([
+			'suggestion.withdraw',
+			'suggestion.open'
+		]);
+		expect((await fails(withdrawSuggestion(db, as(CARA), 99))).code).toBe('not-found');
+		await chainOk(db);
+	});
+});
+
+describe('lists', () => {
+	it('pages newest first by state, entry and person, with votes and comments', async () => {
+		const id = await seed(db, word('aγula'));
+		const a = await openSuggestion(db, as(CARA), { proposal: proposal('dalai') });
+		const b = await openSuggestion(db, as(CARL), {
+			wordId: id,
+			proposal: proposal('aγula', { kind: 'form' })
+		});
+		const c = await openSuggestion(db, as(CARA), {
+			wordId: id,
+			proposal: proposal('aγula', { pos: 'noun' })
+		});
+		await withdrawSuggestion(db, as(CARA), a.id);
+		await vote(db, as(CARL), c.id, 1);
+		await vote(db, as(REV), c.id, -1);
+		await vote(db, as(ED), c.id, 1);
+		const comment = await addComment(db, as(CARL), c.id, 'yes');
+		await addComment(db, as(REV), c.id, 'spam');
+		await hideComment(db, as(REV), comment.id + 1);
+
+		const first = await recentSuggestions(db, { limit: 2 });
+		expect(first.items.map((s) => s.id)).toEqual([c.id, b.id]);
+		expect(first.items[0]).toMatchObject({ up: 2, down: 1, comments: 1 });
+		const rest = await recentSuggestions(db, { limit: 2, before: first.next });
+		expect(rest).toMatchObject({ items: [{ id: a.id, state: 'withdrawn' }], next: null });
+
+		expect((await openSuggestions(db)).items.map((s) => s.id)).toEqual([c.id, b.id]);
+		expect((await suggestionsByEntry(db, id)).items.map((s) => s.id)).toEqual([c.id, b.id]);
+		expect((await suggestionsByPerson(db, CARA)).items.map((s) => s.id)).toEqual([c.id, a.id]);
+		expect((await listSuggestions(db, { kind: 'new' })).items.map((s) => s.id)).toEqual([a.id]);
+		expect((await listSuggestions(db, { states: [] })).items).toEqual([]);
+	});
+});
+
+describe('getSuggestion', () => {
+	it('shows the diff, the votes with the viewer’s own, comments and events', async () => {
+		const id = await seed(db, word('aγula', { cyrillic: ['уул', 'агуул'] }));
+		const s = await openSuggestion(db, as(CARA), {
+			wordId: id,
+			proposal: proposal('aγula', { cyrillic: ['агуул', 'ууд'], pos: 'noun' })
+		});
+		await vote(db, as(CARL), s.id, -1);
+		const c = await addComment(db, as(CARL), s.id, 'why?');
+		await hideComment(db, as(REV), c.id);
+
+		const view = await getSuggestion(db, as(CARL), s.id);
+		expect(view.stale).toBe(false);
+		expect(view.current).toBeNull();
+		expect(view.status).toEqual({ before: 'unreviewed', after: null });
+		expect(view.votes).toEqual({ up: 0, down: 1, mine: -1 });
+		expect(view.diff.find((d) => d.field === 'cyrillic')).toMatchObject({
+			change: 'changed',
+			added: ['ууд'],
+			removed: ['уул']
+		});
+		expect(view.diff.find((d) => d.field === 'pos')).toMatchObject({
+			change: 'added',
+			after: 'noun'
+		});
+		expect(view.diff.find((d) => d.field === 'bichig')).toMatchObject({ change: 'same' });
+		expect(view.comments).toEqual([
+			{ id: c.id, actor: CARL, body: null, hidden: true, hiddenBy: null, createdAt: c.createdAt }
+		]);
+		expect(view.events.map((e) => e.type)).toEqual(['suggestion.open']);
+
+		const reviewer = await getSuggestion(db, as(REV), s.id);
+		expect(reviewer.comments[0]).toMatchObject({ body: 'why?', hiddenBy: REV });
+		expect((await getSuggestion(db, null, s.id)).votes.mine).toBe(0);
+	});
+
+	it('is stale once the entry moves, and diffs against both versions', async () => {
+		const id = await seed(db, word('aγula'));
+		const s = await openSuggestion(db, as(CARA), {
+			wordId: id,
+			proposal: proposal('aγula', { cyrillic: ['агуул'] })
+		});
+		await changeEntry(db, {
+			type: 'word.edit',
+			actor: OWNER,
+			id,
+			doc: word('aγula', { cyrillic: ['уулс'] })
+		});
+		const view = await getSuggestion(db, null, s.id);
+		expect(view.stale).toBe(true);
+		expect(view.diff.find((d) => d.field === 'cyrillic')).toMatchObject({ removed: ['уул'] });
+		expect(view.current?.find((d) => d.field === 'cyrillic')).toMatchObject({ removed: ['уулс'] });
+		expect((await getEntry(db, id))?.version).toBe(2);
+	});
+
+	it('refuses a suggestion that does not exist', async () => {
+		expect((await fails(getSuggestion(db, null, 5))).code).toBe('not-found');
+	});
+});
+
+describe('diffProposal', () => {
+	it('marks every field of a new entry added', () => {
+		const d = diffProposal(null, proposal('ger'));
+		expect(d.map((f) => [f.field, f.change])).toEqual([
+			['lang', 'added'],
+			['bichig', 'added'],
+			['roman', 'added'],
+			['cyrillic', 'added'],
+			['kind', 'added']
+		]);
+	});
+
+	it('calls two romanizations of one spelling the same, and finds list changes', () => {
+		const m = (r: string) => ({ roman: r, bichig: toScript(r) });
+		const d = diffProposal(
+			proposal('ger', { misspellings: [m('ker')], unstableN: true }),
+			proposal('γer', { misspellings: [m('gir')], cyrillic: ['уул'] })
+		);
+		expect(d.find((f) => f.field === 'roman')).toMatchObject({
+			change: 'same',
+			before: 'ger',
+			after: 'γer'
+		});
+		expect(d.find((f) => f.field === 'misspellings')).toMatchObject({
+			change: 'changed',
+			added: [m('gir')],
+			removed: [m('ker')]
+		});
+		expect(d.find((f) => f.field === 'unstableN')).toMatchObject({
+			change: 'removed',
+			before: true
+		});
+		expect(d.find((f) => f.field === 'cyrillic')).toMatchObject({ change: 'same' });
+	});
+
+	it('takes a reordering of the Cyrillic as a change: the first is the headword', () => {
+		const d = diffProposal(
+			proposal('ger', { cyrillic: ['а', 'б'] }),
+			proposal('ger', { cyrillic: ['б', 'а'] })
+		);
+		expect(d.find((f) => f.field === 'cyrillic')).toMatchObject({
+			change: 'changed',
+			added: [],
+			removed: []
+		});
+	});
+});
