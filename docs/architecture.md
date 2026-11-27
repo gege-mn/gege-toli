@@ -198,22 +198,23 @@ CREATE TABLE limits (                        -- fixed-window rate limits
 
 ```sql
 CREATE TABLE suggestions (
-  id           INTEGER PRIMARY KEY,
-  word_id      INTEGER,                      -- NULL for a new entry
-  kind         TEXT NOT NULL,                -- new | edit
-  actor        INTEGER NOT NULL,
-  base_version INTEGER,                      -- words.version it was written against
-  proposal     TEXT NOT NULL,                -- JSON: the proposed Word, without id, status and review
-  evidence     TEXT,                         -- where the spelling is attested
-  comment      TEXT,
-  state        TEXT NOT NULL DEFAULT 'open', -- open | proposed | accepted | rejected | withdrawn
-  reason_code  TEXT,                         -- on rejection, from a fixed list
-  decided_by   INTEGER,
-  decided_at   TEXT,
-  decision     TEXT,                         -- the decider's words
-  second_by    INTEGER,                      -- the second editor, for changes to ruled entries
-  created_at   TEXT NOT NULL,
-  updated_at   TEXT NOT NULL
+  id            INTEGER PRIMARY KEY,
+  word_id       INTEGER,                      -- NULL for a new entry until it is accepted
+  kind          TEXT NOT NULL,                -- new | edit | split
+  actor         INTEGER NOT NULL,
+  base_version  INTEGER,                      -- words.version it was written, or last accepted, against
+  proposal      TEXT NOT NULL,                -- JSON: the proposed Word without id, status and review; split: { keep, into }
+  evidence      TEXT,                         -- where the spelling is attested
+  comment       TEXT,
+  state         TEXT NOT NULL DEFAULT 'open', -- open | proposed | pending | accepted | rejected | withdrawn
+  reason_code   TEXT,                         -- on rejection, from a fixed list
+  decided_by    INTEGER,
+  decided_at    TEXT,
+  decision      TEXT,                         -- the decider's words
+  accept_status TEXT,                         -- the status the entry takes when it is applied
+  second_by     INTEGER,                      -- the second editor, for changes to ruled entries
+  created_at    TEXT NOT NULL,
+  updated_at    TEXT NOT NULL
 );
 CREATE INDEX suggestions_state ON suggestions (state, created_at);
 CREATE INDEX suggestions_word ON suggestions (word_id, created_at);
@@ -225,6 +226,7 @@ CREATE TABLE votes (
   created_at    TEXT NOT NULL,
   PRIMARY KEY (suggestion_id, actor)
 ) WITHOUT ROWID;
+CREATE INDEX votes_actor ON votes (actor);
 CREATE TABLE comments (
   id            INTEGER PRIMARY KEY,
   suggestion_id INTEGER NOT NULL,
@@ -235,6 +237,31 @@ CREATE TABLE comments (
   hidden_by     INTEGER
 );
 CREATE INDEX comments_suggestion ON comments (suggestion_id, id);
+CREATE INDEX comments_actor ON comments (actor, id);
+CREATE TABLE role_requests (                  -- an editor's request that waits for a second editor
+  id         INTEGER PRIMARY KEY,
+  subject    INTEGER NOT NULL,
+  action     TEXT NOT NULL,                   -- make-editor | demote | block | unblock
+  from_role  TEXT NOT NULL,                   -- the subject's role when asked; a change since voids it
+  to_role    TEXT,                            -- the role asked for; NULL for block and unblock
+  reason     TEXT,
+  first_by   INTEGER NOT NULL,
+  created_at TEXT NOT NULL,
+  state      TEXT NOT NULL DEFAULT 'open',    -- open | done | cancelled
+  second_by  INTEGER,                         -- who agreed (done) or cancelled it
+  closed_at  TEXT
+);
+CREATE UNIQUE INDEX role_requests_open ON role_requests (subject) WHERE state = 'open';
+CREATE TABLE blocks (                         -- who blocked and unblocked whom; not public
+  id      INTEGER PRIMARY KEY,
+  subject INTEGER NOT NULL,
+  action  TEXT NOT NULL,                      -- block | unblock
+  actor   INTEGER NOT NULL,
+  first_by INTEGER,                           -- the editor whose request this agreed to
+  reason  TEXT,
+  at      TEXT NOT NULL
+);
+CREATE INDEX blocks_subject ON blocks (subject, id);
 ```
 
 ### The event log
@@ -269,16 +296,26 @@ and an entry's `version` check cannot be outrun.
 | `word.create`         | yes   | `{ doc, from? }`: `from` is the entry it was split from  |
 | `word.edit`           | yes   | `{ doc, version }`: the entry after the change           |
 | `word.split`          | yes   | `{ doc, into: id }`: this entry after, and the new one's |
-| `suggestion.open`     | maybe | `{ kind, proposal }`                                     |
+| `suggestion.open`     | maybe | `{ kind, proposal, version? }`                           |
 | `suggestion.propose`  | maybe | `{}`                                                     |
-| `suggestion.accept`   | maybe | `{ second? }`                                            |
+| `suggestion.accept`   | maybe | `{}`, `{ pending: true, version }` or `{ second: true }` |
 | `suggestion.reject`   | maybe | `{ code }`                                               |
 | `suggestion.withdraw` | maybe | `{}`                                                     |
-| `role.change`         | no    | `{ from, to }`, `subject` is the person                  |
-| `rollback`            | no    | `{ of: actor, from, to, events: [ids], skipped: [ids] }` |
+| `role.change`         | no    | `{ from, to, first? }`, `subject` is the person          |
+| `rollback`            | no    | `{ of, from, to, events: [ids], skipped: [ids] }`        |
 
 A split appends two events in one batch: `word.split` on the entry that
 stays, then `word.create` with `from` for the new one.
+
+`suggestion.open` of an edit or a split carries the entry's version it was
+written against. `suggestion.accept` is `{}` when it applies the change,
+`{ pending: true, version }` when an editor accepts a change to a ruled entry
+and it waits for a second editor, and `{ second: true }` from the second
+editor, whose acceptance applies it. Applying a suggestion appends the entry's
+events first and the `suggestion.accept` after them, in one batch.
+`role.change` carries `first`, the editor who asked, when a second editor
+carried out the request. `rollback` has the person as `subject`; `events` are
+their word events it undid, `skipped` those it left (see "Editorial flow").
 
 The seed imports every entry of `data/words` as a `word.import` event by
 contributor 1 at `2026-11-27T00:00:00.000Z`, in file order (shards by name,
@@ -320,7 +357,8 @@ the hash before it across files, every hash recomputed, `actor`, `subject` and
 - An entry that is `ruled` changes only when a second editor agrees
   (`second_by`), unless the owner does it. Making an editor, and demoting or
   blocking one, also waits for a second editor, so that no single editor can
-  remove the others. The second is always someone other than the first.
+  remove the others; so does unblocking an editor, which gives one back. The
+  second is always someone other than the first.
 - Nobody acts on themselves or on the owner. Promotion goes one step:
   contributor to reviewer, reviewer to editor; `set-role` (any role, alone)
   is the owner's. A reviewer does not mark their own suggestion `proposed`.
@@ -440,6 +478,120 @@ latin full names)`, and `events` with the D1 columns; indexes on bichig,
   `data/head.json`, runs `check:data`, and commits
   `Sync from <host>: event N` as `github-actions[bot]`.
 
+## Editorial flow
+
+`src/lib/server/editorial/` holds it. Every function takes the `D1Database`
+and the acting `SessionUser`, re-reads that person's role and block from
+`users` (a session made before a demotion carries the old role), checks
+`can()` itself, and commits each public change in the batch that appends its
+event. Refusals are `EditorialError` with a code (`forbidden`, `not-found`,
+`invalid`, `state`, `stale`, `unchanged`, `duplicate`, `same-editor`,
+`too-large`) and problems; pages map the codes to messages.
+
+### Suggestions
+
+A suggestion proposes a `Word` without `id`, `status` and `review`: a new
+entry (`kind` `new`) or a change to one (`edit`, written against the entry's
+`version`, kept as `base_version`). It must pass `wordProblems` and the rules
+across entries that `changeEntry` applies, as if accepted, and differ from the
+entry (compared in script: two romanizations of one bichig are one spelling;
+the same words on a rejected entry ask to bring it back). A person has at most
+one undecided suggestion per entry, and per bichig for new entries. Evidence
+and comments are up to 2000 characters, a decision's words up to 1000.
+
+States:
+
+| state       | means                                                            |
+| ----------- | ---------------------------------------------------------------- |
+| `open`      | waiting                                                          |
+| `proposed`  | a reviewer endorsed it (not their own)                           |
+| `pending`   | an editor accepted a change to a ruled entry; waits for a second |
+| `accepted`  | applied: the entry changed in the same batch                     |
+| `rejected`  | with a reason code, and words for `other`                        |
+| `withdrawn` | by its author while undecided                                    |
+
+- `open` → `proposed` (reviewer+), → `accepted` or `pending` (editor), →
+  `rejected` (editor any code; reviewer `spam` or `duplicate`, not on
+  `pending`), → `withdrawn`. `pending` → `accepted` (a second editor), →
+  `rejected` (an editor), → `withdrawn` only by an author who is also the
+  editor who accepted it (their own direct change). Nobody rejects their own
+  suggestion; they withdraw it.
+- Accepting applies the proposal through the entries layer with the status the
+  editor chooses (`ruled` or `proposed`) and `review { by: editor, date,
+basis: 'reviewed' }`, against `base_version`. If the entry has moved since,
+  it is refused as `stale`; the editor compares again and accepts with the
+  entry's current `version`.
+- A change to a ruled entry accepted by anyone but the owner becomes
+  `pending`: `decided_by` is the first editor, `accept_status` the status
+  chosen, `base_version` the version accepted against. Nothing changes in the
+  entry. `agree` by another editor (or the owner) applies it, reviewed by the
+  first editor, and sets `second_by`. The first editor cannot agree, nor accept
+  again. The second is refused if the entry moved since (`stale`) or the first
+  is no longer an active editor (`state`); either way an editor may reject it,
+  and it can be suggested again.
+- Votes (`1`, `-1`, or `0` to take one back; one per person, never on one's
+  own, only while undecided) and comments (any state; reviewers hide and show
+  them, the owner's only the owner) are not events.
+- `getSuggestion` gives the page the diff, field by field, against the entry
+  as it was at `base_version` (from its history: version _n_ is its _n_th word
+  event), and, for an undecided one whose entry has moved, against the entry
+  as it stands.
+
+### Direct editor actions
+
+An editor edits (words and status together), rules, rejects (with an optional
+`replacedBy`) or splits an entry without a suggestion, each with a reason and
+the version they looked at. On an entry that is not ruled, or by the owner,
+it applies at once. On a ruled entry by an editor it is filed as a suggestion
+by that editor (`kind` `edit`, or `split` with `proposal` `{ keep, into }`),
+already accepted by them and `pending`: `suggestion.open` and
+`suggestion.accept { pending: true }` in one batch. A second editor's `agree`
+applies it as above. A split needs at least two Cyrillic headwords, gives each
+part some of them and none to both, and gives both parts one status.
+
+### People
+
+- Contributor → reviewer: one editor. Reviewer → editor: one editor asks, a
+  second agrees. Demoting or blocking an editor, and unblocking one, the same.
+  The owner does each alone, and `set-role` (contributor, reviewer or editor)
+  is the owner's only.
+- Promotion by an editor needs `eligibility()` met: accepted and decided
+  suggestions and the first one's date from `suggestions`, time as reviewer
+  from the last `role.change` to `reviewer`, the checked name from
+  `users.verified`. The owner promotes without it.
+- A request that waits is a `role_requests` row, one open per person. The
+  second agrees by taking the same action or through `agreeRequest`; the
+  editor who asked can withdraw it and another editor can decline it
+  (`cancelRequest`). It is void once the person's role has changed. Carrying
+  it out appends `role.change` with `first`, and its reason is the request's.
+- Blocking is not public and not an event: `users.blocked_at` and
+  `blocked_reason`, and a row in `blocks` for each block and unblock with who
+  did it. A blocked person can do nothing.
+
+### Rollback
+
+An editor rolls back one person's changes in a window `[from, to)`. Their
+changes are word events they appended, or that came from a suggestion they
+opened or accepted. For each entry with such an event in the window:
+
+- someone else changed it after their first change there, or they did after
+  the window: skipped (`changed-later`), with those later events;
+- it is ruled and the editor is not the owner: skipped (`ruled`); a ruled
+  entry changes only with a second editor, so that is done by hand;
+- otherwise it is restored to its doc just before their first change in the
+  window (exactly, review and all), or, if they made it, rejected, pointing to
+  the entry it was split from when that one stays live; if it already is so,
+  nothing is written.
+
+Their undecided suggestions opened in the window are rejected (`other` by
+default). `planRollback` is the dry run: the same computation, returning what
+would be done, changing nothing; `rollback` recomputes it inside the
+transaction and refuses unless it can do all of it (the rules across entries
+judge the restored entries together). One batch: the `rollback` event, the
+entries' `word.edit` events, the `suggestion.reject` events, all with the
+rollback's reason. At most 100 entries and 300 suggestions; past that, narrow
+the window. Nothing is deleted: every undone event stays in the history.
+
 ## Code layout
 
 | path                                  | what                                                          |
@@ -447,7 +599,7 @@ latin full names)`, and `events` with the D1 columns; indexes on bichig,
 | `src/lib/words.ts`, `contributors.ts` | the public formats and their checks                           |
 | `src/lib/server/db.ts`                | D1 helpers: typed queries, batches, paging                    |
 | `src/lib/server/events.ts`            | the event log: append, read, verify the chain                 |
-| `src/lib/server/entries.ts`           | read and change entries; every change goes through events     |
+| `src/lib/server/entries.ts`           | read and change entries; `planEntryChanges` for other batches |
 | `src/lib/server/auth/`                | tokens, sessions, passkeys, mail, Turnstile, rate limits      |
 | `src/lib/server/policy.ts`            | roles, what each may do, promotion thresholds                 |
 | `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback      |

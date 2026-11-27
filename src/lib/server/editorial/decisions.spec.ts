@@ -1,0 +1,379 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { changeEntry, getEntry, history } from '../entries.ts';
+import { eventsBySuggestion } from '../events.ts';
+import { freshDb } from '../test/db.ts';
+import { accept, agree, markProposed, reject } from './decisions.ts';
+import { getSuggestion, openSuggestion, withdrawSuggestion } from './suggestions.ts';
+import {
+	as,
+	at,
+	CARA,
+	CARL,
+	chainOk,
+	ED,
+	EVE,
+	fails,
+	OWNER,
+	proposal,
+	reset,
+	REV,
+	review,
+	seed,
+	word
+} from './test/fixtures.ts';
+
+let db: D1Database;
+let dispose: () => Promise<void>;
+beforeAll(async () => ({ db, dispose } = await freshDb()));
+afterAll(() => dispose());
+beforeEach(() => reset(db));
+
+const DAY = { now: () => '2026-12-01T10:00:00.000Z' };
+const edit = async (wordId: number, over = { cyrillic: ['агуул'] }) =>
+	openSuggestion(db, as(CARA), { wordId, proposal: proposal('aγula', over) });
+
+describe('markProposed', () => {
+	it('lets a reviewer endorse an open suggestion that is not their own', async () => {
+		const s = await openSuggestion(db, as(CARA), { proposal: proposal('aγula') });
+		expect((await fails(markProposed(db, as(CARL), s.id))).code).toBe('forbidden');
+		const done = await markProposed(db, as(REV), s.id, { words: 'looks right' });
+		expect(done.state).toBe('proposed');
+		const [e] = (await eventsBySuggestion(db, s.id)).items;
+		expect(e).toMatchObject({ type: 'suggestion.propose', actor: REV, reason: 'looks right' });
+		expect(await fails(markProposed(db, as(ED), s.id))).toEqual({
+			code: 'state',
+			problems: [`suggestion ${s.id} is proposed`]
+		});
+		const own = await openSuggestion(db, as(REV), { proposal: proposal('dalai') });
+		expect((await fails(markProposed(db, as(REV), own.id))).code).toBe('forbidden');
+		await chainOk(db);
+	});
+});
+
+describe('accept', () => {
+	it('creates a new entry, ruled and reviewed by the editor, in one batch with the acceptance', async () => {
+		const s = await openSuggestion(db, as(CARA), { proposal: proposal('aγula') });
+		const out = await accept(db, as(ED), s.id, { status: 'ruled', words: 'attested' }, DAY);
+		expect(out.state).toBe('accepted');
+		if (out.state !== 'accepted') return;
+		expect(out.suggestion).toMatchObject({
+			state: 'accepted',
+			wordId: out.wordId,
+			decidedBy: ED,
+			decision: 'attested',
+			acceptStatus: 'ruled',
+			secondBy: null
+		});
+		const entry = await getEntry(db, out.wordId);
+		expect(entry?.word).toEqual({
+			id: out.wordId,
+			...proposal('aγula'),
+			status: 'ruled',
+			review: review(ED, '2026-12-01')
+		});
+		const events = (await eventsBySuggestion(db, s.id)).items.reverse();
+		expect(events.map((e) => [e.type, e.actor, e.wordId])).toEqual([
+			['suggestion.open', CARA, null],
+			['word.create', ED, out.wordId],
+			['suggestion.accept', ED, out.wordId]
+		]);
+		expect(events[1].reason).toBe('attested');
+		expect(events[2].data).toEqual({});
+		await chainOk(db);
+	});
+
+	it('applies an edit of an entry that is not ruled, proposed or marked proposed', async () => {
+		const id = await seed(db, word('aγula'));
+		const s = await edit(id);
+		await markProposed(db, as(REV), s.id);
+		const out = await accept(db, as(EVE), s.id, { status: 'proposed' });
+		expect(out.state).toBe('accepted');
+		expect((await getEntry(db, id))?.word).toMatchObject({
+			cyrillic: ['агуул'],
+			status: 'proposed',
+			review: { by: EVE }
+		});
+		expect((await history(db, id)).map((e) => e.type)).toEqual([
+			'suggestion.accept',
+			'word.edit',
+			'suggestion.propose',
+			'suggestion.open',
+			'word.create'
+		]);
+		expect((await history(db, id))[1]).toMatchObject({
+			type: 'word.edit',
+			suggestionId: s.id,
+			data: { version: 2 }
+		});
+	});
+
+	it('refuses anyone below editor, without a fresh passkey or not ready, and bad input', async () => {
+		const s = await openSuggestion(db, as(CARA), { proposal: proposal('aγula') });
+		const ok = { status: 'ruled' } as const;
+		expect((await fails(accept(db, as(REV), s.id, ok))).code).toBe('forbidden');
+		expect((await fails(accept(db, as(CARL), s.id, ok))).code).toBe('forbidden');
+		expect((await fails(accept(db, as(ED, { passkeyFresh: false }), s.id, ok))).code).toBe(
+			'forbidden'
+		);
+		expect((await fails(accept(db, as(ED, { ready: false }), s.id, ok))).code).toBe('forbidden');
+		// A session from before a demotion carries a role the person no longer has.
+		await db.prepare("UPDATE users SET role = 'reviewer' WHERE id = ?").bind(EVE).run();
+		expect((await fails(accept(db, as(EVE), s.id, ok))).code).toBe('forbidden');
+		const bad = { status: 'rejected' } as unknown as typeof ok;
+		expect((await fails(accept(db, as(ED), s.id, bad))).code).toBe('invalid');
+		expect((await fails(accept(db, as(ED), 99, ok))).code).toBe('not-found');
+		expect((await getSuggestion(db, null, s.id)).suggestion.state).toBe('open');
+	});
+
+	it('refuses a decided suggestion', async () => {
+		const s = await openSuggestion(db, as(CARA), { proposal: proposal('aγula') });
+		await withdrawSuggestion(db, as(CARA), s.id);
+		expect(await fails(accept(db, as(ED), s.id, { status: 'ruled' }))).toEqual({
+			code: 'state',
+			problems: [`suggestion ${s.id} is withdrawn`]
+		});
+	});
+
+	it('refuses when the entry moved since, until the editor compares the current version', async () => {
+		const id = await seed(db, word('aγula'));
+		const s = await edit(id);
+		await changeEntry(db, {
+			type: 'word.edit',
+			actor: OWNER,
+			id,
+			doc: word('aγula', { pos: 'noun' })
+		});
+		expect(await fails(accept(db, as(ED), s.id, { status: 'proposed' }))).toEqual({
+			code: 'stale',
+			problems: [`entry ${id} is at version 2, and this was compared with version 1`]
+		});
+		expect((await fails(accept(db, as(ED), s.id, { status: 'proposed', version: 1 }))).code).toBe(
+			'stale'
+		);
+		const out = await accept(db, as(ED), s.id, { status: 'proposed', version: 2 });
+		expect(out.state).toBe('accepted');
+		// The proposal replaces the words: pos was not in it.
+		expect((await getEntry(db, id))?.word.pos).toBeUndefined();
+	});
+
+	it('refuses a proposal that the entries since make invalid', async () => {
+		const s = await openSuggestion(db, as(CARA), {
+			proposal: proposal('aγula', {
+				misspellings: [{ roman: 'ger', bichig: proposal('ger').bichig }]
+			})
+		});
+		await seed(db, word('ger'));
+		const out = await fails(accept(db, as(ED), s.id, { status: 'ruled' }));
+		expect(out).toEqual({ code: 'invalid', problems: ['misspelling ger is entry 1'] });
+		expect((await getSuggestion(db, null, s.id)).suggestion.state).toBe('open');
+	});
+});
+
+describe('a change to a ruled entry', () => {
+	const ruled = () => seed(db, word('aγula', { status: 'ruled', review: review() }));
+
+	it('waits for a second editor, who applies it with the first editor’s review', async () => {
+		const id = await ruled();
+		const s = await edit(id);
+		const first = await accept(db, as(ED), s.id, { status: 'ruled', words: 'yes' }, DAY);
+		expect(first.state).toBe('pending');
+		expect(first.suggestion).toMatchObject({
+			state: 'pending',
+			decidedBy: ED,
+			acceptStatus: 'ruled',
+			baseVersion: 1
+		});
+		expect((await getEntry(db, id))?.version).toBe(1);
+		const [pending] = (await eventsBySuggestion(db, s.id)).items;
+		expect(pending).toMatchObject({ type: 'suggestion.accept', actor: ED, reason: 'yes' });
+		expect(pending.data).toEqual({ pending: true, version: 1 });
+
+		expect(await fails(accept(db, as(ED), s.id, { status: 'ruled' }))).toEqual({
+			code: 'state',
+			problems: [`suggestion ${s.id} is waiting for a second editor`]
+		});
+		expect((await fails(agree(db, as(ED), s.id))).code).toBe('same-editor');
+		expect((await fails(agree(db, as(REV), s.id))).code).toBe('forbidden');
+		expect((await fails(agree(db, as(EVE, { passkeyFresh: false }), s.id))).code).toBe('forbidden');
+		expect((await fails(reject(db, as(REV), s.id, { code: 'spam' }))).code).toBe('forbidden');
+		// Its author cannot pull it back once an editor has accepted it.
+		expect((await fails(withdrawSuggestion(db, as(CARA), s.id))).code).toBe('state');
+
+		const done = await agree(db, as(EVE), s.id, { words: 'agreed' }, DAY);
+		expect(done.suggestion).toMatchObject({ state: 'accepted', decidedBy: ED, secondBy: EVE });
+		expect((await getEntry(db, id))?.word).toMatchObject({
+			cyrillic: ['агуул'],
+			status: 'ruled',
+			review: review(ED, '2026-12-01')
+		});
+		const events = (await eventsBySuggestion(db, s.id)).items;
+		expect(events.slice(0, 2).map((e) => [e.type, e.actor])).toEqual([
+			['suggestion.accept', EVE],
+			['word.edit', EVE]
+		]);
+		expect(events[0].data).toEqual({ second: true });
+		expect(events[1].data).toMatchObject({ version: 2 });
+		expect(events[1].reason).toBe('yes');
+		expect((await fails(agree(db, as(OWNER), s.id))).code).toBe('state');
+		await chainOk(db);
+	});
+
+	it('is applied at once when the owner accepts it', async () => {
+		const id = await ruled();
+		const s = await edit(id);
+		const out = await accept(db, as(OWNER), s.id, { status: 'ruled' });
+		expect(out.state).toBe('accepted');
+		expect((await getEntry(db, id))?.word.cyrillic).toEqual(['агуул']);
+	});
+
+	it('takes the owner as a second editor', async () => {
+		const id = await ruled();
+		const s = await edit(id);
+		await accept(db, as(EVE), s.id, { status: 'proposed' });
+		const out = await agree(db, as(OWNER), s.id);
+		expect(out.suggestion.secondBy).toBe(OWNER);
+		expect((await getEntry(db, id))?.word).toMatchObject({
+			status: 'proposed',
+			review: { by: EVE }
+		});
+	});
+
+	it('refuses the second editor when the entry moved after the first accepted', async () => {
+		const id = await ruled();
+		const s = await edit(id);
+		await accept(db, as(ED), s.id, { status: 'ruled' });
+		await changeEntry(db, {
+			type: 'word.edit',
+			actor: OWNER,
+			id,
+			doc: word('aγula', { status: 'ruled', review: review(), pos: 'noun' })
+		});
+		expect((await fails(agree(db, as(EVE), s.id))).code).toBe('stale');
+		expect((await getSuggestion(db, null, s.id)).suggestion.state).toBe('pending');
+		const out = await reject(db, as(EVE), s.id, { code: 'other', words: 'the entry moved' });
+		expect(out).toMatchObject({ state: 'rejected', decidedBy: EVE, reasonCode: 'other' });
+	});
+
+	it('refuses the second when the first is no longer an editor', async () => {
+		const id = await ruled();
+		const s = await edit(id);
+		await accept(db, as(ED), s.id, { status: 'ruled' });
+		await db.prepare("UPDATE users SET role = 'reviewer' WHERE id = ?").bind(ED).run();
+		expect(await fails(agree(db, as(EVE), s.id))).toEqual({
+			code: 'state',
+			problems: [`contributor ${ED}, who accepted it, is no longer an editor: reject it`]
+		});
+	});
+
+	it('does not wait when the entry is only made ruled', async () => {
+		const id = await seed(db, word('aγula'));
+		const s = await edit(id);
+		expect((await accept(db, as(ED), s.id, { status: 'ruled' })).state).toBe('accepted');
+	});
+});
+
+describe('reject', () => {
+	it('takes any reason from an editor, words for "other", and records the decision', async () => {
+		const s = await openSuggestion(db, as(CARA), { proposal: proposal('aγula') });
+		expect(await fails(reject(db, as(ED), s.id, { code: 'other' }))).toEqual({
+			code: 'invalid',
+			problems: ['the reason "other" needs words']
+		});
+		expect((await fails(reject(db, as(ED), s.id, { code: 'nonsense' }))).code).toBe('invalid');
+		const out = await reject(db, as(ED), s.id, { code: 'no-evidence', words: 'where?' }, DAY);
+		expect(out).toMatchObject({
+			state: 'rejected',
+			reasonCode: 'no-evidence',
+			decision: 'where?',
+			decidedBy: ED,
+			decidedAt: '2026-12-01T10:00:00.000Z'
+		});
+		const [e] = (await eventsBySuggestion(db, s.id)).items;
+		expect(e).toMatchObject({
+			type: 'suggestion.reject',
+			data: { code: 'no-evidence' },
+			reason: 'where?'
+		});
+		expect((await fails(reject(db, as(EVE), s.id, { code: 'spam' }))).code).toBe('state');
+		await chainOk(db);
+	});
+
+	it('lets a reviewer reject only as spam or duplicate', async () => {
+		const s = await openSuggestion(db, as(CARA), { proposal: proposal('aγula') });
+		expect(await fails(reject(db, as(REV), s.id, { code: 'incorrect' }))).toEqual({
+			code: 'forbidden',
+			problems: ['a reviewer may not reject as incorrect']
+		});
+		expect((await fails(reject(db, as(CARL), s.id, { code: 'spam' }))).code).toBe('forbidden');
+		expect((await reject(db, as(REV), s.id, { code: 'duplicate' })).state).toBe('rejected');
+	});
+
+	it('refuses one’s own suggestion: withdraw it instead', async () => {
+		const s = await openSuggestion(db, as(ED), { proposal: proposal('aγula') });
+		expect(await fails(reject(db, as(ED), s.id, { code: 'spam' }))).toEqual({
+			code: 'forbidden',
+			problems: ['withdraw your own suggestion instead']
+		});
+	});
+
+	it('refuses words over the limit', async () => {
+		const s = await openSuggestion(db, as(CARA), { proposal: proposal('aγula') });
+		const out = await fails(reject(db, as(ED), s.id, { code: 'other', words: 'ж'.repeat(1001) }));
+		expect(out.problems).toEqual(['words is over 1000 characters']);
+	});
+});
+
+describe('races', () => {
+	it('lets one of two editors accepting at once win, and the other see it decided', async () => {
+		const id = await seed(db, word('aγula'));
+		const s = await edit(id);
+		const results = await Promise.allSettled([
+			accept(db, as(ED), s.id, { status: 'ruled' }),
+			accept(db, as(EVE), s.id, { status: 'proposed' })
+		]);
+		expect(results.map((r) => r.status).sort()).toEqual(['fulfilled', 'rejected']);
+		const lost = results.find((r) => r.status === 'rejected');
+		expect((lost?.reason as { code: string }).code).toBe('state');
+		expect((await getEntry(db, id))?.version).toBe(2);
+		await chainOk(db);
+	});
+
+	it('lets one of two second editors agreeing at once apply it', async () => {
+		const id = await seed(db, word('aγula', { status: 'ruled', review: review() }));
+		const s = await edit(id);
+		await accept(db, as(ED), s.id, { status: 'ruled' });
+		const results = await Promise.allSettled([
+			agree(db, as(EVE), s.id),
+			agree(db, as(OWNER), s.id)
+		]);
+		expect(results.map((r) => r.status).sort()).toEqual(['fulfilled', 'rejected']);
+		expect((await getEntry(db, id))?.version).toBe(2);
+		await chainOk(db);
+	});
+
+	it('keeps one suggestion when the same person opens two at once', async () => {
+		const id = await seed(db, word('aγula'));
+		const results = await Promise.allSettled([edit(id), edit(id, { cyrillic: ['уулс'] })]);
+		expect(results.map((r) => r.status).sort()).toEqual(['fulfilled', 'rejected']);
+		const lost = results.find((r) => r.status === 'rejected');
+		expect((lost?.reason as { code: string }).code).toBe('duplicate');
+	});
+});
+
+describe('the chain', () => {
+	it('holds across a whole run of decisions', async () => {
+		const id = await seed(db, word('aγula', { status: 'ruled', review: review() }));
+		const a = await edit(id);
+		const b = await openSuggestion(
+			db,
+			as(CARL),
+			{ proposal: proposal('dalai') },
+			at('2026-12-02T00:00:00.000Z')
+		);
+		await markProposed(db, as(REV), b.id);
+		await accept(db, as(ED), a.id, { status: 'ruled' });
+		await accept(db, as(EVE), b.id, { status: 'proposed' });
+		await agree(db, as(EVE), a.id);
+		expect(await chainOk(db)).toBe(9);
+	});
+});

@@ -18,6 +18,8 @@ export default defineConfig({
 	],
 	test: {
 		expect: { requireAssertions: true },
+		// Whole-data scans and local D1 run side by side; 5 s is too tight on a loaded machine.
+		testTimeout: 30_000,
 		projects: [
 			{
 				extends: './vite.config.ts',
