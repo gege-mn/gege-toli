@@ -98,7 +98,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		min-height: 2.5rem;
+		min-height: 2.75rem;
 		padding: 0.5rem 0.875rem;
 		border-radius: 0.75rem;
 		background: var(--color-acc-fill);
@@ -119,8 +119,8 @@
 	.close {
 		display: grid;
 		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
+		width: 2.75rem;
+		height: 2.75rem;
 		border-radius: 0.75rem;
 		color: color-mix(in srgb, var(--color-on-bar) 65%, transparent);
 		cursor: pointer;

@@ -4,7 +4,7 @@ import { appendEvents } from '#lib/server/events.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import { pageEvent, RAW_INVISIBLE } from '#lib/server/test/page.ts';
 import { clear, seedReal } from '#lib/server/test/real.ts';
-import { renderIn } from '#lib/testing/render.ts';
+import { renderIn, skippedHeading } from '#lib/testing/render.ts';
 import { load } from './+page.server.ts';
 import Page from './+page.svelte';
 
@@ -137,6 +137,16 @@ describe('the recent changes', () => {
 			const { head, body } = show(locale, data);
 			expect(body, locale).not.toMatch(RAW_INVISIBLE);
 			expect(head, locale).not.toMatch(RAW_INVISIBLE);
+		}
+	});
+
+	it("goes down its headings one level at a time, each change under the page's h1", async () => {
+		await happen();
+		const { data } = await open();
+		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
+			const { body } = show(locale, data);
+			expect(skippedHeading(body), locale).toBeNull();
+			expect(body, locale).toMatch(/<h2 class="what/);
 		}
 	});
 });

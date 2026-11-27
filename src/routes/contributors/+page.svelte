@@ -8,6 +8,7 @@
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import Figure from '#lib/ui/Figure.svelte';
 	import { sayNumber } from '#lib/ui/format.ts';
 	import Pagination from '#lib/ui/Pagination.svelte';
 	import PersonName from '#lib/ui/PersonName.svelte';
@@ -51,11 +52,11 @@
 					<dl class="tally">
 						<div>
 							<dt><Text of={m.info_accepted} /></dt>
-							<dd><Text of={sayNumber(person.accepted)} class="number" /></dd>
+							<dd><Figure of={sayNumber(person.accepted)} class="number" /></dd>
 						</div>
 						<div>
 							<dt><Text of={m.info_reviews} /></dt>
-							<dd><Text of={sayNumber(person.reviews)} class="number" /></dd>
+							<dd><Figure of={sayNumber(person.reviews)} class="number" /></dd>
 						</div>
 					</dl>
 				</li>

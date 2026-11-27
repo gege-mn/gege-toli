@@ -3,7 +3,8 @@
 	// JavaScript, can be shared and comes back on reload. They look like `Tabs`: a row across, a
 	// column down the left in the bichig site. A count stands upright after a tab's words.
 	import { isVertical } from '#lib/shell/locale.ts';
-	import { formatNumber } from './format.ts';
+	import Figure from './Figure.svelte';
+	import { sayNumber } from './format.ts';
 	import Text from './Text.svelte';
 	import { spoken, type Label } from './words.ts';
 
@@ -24,7 +25,7 @@
 		<a href={tab.href} aria-current={tab.current ? 'page' : undefined}>
 			<Text of={tab.label} centre />
 			{#if tab.count !== undefined}
-				<span class="count upright-number">{formatNumber(tab.count)}</span>
+				<span class="count upright-number"><Figure of={sayNumber(tab.count)} /></span>
 			{/if}
 		</a>
 	{/each}
@@ -48,7 +49,7 @@
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
-		min-height: 2.5rem;
+		min-height: 2.75rem;
 		padding: 0.375rem 0.875rem;
 		border-radius: var(--radius-sm);
 		color: var(--color-dim);

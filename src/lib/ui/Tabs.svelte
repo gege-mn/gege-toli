@@ -81,7 +81,7 @@
 		flex: 1 0 auto;
 		align-items: center;
 		justify-content: center;
-		min-height: 2.5rem;
+		min-height: 2.75rem;
 		padding: 0.375rem 0.875rem;
 		border-radius: var(--radius-sm);
 		color: var(--color-dim);

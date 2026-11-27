@@ -2,6 +2,8 @@
 	// A short label on something: a state, a kind, a count. In the bichig site
 	// its word stands in a column inside it.
 	import { isVertical } from '#lib/shell/locale.ts';
+	import Figure from './Figure.svelte';
+	import { sayNumber } from './format.ts';
 	import Icon from './Icon.svelte';
 	import type { IconName } from './icons.ts';
 	import Text from './Text.svelte';
@@ -26,7 +28,9 @@
 <span class={['badge', tone, look, vertical && 'upright', className]}>
 	{#if icon}<Icon name={icon} size={14} />{/if}
 	<Text of={label} centre />
-	{#if count !== undefined}<span class="count upright-number">{count}</span>{/if}
+	{#if count !== undefined}<span class="count upright-number">
+			<Figure of={sayNumber(count)} />
+		</span>{/if}
 </span>
 
 <style>

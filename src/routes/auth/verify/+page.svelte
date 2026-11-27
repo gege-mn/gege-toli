@@ -3,8 +3,9 @@
 	// longer works says why, and leads to a new one.
 	import { enhance } from '$app/forms';
 	import { m } from '#lib/paraglide/messages.js';
-	import { isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
+	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
+	import Gloss from '#lib/ui/Gloss.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -33,9 +34,7 @@
 		<span class="mark"><Icon name="key" size={28} /></span>
 		<h1><Text of={m.account_verifyTitle} /></h1>
 		{#if vertical}
-			<p class="gloss" lang="mn-Cyrl" aria-hidden="true">
-				{m.account_verifyTitle({}, { locale: SPOKEN })}
-			</p>
+			<Gloss of={m.account_verifyTitle} />
 		{/if}
 		<p class="lead"><Text of={m.account_verifyLead} /></p>
 		<form
@@ -56,9 +55,7 @@
 		<span class="mark bad"><Icon name="warning" size={28} /></span>
 		<h1><Text of={m.account_linkBad} /></h1>
 		{#if vertical}
-			<p class="gloss" lang="mn-Cyrl" aria-hidden="true">
-				{m.account_linkBad({}, { locale: SPOKEN })}
-			</p>
+			<Gloss of={m.account_linkBad} />
 		{/if}
 		<Notice tone="warning" text={m.account_linkBadText} />
 		<Button href={again} variant="primary" icon="mail" label={m.account_newLink} />
@@ -142,14 +139,5 @@
 
 	.v h1 :global(.mongol) {
 		--leading: 1.2;
-	}
-
-	.gloss {
-		max-height: 100%;
-		color: var(--color-dim);
-		font-size: 0.8125rem;
-		line-height: 1.3;
-		writing-mode: vertical-lr;
-		white-space: nowrap;
 	}
 </style>

@@ -96,6 +96,18 @@ export const mongolDigits = mongolianDigits;
 export const numeral = (n: number, locale: Locale = getLocale()) =>
 	isBichig(locale) ? mongolDigits(String(n)) : String(n);
 
+/** Figures put together (`40% / 60%`), written for a language, with their twin on the bichig site. */
+export const sayFigures = (write: (locale: Locale) => string): Words =>
+	isBichig() ? { text: write(getLocale()), twin: write(SPOKEN) } : write(getLocale());
+
+/** A number that names something, with its Cyrillic twin on the bichig site. */
+export const sayNumeral = (n: number): Words =>
+	isBichig() ? { text: numeral(n), twin: String(n) } : String(n);
+
+/** An entry's, an event's or a person's number, `№ 12`, with its twin on the bichig site. */
+export const sayNumbered = (n: number): Words =>
+	isBichig() ? { text: `№ ${numeral(n)}`, twin: `№ ${n}` } : `№ ${n}`;
+
 const across = (iso: string, locale: Locale) =>
 	new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'mn', {
 		dateStyle: 'medium',

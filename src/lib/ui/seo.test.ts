@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { renderIn } from '#lib/testing/render.ts';
+import { CARD } from './card.ts';
 import Seo from './Seo.svelte';
 
 describe('what a page tells search engines', () => {
@@ -54,5 +57,26 @@ describe('what a page tells search engines', () => {
 			'<meta property="og:image" content="https://toli.gege.mn/og/home.png"/>'
 		);
 		expect(head).toContain('summary_large_image');
+	});
+
+	it("gives every page the site's share card by default, its size and what it shows", () => {
+		for (const [locale, alt] of [
+			['mn-Mong', 'Гэгэ толь: Монгол бичгийн нээлттэй толь'],
+			['mn-MN', 'Гэгэ толь: Монгол бичгийн нээлттэй толь'],
+			['en', 'Gege Toli: The open dictionary of Mongol bichig']
+		] as const) {
+			const { head } = renderIn(locale, Seo, { title: 'Page', path: '/about' });
+			expect(head).toContain(`<meta property="og:image" content="https://toli.gege.mn${CARD}"/>`);
+			expect(head).toContain('<meta property="og:image:width" content="1200"/>');
+			expect(head).toContain('<meta property="og:image:height" content="630"/>');
+			expect(head).toContain(`<meta property="og:image:alt" content="${alt}"/>`);
+			expect(head).toContain('<meta name="twitter:card" content="summary_large_image"/>');
+		}
+	});
+
+	it('has the card it points to, at the size it says', () => {
+		const png = readFileSync(join(import.meta.dirname, '../../../static', CARD));
+		expect(png.subarray(1, 4).toString()).toBe('PNG');
+		expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
 	});
 });

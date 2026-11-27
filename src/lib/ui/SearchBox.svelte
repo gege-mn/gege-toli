@@ -276,14 +276,14 @@
 		align-items: center;
 		gap: 0.375rem;
 		padding: 0.3125rem 0.3125rem 0.3125rem 0.875rem;
-		border: 1px solid var(--color-hairline);
+		border: 1px solid var(--color-edge);
 		border-radius: var(--radius-lg);
 		background: var(--color-sheet);
 		transition: border-color 0.18s;
 	}
 
 	.bar:hover {
-		border-color: color-mix(in srgb, var(--color-ink) 35%, transparent);
+		border-color: color-mix(in srgb, var(--color-ink) 75%, transparent);
 	}
 
 	.bar:focus-within {

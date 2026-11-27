@@ -39,7 +39,9 @@
 </script>
 
 <div class={['checkbox', vertical && 'upright', className]}>
-	<span class="box">
+	<!-- A label of its own around the box, with no words, so the larger touch
+	     target below toggles it: an input draws no ::after in every browser. -->
+	<label class="box" for={id}>
 		<input
 			{...rest}
 			{id}
@@ -51,7 +53,7 @@
 			aria-invalid={error ? true : undefined}
 		/>
 		<Icon name="done" size={16} />
-	</span>
+	</label>
 	<span class="words">
 		<label for={id}><Text of={label} /></label>
 		{#if hint}<span id="{id}-hint" class="hint"><Text of={hint} /></span>{/if}
@@ -80,7 +82,7 @@
 		position: absolute;
 		inset: 0;
 		margin: 0;
-		border: 1.5px solid color-mix(in srgb, var(--color-ink) 45%, transparent);
+		border: 1.5px solid var(--color-edge);
 		border-radius: 0.375rem;
 		background: var(--color-sheet);
 		appearance: none;
@@ -91,13 +93,14 @@
 	}
 
 	/* A touch target as large as a finger, without moving anything. */
-	input::after {
+	.box::after {
 		content: '';
 		position: absolute;
 		inset: -0.6875rem;
+		cursor: pointer;
 	}
 
-	input:hover {
+	.box:hover input:not(:disabled) {
 		border-color: var(--color-acc);
 	}
 
@@ -139,7 +142,7 @@
 		min-width: 0;
 	}
 
-	label {
+	.words label {
 		cursor: pointer;
 		font-size: 1rem;
 		line-height: 1.45;

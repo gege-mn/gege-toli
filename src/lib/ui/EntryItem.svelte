@@ -170,8 +170,10 @@
 		background: transparent;
 	}
 
-	.rejected .main {
-		opacity: 0.62;
+	/* Dimmed with a solid colour, not opacity, so it still reads at 4.5:1. */
+	.rejected .script,
+	.rejected .cyrillic {
+		color: var(--color-dim);
 	}
 
 	.rejected .cyrillic {

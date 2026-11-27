@@ -7,9 +7,11 @@
 	// its name a column beside fields that lie flat, as typed text does.
 	import { NAME_PARTS, type NamePart } from '#lib/contributors.ts';
 	import { m } from '#lib/paraglide/messages.js';
-	import { isVertical, SPOKEN } from '#lib/shell/locale.ts';
+	import { isVertical } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
-	import { formatNumber } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayNumbered } from '#lib/ui/format.ts';
+	import Gloss from '#lib/ui/Gloss.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import ScriptInput from '#lib/ui/ScriptInput.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -31,9 +33,11 @@
 		display: 'named' | 'numbered';
 		/** The contributor's number, for the preview of a person shown by it. */
 		number: number;
+		/** The level of each part's heading and the preview's, one under the heading the fields are under. */
+		level?: 2 | 3;
 	};
 
-	let { values, errors = [], display, number }: Props = $props();
+	let { values, errors = [], display, number, level = 3 }: Props = $props();
 
 	const id = $props.id();
 	const vertical = isVertical();
@@ -61,10 +65,10 @@
 {#snippet part(name: NamePart)}
 	{@const bichigError = error(`bichig.${name}`)}
 	<div class={['part', vertical && 'upright']} role="group" aria-labelledby="{id}-{name}">
-		<p id="{id}-{name}" class="part-name">
+		<svelte:element this={`h${level}`} id="{id}-{name}" class="part-name">
 			<Text of={PART_LABEL[name]} />
 			{#if name === 'middle'}<Text of={m.optional} class="optional" />{/if}
-		</p>
+		</svelte:element>
 		{#if name === 'father'}
 			<p class="part-hint"><Text of={m.account_fatherOrFamily} /></p>
 		{/if}
@@ -77,6 +81,7 @@
 					cyrillic={fields[`cyrillic.${name}`]}
 					{labels}
 					{lintLocale}
+					level={level === 2 ? 3 : 4}
 				/>
 				{#if bichigError}
 					<p class="error" role="alert">
@@ -114,11 +119,14 @@
 		{/if}
 	{/each}
 
-	<section class="preview" aria-labelledby="{id}-preview" aria-live="polite">
-		<h3 id="{id}-preview"><Text of={m.account_preview} /></h3>
+	<!-- Not a live region: it would be read out again at every key typed. -->
+	<section class="preview" aria-labelledby="{id}-preview">
+		<svelte:element this={`h${level}`} id="{id}-preview" class="preview-title">
+			<Text of={m.account_preview} />
+		</svelte:element>
 		{#if display === 'numbered'}
 			<p class="number">
-				<span class="upright-number">№ {formatNumber(number)}</span>
+				<span class="upright-number"><Figure of={sayNumbered(number)} /></span>
 			</p>
 		{:else if shownBichig === ''}
 			<p class="empty"><Text of={m.account_previewEmpty} /></p>
@@ -132,9 +140,7 @@
 		{/if}
 		{#if vertical}
 			<!-- The decision is the person's own: their name, read as most read it. -->
-			<p class="gloss" lang="mn-Cyrl" aria-hidden="true">
-				{m.account_preview({}, { locale: SPOKEN })}
-			</p>
+			<Gloss of={m.account_preview} />
 		{/if}
 	</section>
 </div>
@@ -228,7 +234,7 @@
 		background: var(--color-wash);
 	}
 
-	.preview h3 {
+	.preview-title {
 		margin: 0;
 		color: var(--color-dim);
 		font-size: 0.875rem;
@@ -307,7 +313,7 @@
 		max-height: 100%;
 	}
 
-	.v .preview h3 {
+	.v .preview-title {
 		font-size: 1.0625rem;
 		font-weight: 400;
 	}
@@ -318,14 +324,6 @@
 
 	.v .across {
 		max-height: 100%;
-		writing-mode: vertical-lr;
-		white-space: nowrap;
-	}
-
-	.gloss {
-		max-height: 100%;
-		color: var(--color-dim);
-		font-size: 0.8125rem;
 		writing-mode: vertical-lr;
 		white-space: nowrap;
 	}

@@ -57,22 +57,28 @@
 /* The company's colours, the ones its other sites use, so they read as one
    family. Day here; night follows the system's dark setting, below. `static`
    because components use these from their own style blocks, which Tailwind
-   cannot see. Every text colour is 4.5:1 or better on what it sits on. */
+   cannot see. Day and night, every text colour (ink, dim, acc and the four
+   tones) is 4.5:1 or better on paper, sheet, wash over either, and a soft
+   badge of its own tone; text on a fill (on-acc, on-bar) is 4.5:1 on it; and
+   a field's edge and the focus ring are 3:1 on paper and sheet.
+   src/lib/ui/contrast.test.ts computes every pair from this file. */
 @theme static {
 	--color-paper: #f5f2ea;
 	--color-ink: #14110d;
 	--color-acc: #6d28d9;
-	--color-dim: #736d60;
+	--color-dim: #6a6355;
 	/* A raised surface: cards, menus, dialogs. */
 	--color-sheet: #fbf9f4;
 
 	/* The only separator in the system. There are no soft shadows on the page. */
 	--color-hairline: #14110d24;
 	--color-wash: #14110d0f;
+	/* The edge of a field or a checkbox, which has to be seen to be found. */
+	--color-edge: #14110d80;
 
 	--color-info: #1f5a9e;
 	--color-ok: #1d6b38;
-	--color-warn: #8f5d00;
+	--color-warn: #845600;
 	--color-danger: #b3221f;
 
 	/* Surfaces with text on them. By day they are the accent and ink; at night
@@ -84,8 +90,11 @@
 	--color-on-bar: #f5f2ea;
 	--color-scrim: #14110d73;
 
-	--font-mongol: 'Noto Sans Mongolian', sans-serif;
-	--font-sans: 'Commissioner', system-ui, sans-serif;
+	/* Each face lacks what the other has: Noto has no Latin or Cyrillic,
+	   Commissioner no Mongolian digits or script. Each falls back to the
+	   other before any system face, which may have neither (Android). */
+	--font-mongol: 'Noto Sans Mongolian', 'Commissioner', sans-serif;
+	--font-sans: 'Commissioner', 'Noto Sans Mongolian', system-ui, sans-serif;
 	--font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
 	/* The type scale, across the page. Bichig sets its own sizes in columns. */
@@ -141,6 +150,7 @@
 			--color-sheet: #1e1a14;
 			--color-hairline: #e8e1d224;
 			--color-wash: #e8e1d20f;
+			--color-edge: #e8e1d273;
 			--color-info: #7fb0ec;
 			--color-ok: #6cc08a;
 			--color-warn: #dba545;

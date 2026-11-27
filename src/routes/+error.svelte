@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
-	import { delocalize, isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
+	import { delocalize, isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
+	import Gloss from '#lib/ui/Gloss.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
 
@@ -21,9 +22,7 @@
 	<h1><Text of={missing ? m.pageNotFound : m.pageError} /></h1>
 	<p class="hint"><Text of={missing ? m.notFoundHint : m.errorHint} /></p>
 	{#if vertical}
-		<p class="gloss" lang="mn-Cyrl" aria-hidden="true">
-			{(missing ? m.pageNotFound : m.pageError)({}, { locale: SPOKEN })}
-		</p>
+		<Gloss of={missing ? m.pageNotFound : m.pageError} />
 	{/if}
 	<Button label={m.goHome} href={localize('/')} variant="primary" />
 </section>
@@ -72,16 +71,6 @@
 	.v .hint :global(.mongol) {
 		--leading: 1.5;
 		max-height: calc(100dvh - 4rem);
-	}
-
-	.gloss {
-		max-height: 100%;
-		color: var(--color-dim);
-		font-size: 0.8125rem;
-		font-weight: 500;
-		line-height: 1.3;
-		writing-mode: vertical-lr;
-		white-space: nowrap;
 	}
 
 	/* Across: down the page, left-aligned. */

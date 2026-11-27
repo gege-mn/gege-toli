@@ -21,7 +21,8 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
-	import { formatDate, formatNumber } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayDate, sayNumber } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -108,7 +109,7 @@
 		<p class="by">
 			<span class="label"><Text of={m.ed_author} /></span>
 			<Person id={s.actor} people={data.people} />
-			<time datetime={s.createdAt}>{formatDate(s.createdAt)}</time>
+			<time datetime={s.createdAt}><Figure of={sayDate(s.createdAt)} /></time>
 		</p>
 	</header>
 
@@ -149,7 +150,9 @@
 						<dt><Text of={m.ed_decidedBy} /></dt>
 						<dd>
 							<Person id={s.decidedBy} people={data.people} />
-							{#if s.decidedAt}<time datetime={s.decidedAt}>{formatDate(s.decidedAt)}</time>{/if}
+							{#if s.decidedAt}<time datetime={s.decidedAt}>
+									<Figure of={sayDate(s.decidedAt)} />
+								</time>{/if}
 						</dd>
 					</div>
 				{/if}
@@ -319,7 +322,7 @@
 						aria-label="{spoken(pressed ? m.ed_voteTakeBack : b.label)}: {b.n}"
 					>
 						<Text of={b.label} centre />
-						<span class="upright-number">{formatNumber(b.n)}</span>
+						<span class="upright-number"><Figure of={sayNumber(b.n)} /></span>
 					</button>
 				{:else}
 					<span
@@ -327,7 +330,7 @@
 						aria-label="{spoken(b.v === 1 ? m.ed_votesFor : m.ed_votesAgainst)}: {b.n}"
 					>
 						<Text of={b.v === 1 ? m.ed_votesFor : m.ed_votesAgainst} centre />
-						<span class="upright-number">{formatNumber(b.n)}</span>
+						<span class="upright-number"><Figure of={sayNumber(b.n)} /></span>
 					</span>
 				{/if}
 			{/each}
@@ -354,7 +357,7 @@
 					<li class={['comment', c.hidden && 'hidden']}>
 						<p class="meta">
 							<Person id={c.actor} people={data.people} />
-							<time datetime={c.createdAt}>{formatDate(c.createdAt)}</time>
+							<time datetime={c.createdAt}><Figure of={sayDate(c.createdAt)} /></time>
 						</p>
 						{#if c.hidden}
 							<p class="none"><Text of={m.ed_hidden} /></p>
@@ -414,7 +417,7 @@
 						<Text of={eventLabel(e.type)} />
 					</a>
 					<Person id={e.actor} people={data.people} />
-					<time datetime={e.at}>{formatDate(e.at)}</time>
+					<time datetime={e.at}><Figure of={sayDate(e.at)} /></time>
 				</li>
 			{/each}
 		</ol>

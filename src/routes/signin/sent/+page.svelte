@@ -2,8 +2,9 @@
 	// After a link was asked for: where it went, how long it works, and what
 	// to do if it does not come.
 	import { m } from '#lib/paraglide/messages.js';
-	import { isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
+	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
+	import Gloss from '#lib/ui/Gloss.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -26,9 +27,7 @@
 	<span class="mark"><Icon name="mail" size={28} /></span>
 	<h1><Text of={m.account_sentTitle} /></h1>
 	{#if vertical}
-		<p class="gloss" lang="mn-Cyrl" aria-hidden="true">
-			{m.account_sentTitle({}, { locale: SPOKEN })}
-		</p>
+		<Gloss of={m.account_sentTitle} />
 	{/if}
 	<div class="where">
 		<p><Text of={data.email ? m.account_sentLead : m.account_sentLeadAnon} /></p>
@@ -151,14 +150,5 @@
 
 	.v h1 :global(.mongol) {
 		--leading: 1.2;
-	}
-
-	.gloss {
-		max-height: 100%;
-		color: var(--color-dim);
-		font-size: 0.8125rem;
-		line-height: 1.3;
-		writing-mode: vertical-lr;
-		white-space: nowrap;
 	}
 </style>

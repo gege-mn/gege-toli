@@ -4,7 +4,7 @@ import { appendEvents } from '#lib/server/events.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import { pageEvent, RAW_INVISIBLE, thrown } from '#lib/server/test/page.ts';
 import { clear, seedReal } from '#lib/server/test/real.ts';
-import { renderIn } from '#lib/testing/render.ts';
+import { renderIn, skippedHeading } from '#lib/testing/render.ts';
 import { load } from './+page.server.ts';
 import Page from './+page.svelte';
 
@@ -120,5 +120,22 @@ describe('the history of an entry', () => {
 			expect(body, locale).toContain('&#x180E;');
 		}
 		expect(show('mn-MN', data).body).toContain('Өөрчлөлтийн түүх');
+	});
+
+	it('goes down its headings one level at a time', async () => {
+		await edit();
+		const { data } = await open('3230');
+		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
+			expect(skippedHeading(show(locale, data).body), locale).toBeNull();
+		}
+	});
+
+	it('reads each number in Cyrillic on the bichig site', async () => {
+		await edit();
+		const { data } = await open('3230');
+		const { body } = show('mn-Mong', data);
+		expect(body).toMatch(
+			/aria-hidden="true">№ [᠐-᠙]+<\/span><span class="vh" lang="mn-Cyrl">№ \d+<\/span>/u
+		);
 	});
 });

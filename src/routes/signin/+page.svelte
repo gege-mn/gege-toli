@@ -4,9 +4,11 @@
 	// account; a first sign-in makes one.
 	import { enhance } from '$app/forms';
 	import { m } from '#lib/paraglide/messages.js';
-	import { getLocale, isVertical, SPOKEN } from '#lib/shell/locale.ts';
+	import { getLocale, isVertical } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
+	import Gloss from '#lib/ui/Gloss.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
+	import { focusProblem } from '#lib/ui/submit.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
@@ -40,9 +42,7 @@
 		<h1><Text of={m.signIn} /></h1>
 		<p class="lead"><Text of={m.account_signInLead} /></p>
 		{#if vertical}
-			<p class="gloss" lang="mn-Cyrl" aria-hidden="true">
-				{m.account_signInLead({}, { locale: SPOKEN })}
-			</p>
+			<Gloss of={m.account_signInLead} />
 		{/if}
 	</header>
 
@@ -55,12 +55,13 @@
 	<form
 		method="POST"
 		class="form"
-		use:enhance={() => {
+		use:enhance={({ formElement }) => {
 			sending = true;
 			return async ({ result, update }) => {
 				sending = false;
 				if (result.type !== 'redirect') turnstile?.reset();
 				await update({ reset: false });
+				if (result.type === 'failure') await focusProblem(formElement);
 			};
 		}}
 	>
@@ -181,14 +182,5 @@
 	.v .form {
 		align-items: flex-start;
 		height: 100%;
-	}
-
-	.gloss {
-		max-height: 100%;
-		color: var(--color-dim);
-		font-size: 0.8125rem;
-		line-height: 1.3;
-		writing-mode: vertical-lr;
-		white-space: nowrap;
 	}
 </style>

@@ -29,6 +29,8 @@
 		cyrillic?: string;
 		error?: Label;
 		optional?: boolean;
+		/** The level of ScriptInput's headings: under the page's h1 by default. */
+		level?: 2 | 3 | 4;
 	};
 
 	let {
@@ -42,7 +44,8 @@
 		draft = false,
 		cyrillic = '',
 		error,
-		optional = false
+		optional = false,
+		level = 2
 	}: Props = $props();
 
 	let js = $state(false);
@@ -64,6 +67,7 @@
 			{draft}
 			{cyrillic}
 			{labels}
+			{level}
 			lintLocale={getLocale() === 'en' ? 'en' : 'mn'}
 		/>
 		{#if error}<p class="error" role="alert">{spoken(error)}</p>{/if}

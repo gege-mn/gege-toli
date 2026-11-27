@@ -2,7 +2,8 @@
 	// People, found by number or by name in any script, filtered by role and
 	// by block, newest first. The form is a plain GET, so every search has its
 	// own address.
-	import { formatDate } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayDate } from '#lib/ui/format.ts';
 	import { ROLE } from '#lib/admin/labels.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import RoleBadge from '#lib/admin/RoleBadge.svelte';
@@ -96,7 +97,7 @@
 						</span>
 						<span class="joined">
 							<Text of={m.admin_joined} />
-							<span class="upright-number">{formatDate(p.createdAt)}</span>
+							<span class="upright-number"><Figure of={sayDate(p.createdAt)} /></span>
 						</span>
 					</li>
 				{/each}

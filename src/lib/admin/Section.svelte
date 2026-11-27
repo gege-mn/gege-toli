@@ -7,7 +7,8 @@
 	import Card from '#lib/ui/Card.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import type { Label } from '#lib/ui/words.ts';
-	import { formatNumber } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayNumber } from '#lib/ui/format.ts';
 
 	type Props = {
 		id: string;
@@ -28,7 +29,9 @@
 	<div class={['head', vertical && 'v']}>
 		<h2 id="{id}-title" class={[vertical && 'v']}>
 			<Text of={title} />
-			{#if count !== undefined}<span class="count upright-number">{formatNumber(count)}</span>{/if}
+			{#if count !== undefined}<span class="count upright-number">
+					<Figure of={sayNumber(count)} />
+				</span>{/if}
 		</h2>
 		{#if hint}<p class="hint"><Text of={hint} /></p>{/if}
 	</div>

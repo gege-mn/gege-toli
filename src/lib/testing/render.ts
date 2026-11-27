@@ -63,3 +63,16 @@ export function strayInvisibles(html: string): string[] {
 	];
 	return found.map((m) => `U+${m[0].codePointAt(0)?.toString(16).toUpperCase()} at ${m.index}`);
 }
+
+/** The levels of the headings in rendered HTML, in order: `[1, 2, 2, 3]`. */
+export const headingLevels = (html: string) =>
+	[...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
+
+/** The first heading that skips a level (an h3 straight after an h1), or null when none does. */
+export function skippedHeading(html: string): string | null {
+	const levels = headingLevels(html);
+	for (let i = 1; i < levels.length; i++) {
+		if (levels[i] > levels[i - 1] + 1) return `h${levels[i - 1]} then h${levels[i]}`;
+	}
+	return levels.length > 0 && levels[0] !== 1 ? `starts at h${levels[0]}` : null;
+}

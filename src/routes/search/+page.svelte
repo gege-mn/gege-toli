@@ -170,7 +170,6 @@
 	.wrong {
 		display: inline-flex;
 		color: var(--color-danger);
-		opacity: 0.8;
 	}
 
 	s {
