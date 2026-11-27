@@ -1,0 +1,130 @@
+import { readFileSync } from 'node:fs';
+import { lint } from '@gege-mn/gege-linter';
+import { describe, expect, it } from 'vitest';
+import { m } from '#lib/paraglide/messages.js';
+import { baseLocale, locales, type Locale } from './locale.ts';
+import { bichigMessages, phrase, roman, type TextKey } from './text.ts';
+
+type Messages = Record<string, string>;
+
+const read = (locale: Locale): Messages => {
+	const messages = JSON.parse(readFileSync(`messages/${locale}.json`, 'utf8')) as Messages;
+	delete messages.$schema;
+	return messages;
+};
+
+const bichig = read(baseLocale);
+const keys = Object.keys(roman) as TextKey[];
+const across = locales.filter((locale) => locale !== baseLocale);
+
+const SCRIPT = /[\u1800-\u18AF]/;
+/** Characters no file may hold as themselves: they are written as `\uXXXX`. */
+const INVISIBLE = /[\u180A-\u180F\u200B-\u200F\u202F\u2060-\u206F\uFEFF]/;
+
+/** What search engines read: Cyrillic and Latin in every language, written by hand. */
+const isSeo = (key: string) => key.startsWith('seo');
+
+/** Said only in the offered language, over the bichig site, never in bichig. */
+const HORIZONTAL_ONLY = ['offerText', 'offerSwitch', 'offerDismiss'];
+
+/** The words a message is given; every other message is given none. */
+const PARAMS: Record<string, string[]> = { pageNumber: ['page'] };
+const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]);
+
+describe('the bichig messages (mn-Mong)', () => {
+	it('are what text.ts writes, code point for code point', () => {
+		for (const [key, value] of Object.entries(bichigMessages)) {
+			expect(bichig[key], `${key}: run \`pnpm run messages\``).toBe(value);
+		}
+		const extra = Object.keys(bichig).filter((key) => !(key in bichigMessages));
+		expect(extra.filter((key) => !isSeo(key))).toEqual([]);
+	});
+
+	it('come out of Paraglide as they went in', () => {
+		const say = m as unknown as Record<string, (inputs?: object, options?: object) => string>;
+		const itself = (key: string) =>
+			Object.fromEntries((PARAMS[key] ?? []).map((name) => [name, `{${name}}`]));
+		for (const key of keys) {
+			expect(say[key](itself(key), { locale: baseLocale }), key).toBe(bichigMessages[key]);
+		}
+		expect(m.pageNumber({ page: 12 }, { locale: baseLocale })).toBe(`${phrase('qaγudasu')} 12`);
+	});
+
+	it('are written with no invisible character as itself, in text.ts or the JSON', () => {
+		for (const file of ['messages/mn-Mong.json', 'src/lib/shell/text.ts']) {
+			expect(readFileSync(file, 'utf8'), file).not.toMatch(INVISIBLE);
+		}
+		// The JSON keeps them, as escapes: MVS here.
+		expect(readFileSync('messages/mn-Mong.json', 'utf8')).toContain('\\u180E');
+	});
+
+	it('are written in the script, and the SEO ones in Cyrillic', () => {
+		for (const key of keys) expect(SCRIPT.test(bichig[key]), key).toBe(true);
+		for (const key of Object.keys(bichig).filter(isSeo)) {
+			expect(SCRIPT.test(bichig[key]), key).toBe(false);
+			expect(bichig[key], key).toMatch(/[А-Яа-яӨөҮү]/);
+		}
+	});
+
+	it('pass the linter with no findings', () => {
+		for (const key of keys) expect(lint(bichigMessages[key]), key).toEqual([]);
+	});
+
+	it('use MVS as the connector, never NNBSP', () => {
+		expect(bichigMessages.siteDescription).toContain('\u180E');
+		for (const value of Object.values(bichig)) expect(value).not.toContain('\u202F');
+	});
+
+	it('end whole sentences with the Mongolian full stop, and turn digits into its digits', () => {
+		expect(bichigMessages.notFoundHint.endsWith('\u1803')).toBe(true);
+		expect(phrase('ner-e,').endsWith('\u1802')).toBe(true);
+		expect(phrase('12')).toBe('\u1811\u1812');
+		expect(phrase('{page} CC')).toBe('{page} CC');
+	});
+
+	it('spell the site name as gege toli', () => {
+		expect([...bichigMessages.siteName].map((c) => c.codePointAt(0))).toEqual([
+			0x182d, 0x1821, 0x182d, 0x1821, 0x20, 0x1832, 0x1823, 0x182f, 0x1822
+		]);
+	});
+});
+
+describe.each(across)('the %s messages', (locale) => {
+	const messages = read(locale);
+
+	it('say everything the bichig site says, and the offer', () => {
+		expect(Object.keys(messages).sort()).toEqual(
+			[...Object.keys(bichig), ...HORIZONTAL_ONLY].sort()
+		);
+	});
+
+	it('hold no Mongolian script and no invisible character', () => {
+		for (const [key, value] of Object.entries(messages)) {
+			expect(SCRIPT.test(value), key).toBe(false);
+			expect(value, key).not.toMatch(INVISIBLE);
+			expect(value.trim(), key).not.toBe('');
+		}
+	});
+
+	it('use only the words each message is given', () => {
+		for (const [key, value] of Object.entries(messages)) {
+			expect(placeholders(value).sort(), key).toEqual([...(PARAMS[key] ?? [])].sort());
+		}
+	});
+});
+
+describe('the Cyrillic messages', () => {
+	it('write ө and ү, never their Latin or Russian look-alikes', () => {
+		for (const [key, value] of Object.entries(read('mn-MN'))) {
+			expect(value, key).not.toMatch(/[ӧӱÖöÜü]/);
+		}
+	});
+});
+
+describe('the base messages', () => {
+	it('use only the words each message is given', () => {
+		for (const [key, value] of Object.entries(bichig)) {
+			expect(placeholders(value).sort(), key).toEqual([...(PARAMS[key] ?? [])].sort());
+		}
+	});
+});

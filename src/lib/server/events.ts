@@ -237,6 +237,31 @@ export const eventsBySuggestion = (
 export const eventsBySubject = (db: D1Database, subject: number, options: PageOptions = {}) =>
 	paged(db, 'subject = ? AND ', [subject], options);
 
+/** What changes an entry, as `/changes` and its feed list them; imports are the seed, not changes. */
+export const WORD_CHANGES = ['word.create', 'word.edit', 'word.split'] as const;
+
+/**
+ * The latest changes to entries, newest first. One indexed read per type, so that a log of
+ * imports with few changes after them is not scanned to find them.
+ */
+export async function recentWordChanges(
+	db: D1Database,
+	options: PageOptions = {}
+): Promise<Page<StoredEvent>> {
+	const limit = Math.max(1, Math.min(options.limit ?? 50, 1000));
+	const before = options.before ?? Number.MAX_SAFE_INTEGER;
+	const results = await db.batch<EventRow>(
+		WORD_CHANGES.map((type) =>
+			db
+				.prepare(`${SELECT} WHERE type = ? AND id < ? ORDER BY id DESC LIMIT ?`)
+				.bind(type, before, limit + 1)
+		)
+	);
+	const rows = results.flatMap((r) => r.results).sort((a, b) => b.id - a.id);
+	const items = rows.slice(0, limit).map(fromRow);
+	return { items, next: rows.length > limit ? (items.at(-1)?.id ?? null) : null };
+}
+
 /** Every event of a word, newest first. */
 export const allEventsOfWord = async (db: D1Database, wordId: number) =>
 	(await all<EventRow>(db, `${SELECT} WHERE word_id = ? ORDER BY id DESC`, wordId)).map(fromRow);

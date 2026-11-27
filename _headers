@@ -1,0 +1,6 @@
+# Cloudflare applies these to static asset responses, not to rendered pages.
+# The adapter adds the immutable rule for /_app/immutable/* by itself.
+
+# Pinned faces, never changed under the same name (static/fonts/README.md).
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

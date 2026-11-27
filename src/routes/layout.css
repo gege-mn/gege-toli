@@ -1,0 +1,251 @@
+@import 'tailwindcss';
+
+/* The face of the interface across the page: Commissioner (OFL), variable,
+   self-hosted in four subsets (static/fonts/README.md); the browser fetches
+   only those a page uses. Ө and Ү are in cyrillic-ext, ₮ in latin-ext. */
+@font-face {
+	font-family: 'Commissioner';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/commissioner-latin-5.3.0.woff2') format('woff2');
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+		U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: 'Commissioner';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/commissioner-latin-ext-5.3.0.woff2') format('woff2');
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F,
+		U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: 'Commissioner';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/commissioner-cyrillic-5.3.0.woff2') format('woff2');
+	unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+	font-family: 'Commissioner';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('/fonts/commissioner-cyrillic-ext-5.3.0.woff2') format('woff2');
+	unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
+/* Mongolian script: Noto Sans Mongolian 3.103, self-hosted and pinned, since
+   system copies are older and shape differently. `block`, not `swap`: the
+   words are what every page is about, and a first paint in another face is
+   worse than a short wait for a preloaded file. */
+@font-face {
+	font-family: 'Noto Sans Mongolian';
+	src: url('/fonts/noto-sans-mongolian-3.103.woff2') format('woff2');
+	font-weight: 400;
+	font-display: block;
+}
+
+/* The company's colours, the ones its other sites use, so they read as one
+   family. Day here; night follows the system's dark setting, below. `static`
+   because components use these from their own style blocks, which Tailwind
+   cannot see. Every text colour is 4.5:1 or better on what it sits on. */
+@theme static {
+	--color-paper: #f5f2ea;
+	--color-ink: #14110d;
+	--color-acc: #6d28d9;
+	--color-dim: #736d60;
+	/* A raised surface: cards, menus, dialogs. */
+	--color-sheet: #fbf9f4;
+
+	/* The only separator in the system. There are no soft shadows on the page. */
+	--color-hairline: #14110d24;
+	--color-wash: #14110d0f;
+
+	--color-info: #1f5a9e;
+	--color-ok: #1d6b38;
+	--color-warn: #8f5d00;
+	--color-danger: #b3221f;
+
+	/* Surfaces with text on them. By day they are the accent and ink; at night
+	   a filled purple is deeper than purple text, and a bar stays dark rather
+	   than turning light with the ink. */
+	--color-acc-fill: #6d28d9;
+	--color-on-acc: #f5f2ea;
+	--color-bar: #14110d;
+	--color-on-bar: #f5f2ea;
+	--color-scrim: #14110d73;
+
+	--font-mongol: 'Noto Sans Mongolian', sans-serif;
+	--font-sans: 'Commissioner', system-ui, sans-serif;
+	--font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+	/* The type scale, across the page. Bichig sets its own sizes in columns. */
+	--text-xs: 0.75rem;
+	--text-xs--line-height: 1.4;
+	--text-sm: 0.875rem;
+	--text-sm--line-height: 1.45;
+	--text-base: 1rem;
+	--text-base--line-height: 1.55;
+	--text-lg: 1.125rem;
+	--text-lg--line-height: 1.5;
+	--text-xl: 1.375rem;
+	--text-xl--line-height: 1.35;
+	--text-2xl: clamp(1.625rem, 3vw, 2rem);
+	--text-2xl--line-height: 1.2;
+	--text-display: clamp(2rem, 5vw, 3.5rem);
+	--text-display--line-height: 1.1;
+
+	--radius-sm: 0.625rem;
+	--radius-md: 0.875rem;
+	--radius-lg: 1.25rem;
+	--radius-xl: 1.75rem;
+
+	--ease-reveal: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@layer base {
+	:root {
+		color-scheme: light dark;
+
+		/* Space around a page and between its parts. */
+		--space: clamp(1rem, 3vw, 2rem);
+		/* The bar at the head of the horizontal site. */
+		--bar: calc(4rem + env(safe-area-inset-top, 0px));
+		/* The column down the left edge of the vertical site; none across. */
+		--rail: 0px;
+		/* The widest a horizontal page's text runs. */
+		--page: 72rem;
+		/* Noto Sans Mongolian 3.103 hangs its spine 0.181em left of the middle
+		   of a column (`@gege-mn/vertical-ui`). Seeded for the first paint;
+		   applySpine() in +layout.svelte measures it once the face loads. */
+		--vui-spine: -0.181em;
+		--vui-font-mongolian: var(--font-mongol);
+	}
+
+	/* Night: warm near-black, not black; warm off-white text, not white. */
+	@media (prefers-color-scheme: dark) {
+		:root {
+			--color-paper: #17140f;
+			--color-ink: #e8e1d2;
+			--color-acc: #a78bfa;
+			--color-dim: #9a9384;
+			--color-sheet: #1e1a14;
+			--color-hairline: #e8e1d224;
+			--color-wash: #e8e1d20f;
+			--color-info: #7fb0ec;
+			--color-ok: #6cc08a;
+			--color-warn: #dba545;
+			--color-danger: #f0766c;
+			--color-acc-fill: #5b2bc4;
+			--color-on-acc: #f1ecfb;
+			--color-bar: #2a251d;
+			--color-on-bar: #e8e1d2;
+			--color-scrim: #000000a6;
+		}
+	}
+
+	html[data-mode='vertical'] {
+		--rail: calc(4.5rem + env(safe-area-inset-left, 0px));
+	}
+
+	@media (width < 40rem) {
+		:root {
+			--bar: calc(3.5rem + env(safe-area-inset-top, 0px));
+		}
+
+		html[data-mode='vertical'] {
+			--rail: calc(3.75rem + env(safe-area-inset-left, 0px));
+		}
+	}
+
+	/* The vertical site: the canvas scrolls, not the document. The horizontal
+	   one is an ordinary page that scrolls down. */
+	html[data-mode='vertical'],
+	html[data-mode='vertical'] body {
+		height: 100%;
+		overflow: hidden;
+		overscroll-behavior: none;
+	}
+
+	html {
+		background: var(--color-paper);
+		color: var(--color-ink);
+		-webkit-text-size-adjust: 100%;
+	}
+
+	body {
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+	}
+
+	::selection {
+		background: color-mix(in srgb, var(--color-acc) 25%, transparent);
+	}
+
+	/* One focus treatment for the whole site. */
+	:focus-visible {
+		outline: 2px solid var(--color-acc);
+		outline-offset: 3px;
+		border-radius: 0.5rem;
+	}
+
+	/* Bichig has no bold: a synthesized one smears the joins. */
+	:lang(mn-Mong) {
+		font-weight: 400;
+		font-synthesis: none;
+	}
+}
+
+/* Vertical Mongolian script: words run top to bottom, columns advance left to
+   right. Every piece of bichig carries this. Display sizes keep the tight
+   leading; running text sets `--leading` to open the columns up. */
+@utility mongol {
+	writing-mode: vertical-lr;
+	text-orientation: mixed;
+	font-family: var(--font-mongol);
+	font-weight: 400;
+	font-synthesis: none;
+	line-height: var(--leading, 1.05);
+}
+
+/* Read by screen readers, not shown: the Cyrillic twin of bichig. */
+@utility vh {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* A number that stands upright in a column, read across as it is written. */
+@utility upright-number {
+	display: inline-block;
+	writing-mode: horizontal-tb;
+	font-family: var(--font-sans);
+	font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

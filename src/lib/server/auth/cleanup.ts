@@ -1,6 +1,33 @@
-// A stand-in: the accounts work replaces it with the deletion of expired sessions, sign-in
-// tokens, passkey challenges and rate-limit windows. The nightly cron calls it before the export.
-export async function cleanup(env: Env): Promise<void> {
-	void env;
-	await Promise.resolve();
+import { IP_PREFIX } from './limits.ts';
+
+export interface Cleaned {
+	loginTokens: number;
+	sessions: number;
+	challenges: number;
+	limits: number;
+}
+
+/**
+ * The nightly cleanup: expired sign-in links (and the addresses in them),
+ * sessions, passkey challenges and rate-limit windows. Every IP-keyed row
+ * goes, ended or not, so no IP is kept longer than a day even if nobody signs
+ * in to clear it sooner; the cost is that those windows start over at night.
+ */
+export async function cleanup(env: { DB: D1Database }, now = new Date()): Promise<Cleaned> {
+	const db = env.DB;
+	const at = now.toISOString();
+	const [loginTokens, sessions, challenges, limits] = await db.batch([
+		db.prepare('DELETE FROM login_tokens WHERE expires_at <= ?').bind(at),
+		db.prepare('DELETE FROM sessions WHERE expires_at <= ?').bind(at),
+		db.prepare('DELETE FROM challenges WHERE expires_at <= ?').bind(at),
+		db
+			.prepare('DELETE FROM limits WHERE expires_at <= ? OR (key >= ? AND key < ?)')
+			.bind(at, IP_PREFIX, IP_PREFIX.slice(0, -1) + ';')
+	]);
+	return {
+		loginTokens: loginTokens.meta.changes,
+		sessions: sessions.meta.changes,
+		challenges: challenges.meta.changes,
+		limits: limits.meta.changes
+	};
 }

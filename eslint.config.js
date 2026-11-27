@@ -22,7 +22,11 @@ export default defineConfig(
 			globals: { ...globals.browser, ...globals.node }
 		},
 		rules: {
-			'no-undef': 'off'
+			'no-undef': 'off',
+			// Links are built by `localize()` (src/lib/shell/locale.ts), which puts
+			// the language in front of a route's address; the site has no base path,
+			// and `resolve()` would only accept routes that already exist.
+			'svelte/no-navigation-without-resolve': ['error', { ignoreLinks: true }]
 		}
 	},
 	{
