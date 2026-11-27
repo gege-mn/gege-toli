@@ -14,6 +14,8 @@
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayNumbered } from '#lib/ui/format.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -98,7 +100,7 @@
 								<a class="dup" href={localize(`/w/${d.id}`)}>
 									<Bichig text={d.bichig} twin={d.cyrillic[0]} size="lg" />
 									<span class="words" lang="mn-Cyrl">{d.cyrillic.join(', ')}</span>
-									<span class="upright-number number">№ {d.id}</span>
+									<span class="upright-number number"><Figure of={sayNumbered(d.id)} /></span>
 								</a>
 								<span class="tags">
 									<StatusBadge status={d.status} />

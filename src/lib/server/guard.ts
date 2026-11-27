@@ -14,17 +14,9 @@
 
 import { error, redirect, type RequestEvent } from '@sveltejs/kit';
 import { localeOfPath, localize } from '#lib/shell/locale.ts';
-import type { SessionUser } from '#lib/session.ts';
+import { atLeast, type SessionUser } from '#lib/session.ts';
 import { safeNext } from './auth/next.ts';
-import {
-	atLeast,
-	can,
-	isWrite,
-	minRole,
-	needsPasskey,
-	type Action,
-	type Contexts
-} from './policy.ts';
+import { can, isWrite, minRole, needsPasskey, type Action, type Contexts } from './policy.ts';
 
 export { safeNext };
 

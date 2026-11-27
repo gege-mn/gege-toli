@@ -4,7 +4,8 @@
 	// exactly what would happen, and only its own signed plan can be run, with
 	// a reason. A plan that moved since it was shown is refused and shown again.
 	import Confirm from '#lib/admin/Confirm.svelte';
-	import { clock, formatDate, formatNumber, termLabel } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { clock, formatDate, sayFigures, sayNumbered, termLabel } from '#lib/ui/format.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import Refusal from '#lib/admin/Refusal.svelte';
 	import Section from '#lib/admin/Section.svelte';
@@ -28,6 +29,8 @@
 	let { data, form }: PageProps = $props();
 
 	const vertical = isVertical();
+	const span = (from: string, to: string) =>
+		sayFigures((l) => `${formatDate(from, l)} ${clock(from)} – ${formatDate(to, l)} ${clock(to)}`);
 	const fresh = $derived(data.viewer.passkeyFresh && data.viewer.ready);
 	const plan = $derived(data.plan);
 	const view = $derived(plan?.view);
@@ -48,14 +51,14 @@
 		<Bichig text={e.bichig} twin={e.cyrillic.join(', ')} size="md" />
 		<span class="roman" lang="mn-Latn">{e.roman}</span>
 		{#if !vertical}<span class="cyrillic" lang="mn-Cyrl">{e.cyrillic.join(', ')}</span>{/if}
-		<span class="number upright-number">№ {formatNumber(e.id)}</span>
+		<span class="number upright-number"><Figure of={sayNumbered(e.id)} /></span>
 	</a>
 {/snippet}
 
 {#snippet events(ids: number[])}
 	<span class="events">
 		{#each ids as id (id)}
-			<a class="upright-number" href={localize(`/log/${id}`)}>#{formatNumber(id)}</a>
+			<a class="upright-number" href={localize(`/log/${id}`)}><Figure of={sayNumbered(id)} /></a>
 		{/each}
 	</span>
 {/snippet}
@@ -73,9 +76,7 @@
 			<p class="line">
 				<PersonName id={done.of} name={data.names[done.of]} />
 				<span class="upright-number">
-					{formatDate(done.from)}
-					{clock(done.from)} – {formatDate(done.to)}
-					{clock(done.to)}
+					<Figure of={span(done.from, done.to)} />
 				</span>
 			</p>
 			<Button label={m.admin_rollbackEvent} href={localize(`/log/${done.event}`)} icon="changes" />
@@ -89,9 +90,11 @@
 				<ul class="links">
 					{#each done.entries as e (e.id)}
 						<li>
-							<a href={localize(`/w/${e.id}`)} class="upright-number">№ {formatNumber(e.id)}</a>
+							<a href={localize(`/w/${e.id}`)} class="upright-number">
+								<Figure of={sayNumbered(e.id)} />
+							</a>
 							<a href={localize(`/log/${e.event}`)} class="upright-number dim">
-								#{formatNumber(e.event)}
+								<Figure of={sayNumbered(e.event)} />
 							</a>
 						</li>
 					{/each}
@@ -101,7 +104,9 @@
 				<ul class="links">
 					{#each done.suggestions as s (s)}
 						<li>
-							<a href={localize(`/suggestions/${s}`)} class="upright-number">#{formatNumber(s)}</a>
+							<a href={localize(`/suggestions/${s}`)} class="upright-number">
+								<Figure of={sayNumbered(s)} />
+							</a>
 						</li>
 					{/each}
 				</ul>
@@ -151,9 +156,7 @@
 				<p class="line">
 					{#if data.subject}<PersonName id={data.subject.id} name={data.subject.name} />{/if}
 					<span class="upright-number">
-						{formatDate(plan.from)}
-						{clock(plan.from)} – {formatDate(plan.to)}
-						{clock(plan.to)}
+						<Figure of={span(plan.from, plan.to)} />
 					</span>
 				</p>
 				<div class="stats">
@@ -264,7 +267,7 @@
 						{#each view.suggestions as s (s)}
 							<li>
 								<a href={localize(`/suggestions/${s}`)} class="upright-number">
-									#{formatNumber(s)}
+									<Figure of={sayNumbered(s)} />
 								</a>
 							</li>
 						{/each}
@@ -456,6 +459,13 @@
 		flex-direction: column;
 		flex-wrap: nowrap;
 		max-height: 100%;
+	}
+
+	/* A long run of events goes on in the next column, not off the foot. */
+	.v .events {
+		flex-wrap: wrap;
+		align-content: flex-start;
+		max-height: calc(100dvh - 8rem);
 	}
 
 	.v .roman {

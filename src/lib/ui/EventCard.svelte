@@ -11,7 +11,8 @@
 	import EntryCard from './EntryCard.svelte';
 	import { EVENT_ICON, EVENT_LABEL, FIELD_LABEL } from './events.ts';
 	import FieldChanges from './FieldChanges.svelte';
-	import { numeral, roleLabel, termLabel } from './format.ts';
+	import Figure from './Figure.svelte';
+	import { roleLabel, sayNumbered, termLabel } from './format.ts';
 	import Hash from './Hash.svelte';
 	import Icon from './Icon.svelte';
 	import PersonName from './PersonName.svelte';
@@ -27,10 +28,20 @@
 		/** `full` shows every change; `summary` names the entry and the fields. */
 		detail?: 'full' | 'summary';
 		as?: 'li' | 'div';
+		/** The level of its heading: 2 under a page's h1, 3 inside a section. */
+		level?: 2 | 3;
 		class?: string;
 	};
 
-	let { event, people, entries, detail = 'full', as = 'li', class: className }: Props = $props();
+	let {
+		event,
+		people,
+		entries,
+		detail = 'full',
+		as = 'li',
+		level = 2,
+		class: className
+	}: Props = $props();
 
 	const vertical = isVertical();
 	const who = (id: number) => people[id] ?? { id, name: null };
@@ -54,7 +65,9 @@
 		<span class={['icon', event.type.split('.')[0]]}>
 			<Icon name={EVENT_ICON[event.type]} size={18} />
 		</span>
-		<h3 class="what"><Text of={EVENT_LABEL[event.type]} /></h3>
+		<svelte:element this={`h${level}`} class="what">
+			<Text of={EVENT_LABEL[event.type]} />
+		</svelte:element>
 		<p class="meta">
 			<When at={event.at} time />
 			<PersonName person={who(event.actor)} link />
@@ -86,7 +99,7 @@
 			<a href={localize(`/suggestions/${event.suggestionId}`)}>
 				<Text of={m.history_suggestion} />
 				<span class={['number', vertical && 'upright-number']}>
-					№ {numeral(event.suggestionId)}
+					<Figure of={sayNumbered(event.suggestionId)} />
 				</span>
 			</a>
 		</p>
@@ -117,7 +130,9 @@
 	<footer class="foot">
 		<a class="link" href={localize(`/log/${event.id}`)}>
 			<Text of={m.history_event} />
-			<span class={['number', vertical && 'upright-number']}>№ {numeral(event.id)}</span>
+			<span class={['number', vertical && 'upright-number']}>
+				<Figure of={sayNumbered(event.id)} />
+			</span>
 		</a>
 		<Hash hash={event.hash} label={m.history_hash} />
 	</footer>
@@ -125,7 +140,7 @@
 
 <style>
 	p,
-	h3,
+	.what,
 	blockquote {
 		margin: 0;
 	}

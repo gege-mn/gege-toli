@@ -7,13 +7,15 @@
 	import NameFields from '#lib/account/NameFields.svelte';
 	import { nameError } from '#lib/account/name.ts';
 	import { m } from '#lib/paraglide/messages.js';
-	import { isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
+	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
+	import Gloss from '#lib/ui/Gloss.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import { focusProblem } from '#lib/ui/submit.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import type { PageProps } from './$types';
 	import { DISPLAY_OPTIONS } from '../display.ts';
@@ -34,11 +36,12 @@
 <form
 	method="POST"
 	class={['setup', vertical ? 'v' : 'h']}
-	use:enhance={() => {
+	use:enhance={({ formElement }) => {
 		saving = true;
-		return async ({ update }) => {
+		return async ({ result, update }) => {
 			await update({ reset: false });
 			saving = false;
+			if (result.type === 'failure') await focusProblem(formElement);
 		};
 	}}
 >
@@ -46,9 +49,7 @@
 		<h1><Text of={m.account_setupTitle} /></h1>
 		<p class="lead"><Text of={m.account_setupLead} /></p>
 		{#if vertical}
-			<p class="gloss" lang="mn-Cyrl" aria-hidden="true">
-				{m.account_setupTitle({}, { locale: SPOKEN })}
-			</p>
+			<Gloss of={m.account_setupTitle} />
 		{/if}
 	</header>
 
@@ -56,7 +57,13 @@
 		<Notice tone="error" text={whole ?? m.account_errorForm} />
 	{/if}
 
-	<NameFields values={form?.values ?? data.values} {errors} {display} number={data.number} />
+	<NameFields
+		values={form?.values ?? data.values}
+		{errors}
+		{display}
+		number={data.number}
+		level={2}
+	/>
 
 	<RadioGroup
 		label={m.account_display}
@@ -230,14 +237,5 @@
 	.v > :global(.notice),
 	.v > :global(.button) {
 		align-self: flex-start;
-	}
-
-	.gloss {
-		max-height: 100%;
-		color: var(--color-dim);
-		font-size: 0.8125rem;
-		line-height: 1.3;
-		writing-mode: vertical-lr;
-		white-space: nowrap;
 	}
 </style>

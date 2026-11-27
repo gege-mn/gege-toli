@@ -1,6 +1,7 @@
 import { STATUS_TERMS } from '../content/glossary.ts';
 import { fullName, type Contributor } from '../contributors.ts';
 import { m } from '../paraglide/messages.js';
+import { numbered } from '../people.ts';
 import type { Status, Word } from '../words.ts';
 import { all } from './db.ts';
 import { head, recentWordChanges, type StoredEvent } from './events.ts';
@@ -64,7 +65,7 @@ interface UserRow extends Record<string, unknown> {
 
 /** How the feed names a contributor: their Cyrillic (or bichig) and Latin names, or their number. */
 export function authorName(row: UserRow | undefined, id: number): string {
-	if (!row || row.display !== 'named' || !row.name) return `№ ${id}`;
+	if (!row || row.display !== 'named' || !row.name) return numbered(id);
 	const name = JSON.parse(row.name) as NonNullable<Contributor['name']>;
 	const first = fullName(name.cyrillic ?? name.bichig);
 	return name.latin ? `${first} · ${fullName(name.latin)}` : first;
@@ -199,19 +200,11 @@ export async function sitemapPage(
 	].join('\n');
 }
 
-// Pages that are for one person, or endless (every query is a page), in every language.
-const PRIVATE = [
-	'/api/',
-	'/search',
-	'/account',
-	'/signin',
-	'/auth/',
-	'/review',
-	'/admin',
-	'/new',
-	'/w/*/suggest',
-	'/w/*/split'
-];
+// The API and admin hold nothing for a crawler, in any language. Every other
+// private or endless page (search, accounts, sign-in, review, the suggest and
+// split forms) says `noindex` instead: a page blocked here is never fetched,
+// so its `noindex` is never read, and a link to it can still be listed.
+const PRIVATE = ['/api/', '/admin'];
 // Big files for people to download, not pages to index.
 const FILES = ['/data/', '/dl/'];
 

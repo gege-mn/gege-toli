@@ -96,7 +96,9 @@ describe('PersonName, linked', () => {
 		expect(renderIn('en', PersonName, { person: NAMED, link: true }).body).toMatch(
 			/href="\/en\/u\/1"[^>]*>[\s\S]*Batmend Ganbaatar/
 		);
-		expect(renderIn('mn-MN', PersonName, { person: NAMED, link: true }).body).toContain('Батмэнд Ганбаатар');
+		expect(renderIn('mn-MN', PersonName, { person: NAMED, link: true }).body).toContain(
+			'Батмэнд Ганбаатар'
+		);
 		const bichig = renderIn('mn-Mong', PersonName, { person: NAMED, link: true }).body;
 		expect(bichig).toContain('ᠪᠠᠲᠤᠮᠡᠨᠳᠦ');
 		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Батмэнд Ганбаатар</span>');
@@ -107,9 +109,9 @@ describe('PersonName, linked', () => {
 		const en = renderIn('en', PersonName, { person: { id: 42, name: null }, link: true }).body;
 		expect(en).toContain('№ 42');
 		expect(en).toContain('href="/en/u/42"');
-		expect(
-			renderIn('en', PersonName, { person: { id: 42, name: null } }).body
-		).not.toContain('href');
+		expect(renderIn('en', PersonName, { person: { id: 42, name: null } }).body).not.toContain(
+			'href'
+		);
 	});
 });
 

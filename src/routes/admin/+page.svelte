@@ -11,11 +11,12 @@
 	import { THRESHOLD } from '#lib/admin/labels.ts';
 	import type { Eligibility } from '#lib/server/policy.ts';
 	import { m } from '#lib/paraglide/messages.js';
-	import { isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
+	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import { roleLabel } from '#lib/ui/format.ts';
+	import Gloss from '#lib/ui/Gloss.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -36,7 +37,7 @@
 		<h1><Text of={m.admin} /></h1>
 		<p class="lead"><Text of={m.admin_overviewLead} /></p>
 		{#if vertical}
-			<p class="gloss" lang="mn-Cyrl" aria-hidden="true">{m.admin({}, { locale: SPOKEN })}</p>
+			<Gloss of={m.admin} />
 		{/if}
 	</header>
 
@@ -253,16 +254,6 @@
 
 	.v .lead {
 		font-size: 1.125rem;
-	}
-
-	.gloss {
-		max-height: 100%;
-		margin: 0;
-		color: var(--color-dim);
-		font-size: 0.8125rem;
-		font-weight: 500;
-		writing-mode: vertical-lr;
-		white-space: nowrap;
 	}
 
 	.v .stats,

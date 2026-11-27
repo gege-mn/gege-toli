@@ -8,6 +8,8 @@
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayNumbered } from '#lib/ui/format.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import TabLinks from '#lib/ui/TabLinks.svelte';
@@ -74,7 +76,7 @@
 						<Bichig text={e.bichig} twin={e.cyrillic[0]} size="lg" />
 						<span class="cyrillic" lang="mn-Cyrl">{e.cyrillic.join(', ')}</span>
 					</a>
-					<span class="upright-number number">№ {e.id}</span>
+					<span class="upright-number number"><Figure of={sayNumbered(e.id)} /></span>
 					<StatusBadge status={e.status} />
 					{#if data.editor}
 						<Button

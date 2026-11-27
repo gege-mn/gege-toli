@@ -106,10 +106,10 @@ describe('/u/[n]', () => {
 		// The entries reviewed, linked.
 		for (const id of [45279, 45709, 46144]) expect(body).toContain(`href="/en/w/${id}"`);
 		// What was done: two accepts, a role given to 3, an edit.
-		expect(body).toContain('Accepted a suggestion');
+		expect(body).toContain('Suggestion accepted');
 		expect(body).toContain('href="/en/suggestions/1"');
 		expect(body).toContain('href="/en/u/3"');
-		expect(body).toContain('Edited an entry');
+		expect(body).toMatch(/class="what[^"]*">Edited</);
 		expect(head).toContain('<title>Batmend Ganbaatar · Gege Toli</title>');
 		expect(head).toContain('<link rel="canonical" href="https://toli.gege.mn/en/u/1"/>');
 	});
@@ -150,7 +150,7 @@ describe('/u/[n]', () => {
 			expect(body + head, locale).not.toMatch(RAW_INVISIBLE);
 		}
 		const en = await profile('en', '2');
-		expect(en.body).toContain('Made a suggestion');
+		expect(en.body).toContain('Suggestion made');
 		expect(en.body).toContain('href="/en/suggestions/3"');
 		expect(en.head).toContain('<title>Contributor № 2 · Gege Toli</title>');
 		expect((await profile('mn-Mong', '2')).head).toContain(

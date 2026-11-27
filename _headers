@@ -4,3 +4,7 @@
 # Pinned faces, never changed under the same name (static/fonts/README.md).
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The share card; a new drawing takes a new name (scripts/og-card.ts).
+/og/*
+  Cache-Control: public, max-age=31536000, immutable

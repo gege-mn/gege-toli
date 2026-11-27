@@ -11,7 +11,8 @@
 	import type { Kind, Pos, Status } from '#lib/words.ts';
 	import Bichig from './Bichig.svelte';
 	import { FIELD_LABEL } from './events.ts';
-	import { kindLabel, numeral, posLabel, termLabel } from './format.ts';
+	import Figure from './Figure.svelte';
+	import { kindLabel, posLabel, sayNumbered, termLabel } from './format.ts';
 	import Icon from './Icon.svelte';
 	import StatusBadge from './StatusBadge.svelte';
 	import PersonName from './PersonName.svelte';
@@ -49,7 +50,9 @@
 		<span class="term"><Text of={m.history_yes} /></span>
 	{:else if field === 'replacedBy'}
 		<a class="ref" href={localize(`/w/${value}`)}>
-			<span class={['number', vertical && 'upright-number']}>№ {numeral(Number(value))}</span>
+			<span class={['number', vertical && 'upright-number']}>
+				<Figure of={sayNumbered(Number(value))} />
+			</span>
 		</a>
 	{:else}
 		<span class="latin" lang="en">{value}</span>
@@ -77,13 +80,18 @@
 				{#if change.field === 'bichig'}
 					{#if change.from}
 						<span class="spelling old">
-							<Bichig text={change.from.bichig} twin={change.from.roman} size="lg" />
+							<Bichig
+								text={change.from.bichig}
+								twin={change.from.roman}
+								twinLang="mn-Latn"
+								size="lg"
+							/>
 							<span class="roman" lang="mn-Latn" aria-hidden="true">{change.from.roman}</span>
 						</span>
 						{@render arrow()}
 					{/if}
 					<span class="spelling">
-						<Bichig text={change.to.bichig} twin={change.to.roman} size="lg" />
+						<Bichig text={change.to.bichig} twin={change.to.roman} twinLang="mn-Latn" size="lg" />
 						<span class="roman" lang="mn-Latn" aria-hidden="true">{change.to.roman}</span>
 					</span>
 				{:else if change.field === 'roman'}
@@ -123,7 +131,7 @@
 								<span class="sign" aria-hidden="true">+</span><span class="vh">
 									<Text of={m.history_added} />
 								</span>
-								<Bichig text={w.bichig} twin={w.roman} size="md" />
+								<Bichig text={w.bichig} twin={w.roman} twinLang="mn-Latn" size="md" />
 								<span class="roman" lang="mn-Latn" aria-hidden="true">{w.roman}</span>
 							</li>
 						{/each}
@@ -132,7 +140,7 @@
 								<span class="sign" aria-hidden="true">−</span><span class="vh">
 									<Text of={m.history_removed} />
 								</span>
-								<Bichig text={w.bichig} twin={w.roman} size="md" />
+								<Bichig text={w.bichig} twin={w.roman} twinLang="mn-Latn" size="md" />
 								<span class="roman" lang="mn-Latn" aria-hidden="true">{w.roman}</span>
 							</li>
 						{/each}

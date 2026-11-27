@@ -3,8 +3,15 @@
 // screen readers the Cyrillic site's form as the twin.
 
 import { m } from '#lib/paraglide/messages.js';
-import { KIND_TERMS, POS_TERMS, ROLE_TERMS, STATUS_TERMS, type Term } from '#lib/content/glossary.ts';
+import {
+	KIND_TERMS,
+	POS_TERMS,
+	ROLE_TERMS,
+	STATUS_TERMS,
+	type Term
+} from '#lib/content/glossary.ts';
 import type { Role } from '#lib/session.ts';
+import { numbered } from '#lib/people.ts';
 import { getLocale, isBichig, SPOKEN, type Locale } from '#lib/shell/locale.ts';
 import { mongolianDigits, phrase } from '#lib/shell/text.ts';
 import type { Kind, Pos, Status } from '#lib/words.ts';
@@ -90,8 +97,17 @@ export function sayFormatted<K extends string>(
 export const numeral = (n: number, locale: Locale = getLocale()) =>
 	isBichig(locale) ? mongolianDigits(String(n)) : String(n);
 
-/** A number that names something, after `№`: `№ 45279`, with Mongolian digits in bichig. */
-export const numberLabel = (n: number, locale: Locale = getLocale()) => `№ ${numeral(n, locale)}`;
+/** Figures put together (`40% / 60%`), written for a language, with their twin on the bichig site. */
+export const sayFigures = (write: (locale: Locale) => string): Words =>
+	isBichig() ? { text: write(getLocale()), twin: write(SPOKEN) } : write(getLocale());
+
+/** A number that names something, with its Cyrillic twin on the bichig site. */
+export const sayNumeral = (n: number): Words =>
+	isBichig() ? { text: numeral(n), twin: String(n) } : String(n);
+
+/** An entry's, an event's or a person's number, `№ 12`, with its twin on the bichig site. */
+export const sayNumbered = (n: number): Words =>
+	isBichig() ? { text: `№ ${numeral(n)}`, twin: numbered(n) } : numbered(n);
 
 const across = (iso: string, locale: Locale) =>
 	new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'mn', {
@@ -121,7 +137,10 @@ export function day(iso: string, locale: Locale = getLocale()): Words {
 export const clock = (iso: string) => `${iso.slice(11, 16)} UTC`;
 
 /** A glossary term's or a reason's name: its bichig on the bichig site, read out in Cyrillic. */
-export function termLabel(term: Pick<Term, 'label' | 'roman'>, locale: Locale = getLocale()): Words {
+export function termLabel(
+	term: Pick<Term, 'label' | 'roman'>,
+	locale: Locale = getLocale()
+): Words {
 	return isBichig(locale)
 		? { text: phrase(term.roman), twin: term.label['mn-MN'] }
 		: term.label[locale === 'en' ? 'en' : 'mn-MN'];

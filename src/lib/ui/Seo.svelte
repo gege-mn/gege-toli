@@ -5,8 +5,17 @@
 	// in its own language, and the same page in the others, with bichig, the
 	// site as it first opens, for everyone else. Every page renders one.
 	import { m } from '#lib/paraglide/messages.js';
-	import { baseLocale, getLocale, locales, localize, OG_LOCALE } from '#lib/shell/locale.ts';
+	import {
+		baseLocale,
+		getLocale,
+		isBichig,
+		locales,
+		localize,
+		OG_LOCALE,
+		SPOKEN
+	} from '#lib/shell/locale.ts';
 	import { ORIGIN } from '#lib/shell/site.ts';
+	import { CARD } from './card.ts';
 
 	type Props = {
 		/** The page's own title; the site's name is put after it unless `bare`. */
@@ -17,8 +26,10 @@
 		/** False keeps the page out of search results: searches, errors, private pages. */
 		index?: boolean;
 		bare?: boolean;
-		/** A picture for shared links, 1200 x 630, from the root of the site. */
+		/** A picture for shared links, 1200 x 630 PNG, from the root of the site; the site's card by default. */
 		image?: string;
+		/** What the picture shows, read out where it cannot be seen. */
+		imageAlt?: string;
 		type?: 'website' | 'article' | 'profile';
 		/** Structured data (schema.org), written into the page as JSON-LD. */
 		data?: Record<string, unknown>;
@@ -30,12 +41,18 @@
 		path,
 		index = true,
 		bare = false,
-		image,
+		image = CARD,
+		imageAlt,
 		type = 'website',
 		data
 	}: Props = $props();
 
 	const locale = getLocale();
+	// The card's words are Cyrillic; its description is the bichig site's in Cyrillic too.
+	const said = isBichig(locale) ? SPOKEN : locale;
+	const alt = $derived(
+		imageAlt ?? `${m.siteName({}, { locale: said })}: ${m.siteDescription({}, { locale: said })}`
+	);
 	const site = m.seoSite();
 	const full = $derived(bare ? title : `${title} · ${site}`);
 	const address = (to = locale) => ORIGIN + localize(path, to);
@@ -66,14 +83,13 @@
 	{#each locales.filter((other) => other !== locale && OG_LOCALE[other] !== OG_LOCALE[locale]) as other (other)}
 		<meta property="og:locale:alternate" content={OG_LOCALE[other]} />
 	{/each}
-	{#if image}
-		<meta property="og:image" content={ORIGIN + image} />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-		<meta name="twitter:card" content="summary_large_image" />
-	{:else}
-		<meta name="twitter:card" content="summary" />
-	{/if}
+	<meta property="og:image" content={ORIGIN + image} />
+	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:alt" content={alt} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:image:alt" content={alt} />
 	{#if json}
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -- built from data, `<` escaped -->
 		{@html `<script type="application/ld+json">${json}</` + 'script>'}

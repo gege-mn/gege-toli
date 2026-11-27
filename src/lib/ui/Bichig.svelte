@@ -12,12 +12,14 @@
 		text: string;
 		/** What a screen reader says instead: the Cyrillic. */
 		twin?: string;
+		/** The twin's language, when it is not Cyrillic (a spelling's romanization). */
+		twinLang?: 'mn-Cyrl' | 'mn-Latn';
 		/** A step of the scale, or any CSS length. */
 		size?: 'sm' | 'md' | 'lg' | 'xl' | 'display' | (string & {});
 		class?: ClassValue;
 	};
 
-	let { text, twin, size = 'md', class: className }: Props = $props();
+	let { text, twin, twinLang = 'mn-Cyrl', size = 'md', class: className }: Props = $props();
 
 	const SIZES: Record<string, string> = {
 		sm: '1rem',
@@ -40,7 +42,7 @@
 	{#each parts as part, i (i)}{#if i > 0}<span class="hyphen">
 				<span class="stored">-</span>
 			</span>{/if}{@html part}{/each}
-</span>{#if twin}<span class="vh" lang="mn-Cyrl">{twin}</span>{/if}
+</span>{#if twin}<span class="vh" lang={twinLang}>{twin}</span>{/if}
 
 <style>
 	.bichig {

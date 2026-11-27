@@ -8,6 +8,7 @@
 	import { localize } from '#lib/shell/locale.ts';
 	import { phrase } from '#lib/shell/text.ts';
 	import Button from '#lib/ui/Button.svelte';
+	import Figure from '#lib/ui/Figure.svelte';
 	import { sayNumber } from '#lib/ui/format.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Message } from '#lib/ui/words.ts';
@@ -28,7 +29,7 @@
 <TextPage text={data.text} path="/about" title={m.info_aboutTitle}>
 	{#snippet before()}
 		<p class="count">
-			<Text of={sayNumber(data.words)} class="number" />
+			<Figure of={sayNumber(data.words)} class="number" />
 			<Text of={m.info_wordsLabel} />
 		</p>
 		<div class="summary">

@@ -15,10 +15,12 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
-	import { formatDate, formatNumber, roleLabel } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { roleLabel, sayDate, sayNumeral } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import { focusProblem } from '#lib/ui/submit.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
 	import type { Message } from '#lib/ui/words.ts';
@@ -35,11 +37,12 @@
 	/** Sends a part's form in place, and keeps what was typed when it is refused. */
 	const keep =
 		(part: string): SubmitFunction =>
-		() => {
+		({ formElement }) => {
 			busy = part;
-			return async ({ update }) => {
+			return async ({ result, update }) => {
 				await update({ reset: false });
 				busy = null;
+				if (result.type === 'failure') await focusProblem(formElement);
 			};
 		};
 
@@ -73,7 +76,7 @@
 		<dl class="who">
 			<div>
 				<dt><Text of={m.account_number} /></dt>
-				<dd><span class="number upright-number">{formatNumber(data.number)}</span></dd>
+				<dd><span class="number upright-number"><Figure of={sayNumeral(data.number)} /></span></dd>
 			</div>
 			<div>
 				<dt><Text of={m.account_role} /></dt>
@@ -154,13 +157,13 @@
 						<dl class="dates">
 							<div>
 								<dt><Text of={m.account_passkeyCreated} /></dt>
-								<dd class="upright-number">{formatDate(passkey.createdAt)}</dd>
+								<dd class="upright-number"><Figure of={sayDate(passkey.createdAt)} /></dd>
 							</div>
 							<div>
 								<dt><Text of={m.account_passkeyUsed} /></dt>
 								<dd>
 									{#if passkey.usedAt}<span class="upright-number">
-											{formatDate(passkey.usedAt)}
+											<Figure of={sayDate(passkey.usedAt)} />
 										</span>{:else}<Text of={m.account_passkeyNeverUsed} />{/if}
 								</dd>
 							</div>

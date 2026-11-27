@@ -1,15 +1,9 @@
-import type { SessionUser } from '../../session.ts';
+import { atLeast, type SessionUser } from '../../session.ts';
 import type { Status, Word } from '../../words.ts';
 import { all, first, page, prepare, type Page, type Value } from '../db.ts';
 import { getEntry, planEntryChanges, type Change, type Entry } from '../entries.ts';
-import {
-	eventsBySuggestion,
-	transact,
-	typesIn,
-	WORD_EVENTS,
-	type StoredEvent
-} from '../events.ts';
-import { atLeast, can } from '../policy.ts';
+import { eventsBySuggestion, transact, typesIn, WORD_EVENTS, type StoredEvent } from '../events.ts';
+import { can } from '../policy.ts';
 import {
 	acting,
 	allow,

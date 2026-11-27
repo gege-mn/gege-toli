@@ -22,7 +22,11 @@
 		href?: string;
 		type?: 'button' | 'submit' | 'reset';
 		disabled?: boolean;
-		/** Working: it cannot be pressed again, and says so to screen readers. */
+		/**
+		 * Working: it cannot be pressed again, and says so to screen readers. It
+		 * stays focusable (`aria-disabled`, not `disabled`), so focus is not
+		 * dropped to the page while a form is sent.
+		 */
 		busy?: boolean;
 		/** Fills its row (across) or its column (in bichig). */
 		block?: boolean;
@@ -48,6 +52,11 @@
 	}: Props = $props();
 
 	const vertical = isVertical();
+	const onclick = (event: MouseEvent & { currentTarget: HTMLButtonElement }) => {
+		// Also catches Enter in a field, which presses the form's submit button.
+		if (busy) event.preventDefault();
+		else (rest as HTMLButtonAttributes).onclick?.(event);
+	};
 	const classes = $derived([
 		'button',
 		variant,
@@ -80,7 +89,9 @@
 		{...rest as HTMLButtonAttributes}
 		class={classes}
 		{type}
-		disabled={disabled || busy}
+		{disabled}
+		{onclick}
+		aria-disabled={busy || undefined}
 		aria-busy={busy || undefined}
 		aria-label={iconOnly ? spoken(label) : undefined}
 		title={iconOnly ? tooltip(label) : undefined}
@@ -120,7 +131,7 @@
 			opacity 0.18s;
 	}
 
-	.button:hover:not(:disabled) {
+	.button:hover:not(:disabled, [aria-disabled='true']) {
 		--edge: var(--color-acc);
 		--fg: var(--color-acc);
 	}
@@ -135,7 +146,7 @@
 		--edge: transparent;
 	}
 
-	.primary:hover:not(:disabled) {
+	.primary:hover:not(:disabled, [aria-disabled='true']) {
 		--fg: var(--color-on-bar);
 		--bg: var(--color-bar);
 		--edge: transparent;
@@ -145,7 +156,7 @@
 		--edge: transparent;
 	}
 
-	.quiet:hover:not(:disabled) {
+	.quiet:hover:not(:disabled, [aria-disabled='true']) {
 		--bg: var(--color-wash);
 		--edge: transparent;
 	}
@@ -155,7 +166,7 @@
 		--edge: color-mix(in srgb, var(--color-danger) 40%, transparent);
 	}
 
-	.danger:hover:not(:disabled) {
+	.danger:hover:not(:disabled, [aria-disabled='true']) {
 		--fg: var(--color-paper);
 		--bg: var(--color-danger);
 		--edge: transparent;
@@ -167,6 +178,18 @@
 		padding: 0.375rem 0.75rem;
 		border-radius: var(--radius-sm);
 		font-size: 0.875rem;
+	}
+
+	/* Small to the eye, a finger's size to the touch (2.75rem), without
+	   moving anything around it. */
+	.sm {
+		position: relative;
+	}
+
+	.sm::after {
+		content: '';
+		position: absolute;
+		inset: -0.25rem;
 	}
 
 	.icon-only {
@@ -183,7 +206,8 @@
 		width: 100%;
 	}
 
-	.button:disabled {
+	.button:disabled,
+	.button[aria-disabled='true'] {
 		opacity: 0.45;
 		cursor: default;
 	}

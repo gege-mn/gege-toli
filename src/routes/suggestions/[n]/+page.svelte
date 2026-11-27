@@ -20,7 +20,8 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
-	import { formatDate, formatNumber, statusLabel, termLabel } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayDate, sayNumber, sayNumbered, statusLabel, termLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -91,14 +92,14 @@
 	<header class="head">
 		<h1>
 			<Text of={KIND_LABEL[s.kind]} />
-			<span class="upright-number number">№ {s.id}</span>
+			<span class="upright-number number"><Figure of={sayNumbered(s.id)} /></span>
 		</h1>
 		<div class="tags">
 			<Badge label={STATE_LABEL[s.state]} tone={TONE[s.state]} />
 			{#if s.wordId !== null}
 				<a class="entry" href={localize(`/w/${s.wordId}`)}>
 					<Bichig text={word.bichig} twin={word.cyrillic[0]} size="lg" />
-					<span class="upright-number">№ {s.wordId}</span>
+					<span class="upright-number"><Figure of={sayNumbered(s.wordId)} /></span>
 				</a>
 			{:else}
 				<Bichig text={word.bichig} twin={word.cyrillic[0]} size="lg" />
@@ -107,7 +108,7 @@
 		<p class="by">
 			<span class="label"><Text of={m.ed_author} /></span>
 			<Person id={s.actor} people={data.people} />
-			<time datetime={s.createdAt}>{formatDate(s.createdAt)}</time>
+			<time datetime={s.createdAt}><Figure of={sayDate(s.createdAt)} /></time>
 		</p>
 	</header>
 
@@ -148,7 +149,9 @@
 						<dt><Text of={m.ed_decidedBy} /></dt>
 						<dd>
 							<Person id={s.decidedBy} people={data.people} />
-							{#if s.decidedAt}<time datetime={s.decidedAt}>{formatDate(s.decidedAt)}</time>{/if}
+							{#if s.decidedAt}<time datetime={s.decidedAt}>
+									<Figure of={sayDate(s.decidedAt)} />
+								</time>{/if}
 						</dd>
 					</div>
 				{/if}
@@ -318,7 +321,7 @@
 						aria-label="{spoken(pressed ? m.ed_voteTakeBack : b.label)}: {b.n}"
 					>
 						<Text of={b.label} centre />
-						<span class="upright-number">{formatNumber(b.n)}</span>
+						<span class="upright-number"><Figure of={sayNumber(b.n)} /></span>
 					</button>
 				{:else}
 					<span
@@ -326,7 +329,7 @@
 						aria-label="{spoken(b.v === 1 ? m.ed_votesFor : m.ed_votesAgainst)}: {b.n}"
 					>
 						<Text of={b.v === 1 ? m.ed_votesFor : m.ed_votesAgainst} centre />
-						<span class="upright-number">{formatNumber(b.n)}</span>
+						<span class="upright-number"><Figure of={sayNumber(b.n)} /></span>
 					</span>
 				{/if}
 			{/each}
@@ -353,7 +356,7 @@
 					<li class={['comment', c.hidden && 'hidden']}>
 						<p class="meta">
 							<Person id={c.actor} people={data.people} />
-							<time datetime={c.createdAt}>{formatDate(c.createdAt)}</time>
+							<time datetime={c.createdAt}><Figure of={sayDate(c.createdAt)} /></time>
 						</p>
 						{#if c.hidden}
 							<p class="none"><Text of={m.ed_hidden} /></p>
@@ -413,7 +416,7 @@
 						<Text of={eventLabel(e.type)} />
 					</a>
 					<Person id={e.actor} people={data.people} />
-					<time datetime={e.at}>{formatDate(e.at)}</time>
+					<time datetime={e.at}><Figure of={sayDate(e.at)} /></time>
 				</li>
 			{/each}
 		</ol>

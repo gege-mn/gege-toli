@@ -8,5 +8,4 @@
 	let { id, people }: Props = $props();
 </script>
 
-<PersonName person={people[id] ?? { id, name: null }} link class="person" />
-
+<PersonName person={people[id] ?? { id, name: null }} link />

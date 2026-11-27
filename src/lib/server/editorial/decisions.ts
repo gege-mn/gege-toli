@@ -1,8 +1,8 @@
 import { isReasonCode, reason as reasonOf } from '../../content/reasons.ts';
-import type { SessionUser } from '../../session.ts';
+import { atLeast, type SessionUser } from '../../session.ts';
 import { getEntry, planEntryChanges } from '../entries.ts';
 import { transact, type EventDraft, type StoredEvent } from '../events.ts';
-import { atLeast, can, needsSecondEditor } from '../policy.ts';
+import { can, needsSecondEditor } from '../policy.ts';
 import {
 	acting,
 	allow,

@@ -9,7 +9,8 @@
 	import Card from '#lib/ui/Card.svelte';
 	import EntryCard from '#lib/ui/EntryCard.svelte';
 	import { EVENT_LABEL } from '#lib/ui/events.ts';
-	import { numeral } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayNumbered } from '#lib/ui/format.ts';
 	import { pieces } from '#lib/ui/html.ts';
 	import PersonName from '#lib/ui/PersonName.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -60,7 +61,7 @@
 		<a class="back" href={localize('/log')}><Text of={m.log_title} /></a>
 		<h1>
 			<Text of={m.history_event} />
-			<span class={['n', vertical && 'upright-number']}>№ {numeral(event.id)}</span>
+			<span class={['n', vertical && 'upright-number']}><Figure of={sayNumbered(event.id)} /></span>
 		</h1>
 		<p class="what"><Text of={EVENT_LABEL[event.type]} /></p>
 		<p class="meta">

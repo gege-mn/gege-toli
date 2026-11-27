@@ -3,12 +3,14 @@
 	// that scrolls sideways, the way the script advances, with what closes the
 	// page at its far right end. The document itself never scrolls.
 	import { onMount, type Snippet } from 'svelte';
-	import { afterNavigate } from '$app/navigation';
+	import { afterNavigate, replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { SessionUser } from '#lib/session.ts';
 	import Text from '#lib/ui/Text.svelte';
-	import { kineticScroll } from './canvas.ts';
+	import { kineticScroll, type CanvasHandle } from './canvas.ts';
 	import Footer from './Footer.svelte';
+	import LanguageOffer from './LanguageOffer.svelte';
 	import Rail from './Rail.svelte';
 
 	type Props = { user: SessionUser | null; children: Snippet };
@@ -19,27 +21,67 @@
 	let bar = $state<HTMLElement>();
 	// Once the page has moved, it slides under the rail, which turns to glass.
 	let moved = $state(false);
+	let scroll: CanvasHandle | undefined;
 
 	onMount(() => {
 		if (!canvas) return;
-		const page = canvas;
-		return kineticScroll(page, {
+		const box = canvas;
+		scroll = kineticScroll(box, {
 			// Read by CSS alone, so written straight to the element, not to state.
 			onProgress: (progress) => {
 				bar?.style.setProperty('scale', `${progress} 1`);
-				moved = page.scrollLeft > 2;
+				moved = box.scrollLeft > 2;
 			}
 		});
+		return scroll;
 	});
 
+	// A link to a part of the page (`#today`) brings it to the start of the
+	// window, clear of the rail, through the canvas's own glide. Left to the
+	// browser, it would be scrolled to the nearest edge, past the rail.
+	function bringIntoView(hash: string): boolean {
+		const target =
+			hash.length > 1 ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
+		if (!canvas || !scroll || !target || !canvas.contains(target)) return false;
+		const pad = parseFloat(getComputedStyle(canvas).scrollPaddingInlineStart) || 0;
+		const at = target.getBoundingClientRect().left - canvas.getBoundingClientRect().left;
+		scroll.goTo(canvas.scrollLeft + at - pad);
+		if (target.tabIndex < 0 && !target.hasAttribute('tabindex')) target.tabIndex = -1;
+		target.focus({ preventScroll: true });
+		return true;
+	}
+
+	// Capture, so this runs before the router's own handler, which then sees
+	// the click as taken.
+	function onclick(event: MouseEvent) {
+		if (event.defaultPrevented || event.button !== 0) return;
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+		const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+		if (!(link instanceof HTMLAnchorElement) || !link.hash) return;
+		if (link.origin !== location.origin || link.pathname !== location.pathname) return;
+		if (link.search !== location.search || !bringIntoView(link.hash)) return;
+		event.preventDefault();
+		// The same page with only its hash changed, which resolve() has no route for.
+		// eslint-disable-next-line svelte/no-navigation-without-resolve
+		void replaceState(link.hash, page.state);
+	}
+
 	// The canvas outlives a page: a new page starts at its beginning, as a new
-	// document would. The browser restores only the window's own scroll.
+	// document would. The browser restores only the window's own scroll. A page
+	// opened at one of its parts goes there once the face has set its columns.
 	afterNavigate(({ from, to }) => {
 		if (from && to && from.url.pathname !== to.url.pathname) canvas?.scrollTo({ left: 0, top: 0 });
+		const hash = to?.url.hash;
+		if (hash) void document.fonts.ready.then(() => bringIntoView(hash));
 	});
 </script>
 
+<svelte:window onclickcapture={onclick} />
+
 <a class="skip" href="#main"><Text of={m.skipToContent} centre /></a>
+<!-- Right after the skip link, so it is reached in the order it is seen: at
+     the top right, over the page, before what it covers. -->
+<LanguageOffer />
 
 <div class="shell">
 	<Rail {user} glass={moved} />

@@ -228,7 +228,8 @@ export const WORD_CHANGES = ['word.create', 'word.edit', 'word.split'] as const;
 /** The events that carry an entry's whole doc: each is one of its versions. */
 export const WORD_EVENTS = ['word.import', ...WORD_CHANGES] as const;
 /** Event types as an SQL list, `('a', 'b')`: constants, never input. */
-export const typesIn = (types: readonly EventType[]) => `(${types.map((t) => `'${t}'`).join(', ')})`;
+export const typesIn = (types: readonly EventType[]) =>
+	`(${types.map((t) => `'${t}'`).join(', ')})`;
 
 /**
  * The latest changes to entries, newest first. One indexed read per type, so that a log of

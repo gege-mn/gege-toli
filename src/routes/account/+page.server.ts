@@ -12,7 +12,7 @@ import {
 } from '#lib/server/auth/service.ts';
 import { nextOf, ready } from '#lib/server/guard.ts';
 import { bindings } from '#lib/server/platform.ts';
-import { atLeast } from '#lib/server/policy.ts';
+import { atLeast } from '#lib/session.ts';
 import { localeOfPath, localize } from '#lib/shell/locale.ts';
 import type { Actions, PageServerLoad } from './$types';
 

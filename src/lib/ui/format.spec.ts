@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mongolianDigits } from '#lib/shell/text.ts';
-import { formatDate, formatNumber, numberLabel, roleLabel, statusLabel } from './format';
+import { formatDate, formatNumber, roleLabel, statusLabel } from './format';
 
 describe('numbers and dates', () => {
 	it('are in Mongolian digits on the bichig site, grouped by a no-break space', () => {
@@ -25,12 +25,6 @@ describe('numbers and dates', () => {
 });
 
 describe('names', () => {
-	it('write a number after № in the page digits, ungrouped', () => {
-		expect(numberLabel(45279, 'en')).toBe('№ 45279');
-		expect(numberLabel(45279, 'mn-MN')).toBe('№ 45279');
-		expect(numberLabel(45279, 'mn-Mong')).toBe(`№ ${mongolianDigits('45279')}`);
-	});
-
 	it('take roles and statuses from the glossary, in the script on the bichig site', () => {
 		expect(roleLabel('owner', 'en')).toBe('Owner');
 		expect(roleLabel('owner', 'mn-MN')).toBe('Эрхлэгч');

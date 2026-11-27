@@ -5,7 +5,8 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
-	import { kindLabel, posLabel } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { kindLabel, posLabel, sayNumbered } from '#lib/ui/format.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import type { Label, Message } from '#lib/ui/words.ts';
 	import type { Kind, Pos } from '#lib/words.ts';
@@ -47,7 +48,9 @@
 	{:else if field === 'pos'}<Text of={posLabel(v as Pos)} />
 	{:else if field === 'unstableN'}<Text of={v ? m.ed_yes : m.ed_no} />
 	{:else if field === 'lang'}<Text of={m.ed_langMn} />
-	{:else if field === 'replacedBy'}<a class="upright-number" href={localize(`/w/${v}`)}>№ {v}</a>
+	{:else if field === 'replacedBy'}<a class="upright-number" href={localize(`/w/${v}`)}>
+			<Figure of={sayNumbered(Number(v))} />
+		</a>
 	{:else}<span class="side">{v}</span>{/if}
 {/snippet}
 

@@ -7,7 +7,7 @@
 	import Bichig from './Bichig.svelte';
 
 	type Props = {
-		person: { id: number; name: FullName | null };
+		person: { id: number; name?: FullName | null };
 		/** Links to their page. */
 		link?: boolean;
 		class?: string;

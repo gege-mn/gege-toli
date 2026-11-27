@@ -16,6 +16,8 @@
 	lintLocale the linter's language for its findings ('en')
 	disabled
 	labels     any of ScriptInputLabels, English by default
+	level      the level of its section headings (3), one under the
+	           heading it stands under
 -->
 <script lang="ts">
 	import type { Locale, Severity } from '@gege-mn/gege-linter';
@@ -42,6 +44,7 @@
 		lintLocale?: Locale;
 		disabled?: boolean;
 		labels?: Partial<ScriptInputLabels>;
+		level?: 2 | 3 | 4 | 5;
 	};
 
 	let {
@@ -56,10 +59,12 @@
 		romanName,
 		lintLocale = 'en',
 		disabled = false,
-		labels = {}
+		labels = {},
+		level = 3
 	}: Props = $props();
 
 	const id = $props.id();
+	const heading = $derived(`h${level}`);
 	const L = $derived({ ...DEFAULT_LABELS, ...labels });
 	const layouts = LAYOUTS.filter((l) => l.script === 'uigar');
 
@@ -274,7 +279,7 @@
 	{/if}
 
 	<section class="preview" aria-labelledby="{id}-preview">
-		<h3 id="{id}-preview">{L.preview}</h3>
+		<svelte:element this={heading} id="{id}-preview" class="heading">{L.preview}</svelte:element>
 		{#if value === ''}
 			<p class="hint">{L.previewEmpty}</p>
 		{:else}
@@ -301,7 +306,7 @@
 	</section>
 
 	<section class="checks" aria-labelledby="{id}-checks">
-		<h3 id="{id}-checks">{L.checks}</h3>
+		<svelte:element this={heading} id="{id}-checks" class="heading">{L.checks}</svelte:element>
 		<div id="{id}-status" aria-live="polite">
 			{#if value !== '' && list.length === 0}
 				<p class="clean">{L.clean}</p>
@@ -328,7 +333,7 @@
 
 	{#if draft}
 		<section class="draft" aria-labelledby="{id}-draft">
-			<h3 id="{id}-draft">{L.draft}</h3>
+			<svelte:element this={heading} id="{id}-draft" class="heading">{L.draft}</svelte:element>
 			<div class="draft-form">
 				<label for="{id}-cyrillic">{L.draftInput}</label>
 				<input
@@ -399,12 +404,13 @@
 <style>
 	.script-input {
 		--_ink: var(--color-ink, #14110d);
-		--_dim: var(--color-dim, #736d60);
+		--_dim: var(--color-dim, #6a6355);
 		--_line: var(--color-hairline, #14110d24);
+		--_edge: var(--color-edge, #14110d80);
 		--_wash: var(--color-wash, #14110d0f);
 		--_acc: var(--color-acc, #6d28d9);
 		--_error: var(--color-danger, #b3221f);
-		--_warn: var(--color-warn, #8f5d00);
+		--_warn: var(--color-warn, #845600);
 		--_ok: var(--color-ok, #1d6b38);
 		--_mongol: var(--font-mongol, 'Noto Sans Mongolian', sans-serif);
 		display: grid;
@@ -420,8 +426,7 @@
 		padding-inline: 0.25rem;
 		font-weight: 600;
 	}
-	h3,
-	h4 {
+	.heading {
 		margin: 0 0 0.5rem;
 		font-size: 0.875rem;
 		font-weight: 600;
@@ -447,7 +452,7 @@
 	select {
 		min-inline-size: 0;
 		padding: 0.5rem 0.625rem;
-		border: 1px solid var(--_line);
+		border: 1px solid var(--_edge);
 		border-radius: 0.375rem;
 		background: transparent;
 		color: inherit;
@@ -474,8 +479,14 @@
 		color: var(--_error);
 		font-size: 0.875rem;
 	}
+	/* Hidden while empty, not removed: a live region that is not rendered
+	   when its first message arrives may never announce it. */
 	.error:empty {
-		display: none;
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
 	}
 	.layout {
 		display: flex;

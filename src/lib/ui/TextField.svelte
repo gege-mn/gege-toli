@@ -55,7 +55,7 @@
 		min-width: min(16rem, 100%);
 		min-height: 2.875rem;
 		padding: 0.625rem 0.875rem;
-		border: 1px solid var(--color-hairline);
+		border: 1px solid var(--color-edge);
 		border-radius: var(--radius-md);
 		background: var(--color-sheet);
 		color: var(--color-ink);
@@ -72,7 +72,7 @@
 	}
 
 	.input:hover {
-		border-color: color-mix(in srgb, var(--color-ink) 35%, transparent);
+		border-color: color-mix(in srgb, var(--color-ink) 75%, transparent);
 	}
 
 	.input:focus-visible {

@@ -5,9 +5,10 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import type { RoleChange } from '#lib/server/admin/people.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
+	import Figure from '#lib/ui/Figure.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import { formatDate } from '#lib/ui/format.ts';
+	import { sayDate } from '#lib/ui/format.ts';
 	import FreeText from './FreeText.svelte';
 	import PersonName from './PersonName.svelte';
 	import RoleBadge from './RoleBadge.svelte';
@@ -24,7 +25,9 @@
 </script>
 
 <div class={['item', vertical && 'v']}>
-	<a class="upright-number date" href={localize(`/log/${change.event}`)}>{formatDate(change.at)}</a>
+	<a class="upright-number date" href={localize(`/log/${change.event}`)}>
+		<Figure of={sayDate(change.at)} />
+	</a>
 	{#if subject}<PersonName id={change.subject} name={names[change.subject]} />{/if}
 	<span class="roles">
 		<RoleBadge role={change.from} />

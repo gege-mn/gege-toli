@@ -3,6 +3,7 @@
 	// run in a row; in the bichig site down a column, the earlier pages above.
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
+	import { numeral } from './format.ts';
 	import Icon from './Icon.svelte';
 	import { pageItems } from './pagination.ts';
 	import Text from './Text.svelte';
@@ -49,7 +50,7 @@
 							aria-current="page"
 							aria-label={spoken(say(m.pageNumber, { page: item }))}
 						>
-							{item}
+							{numeral(item)}
 						</a>
 					{:else}
 						<a
@@ -57,7 +58,7 @@
 							href={href(item)}
 							aria-label={spoken(say(m.pageNumber, { page: item }))}
 						>
-							{item}
+							{numeral(item)}
 						</a>
 					{/if}
 				</li>
@@ -138,11 +139,16 @@
 		color: var(--color-dim);
 	}
 
-	/* Down a column: the numbers stand upright, in their own boxes. */
+	/* Down a column: the numbers stand upright, in their own boxes. A column
+	   too long for the window goes on in the next one, beside it, rather than
+	   off the bottom; the height is the window's, since the page around it
+	   has none of its own to give. */
 	.upright,
 	.upright ol {
 		flex-direction: column;
-		flex-wrap: nowrap;
+		flex-wrap: wrap;
+		align-content: flex-start;
+		max-height: calc(100dvh - 6rem);
 	}
 
 	.upright .step {

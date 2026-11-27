@@ -6,7 +6,8 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
-	import { kindLabel, posLabel } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { kindLabel, posLabel, sayNumbered } from '#lib/ui/format.ts';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import type { Label } from '#lib/ui/words.ts';
@@ -36,7 +37,9 @@
 		<Bichig text={word.bichig} twin={word.cyrillic[0]} size="xl" class="word" />
 		<div class="meta">
 			{#if id !== null}
-				<a class="number upright-number" href={localize(`/w/${id}`)}>№ {id}</a>
+				<a class="number upright-number" href={localize(`/w/${id}`)}>
+					<Figure of={sayNumbered(id)} />
+				</a>
 			{/if}
 			{#if status}<StatusBadge {status} />{/if}
 		</div>

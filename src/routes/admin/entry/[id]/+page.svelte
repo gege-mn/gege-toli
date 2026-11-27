@@ -5,7 +5,8 @@
 	// entry, by anyone but the owner, nothing changes at once: the change is
 	// filed as accepted by this editor and waits for a second.
 	import Confirm from '#lib/admin/Confirm.svelte';
-	import { formatDate, formatNumber, kindLabel, posLabel, statusLabel } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { kindLabel, posLabel, sayDate, sayNumbered, statusLabel } from '#lib/ui/format.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import Refusal from '#lib/admin/Refusal.svelte';
 	import Section from '#lib/admin/Section.svelte';
@@ -62,20 +63,20 @@
 		<div class="badges">
 			<StatusBadge status={w.status} />
 			<Badge label={m.admin_version} count={e.version} />
-			<span class="upright-number number">№ {formatNumber(w.id)}</span>
+			<span class="upright-number number"><Figure of={sayNumbered(w.id)} /></span>
 		</div>
 		{#if w.review}
 			<p class="line">
 				<Text of={m.admin_reviewedBy} />
 				<PersonName id={w.review.by} name={e.names[w.review.by]} />
-				<span class="upright-number">{formatDate(w.review.date)}</span>
+				<span class="upright-number"><Figure of={sayDate(w.review.date)} /></span>
 			</p>
 		{/if}
 		{#if w.replacedBy !== undefined}
 			<p class="line">
 				<Text of={m.admin_replacedBy} />
 				<a class="upright-number" href={localize(`/w/${w.replacedBy}`)}>
-					№ {formatNumber(w.replacedBy)}
+					<Figure of={sayNumbered(w.replacedBy)} />
 				</a>
 			</p>
 		{/if}
@@ -123,14 +124,14 @@
 				{#each e.waiting as s (s.id)}
 					<li class="row">
 						<a class="upright-number" href={localize(`/suggestions/${s.id}`)}>
-							#{formatNumber(s.id)}
+							<Figure of={sayNumbered(s.id)} />
 						</a>
 						{#if s.by !== null}
 							<span class="line">
 								<Text of={m.admin_acceptedBy} /><PersonName id={s.by} name={e.names[s.by]} />
 							</span>
 						{/if}
-						<span class="upright-number dim">{formatDate(s.at)}</span>
+						<span class="upright-number dim"><Figure of={sayDate(s.at)} /></span>
 						<Button label={m.admin_open} href={localize(`/suggestions/${s.id}`)} size="sm" />
 					</li>
 				{/each}

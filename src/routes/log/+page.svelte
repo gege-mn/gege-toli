@@ -6,7 +6,8 @@
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import { EVENT_LABEL, shortHash } from '#lib/ui/events.ts';
-	import { numeral } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayNumbered, sayNumeral } from '#lib/ui/format.ts';
 	import Hash from '#lib/ui/Hash.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -35,7 +36,9 @@
 			<p class="head">
 				<span class="label"><Text of={m.log_head} /></span>
 				<a href={localize(`/log/${data.head.id}`)}>
-					<span class={vertical ? 'upright-number' : undefined}>№ {numeral(data.head.id)}</span>
+					<span class={vertical ? 'upright-number' : undefined}>
+						<Figure of={sayNumbered(data.head.id)} />
+					</span>
 				</a>
 				<Hash hash={data.head.hash} label={m.history_hash} />
 			</p>
@@ -62,7 +65,9 @@
 		<ol class="chain" aria-label={spoken(m.log_title)}>
 			{#each data.events as event (event.id)}
 				<li>
-					<a class="n upright-number" href={localize(`/log/${event.id}`)}>{numeral(event.id)}</a>
+					<a class="n upright-number" href={localize(`/log/${event.id}`)}>
+						<Figure of={sayNumeral(event.id)} />
+					</a>
 					<span class="type"><Text of={EVENT_LABEL[event.type]} /></span>
 					<span class="side mono" lang="en">{event.at.slice(0, 16).replace('T', ' ')}</span>
 					<span class="side mono" translate="no">{shortHash(event.hash)}</span>
@@ -225,6 +230,20 @@
 	.n {
 		font-variant-numeric: tabular-nums;
 		text-align: right;
+	}
+
+	/* A finger's size to the touch, though the number is small. */
+	a.n {
+		position: relative;
+	}
+
+	a.n::after {
+		content: '';
+		position: absolute;
+		inset: 50% auto auto 50%;
+		width: 2.75rem;
+		height: 2.75rem;
+		translate: -50% -50%;
 	}
 
 	.mono {

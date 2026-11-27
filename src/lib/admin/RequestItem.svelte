@@ -6,8 +6,9 @@
 	import type { RoleRequest } from '#lib/server/editorial/people.ts';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Badge from '#lib/ui/Badge.svelte';
+	import Figure from '#lib/ui/Figure.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import { formatDate } from '#lib/ui/format.ts';
+	import { sayDate } from '#lib/ui/format.ts';
 	import FreeText from './FreeText.svelte';
 	import { REQUEST } from './labels.ts';
 	import PersonName from './PersonName.svelte';
@@ -30,7 +31,7 @@
 	<span class="meta">
 		<Text of={m.admin_askedBy} />
 		<PersonName id={request.firstBy} name={names[request.firstBy]} />
-		<span class="upright-number date">{formatDate(request.createdAt)}</span>
+		<span class="upright-number date"><Figure of={sayDate(request.createdAt)} /></span>
 	</span>
 	{#if request.reason}<FreeText text={request.reason} />{/if}
 </div>

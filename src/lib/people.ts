@@ -3,7 +3,7 @@
 
 import { romanize } from './bichig/roman.ts';
 import { fullName, type Contributor, type Script } from './contributors.ts';
-import type { Role } from './session.ts';
+import type { Role, SessionUser } from './session.ts';
 
 export type FullName = NonNullable<Contributor['name']>;
 
@@ -29,6 +29,20 @@ export function shownName(name: FullName, locale: string): ShownName {
 		if (parts) return { script, text: fullName(parts) };
 	}
 	return { script: 'bichig', text: fullName(name.bichig) };
+}
+
+/**
+ * The name the account button shows: the given name in the page's own script, or the next
+ * one written across; none for a person shown by number or who has not set a name yet.
+ */
+export function givenName(user: SessionUser, locale: string): string | undefined {
+	const name = user.display === 'named' ? user.name : null;
+	if (!name) return undefined;
+	// Across, the bar has no room for a name standing in bichig.
+	const scripts = (SCRIPT_ORDER[locale] ?? SCRIPT_ORDER.en).filter(
+		(script) => (script === 'bichig') === (locale === 'mn-Mong')
+	);
+	return scripts.map((script) => name[script]).find((part) => part !== undefined)?.given;
 }
 
 /**

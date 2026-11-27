@@ -20,8 +20,8 @@ import { formNumber, formText, overLimit, refused } from '#lib/server/editorial/
 import { publicPage } from '#lib/server/cache.ts';
 import { people as peopleByIds } from '#lib/server/people.ts';
 import { bindings } from '#lib/server/platform.ts';
-import { atLeast, can } from '#lib/server/policy.ts';
-import type { SessionUser } from '#lib/session.ts';
+import { can } from '#lib/server/policy.ts';
+import { atLeast, type SessionUser } from '#lib/session.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
