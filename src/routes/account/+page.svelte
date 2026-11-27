@@ -10,14 +10,13 @@
 	import { nameError } from '#lib/account/name.ts';
 	import PasskeyAction from '#lib/account/PasskeyAction.svelte';
 	import { m } from '#lib/paraglide/messages.js';
-	import type { Role } from '#lib/session.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
-	import { sayDate, sayNumeral } from '#lib/ui/format.ts';
+	import { roleLabel, sayDate, sayNumeral } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -31,13 +30,6 @@
 	let { data, form }: PageProps = $props();
 
 	const vertical = isVertical();
-
-	const ROLE: Record<Role, Message> = {
-		contributor: m.account_roleContributor,
-		reviewer: m.account_roleReviewer,
-		editor: m.account_roleEditor,
-		owner: m.account_roleOwner
-	};
 
 	let display = $state(untrack(() => data.display));
 	let busy = $state<string | null>(null);
@@ -88,7 +80,7 @@
 			</div>
 			<div>
 				<dt><Text of={m.account_role} /></dt>
-				<dd><Badge label={ROLE[data.role]} tone="accent" icon="user" /></dd>
+				<dd><Badge label={roleLabel(data.role)} tone="accent" icon="user" /></dd>
 			</div>
 		</dl>
 	</header>

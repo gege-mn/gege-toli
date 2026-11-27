@@ -1,18 +1,16 @@
 import { error } from '@sveltejs/kit';
-import { positive, publicPage } from '#lib/server/cache.ts';
+import { publicPage } from '#lib/server/cache.ts';
+import { pageParam, positive } from '#lib/server/params.ts';
 import { getProfile, reviewedBy, roleHistory, tallyOf, workOf } from '#lib/server/people.ts';
 import { bindings } from '#lib/server/platform.ts';
 import type { PageServerLoad } from './$types';
 
 const PAGE_SIZE = 24;
 
-/** A page number from the address: 1 when it is not given, null when it is not one. */
-const pageParam = (value: string | null) => (value === null ? 1 : positive(value));
-
 export const load = (async (event) => {
 	const id = positive(event.params.n);
-	const changesPage = pageParam(event.url.searchParams.get('page'));
-	const reviewedPage = pageParam(event.url.searchParams.get('reviewed'));
+	const changesPage = pageParam(event.url);
+	const reviewedPage = pageParam(event.url, 'reviewed');
 	if (id === null || changesPage === null || reviewedPage === null) error(404);
 
 	const db = bindings(event).DB;

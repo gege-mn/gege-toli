@@ -12,7 +12,7 @@
 	import Figure from '#lib/ui/Figure.svelte';
 	import { sayNumbered } from '#lib/ui/format.ts';
 	import { pieces } from '#lib/ui/html.ts';
-	import Person from '#lib/ui/Person.svelte';
+	import PersonName from '#lib/ui/PersonName.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import When from '#lib/ui/When.svelte';
@@ -66,7 +66,7 @@
 		<p class="what"><Text of={EVENT_LABEL[event.type]} /></p>
 		<p class="meta">
 			<When at={event.at} time />
-			<Person person={who(event.actor)} />
+			<PersonName person={who(event.actor)} link />
 		</p>
 		<div class="checks">
 			{#if data.hashMatches}
@@ -86,7 +86,7 @@
 		{#if event.subject !== null}
 			<p class="meta">
 				<span class="label"><Text of={m.log_subject} /></span>
-				<Person person={who(event.subject)} />
+				<PersonName person={who(event.subject)} link />
 			</p>
 		{/if}
 		<nav class="steps" aria-label={spoken(m.pages)}>

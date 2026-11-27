@@ -6,7 +6,8 @@ import { formatDate } from '#lib/ui/format.ts';
 import { m } from '#lib/paraglide/messages.js';
 import { load } from '../../routes/download/+page.server.ts';
 import Download from '../../routes/download/+page.svelte';
-import { fakeFiles, pageEvent, props, RAW_INVISIBLE } from './page-event.test-helper.ts';
+import { fakeFiles, pageEvent, props } from '#lib/server/test/page.ts';
+import { RAW_INVISIBLE } from '#lib/testing/render.ts';
 
 const sum = (c: string) => c.repeat(64);
 
@@ -48,7 +49,7 @@ const HEAD = JSON.stringify({
 const LOCALES = ['mn-Mong', 'mn-MN', 'en'] as const;
 
 async function open(locale: (typeof LOCALES)[number], objects: Record<string, string> = {}) {
-	const { event, headers } = pageEvent(locale, '/download', { files: fakeFiles(objects) });
+	const { event, headers } = pageEvent('/download', { locale, files: fakeFiles(objects) });
 	const data = await load(event);
 	return { data, headers, ...renderIn(locale, Download, props(data), { path: '/download' }) };
 }

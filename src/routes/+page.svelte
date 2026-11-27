@@ -17,6 +17,7 @@
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import EntryItem from '#lib/ui/EntryItem.svelte';
+	import { EVENT_LABEL } from '#lib/ui/events.ts';
 	import Examples from '#lib/ui/Examples.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { sayDate, sayNumber } from '#lib/ui/format.ts';
@@ -28,6 +29,7 @@
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Message } from '#lib/ui/words.ts';
+	import { STATUSES } from '#lib/words.ts';
 	import type { PageProps } from './$types';
 
 	const ORIGIN = $derived(siteOrigin());
@@ -37,14 +39,6 @@
 	const locale = getLocale();
 	const vertical = isVertical(locale);
 	const name = m.siteName({}, { locale: baseLocale });
-
-	const STATUSES = ['ruled', 'proposed', 'unreviewed', 'rejected'] as const;
-
-	const CHANGE: Record<string, Message> = {
-		'word.create': m.search_changeCreate,
-		'word.edit': m.search_changeEdit,
-		'word.split': m.search_changeSplit
-	};
 
 	const PATHS: { path: string; icon: IconName; title: Message; text: Message }[] = [
 		{
@@ -134,7 +128,7 @@
 						<EntryItem entry={change.entry} size="sm">
 							{#snippet note()}
 								<span class="change">
-									<Text of={CHANGE[change.type] ?? m.search_changeEdit} />
+									<Text of={EVENT_LABEL[change.type]} />
 									<time class="upright-number" datetime={change.at}>
 										<Figure of={sayDate(change.at)} />
 									</time>

@@ -5,15 +5,15 @@
 	// editors and above, and signing out.
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
-	import type { SessionUser } from '#lib/session.ts';
+	import { givenName, numbered } from '#lib/people.ts';
+	import { atLeast, type SessionUser } from '#lib/session.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import type { IconName } from '#lib/ui/icons.ts';
 	import { place } from '#lib/ui/popover.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Message } from '#lib/ui/words.ts';
-	import { atLeast, givenName, numbered } from './account.ts';
-	import { delocalize, isBichig, isVertical, localize, SPOKEN } from './locale.ts';
+	import { delocalize, getLocale, isBichig, isVertical, localize, SPOKEN } from './locale.ts';
 
 	type Props = { user: SessionUser | null };
 
@@ -24,7 +24,7 @@
 	const bichig = isBichig();
 	let button = $state<HTMLButtonElement>();
 
-	const name = $derived(user && givenName(user));
+	const name = $derived(user && givenName(user, getLocale()));
 	const number = $derived(user && numbered(user.id));
 	// What a screen reader says the person is called on the bichig site.
 	const twin = $derived(user && (givenName(user, SPOKEN) ?? numbered(user.id)));

@@ -3,9 +3,9 @@ import { cleanCyrillic, emptyForm } from '#lib/editorial/form.ts';
 import { EditorialError, openSuggestion } from '#lib/server/editorial/index.ts';
 import { allowed } from '#lib/server/guard.ts';
 import { duplicatesOf } from '#lib/server/editorial/pages.ts';
-import { here } from '#lib/server/editorial/params.ts';
 import { overLimit, proposalOfPost, readWordPost, refused } from '#lib/server/editorial/post.ts';
 import { bindings } from '#lib/server/platform.ts';
+import { localizeAt } from '#lib/shell/locale.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = (event) => {
@@ -54,6 +54,6 @@ export const actions: Actions = {
 			if (e instanceof EditorialError) return refused(e, { values, duplicates });
 			throw e;
 		}
-		redirect(303, here(event.url, `/suggestions/${made}?done=sent`));
+		redirect(303, localizeAt(event.url, `/suggestions/${made}?done=sent`));
 	}
 };

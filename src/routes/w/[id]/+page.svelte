@@ -3,8 +3,9 @@
 	// its column, first. Around it its Cyrillic, its romanization and what its
 	// review says, then what to do with it, then what is known about it.
 	import { codePoints } from '#lib/bichig/codepoints.ts';
-	import { BASIS_TERMS, KIND_TERMS, POS_TERMS, STATUS_TERMS } from '#lib/content/glossary.ts';
+	import { BASIS_TERMS, STATUS_TERMS } from '#lib/content/glossary.ts';
 	import { m } from '#lib/paraglide/messages.js';
+	import { numbered } from '#lib/people.ts';
 	import { getLocale, isBichig, isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
 	import { DATA_LICENCE, siteOrigin } from '#lib/shell/site.ts';
 	import Badge from '#lib/ui/Badge.svelte';
@@ -14,9 +15,9 @@
 	import CopyButton from '#lib/ui/CopyButton.svelte';
 	import EntryCard from '#lib/ui/EntryCard.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
-	import { sayNumbered, termLabel, termMeaning } from '#lib/ui/format.ts';
+	import { kindLabel, posLabel, sayNumbered, termLabel, termMeaning } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
-	import Person from '#lib/ui/Person.svelte';
+	import PersonName from '#lib/ui/PersonName.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -46,7 +47,7 @@
 		[
 			`${m.word_citeAuthors({}, { locale: citeIn })}.`,
 			`${quoted} (${word.roman}).`,
-			`${m.siteName({}, { locale: citeIn })}, № ${word.id}.`,
+			`${m.siteName({}, { locale: citeIn })}, ${numbered(word.id)}.`,
 			`${DATA_LICENCE.name}.`,
 			permanent
 		].join(' ')
@@ -122,8 +123,8 @@
 		</div>
 		<div class="facts">
 			<StatusBadge status={word.status} />
-			<Badge label={termLabel(KIND_TERMS[word.kind])} />
-			{#if word.pos}<Badge label={termLabel(POS_TERMS[word.pos])} />{/if}
+			<Badge label={kindLabel(word.kind)} />
+			{#if word.pos}<Badge label={posLabel(word.pos)} />{/if}
 		</div>
 		<p class="meaning" lang={locale === 'en' ? 'en' : 'mn-Cyrl'}>{termMeaning(status)}</p>
 		<div class="actions" role="group" aria-label={spoken(m.word_actions)}>
@@ -176,7 +177,7 @@
 			<dl class="review">
 				<div>
 					<dt><Text of={m.word_reviewedBy} /></dt>
-					<dd><Person person={reviewer} /></dd>
+					<dd><PersonName person={reviewer} link /></dd>
 				</div>
 				<div>
 					<dt><Text of={m.word_reviewedOn} /></dt>

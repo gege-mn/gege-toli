@@ -7,7 +7,7 @@
 	import Bichig from './Bichig.svelte';
 
 	type Props = {
-		person: { id: number; name: FullName | null };
+		person: { id: number; name?: FullName | null };
 		/** Links to their page. */
 		link?: boolean;
 		class?: string;
@@ -38,6 +38,16 @@
 {/if}
 
 <style>
+	a.person {
+		color: inherit;
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	a.person:hover {
+		color: var(--color-acc);
+	}
+
 	.number {
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;

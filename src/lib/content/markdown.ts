@@ -3,6 +3,8 @@
 // Nothing is passed through raw: every character of text is escaped, and a
 // link whose target is not http(s), mailto or relative is rendered as its text.
 
+import { escapeHtml } from '../ui/html.ts';
+
 export interface RenderOptions {
 	/** Rewrites a relative link, for example to add the locale's prefix. */
 	href?: (url: string) => string;
@@ -21,16 +23,6 @@ export interface Link {
 	url: string;
 	safe: boolean;
 }
-
-const ESCAPES: Record<string, string> = {
-	'&': '&amp;',
-	'<': '&lt;',
-	'>': '&gt;',
-	'"': '&quot;',
-	"'": '&#39;'
-};
-
-export const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (ch) => ESCAPES[ch] ?? ch);
 
 const SCHEME = /^([a-z][a-z0-9+.-]*):/i;
 const ALLOWED = new Set(['http', 'https', 'mailto']);

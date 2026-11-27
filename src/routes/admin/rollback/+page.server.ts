@@ -1,8 +1,9 @@
 import { redirect, type RequestEvent } from '@sveltejs/kit';
 import { isReasonCode } from '#lib/content/reasons.ts';
 import { sessionToken } from '#lib/server/auth/cookies.ts';
-import { attempt, failure, fields, positive, utcTime } from '#lib/server/admin/forms.ts';
-import { allowed, freshPasskey, ready } from '#lib/server/guard.ts';
+import { attempt, failure, fields, utcTime } from '#lib/server/admin/forms.ts';
+import { positive } from '#lib/server/params.ts';
+import { allowed } from '#lib/server/guard.ts';
 import { getPerson, namesOf, type Name } from '#lib/server/admin/people.ts';
 import {
 	rollbackDone,
@@ -14,7 +15,7 @@ import { openSeal, planDigest, sealPlan } from '#lib/server/admin/seal.ts';
 import { EditorialError, planRollback, rollback } from '#lib/server/editorial/index.ts';
 import { bindings } from '#lib/server/platform.ts';
 import type { Role } from '#lib/session.ts';
-import { localeOfPath, localize } from '#lib/shell/locale.ts';
+import { localizeAt } from '#lib/shell/locale.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const HOUR = 60 * 60 * 1000;
@@ -44,7 +45,7 @@ export const load: PageServerLoad = async (event): Promise<Shown> => {
 	const db = bindings(event).DB;
 	const q = event.url.searchParams;
 	const now = Date.now();
-	const of = positive(q.get('of'));
+	const of = positive(q.get('of')?.trim());
 	const from = utcTime(q.get('from'));
 	const to = utcTime(q.get('to'));
 	const shown: Shown = {
@@ -114,10 +115,8 @@ export const load: PageServerLoad = async (event): Promise<Shown> => {
 
 export const actions: Actions = {
 	run: async (event) => {
-		// Every admin action: an editor or the owner, set up, with a passkey checked lately.
-		allowed(event, 'see-admin');
-		ready(event);
-		const me = freshPasskey(event);
+		// An editor or the owner, set up, with a passkey checked lately.
+		const me = allowed(event, 'rollback');
 		const db = bindings(event).DB;
 		const f = fields(await event.request.formData());
 		const of = positive(f.of);
@@ -147,9 +146,6 @@ export const actions: Actions = {
 		});
 		if (!ran.ok) return ran.failure;
 		if (ran.value === null) return failure('run', 'outdated', [], f);
-		redirect(
-			303,
-			localize(`/admin/rollback?done=${ran.value.event.id}`, localeOfPath(event.url.pathname))
-		);
+		redirect(303, localizeAt(event.url, `/admin/rollback?done=${ran.value.event.id}`));
 	}
 };

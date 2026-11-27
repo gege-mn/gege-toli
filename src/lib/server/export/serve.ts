@@ -4,12 +4,12 @@ const MONTH = '\\d{4}-(?:0[1-9]|1[0-2])';
 const DAY = '(?:0[1-9]|[12]\\d|3[01])';
 
 /** What `/data/<path>` serves: last night's export. Nothing else is looked up. */
-export const DATA_PATH = new RegExp(
+const DATA_PATH = new RegExp(
 	`^(?:head\\.json|contributors\\.jsonl|words/[a-z]+\\.jsonl|events/${MONTH}\\.jsonl)$`
 );
 
 /** What `/dl/<path>` serves: the manifest, and each month's files, named for a day of it. */
-export const DL_PATH = new RegExp(
+const DL_PATH = new RegExp(
 	`^(?:manifest\\.json|(${MONTH})/(?:SHA256SUMS|gege-toli-\\1-${DAY}\\.(?:jsonl|csv|sqlite)\\.gz))$`
 );
 

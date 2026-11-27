@@ -63,13 +63,6 @@ export function fields(data: FormData): Record<string, string> {
 	return out;
 }
 
-/** A whole number from 1, or null. */
-export const positive = (value: unknown): number | null => {
-	if (typeof value !== 'string' || !/^\s*\d{1,9}\s*$/.test(value)) return null;
-	const n = Number(value);
-	return n >= 1 ? n : null;
-};
-
 /**
  * A time typed in a form, as UTC: `2026-11-28T10:00` from a datetime field, a
  * space instead of the T, seconds or not, or a full ISO time with its zone.
@@ -83,6 +76,3 @@ export function utcTime(value: unknown): string | null {
 	const ms = Date.parse(local ? (t.length === 10 ? `${t}T00:00Z` : `${t}Z`) : t);
 	return Number.isNaN(ms) ? null : new Date(ms).toISOString();
 }
-
-/** An ISO time as a datetime field shows it, in UTC, to the minute. */
-export const fieldTime = (iso: string) => iso.slice(0, 16);

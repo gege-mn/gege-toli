@@ -31,7 +31,7 @@ describe('what a page tells search engines', () => {
 		const { head } = renderIn(
 			'mn-MN',
 			Seo,
-			{ title: 'Санал', path: '/suggestions', image: '/og/home.png' },
+			{ title: 'Санал', path: '/suggestions' },
 			{ path: '/suggestions', data: { origin: 'http://localhost:4173' } }
 		);
 		expect(head).toContain('<link rel="canonical" href="http://localhost:4173/mn/suggestions"/>');
@@ -39,7 +39,7 @@ describe('what a page tells search engines', () => {
 		expect(head).toContain(
 			'<meta property="og:url" content="http://localhost:4173/mn/suggestions"/>'
 		);
-		expect(head).toContain('content="http://localhost:4173/og/home.png"');
+		expect(head).toContain('content="http://localhost:4173/og/toli-1.png"');
 		expect(head).not.toContain('toli.gege.mn');
 	});
 
@@ -62,16 +62,12 @@ describe('what a page tells search engines', () => {
 			title: 'Gege Toli',
 			bare: true,
 			path: '/',
-			image: '/og/home.png',
 			data: { '@type': 'WebSite', name: '</script><script>alert(1)' }
 		});
 		expect(head).toContain('<title>Gege Toli</title>');
 		expect(head).toContain('<script type="application/ld+json">{"@context":"https://schema.org"');
 		expect(head).not.toContain('</script><script>alert');
 		expect(head).toContain('\\u003c/script>');
-		expect(head).toContain(
-			'<meta property="og:image" content="https://toli.gege.mn/og/home.png"/>'
-		);
 		expect(head).toContain('summary_large_image');
 	});
 

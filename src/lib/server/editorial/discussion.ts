@@ -1,7 +1,6 @@
-import type { SessionUser } from '../../session.ts';
+import { rank, type Role, type SessionUser } from '../../session.ts';
 import { first, run } from '../db.ts';
-import { can, rank } from '../policy.ts';
-import type { Role } from '../../session.ts';
+import { can } from '../policy.ts';
 import {
 	acting,
 	allow,

@@ -1,7 +1,8 @@
 import { error, redirect, type RequestEvent } from '@sveltejs/kit';
 import { abilities, type Abilities } from '#lib/server/admin/abilities.ts';
-import { attempt, failure, fields, positive } from '#lib/server/admin/forms.ts';
-import { allowed, freshPasskey, ready } from '#lib/server/guard.ts';
+import { attempt, failure, fields } from '#lib/server/admin/forms.ts';
+import { positive } from '#lib/server/params.ts';
+import { allowed } from '#lib/server/guard.ts';
 import { personDetail } from '#lib/server/admin/people.ts';
 import { OUTCOMES, STEPS, type Outcome, type Step } from '#lib/admin/steps.ts';
 import { resetPasskeys, setVerified } from '#lib/server/admin/recovery.ts';
@@ -26,7 +27,7 @@ import {
 } from '#lib/server/policy.ts';
 import { bindings } from '#lib/server/platform.ts';
 import { ROLES, type Role, type SessionUser } from '#lib/session.ts';
-import { localeOfPath, localize } from '#lib/shell/locale.ts';
+import { localizeAt } from '#lib/shell/locale.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const offered = (a: Abilities, step: Step): boolean => {
@@ -116,10 +117,9 @@ const fromResult = (r: PersonResult, applied: Outcome): Outcome =>
 /** An action of this page: guarded, its reason required when it takes one, then back to the page. */
 function act(name: Step, needsReason: boolean, run: Run) {
 	return async (event: RequestEvent) => {
-		// Every admin action: an editor or the owner, set up, with a passkey checked lately.
-		allowed(event, 'see-admin');
-		ready(event);
-		const me = freshPasskey(event);
+		// An editor or the owner, set up, with a passkey checked lately; the domain checks each
+		// action against the person it is done to.
+		const me = allowed(event, 'decide');
 		const n = number(event);
 		const f = fields(await event.request.formData());
 		if (needsReason && (f.reason ?? '').trim() === '') {
@@ -127,7 +127,7 @@ function act(name: Step, needsReason: boolean, run: Run) {
 		}
 		const r = await attempt(name, f, () => run(bindings(event).DB, me, n, f));
 		if (!r.ok) return r.failure;
-		redirect(303, localize(`/admin/people/${n}?done=${r.value}`, localeOfPath(event.url.pathname)));
+		redirect(303, localizeAt(event.url, `/admin/people/${n}?done=${r.value}`));
 	};
 }
 

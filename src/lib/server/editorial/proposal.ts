@@ -4,7 +4,6 @@ import { EditorialError, LIMITS } from './common.ts';
 
 export {
 	diffProposal,
-	PROPOSAL_FIELDS,
 	proposalOf,
 	sameProposal,
 	type DiffChange,

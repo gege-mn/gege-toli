@@ -2,17 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { diffWords } from '#lib/diff.ts';
 import type { EventView } from '#lib/history.ts';
 import { m } from '#lib/paraglide/messages.js';
-import { realWords } from '#lib/server/test/real.ts';
-import { RAW_INVISIBLE } from '#lib/server/test/page.ts';
+import { realWords } from '#lib/server/test/words.ts';
+import { RAW_INVISIBLE } from '#lib/testing/render.ts';
 import { renderIn } from '#lib/testing/render.ts';
 import CopyButton from './CopyButton.svelte';
 import EntryCard from './EntryCard.svelte';
 import EventCard from './EventCard.svelte';
 import FieldChanges from './FieldChanges.svelte';
-import { clock, day, mongolDigits, numeral } from './format.ts';
+import { mongolianDigits } from '#lib/shell/text.ts';
+import { clock, day, numeral } from './format.ts';
 import Hash from './Hash.svelte';
 import { escapeScripts, pieces, scriptHtml } from './html.ts';
-import Person from './Person.svelte';
+import PersonName from './PersonName.svelte';
 import Segments from './Segments.svelte';
 import When from './When.svelte';
 
@@ -68,7 +69,7 @@ describe('scriptHtml and pieces', () => {
 
 describe('numbers and dates', () => {
 	it('are in Mongolian digits on the bichig site, as each language writes them elsewhere', () => {
-		expect(mongolDigits('2026')).toBe('᠒᠐᠒᠖');
+		expect(mongolianDigits('2026')).toBe('᠒᠐᠒᠖');
 		expect(numeral(3230, 'mn-Mong')).toBe('᠓᠒᠓᠐');
 		expect(numeral(3230, 'en')).toBe('3230');
 		expect(day('2026-11-27', 'en')).toBe('27 Nov 2026');
@@ -90,25 +91,27 @@ describe('numbers and dates', () => {
 	});
 });
 
-describe('Person', () => {
+describe('PersonName, linked', () => {
 	it('names a person shown by name in each language, and links them', () => {
-		expect(renderIn('en', Person, { person: NAMED }).body).toMatch(
+		expect(renderIn('en', PersonName, { person: NAMED, link: true }).body).toMatch(
 			/href="\/en\/u\/1"[^>]*>[\s\S]*Batmend Ganbaatar/
 		);
-		expect(renderIn('mn-MN', Person, { person: NAMED }).body).toContain('Батмэнд Ганбаатар');
-		const bichig = renderIn('mn-Mong', Person, { person: NAMED }).body;
+		expect(renderIn('mn-MN', PersonName, { person: NAMED, link: true }).body).toContain(
+			'Батмэнд Ганбаатар'
+		);
+		const bichig = renderIn('mn-Mong', PersonName, { person: NAMED, link: true }).body;
 		expect(bichig).toContain('ᠪᠠᠲᠤᠮᠡᠨᠳᠦ');
 		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Батмэнд Ганбаатар</span>');
 		expect(bichig).toContain('href="/u/1"');
 	});
 
 	it('shows anyone else by their number', () => {
-		const en = renderIn('en', Person, { person: { id: 42, name: null } }).body;
+		const en = renderIn('en', PersonName, { person: { id: 42, name: null }, link: true }).body;
 		expect(en).toContain('№ 42');
 		expect(en).toContain('href="/en/u/42"');
-		expect(
-			renderIn('en', Person, { person: { id: 42, name: null }, link: false }).body
-		).not.toContain('href');
+		expect(renderIn('en', PersonName, { person: { id: 42, name: null } }).body).not.toContain(
+			'href'
+		);
 	});
 });
 

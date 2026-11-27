@@ -4,9 +4,9 @@ export const DEFAULT_LIMIT = 20;
 export const MAX_LIMIT = 100;
 export const MAX_OFFSET = 1000;
 /** Trigram search finds nothing in a shorter text. */
-export const MIN_SUBSTRING = 3;
+const MIN_SUBSTRING = 3;
 /** The most substring matches considered, so a common trigram cannot make a query slow. */
-export const SUBSTRING_CAP = 1000;
+const SUBSTRING_CAP = 1000;
 
 export type Stage = 'exact' | 'prefix' | 'substring';
 const STAGES: Stage[] = ['exact', 'prefix', 'substring'];
@@ -62,7 +62,7 @@ const whole = (value: number | undefined, fallback: number, max: number) =>
 /** D1 refuses a compound SELECT of more than five terms; the statement has at most four. */
 export const MAX_COMPOUND = 5;
 /** A key shorter than this is a short prefix, which matches only short keys. */
-export const SHORT_PREFIX = 3;
+const SHORT_PREFIX = 3;
 /**
  * The longest key a short prefix matches, as `search_keys_short` (migrations/0001) indexes
  * them: a one-letter prefix otherwise reads tens of thousands of rows, on every keystroke.

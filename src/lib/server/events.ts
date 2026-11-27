@@ -1,20 +1,6 @@
+import type { EventType } from '../events/event.ts';
 import { eventHash, GENESIS } from '../events/hash.ts';
 import { all, first, insertRows, page, scan, type Page } from './db.ts';
-
-export const EVENT_TYPES = [
-	'word.import',
-	'word.create',
-	'word.edit',
-	'word.split',
-	'suggestion.open',
-	'suggestion.propose',
-	'suggestion.accept',
-	'suggestion.reject',
-	'suggestion.withdraw',
-	'role.change',
-	'rollback'
-] as const;
-export type EventType = (typeof EVENT_TYPES)[number];
 
 export interface EventDraft {
 	actor: number;
@@ -76,7 +62,7 @@ export const COLUMNS = [
 	'hash'
 ] as const;
 
-export const fromRow = (r: EventRow): StoredEvent => ({
+const fromRow = (r: EventRow): StoredEvent => ({
 	id: r.id,
 	at: r.at,
 	actor: r.actor,
@@ -239,6 +225,11 @@ export const eventsBySubject = (db: D1Database, subject: number, options: PageOp
 
 /** What changes an entry, as `/changes` and its feed list them; imports are the seed, not changes. */
 export const WORD_CHANGES = ['word.create', 'word.edit', 'word.split'] as const;
+/** The events that carry an entry's whole doc: each is one of its versions. */
+export const WORD_EVENTS = ['word.import', ...WORD_CHANGES] as const;
+/** Event types as an SQL list, `('a', 'b')`: constants, never input. */
+export const typesIn = (types: readonly EventType[]) =>
+	`(${types.map((t) => `'${t}'`).join(', ')})`;
 
 /**
  * The latest changes to entries, newest first. One indexed read per type, so that a log of

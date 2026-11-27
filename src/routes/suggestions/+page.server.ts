@@ -1,5 +1,5 @@
 import { isListTab, peopleOf, suggestionsIn, type ListTab } from '#lib/server/editorial/pages.ts';
-import { numberQuery } from '#lib/server/editorial/params.ts';
+import { numberQuery } from '#lib/server/params.ts';
 import { publicPage } from '#lib/server/cache.ts';
 import { bindings } from '#lib/server/platform.ts';
 import type { PageServerLoad } from './$types';

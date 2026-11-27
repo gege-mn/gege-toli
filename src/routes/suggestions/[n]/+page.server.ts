@@ -1,5 +1,6 @@
 import { error, fail, redirect, type RequestEvent } from '@sveltejs/kit';
 import { isReasonCode } from '#lib/content/reasons.ts';
+import { localizeAt } from '#lib/shell/locale.ts';
 import type { FieldErrors } from '#lib/editorial/errors.ts';
 import {
 	accept,
@@ -15,13 +16,13 @@ import {
 	withdrawSuggestion
 } from '#lib/server/editorial/index.ts';
 import { allowed, hereOf, PASSKEY_CHECK, ready, routeWithNext } from '#lib/server/guard.ts';
-import { here, numberParam } from '#lib/server/editorial/params.ts';
+import { numberParam } from '#lib/server/params.ts';
 import { formNumber, formText, overLimit, refused } from '#lib/server/editorial/post.ts';
 import { publicPage } from '#lib/server/cache.ts';
 import { people as peopleByIds } from '#lib/server/people.ts';
 import { bindings } from '#lib/server/platform.ts';
-import { atLeast, can } from '#lib/server/policy.ts';
-import type { SessionUser } from '#lib/session.ts';
+import { can } from '#lib/server/policy.ts';
+import { atLeast, type SessionUser } from '#lib/session.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
@@ -99,7 +100,7 @@ async function act(
 		if (e instanceof Refusal) return fail(e.status, { action: name, errors: e.errors });
 		throw e;
 	}
-	redirect(303, here(event.url, `/suggestions/${n}${done ? `?done=${done}` : ''}`));
+	redirect(303, localizeAt(event.url, `/suggestions/${n}${done ? `?done=${done}` : ''}`));
 }
 
 class Refusal extends Error {

@@ -2,10 +2,11 @@
 	// A person on the admin pages: their name as the site shows names, and
 	// always their number, linked to their admin page unless `link` is false.
 	// Editors see the name even of someone shown by number elsewhere.
-	import { numbered, type FullName } from '#lib/people.ts';
+	import type { FullName } from '#lib/people.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayNumbered } from '#lib/ui/format.ts';
 	import Name from '#lib/ui/PersonName.svelte';
-	import { numeral } from '#lib/ui/format.ts';
 
 	type Props = {
 		id: number;
@@ -21,12 +22,7 @@
 
 {#snippet inside()}
 	{#if name}<Name person={{ id, name }} class="script" />{/if}
-	<span
-		class={['number', vertical && 'upright-number']}
-		aria-hidden={vertical ? 'true' : undefined}
-	>
-		{vertical ? `№ ${numeral(id)}` : numbered(id)}
-	</span>{#if vertical}<span class="vh">{numbered(id)}</span>{/if}
+	<span class="number"><Figure of={sayNumbered(id)} /></span>
 {/snippet}
 
 {#if link}

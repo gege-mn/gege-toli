@@ -96,6 +96,9 @@ export function localize(path: string, locale: Locale = getLocale()): string {
 	return prefix + path;
 }
 
+/** A route in the language of the address a request came to: where a server sends it next. */
+export const localizeAt = (url: URL, path: string) => localize(path, localeOfPath(url.pathname));
+
 /**
  * Which of the other languages a browser asks for first, if any: the first of
  * its languages that is one of ours decides, so a browser that prefers bichig,

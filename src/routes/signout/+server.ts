@@ -1,10 +1,10 @@
 import { redirect } from '@sveltejs/kit';
 import { signOut } from '#lib/server/auth/service.ts';
 import { bindings } from '#lib/server/platform.ts';
-import { localeOfPath, localize } from '#lib/shell/locale.ts';
+import { localizeAt } from '#lib/shell/locale.ts';
 import type { RequestHandler } from './$types';
 
-const home = (url: URL) => localize('/', localeOfPath(url.pathname));
+const home = (url: URL) => localizeAt(url, '/');
 
 // The account menu's form posts here; SvelteKit's origin check covers it, as
 // it does every form post.

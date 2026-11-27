@@ -127,7 +127,7 @@ describe('GET /changes.atom', () => {
 		expect(edit).toContain('<author><name>№ 2</name><uri>https://toli.example/u/2</uri></author>');
 		expect(edit).toContain(doc(10579).bichig);
 		expect(edit).toContain('Шийдсэн · Ruled');
-		expect(create).toContain('<title>Нэмсэн: ийм · Added: eimü</title>');
+		expect(create).toContain('<title>Шинэ үг нэмсэн: ийм · Added: eimü</title>');
 		expect(create).toContain('<author><name>Бат Ган · Bat Gan</name>');
 		for (const e of entries) {
 			const id = /<link[^>]* hreflang="mn-Mong" href="https:\/\/toli\.example\/w\/(\d+)"\/>/.exec(

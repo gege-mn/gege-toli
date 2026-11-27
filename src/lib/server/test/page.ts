@@ -1,41 +1,41 @@
-import type { SessionUser } from '../../session.ts';
+// What a public page's `load` is given in a test, and what its component is then given.
 
-const ORIGIN = 'https://toli.gege.mn';
+import type { Locale } from '#lib/paraglide/runtime.js';
+import type { SessionUser } from '../../session.ts';
+import { routeEvent } from './route.ts';
+
+export interface PageCall {
+	db?: D1Database;
+	/** Puts the path in this language and makes it the page's. */
+	locale?: Locale;
+	files?: R2Bucket;
+	params?: Record<string, string>;
+	user?: SessionUser | null;
+}
 
 /**
- * What a page's `load` is given in a test: the address, its params, the database as the
- * platform, nobody signed in unless said, and the headers it sets, kept to read back.
+ * The event for `path` (as bichig has it), nobody signed in unless said, and the headers its
+ * load sets, kept to read back.
  */
-export function pageEvent(
-	db: D1Database,
-	path: string,
-	params: Record<string, string> = {},
-	user: SessionUser | null = null
-) {
-	const url = new URL(ORIGIN + path);
-	const headers: Record<string, string> = {};
-	const event = {
-		url,
+export function pageEvent(path: string, { db, locale, files, params, user }: PageCall = {}) {
+	const event = routeEvent({
+		db: db as D1Database,
+		path,
+		locale,
+		files: files ?? fakeFiles(),
 		params,
-		request: new Request(url),
-		locals: { user },
-		platform: { env: { DB: db, ORIGIN } },
-		setHeaders: (more: Record<string, string>) => Object.assign(headers, more),
-		route: { id: null },
-		parent: () => Promise.resolve({ user })
-	};
-	return { event: event as never, headers };
+		user,
+		origin: 'https://toli.gege.mn'
+	});
+	return { event: event as never, headers: event.headersSet };
 }
 
-/** Characters a page never carries as themselves; it writes them as references. */
-export const RAW_INVISIBLE = /[\u180A-\u180F\u200B-\u200F\u202F\u2060-\u206F\uFEFF]/u;
+/** An R2 bucket that holds only these objects, as text. */
+export const fakeFiles = (objects: Record<string, string> = {}) =>
+	({
+		get: (key: string) =>
+			Promise.resolve(key in objects ? { text: () => Promise.resolve(objects[key]) } : null)
+	}) as unknown as R2Bucket;
 
-/** What a thrown SvelteKit `error()` or `redirect()` carries. */
-export async function thrown(p: unknown): Promise<{ status: number; location?: string }> {
-	try {
-		await p;
-	} catch (e) {
-		return e as { status: number; location?: string };
-	}
-	throw new Error('it did not throw');
-}
+/** What a load returned, as a page's props. */
+export const props = (data: unknown) => ({ data }) as never;

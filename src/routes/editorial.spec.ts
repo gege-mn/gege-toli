@@ -24,17 +24,10 @@ import {
 	reset,
 	REV
 } from '#lib/server/editorial/test/fixtures.ts';
-import {
-	act,
-	dataOf,
-	load,
-	RAW_INVISIBLE,
-	seedReal,
-	type Answer
-} from '#lib/server/editorial/test/route.ts';
+import { act, dataOf, load, seedReal, type Answer } from '#lib/server/editorial/test/route.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import type { Locale } from '#lib/paraglide/runtime.js';
-import { renderIn } from '#lib/testing/render.ts';
+import { RAW_INVISIBLE, renderIn } from '#lib/testing/render.ts';
 import * as newPage from './new/+page.server.ts';
 import NewPage from './new/+page.svelte';
 import * as reviewPage from './review/+page.server.ts';

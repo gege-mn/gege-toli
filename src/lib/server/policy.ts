@@ -1,4 +1,4 @@
-import { ROLES, type Role, type SessionUser } from '../session.ts';
+import { atLeast, type Role, type SessionUser } from '../session.ts';
 
 export const PASSKEY_FRESH_HOURS = 12;
 
@@ -9,9 +9,6 @@ export const EDITOR_MIN_DAYS_AS_REVIEWER = 180;
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
-
-export const rank = (role: Role) => ROLES.indexOf(role);
-export const atLeast = (role: Role, min: Role) => rank(role) >= rank(min);
 
 /**
  * Adding or removing a passkey, and deleting the account, need a check this recent: a session

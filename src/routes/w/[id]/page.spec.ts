@@ -1,8 +1,10 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { changeEntry, getEntry } from '#lib/server/entries.ts';
 import { freshDb } from '#lib/server/test/db.ts';
-import { pageEvent, RAW_INVISIBLE, thrown } from '#lib/server/test/page.ts';
-import { clear, seedReal } from '#lib/server/test/real.ts';
+import { pageEvent } from '#lib/server/test/page.ts';
+import { answer } from '#lib/server/test/route.ts';
+import { RAW_INVISIBLE } from '#lib/testing/render.ts';
+import { clear, seedReal } from '#lib/server/test/words.ts';
 import { renderIn } from '#lib/testing/render.ts';
 import { load } from './+page.server.ts';
 import Page from './+page.svelte';
@@ -20,7 +22,7 @@ beforeEach(async () => {
 
 type Data = Awaited<ReturnType<typeof load>>;
 const open = async (id: string, user = null) => {
-	const { event, headers } = pageEvent(db, `/w/${id}`, { id }, user);
+	const { event, headers } = pageEvent(`/w/${id}`, { db, params: { id }, user });
 	const data = await load(event);
 	return { data, headers };
 };
@@ -48,14 +50,14 @@ describe('load /w/[id]', () => {
 			ready: true,
 			passkeyFresh: false
 		} as const;
-		const { event, headers } = pageEvent(db, '/w/3230', { id: '3230' }, user);
+		const { event, headers } = pageEvent('/w/3230', { db, params: { id: '3230' }, user });
 		await load(event);
 		expect(headers['cache-control']).toBe('private, no-cache');
 	});
 
 	it('is not found for a number with no entry, or no number', async () => {
 		for (const id of ['99999', '0', '-1', '01', 'abc', '3230x', '1e3']) {
-			expect((await thrown(open(id))).status, id).toBe(404);
+			expect(await answer(() => open(id)), id).toEqual({ kind: 'error', status: 404 });
 		}
 	});
 });

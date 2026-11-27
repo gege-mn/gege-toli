@@ -10,7 +10,7 @@ export interface SplitProposal {
 }
 
 const OMITTED = new Set(['id', 'status', 'review']);
-export const PROPOSAL_FIELDS = FIELDS.filter((f) => !OMITTED.has(f));
+const PROPOSAL_FIELDS = FIELDS.filter((f) => !OMITTED.has(f));
 
 /** The entry's proposal: what a suggestion against it starts from. */
 export function proposalOf(word: Word): Proposal {

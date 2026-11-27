@@ -1,6 +1,6 @@
-import type { Role, SessionUser } from '../../session.ts';
+import { rank, type Role, type SessionUser } from '../../session.ts';
 import type { RoleRequest } from '../editorial/index.ts';
-import { can, personNeedsSecondEditor, rank, type Eligibility, type Unmet } from '../policy.ts';
+import { can, personNeedsSecondEditor, type Eligibility, type Unmet } from '../policy.ts';
 
 /** `direct`: done at once; `request`: asks for a second editor, and nothing changes yet. */
 export type Mode = 'direct' | 'request';

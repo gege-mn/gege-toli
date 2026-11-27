@@ -1,6 +1,7 @@
 import { STATUS_TERMS } from '../content/glossary.ts';
 import { fullName, type Contributor } from '../contributors.ts';
 import { m } from '../paraglide/messages.js';
+import { numbered } from '../people.ts';
 import type { Status, Word } from '../words.ts';
 import { all } from './db.ts';
 import { head, recentWordChanges, type StoredEvent } from './events.ts';
@@ -10,7 +11,7 @@ export const FEED_SIZE = 50;
 export const SITEMAP_ENTRIES = 2000;
 
 /** The three languages of a page and where each lives; bichig, at the root, is the default. */
-export const LANGUAGES = [
+const LANGUAGES = [
 	{ hreflang: 'mn-Mong', prefix: '' },
 	{ hreflang: 'mn-MN', prefix: '/mn' },
 	{ hreflang: 'en', prefix: '/en' }
@@ -44,9 +45,9 @@ const FEED_TEXT = {
 };
 
 const ACTION: Record<string, [string, string]> = {
-	'word.create': both(m.search_changeCreate),
-	'word.edit': both(m.search_changeEdit),
-	'word.split': both(m.search_changeSplit)
+	'word.create': both(m.log_typeCreate),
+	'word.edit': both(m.log_typeEdit),
+	'word.split': both(m.log_typeSplit)
 };
 
 const STATUS = Object.fromEntries(
@@ -64,7 +65,7 @@ interface UserRow extends Record<string, unknown> {
 
 /** How the feed names a contributor: their Cyrillic (or bichig) and Latin names, or their number. */
 export function authorName(row: UserRow | undefined, id: number): string {
-	if (!row || row.display !== 'named' || !row.name) return `№ ${id}`;
+	if (!row || row.display !== 'named' || !row.name) return numbered(id);
 	const name = JSON.parse(row.name) as NonNullable<Contributor['name']>;
 	const first = fullName(name.cyrillic ?? name.bichig);
 	return name.latin ? `${first} · ${fullName(name.latin)}` : first;
@@ -76,7 +77,7 @@ export interface FeedItem {
 }
 
 /** The Atom feed of the latest changes to entries, in Cyrillic and English. */
-export function atomFeed(origin: string, items: readonly FeedItem[], updated: string): string {
+function atomFeed(origin: string, items: readonly FeedItem[], updated: string): string {
 	const entries = items.map(({ event, author }) => {
 		const data = event.data as { doc: Word; into?: number };
 		const w = data.doc;

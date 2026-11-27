@@ -1,9 +1,8 @@
-import { ROLES, type Role, type SessionUser } from '../../session.ts';
+import { atLeast, ROLES, type Role, type SessionUser } from '../../session.ts';
 import type { Basis, Status, Word } from '../../words.ts';
 import { first } from '../db.ts';
 import { EntryError } from '../entries.ts';
 import { limitUser, type UserLimit } from '../auth/limits.ts';
-import { atLeast, can } from '../policy.ts';
 
 export type EditorialErrorCode =
 	/** The person may not do this, or not to this. */
@@ -169,8 +168,6 @@ export async function acting(db: D1Database, user: SessionUser | null): Promise<
 export function allow(ok: boolean, action: string): void {
 	if (!ok) throw new EditorialError('forbidden', [`may not ${action}`]);
 }
-
-export const mayDecide = (me: SessionUser) => can(me, 'decide');
 
 /** The review an editor's decision gives an entry of `status`: none while it is unreviewed. */
 export const reviewFor = (

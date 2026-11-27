@@ -15,6 +15,7 @@
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import { roleLabel } from '#lib/ui/format.ts';
 	import Gloss from '#lib/ui/Gloss.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -45,17 +46,17 @@
 			<Stat value={o.people.total} label={m.admin_statPeople} href={localize('/admin/people')} />
 			<Stat
 				value={o.people.contributor}
-				label={m.admin_roleContributor}
+				label={roleLabel('contributor')}
 				href={localize('/admin/people?role=contributor')}
 			/>
 			<Stat
 				value={o.people.reviewer}
-				label={m.admin_roleReviewer}
+				label={roleLabel('reviewer')}
 				href={localize('/admin/people?role=reviewer')}
 			/>
 			<Stat
 				value={o.people.editor}
-				label={m.admin_roleEditor}
+				label={roleLabel('editor')}
 				href={localize('/admin/people?role=editor')}
 			/>
 			<Stat

@@ -34,7 +34,7 @@ export const hashInput = (e: HashedFields) =>
 		.map(part)
 		.join('\n');
 
-export const toHex = (bytes: ArrayBuffer | Uint8Array) =>
+const toHex = (bytes: ArrayBuffer | Uint8Array) =>
 	Array.from(bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), (b) =>
 		b.toString(16).padStart(2, '0')
 	).join('');

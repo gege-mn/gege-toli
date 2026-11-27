@@ -11,10 +11,10 @@
 		reasonMeaning,
 		reasonWords,
 		seoText,
-		STATE_LABEL,
-		termWords
+		STATE_LABEL
 	} from '#lib/editorial/words.ts';
 	import { m } from '#lib/paraglide/messages.js';
+	import { numbered } from '#lib/people.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Bichig from '#lib/ui/Bichig.svelte';
@@ -22,7 +22,7 @@
 	import Card from '#lib/ui/Card.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
-	import { sayDate, sayNumber } from '#lib/ui/format.ts';
+	import { sayDate, sayNumber, sayNumbered, statusLabel, termLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -40,7 +40,7 @@
 	const word = $derived(
 		s.kind === 'split' ? (s.proposal as { keep: Proposal }).keep : (s.proposal as Proposal)
 	);
-	const title = $derived(`${seoText(KIND_LABEL[s.kind])} № ${s.id}`);
+	const title = $derived(`${seoText(KIND_LABEL[s.kind])} ${numbered(s.id)}`);
 	const failed = $derived(form as { action?: string; errors?: FieldErrors } | null);
 	const errorsOf = (action: string): FieldErrors =>
 		failed?.action === action ? (failed.errors ?? {}) : {};
@@ -59,7 +59,7 @@
 	const reasons = $derived(
 		REASONS.filter((r) => data.editor || r.reviewer).map((r) => ({
 			value: r.code,
-			label: termWords(r)
+			label: termLabel(r)
 		}))
 	);
 	const editorBlocked = $derived(data.editor && !data.passkeyFresh);
@@ -93,14 +93,14 @@
 	<header class="head">
 		<h1>
 			<Text of={KIND_LABEL[s.kind]} />
-			<span class="upright-number number">№ {s.id}</span>
+			<span class="upright-number number"><Figure of={sayNumbered(s.id)} /></span>
 		</h1>
 		<div class="tags">
 			<Badge label={STATE_LABEL[s.state]} tone={TONE[s.state]} />
 			{#if s.wordId !== null}
 				<a class="entry" href={localize(`/w/${s.wordId}`)}>
 					<Bichig text={word.bichig} twin={word.cyrillic[0]} size="lg" />
-					<span class="upright-number">№ {s.wordId}</span>
+					<span class="upright-number"><Figure of={sayNumbered(s.wordId)} /></span>
 				</a>
 			{:else}
 				<Bichig text={word.bichig} twin={word.cyrillic[0]} size="lg" />
@@ -212,8 +212,8 @@
 							name="status"
 							value="ruled"
 							options={[
-								{ value: 'ruled', label: m.statusRuled },
-								{ value: 'proposed', label: m.statusProposed }
+								{ value: 'ruled', label: statusLabel('ruled') },
+								{ value: 'proposed', label: statusLabel('proposed') }
 							]}
 							error={err('accept', 'status')}
 						/>

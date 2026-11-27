@@ -3,7 +3,7 @@
 	// one; for lists, what was added and what was taken away. A field with no
 	// old value (an entry's first state) shows only what it became. In the
 	// bichig site each field stands as a column, its name first.
-	import { BASIS_TERMS, KIND_TERMS, POS_TERMS } from '#lib/content/glossary.ts';
+	import { BASIS_TERMS } from '#lib/content/glossary.ts';
 	import type { Contributor } from '#lib/contributors.ts';
 	import type { FieldChange } from '#lib/diff.ts';
 	import { m } from '#lib/paraglide/messages.js';
@@ -12,10 +12,10 @@
 	import Bichig from './Bichig.svelte';
 	import { FIELD_LABEL } from './events.ts';
 	import Figure from './Figure.svelte';
-	import { sayNumbered, termLabel } from './format.ts';
+	import { kindLabel, posLabel, sayNumbered, termLabel } from './format.ts';
 	import Icon from './Icon.svelte';
-	import Person from './Person.svelte';
 	import StatusBadge from './StatusBadge.svelte';
+	import PersonName from './PersonName.svelte';
 	import Text from './Text.svelte';
 	import When from './When.svelte';
 
@@ -43,9 +43,9 @@
 	{:else if field === 'status'}
 		<StatusBadge status={value as Status} />
 	{:else if field === 'kind'}
-		<span class="term"><Text of={termLabel(KIND_TERMS[value as Kind])} /></span>
+		<span class="term"><Text of={kindLabel(value as Kind)} /></span>
 	{:else if field === 'pos'}
-		<span class="term"><Text of={termLabel(POS_TERMS[value as Pos])} /></span>
+		<span class="term"><Text of={posLabel(value as Pos)} /></span>
 	{:else if field === 'unstableN'}
 		<span class="term"><Text of={m.history_yes} /></span>
 	{:else if field === 'replacedBy'}
@@ -63,7 +63,7 @@
 	{@const r = value[side]}
 	{#if r}
 		<span class="review">
-			<Person person={who(r.by)} />
+			<PersonName person={who(r.by)} link />
 			<When at={r.date} />
 			<span class="term"><Text of={termLabel(BASIS_TERMS[r.basis])} /></span>
 		</span>

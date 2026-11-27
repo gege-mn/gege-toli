@@ -7,11 +7,9 @@ import { addComment, hideComment, vote } from './discussion.ts';
 import { diffProposal } from './proposal.ts';
 import {
 	getSuggestion,
+	LIVE,
 	listSuggestions,
 	openSuggestion,
-	openSuggestions,
-	recentSuggestions,
-	suggestionsByEntry,
 	suggestionsByPerson,
 	withdrawSuggestion
 } from './suggestions.ts';
@@ -262,14 +260,20 @@ describe('lists', () => {
 		await addComment(db, as(REV), c.id, 'spam');
 		await hideComment(db, as(REV), comment.id + 1);
 
-		const first = await recentSuggestions(db, { limit: 2 });
+		const first = await listSuggestions(db, {}, { limit: 2 });
 		expect(first.items.map((s) => s.id)).toEqual([c.id, b.id]);
 		expect(first.items[0]).toMatchObject({ up: 2, down: 1, comments: 1 });
-		const rest = await recentSuggestions(db, { limit: 2, before: first.next });
+		const rest = await listSuggestions(db, {}, { limit: 2, before: first.next });
 		expect(rest).toMatchObject({ items: [{ id: a.id, state: 'withdrawn' }], next: null });
 
-		expect((await openSuggestions(db)).items.map((s) => s.id)).toEqual([c.id, b.id]);
-		expect((await suggestionsByEntry(db, id)).items.map((s) => s.id)).toEqual([c.id, b.id]);
+		expect((await listSuggestions(db, { states: LIVE })).items.map((s) => s.id)).toEqual([
+			c.id,
+			b.id
+		]);
+		expect((await listSuggestions(db, { wordId: id })).items.map((s) => s.id)).toEqual([
+			c.id,
+			b.id
+		]);
 		expect((await suggestionsByPerson(db, CARA)).items.map((s) => s.id)).toEqual([c.id, a.id]);
 		expect((await listSuggestions(db, { kind: 'new' })).items.map((s) => s.id)).toEqual([a.id]);
 		expect((await listSuggestions(db, { states: [] })).items).toEqual([]);

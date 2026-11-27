@@ -14,7 +14,7 @@ import { seed } from '../seed.ts';
 const DATA = join(import.meta.dirname, '../../../../data');
 
 /** Ruled by contributor 1, and two that nobody has reviewed. */
-export const ENTRY_IDS = [45279, 45709, 46144, 24817, 24818];
+const ENTRY_IDS = [45279, 45709, 46144, 24817, 24818];
 
 function realEntries(ids: readonly number[]): Map<string, string> {
 	const files = new Map<string, string>();
@@ -37,7 +37,7 @@ const name = (given: string, father: string) => ({
  * named in bichig and Cyrillic, a reviewer; 4 named, who has done nothing; 5 named in bichig
  * only.
  */
-export function contributorsFile(): string {
+function contributorsFile(): string {
 	const owner = readFileSync(join(DATA, 'contributors.jsonl'), 'utf8').split('\n')[0];
 	return (
 		[

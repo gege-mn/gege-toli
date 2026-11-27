@@ -1,11 +1,12 @@
 import { error, fail, redirect } from '@sveltejs/kit';
+import { localizeAt } from '#lib/shell/locale.ts';
 import type { FieldErrors } from '#lib/editorial/errors.ts';
 import { isKind, isPos } from '#lib/editorial/form.ts';
 import { splitParts, type SplitPick } from '#lib/editorial/split.ts';
 import { getEntry } from '#lib/server/entries.ts';
 import { EditorialError, proposalOf, splitEntry } from '#lib/server/editorial/index.ts';
 import { allowed } from '#lib/server/guard.ts';
-import { here, numberParam, numberQuery } from '#lib/server/editorial/params.ts';
+import { numberParam, numberQuery } from '#lib/server/params.ts';
 import { formNumber, formText, refused } from '#lib/server/editorial/post.ts';
 import { bindings } from '#lib/server/platform.ts';
 import { needsSecondEditor } from '#lib/server/policy.ts';
@@ -90,8 +91,8 @@ export const actions: Actions = {
 			return r;
 		}
 		if (out.state === 'pending') {
-			redirect(303, here(event.url, `/suggestions/${out.suggestionId}?done=pending`));
+			redirect(303, localizeAt(event.url, `/suggestions/${out.suggestionId}?done=pending`));
 		}
-		redirect(303, here(event.url, `/w/${id}/split?done=split&into=${out.into}`));
+		redirect(303, localizeAt(event.url, `/w/${id}/split?done=split&into=${out.into}`));
 	}
 };

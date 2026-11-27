@@ -21,7 +21,7 @@ import {
 import { freshDb } from '../test/db.ts';
 import { abilities, NONE, type Subject } from './abilities.ts';
 import { proposalFromForm } from './entry.ts';
-import { positive, utcTime } from './forms.ts';
+import { utcTime } from './forms.ts';
 import { asNumber, overview, personDetail, searchPeople } from './people.ts';
 import { ownerRecoverySql, resetPasskeys, setVerified } from './recovery.ts';
 import { openSeal, planDigest, SEAL_MINUTES, sealPlan } from './seal.ts';
@@ -146,12 +146,7 @@ describe('form fields', () => {
 		}
 	});
 
-	it('reads whole numbers from 1, and a contributor number however it is typed', () => {
-		expect(positive('12')).toBe(12);
-		expect(positive(' 3 ')).toBe(3);
-		for (const bad of ['0', '-1', '1.5', 'x', '', undefined, '1234567890']) {
-			expect(positive(bad)).toBeNull();
-		}
+	it('reads a contributor number however it is typed', () => {
 		expect(asNumber('№ 12')).toBe(12);
 		expect(asNumber('#7')).toBe(7);
 		expect(asNumber('No. 4')).toBe(4);

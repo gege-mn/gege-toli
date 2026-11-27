@@ -1,9 +1,9 @@
-import type { SessionUser } from '../../session.ts';
+import { atLeast, type SessionUser } from '../../session.ts';
 import type { Status, Word } from '../../words.ts';
 import { all, first, page, prepare, type Page, type Value } from '../db.ts';
 import { getEntry, planEntryChanges, type Change, type Entry } from '../entries.ts';
-import { eventsBySuggestion, transact, type StoredEvent } from '../events.ts';
-import { atLeast, can } from '../policy.ts';
+import { eventsBySuggestion, transact, typesIn, WORD_EVENTS, type StoredEvent } from '../events.ts';
+import { can } from '../policy.ts';
 import {
 	acting,
 	allow,
@@ -416,30 +416,15 @@ export async function listSuggestions(
 	};
 }
 
-export const openSuggestions = (db: D1Database, options: ListOptions = {}) =>
-	listSuggestions(db, { states: LIVE }, options);
-export const recentSuggestions = (db: D1Database, options: ListOptions = {}) =>
-	listSuggestions(db, {}, options);
-export const suggestionsByEntry = (db: D1Database, wordId: number, options: ListOptions = {}) =>
-	listSuggestions(db, { wordId }, options);
 export const suggestionsByPerson = (db: D1Database, actor: number, options: ListOptions = {}) =>
 	listSuggestions(db, { actor }, options);
-/** Accepted by one editor, waiting for a second: for the review queue. */
-export const awaitingSecond = (db: D1Database, options: ListOptions = {}) =>
-	listSuggestions(db, { states: ['pending'] }, options);
-
-const WORD_EVENTS = "('word.import', 'word.create', 'word.edit', 'word.split')";
 
 /** The entry as it was at `version`, from its history: version n is its nth word event. */
-export async function docAtVersion(
-	db: D1Database,
-	wordId: number,
-	version: number
-): Promise<Word | null> {
+async function docAtVersion(db: D1Database, wordId: number, version: number): Promise<Word | null> {
 	if (!Number.isInteger(version) || version < 1) return null;
 	const row = await first<{ data: string }>(
 		db,
-		`SELECT data FROM events WHERE word_id = ? AND type IN ${WORD_EVENTS} ORDER BY id LIMIT 1 OFFSET ?`,
+		`SELECT data FROM events WHERE word_id = ? AND type IN ${typesIn(WORD_EVENTS)} ORDER BY id LIMIT 1 OFFSET ?`,
 		wordId,
 		version - 1
 	);

@@ -8,7 +8,7 @@
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
-	import { sayDate, sayNumber } from '#lib/ui/format.ts';
+	import { sayDate, sayNumber, sayNumbered } from '#lib/ui/format.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Label } from '#lib/ui/words.ts';
@@ -47,7 +47,7 @@
 		<span class="cyrillic" lang="mn-Cyrl">{word.cyrillic.join(', ')}</span>
 	</a>
 	<span class="tags">
-		<span class="upright-number number">№ {item.id}</span>
+		<span class="upright-number number"><Figure of={sayNumbered(item.id)} /></span>
 		<Badge label={KIND_LABEL[item.kind]} tone="accent" look="outline" />
 		<Badge label={STATE_LABEL[item.state]} tone={TONE[item.state]} />
 	</span>

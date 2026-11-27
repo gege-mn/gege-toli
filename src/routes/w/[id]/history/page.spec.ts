@@ -2,8 +2,10 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { changeEntry, getEntry } from '#lib/server/entries.ts';
 import { appendEvents } from '#lib/server/events.ts';
 import { freshDb } from '#lib/server/test/db.ts';
-import { pageEvent, RAW_INVISIBLE, thrown } from '#lib/server/test/page.ts';
-import { clear, seedReal } from '#lib/server/test/real.ts';
+import { pageEvent } from '#lib/server/test/page.ts';
+import { answer } from '#lib/server/test/route.ts';
+import { RAW_INVISIBLE } from '#lib/testing/render.ts';
+import { clear, seedReal } from '#lib/server/test/words.ts';
 import { renderIn, skippedHeading } from '#lib/testing/render.ts';
 import { load } from './+page.server.ts';
 import Page from './+page.svelte';
@@ -19,7 +21,7 @@ beforeEach(async () => {
 
 type Data = Awaited<ReturnType<typeof load>>;
 const open = async (id: string) => {
-	const { event, headers } = pageEvent(db, `/w/${id}/history`, { id });
+	const { event, headers } = pageEvent(`/w/${id}/history`, { db, params: { id } });
 	return { data: await load(event), headers };
 };
 const show = (locale: 'mn-Mong' | 'mn-MN' | 'en', data: Data) =>
@@ -59,8 +61,8 @@ describe('load /w/[id]/history', () => {
 	});
 
 	it('is not found for an entry that does not exist', async () => {
-		expect((await thrown(open('99999'))).status).toBe(404);
-		expect((await thrown(open('x'))).status).toBe(404);
+		expect(await answer(() => open('99999'))).toEqual({ kind: 'error', status: 404 });
+		expect(await answer(() => open('x'))).toEqual({ kind: 'error', status: 404 });
 	});
 });
 

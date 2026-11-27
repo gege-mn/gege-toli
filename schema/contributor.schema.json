@@ -2,10 +2,10 @@
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"$id": "https://github.com/gege-mn/gege-toli/schema/contributor.schema.json",
 	"title": "Gege Toli contributor",
-	"description": "One line of data/contributors.jsonl. The name is given in bichig, and optionally in Cyrillic and Latin; every script given has the same name parts.",
+	"description": "One line of data/contributors.jsonl. Someone shown by number alone has no name; a name is given in bichig, and optionally in Cyrillic and Latin; every script given has the same name parts.",
 	"type": "object",
 	"additionalProperties": false,
-	"required": ["id", "name"],
+	"required": ["id"],
 	"properties": {
 		"id": {
 			"type": "integer",

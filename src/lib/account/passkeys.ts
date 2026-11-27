@@ -14,8 +14,8 @@ export type Outcome =
 
 type Answer = { ok: true; options?: unknown } | { ok: false; code?: string };
 
-export const REGISTER = '/account/passkeys/register';
-export const CHECK = '/account/passkeys/check';
+const REGISTER = '/account/passkeys/register';
+const CHECK = '/account/passkeys/check';
 
 async function post(path: string, body: object): Promise<Answer> {
 	try {

@@ -85,7 +85,7 @@ export interface PeopleQuery {
 	blocked?: boolean;
 }
 
-export const PEOPLE_PAGE = 50;
+const PEOPLE_PAGE = 50;
 
 /** A number typed as one: digits, perhaps after № or #. */
 export const asNumber = (q: string): number | null => {
@@ -205,12 +205,12 @@ const toChange = (r: ChangeRow): RoleChange => {
 const CHANGES = `SELECT id, at, actor, subject, data, reason FROM events WHERE type = 'role.change'`;
 
 /** A person's role changes, newest first. */
-export const roleHistory = async (db: D1Database, subject: number) =>
+const roleHistory = async (db: D1Database, subject: number) =>
 	(await all<ChangeRow>(db, `${CHANGES} AND subject = ? ORDER BY id DESC LIMIT 100`, subject)).map(
 		toChange
 	);
 
-export const recentRoleChanges = async (db: D1Database, limit = 10) =>
+const recentRoleChanges = async (db: D1Database, limit = 10) =>
 	(await all<ChangeRow>(db, `${CHANGES} ORDER BY id DESC LIMIT ?`, limit)).map(toChange);
 
 export interface PasskeyReset {
@@ -221,7 +221,7 @@ export interface PasskeyReset {
 	at: string;
 }
 
-export const passkeyResets = (db: D1Database, subject: number) =>
+const passkeyResets = (db: D1Database, subject: number) =>
 	all<PasskeyReset>(
 		db,
 		'SELECT id, actor, reason, removed, at FROM passkey_resets WHERE subject = ? ORDER BY id DESC',
@@ -292,7 +292,7 @@ export interface Overview {
 	names: Record<number, Name>;
 }
 
-export const OVERVIEW_CANDIDATES = 20;
+const OVERVIEW_CANDIDATES = 20;
 
 export async function overview(db: D1Database, viewer: number, now: Date): Promise<Overview> {
 	const [counts, requests, recent, candidates] = await Promise.all([

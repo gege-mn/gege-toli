@@ -45,7 +45,7 @@ export const EVENT_FIELDS = [
 	'hash'
 ] as const;
 
-export function canonicalEvent(e: LogEvent): LogEvent {
+function canonicalEvent(e: LogEvent): LogEvent {
 	const out: Record<string, unknown> = {};
 	for (const key of EVENT_FIELDS) if (e[key] !== undefined) out[key] = e[key];
 	return out as unknown as LogEvent;

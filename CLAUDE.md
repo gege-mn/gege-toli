@@ -15,7 +15,11 @@ must all pass before anything is called done. `pnpm run format` writes the
 house style. `pnpm run dev` runs the site against the local D1;
 `pnpm run db:reset` rebuilds that database from `data/`, and `pnpm run db:owner`
 gives contributor 1 the address in `TOLI_OWNER_EMAIL`. `pnpm run test:seed`
-seeds all of `data/` into a test database and verifies its hash chain.
+seeds all of `data/` into a test database, verifies its hash chain, then
+exports it again and checks the words and contributors come back byte for
+byte. `pnpm run gen` writes the Worker's binding types
+(`worker-configuration.d.ts`) after a change to `wrangler.jsonc`; `check` and
+`build` run it too.
 
 ## Rules
 
@@ -23,7 +27,9 @@ seeds all of `data/` into a test database and verifies its hash chain.
   ZWJ, ZWNJ, NNBSP (U+180A–180F, U+200B–200D, U+202F). Write `\uXXXX` escapes
   or build them from code points. File-writing tools can turn a `\u` escape
   into the raw character: after writing a file that mentions one, run
-  `pnpm run check:data`, which scans every file.
+  `pnpm run check:data`, which scans every text file git tracks or would
+  track (by extension: code, JSON, Markdown, HTML, CSS, SQL, YAML, text; not
+  `_headers` or extensionless dotfiles).
 - **Compare in script, never in romanization.** γ/g and q/k are one letter
   each: `toScript(a) === toScript(b)`.
 - **`data/` is written by tools only**: the site's export, or a script that

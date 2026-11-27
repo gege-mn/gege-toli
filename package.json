@@ -22,7 +22,7 @@
 		"preview": "wrangler dev --port 4173 --var ORIGIN:http://localhost:4173",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "pnpm run messages && wrangler types && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"check:watch": "pnpm run messages && wrangler types && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"test": "pnpm run messages && vitest --run --exclude '**/*.full.spec.ts'",

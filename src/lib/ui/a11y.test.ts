@@ -10,13 +10,13 @@ import Figure from './Figure.svelte';
 import {
 	formatDate,
 	formatNumber,
-	mongolianDigits,
 	sayDate,
 	sayFigures,
 	sayNumber,
 	sayNumbered,
 	sayNumeral
 } from './format.ts';
+import { mongolianDigits } from '#lib/shell/text.ts';
 import Gloss from './Gloss.svelte';
 import { langOf, uprightDigits } from './html.ts';
 import Pagination from './Pagination.svelte';

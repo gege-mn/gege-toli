@@ -108,7 +108,7 @@ is listed as `{"id": 7}`.
 ### The event log
 
 Every change made on the site is an event, and `data/events/<YYYY-MM>.jsonl`
-holds them, one per line in the order they happened, a file for each month
+(from the first export) holds them, one per line in the order they happened, a file for each month
 (UTC). Events are never changed or removed, and each carries the hash of the
 one before it, so the log is a chain anyone can check: change, drop or reorder
 one event and every hash after it stops matching.
@@ -132,7 +132,7 @@ an absent one as an empty string, in UTF-8: `prev`, `id`, `at`, `actor`,
 `type`, `word`, `suggestion`, `subject`, `data` written back with
 `JSON.stringify` (no spaces, keys in the order they appear), `reason`.
 
-`data/head.json` names the last event and its hash, the counts, and every file
+`data/head.json` (from the first export) names the last event and its hash, the counts, and every file
 with its size in bytes and SHA-256, so a copy can be checked against it.
 
 ### Snapshots

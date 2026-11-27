@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { SessionUser } from '#lib/session.ts';
+import { givenName, numbered } from '#lib/people.ts';
+import { atLeast, type SessionUser } from '#lib/session.ts';
 import { renderIn, snippet } from '#lib/testing/render.ts';
 import ErrorPage from '../../routes/+error.svelte';
-import { atLeast, givenName, numbered } from './account.ts';
 import HorizontalShell from './HorizontalShell.svelte';
 import LanguageMenu from './LanguageMenu.svelte';
 import LanguageOffer from './LanguageOffer.svelte';

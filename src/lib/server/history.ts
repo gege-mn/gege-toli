@@ -1,6 +1,6 @@
 import { diffWords } from '../diff.ts';
 import type { EntryLink, EventView } from '../history.ts';
-import { formatEvent } from '../events/event.ts';
+import { formatEvent, type EventType } from '../events/event.ts';
 import { eventHash, GENESIS, hashInput } from '../events/hash.ts';
 import type { Role } from '../session.ts';
 import type { Word } from '../words.ts';
@@ -9,19 +9,17 @@ import { entriesByBichig, getEntries, getEntry, history, type Entry } from './en
 import {
 	COLUMNS,
 	recentEvents,
+	WORD_CHANGES,
+	WORD_EVENTS,
 	type EventRow,
-	type EventType,
 	type StoredEvent
 } from './events.ts';
 import { publicEvent } from './export/events.ts';
 import { people, type Person } from './people.ts';
 
-/** The types that carry an entry's whole state in `data.doc`. */
-const DOC_TYPES = ['word.import', 'word.create', 'word.edit', 'word.split'] as const;
-
 const docOf = (e: StoredEvent): Word | null => {
 	const data = e.data as { doc?: Word } | null;
-	return (DOC_TYPES as readonly string[]).includes(e.type) && data?.doc ? data.doc : null;
+	return (WORD_EVENTS as readonly string[]).includes(e.type) && data?.doc ? data.doc : null;
 };
 
 function view(e: StoredEvent, before: Word | null | undefined): EventView {
@@ -47,7 +45,7 @@ function view(e: StoredEvent, before: Word | null | undefined): EventView {
 	return out;
 }
 
-export const entryLink = ({ word }: Entry): EntryLink => ({
+const entryLink = ({ word }: Entry): EntryLink => ({
 	id: word.id,
 	bichig: word.bichig,
 	roman: word.roman,
@@ -89,8 +87,8 @@ export const CHANGE_FILTERS = ['all', 'entries', 'suggestions', 'roles'] as cons
 export type ChangeFilter = (typeof CHANGE_FILTERS)[number];
 
 /** What each filter of `/changes` lists. The import is the seed of the dictionary, not a change. */
-export const FILTER_TYPES: Readonly<Record<ChangeFilter, readonly EventType[]>> = {
-	entries: ['word.create', 'word.edit', 'word.split', 'rollback'],
+const FILTER_TYPES: Readonly<Record<ChangeFilter, readonly EventType[]>> = {
+	entries: [...WORD_CHANGES, 'rollback'],
 	suggestions: [
 		'suggestion.open',
 		'suggestion.propose',
@@ -161,9 +159,9 @@ export async function recentChanges(
 						db
 							.prepare(
 								`SELECT data FROM events WHERE word_id = ? AND id < ?
-								AND type IN (${DOC_TYPES.map(() => '?').join(', ')}) ORDER BY id DESC LIMIT 1`
+								AND type IN (${WORD_EVENTS.map(() => '?').join(', ')}) ORDER BY id DESC LIMIT 1`
 							)
-							.bind(e.wordId, e.id, ...DOC_TYPES)
+							.bind(e.wordId, e.id, ...WORD_EVENTS)
 					)
 				);
 	const befores = new Map(

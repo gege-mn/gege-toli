@@ -3,7 +3,6 @@
 	// how it changed, the day they joined, and their work: the entries they
 	// reviewed and what they did, each linking to the entry. Someone shown by
 	// number is shown by their number and their work alone.
-	import { EVENT_LABELS, roleLabel } from '#lib/info/labels.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { numbered, spokenName } from '#lib/people.ts';
 	import { fullName } from '#lib/contributors.ts';
@@ -12,8 +11,9 @@
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import { EVENT_LABEL } from '#lib/ui/events.ts';
 	import Figure from '#lib/ui/Figure.svelte';
-	import { sayDate, sayFormatted, sayNumber, sayNumbered } from '#lib/ui/format.ts';
+	import { roleLabel, sayDate, sayFormatted, sayNumber, sayNumbered } from '#lib/ui/format.ts';
 	import Pagination from '#lib/ui/Pagination.svelte';
 	import PersonName from '#lib/ui/PersonName.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -187,7 +187,7 @@
 				{#each data.work.items as work (work.id)}
 					<li>
 						<span class="what">
-							{#if work.type !== 'word.import'}<Text of={EVENT_LABELS[work.type]} />{/if}
+							{#if work.type !== 'word.import'}<Text of={EVENT_LABEL[work.type]} />{/if}
 						</span>
 						{#if work.entry}{@render entry(work.entry)}{/if}
 						{#if work.role}

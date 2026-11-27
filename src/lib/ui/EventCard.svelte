@@ -3,7 +3,6 @@
 	// what it changed. The history of an entry shows each change in full; the
 	// list of recent changes names the entry and the fields that changed.
 	import { REASONS } from '#lib/content/reasons.ts';
-	import { ROLE_TERMS } from '#lib/content/glossary.ts';
 	import type { Contributor } from '#lib/contributors.ts';
 	import type { EntryLink, EventView } from '#lib/history.ts';
 	import { m } from '#lib/paraglide/messages.js';
@@ -13,10 +12,10 @@
 	import { EVENT_ICON, EVENT_LABEL, FIELD_LABEL } from './events.ts';
 	import FieldChanges from './FieldChanges.svelte';
 	import Figure from './Figure.svelte';
-	import { sayNumbered, termLabel } from './format.ts';
+	import { roleLabel, sayNumbered, termLabel } from './format.ts';
 	import Hash from './Hash.svelte';
 	import Icon from './Icon.svelte';
-	import Person from './Person.svelte';
+	import PersonName from './PersonName.svelte';
 	import Text from './Text.svelte';
 	import When from './When.svelte';
 
@@ -28,21 +27,12 @@
 		entries: Readonly<Record<number, EntryLink>>;
 		/** `full` shows every change; `summary` names the entry and the fields. */
 		detail?: 'full' | 'summary';
-		as?: 'li' | 'div';
 		/** The level of its heading: 2 under a page's h1, 3 inside a section. */
 		level?: 2 | 3;
 		class?: string;
 	};
 
-	let {
-		event,
-		people,
-		entries,
-		detail = 'full',
-		as = 'li',
-		level = 2,
-		class: className
-	}: Props = $props();
+	let { event, people, entries, detail = 'full', level = 2, class: className }: Props = $props();
 
 	const vertical = isVertical();
 	const who = (id: number) => people[id] ?? { id, name: null };
@@ -61,7 +51,7 @@
 	);
 </script>
 
-<Card {as} pad="md" class={['event', vertical ? 'v' : 'h', className].filter(Boolean).join(' ')}>
+<Card as="li" pad="md" class={['event', vertical ? 'v' : 'h', className].filter(Boolean).join(' ')}>
 	<header class="head">
 		<span class={['icon', event.type.split('.')[0]]}>
 			<Icon name={EVENT_ICON[event.type]} size={18} />
@@ -71,7 +61,7 @@
 		</svelte:element>
 		<p class="meta">
 			<When at={event.at} time />
-			<Person person={who(event.actor)} />
+			<PersonName person={who(event.actor)} link />
 		</p>
 	</header>
 
@@ -81,10 +71,10 @@
 
 	{#if event.role && event.subject !== null}
 		<p class="role">
-			<Person person={who(event.subject)} />
-			<span class="term"><Text of={termLabel(ROLE_TERMS[event.role.from])} /></span>
+			<PersonName person={who(event.subject)} link />
+			<span class="term"><Text of={roleLabel(event.role.from)} /></span>
 			<span class="arrow" aria-hidden="true"><Icon name="arrow-right" size={16} /></span>
-			<span class="term strong"><Text of={termLabel(ROLE_TERMS[event.role.to])} /></span>
+			<span class="term strong"><Text of={roleLabel(event.role.to)} /></span>
 		</p>
 	{/if}
 

@@ -26,7 +26,7 @@ function canonicalName(value: unknown): Contributor['name'] {
 	return out as Contributor['name'];
 }
 
-export function publicContributor(row: UserRow): Contributor {
+function publicContributor(row: UserRow): Contributor {
 	if (row.display !== 'named' || row.name === null) return { id: row.id };
 	const name: unknown = JSON.parse(row.name);
 	if (typeof name !== 'object' || name === null || !('bichig' in name)) return { id: row.id };

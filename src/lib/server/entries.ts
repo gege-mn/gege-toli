@@ -31,7 +31,7 @@ const fromRow = (r: WordRow): Entry => ({
 });
 
 /** Several Cyrillic headwords may be several words, until someone rules on it. */
-export const needsSplit = (w: Word) => w.cyrillic.length > 1 && w.status !== 'ruled';
+const needsSplit = (w: Word) => w.cyrillic.length > 1 && w.status !== 'ruled';
 
 export const WORD_COLUMNS = [
 	'id',

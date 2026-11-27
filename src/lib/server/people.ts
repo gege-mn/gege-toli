@@ -3,7 +3,7 @@ import type { Profile } from '../people.ts';
 import { ROLES, type Role } from '../session.ts';
 import type { Status, Word } from '../words.ts';
 import { all, first } from './db.ts';
-import { EVENT_TYPES, type EventType } from './events.ts';
+import { EVENT_TYPES, type EventType } from '../events/event.ts';
 
 /** A contributor as the public pages show them: a name only for those shown by it. */
 export interface Person {
@@ -105,7 +105,7 @@ export interface Paged<T> {
 }
 
 /** Every type of event but the imports, which would bury everything else. */
-export const WORK_TYPES = EVENT_TYPES.filter((t) => t !== 'word.import');
+const WORK_TYPES = EVENT_TYPES.filter((t) => t !== 'word.import');
 const IN_WORK = `type IN (${WORK_TYPES.map((t) => `'${t}'`).join(', ')})`;
 
 // Indexed by `words_review_by`; a query uses that index only with this very expression.
@@ -121,7 +121,7 @@ interface UserRow extends Record<string, unknown> {
 
 const isRole = (value: unknown): value is Role => ROLES.includes(value as Role);
 
-export function profileOf(row: UserRow): Profile {
+function profileOf(row: UserRow): Profile {
 	if (row.display !== 'named' || !row.name) return { id: row.id, name: null };
 	return {
 		id: row.id,

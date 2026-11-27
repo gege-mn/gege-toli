@@ -17,7 +17,6 @@
 		/** The buttons at its foot (across) or its far right (in columns). */
 		actions?: Snippet;
 		size?: 'sm' | 'md' | 'lg';
-		onclose?: () => void;
 		class?: string;
 	};
 
@@ -27,7 +26,6 @@
 		children,
 		actions,
 		size = 'md',
-		onclose,
 		class: className
 	}: Props = $props();
 
@@ -53,10 +51,7 @@
 	bind:this={dialog}
 	class={['dialog', size, vertical && 'upright', className]}
 	aria-labelledby="{id}-title"
-	onclose={() => {
-		open = false;
-		onclose?.();
-	}}
+	onclose={() => (open = false)}
 	onpointerdown={(event) => (pressedOutside = outside(event))}
 	onclick={(event) => {
 		if (pressedOutside && event.target === dialog) dialog?.close();

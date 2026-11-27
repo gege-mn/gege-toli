@@ -7,14 +7,7 @@ import { terms } from './terms.ts';
 import type { Page, TextLocale } from './types.ts';
 
 export { aboutBichig } from './about.ts';
-export {
-	escapeHtml,
-	isSafeUrl,
-	linksIn,
-	renderMarkdown,
-	renderWithOutline,
-	type Heading
-} from './markdown.ts';
+export { linksIn, type Heading } from './markdown.ts';
 export { TEXT_LOCALES, type Page, type TextLocale } from './types.ts';
 
 export const PAGES = { about, policy, terms, privacy } as const;
