@@ -26,8 +26,8 @@ const call = (handler: Handler, path: string, init: RequestInit = {}) =>
 		request: new Request(`https://toli.invalid/x/${path}`, init),
 		platform: { env: { FILES: files } }
 	} as never);
-const getData = (path: string, init?: RequestInit) => call(data.GET as Handler, path, init);
-const getDl = (path: string, init?: RequestInit) => call(dl.GET as Handler, path, init);
+const getData = (path: string, init?: RequestInit) => call(data.GET, path, init);
+const getDl = (path: string, init?: RequestInit) => call(dl.GET, path, init);
 
 describe('/data', () => {
 	it('serves the export with its type, ETag, caching and CORS', async () => {
@@ -60,7 +60,7 @@ describe('/data', () => {
 	});
 
 	it('answers HEAD without a body', async () => {
-		const res = await call(data.HEAD as Handler, 'words/a.jsonl', { method: 'HEAD' });
+		const res = await call(data.HEAD, 'words/a.jsonl', { method: 'HEAD' });
 		expect(res.status).toBe(200);
 		expect(res.headers.get('content-length')).toBe('9');
 		expect(res.body).toBeNull();

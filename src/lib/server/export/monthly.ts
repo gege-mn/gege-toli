@@ -7,6 +7,7 @@ import { addSnapshot, parseManifest, renderManifest, type Snapshot } from './man
 import { deleteAll, listAll, R2FileWriter, readText, type Written } from './r2.ts';
 import { eventsTo, exportHead, Moved, readUsers, wordsAsOf } from './read.ts';
 import { wordLine } from './shards.ts';
+import type { SqliteBuilder } from './sqlite.ts';
 import { renderSums } from './sums.ts';
 
 export const GZIP = 'application/gzip';
@@ -26,6 +27,8 @@ export interface SnapshotOptions {
 	pageSize?: number;
 	partBytes?: number;
 	attempts?: number;
+	/** The SQLite file's budget, for tests; `SQLITE_BYTES` by default. */
+	sqliteBytes?: number;
 }
 
 export interface SnapshotResult {
@@ -36,6 +39,8 @@ export interface SnapshotResult {
 	event: number | null;
 	/** Keys of the month's folder that the snapshot replaced, deleted after the manifest. */
 	removed: string[];
+	/** Files the snapshot should have and went out without, and why. */
+	missing: string[];
 }
 
 /**
@@ -57,7 +62,7 @@ export async function runSnapshot(
 	if (existing) {
 		const present = await listAll(env.FILES, folder);
 		if (existing.files.every((f) => present.get(folder + f.name)?.size === f.bytes)) {
-			return { skipped: true, snapshot: existing, event: null, removed: [] };
+			return { skipped: true, snapshot: existing, event: null, removed: [], missing: [] };
 		}
 	}
 
@@ -66,12 +71,13 @@ export async function runSnapshot(
 			skipped: true,
 			snapshot: existing ?? { month, date, files: [] },
 			event: null,
-			removed: []
+			removed: [],
+			missing: []
 		};
 	}
 
 	const attempts = options.attempts ?? 3;
-	let built: { files: Written[]; event: number };
+	let built: { files: Written[]; event: number; missing: string[] };
 	for (let attempt = 1; ; attempt++) {
 		try {
 			built = await build(env, options, `${folder}gege-toli-${date}`, date);
@@ -101,12 +107,20 @@ export async function runSnapshot(
 	const keep = new Set(files.map((f) => folder + f.name));
 	const removed = [...(await listAll(env.FILES, folder)).keys()].filter((k) => !keep.has(k));
 	await deleteAll(env.FILES, removed);
-	return { skipped: false, snapshot, event: built.event, removed };
+	return { skipped: false, snapshot, event: built.event, removed, missing: built.missing };
 }
+
+/**
+ * The largest SQLite file the job builds. sql.js holds the file in memory and copies it to export
+ * it, beside its own 21 MiB of WebAssembly memory, so the job needs a little over twice this
+ * under a Worker's 128 MB; past it the snapshot goes out without its SQLite file, and says so.
+ */
+export const SQLITE_BYTES = 40 * 1024 * 1024;
 
 async function build(env: SnapshotEnv, options: SnapshotOptions, base: string, date: string) {
 	const { DB: db, FILES: bucket } = env;
 	const head = await exportHead(db);
+	const budget = options.sqliteBytes ?? SQLITE_BYTES;
 	const writer = (suffix: string) =>
 		new R2FileWriter(bucket, `${base}${suffix}`, {
 			contentType: GZIP,
@@ -123,46 +137,67 @@ async function build(env: SnapshotEnv, options: SnapshotOptions, base: string, d
 
 	// sql.js is half a megabyte of WebAssembly that only this job uses once a month.
 	const { openSqlite } = await import('./sqlite.ts');
-	const sqlite = await openSqlite(options.wasm);
+	let sqlite: SqliteBuilder | null = await openSqlite(options.wasm);
+	const missing: string[] = [];
+	const within = () => {
+		if (sqlite && sqlite.size() > budget) {
+			sqlite.close();
+			sqlite = null;
+			missing.push(`${base.slice(base.lastIndexOf('/') + 1)}.sqlite.gz: over ${budget} bytes`);
+		}
+	};
 	try {
 		await csvGz.write(CSV_HEADER);
 		let words = 0;
 		for await (const page of wordsAsOf(db, head, options.pageSize)) {
 			await jsonlGz.write(page.map(wordLine).join(''));
 			await csvGz.write(page.map(csvLine).join(''));
-			sqlite.addWords(page);
+			sqlite?.addWords(page);
+			within();
 			words += page.length;
-		}
-		const people = contributorList(await readUsers(db, options.pageSize));
-		sqlite.addContributors(people);
-		let events = 0;
-		for await (const rows of eventsTo(db, head, options.pageSize)) {
-			sqlite.addEvents(rows.map(publicEvent));
-			events += rows.length;
 		}
 		await jsonlGz.close();
 		await csvGz.close();
+		const files: Written[] = [await jsonl.close(), await csv.close()];
 
-		const bytes = sqlite.finish({
-			event: head.id,
-			hash: head.hash,
-			at: head.at ?? '',
-			date,
-			words,
-			contributors: people.length,
-			events,
-			license: 'CC BY 4.0'
-		});
-		// The file is the largest thing the job holds; the database behind it goes first.
-		sqlite.close();
-		await sqliteGz.write(bytes);
-		await sqliteGz.close();
-
-		const files: Written[] = [];
-		for (const w of writers) files.push(await w.close());
-		return { files, event: head.id };
+		if (sqlite) {
+			const people = contributorList(await readUsers(db, options.pageSize));
+			sqlite.addContributors(people);
+			let events = 0;
+			for await (const rows of eventsTo(db, head, options.pageSize)) {
+				sqlite?.addEvents(rows.map(publicEvent));
+				within();
+				if (!sqlite) break;
+				events += rows.length;
+			}
+			// Checked again here: TypeScript cannot see `within` clear it.
+			const built = sqlite as SqliteBuilder | null;
+			if (built) {
+				const bytes = built.finish({
+					event: head.id,
+					hash: head.hash,
+					at: head.at ?? '',
+					date,
+					words,
+					contributors: people.length,
+					events,
+					license: 'CC BY 4.0'
+				});
+				// The file is the largest thing the job holds; the database behind it goes first.
+				built.close();
+				sqlite = null;
+				await sqliteGz.write(bytes);
+				await sqliteGz.close();
+				files.push(await sqliteFile.close());
+			}
+		}
+		if (!files.some((f) => f.key === sqliteFile.key)) {
+			await sqliteGz.abort();
+			await sqliteFile.abort();
+		}
+		return { files, event: head.id, missing };
 	} catch (e) {
-		sqlite.close();
+		sqlite?.close();
 		await Promise.all(gzips.map((g) => g.abort(e)));
 		await Promise.all(writers.map((w) => w.abort()));
 		throw e;

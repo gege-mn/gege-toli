@@ -1,10 +1,11 @@
 import wasm from 'sql.js/dist/sql-wasm-browser.wasm';
-import { nightly } from './scheduled.ts';
+import { scheduled } from './scheduled.ts';
 import sveltekit from './sveltekit.js';
 
+// The bindings reach SvelteKit's fetch through `cloudflare:workers`; the cron gets them here.
 export default {
 	fetch: sveltekit.fetch,
 	async scheduled(controller, env) {
-		await nightly(env, controller.scheduledTime, wasm);
+		await scheduled(env, controller.cron, controller.scheduledTime, wasm);
 	}
 } satisfies ExportedHandler<Env>;

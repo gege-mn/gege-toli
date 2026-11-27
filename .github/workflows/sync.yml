@@ -1,4 +1,4 @@
-# Mirrors the site's nightly export (written at 03:00 UTC) into data/ and commits it.
+# Mirrors the site's nightly export (written at 03:00 UTC, head.json last) into data/ and commits it.
 name: sync
 
 on:
@@ -38,13 +38,17 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          theirs=$(jq -r '"\(.event) \(.hash)"' "$EXPORT/head.json")
-          ours=$(jq -r '"\(.event) \(.hash)"' data/head.json 2> /dev/null || echo none)
+          # A contributor's name can change with no event, so the files are compared too.
+          same='[.event, .hash, [.files[] | [.name, .bytes, .sha256]]]'
+          theirs=$(jq -c "$same" "$EXPORT/head.json")
+          ours=$(jq -c "$same" data/head.json 2> /dev/null || echo none)
+          at=$(jq -r .event "$EXPORT/head.json")
+          was=$(jq -r .event data/head.json 2> /dev/null || echo none)
           if [ "$theirs" = "$ours" ]; then
-            echo "Already at event ${ours%% *}."
+            echo "Already at event $was."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            echo "The site is at event ${theirs%% *}, we are at ${ours%% *}."
+            echo "The site is at event $at, we are at $was."
             echo "changed=true" >> "$GITHUB_OUTPUT"
             echo "event=$(jq -r .event "$EXPORT/head.json")" >> "$GITHUB_OUTPUT"
           fi

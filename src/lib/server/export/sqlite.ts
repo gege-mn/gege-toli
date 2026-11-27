@@ -118,6 +118,8 @@ export interface SqliteBuilder {
 	addWords(words: Iterable<Word>): void;
 	addContributors(contributors: Iterable<Contributor>): void;
 	addEvents(events: Iterable<LogEvent>): void;
+	/** The file's size so far, in bytes. */
+	size(): number;
 	/** Writes `meta`, commits, and returns the file. */
 	finish(meta?: Record<string, string | number>): Uint8Array;
 	/** Frees the database; call it in every case, after `finish` or instead of it. */
@@ -197,6 +199,12 @@ export async function openSqlite(wasm: WebAssembly.Module): Promise<SqliteBuilde
 					e.hash
 				]);
 			}
+		},
+		size() {
+			const [pages, size] = db
+				.exec('PRAGMA page_count; PRAGMA page_size')
+				.map((r) => Number(r.values[0][0]));
+			return pages * size;
 		},
 		finish(meta = {}) {
 			const m = prepare('INSERT INTO meta VALUES (?, ?)');

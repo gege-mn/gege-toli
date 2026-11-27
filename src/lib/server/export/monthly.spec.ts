@@ -48,7 +48,7 @@ describe('runSnapshot', () => {
 	it('writes the three files, their sums and the manifest', { timeout: 30_000 }, async () => {
 		const { bucket, log } = recorded(files);
 		const r = await runSnapshot({ DB: db, FILES: bucket }, { wasm, now: on('2026-12-01') });
-		expect(r.skipped).toBe(false);
+		expect(r).toMatchObject({ skipped: false, missing: [] });
 		const base = 'snapshots/2026-12/gege-toli-2026-12-01';
 		expect(log).toEqual([
 			`put ${base}.jsonl.gz`,
@@ -127,6 +127,22 @@ describe('runSnapshot', () => {
 		const manifest = parseManifest(new TextDecoder().decode(await get('snapshots/manifest.json')));
 		expect(manifest.snapshots.map((s) => s.month)).toEqual(['2027-01', '2026-12']);
 		expect(await files.head('snapshots/2026-12/SHA256SUMS')).not.toBeNull();
+	});
+
+	it('goes out without the SQLite file when it outgrows its budget, and says so', async () => {
+		const r = await runSnapshot(
+			{ DB: db, FILES: files },
+			{ wasm, now: on('2026-12-01'), sqliteBytes: 64 * 1024 }
+		);
+		expect(r.missing).toEqual(['gege-toli-2026-12-01.sqlite.gz: over 65536 bytes']);
+		expect(r.snapshot.files.map((f) => f.name)).toEqual([
+			'SHA256SUMS',
+			'gege-toli-2026-12-01.csv.gz',
+			'gege-toli-2026-12-01.jsonl.gz'
+		]);
+		expect(await files.head('snapshots/2026-12/gege-toli-2026-12-01.sqlite.gz')).toBeNull();
+		const sums = new TextDecoder().decode(await get('snapshots/2026-12/SHA256SUMS'));
+		expect(sums).not.toContain('sqlite');
 	});
 
 	it('refuses to overwrite a manifest it cannot read', async () => {

@@ -112,7 +112,7 @@ describe('listAll and deleteAll', () => {
 describe('GzipWriter', () => {
 	it('compresses what it is given into its sink, as gzip reads it', async () => {
 		const chunks: Uint8Array[] = [];
-		const gz = new GzipWriter(async (c) => void chunks.push(c));
+		const gz = new GzipWriter((c) => Promise.resolve(void chunks.push(c)));
 		const text = 'ᠠᠭᠤᠯᠠ\n'.repeat(50_000);
 		await gz.write(text.slice(0, 1000));
 		await gz.write(new TextEncoder().encode(text.slice(1000)));

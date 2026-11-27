@@ -33,7 +33,7 @@ beforeEach(async () => {
 });
 
 /** The database, running `hook` once, just before the `n`th page of words is read. */
-function racing(n: number, hook: () => Promise<void>): D1Database {
+function racing(n: number, hook: () => Promise<unknown>): D1Database {
 	let pages = 0;
 	const statement = (s: D1PreparedStatement, isPage: boolean): D1PreparedStatement =>
 		new Proxy(s, {
