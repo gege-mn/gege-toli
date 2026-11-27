@@ -77,7 +77,9 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 | `/signin`, `/signin/sent` | everyone  | ask for a sign-in link                                                  |
 | `/auth/verify?token=`     | everyone  | the link's target: opens a session                                      |
 | `/account/setup`          | signed in | first visit: name (bichig required), terms                              |
-| `/account`                | signed in | name, how it is shown, passkeys, sign out                               |
+| `/account`                | signed in | name, how it is shown, passkeys, sign out, delete                       |
+| `/account?passkey=1`      | signed in | the passkey check editor actions send to, then back to `redirectTo`     |
+| `/signout`                | signed in | POST only: ends the session (a GET only goes home)                      |
 | `/admin`                  | editor+   | people and roles, promotion candidates, rollback                        |
 
 The texts, the downloads and the contributors:
@@ -482,6 +484,55 @@ account pages call), `hook.ts` (`loadUser`, for `hooks.server.ts`),
 - SvelteKit's origin check covers form posts. The passkey ceremonies post JSON
   with `fetch`; their endpoints check `isJsonFromSite(request, ORIGIN)`.
 
+### The account pages
+
+- `/signin` posts the address, Turnstile's `cf-turnstile-response` and
+  `redirectTo` to `requestSignIn`, with `getClientAddress()` as the IP; the
+  widget's script loads on this page only, with the test site key on
+  localhost. On success it sets `toli-sent` (the address, `HttpOnly`, as long
+  as the link works), so `/signin/sent` can show where the link went without
+  the address in the URL.
+- `redirectTo` is only ever a path on this site (`safeNext` in
+  `auth/next.ts`: from the root, no `//`, no backslash, no control characters,
+  never a sign-in page). It rides in the sign-in link itself, so it survives a
+  link opened in another browser; `/auth/verify` sends a person without a name
+  to `/account/setup?redirectTo=…` and everyone else to it, or home.
+- The verify page is `no-store` and `no-referrer`: its address holds the token.
+- The name form posts `bichig.given`, `cyrillic.father`, … (`NAME_FIELDS`).
+  `ScriptInput` also posts `bichig.<part>.roman`; where JavaScript does not
+  run its hidden script field stays empty, and the server reads the
+  romanization instead (`nameInput` in `src/lib/server/account.ts`).
+- Passkeys are the one thing that needs JavaScript. The browser side is
+  `src/lib/account/passkeys.ts` (`@simplewebauthn/browser`); it posts
+  `{ step: 'begin' }`, then `{ step: 'finish', response, name? }` to
+  `/account/passkeys/register` or `/account/passkeys/check`. Each answers
+  `{ ok, options? | code? }`: 403 for JSON from elsewhere, 401 signed out.
+- `/account?passkey=1&redirectTo=…` shows the check first and opens the
+  browser's prompt at once (a browser that wants a click first leaves the
+  button); once confirmed it goes to `redirectTo`. Opened with a check still
+  fresh, it redirects there straight away.
+
+### Guards
+
+`src/lib/server/guard.ts` is what a page or endpoint asks before it shows or
+does anything, one call at the top of `load` or an action. Each returns the
+`SessionUser` or answers for the page; redirects are 303, keep the page's
+language prefix, and carry `redirectTo` back to the page (without a form
+action's `?/name`).
+
+| call                               | answers when it fails                                                               |
+| ---------------------------------- | ----------------------------------------------------------------------------------- |
+| `signedIn(event)`                  | `/signin?redirectTo=…`                                                              |
+| `ready(event)`                     | that, or `/account/setup?redirectTo=…` without a name and the terms                 |
+| `freshPasskey(event)`              | that, or `/account?passkey=1&redirectTo=…` without a check in 12 hours              |
+| `allowed(event, action, context?)` | sign in; 403 for a role too low; setup for a write; the check; 403 if `can` refuses |
+
+`allowed` follows `policy.ts`: the least role (`minRole`), whether the action
+writes (`isWrite`) and needs a passkey (`needsPasskey`), then `can` with the
+context it takes (`allowed(event, 'second', { first: editorId })`). Also
+exported: `safeNext`, `nextOf(url)` (the address's `redirectTo`, if safe),
+`nextOr(url, next, route = '/')` and `routeWithNext(url, route, next)`.
+
 ## Search
 
 `src/lib/search/fold.ts` turns text into keys. A query is folded the same
@@ -750,6 +801,13 @@ the window. Nothing is deleted: every undone event stays in the history.
   ordinary page). The places are listed once, in `src/lib/shell/nav.ts`.
 - **One component per page, laid out by mode** (`isVertical()`): pages build
   from `src/lib/ui`, whose components lay themselves out in either mode.
+- **Forms on the canvas.** Text fields, `ScriptInput` and Turnstile lie flat
+  even on the bichig site; a page puts them in a box marked `data-scrolls`,
+  which scrolls down inside itself, and `canvas.ts` leaves the wheel to that
+  box while it can still scroll. `RadioGroup` (choices as cards, side by side
+  in bichig) and `Turnstile` are in the kit; numbers and dates from data go
+  through `formatNumber` and `formatDate` (`src/lib/ui/format.ts`: Mongolian
+  digits, shown upright, on the bichig site).
 - **Words.** Components take a `Label`: a parameterless Paraglide message
   (`label={m.close}`), `say(m.key, inputs)` for one with inputs, or a string of
   data. On the bichig site every word shown is bichig, `aria-hidden`, with its
@@ -777,7 +835,10 @@ draft 'Кирилл'` drafts the romanization from the converter and the
 | `src/lib/server/db.ts`                | D1 helpers: typed queries, batches, paging                                                      |
 | `src/lib/server/events.ts`            | the event log: append, read, verify the chain                                                   |
 | `src/lib/server/entries.ts`           | read and change entries; `planEntryChanges` for other batches                                   |
-| `src/lib/server/auth/`                | tokens, sessions, passkeys, mail, Turnstile, rate limits                                        |
+| `src/lib/server/auth/`                | tokens, sessions, passkeys, mail, Turnstile, rate limits, `next.ts` (`safeNext`)                |
+| `src/lib/server/guard.ts`             | signed in, ready, allowed, fresh passkey: one call at the top of a load or action               |
+| `src/lib/server/account.ts`           | what the account forms read: the name without JavaScript, the sent-to cookie                    |
+| `src/lib/account/`                    | the name fields and their preview, the passkey buttons and their browser side                   |
 | `src/lib/server/policy.ts`            | roles, what each may do, promotion thresholds                                                   |
 | `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback                                        |
 | `src/lib/events/`                     | the event hash, the public event format and its file checker                                    |
@@ -815,7 +876,6 @@ Tooling notes:
   pre-bundling: a pre-bundled copy throws `redirect()` and `error()` as
   objects the kit's own copy does not recognise, and each became a 500 in
   `dev`.
-
 - `_headers` (long cache for `/fonts/*`) sits in the project root, not
   `static/`: the Cloudflare adapter refuses it there.
 - `tsconfig.json` has `checkJs: false`, because Paraglide's compiled JS in
@@ -840,7 +900,10 @@ No browser runs in tests for now. Vitest only:
 - `pnpm run test:search` seeds it too and measures search: 30 queries in
   each script, one- to three-letter worst cases, suggestions as typed, the
   rows each statement reads, and that `search_keys` is read by index.
-- Pages are tested by calling their `load` and actions with that database,
-  and components by rendering with `svelte/server`. `renderIn` from
+- Pages are tested by calling their `load` and actions with that database
+  (`routeEvent` and `answer` in `src/lib/server/test/route.ts` make the event
+  and turn redirects and failures into values; `signedInAs` signs an address
+  in; `Authenticator` in `test/authenticator.ts` answers passkey
+  ceremonies), and components by rendering with `svelte/server`. `renderIn` from
   `src/lib/testing/render.ts` renders in a language with the page state the
   shell reads from `$app/state`.

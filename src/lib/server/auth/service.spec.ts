@@ -98,6 +98,12 @@ describe('requestSignIn', () => {
 		);
 		expect(signInLink(ORIGIN, 'mn-Mong', 'T')).toBe(`${ORIGIN}/auth/verify?token=T`);
 		expect(signInLink(ORIGIN, 'en', 'T')).toBe(`${ORIGIN}/en/auth/verify?token=T`);
+		expect(signInLink(ORIGIN, 'en', 'T', '/en/w/5')).toBe(
+			`${ORIGIN}/en/auth/verify?token=T&redirectTo=%2Fen%2Fw%2F5`
+		);
+		expect(signInLink(ORIGIN, 'en', 'T', '//evil.example')).toBe(
+			`${ORIGIN}/en/auth/verify?token=T`
+		);
 		expect(await checkSignInToken(db, tokenOf(box.sent[0].link))).toBe(true);
 		expect(await checkSignInToken(db, 'nope')).toBe(false);
 	});

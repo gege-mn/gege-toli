@@ -45,6 +45,10 @@ export function kineticScroll(canvas: HTMLElement, options: CanvasOptions = {}):
 			? canvas.scrollTop < canvas.scrollHeight - canvas.clientHeight - 1
 			: canvas.scrollTop > 0);
 
+	const canScrollDown = (box: HTMLElement, by: number) =>
+		box.scrollHeight > box.clientHeight + 1 &&
+		(by > 0 ? box.scrollTop < box.scrollHeight - box.clientHeight - 1 : box.scrollTop > 0);
+
 	let target = canvas.scrollLeft;
 	let frame: number | undefined;
 
@@ -94,6 +98,11 @@ export function kineticScroll(canvas: HTMLElement, options: CanvasOptions = {}):
 			event.target.closest('dialog, textarea, [popover], [role="listbox"]')
 		)
 			return;
+		// A part of the page that lies flat and scrolls down in its own box
+		// (`data-scrolls`), while it still can.
+		const box =
+			event.target instanceof Element ? event.target.closest<HTMLElement>('[data-scrolls]') : null;
+		if (box && canScrollDown(box, event.deltaY)) return;
 		// Trackpad swipes and Shift+wheel already scroll sideways.
 		if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {
 			if (frame !== undefined) cancelAnimationFrame(frame);

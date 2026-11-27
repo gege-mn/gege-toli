@@ -1,0 +1,485 @@
+<script lang="ts">
+	// The person's own account: who they are here (number and role), their
+	// name and how it is shown, their passkeys, signing out, and deleting the
+	// account. Each part is its own form, so each works without JavaScript;
+	// only passkeys need it, as the browser's passkey prompt does.
+	import { untrack } from 'svelte';
+	import { enhance, type SubmitFunction } from '$app/forms';
+	import { refreshAll } from '$app/navigation';
+	import NameFields from '#lib/account/NameFields.svelte';
+	import { nameError } from '#lib/account/name.ts';
+	import PasskeyAction from '#lib/account/PasskeyAction.svelte';
+	import { m } from '#lib/paraglide/messages.js';
+	import type { Role } from '#lib/session.ts';
+	import { isVertical, localize } from '#lib/shell/locale.ts';
+	import Badge from '#lib/ui/Badge.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Card from '#lib/ui/Card.svelte';
+	import Checkbox from '#lib/ui/Checkbox.svelte';
+	import { formatDate, formatNumber } from '#lib/ui/format.ts';
+	import Notice from '#lib/ui/Notice.svelte';
+	import RadioGroup from '#lib/ui/RadioGroup.svelte';
+	import Seo from '#lib/ui/Seo.svelte';
+	import Text from '#lib/ui/Text.svelte';
+	import TextField from '#lib/ui/TextField.svelte';
+	import type { Message } from '#lib/ui/words.ts';
+	import type { PageProps } from './$types';
+	import { DISPLAY_OPTIONS } from './display.ts';
+
+	let { data, form }: PageProps = $props();
+
+	const vertical = isVertical();
+
+	const ROLE: Record<Role, Message> = {
+		contributor: m.account_roleContributor,
+		reviewer: m.account_roleReviewer,
+		editor: m.account_roleEditor,
+		owner: m.account_roleOwner
+	};
+
+	let display = $state(untrack(() => data.display));
+	let busy = $state<string | null>(null);
+
+	/** Sends a part's form in place, and keeps what was typed when it is refused. */
+	const keep =
+		(part: string): SubmitFunction =>
+		() => {
+			busy = part;
+			return async ({ update }) => {
+				await update({ reset: false });
+				busy = null;
+			};
+		};
+
+	const nameForm = $derived(form?.form === 'name' ? form : null);
+	const nameErrors = $derived((nameForm && 'errors' in nameForm && nameForm.errors) || []);
+	const hasPasskeys = $derived(data.passkeys.length > 0);
+	// Adding or removing a passkey on an account that has one needs one confirmed first.
+	const mayChange = $derived(!hasPasskeys || data.passkeyFresh);
+	const passkeyProblem = $derived(
+		form?.form === 'passkeys' && 'code' in form
+			? form.code === 'passkey-needed'
+				? m.account_passkeyChangeFirst
+				: m.account_passkeyFailed
+			: undefined
+	);
+	const DELETE_PROBLEM: Record<string, Message> = {
+		unsure: m.account_deleteSureRequired,
+		owner: m.account_deleteOwner,
+		'passkey-needed': m.account_deletePasskeyFirst
+	};
+	const deleteProblem = $derived(
+		form?.form === 'delete' && 'code' in form && form.code ? DELETE_PROBLEM[form.code] : undefined
+	);
+</script>
+
+<Seo title={m.seoAccountTitle()} path="/account" index={false} />
+
+<div class={['account', vertical ? 'v' : 'h']}>
+	<header class="head">
+		<h1><Text of={m.account} /></h1>
+		<dl class="who">
+			<div>
+				<dt><Text of={m.account_number} /></dt>
+				<dd><span class="number upright-number">{formatNumber(data.number)}</span></dd>
+			</div>
+			<div>
+				<dt><Text of={m.account_role} /></dt>
+				<dd><Badge label={ROLE[data.role]} tone="accent" icon="user" /></dd>
+			</div>
+		</dl>
+	</header>
+
+	{#if (data.editor || data.check) && !data.passkeyFresh}
+		<Card as="section" tone="accent" class="part" aria-labelledby="editor-title">
+			<h2 id="editor-title"><Text of={m.account_editorTitle} /></h2>
+			<p><Text of={hasPasskeys ? m.account_editorStale : m.account_editorNone} /></p>
+			{#if hasPasskeys}
+				<PasskeyAction
+					kind="confirm"
+					auto={data.check}
+					ondone={() => (data.redirectTo ? location.assign(data.redirectTo) : refreshAll())}
+				/>
+			{:else}
+				<PasskeyAction kind="add" ondone={refreshAll} />
+			{/if}
+		</Card>
+	{/if}
+
+	<Card as="section" class="part" aria-labelledby="name-title">
+		<h2 id="name-title"><Text of={m.account_nameTitle} /></h2>
+		<form method="POST" action="?/name" class="stack" use:enhance={keep('name')}>
+			{#if nameForm && 'saved' in nameForm}
+				<Notice tone="success" live text={m.account_saved} />
+			{:else if nameErrors.length > 0}
+				<Notice tone="error" text={nameError(nameErrors) ?? m.account_errorForm} />
+			{/if}
+			<NameFields
+				values={(nameForm && 'values' in nameForm && nameForm.values) || data.values}
+				errors={nameErrors}
+				display={data.display}
+				number={data.number}
+			/>
+			<Button type="submit" variant="primary" label={m.account_save} busy={busy === 'name'} />
+		</form>
+	</Card>
+
+	<Card as="section" class="part" aria-labelledby="display-title">
+		<h2 id="display-title"><Text of={m.account_display} /></h2>
+		<form method="POST" action="?/display" class="stack" use:enhance={keep('display')}>
+			<RadioGroup
+				label={m.account_display}
+				name="display"
+				bind:value={display}
+				hint={m.account_displaySwitch}
+				options={DISPLAY_OPTIONS}
+				class="bare"
+			/>
+			{#if form?.form === 'display' && 'saved' in form}
+				<Notice tone="success" live text={m.account_saved} />
+			{/if}
+			<Button type="submit" label={m.account_save} busy={busy === 'display'} />
+		</form>
+	</Card>
+
+	<Card as="section" class="part" aria-labelledby="passkeys-title">
+		<h2 id="passkeys-title"><Text of={m.account_passkeys} /></h2>
+		<p class="dim"><Text of={m.account_passkeysLead} /></p>
+		{#if form?.form === 'passkeys' && 'removed' in form}
+			<Notice tone="success" live text={m.account_passkeyRemoved} />
+		{:else if passkeyProblem}
+			<Notice tone="error" text={passkeyProblem} />
+		{/if}
+		{#if hasPasskeys}
+			<ul class="passkeys">
+				{#each data.passkeys as passkey (passkey.id)}
+					<li class="passkey">
+						<p class="passkey-name">
+							{#if passkey.name}<span>{passkey.name}</span>{:else}<Text
+									of={m.account_passkeyUnnamed}
+								/>{/if}
+						</p>
+						<dl class="dates">
+							<div>
+								<dt><Text of={m.account_passkeyCreated} /></dt>
+								<dd class="upright-number">{formatDate(passkey.createdAt)}</dd>
+							</div>
+							<div>
+								<dt><Text of={m.account_passkeyUsed} /></dt>
+								<dd>
+									{#if passkey.usedAt}<span class="upright-number">
+											{formatDate(passkey.usedAt)}
+										</span>{:else}<Text of={m.account_passkeyNeverUsed} />{/if}
+								</dd>
+							</div>
+						</dl>
+						<details class="more">
+							<summary><Text of={m.account_passkeyRename} /></summary>
+							<form method="POST" action="?/rename" class="row" use:enhance={keep('rename')}>
+								<input type="hidden" name="id" value={passkey.id} />
+								<TextField
+									label={m.account_passkeyName}
+									name="name"
+									value={passkey.name ?? ''}
+									maxlength={60}
+									autocomplete="off"
+								/>
+								<Button type="submit" size="sm" label={m.account_save} />
+							</form>
+						</details>
+						<details class="more">
+							<summary><Text of={m.account_passkeyRemove} /></summary>
+							<form method="POST" action="?/remove" class="row" use:enhance={keep('remove')}>
+								<input type="hidden" name="id" value={passkey.id} />
+								<p><Text of={m.account_passkeyRemoveAsk} /></p>
+								<Button
+									type="submit"
+									size="sm"
+									variant="danger"
+									label={m.account_passkeyRemove}
+									disabled={!data.passkeyFresh}
+								/>
+							</form>
+						</details>
+					</li>
+				{/each}
+			</ul>
+		{:else}
+			<p class="dim"><Text of={m.account_passkeysNone} /></p>
+		{/if}
+		{#if mayChange}
+			<PasskeyAction kind="add" variant="secondary" ondone={refreshAll} />
+		{:else}
+			<p class="dim"><Text of={m.account_passkeyChangeFirst} /></p>
+			<PasskeyAction kind="confirm" variant="secondary" ondone={refreshAll} />
+		{/if}
+	</Card>
+
+	<Card as="section" class="part" aria-labelledby="signout-title">
+		<h2 id="signout-title"><Text of={m.signOut} /></h2>
+		<div class="row">
+			<form method="POST" action={localize('/signout')}>
+				<Button type="submit" icon="signout" label={m.signOut} />
+			</form>
+			<form method="POST" action="?/everywhere">
+				<Button type="submit" icon="signout" label={m.account_signOutAll} />
+			</form>
+		</div>
+		<p class="dim"><Text of={m.account_signOutAllHint} /></p>
+	</Card>
+
+	<Card as="section" class="part danger-zone" aria-labelledby="delete-title">
+		<h2 id="delete-title"><Text of={m.account_delete} /></h2>
+		{#if data.role === 'owner'}
+			<p class="dim"><Text of={m.account_deleteOwner} /></p>
+		{:else}
+			<ul class="facts">
+				<li><Text of={m.account_deleteGoes} /></li>
+				<li><Text of={m.account_deleteStays} /></li>
+				<li><Text of={m.account_deleteAgain} /></li>
+			</ul>
+			<form method="POST" action="?/delete" class="stack" use:enhance={keep('delete')}>
+				<Checkbox
+					label={m.account_deleteSure}
+					name="sure"
+					value="yes"
+					error={form?.form === 'delete' && 'code' in form && form.code === 'unsure'
+						? m.account_deleteSureRequired
+						: undefined}
+					required
+				/>
+				{#if deleteProblem && !(form?.form === 'delete' && 'code' in form && form.code === 'unsure')}
+					<Notice tone="error" text={deleteProblem} />
+				{/if}
+				{#if hasPasskeys && !data.passkeyFresh}
+					<p class="dim"><Text of={m.account_deletePasskeyFirst} /></p>
+				{/if}
+				<Button
+					type="submit"
+					variant="danger"
+					label={m.account_delete}
+					busy={busy === 'delete'}
+					disabled={hasPasskeys && !data.passkeyFresh}
+				/>
+			</form>
+		{/if}
+	</Card>
+</div>
+
+<style>
+	.account {
+		display: flex;
+	}
+
+	h1,
+	h2,
+	p,
+	dl,
+	dd {
+		margin: 0;
+	}
+
+	h2 {
+		font-size: 1.125rem;
+		font-weight: 600;
+	}
+
+	.dim {
+		color: var(--color-dim);
+	}
+
+	.who {
+		display: flex;
+		gap: 1.5rem;
+	}
+
+	.who > div {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	dt {
+		color: var(--color-dim);
+		font-size: 0.875rem;
+	}
+
+	.number {
+		font-size: 1.5rem;
+		font-weight: 300;
+		line-height: 1.2;
+	}
+
+	.stack {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1rem;
+	}
+
+	.stack > :global(*:not(.button)) {
+		align-self: stretch;
+	}
+
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		gap: 0.75rem;
+	}
+
+	.row form {
+		margin: 0;
+	}
+
+	.passkeys {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.passkey {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		padding: 0.875rem 1rem;
+		border-radius: var(--radius-md);
+		background: var(--color-wash);
+	}
+
+	.passkey-name {
+		font-weight: 600;
+	}
+
+	.dates {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1.5rem;
+		font-size: 0.875rem;
+	}
+
+	.dates div {
+		display: flex;
+		gap: 0.375rem;
+	}
+
+	.more summary {
+		display: inline-flex;
+		min-height: 2.25rem;
+		align-items: center;
+		color: var(--color-acc);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.more[open] summary {
+		margin-bottom: 0.5rem;
+	}
+
+	.facts {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0 0 0 1.25rem;
+		line-height: 1.5;
+	}
+
+	.account :global(.bare > .label) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	/* Across: the parts down the page. */
+	.h {
+		flex-direction: column;
+		gap: 1.5rem;
+		max-width: 44rem;
+		margin: 0 auto;
+		padding-top: clamp(1rem, 4vh, 3rem);
+	}
+
+	.h .head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.h h1 {
+		font-size: var(--text-2xl);
+		font-weight: 400;
+		letter-spacing: -0.02em;
+		line-height: var(--text-2xl--line-height);
+	}
+
+	/* In columns: each part a box along the canvas, read from its title. */
+	.v {
+		align-items: stretch;
+		gap: clamp(1.25rem, 3vw, 2rem);
+		height: 100%;
+	}
+
+	.v .head {
+		display: flex;
+		gap: 1.25rem;
+		padding-top: clamp(0.5rem, 3vh, 2rem);
+	}
+
+	.v h1 {
+		font-size: clamp(1.875rem, min(4vw, 6vh), 2.75rem);
+		font-weight: 400;
+	}
+
+	.v h2 {
+		font-size: 1.25rem;
+		font-weight: 400;
+	}
+
+	.v :global(.mongol) {
+		--leading: 1.5;
+		max-height: calc(100dvh - 6rem);
+	}
+
+	.v .who {
+		flex-direction: column;
+	}
+
+	.v .who > div,
+	.v .dates div {
+		flex-direction: row;
+		align-items: flex-start;
+	}
+
+	.v .stack,
+	.v .facts,
+	.v .passkeys,
+	.v .passkey,
+	.v .dates {
+		flex-direction: row;
+		align-items: flex-start;
+		max-height: 100%;
+	}
+
+	.v .stack > :global(*:not(.button)) {
+		align-self: auto;
+	}
+
+	.v .facts {
+		padding: 0;
+		list-style: none;
+	}
+
+	.v .row {
+		flex-wrap: nowrap;
+		align-items: flex-start;
+	}
+</style>

@@ -13,6 +13,7 @@ import { isToken, sha256Hex } from './crypto.ts';
 import { normalizeEmail } from './email.ts';
 import { dropEndedIpRows, limitSignInEmail, limitSignInIp } from './limits.ts';
 import { sendSignInLink, type MailEnv } from './mail.ts';
+import { safeNext } from './next.ts';
 import { readName, type NameResult } from './names.ts';
 import {
 	authenticationOptions,
@@ -65,10 +66,21 @@ type Fail<C extends string> = { ok: false; code: C };
 
 const PREFIX: Record<string, string> = { 'mn-Mong': '', 'mn-MN': '/mn', en: '/en' };
 
-/** Where a sign-in link points: the verify page in the language the person asked in. */
-export function signInLink(origin: string, locale: string, token: string): string {
+/**
+ * Where a sign-in link points: the verify page in the language the person
+ * asked in, with where they were going (`redirectTo`, a path on the site), so
+ * that a link opened in another browser still takes them there.
+ */
+export function signInLink(
+	origin: string,
+	locale: string,
+	token: string,
+	redirectTo?: string | null
+): string {
 	const url = new URL(`${PREFIX[locale] ?? ''}/auth/verify`, origin);
 	url.searchParams.set('token', token);
+	const next = safeNext(redirectTo);
+	if (next) url.searchParams.set('redirectTo', next);
 	return url.href;
 }
 
@@ -86,7 +98,13 @@ export type SignInRequest =
 export async function requestSignIn(
 	db: D1Database,
 	env: AuthEnv,
-	input: { email: unknown; ip: string | null; turnstileToken: unknown; locale: string },
+	input: {
+		email: unknown;
+		ip: string | null;
+		turnstileToken: unknown;
+		locale: string;
+		redirectTo?: unknown;
+	},
 	deps: Deps = {}
 ): Promise<SignInRequest> {
 	const now = deps.now ?? new Date();
@@ -111,7 +129,7 @@ export async function requestSignIn(
 	try {
 		await (deps.send ?? sendSignInLink)(env, {
 			email,
-			link: signInLink(env.ORIGIN, input.locale, token),
+			link: signInLink(env.ORIGIN, input.locale, token, safeNext(input.redirectTo)),
 			tokenHash: hash,
 			locale: input.locale
 		});
