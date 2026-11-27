@@ -14,39 +14,56 @@ the misspellings people commonly type. No definitions yet.
 
 ## The data
 
-`data/words/<letter>.jsonl` holds one word per line, sorted by script, split by
-the word's first letter (`qa` holds both q- and k- words, `ga` both γ- and g-,
-because each pair is one letter in the script).
+`data/words/<letter>.jsonl` holds one entry per line, sorted by script and then
+by `id`, split by the first letter (`qa` holds both q- and k- words, `ga` both
+γ- and g-, because each pair is one letter in the script). Words that share a
+spelling are separate entries with their own numbers; an entry with several
+Cyrillic headwords may still hold more than one word, and editors split those
+as they review them.
 
-```json
+```jsonl
 {
-	"id": "eimü",
+	"id": 3230,
+	"lang": "mn",
 	"bichig": "ᠡᠢᠮᠦ",
 	"roman": "eimü",
-	"cyrillic": ["ийм"],
+	"cyrillic": [
+		"ийм"
+	],
 	"kind": "stem",
 	"status": "ruled",
 	"misspellings": [
-		{ "roman": "eyimü", "bichig": "ᠡᠶᠢᠮᠦ" },
-		{ "roman": "iimü", "bichig": "ᠢᠢᠮᠦ" }
+		{
+			"roman": "eyimü",
+			"bichig": "ᠡᠶᠢᠮᠦ"
+		},
+		{
+			"roman": "iimü",
+			"bichig": "ᠢᠢᠮᠦ"
+		}
 	],
-	"review": { "by": 1, "date": "2026-11-27", "basis": "reviewed" }
+	"review": {
+		"by": 1,
+		"date": "2026-11-27",
+		"basis": "reviewed"
+	}
 }
 ```
 
-| field          |           |                                                                                             |
-| -------------- | --------- | ------------------------------------------------------------------------------------------- |
-| `id`           | always    | The word's address: the canonical romanization of its script form. One script form, one id. |
-| `bichig`       | always    | The word in Unicode Mongolian script (U+1800–18AF).                                         |
-| `roman`        | always    | Its romanization.                                                                           |
-| `cyrillic`     | always    | Cyrillic spellings, headword first. Several words can share one Cyrillic spelling.          |
-| `kind`         | always    | `stem`, or `form` (an inflected or suffixed form).                                          |
-| `pos`          | sometimes | Part of speech, only where known.                                                           |
-| `status`       | always    | `ruled`, `proposed`, `unreviewed` or `rejected`, below.                                     |
-| `misspellings` | sometimes | Wrong spellings people type that should be corrected to this word.                          |
-| `unstableN`    | sometimes | `true` when the word has a тогтворгүй н (an н that appears only before some endings).       |
-| `review`       | sometimes | Who reviewed it (a number in `data/contributors.jsonl`), when, and on what basis.           |
-| `replacedBy`   | sometimes | On a `rejected` word: the `id` of the word that replaced it.                                |
+| field          |           |                                                                                       |
+| -------------- | --------- | ------------------------------------------------------------------------------------- |
+| `id`           | always    | The entry's permanent number. It never changes, whatever happens to the spelling.     |
+| `lang`         | always    | The entry's language, `mn`. Each entry is one word in one language.                   |
+| `bichig`       | always    | The word in Unicode Mongolian script (U+1800–18AF).                                   |
+| `roman`        | always    | Its romanization.                                                                     |
+| `cyrillic`     | always    | Cyrillic spellings, headword first. Several words can share one Cyrillic spelling.    |
+| `kind`         | always    | `stem`, or `form` (an inflected or suffixed form).                                    |
+| `pos`          | sometimes | Part of speech, only where known.                                                     |
+| `status`       | always    | `ruled`, `proposed`, `unreviewed` or `rejected`, below.                               |
+| `misspellings` | sometimes | Wrong spellings people type that should be corrected to this word.                    |
+| `unstableN`    | sometimes | `true` when the word has a тогтворгүй н (an н that appears only before some endings). |
+| `review`       | sometimes | Who reviewed it (a number in `data/contributors.jsonl`), when, and on what basis.     |
+| `replacedBy`   | sometimes | On a `rejected` entry: the `id` of the entry that replaced it.                        |
 
 A review's `basis` is `reviewed` when a person checked the word, or `rule` when
 it was approved by a general rule rather than one by one.
@@ -67,13 +84,22 @@ is written in bichig, and optionally also in Cyrillic and Latin, with the same
 parts in each: a given name, an optional middle name, and a father's name or a
 family name or both.
 
-```json
+```jsonl
 {
 	"id": 1,
 	"name": {
-		"bichig": { "given": "…", "father": "…" },
-		"cyrillic": { "given": "…", "father": "…" },
-		"latin": { "given": "…", "father": "…" }
+		"bichig": {
+			"given": "…",
+			"father": "…"
+		},
+		"cyrillic": {
+			"given": "…",
+			"father": "…"
+		},
+		"latin": {
+			"given": "…",
+			"father": "…"
+		}
 	}
 }
 ```

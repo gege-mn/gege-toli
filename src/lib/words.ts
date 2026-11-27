@@ -1,5 +1,6 @@
-import { fromScript, toScript } from '@gege-mn/mongol-bichig';
+import { toScript } from '@gege-mn/mongol-bichig';
 
+export const LANGS = ['mn'] as const;
 export const KINDS = ['stem', 'form'] as const;
 export const STATUSES = ['ruled', 'proposed', 'unreviewed', 'rejected'] as const;
 export const BASES = ['reviewed', 'rule'] as const;
@@ -16,13 +17,15 @@ export const POS = [
 	'interjection'
 ] as const;
 
+export type Lang = (typeof LANGS)[number];
 export type Kind = (typeof KINDS)[number];
 export type Status = (typeof STATUSES)[number];
 export type Basis = (typeof BASES)[number];
 export type Pos = (typeof POS)[number];
 
 export interface Word {
-	id: string;
+	id: number;
+	lang: Lang;
 	bichig: string;
 	roman: string;
 	cyrillic: string[];
@@ -32,11 +35,12 @@ export interface Word {
 	misspellings?: { roman: string; bichig: string }[];
 	unstableN?: true;
 	review?: { by: number; date: string; basis: Basis };
-	replacedBy?: string;
+	replacedBy?: number;
 }
 
 export const FIELDS = [
 	'id',
+	'lang',
 	'bichig',
 	'roman',
 	'cyrillic',
@@ -48,7 +52,7 @@ export const FIELDS = [
 	'review',
 	'replacedBy'
 ] as const;
-const REQUIRED = ['id', 'bichig', 'roman', 'cyrillic', 'kind', 'status'];
+const REQUIRED = ['id', 'lang', 'bichig', 'roman', 'cyrillic', 'kind', 'status'];
 
 const INVISIBLE = /[\u180A-\u180F\u200B-\u200D\u202F\u2060\uFEFF]/gu;
 const SCRIPT = /^[\u1800-\u18AF]+$/u;
@@ -138,8 +142,8 @@ export function wordProblems(value: unknown): string[] {
 	if (typeof bichig !== 'string' || !SCRIPT.test(bichig)) return ['bichig is not Mongolian script'];
 	if (typeof roman !== 'string' || !romanizes(roman, bichig))
 		out.push('roman does not spell bichig');
-	if (id !== fromScript(bichig))
-		out.push(`id is not the romanization of bichig (${fromScript(bichig)})`);
+	if (!Number.isInteger(id) || (id as number) < 1) out.push('id is not a positive whole number');
+	if (!oneOf(LANGS, w.lang)) out.push(`lang is one of ${LANGS.join(', ')}`);
 	if (
 		!Array.isArray(cyrillic) ||
 		cyrillic.length === 0 ||
@@ -202,8 +206,7 @@ export function checkWordFiles(
 ): string[] {
 	const out: string[] = [];
 	const words: Word[] = [];
-	const byId = new Map<string, Word>();
-	const bichigs = new Set<string>();
+	const byId = new Map<number, Word>();
 
 	for (const [file, text] of [...files].sort(([a], [b]) => cmp(a, b))) {
 		const at = (n: number, msg: string) => out.push(`${file}:${n}: ${msg}`);
@@ -212,7 +215,7 @@ export function checkWordFiles(
 		if (!text.endsWith('\n') || text.endsWith('\n\n')) out.push(`${file}: must end in one newline`);
 		if (hasRawInvisible(text)) out.push(`${file}: raw invisible character; write \\uXXXX`);
 
-		let prev = '';
+		let prev = { bichig: '', id: 0 };
 		text
 			.replace(/\n$/, '')
 			.split('\n')
@@ -232,12 +235,11 @@ export function checkWordFiles(
 					at(n, `fields out of order: ${order.join(', ')}`);
 				else if (line !== formatWord(word)) at(n, 'not in canonical form');
 				if (shardOf(word.bichig) !== file) at(n, `belongs in ${shardOf(word.bichig)}`);
-				if (cmp(prev, word.bichig) >= 0) at(n, 'out of order, or a repeat of the line above');
-				prev = word.bichig;
+				const order_ = cmp(prev.bichig, word.bichig) || prev.id - word.id;
+				if (order_ >= 0) at(n, 'out of order: sort by bichig, then by id');
+				prev = word;
 				if (byId.has(word.id)) at(n, `id ${word.id} is used twice`);
-				if (bichigs.has(word.bichig)) at(n, `${word.id} is listed twice`);
 				byId.set(word.id, word);
-				bichigs.add(word.bichig);
 				words.push(word);
 			});
 	}
@@ -246,15 +248,17 @@ export function checkWordFiles(
 	for (const w of words) {
 		if (w.replacedBy !== undefined) {
 			const target = byId.get(w.replacedBy);
-			if (!target) out.push(`${w.id}: replacedBy ${w.replacedBy}, which does not exist`);
-			else if (target.status === 'rejected') out.push(`${w.id}: replacedBy a rejected word`);
+			if (!target) out.push(`entry ${w.id}: replacedBy ${w.replacedBy}, which does not exist`);
+			else if (target.status === 'rejected') out.push(`entry ${w.id}: replacedBy a rejected word`);
 		}
 		if (w.review && !contributors.has(w.review.by)) {
-			out.push(`${w.id}: reviewed by contributor ${w.review.by}, who is not in contributors.jsonl`);
+			out.push(
+				`entry ${w.id}: reviewed by contributor ${w.review.by}, who is not in contributors.jsonl`
+			);
 		}
 		for (const m of w.misspellings ?? []) {
 			if (w.status !== 'rejected' && live.has(m.bichig)) {
-				out.push(`${w.id}: misspelling ${m.roman} is itself a word in the list`);
+				out.push(`entry ${w.id}: misspelling ${m.roman} is itself a word in the list`);
 			}
 		}
 	}

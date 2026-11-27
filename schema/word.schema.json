@@ -2,14 +2,19 @@
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"$id": "https://github.com/gege-mn/gege-toli/schema/word.schema.json",
 	"title": "Gege Toli word",
-	"description": "One line of data/words/<letter>.jsonl.",
+	"description": "One line of data/words/<letter>.jsonl: one entry, a word in one language.",
 	"type": "object",
 	"additionalProperties": false,
-	"required": ["id", "bichig", "roman", "cyrillic", "kind", "status"],
+	"required": ["id", "lang", "bichig", "roman", "cyrillic", "kind", "status"],
 	"properties": {
 		"id": {
-			"type": "string",
-			"minLength": 1
+			"type": "integer",
+			"minimum": 1,
+			"description": "The entry’s permanent number. Never changed or reused."
+		},
+		"lang": {
+			"enum": ["mn"],
+			"description": "The language of the entry (BCP 47)."
 		},
 		"bichig": {
 			"type": "string",
@@ -91,8 +96,9 @@
 			}
 		},
 		"replacedBy": {
-			"type": "string",
-			"minLength": 1
+			"type": "integer",
+			"minimum": 1,
+			"description": "On a rejected entry: the id of the entry that replaced it."
 		}
 	}
 }

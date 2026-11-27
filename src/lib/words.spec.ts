@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { checkWordFiles, formatWord, type Word } from './words';
 
 const word = (over: Partial<Word> = {}): Word => ({
-	id: 'aγula',
+	id: 1,
+	lang: 'mn',
 	bichig: toScript('aγula'),
 	roman: 'aγula',
 	cyrillic: ['уул'],
@@ -20,7 +21,7 @@ describe('checkWordFiles', () => {
 	});
 
 	it('escapes invisibles and rejects them raw', () => {
-		const w = word({ id: 'aγula-yin', bichig: toScript('aγula-yin'), roman: 'aγula-yin' });
+		const w = word({ bichig: toScript('aγula-yin'), roman: 'aγula-yin' });
 		const line = formatWord(w);
 		expect(line).toContain('\\u180E');
 		expect(checkWordFiles(new Map([['a.jsonl', JSON.stringify(w) + '\n']]), people)).toContain(
@@ -28,12 +29,13 @@ describe('checkWordFiles', () => {
 		);
 	});
 
-	it('catches an id that is not the romanization of the word', () => {
-		const problems = checkWordFiles(
-			new Map([['a.jsonl', formatWord(word({ id: 'agula' })) + '\n']]),
-			people
+	it('lets two entries share a spelling, each with its own number', () => {
+		const other = word({ id: 2, cyrillic: ['агуул'] });
+		expect(checkWordFiles(file(word(), other), people)).toEqual([]);
+		expect(checkWordFiles(file(other, word()), people)[0]).toMatch(/out of order/);
+		expect(checkWordFiles(file(word(), word()), people)).toContain(
+			'id 1 is used twice'.replace(/^/, 'a.jsonl:2: ')
 		);
-		expect(problems.join('\n')).toMatch(/id is not the romanization/);
 	});
 
 	it('requires a review on a ruled word', () => {
@@ -43,7 +45,7 @@ describe('checkWordFiles', () => {
 	it('requires the reviewer to be a contributor', () => {
 		const review = { by: 2, date: '2026-11-28', basis: 'reviewed' as const };
 		expect(checkWordFiles(file(word({ status: 'ruled', review })), people)).toEqual([
-			'aγula: reviewed by contributor 2, who is not in contributors.jsonl'
+			'entry 1: reviewed by contributor 2, who is not in contributors.jsonl'
 		]);
 	});
 });
