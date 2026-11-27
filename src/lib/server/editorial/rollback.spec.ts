@@ -4,8 +4,10 @@ import { changeEntry, getEntry, history } from '../entries.ts';
 import { getEvent } from '../events.ts';
 import { freshDb } from '../test/db.ts';
 import { accept, agree } from './decisions.ts';
+import { addComment, hideComment } from './discussion.ts';
 import { editEntry, rejectEntry, splitEntry } from './direct.ts';
-import { planRollback, rollback } from './rollback.ts';
+import { block, openRequests } from './people.ts';
+import { planDigest, planRollback, rollback } from './rollback.ts';
 import { loadSuggestion, openSuggestion } from './suggestions.ts';
 import {
 	as,
@@ -153,6 +155,8 @@ describe('rollback', () => {
 			{ wordId: s.e2, why: 'changed-later', events: [expect.any(Number)] }
 		]);
 		expect(dry.suggestions).toEqual([s.pending, s.own]);
+		expect(dry.comments).toEqual([]);
+		expect(dry.requests).toEqual([]);
 		expect(await count(db, 'events')).toBe(eventsBefore);
 
 		const done = await rollback(db, as(ED), input, LATER);
@@ -327,6 +331,108 @@ describe('rollback', () => {
 			problems: plan.problems
 		});
 		expect((await docOf(a)).status).toBe('rejected');
+	});
+
+	it('runs only the plan that was shown, refusing one that moved even while it ran', async () => {
+		const e = await seed(db, word('aγula'));
+		const other = await seed(db, word('dalai'));
+		const edit = (id: number, by: number, roman: string, iso: string) =>
+			editEntry(
+				db,
+				as(by),
+				id,
+				{ proposal: proposal(roman, { pos: 'noun' }), status: 'proposed', reason: 'r', version: 1 },
+				at(iso)
+			);
+		await edit(e, EVE, 'aγula', '2030-01-01T01:00:00.000Z');
+		const shown = await planDigest(await planRollback(db, as(ED), input, LATER));
+
+		// Another of her changes in the window lands after the dry run, as the rollback starts:
+		// the first try loses the race, the second computes a plan with it, which is not the one
+		// shown.
+		let raced = false;
+		const racing = {
+			prepare: (query: string) => db.prepare(query),
+			batch: async (statements: D1PreparedStatement[]) => {
+				if (!raced) {
+					raced = true;
+					await edit(other, EVE, 'dalai', '2030-01-01T02:00:00.000Z');
+				}
+				return db.batch(statements);
+			}
+		} as unknown as D1Database;
+		const eventsBefore = await count(db, 'events');
+		expect(await fails(rollback(racing, as(ED), { ...input, expect: shown }, LATER))).toEqual({
+			code: 'stale',
+			problems: ['the plan is not the one shown']
+		});
+		expect(raced).toBe(true);
+		expect(await count(db, 'events')).toBe(eventsBefore + 1);
+		expect((await docOf(e)).pos).toBe('noun');
+
+		const now = await planRollback(db, as(ED), input, LATER);
+		expect(now.restore.map((r) => r.wordId)).toEqual([e, other]);
+		const done = await rollback(db, as(ED), { ...input, expect: await planDigest(now) }, LATER);
+		expect(done.plan).toEqual(now);
+		await chainOk(db);
+	});
+
+	it('hides her comments and cancels what waits on her as a first editor, all in its batch', async () => {
+		const ruled = await seed(db, word('kele', { status: 'ruled', review: review() }));
+		const theirs = await openSuggestion(
+			db,
+			as(CARA),
+			{ wordId: ruled, proposal: proposal('kele', { pos: 'noun' }) },
+			at('2029-12-31T00:00:00.000Z')
+		);
+		const waiting = await accept(db, as(EVE), theirs.id, { status: 'ruled' }, t(1));
+		expect(waiting.state).toBe('pending');
+		const said = await addComment(db, as(EVE), theirs.id, 'spam', t(2));
+		const shownAlready = await addComment(db, as(EVE), theirs.id, 'more', t(3));
+		await hideComment(db, as(REV), shownAlready.id, { hidden: true, reason: 'noise' }, t(4));
+		const before = await addComment(db, as(EVE), theirs.id, 'fine', at('2029-12-31T12:00:00.000Z'));
+		const others = await addComment(db, as(CARA), theirs.id, 'mine', t(5));
+		await block(db, as(EVE), ED, { reason: 'r' }, t(6));
+		const [request] = await openRequests(db);
+		expect(request).toMatchObject({ firstBy: EVE, subject: ED });
+
+		const dry = await planRollback(db, as(OWNER), input, LATER);
+		expect(dry.suggestions).toEqual([theirs.id]);
+		expect(dry.comments).toEqual([said.id]);
+		expect(dry.requests).toEqual([request.id]);
+		const done = await rollback(db, as(OWNER), { ...input, code: 'spam' }, LATER);
+		expect(done.events.map((e) => e.type)).toEqual(['rollback', 'suggestion.reject']);
+
+		expect(await loadSuggestion(db, theirs.id)).toMatchObject({
+			state: 'rejected',
+			decidedBy: OWNER
+		});
+		const comments = await db
+			.prepare('SELECT id, hidden_at, hidden_by, hidden_reason FROM comments ORDER BY id')
+			.all<{
+				id: number;
+				hidden_at: string | null;
+				hidden_by: number | null;
+				hidden_reason: string | null;
+			}>();
+		const row = (id: number) => comments.results.find((c) => c.id === id);
+		expect(row(said.id)).toEqual({
+			id: said.id,
+			hidden_at: done.event.at,
+			hidden_by: OWNER,
+			hidden_reason: 'vandalism'
+		});
+		expect(row(shownAlready.id)).toMatchObject({ hidden_by: REV, hidden_reason: 'noise' });
+		expect(row(before.id)?.hidden_at).toBeNull();
+		expect(row(others.id)?.hidden_at).toBeNull();
+		expect(await openRequests(db)).toEqual([]);
+		expect(
+			await db.prepare('SELECT state, second_by, closed_at FROM role_requests').first()
+		).toEqual({ state: 'cancelled', second_by: OWNER, closed_at: done.event.at });
+
+		// Hiding by a rollback is undone as any hiding is.
+		await hideComment(db, as(OWNER), said.id, false);
+		await chainOk(db);
 	});
 
 	it('is an editor’s, never on oneself or the owner, over a real window', async () => {

@@ -38,7 +38,13 @@
 	const query = (p: { of: number | string; from: string; to: string }) =>
 		new URLSearchParams({ of: String(p.of), from: p.from, to: p.to }).toString();
 	const runAction = $derived(plan ? `?${query(plan)}&/run` : '?/run');
-	const nothing = $derived(!!view && view.restore.length === 0 && view.suggestions.length === 0);
+	const nothing = $derived(
+		!!view &&
+			view.restore.length === 0 &&
+			view.suggestions.length === 0 &&
+			view.comments === 0 &&
+			view.requests === 0
+	);
 	const failed = $derived(form && form.form === 'run' ? form : null);
 
 	const reasons = REASONS.map((r) => ({ value: r.code, label: termLabel(r) }));
@@ -83,6 +89,12 @@
 			<div class="stats">
 				<Stat value={done.entries.length} label={m.admin_rollbackEntriesChanged} />
 				<Stat value={done.suggestions.length} label={m.admin_rollbackSuggestionsRejected} />
+				{#if done.comments > 0}
+					<Stat value={done.comments} label={m.admin_rollbackCommentsHidden} />
+				{/if}
+				{#if done.requests > 0}
+					<Stat value={done.requests} label={m.admin_rollbackRequestsCancelled} />
+				{/if}
 				<Stat value={done.undone.length} label={m.admin_rollbackEventsUndone} />
 				<Stat value={done.skipped.length} label={m.admin_rollbackEventsSkipped} />
 			</div>
@@ -168,6 +180,8 @@
 					/>
 					<Stat value={view.unchanged.length} label={m.admin_rollbackUnchanged} />
 					<Stat value={view.suggestions.length} label={m.admin_rollbackSuggestions} />
+					<Stat value={view.comments} label={m.admin_rollbackComments} />
+					<Stat value={view.requests} label={m.admin_rollbackRequests} />
 				</div>
 				{#if view.problems.length > 0}
 					<Refusal code="invalid" problems={view.problems} />
@@ -272,6 +286,18 @@
 							</li>
 						{/each}
 					</ul>
+				</Section>
+			{/if}
+
+			{#if view.comments > 0}
+				<Section id="comments" title={m.admin_rollbackComments} count={view.comments}>
+					<p class="line"><Text of={m.admin_rollbackCommentsHint} /></p>
+				</Section>
+			{/if}
+
+			{#if view.requests > 0}
+				<Section id="requests" title={m.admin_rollbackRequests} count={view.requests}>
+					<p class="line"><Text of={m.admin_rollbackRequestsHint} /></p>
 				</Section>
 			{/if}
 

@@ -128,6 +128,13 @@ export async function getEntries(db: D1Database, ids: readonly number[]) {
 export const entriesByBichig = async (db: D1Database, bichig: string) =>
 	(await all<WordRow>(db, `${SELECT} WHERE bichig = ? ORDER BY id`, bichig)).map(fromRow);
 
+// Indexed by `words_replaced_by`; a query uses that index only with this very expression.
+const REPLACED_BY = "json_extract(doc, '$.replacedBy')";
+
+/** The entries `replacedBy` this one, by number. */
+export const entriesReplacedBy = async (db: D1Database, id: number) =>
+	(await all<WordRow>(db, `${SELECT} WHERE ${REPLACED_BY} = ? ORDER BY id`, id)).map(fromRow);
+
 /** Every event of the entry, newest first. */
 export const history = (db: D1Database, id: number) => allEventsOfWord(db, id);
 
@@ -230,8 +237,7 @@ async function crossProblems(
 			if (was && live(was)) {
 				const pointing = await all<{ id: number }>(
 					db,
-					`SELECT id FROM words WHERE instr(doc, '"replacedBy":') > 0
-					AND json_extract(doc, '$.replacedBy') = ?`,
+					`SELECT id FROM words WHERE ${REPLACED_BY} = ?`,
 					w.id
 				);
 				for (const { id } of pointing) {

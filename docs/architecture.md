@@ -110,10 +110,10 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 | `/`                       | everyone  | search, counts, recent changes                                                        |
 | `/search?q=`              | everyone  | results for Cyrillic, romanization, Latin-typed Cyrillic or bichig                    |
 | `/s/[spelling]`           | everyone  | one entry → redirect to it; several → "which one?" list                               |
-| `/w/[id]`                 | everyone  | an entry; a `rejected` one shows and links its replacement                            |
+| `/w/[id]`                 | everyone  | an entry; a `rejected` one links its replacement, a live one the rejected it replaced |
 | `/w/[id]/history`         | everyone  | every event of the entry, newest first, with hashes                                   |
 | `/w/[id]/suggest`         | signed in | suggest a change to the entry                                                         |
-| `/w/[id]/split`           | editor    | split an entry that holds several words                                               |
+| `/w/[id]/split`           | editor    | split an entry that holds several words; `/w/[id]` links it for editors and the owner |
 | `/new`                    | signed in | suggest a new entry                                                                   |
 | `/suggestions`            | everyone  | open and recent suggestions                                                           |
 | `/suggestions/[n]`        | everyone  | one suggestion: the change as a diff, votes, comments, the decision                   |
@@ -160,7 +160,11 @@ The admin pages:
   viewer, the person, the window, the time and the plan's SHA-256. The run
   refuses a seal that does not hold (`tampered`), one older than 30 minutes
   (`expired`), and a plan that, computed again, is not the one shown
-  (`outdated`), and shows the new dry run instead.
+  (`outdated`), and shows the new dry run instead. The plan is computed again
+  inside the rollback's own transaction and its digest compared there
+  (`expect` in `RollbackInput`): a change that lands between the comparison
+  and the batch makes the batch lose its race, and the retry computes the plan
+  again and refuses it, so what runs is always what was shown.
 
 The texts, the downloads and the contributors:
 
@@ -180,7 +184,9 @@ The texts, the downloads and the contributors:
 - `/contributors` and `/u/[n]` read `src/lib/server/people.ts`. Its counts are
   kept simple: accepted suggestions are the `suggestion.accept` events on
   suggestions the person opened, reviews the entries whose `review.by` is
-  theirs, changes every event they made but `word.import`. Someone shown by
+  theirs, changes every event they made but `word.import`, counted and
+  listed from `events_actor_type` (`0007`) by the other types named, so
+  contributor 1's imports are never read. Someone shown by
   number is given to the page as their number only: no name, role, joined day
   or role history leaves the server for that page. Their role changes are
   still public: each is a `role.change` event with the person as `subject`,
@@ -432,6 +438,17 @@ comment with a reason, which the page shows to reviewers beside it.
 
 ```sql
 ALTER TABLE comments ADD COLUMN hidden_reason TEXT;
+```
+
+`0007_lookups.sql`, for the contributors' pages and the entry page: a
+person's events by type from the index alone (their counts and their list of
+work never read the 53,643 imports of contributor 1 row by row), and the
+rejected entries an entry replaced.
+
+```sql
+CREATE INDEX events_actor_type ON events (actor, type, id);
+CREATE INDEX words_replaced_by ON words (json_extract(doc, '$.replacedBy'))
+  WHERE json_extract(doc, '$.replacedBy') IS NOT NULL;
 ```
 
 ### The event log
@@ -727,7 +744,10 @@ the rest.
   `nextOffset`. `lookupSpelling` is `/s/[spelling]`: exact matches only, a
   Cyrillic headword or spelling, a bichig spelling or misspelling as typed,
   or a romanization turned into script and matched as bichig; one hit is the
-  redirect, several a list.
+  redirect, several a list. A rejected hit whose replacement is also a hit is
+  not a choice of its own: `ийм` names the ruled `eimü` and the rejected
+  `iimü` that points to it, and goes to `eimü`, whose page lists `iimü` under
+  "Replaces".
 - `/api/suggest?q=` (`src/lib/server/suggest.ts`) gives at most ten live
   entries, exact and prefix matches only, as
   `{ items: [{ id, bichig, roman, cyrillic, match, text? }] }`, `cyrillic`
@@ -1024,14 +1044,27 @@ opened or accepted. For each entry with such an event in the window:
   the entry it was split from when that one stays live; if it already is so,
   nothing is written.
 
-Their undecided suggestions opened in the window are rejected (`other` by
-default). `planRollback` is the dry run: the same computation, returning what
-would be done, changing nothing; `rollback` recomputes it inside the
-transaction and refuses unless it can do all of it (the rules across entries
-judge the restored entries together). One batch: the `rollback` event, the
-entries' `word.edit` events, the `suggestion.reject` events, all with the
-rollback's reason. At most 100 entries and 300 suggestions; past that, narrow
-the window. Nothing is deleted: every undone event stays in the history.
+Their undecided suggestions opened in the window, and the suggestions they
+accepted in it that still wait for a second editor (`pending`, theirs as the
+first editor), are rejected (`other` by default): rejection is the one way
+out of `pending` the event log has, as when a first editor is demoted. Their
+comments written in the window that are shown are hidden, by the rolling-back
+editor at the rollback's time with its reason as `hidden_reason`, and their
+role requests made in the window that are still open are cancelled
+(`second_by` the editor, `closed_at` the rollback's time). Comments and
+requests are not events (votes and comments are opinions, not in the chain;
+a request is a row until it is carried out), so these are rows changed in the
+rollback's batch, not events of their own, and a hidden comment is shown
+again as any is. `planRollback` is the dry run: the same computation,
+returning what would be done, changing nothing; `rollback` recomputes it
+inside the transaction and refuses unless it can do all of it (the rules
+across entries judge the restored entries together), and, given `expect`
+(`planDigest` of the dry run shown), unless the plan is that one (`stale`).
+One batch: the `rollback` event, the entries' `word.edit` events, the
+`suggestion.reject` events, all with the rollback's reason, and the comments'
+and requests' rows. At most 100 entries, 300 suggestions and 300 comments;
+past that, narrow the window. Nothing is deleted: every undone event stays in
+the history.
 
 ### The editorial pages
 

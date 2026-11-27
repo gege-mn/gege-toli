@@ -1,7 +1,7 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { first } from '../db.ts';
-import { editEntry, planRollback } from '../editorial/index.ts';
+import { editEntry, planDigest, planRollback } from '../editorial/index.ts';
 import {
 	as,
 	at,
@@ -24,7 +24,7 @@ import { proposalFromForm } from './entry.ts';
 import { utcTime } from './forms.ts';
 import { asNumber, overview, personDetail, searchPeople } from './people.ts';
 import { ownerRecoverySql, resetPasskeys, setVerified } from './recovery.ts';
-import { openSeal, planDigest, SEAL_MINUTES, sealPlan } from './seal.ts';
+import { openSeal, SEAL_MINUTES, sealPlan } from './seal.ts';
 
 let db: D1Database;
 let dispose: () => Promise<void>;

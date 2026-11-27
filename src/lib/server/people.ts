@@ -104,7 +104,10 @@ export interface Paged<T> {
 	pages: number;
 }
 
-/** Every type of event but the imports, which would bury everything else. */
+/**
+ * Every type of event but the imports, which would bury everything else. Listed rather than
+ * `type != 'word.import'`, so that `events_actor_type` gives a person's count from the index.
+ */
 const WORK_TYPES = EVENT_TYPES.filter((t) => t !== 'word.import');
 const IN_WORK = `type IN (${WORK_TYPES.map((t) => `'${t}'`).join(', ')})`;
 
@@ -286,8 +289,13 @@ export async function workOf(
 ): Promise<Paged<Work>> {
 	const rows = await all<EventRow>(
 		db,
+		// The page of ids is read from `events_actor_type` alone. Without the `+`, SQLite walks
+		// `events_actor` backwards to skip the sort, and reads every import of someone with fewer
+		// changes than the page asks for.
 		`SELECT id, at, actor, type, word_id, suggestion_id, subject, data FROM events
-		 WHERE actor = ? AND ${IN_WORK} ORDER BY id DESC LIMIT ? OFFSET ?`,
+		 WHERE id IN (SELECT id FROM events WHERE actor = ? AND ${IN_WORK}
+		              ORDER BY +id DESC LIMIT ? OFFSET ?)
+		 ORDER BY id DESC`,
 		id,
 		size,
 		(page - 1) * size

@@ -6,6 +6,7 @@
 	import { BASIS_TERMS, STATUS_TERMS } from '#lib/content/glossary.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { numbered } from '#lib/people.ts';
+	import { atLeast } from '#lib/session.ts';
 	import { getLocale, isBichig, isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
 	import { DATA_LICENCE, siteOrigin } from '#lib/shell/site.ts';
 	import Badge from '#lib/ui/Badge.svelte';
@@ -51,6 +52,13 @@
 			`${DATA_LICENCE.name}.`,
 			permanent
 		].join(' ')
+	);
+	// The split form's own test: a live entry with several Cyrillic headwords, for an editor.
+	const splittable = $derived(
+		!!data.user &&
+			atLeast(data.user.role, 'editor') &&
+			word.status !== 'rejected' &&
+			word.cyrillic.length > 1
 	);
 	// The script is set as large as its column allows: a long word gets a smaller face.
 	const letters = $derived([...word.bichig].length);
@@ -134,6 +142,9 @@
 				icon="suggest"
 				variant="primary"
 			/>
+			{#if splittable}
+				<Button href={localize(`/w/${word.id}/split`)} label={m.ed_splitTitle} icon="edit" />
+			{/if}
 			<Button href={localize(`/w/${word.id}/history`)} label={m.word_history} icon="changes" />
 			<CopyButton text={word.bichig} label={m.word_copyBichig} />
 			<CopyButton text={word.roman} label={m.word_copyRoman} />
@@ -193,6 +204,18 @@
 					</dd>
 				</div>
 			</dl>
+		</Card>
+	{/if}
+
+	{#if data.replaces.length > 0}
+		<Card as="section" class="panel" aria-labelledby="replaces">
+			<h2 id="replaces"><Text of={m.word_replaces} /></h2>
+			<p class="lead"><Text of={m.word_replacesHint} /></p>
+			<ul class="cards">
+				{#each data.replaces as other (other.id)}
+					<EntryCard entry={other} as="li" size="md" />
+				{/each}
+			</ul>
 		</Card>
 	{/if}
 

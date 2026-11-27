@@ -35,6 +35,7 @@ describe('load /w/[id]', () => {
 		expect(data.word).toMatchObject({ id: 3230, roman: 'eimü', status: 'ruled' });
 		expect(data.needsSplit).toBe(false);
 		expect(data.replacement).toBeNull();
+		expect(data.replaces.map((e) => e.id)).toEqual([4786]);
 		expect(data.homographs).toEqual([]);
 		expect(data.people[1].name?.cyrillic?.given).toBe('Батмэнд');
 		expect(headers['cache-control']).toMatch(/^public, max-age=60/);
@@ -146,6 +147,49 @@ describe('the page of an entry', () => {
 		expect(body).toContain('This spelling was rejected');
 		expect(body).toContain('Replaced by');
 		expect(body).toContain('Rejected');
+	});
+
+	it('names the rejected entries it replaced, so a spelling sent to it is not lost', async () => {
+		const { data } = await open('3230');
+		for (const [locale, prefix, title] of [
+			['mn-Mong', '', 'Энэ үгээр сольсон бичлэг'],
+			['mn-MN', '/mn', 'Энэ үгээр сольсон бичлэг'],
+			['en', '/en', 'Replaces']
+		] as const) {
+			const { body } = show(locale, data);
+			expect(body, locale).toContain(title);
+			expect(body, locale).toContain(`href="${prefix}/w/4786"`);
+		}
+		expect((await open('4786')).data.replaces).toEqual([]);
+		expect(show('en', (await open('709')).data).body).not.toContain('Replaces');
+	});
+
+	it('offers editors the split of an entry with several headwords, and everyone a suggestion', async () => {
+		const as = (role: 'contributor' | 'reviewer' | 'editor' | 'owner') =>
+			({ id: 2, role, name: null, display: 'named', ready: true, passkeyFresh: false }) as const;
+		const several = (await open('1')).data;
+		const one = (await open('3230')).data;
+		for (const [locale, prefix, split] of [
+			['mn-Mong', '', 'Үгийг салгах'],
+			['mn-MN', '/mn', 'Үгийг салгах'],
+			['en', '/en', 'Split the entry']
+		] as const) {
+			const render = (data: Data, user: ReturnType<typeof as> | null) =>
+				show(locale, { ...data, user } as Data).body;
+			for (const role of ['editor', 'owner'] as const) {
+				const body = render(several, as(role));
+				expect(body, `${locale} ${role}`).toContain(`href="${prefix}/w/1/split"`);
+				expect(body, `${locale} ${role}`).toContain(split);
+				expect(body, `${locale} ${role}`).toContain(`href="${prefix}/w/1/suggest"`);
+				expect(render(one, as(role)), `${locale} ${role}`).not.toContain('/split"');
+			}
+			for (const user of [as('contributor'), as('reviewer'), null]) {
+				const body = render(several, user);
+				expect(body, `${locale} ${user?.role}`).not.toContain('/split"');
+				expect(body, `${locale} ${user?.role}`).not.toContain(split);
+				expect(body, `${locale} ${user?.role}`).toContain(`href="${prefix}/w/1/suggest"`);
+			}
+		}
 	});
 
 	it('writes invisible characters as references, never as themselves', async () => {
