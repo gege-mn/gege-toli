@@ -104,36 +104,36 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 
 ### Pages
 
-| route                     | who       | what                                                                    |
-| ------------------------- | --------- | ----------------------------------------------------------------------- |
-| `/`                       | everyone  | search, counts, recent changes                                          |
-| `/search?q=`              | everyone  | results for Cyrillic, romanization, Latin-typed Cyrillic or bichig      |
-| `/s/[spelling]`           | everyone  | one entry → redirect to it; several → "which one?" list                 |
-| `/w/[id]`                 | everyone  | an entry; a `rejected` one shows and links its replacement              |
-| `/w/[id]/history`         | everyone  | every event of the entry, newest first, with hashes                     |
-| `/w/[id]/suggest`         | signed in | suggest a change to the entry                                           |
-| `/w/[id]/split`           | editor    | split an entry that holds several words                                 |
-| `/new`                    | signed in | suggest a new entry                                                     |
-| `/suggestions`            | everyone  | open and recent suggestions                                             |
-| `/suggestions/[n]`        | everyone  | one suggestion: the change as a diff, votes, comments, the decision     |
-| `/review`                 | reviewer+ | the queue: open, proposed, may-be-several-words, awaiting second editor |
-| `/changes`                | everyone  | recent events; `/changes.atom` the same as a feed                       |
-| `/log`, `/log/[n]`        | everyone  | the event log with its hash chain                                       |
-| `/contributors`, `/u/[n]` | everyone  | contributors; one contributor's work and role history                   |
-| `/download`               | everyone  | monthly snapshots and today's export                                    |
-| `/about`, `/policy`       | everyone  | how the dictionary works; the editorial policy                          |
-| `/terms`, `/privacy`      | everyone  | terms of contribution; privacy                                          |
-| `/signin`, `/signin/sent` | everyone  | ask for a sign-in link                                                  |
-| `/auth/verify?token=`     | everyone  | the link's target: opens a session                                      |
-| `/account/setup`          | signed in | first visit: name (bichig required), terms                              |
-| `/account`                | signed in | name, how it is shown, passkeys, sign out, delete                       |
-| `/account?passkey=1`      | signed in | the passkey check editor actions send to, then back to `redirectTo`     |
-| `/signout`                | signed in | POST only: ends the session (a GET only goes home)                      |
-| `/admin`                  | editor+   | counts, requests waiting for a second editor, promotion candidates      |
-| `/admin/people`           | editor+   | people by number or name, role and block                                |
-| `/admin/people/[n]`       | editor+   | a person's roles, work, thresholds, and what the viewer may do to them  |
-| `/admin/rollback`         | editor+   | one person's changes in a window: the dry run, then the run             |
-| `/admin/entry/[id]`       | editor+   | an editor's own edit, rule and reject of an entry, and the split link   |
+| route                     | who       | what                                                                                  |
+| ------------------------- | --------- | ------------------------------------------------------------------------------------- |
+| `/`                       | everyone  | search, counts, recent changes                                                        |
+| `/search?q=`              | everyone  | results for Cyrillic, romanization, Latin-typed Cyrillic or bichig                    |
+| `/s/[spelling]`           | everyone  | one entry → redirect to it; several → "which one?" list                               |
+| `/w/[id]`                 | everyone  | an entry; a `rejected` one shows and links its replacement                            |
+| `/w/[id]/history`         | everyone  | every event of the entry, newest first, with hashes                                   |
+| `/w/[id]/suggest`         | signed in | suggest a change to the entry                                                         |
+| `/w/[id]/split`           | editor    | split an entry that holds several words                                               |
+| `/new`                    | signed in | suggest a new entry                                                                   |
+| `/suggestions`            | everyone  | open and recent suggestions                                                           |
+| `/suggestions/[n]`        | everyone  | one suggestion: the change as a diff, votes, comments, the decision                   |
+| `/review`                 | reviewer+ | the queue: open, proposed, may-be-several-words, awaiting second editor               |
+| `/changes`                | everyone  | recent events; `/changes.atom` the same as a feed                                     |
+| `/log`, `/log/[n]`        | everyone  | the event log with its hash chain                                                     |
+| `/contributors`, `/u/[n]` | everyone  | contributors; one contributor's work and role history (not for those shown by number) |
+| `/download`               | everyone  | monthly snapshots and today's export                                                  |
+| `/about`, `/policy`       | everyone  | how the dictionary works; the editorial policy                                        |
+| `/terms`, `/privacy`      | everyone  | terms of contribution; privacy                                                        |
+| `/signin`, `/signin/sent` | everyone  | ask for a sign-in link                                                                |
+| `/auth/verify?token=`     | everyone  | the link's target: opens a session                                                    |
+| `/account/setup`          | signed in | first visit: name (bichig required), terms                                            |
+| `/account`                | signed in | name, how it is shown, passkeys, sign out, delete                                     |
+| `/account?passkey=1`      | signed in | the passkey check editor actions send to, then back to `redirectTo`                   |
+| `/signout`                | signed in | POST only: ends the session (a GET only goes home)                                    |
+| `/admin`                  | editor+   | counts, requests waiting for a second editor, promotion candidates                    |
+| `/admin/people`           | editor+   | people by number or name, role and block                                              |
+| `/admin/people/[n]`       | editor+   | a person's roles, work, thresholds, and what the viewer may do to them                |
+| `/admin/rollback`         | editor+   | one person's changes in a window: the dry run, then the run                           |
+| `/admin/entry/[id]`       | editor+   | an editor's own edit, rule and reject of an entry, and the split link                 |
 
 The admin pages:
 
@@ -179,7 +179,10 @@ The texts, the downloads and the contributors:
   suggestions the person opened, reviews the entries whose `review.by` is
   theirs, changes every event they made but `word.import`. Someone shown by
   number is given to the page as their number only: no name, role, joined day
-  or role history leaves the server.
+  or role history leaves the server for that page. Their role changes are
+  still public: each is a `role.change` event with the person as `subject`,
+  shown in `/log` and written to the export's event files, and the chain
+  cannot hide one of its events. The terms and the privacy page say so.
 - Public pages that are the same for everyone set `Cache-Control` through
   `publicPage(event, seconds)` (`src/lib/server/cache.ts`): `public` with
   `stale-while-revalidate`, `private, no-cache` when signed in, `Vary:

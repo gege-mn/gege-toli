@@ -11,7 +11,7 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 
 - **И-мэйл хаяг**: нэвтрэх холбоос илгээхэд л хэрэглэнэ. Хэзээ ч нийтэд харуулахгүй, татаж авах өгөгдөлд оруулахгүй, худалдахгүй. Доорх и-мэйл илгээх үйлчилгээнээс өөр хэнд ч өгөхгүй.
 - **Нэр**: таны бичсэнээр. Нэрээр харагдахыг сонгосон бол оруулсан зүйл, оролцогчийн хуудас, татаж авах өгөгдөлд тань нийтэд харагдана. Дугаараар харагдахыг сонгосон бол нэрийг хадгалсаар байх ч харуулахгүй, өгөгдөлд оруулахгүй.
-- **Бүртгэлийн мэдээлэл**: эрх, бүртгэл үүсгэсэн огноо, нөхцөлийг зөвшөөрсөн огноо, нэрийг тань редактор шалгасан эсэх.
+- **Бүртгэлийн мэдээлэл**: эрх, бүртгэл үүсгэсэн огноо, нөхцөлийг зөвшөөрсөн огноо, нэрийг тань редактор шалгасан эсэх. Эрх тань солигдвол өөрчлөлтийн бүртгэл, татаж авах өгөгдөлд оролцогчийн дугаартай тань нийтэд харагдана. Дугаараар харагдахыг сонгосон ч ийм байна.
 - **Оруулсан зүйл**: санал, засвар, дэмжлэг, сэтгэгдэл. Эдгээр нийтэд ил, үүрд хадгалагдана ([нөхцөлийг](/terms) үзнэ үү).
 
 ## Нэвтрэх
@@ -73,7 +73,7 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 
 - **Your email address**: used only to send you sign-in links. It is never shown, never in the downloads, never sold, and given to no one but the email delivery service below.
 - **Your name**: as you write it. If you choose to be shown by name, it is public on your contributions, on your contributor page and in the downloads. If you choose to be shown by number, the name is still kept, but it is not shown or exported.
-- **About the account**: your role, when you joined, when you accepted the terms, and whether an editor has checked your name.
+- **About the account**: your role, when you joined, when you accepted the terms, and whether an editor has checked your name. If your role changes, the change is public in the log and the downloads under your contributor number, even if you are shown by number.
 - **What you contribute**: suggestions, edits, votes and comments. These are public and kept for good (see the [terms](/terms)).
 
 ## Signing in
