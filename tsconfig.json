@@ -2,6 +2,9 @@
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
 		"strict": true,
+		// Paraglide's compiled JavaScript (src/lib/paraglide) does not check against
+		// the Workers types of `Request`; its .d.ts files still type what imports it.
+		"checkJs": false,
 		"types": ["$app/types", "node", "./worker-configuration.d.ts"]
 	},
 	"include": ["src", "scripts", "vite.config.ts", "prettier.config.js", "eslint.config.js"]
