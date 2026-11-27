@@ -128,6 +128,7 @@
 	{/if}
 
 	<WordForm
+		action="?/send"
 		base={null}
 		start={values?.form ?? data.start}
 		evidence={values?.evidence ?? ''}

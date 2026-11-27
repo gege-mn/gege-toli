@@ -104,6 +104,7 @@
 
 		<form
 			method="POST"
+			action="?/split"
 			use:enhance={() =>
 				async ({ update }) =>
 					update({ reset: false })}

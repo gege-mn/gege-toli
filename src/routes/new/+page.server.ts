@@ -31,7 +31,7 @@ export const actions: Actions = {
 			values: { form: post.form, evidence: post.evidence, comment: post.comment }
 		};
 	},
-	default: async (event) => {
+	send: async (event) => {
 		const user = allowed(event, 'suggest');
 		const db = bindings(event).DB;
 		const post = readWordPost(await event.request.formData());
