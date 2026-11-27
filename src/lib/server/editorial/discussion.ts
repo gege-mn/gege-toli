@@ -1,7 +1,16 @@
 import type { SessionUser } from '../../session.ts';
 import { first, run } from '../db.ts';
 import { can } from '../policy.ts';
-import { acting, allow, EditorialError, LIMITS, nowOf, required, type Options } from './common.ts';
+import {
+	acting,
+	allow,
+	EditorialError,
+	LIMITS,
+	nowOf,
+	required,
+	text,
+	type Options
+} from './common.ts';
 import { LIVE, loadSuggestion } from './suggestions.ts';
 
 // Votes and comments are opinions, not changes: they are not in the event log.
@@ -60,7 +69,7 @@ export async function addComment(
 ): Promise<Comment> {
 	const me = await acting(db, user);
 	allow(can(me, 'comment'), 'comment');
-	const text = required(body, LIMITS.comment, 'comment');
+	const said = required(body, LIMITS.comment, 'comment');
 	await loadSuggestion(db, suggestionId);
 	const at = nowOf(options);
 	const row = await first<{ id: number }>(
@@ -68,23 +77,25 @@ export async function addComment(
 		'INSERT INTO comments (suggestion_id, actor, body, created_at) VALUES (?, ?, ?, ?) RETURNING id',
 		suggestionId,
 		me.id,
-		text,
+		said,
 		at
 	);
-	return { id: row!.id, suggestionId, actor: me.id, body: text, createdAt: at };
+	return { id: row!.id, suggestionId, actor: me.id, body: said, createdAt: at };
 }
 
 /**
- * Hides a comment, or shows it again (`hidden` false). Reviewers and above; a comment by the
- * owner only the owner hides.
+ * Hides a comment, or shows it again (`hidden` false), with the reviewer's reason. Reviewers and
+ * above; a comment by the owner only the owner hides.
  */
 export async function hideComment(
 	db: D1Database,
 	user: SessionUser | null,
 	commentId: number,
-	hidden = true,
+	how: boolean | { hidden: boolean; reason?: string | null } = true,
 	options: Options = {}
 ): Promise<void> {
+	const hidden = typeof how === 'boolean' ? how : how.hidden;
+	const reason = typeof how === 'boolean' ? null : text(how.reason, LIMITS.words, 'reason');
 	const me = await acting(db, user);
 	allow(can(me, 'hide-comment'), 'hide a comment');
 	const c = await first<{ actor: number; hidden_at: string | null; role: string | null }>(
@@ -102,9 +113,10 @@ export async function hideComment(
 	}
 	await run(
 		db,
-		'UPDATE comments SET hidden_at = ?, hidden_by = ? WHERE id = ?',
+		'UPDATE comments SET hidden_at = ?, hidden_by = ?, hidden_reason = ? WHERE id = ?',
 		hidden ? nowOf(options) : null,
 		hidden ? me.id : null,
+		reason,
 		commentId
 	);
 }

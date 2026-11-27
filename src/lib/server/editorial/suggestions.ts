@@ -448,6 +448,8 @@ export interface CommentView {
 	body: string | null;
 	hidden: boolean;
 	hiddenBy: number | null;
+	/** Why it was hidden or shown again; for reviewers and above. */
+	hiddenReason: string | null;
 	createdAt: string;
 }
 
@@ -530,9 +532,11 @@ export async function getSuggestion(
 			created_at: string;
 			hidden_at: string | null;
 			hidden_by: number | null;
+			hidden_reason: string | null;
 		}>(
 			db,
-			'SELECT id, actor, body, created_at, hidden_at, hidden_by FROM comments WHERE suggestion_id = ? ORDER BY id',
+			`SELECT id, actor, body, created_at, hidden_at, hidden_by, hidden_reason FROM comments
+			WHERE suggestion_id = ? ORDER BY id`,
 			id
 		),
 		eventsBySuggestion(db, id, { limit: 1000 })
@@ -553,6 +557,7 @@ export async function getSuggestion(
 			body: c.hidden_at === null || seesHidden ? c.body : null,
 			hidden: c.hidden_at !== null,
 			hiddenBy: seesHidden ? c.hidden_by : null,
+			hiddenReason: seesHidden ? c.hidden_reason : null,
 			createdAt: c.created_at
 		})),
 		events: events.items.reverse()
