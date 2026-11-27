@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { EVENT_TYPES } from '../events/event';
 import {
 	getProfile,
 	listContributors,
@@ -85,6 +86,30 @@ describe("one contributor's work", () => {
 		const work = await workOf(db, 1, { total: 4, size: 50 });
 		expect(work.items.some((w) => w.type === 'word.import')).toBe(false);
 		expect(work.items).toHaveLength(4);
+	});
+
+	it('pages what they did', async () => {
+		const second = await workOf(db, 1, { total: 4, size: 3, page: 2 });
+		expect(second.items.map((w) => w.type)).toEqual(['suggestion.accept']);
+		expect(second.pages).toBe(2);
+	});
+
+	it('counts and pages their work from an index, never reading their imports', async () => {
+		const work = EVENT_TYPES.filter((t) => t !== 'word.import')
+			.map((t) => `'${t}'`)
+			.join(', ');
+		const plan = async (sql: string) =>
+			(await db.prepare(`EXPLAIN QUERY PLAN ${sql}`).bind(1).all<{ detail: string }>()).results
+				.map((r) => r.detail)
+				.join(' | ');
+		expect(
+			await plan(`SELECT actor, COUNT(*) FROM events WHERE type IN (${work}) AND actor = ?`)
+		).toContain('COVERING INDEX events_actor_type');
+		expect(
+			await plan(
+				`SELECT id FROM events WHERE actor = ? AND type IN (${work}) ORDER BY +id DESC LIMIT 24`
+			)
+		).toContain('COVERING INDEX events_actor_type');
 	});
 
 	it('tells the history of their role, and who changed it', async () => {

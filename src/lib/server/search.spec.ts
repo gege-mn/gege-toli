@@ -247,9 +247,21 @@ describe('lookupSpelling', () => {
 		const saya = await lookupSpelling(db, 'сая');
 		expect(saya.redirect).toBeNull();
 		expect(ids(saya.hits)).toEqual([31913, 31916, 31911]);
-		const naim = await lookupSpelling(db, 'найм');
-		expect(ids(naim.hits)).toEqual([10579, 11255]);
-		expect(naim.redirect).toBeNull();
+	});
+
+	it('names the live entry when the only other hit is the rejected one it replaced', async () => {
+		for (const [q, live, rejected] of [
+			['ийм', 3230, 4786],
+			['iimü', 3230, 4786],
+			[bichigOf(4786), 3230, 4786],
+			['найм', 10579, 11255]
+		] as const) {
+			const r = await lookupSpelling(db, q);
+			expect(ids(r.hits), q).toEqual([live, rejected]);
+			expect(r.redirect, q).toBe(live);
+		}
+		// 31911 is replaced by 31916, but 31913 is a choice of its own.
+		expect((await lookupSpelling(db, 'сая')).redirect).toBeNull();
 	});
 
 	it('takes a misspelling to its word', async () => {

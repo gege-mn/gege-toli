@@ -282,7 +282,16 @@ const ROMAN = {
 	admin_rollbackUnchangedHint:
 		'öγerečilelte-nüγüd ni bey-e bi-ben arilγaγsan tula bičiqü ǰüil alaγ-a.', // Өөрчлөлтүүд нь бие биенээ арилгасан тул бичих зүйл алга.
 	admin_rollbackSuggestions: 'tataγalǰaqu sanal', // Татгалзах санал
-	admin_rollbackSuggestionsHint: 'teden-ü ene quγučaγan-du neγeγeγsen, siidegsen üγei sanal.', // Тэдний энэ хугацаанд нээсэн, шийдээгүй санал.
+	admin_rollbackSuggestionsHint:
+		'teden-ü ene quγučaγan-du neγeγeγsen, siidegsen üγei sanal, basa teden-ü ǰöbsiyereγsen-čü qoyar-daqi rēdakht1ur-i qüliyeǰü bui sanal.', // Тэдний энэ хугацаанд нээсэн, шийдээгүй санал, бас тэдний зөвшөөрсөн ч хоёр дахь редакторыг хүлээж буй санал.
+	admin_rollbackComments: 'niγuqu sedqiγdel', // Нуух сэтгэгдэл
+	admin_rollbackCommentsHint:
+		'teden-ü ene quγučaγan-du bičigsen sedqiγdel. daraγ-a ni daqin qaraγulǰu bolun-a.', // Тэдний энэ хугацаанд бичсэн сэтгэгдэл. Дараа нь дахин харуулж болно.
+	admin_rollbackRequests: 'čučalaqu qüselte', // Цуцлах хүсэлт
+	admin_rollbackRequestsHint:
+		'teden-ü ene quγučaγan-du γarγaγsan, qoyar-daqi rēdakht1ur-i qüliyeǰü bui qüselte.', // Тэдний энэ хугацаанд гаргасан, хоёр дахь редакторыг хүлээж буй хүсэлт.
+	admin_rollbackCommentsHidden: 'niγuγsan sedqiγdel', // Нуусан сэтгэгдэл
+	admin_rollbackRequestsCancelled: 'čučalaγsan qüselte', // Цуцалсан хүсэлт
 	admin_rollbackNothing: 'bučaγaqu ǰüil alaγ-a', // Буцаах зүйл алга
 	admin_rollbackRunTitle: 'bučaγalta-yi aǰillaγulqu', // Буцаалтыг ажиллуулах
 	admin_rollbackPointExact:
@@ -435,6 +444,8 @@ const ROMAN = {
 	word_rejectedTitle: 'ene bičilge küčün ügei boluγsan', // Энэ бичлэг хүчингүй болсон
 	word_replacedBy: 'orun-a ni oruγsan üge', // Оронд нь орсон үг
 	word_onward: 'tere ni basa solibai', // Тэр нь бас солигдсон
+	word_replaces: 'ene üge-ber soliγsan bičilge', // Энэ үгээр сольсон бичлэг
+	word_replacesHint: 'küčün ügei boluγsan, orun-a ni ene üge oruγsan.', // Хүчингүй болсон, оронд нь энэ үг орсон.
 	word_unstableTitle: 'toγtaburi ügei n', // Тогтворгүй н
 	word_unstableText: 'üge-yin ečüs-ün n ǰarim nökür-ün emün-e l γarun-a.', // Үгийн эцсийн н зарим нөхцөлийн өмнө л гарна.
 	word_cite: 'isi tataqu', // Иш татах
