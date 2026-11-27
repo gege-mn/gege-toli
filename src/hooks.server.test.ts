@@ -125,3 +125,25 @@ describe('the host', () => {
 		expect(other.response.headers.get('location')).toBe('http://localhost:5173/en');
 	});
 });
+
+describe('the security headers', () => {
+	it('go on every answer: no sniffing, no framing, a referrer by origin, few powers', async () => {
+		for (const path of ['/', '/en/w/5', '/data/head.json']) {
+			const { headers } = (await answer(path)).response;
+			expect(headers.get('x-content-type-options')).toBe('nosniff');
+			expect(headers.get('x-frame-options')).toBe('DENY');
+			expect(headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
+			expect(headers.get('permissions-policy')).toContain('camera=()');
+			expect(headers.get('strict-transport-security')).toBe('max-age=31536000');
+		}
+		const moved = await answer('/en', { host: 'https://other.example' });
+		expect(moved.response.headers.get('x-frame-options')).toBe('DENY');
+	});
+
+	it('leave out HSTS in development, which must not stick to localhost', async () => {
+		const dev = { host: 'http://localhost:5173', origin: 'http://localhost:5173' };
+		const { headers } = (await answer('/en', dev)).response;
+		expect(headers.get('strict-transport-security')).toBeNull();
+		expect(headers.get('x-frame-options')).toBe('DENY');
+	});
+});

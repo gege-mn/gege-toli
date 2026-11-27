@@ -46,6 +46,22 @@ any code that departs from it.
   toli.gege.mn, cannot run as development: given a local `ORIGIN` by mistake
   it would answer nothing. On localhost without `.dev.vars` (so with the
   production `ORIGIN`) it answers 500, saying to copy `.dev.vars.example`.
+- Security headers. Pages carry the Content-Security-Policy SvelteKit writes
+  (`csp` in `vite.config.ts`, a nonce for its own inline scripts on every
+  render): `default-src 'self'`, scripts from the site and Turnstile's
+  origin, frames from Turnstile only, inline styles (Svelte writes `style`
+  attributes), images from the site and `data:`, `object-src 'none'`,
+  `base-uri` and `form-action` `'self'`, `frame-ancestors 'none'`.
+  Turnstile is allowed on every page, not only `/signin`: after client-side
+  navigation a page keeps the policy of the page the visit began on. The JSON-LD
+  blocks are data, which the policy does not run. Every answer also carries
+  (`securityHeaders` in `src/lib/server/headers.ts`, added in the hook unless
+  the route set its own) `X-Content-Type-Options: nosniff`,
+  `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`,
+  a `Permissions-Policy` turning off camera, microphone, geolocation, payment,
+  USB, serial, Bluetooth and topics, and, but in development,
+  `Strict-Transport-Security: max-age=31536000` (no `includeSubDomains`: other
+  hosts under gege.mn are not this site's to bind).
 - Tests pass their own `ORIGIN` in `platform.env` (route tests
   `http://localhost:5173`, page and hook tests `https://toli.gege.mn`), so they
   run the same with or without a `.dev.vars`. The scripts (`seed.ts`,

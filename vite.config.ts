@@ -37,6 +37,26 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 			adapter: adapter({ config: adapterConfig }),
+			// SvelteKit adds a nonce for the scripts it writes into each page. Turnstile's script and
+			// frame are allowed on every page, not only /signin: a page reached by client-side
+			// navigation keeps the policy of the page the visit started on. Styles may be inline,
+			// since Svelte writes `style` attributes. The other headers are in src/lib/server/headers.ts.
+			csp: {
+				mode: 'auto',
+				directives: {
+					'default-src': ['self'],
+					'script-src': ['self', 'https://challenges.cloudflare.com'],
+					'frame-src': ['https://challenges.cloudflare.com'],
+					'style-src': ['self', 'unsafe-inline'],
+					'img-src': ['self', 'data:'],
+					'font-src': ['self'],
+					'connect-src': ['self'],
+					'object-src': ['none'],
+					'base-uri': ['self'],
+					'form-action': ['self'],
+					'frame-ancestors': ['none']
+				}
+			},
 			// Relative, `resolve()` gives `../w/5` on the server, and `localize()`
 			// would make that `/en../w/5`.
 			paths: { relative: false }

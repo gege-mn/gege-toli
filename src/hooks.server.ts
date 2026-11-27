@@ -4,6 +4,7 @@ import { paraglideMiddleware } from '#lib/paraglide/server.js';
 import { getTextDirection } from '#lib/paraglide/runtime.js';
 import { loadUser } from '#lib/server/auth/hook.ts';
 import { isDevelopment, isLocalHost, isSiteHost } from '#lib/server/auth/origin.ts';
+import { securityHeaders, withHeaders } from '#lib/server/headers.ts';
 import { bindings } from '#lib/server/platform.ts';
 import { escapeScripts } from '#lib/ui/html.ts';
 import {
@@ -16,7 +17,13 @@ import {
 	localize
 } from '#lib/shell/locale.ts';
 
-export const handle: Handle = async ({ event, resolve }) => {
+export const handle: Handle = async (input) => {
+	const response = await answer(input);
+	const origin = originOf(input.event);
+	return origin ? withHeaders(response, securityHeaders(origin)) : response;
+};
+
+const answer: Handle = async ({ event, resolve }) => {
 	const elsewhere = misdirected(event);
 	if (elsewhere) return elsewhere;
 	const remembered = rememberedElsewhere(event);
@@ -67,14 +74,17 @@ function rememberedElsewhere(event: RequestEvent): Response | undefined {
  * answers only as itself, and development (`ORIGIN` on localhost) can never be
  * what a deployed site runs as: a request reaching it is for toli.gege.mn.
  */
-function misdirected(event: RequestEvent): Response | undefined {
-	let origin: string | undefined;
+function originOf(event: RequestEvent): string | undefined {
 	try {
-		origin = bindings(event)?.ORIGIN;
+		return bindings(event)?.ORIGIN;
 	} catch {
 		// Prerendering has no bindings.
-		return;
+		return undefined;
 	}
+}
+
+function misdirected(event: RequestEvent): Response | undefined {
+	const origin = originOf(event);
 	if (!origin || isSiteHost(event.url, origin)) return;
 	const headers = { 'cache-control': 'no-store', 'content-type': 'text/plain; charset=utf-8' };
 	if (isLocalHost(event.url.hostname) && !isDevelopment(origin)) {
