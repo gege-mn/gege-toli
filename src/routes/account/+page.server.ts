@@ -16,8 +16,10 @@ import { bindings } from '#lib/server/platform.ts';
 import { atLeast } from '#lib/server/policy.ts';
 import { localeOfPath, localize } from '#lib/shell/locale.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { privatePage } from '#lib/server/cache.ts';
 
 export const load: PageServerLoad = async (event) => {
+	privatePage(event);
 	const user = ready(event);
 	// `?passkey=1` is where an editor action sends someone to confirm a passkey first.
 	const check = event.url.searchParams.has('passkey');

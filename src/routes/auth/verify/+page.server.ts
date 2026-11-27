@@ -7,7 +7,7 @@ import type { Actions, PageServerLoad } from './$types';
 
 // The token is in the address: it is kept out of caches, and out of the
 // Referer of anything the page loads or links to.
-const PRIVATE = { 'cache-control': 'no-store', 'referrer-policy': 'no-referrer' };
+const PRIVATE = { 'cache-control': 'private, no-store', 'referrer-policy': 'no-referrer' };
 
 /** Only looks: mail scanners open links, and a GET that used the token would spend it. */
 export const load: PageServerLoad = async (event) => {

@@ -13,7 +13,7 @@
 		localize,
 		SPOKEN
 	} from '#lib/shell/locale.ts';
-	import { ORIGIN } from '#lib/shell/site.ts';
+	import { siteOrigin } from '#lib/shell/site.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import EntryItem from '#lib/ui/EntryItem.svelte';
@@ -27,6 +27,8 @@
 	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Message } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
+
+	const ORIGIN = $derived(siteOrigin());
 
 	let { data }: PageProps = $props();
 

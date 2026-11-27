@@ -53,6 +53,10 @@ describe.each(locales)('the account pages in %s', (locale) => {
 		expect(body).toContain('class="turnstile');
 		expect(body).toContain('<noscript>');
 		expect(head).toContain('<title>');
+		// robots.txt keeps crawlers off it, so it names no address for them either.
+		expect(head).toContain('<meta name="robots" content="noindex"/>');
+		expect(head).not.toContain('rel="canonical"');
+		expect(head).not.toContain('hreflang');
 	});
 
 	it('say what went wrong with the address beside it', () => {

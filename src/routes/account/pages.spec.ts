@@ -87,6 +87,25 @@ const BICHIG_NAME = {
 	'bichig.father': toScript('dorji')
 };
 
+describe('the sign-in and account pages', () => {
+	it('are kept in no cache, the browser’s included', async () => {
+		const person = await ready();
+		const unnamed = await signedInAs(db, 'unnamed@example.com');
+		const pages: [{ load: unknown }, Omit<Call, 'db'>][] = [
+			[signinPage, { path: '/en/signin' }],
+			[sentPage, { path: '/en/signin/sent' }],
+			[verifyPage, { path: '/en/auth/verify?token=x' }],
+			[accountPage, { path: '/en/account', user: person.now, cookies: person.cookies }],
+			[setupPage, { path: '/en/account/setup', user: await unnamed.user() }]
+		];
+		for (const [page, c] of pages) {
+			const event = call(c);
+			await answer(() => (page.load as Loader)(event as never));
+			expect(event.headersSet['cache-control'], c.path).toBe('private, no-store');
+		}
+	});
+});
+
 describe('/signin', () => {
 	it('gives the test site key locally and keeps only a safe redirectTo', async () => {
 		const good = await load(signinPage, { path: '/en/signin?redirectTo=%2Fen%2Fw%2F5' });
@@ -201,7 +220,7 @@ describe('/auth/verify', () => {
 		const shown = await answer(() => verifyPage.load(event as never));
 		expect(shown).toEqual({ kind: 'data', data: { token, redirectTo: null } });
 		expect(event.headersSet).toMatchObject({
-			'cache-control': 'no-store',
+			'cache-control': 'private, no-store',
 			'referrer-policy': 'no-referrer'
 		});
 		// A mail scanner opening the link twice spends nothing.

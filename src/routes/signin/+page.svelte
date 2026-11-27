@@ -33,6 +33,7 @@
 	title={m.seoAccountSignInTitle()}
 	description={m.seoAccountSignInDescription()}
 	path="/signin"
+	index={false}
 />
 
 <section class={['signin', vertical ? 'v' : 'h']}>

@@ -65,7 +65,10 @@ describe('/s/[spelling]', () => {
 		const r = await call('сая');
 		expect(r.data?.spelling).toBe('сая');
 		expect(r.data?.hits.map((h) => h.id)).toEqual([31913, 31916, 31911]);
-		expect(r.headers).toEqual({ 'cache-control': 'public, max-age=60', vary: 'cookie' });
+		expect(r.headers).toEqual({
+			'cache-control': 'public, max-age=60, stale-while-revalidate=600',
+			vary: 'cookie'
+		});
 		// ийм is the live entry and the rejected one it replaced.
 		expect((await call('ийм')).data?.hits.map((h) => h.id)).toEqual([3230, 4786]);
 	});

@@ -3,6 +3,8 @@ import type { Handle } from '@sveltejs/kit/hooks';
 import { paraglideMiddleware } from '#lib/paraglide/server.js';
 import { getTextDirection } from '#lib/paraglide/runtime.js';
 import { loadUser } from '#lib/server/auth/hook.ts';
+import { isDevelopment, isLocalHost, isSiteHost } from '#lib/server/auth/origin.ts';
+import { bindings } from '#lib/server/platform.ts';
 import { escapeScripts } from '#lib/ui/html.ts';
 import {
 	baseLocale,
@@ -15,6 +17,8 @@ import {
 } from '#lib/shell/locale.ts';
 
 export const handle: Handle = async ({ event, resolve }) => {
+	const elsewhere = misdirected(event);
+	if (elsewhere) return elsewhere;
 	const remembered = rememberedElsewhere(event);
 	if (remembered) return remembered;
 
@@ -55,4 +59,36 @@ function rememberedElsewhere(event: RequestEvent): Response | undefined {
 			'cache-control': 'no-store'
 		}
 	});
+}
+
+/**
+ * A request to any host but `ORIGIN`'s is not served: a page is sent to the
+ * same address on the site's own host, anything else refused. So the site
+ * answers only as itself, and development (`ORIGIN` on localhost) can never be
+ * what a deployed site runs as: a request reaching it is for toli.gege.mn.
+ */
+function misdirected(event: RequestEvent): Response | undefined {
+	let origin: string | undefined;
+	try {
+		origin = bindings(event)?.ORIGIN;
+	} catch {
+		// Prerendering has no bindings.
+		return;
+	}
+	if (!origin || isSiteHost(event.url, origin)) return;
+	const headers = { 'cache-control': 'no-store', 'content-type': 'text/plain; charset=utf-8' };
+	if (isLocalHost(event.url.hostname) && !isDevelopment(origin)) {
+		return new Response(
+			`ORIGIN is ${origin}, but this is ${event.url.host}. For local development, copy .dev.vars.example to .dev.vars.\n`,
+			{ status: 500, headers }
+		);
+	}
+	const { method } = event.request;
+	if (method === 'GET' || method === 'HEAD') {
+		return new Response(null, {
+			status: 308,
+			headers: { ...headers, location: new URL(event.url.pathname + event.url.search, origin).href }
+		});
+	}
+	return new Response('Misdirected request\n', { status: 421, headers });
 }

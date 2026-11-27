@@ -1,6 +1,7 @@
 import { counts } from '#lib/server/entries.ts';
 import { recentWordChanges } from '#lib/server/events.ts';
-import { bindings, cachePublic } from '#lib/server/platform.ts';
+import { publicPage } from '#lib/server/cache.ts';
+import { bindings } from '#lib/server/platform.ts';
 import { summary, type EntrySummary } from '#lib/ui/entry.ts';
 import type { Word } from '#lib/words.ts';
 import type { PageServerLoad } from './$types';
@@ -18,7 +19,7 @@ interface RecentChange {
 export const load: PageServerLoad = async (event) => {
 	const db = bindings(event).DB;
 	const [all, recent] = await Promise.all([counts(db), recentWordChanges(db, { limit: RECENT })]);
-	cachePublic(event, 60);
+	publicPage(event, 60);
 	return {
 		counts: {
 			total: all.total,

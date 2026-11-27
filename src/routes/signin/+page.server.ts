@@ -6,13 +6,17 @@ import { nextOf, routeWithNext, safeNext } from '#lib/server/guard.ts';
 import { bindings } from '#lib/server/platform.ts';
 import { localeOfPath } from '#lib/shell/locale.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { privatePage } from '#lib/server/cache.ts';
 
-export const load: PageServerLoad = (event) => ({
-	siteKey: turnstileSiteKey(bindings(event)),
-	redirectTo: nextOf(event.url),
-	signedIn: event.locals.user !== null,
-	deleted: event.url.searchParams.has('deleted')
-});
+export const load: PageServerLoad = (event) => {
+	privatePage(event);
+	return {
+		siteKey: turnstileSiteKey(bindings(event)),
+		redirectTo: nextOf(event.url),
+		signedIn: event.locals.user !== null,
+		deleted: event.url.searchParams.has('deleted')
+	};
+};
 
 const STATUS = { email: 400, turnstile: 400, limited: 429, unavailable: 503 } as const;
 

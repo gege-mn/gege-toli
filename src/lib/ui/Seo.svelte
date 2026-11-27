@@ -6,7 +6,9 @@
 	// site as it first opens, for everyone else. Every page renders one.
 	import { m } from '#lib/paraglide/messages.js';
 	import { baseLocale, getLocale, locales, localize, OG_LOCALE } from '#lib/shell/locale.ts';
-	import { ORIGIN } from '#lib/shell/site.ts';
+	import { siteOrigin } from '#lib/shell/site.ts';
+
+	const ORIGIN = $derived(siteOrigin());
 
 	type Props = {
 		/** The page's own title; the site's name is put after it unless `bare`. */

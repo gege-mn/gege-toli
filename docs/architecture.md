@@ -21,7 +21,35 @@ any code that departs from it.
   `RAY_API_KEY`, `TURNSTILE_SECRET` (declared in `wrangler.jsonc`, set locally
   in `.dev.vars`, see `.dev.vars.example`); vars `ORIGIN`, `TURNSTILE_SITE_KEY`,
   `MAIL_FROM`, `RAY_EMAIL_CHANNEL` (the Ray email channel config the sign-in
-  link goes out through; Ray needs one on every send).
+  link goes out through; Ray needs one on every send). `wrangler.jsonc` holds
+  the production values (`ORIGIN` `https://toli.gege.mn`; the Turnstile site
+  key and the Ray channel are placeholders to set before the first deploy;
+  `MAIL_FROM` empty, the channel's own sender); `workers_dev` and
+  `preview_urls` are off, so the site has no address but its own.
+
+### Development and production
+
+- `.dev.vars` (copied from `.dev.vars.example`, never committed) overrides the
+  vars on this machine for `pnpm run dev` (the adapter's platform proxy reads
+  it) and `pnpm run preview` (`wrangler dev`), with `ORIGIN`
+  `http://localhost:5173`. `preview` serves on 4173 and passes
+  `--var ORIGIN:http://localhost:4173`, so its links, passkeys, sitemap,
+  robots.txt and feed name the port it is on.
+- Development is `ORIGIN` being plain http on localhost (`isDevelopment` in
+  `auth/origin.ts`). It alone gives Turnstile's test keys (and skips the
+  hostname check), prints sign-in links and passkey notices in the terminal
+  instead of mailing them, and sets cookies without `Secure` and without the
+  `__Host-` prefix.
+- `hooks.server.ts` refuses every request whose host is not `ORIGIN`'s: a
+  `GET` or `HEAD` is sent (308) to the same path and query on `ORIGIN`, any
+  other method gets 421. So a deployed site, which is reached only as
+  toli.gege.mn, cannot run as development: given a local `ORIGIN` by mistake
+  it would answer nothing. On localhost without `.dev.vars` (so with the
+  production `ORIGIN`) it answers 500, saying to copy `.dev.vars.example`.
+- Tests pass their own `ORIGIN` in `platform.env` (route tests
+  `http://localhost:5173`, page and hook tests `https://toli.gege.mn`), so they
+  run the same with or without a `.dev.vars`. The scripts (`seed.ts`,
+  `owner.ts`, `owner-recover.ts`, `export-local.ts`) read no `ORIGIN`.
 - Paraglide 2 for interface strings. `@gege-mn/mongol-bichig` (romanization ↔
   script), `@gege-mn/gege-linter` (checks submitted bichig),
   `@gege-mn/gege-converter` (drafts a bichig spelling from Cyrillic for
@@ -138,7 +166,17 @@ The texts, the downloads and the contributors:
   or role history leaves the server.
 - Public pages that are the same for everyone set `Cache-Control` through
   `publicPage(event, seconds)` (`src/lib/server/cache.ts`): `public` with
-  `stale-while-revalidate`, `private, no-cache` when signed in.
+  `stale-while-revalidate`, `private, no-cache` when signed in, `Vary:
+cookie` either way; it is the one helper for this. `/account`,
+  `/account/setup`, `/signin`, `/signin/sent` and `/auth/verify` are
+  `private, no-store` (`privatePage`), and `noindex` with no canonical or
+  alternates: robots.txt keeps crawlers off them too.
+- Every page is given `origin`, the site's address from `ORIGIN`, by the root
+  layout; `siteOrigin()` (`src/lib/shell/site.ts`) reads it for canonical
+  links, `hreflang`, `og:url` and structured data, so they name the same host
+  as the sitemap, robots.txt and the feed.
+- `/favicon.ico` is `static/favicon.ico`, the mark of `favicon.svg` at 16, 32
+  and 48 pixels, for what asks for it by that name.
 
 ### Not localized
 
@@ -684,9 +722,8 @@ the rest.
 - `/s/[spelling]` answers one entry with a 307 to `/w/[id]` in the language
   asked, several with a "which one?" list, none with a 404 from its own
   `+error.svelte`, which offers the search and a new word.
-- Public pages that are the same for everyone call `cachePublic(event, s)`
-  (`platform.ts`): `public, max-age=s` and `vary: cookie`, only for those not
-  signed in, since a signed-in page carries the person's menu.
+- Public pages that are the same for everyone call `publicPage(event, s)`
+  (`cache.ts`), as every public page does (see above): one helper.
 - `ScriptInput`'s words are `scriptInput_…` messages (`script-labels.ts`), in
   Cyrillic and English only: the tool lies flat in both modes, so the bichig
   site gives it Cyrillic.

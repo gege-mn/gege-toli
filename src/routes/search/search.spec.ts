@@ -89,12 +89,15 @@ describe('the search page load', () => {
 		expect((await call(q('сая', '&offset=999999'))).data.results?.offset).toBe(1000);
 	});
 
-	it('lets the browser keep a page for those not signed in only', async () => {
+	it('lets the browser keep a page for those not signed in, and a signed-in copy only for them', async () => {
 		expect((await call(q('гэр'))).headers).toEqual({
-			'cache-control': 'public, max-age=60',
+			'cache-control': 'public, max-age=60, stale-while-revalidate=600',
 			vary: 'cookie'
 		});
-		expect((await call(q('гэр'), true)).headers).toEqual({});
+		expect((await call(q('гэр'), true)).headers).toEqual({
+			'cache-control': 'private, no-cache',
+			vary: 'cookie'
+		});
 	});
 });
 

@@ -8,7 +8,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import type { FileLink, SnapshotFile } from '#lib/server/downloads.ts';
 	import { isVertical } from '#lib/shell/locale.ts';
-	import { DATA_LICENCE, ORIGIN, REPOSITORY } from '#lib/shell/site.ts';
+	import { DATA_LICENCE, REPOSITORY, siteOrigin } from '#lib/shell/site.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import { formatBytes, sayFormatted, sayNumber } from '#lib/ui/format.ts';
@@ -16,6 +16,8 @@
 	import Text from '#lib/ui/Text.svelte';
 	import type { Label } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
+
+	const ORIGIN = $derived(siteOrigin());
 
 	let { data }: PageProps = $props();
 

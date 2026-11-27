@@ -5,8 +5,10 @@ import { acceptTerms, setDisplay, setName } from '#lib/server/auth/service.ts';
 import { nextOf, nextOr, safeNext, signedIn } from '#lib/server/guard.ts';
 import { bindings } from '#lib/server/platform.ts';
 import type { Actions, PageServerLoad } from './$types';
+import { privatePage } from '#lib/server/cache.ts';
 
 export const load: PageServerLoad = (event) => {
+	privatePage(event);
 	const user = signedIn(event);
 	if (user.ready) redirect(303, nextOr(event.url, nextOf(event.url)));
 	return {
