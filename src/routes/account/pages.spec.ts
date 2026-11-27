@@ -2,6 +2,7 @@ import { toScript } from '@gege-mn/mongol-bichig';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { first } from '#lib/server/db.ts';
 import { SENT_COOKIE } from '#lib/server/account.ts';
+import { FakeCookies } from '#lib/server/test/cookies.ts';
 import { SESSION_COOKIE } from '#lib/server/auth/cookies.ts';
 import { TEST_SITE_KEY } from '#lib/server/auth/turnstile.ts';
 import { Authenticator } from '#lib/server/test/authenticator.ts';
@@ -170,6 +171,16 @@ describe('/signin/sent', () => {
 			origin: 'https://toli.gege.mn'
 		});
 		expect(elsewhere).toMatchObject({ data: { email: null, dev: false } });
+		// Deployed, the cookie is __Host-toli-sent, and the plain name is not read.
+		const deployed = await load(sentPage, {
+			path: '/en/signin/sent',
+			origin: 'https://toli.gege.mn',
+			cookies: new FakeCookies({
+				[SENT_COOKIE]: 'a@example.com',
+				'__Host-toli-sent': 'b@example.com'
+			})
+		});
+		expect(deployed).toMatchObject({ data: { email: 'b@example.com', dev: false } });
 	});
 });
 
@@ -197,10 +208,17 @@ describe('/auth/verify', () => {
 		await load(verifyPage, { path: url.pathname + url.search });
 		expect(await first(db, 'SELECT COUNT(*) AS n FROM sessions')).toEqual({ n: 0 });
 
-		const posted = call({ path: '/en/auth/verify', form: { token } });
+		const posted = call({
+			path: '/en/auth/verify',
+			form: { token },
+			cookies: new FakeCookies({ [SENT_COOKIE]: 'new@example.com' })
+		});
 		const r = await answer(() => verifyPage.actions.default(posted as never));
 		expect(r).toEqual({ kind: 'redirect', status: 303, location: '/en/account/setup' });
 		expect(posted.cookies.jar.has(SESSION_COOKIE)).toBe(true);
+		// Signed in, the address does not wait in its cookie for the rest of the link's life.
+		expect(posted.cookies.deletes).toContain(SENT_COOKIE);
+		expect(posted.cookies.jar.has(SENT_COOKIE)).toBe(false);
 
 		const again = await load(verifyPage, { path: url.pathname + url.search });
 		expect(again).toEqual({ kind: 'data', data: { token: null, redirectTo: null } });
@@ -540,6 +558,7 @@ describe('the passkey endpoints', () => {
 		const early = await act(accountPage, 'remove', {
 			path: '/en/account',
 			user,
+			cookies: person.cookies,
 			form: { id: passkeys[0].id }
 		});
 		expect(early).toMatchObject({ kind: 'fail', status: 403, data: { code: 'passkey-needed' } });
@@ -570,6 +589,7 @@ describe('the passkey endpoints', () => {
 		const removed = await act(accountPage, 'remove', {
 			path: '/en/account',
 			user,
+			cookies: person.cookies,
 			form: { id: passkeys[0].id }
 		});
 		expect(removed).toEqual({ kind: 'data', data: { form: 'passkeys', removed: true } });

@@ -479,14 +479,22 @@ the hash before it across files, every hash recomputed, `actor`, `subject` and
 ## Accounts
 
 - Sign-in is a link by email: a 32-byte token, kept only as its SHA-256, good
-  for 15 minutes and once. In development (`ORIGIN` on localhost) the link is
-  printed in the terminal instead of mailed; a deployed site without
-  `RAY_API_KEY` or `RAY_EMAIL_CHANNEL` refuses to sign anyone in rather than
-  write working links into its logs. The mail is in Cyrillic for bichig and
+  for 15 minutes and once. In development (see "Development and production"
+  below) the link is printed in the terminal instead of mailed; a deployed
+  site without `RAY_API_KEY` or `RAY_EMAIL_CHANNEL` refuses to sign anyone in
+  rather than write working links into its logs. A failed send is logged as
+  Ray's status, code and request id only (`mailFailure`), never its message,
+  which can quote the address back. The mail is in Cyrillic for bichig and
   Cyrillic visitors, in English for English ones. Turnstile guards the form; requests are rate-limited per
   address and per IP.
-- A session is a 32-byte token in the cookie `toli-session` (`HttpOnly`,
-  `Secure`, `SameSite=Lax`, 30 days, renewed on use), kept as its SHA-256.
+- A session is a 32-byte token in the cookie `__Host-toli-session`
+  (`HttpOnly`, `Secure`, `SameSite=Lax`, `Path=/`, no `Domain`, 30 days,
+  renewed on use), kept as its SHA-256. The prefix makes the browser refuse
+  the cookie unless it is set so, which keeps any other host under gege.mn
+  from setting or shadowing it. In development over plain http a browser
+  would drop a `__Host-` cookie, so the cookies there are `toli-session`,
+  `toli-challenge` and `toli-sent`, without `Secure`; deployed, all three take
+  the prefix (`cookieName` in `auth/cookies.ts`).
 - A new person sets their name first: bichig required, Cyrillic and Latin
   optional, given name, optional middle name, a father's or a family name or
   both. They accept the terms: contributions are licensed CC BY 4.0, which
@@ -530,18 +538,31 @@ account pages call), `hook.ts` (`loadUser`, for `hooks.server.ts`),
   ago or more, so most requests write nothing. Signing in replaces any session
   the browser already holds.
 - Adding or removing a passkey on an account that has one needs one of its
-  passkeys confirmed in this session, so a stolen session cannot add its own
-  and pass for an editor. The first rests on the email sign-in alone. Someone
-  who has lost every passkey is helped by an editor (see above).
+  passkeys confirmed in this session in the last 5 minutes
+  (`PASSKEY_CHANGE_MINUTES`, `passkeyRecent`), not the 12 hours editor
+  actions allow, so a session taken while its check is still good for editor
+  work cannot add a passkey of its own. The first rests on the email sign-in
+  alone. Every passkey added or removed sends the person a notice by mail
+  (`sendNotice`, printed in development; a notice that fails is logged and
+  the change stands). Someone who has lost every passkey is helped by an
+  editor (see above).
 - Deleting an account removes the address, sessions, passkeys and pending
   links; the number, name and contributions stay, shown by number. Someone
-  with passkeys confirms one first; the owner cannot. The same address signing
+  with passkeys confirms one in the last 5 minutes first; the owner cannot. The same address signing
   in later is a new contributor.
 - Rate limits are fixed windows in `limits` (`limits.ts` has the numbers):
-  sign-in requests per IP (an hour; IPv6 by its /64) before Turnstile, per
-  address (an hour and a day) after it, and suggestions, comments and votes
-  per person. IP rows are dropped as their hour ends on the next sign-in
-  request, and every IP row goes in the nightly cleanup, so none lives a day.
+  sign-in requests per IP (30 an hour; IPv6 by its /64) before Turnstile;
+  after it, per address from the requester's network (5 an hour; IPv4 by its
+  /24, IPv6 by its /48), then per address over all networks (20 an hour, 50 a
+  day); and suggestions, comments and votes per person. The count per
+  address and network is the tight one, and a request it refuses is not
+  counted over all networks, so someone solving Turnstile to lock a known
+  address out uses up only the sign-ins from their own network: locking out
+  its owner takes four networks every hour. Its row is keyed by a SHA-256 of
+  the network and the address, so it holds neither, under `signin:ip:` so it
+  goes with the IP rows. IP rows are dropped as their hour ends on the next
+  sign-in request, and every IP row goes in the nightly cleanup, so none
+  lives a day.
 - SvelteKit's origin check covers form posts. The passkey ceremonies post JSON
   with `fetch`; their endpoints check `isJsonFromSite(request, ORIGIN)`.
 
@@ -549,10 +570,11 @@ account pages call), `hook.ts` (`loadUser`, for `hooks.server.ts`),
 
 - `/signin` posts the address, Turnstile's `cf-turnstile-response` and
   `redirectTo` to `requestSignIn`, with `getClientAddress()` as the IP; the
-  widget's script loads on this page only, with the test site key on
-  localhost. On success it sets `toli-sent` (the address, `HttpOnly`, as long
-  as the link works), so `/signin/sent` can show where the link went without
-  the address in the URL.
+  widget's script loads on this page only, with the test site key in
+  development. On success it sets `toli-sent` (the address, `HttpOnly`, as
+  long as the link works), so `/signin/sent` can show where the link went
+  without the address in the URL. A successful sign-in at `/auth/verify`
+  clears it.
 - `redirectTo` is only ever a path on this site (`safeNext` in
   `auth/next.ts`: from the root, no `//`, no backslash, no control characters,
   no dot segments and no `%2F` or `%5C` in the path, encoded or not, nothing

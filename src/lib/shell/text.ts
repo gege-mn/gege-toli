@@ -134,7 +134,7 @@ const ROMAN = {
 	admin_errorDuplicate: 'eimü qüselte ali qedü-yin neγeγeltetei bain-a.', // Ийм хүсэлт аль хэдийн нээлттэй байна.
 	admin_errorSameEditor: 'qoyar-daqi rēdakht1ur öγer-e qümün bain-a.', // Хоёр дахь редактор өөр хүн байна.
 	admin_errorTooLarge: 'qetü yeqe bain-a.', // Хэт их байна.
-	admin_errorLimited: 'qetü olan udaγ-a ilegebe. tür qüliyeged daqin oroldun-a uu.', // Хэт олон удаа илгээлээ. Түр хүлээгээд дахин оролдоно уу.
+	admin_errorLimited: 'qetü olan udaγ-a ilegebe. tür qüliyeged daqin oruldun-a uu.', // Хэт олон удаа илгээлээ. Түр хүлээгээд дахин оролдоно уу.
 	admin_errorTampered:
 		'ene may1iγtu ende qaraγuluγsan tölübleγe-yin bisi. yaγu bolqu-yi daqin qaran-a uu.', // Энэ маягт энд харуулсан төлөвлөгөөнийх биш. Юу болохыг дахин харна уу.
 	admin_errorExpired: 'tölübleγe qaγučiraγsan. sinečilegsen-i ungsiγad aǰillaγulun-a uu.', // Төлөвлөгөө хуучирсан. Шинэчилснийг уншаад ажиллуулна уу.

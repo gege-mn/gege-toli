@@ -152,6 +152,7 @@ describe.each(locales)('the account pages in %s', (locale) => {
 					{ id: 'k1', name: 'Laptop', createdAt: '2026-11-27T10:00:00.000Z', usedAt: null }
 				],
 				passkeyFresh: false,
+				passkeyRecent: false,
 				editor: true,
 				check: false,
 				redirectTo: null
@@ -180,6 +181,7 @@ describe.each(locales)('the account pages in %s', (locale) => {
 				values: nameValues(NAME),
 				passkeys: [],
 				passkeyFresh: false,
+				passkeyRecent: false,
 				editor: false,
 				check: false,
 				redirectTo: null

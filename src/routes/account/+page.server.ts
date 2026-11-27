@@ -4,6 +4,7 @@ import { nameValues } from '#lib/server/auth/names.ts';
 import {
 	deleteAccount,
 	listPasskeys,
+	passkeyRecent,
 	removePasskey,
 	renamePasskey,
 	setDisplay,
@@ -22,7 +23,8 @@ export const load: PageServerLoad = async (event) => {
 	const check = event.url.searchParams.has('passkey');
 	const redirectTo = nextOf(event.url);
 	if (check && user.passkeyFresh && redirectTo) redirect(303, redirectTo);
-	const passkeys = await listPasskeys(bindings(event).DB, user.id);
+	const env = bindings(event);
+	const passkeys = await listPasskeys(env.DB, user.id);
 	return {
 		number: user.id,
 		role: user.role,
@@ -35,6 +37,8 @@ export const load: PageServerLoad = async (event) => {
 			usedAt: p.usedAt
 		})),
 		passkeyFresh: user.passkeyFresh,
+		/** Adding or removing a passkey, and deleting the account, need a check in the last 5 minutes. */
+		passkeyRecent: await passkeyRecent(env.DB, env, event.cookies, user),
 		/** Editor actions need a passkey checked in the last 12 hours. */
 		editor: atLeast(user.role, 'editor'),
 		check,
@@ -77,7 +81,10 @@ export const actions: Actions = {
 		const user = ready(event);
 		const id = (await event.request.formData()).get('id');
 		if (typeof id !== 'string') return fail(400, { form: 'passkeys', code: 'none' });
-		const result = await removePasskey(bindings(event).DB, user, id);
+		const env = bindings(event);
+		const result = await removePasskey(env.DB, env, event.cookies, user, id, {
+			locale: localeOfPath(event.url.pathname)
+		});
 		if (!result.ok)
 			return fail(result.code === 'none' ? 404 : 403, { form: 'passkeys', code: result.code });
 		return { form: 'passkeys', removed: true };

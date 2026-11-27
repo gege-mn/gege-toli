@@ -1,4 +1,5 @@
 import { fail, redirect } from '@sveltejs/kit';
+import { clearSentCookie } from '#lib/server/account.ts';
 import { checkSignInToken, verifySignIn } from '#lib/server/auth/service.ts';
 import { nextOf, nextOr, routeWithNext, safeNext } from '#lib/server/guard.ts';
 import { bindings } from '#lib/server/platform.ts';
@@ -23,6 +24,7 @@ export const actions: Actions = {
 		const next = safeNext(form.get('redirectTo'));
 		const result = await verifySignIn(env.DB, env, event.cookies, form.get('token'));
 		if (!result.ok) return fail(result.code === 'blocked' ? 403 : 400, { code: result.code });
+		clearSentCookie(event.cookies, env.ORIGIN);
 		redirect(
 			303,
 			result.ready ? nextOr(event.url, next) : routeWithNext(event.url, '/account/setup', next)

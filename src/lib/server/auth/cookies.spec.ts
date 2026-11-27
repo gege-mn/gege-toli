@@ -6,6 +6,7 @@ import {
 	challengeCookieOptions,
 	challengeExpiresAt,
 	clearSessionCookie,
+	cookieName,
 	sessionCookieOptions,
 	sessionExpiresAt,
 	setChallengeCookie,
@@ -13,8 +14,8 @@ import {
 } from './cookies.ts';
 
 describe('the session cookie', () => {
-	it('is toli-session: HttpOnly, Secure, SameSite=Lax, path /, 30 days', () => {
-		expect(SESSION_COOKIE).toBe('toli-session');
+	it('is __Host-toli-session: HttpOnly, Secure, SameSite=Lax, path /, no Domain, 30 days', () => {
+		expect(cookieName(SESSION_COOKIE, 'https://toli.gege.mn')).toBe('__Host-toli-session');
 		expect(sessionCookieOptions('https://toli.gege.mn')).toEqual({
 			path: '/',
 			httpOnly: true,
@@ -32,6 +33,14 @@ describe('the session cookie', () => {
 		expect(sessionCookieOptions('http://localhost.example.com').secure).toBe(true);
 	});
 
+	it('takes the __Host- prefix but over http on this machine, where a browser would drop it', () => {
+		expect(cookieName(SESSION_COOKIE, 'http://localhost:5173')).toBe('toli-session');
+		expect(cookieName(SESSION_COOKIE, 'http://localhost:4173')).toBe('toli-session');
+		expect(cookieName(SESSION_COOKIE, 'https://localhost:5173')).toBe('__Host-toli-session');
+		expect(cookieName(SESSION_COOKIE, 'http://toli.gege.mn')).toBe('__Host-toli-session');
+		expect(cookieName(CHALLENGE_COOKIE, 'https://toli.gege.mn')).toBe('__Host-toli-challenge');
+	});
+
 	it('ends 30 days after it is opened or renewed', () => {
 		expect(sessionExpiresAt(new Date('2026-11-28T10:00:00.000Z'))).toBe('2026-12-28T10:00:00.000Z');
 	});
@@ -41,11 +50,11 @@ describe('the session cookie', () => {
 		setSessionCookie(cookies, 'token', 'https://toli.gege.mn');
 		clearSessionCookie(cookies, 'https://toli.gege.mn');
 		expect(cookies.set).toHaveBeenCalledWith(
-			SESSION_COOKIE,
+			'__Host-toli-session',
 			'token',
 			sessionCookieOptions('https://toli.gege.mn')
 		);
-		expect(cookies.delete).toHaveBeenCalledWith(SESSION_COOKIE, {
+		expect(cookies.delete).toHaveBeenCalledWith('__Host-toli-session', {
 			path: '/',
 			httpOnly: true,
 			secure: true,
