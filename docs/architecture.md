@@ -998,7 +998,9 @@ part some of them and none to both, and gives both parts one status.
   checking the name against an official document (`setVerified`; it is not an
   event). The owner promotes without it.
 - A request that waits is a `role_requests` row, one open per person. The
-  second agrees by taking the same action or through `agreeRequest`; the
+  second agrees by taking the same action or through `agreeRequest`, and so
+  does the owner, whose doing so carries the request out (`first` is still
+  the editor who asked) rather than acting alone over it; the
   editor who asked can withdraw it and another editor can decline it
   (`cancelRequest`), but never the person it is about. It is void once the
   person's role has changed, and cannot be agreed to once the editor who asked

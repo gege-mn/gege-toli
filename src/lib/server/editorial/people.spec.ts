@@ -154,6 +154,35 @@ describe('make an editor', () => {
 		expect((await fails(agreeRequest(db, as(EVE), 99))).code).toBe('not-found');
 	});
 
+	it('credits the editor who asked when the owner agrees', async () => {
+		await ready();
+		const asked = await promote(db, as(ED), CARA, { reason: 'trusted' });
+		if (asked.state !== 'requested') throw new Error('not requested');
+		const done = await agreeRequest(db, as(OWNER), asked.requestId);
+		if (done.state !== 'applied') throw new Error('not applied');
+		expect(done.event).toMatchObject({
+			actor: OWNER,
+			data: { from: 'reviewer', to: 'editor', first: ED },
+			reason: 'trusted'
+		});
+		expect(
+			await first(db, 'SELECT state, second_by FROM role_requests WHERE id = ?', asked.requestId)
+		).toEqual({ state: 'done', second_by: OWNER });
+		await chainOk(db);
+	});
+
+	it('carries out the request when the owner takes the same action', async () => {
+		await ready();
+		const asked = await promote(db, as(ED), CARA, { reason: 'trusted' });
+		if (asked.state !== 'requested') throw new Error('not requested');
+		const done = await promote(db, as(OWNER), CARA);
+		if (done.state !== 'applied') throw new Error('not applied');
+		expect(done.event.data).toEqual({ from: 'reviewer', to: 'editor', first: ED });
+		expect(
+			await first(db, 'SELECT state FROM role_requests WHERE id = ?', asked.requestId)
+		).toEqual({ state: 'done' });
+	});
+
 	it('needs half a year as reviewer and a checked name, unless the owner does it', async () => {
 		await setRole(db, as(OWNER), CARA, { to: 'reviewer' });
 		expect((await fails(promote(db, as(ED), CARA))).problems).toEqual([

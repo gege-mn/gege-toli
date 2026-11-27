@@ -107,6 +107,31 @@ type Decision =
 const LOWER: readonly Role[] = ['contributor', 'reviewer'];
 const SETTABLE: readonly Role[] = ['contributor', 'reviewer', 'editor'];
 
+const REQUESTED_AS: Partial<Record<PersonAction, RequestAction>> = {
+	promote: 'make-editor',
+	demote: 'demote',
+	block: 'block',
+	unblock: 'unblock'
+};
+
+/**
+ * The open request that the owner's taking the same action carries out, so that the change
+ * credits the editor who asked and closes it as done rather than cancelling it.
+ */
+async function requestCarriedOut(
+	db: D1Database,
+	me: SessionUser,
+	subject: PersonRow,
+	action: PersonAction,
+	to: Role | null
+): Promise<Agreed | null> {
+	const open = await openRequestFor(db, subject.id);
+	if (!open || open.action !== REQUESTED_AS[action] || open.toRole !== to) return null;
+	if (open.firstBy === me.id || open.fromRole !== subject.role) return null;
+	if (!stillEditor(await person(db, open.firstBy))) return null;
+	return { first: open.firstBy, request: open.id, reason: open.reason };
+}
+
 /** What taking `intent` would do now, or why it may not be taken. */
 async function decide(
 	db: D1Database,
@@ -185,9 +210,14 @@ async function decide(
 	}
 
 	if (request === null) {
+		const agreed = (owner && (await requestCarriedOut(db, me, subject, intent.action, to))) || {
+			first: null,
+			request: null,
+			reason: null
+		};
 		return to === null
-			? { kind: intent.action as 'block' | 'unblock', first: null, request: null, reason: null }
-			: { kind: 'role', from, to, first: null, request: null, reason: null };
+			? { kind: intent.action as 'block' | 'unblock', ...agreed }
+			: { kind: 'role', from, to, ...agreed };
 	}
 	const open = await openRequestFor(db, subject.id);
 	if (!open) return { kind: 'request', action: request, from, to };
