@@ -8,7 +8,7 @@ import { entryContext, entryHistory, logEvent, logPage, recentChanges } from './
 import { publicEvent } from './export/events.ts';
 import { people } from './people.ts';
 import { freshDb } from './test/db.ts';
-import { clear, seedReal } from './test/real.ts';
+import { clear, seedReal } from './test/words.ts';
 
 let db: D1Database;
 let dispose: () => Promise<void>;

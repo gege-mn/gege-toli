@@ -18,7 +18,8 @@ import { load as privacyLoad } from '../../routes/privacy/+page.server.ts';
 import Privacy from '../../routes/privacy/+page.svelte';
 import { load as termsLoad } from '../../routes/terms/+page.server.ts';
 import Terms from '../../routes/terms/+page.svelte';
-import { pageEvent, props, RAW_INVISIBLE } from './page-event.test-helper.ts';
+import { pageEvent, props } from '#lib/server/test/page.ts';
+import { RAW_INVISIBLE } from '#lib/testing/render.ts';
 
 let db: D1Database;
 let dispose: () => Promise<void>;
@@ -32,7 +33,7 @@ const LOCALES = ['mn-Mong', 'mn-MN', 'en'] as const;
 const ROUTES = join(import.meta.dirname, '../../routes');
 
 async function about(locale: (typeof LOCALES)[number]) {
-	const { event, headers } = pageEvent(locale, '/about', { db });
+	const { event, headers } = pageEvent('/about', { locale, db });
 	const data = await aboutLoad(event);
 	return { data, headers, ...renderIn(locale, About, props(data), { path: '/about' }) };
 }
@@ -99,7 +100,7 @@ const TEXTS = [
 
 describe.each(TEXTS)('$path', ({ path, load, Page, toc, en }) => {
 	const render = (locale: (typeof LOCALES)[number]) => {
-		const { event, headers } = pageEvent(locale, path);
+		const { event, headers } = pageEvent(path, { locale });
 		const data = load(event);
 		return { data, headers, ...renderIn(locale, Page, props(data), { path }) };
 	};

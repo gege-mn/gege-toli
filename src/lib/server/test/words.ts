@@ -1,16 +1,50 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { searchText } from '../../search/keys.ts';
 import { loadWords } from '../../search/test/words.ts';
-import type { Word } from '../../words.ts';
+import { formatWord, shardOf, type Word } from '../../words.ts';
 import { insertRows } from '../db.ts';
 import { keyRows, WORD_COLUMNS, wordRow } from '../entries.ts';
+import { seed } from '../seed.ts';
+
+const contributors = join(import.meta.dirname, '../../../../data/contributors.jsonl');
 
 /** Real entries of data/: those numbered, and those with a Cyrillic spelling that `starts`. */
 export function realWords(ids: readonly number[], starts: readonly string[] = []): Word[] {
 	const want = new Set(ids);
-	return loadWords().filter(
+	const out = loadWords().filter(
 		(w) => want.has(w.id) || w.cyrillic.some((c) => starts.some((s) => c.startsWith(s)))
 	);
+	const missing = ids.filter((id) => !out.some((w) => w.id === id));
+	if (missing.length > 0) throw new Error(`not in data/words: ${missing.join(', ')}`);
+	return out;
 }
+
+/**
+ * Seeds a migrated database with these real entries as the seed seeds the whole repository:
+ * one import event an entry, in file order. With the real contributors unless `people` is
+ * false, for tests that bring their own.
+ */
+export async function seedReal(db: D1Database, ids: readonly number[], { people = true } = {}) {
+	const files = new Map<string, string>();
+	for (const w of realWords(ids)) {
+		const file = shardOf(w.bichig);
+		files.set(file, (files.get(file) ?? '') + formatWord(w) + '\n');
+	}
+	const { statements } = await seed(files, readFileSync(contributors, 'utf8'));
+	const rows = people
+		? statements
+		: statements.filter((sql) => !sql.startsWith('INSERT INTO users'));
+	await db.batch(rows.map((sql) => db.prepare(sql)));
+}
+
+/** Empties the tables the pages read. */
+export const clear = (db: D1Database) =>
+	db.batch(
+		['events', 'words', 'search_keys', 'search_text', 'users'].map((t) =>
+			db.prepare(`DELETE FROM ${t}`)
+		)
+	);
 
 // Each batch is atomic, the whole is not: fine for filling a test database.
 async function batchInChunks(db: D1Database, statements: D1PreparedStatement[], size = 200) {

@@ -2,8 +2,9 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { changeEntry, getEntry } from '#lib/server/entries.ts';
 import { appendEvents } from '#lib/server/events.ts';
 import { freshDb } from '#lib/server/test/db.ts';
-import { pageEvent, RAW_INVISIBLE } from '#lib/server/test/page.ts';
-import { clear, seedReal } from '#lib/server/test/real.ts';
+import { pageEvent } from '#lib/server/test/page.ts';
+import { RAW_INVISIBLE } from '#lib/testing/render.ts';
+import { clear, seedReal } from '#lib/server/test/words.ts';
 import { renderIn, skippedHeading } from '#lib/testing/render.ts';
 import { load } from './+page.server.ts';
 import Page from './+page.svelte';
@@ -19,7 +20,7 @@ beforeEach(async () => {
 
 type Data = Awaited<ReturnType<typeof load>>;
 const open = async (query = '') => {
-	const { event, headers } = pageEvent(db, `/changes${query}`);
+	const { event, headers } = pageEvent(`/changes${query}`, { db });
 	return { data: await load(event), headers };
 };
 const show = (locale: 'mn-Mong' | 'mn-MN' | 'en', data: Data) =>

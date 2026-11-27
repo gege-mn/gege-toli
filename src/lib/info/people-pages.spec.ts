@@ -10,7 +10,8 @@ import { load as listLoad } from '../../routes/contributors/+page.server.ts';
 import Contributors from '../../routes/contributors/+page.svelte';
 import { load as profileLoad } from '../../routes/u/[n]/+page.server.ts';
 import Profile from '../../routes/u/[n]/+page.svelte';
-import { pageEvent, props, RAW_INVISIBLE } from './page-event.test-helper.ts';
+import { pageEvent, props } from '#lib/server/test/page.ts';
+import { RAW_INVISIBLE } from '#lib/testing/render.ts';
 
 let db: D1Database;
 let dispose: () => Promise<void>;
@@ -34,7 +35,7 @@ async function status(promise: Promise<unknown>): Promise<number | 'ok'> {
 }
 
 async function list(locale: Locale, query = '') {
-	const { event, headers } = pageEvent(locale, `/contributors${query}`, { db });
+	const { event, headers } = pageEvent(`/contributors${query}`, { locale, db });
 	const data = await listLoad(event);
 	return {
 		data,
@@ -44,7 +45,7 @@ async function list(locale: Locale, query = '') {
 }
 
 async function profile(locale: Locale, n: string, query = '') {
-	const { event, headers } = pageEvent(locale, `/u/${n}${query}`, { db, params: { n } });
+	const { event, headers } = pageEvent(`/u/${n}${query}`, { locale, db, params: { n } });
 	const data = await profileLoad(event);
 	return { data, headers, ...renderIn(locale, Profile, props(data), { path: `/u/${n}` }) };
 }

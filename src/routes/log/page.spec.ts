@@ -9,8 +9,10 @@ import { all, run } from '#lib/server/db.ts';
 import { COLUMNS } from '#lib/server/events.ts';
 import { renderEvents, type EventRow } from '#lib/server/export/events.ts';
 import { freshDb } from '#lib/server/test/db.ts';
-import { pageEvent, RAW_INVISIBLE, thrown } from '#lib/server/test/page.ts';
-import { clear, seedReal } from '#lib/server/test/real.ts';
+import { pageEvent } from '#lib/server/test/page.ts';
+import { answer } from '#lib/server/test/route.ts';
+import { RAW_INVISIBLE } from '#lib/testing/render.ts';
+import { clear, seedReal } from '#lib/server/test/words.ts';
 import { renderIn } from '#lib/testing/render.ts';
 import { load as loadOne } from './[n]/+page.server.ts';
 import One from './[n]/+page.svelte';
@@ -31,11 +33,11 @@ beforeEach(async () => {
 type List = Awaited<ReturnType<typeof load>>;
 type Single = Awaited<ReturnType<typeof loadOne>>;
 const list = async (query = '') => {
-	const { event, headers } = pageEvent(db, `/log${query}`);
+	const { event, headers } = pageEvent(`/log${query}`, { db });
 	return { data: await load(event), headers };
 };
 const one = async (n: string) => {
-	const { event, headers } = pageEvent(db, `/log/${n}`, { n });
+	const { event, headers } = pageEvent(`/log/${n}`, { db, params: { n } });
 	return { data: await loadOne(event), headers };
 };
 const showList = (locale: 'mn-Mong' | 'mn-MN' | 'en', data: List) =>
@@ -66,9 +68,9 @@ describe('load /log', () => {
 	});
 
 	it('takes the "go to an event" form to that event', async () => {
-		expect(await thrown(list('?event=2'))).toMatchObject({ status: 303, location: '/log/2' });
-		expect(await thrown(list('?event=%202%20'))).toMatchObject({ location: '/log/2' });
-		expect(await thrown(list('?event=abc'))).toMatchObject({ location: '/log' });
+		expect(await answer(() => list('?event=2'))).toMatchObject({ status: 303, location: '/log/2' });
+		expect(await answer(() => list('?event=%202%20'))).toMatchObject({ location: '/log/2' });
+		expect(await answer(() => list('?event=abc'))).toMatchObject({ location: '/log' });
 	});
 });
 
@@ -86,7 +88,8 @@ describe('load /log/[n]', () => {
 	});
 
 	it('is not found for an event that does not exist', async () => {
-		for (const n of ['99', '0', 'x', '1.5']) expect((await thrown(one(n))).status, n).toBe(404);
+		for (const n of ['99', '0', 'x', '1.5'])
+			expect(await answer(() => one(n)), n).toEqual({ kind: 'error', status: 404 });
 	});
 });
 

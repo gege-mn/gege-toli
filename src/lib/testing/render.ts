@@ -64,6 +64,9 @@ export function strayInvisibles(html: string): string[] {
 	return found.map((m) => `U+${m[0].codePointAt(0)?.toString(16).toUpperCase()} at ${m.index}`);
 }
 
+/** Characters a page never carries as themselves; it writes them as references. */
+export const RAW_INVISIBLE = /[\u180A-\u180F\u200B-\u200F\u202F\u2060-\u206F\uFEFF]/u;
+
 /** The levels of the headings in rendered HTML, in order: `[1, 2, 2, 3]`. */
 const headingLevels = (html: string) =>
 	[...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
