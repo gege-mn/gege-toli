@@ -2,7 +2,14 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import type { Locale } from '#lib/paraglide/runtime.js';
 import { first } from '#lib/server/db.ts';
 import { getEntry } from '#lib/server/entries.ts';
-import { editEntry, openRequests, planRollback, setRole } from '#lib/server/editorial/index.ts';
+import {
+	addComment,
+	editEntry,
+	openRequests,
+	openSuggestion,
+	planRollback,
+	setRole
+} from '#lib/server/editorial/index.ts';
 import {
 	as,
 	at,
@@ -469,6 +476,37 @@ describe('/admin/rollback', () => {
 		expect(done).toMatchObject({ event: id, of: EVE, actor: ED });
 		expect(done.entries.map((e) => e.id)).toEqual([entry]);
 		expect((await getEntry(db, entry))?.word.pos).toBeUndefined();
+	});
+
+	it('shows and hides their comments in the window, and counts them when done', async () => {
+		const asked = await openSuggestion(
+			db,
+			as(CARA),
+			{ proposal: proposal('dalai') },
+			at('2026-11-26T00:00:00.000Z')
+		);
+		await addComment(db, as(EVE), asked.id, 'spam', at('2026-11-27T11:00:00.000Z'));
+		const shown = await dry(as(ED));
+		expect(shown.plan?.view).toMatchObject({ comments: 1, requests: 0 });
+		for (const locale of LOCALES) {
+			const page = await view(`/admin/rollback${ask}`, rollbackLoad, { user: as(ED), locale });
+			const { body } = renderIn(locale, Rollback, { data: page, form: null } as never, {
+				path: '/admin/rollback'
+			});
+			expect(body, locale).toContain('id="comments-title"');
+			expect(body, locale).toContain(locale === 'en' ? 'Comments hidden' : 'Нуух сэтгэгдэл');
+			expect(body, locale).not.toContain('id="requests-title"');
+		}
+		const r = await run(as(ED), await sealed());
+		const id = Number((r as { location: string }).location.split('done=')[1]);
+		expect((await dry(as(ED), `?done=${id}`)).done).toMatchObject({ comments: 1, requests: 0 });
+		expect(
+			await first(
+				db,
+				'SELECT hidden_by, hidden_reason FROM comments WHERE suggestion_id = ?',
+				asked.id
+			)
+		).toEqual({ hidden_by: ED, hidden_reason: 'vandalism' });
 	});
 
 	it('refuses without a reason, with an unknown code, or with a seal it did not write', async () => {

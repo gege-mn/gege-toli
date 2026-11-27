@@ -170,7 +170,10 @@ const SPELLING: Record<'cyrillic' | 'bichig', readonly MatchKind[]> = {
 
 export interface Spelling {
 	hits: Hit[];
-	/** The one entry the spelling names, to redirect to; null when it names none or several. */
+	/**
+	 * The one entry the spelling names, to redirect to; null when it names none or several. A
+	 * rejected entry whose replacement is also a hit is not a choice of its own.
+	 */
 	redirect: number | null;
 }
 
@@ -190,5 +193,9 @@ export async function lookupSpelling(db: D1Database, text: string): Promise<Spel
 	const hits = found.rows
 		.map((r) => toHit(r, found.query.plan))
 		.filter((h) => !h.match.folded && SPELLING[script].includes(h.match.kind));
-	return { hits, redirect: hits.length === 1 ? hits[0].id : null };
+	const ids = new Set(hits.map((h) => h.id));
+	const choices = hits.filter(
+		(h) => h.status !== 'rejected' || h.replacedBy === undefined || !ids.has(h.replacedBy)
+	);
+	return { hits, redirect: choices.length === 1 ? choices[0].id : null };
 }

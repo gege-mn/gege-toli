@@ -69,8 +69,15 @@ describe('/s/[spelling]', () => {
 			'cache-control': 'public, max-age=60, stale-while-revalidate=600',
 			vary: 'cookie'
 		});
-		// ийм is the live entry and the rejected one it replaced.
-		expect((await call('ийм')).data?.hits.map((h) => h.id)).toEqual([3230, 4786]);
+	});
+
+	it('sends a spelling of a live entry and the rejected one it replaced to the live one', async () => {
+		for (const spelling of ['ийм', 'iimü', bichigOf(4786)]) {
+			expect((await call(spelling)).redirect, spelling).toMatchObject({
+				status: 307,
+				location: '/w/3230'
+			});
+		}
 	});
 
 	it('answers 404 for a spelling no entry has, loose or folded ones included', async () => {

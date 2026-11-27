@@ -1,5 +1,5 @@
 import type { Status, Word } from '../../words.ts';
-import { all } from '../db.ts';
+import { all, first } from '../db.ts';
 import { getEntries } from '../entries.ts';
 import { getEvent } from '../events.ts';
 import type { RollbackPlan, Skip } from '../editorial/index.ts';
@@ -27,6 +27,8 @@ export interface PlanView {
 	unchanged: { now: EntryLook | null; events: number[] }[];
 	skipped: { now: EntryLook | null; why: Skip['why']; events: number[]; later: number[] }[];
 	suggestions: number[];
+	comments: number;
+	requests: number;
 	problems: string[];
 }
 
@@ -57,6 +59,8 @@ export async function viewPlan(db: D1Database, plan: RollbackPlan): Promise<Plan
 			later: s.later
 		})),
 		suggestions: plan.suggestions,
+		comments: plan.comments.length,
+		requests: plan.requests.length,
 		problems: plan.problems
 	};
 }
@@ -73,6 +77,9 @@ export interface RollbackDone {
 	entries: { id: number; event: number }[];
 	/** The suggestions it rejected. */
 	suggestions: number[];
+	/** How many of their comments it hid, and of their requests it cancelled. */
+	comments: number;
+	requests: number;
 	/** Their events it undid, and those it left. */
 	undone: number[];
 	skipped: number[];
@@ -114,6 +121,21 @@ export async function rollbackDone(db: D1Database, id: number): Promise<Rollback
 		if (e.id !== id + 1 + run.length) break;
 		run.push(e);
 	}
+	// Comments and requests are not events: the rollback stamps them with its editor and time.
+	const [comments, requests] = await Promise.all([
+		first<{ n: number }>(
+			db,
+			'SELECT COUNT(*) AS n FROM comments WHERE hidden_by = ? AND hidden_at = ?',
+			event.actor,
+			event.at
+		),
+		first<{ n: number }>(
+			db,
+			"SELECT COUNT(*) AS n FROM role_requests WHERE state = 'cancelled' AND second_by = ? AND closed_at = ?",
+			event.actor,
+			event.at
+		)
+	]);
 	return {
 		event: id,
 		at: event.at,
@@ -128,6 +150,8 @@ export async function rollbackDone(db: D1Database, id: number): Promise<Rollback
 		suggestions: run
 			.filter((e) => e.type === 'suggestion.reject' && e.suggestion_id !== null)
 			.map((e) => e.suggestion_id!),
+		comments: comments?.n ?? 0,
+		requests: requests?.n ?? 0,
 		undone: data.events ?? [],
 		skipped: data.skipped ?? []
 	};

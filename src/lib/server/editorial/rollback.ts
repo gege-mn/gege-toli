@@ -29,6 +29,7 @@ import { LIVE, updateSuggestion, type State } from './suggestions.ts';
 /** A rollback is one batch: at most this many entries restored and suggestions rejected. */
 const ROLLBACK_MAX_ENTRIES = 100;
 const ROLLBACK_MAX_SUGGESTIONS = 300;
+const ROLLBACK_MAX_COMMENTS = 300;
 
 export interface RollbackInput {
 	/** Whose changes. */
@@ -40,6 +41,11 @@ export interface RollbackInput {
 	reason: string;
 	/** The code their undecided suggestions are rejected with; `other` by default. */
 	code?: ReasonCode;
+	/**
+	 * The digest (`planDigest`) of the dry run that was shown: the rollback refuses as `stale`
+	 * unless the plan it computes inside its transaction is that one.
+	 */
+	expect?: string;
 }
 
 export interface Restore {
@@ -75,8 +81,15 @@ export interface RollbackPlan {
 	/** Entries already as they were before (their changes cancelled out): nothing to write. */
 	unchanged: { wordId: number; events: number[] }[];
 	skipped: Skip[];
-	/** Their undecided suggestions opened in the window, to be rejected. */
+	/**
+	 * Suggestions to be rejected: their undecided ones opened in the window, and those they
+	 * accepted in it that still wait for a second editor.
+	 */
 	suggestions: number[];
+	/** Their comments written in the window and shown, to be hidden. */
+	comments: number[];
+	/** Their requests made in the window that still wait for a second editor, to be cancelled. */
+	requests: number[];
 	/** Why it cannot be carried out as it stands; empty when it can. */
 	problems: string[];
 }
@@ -202,10 +215,34 @@ async function compute(
 	const suggestions = (
 		await all<{ id: number }>(
 			db,
-			`SELECT id FROM suggestions WHERE actor = ? AND state IN (${LIVE.map(() => '?').join(', ')})
+			`SELECT id FROM suggestions WHERE (actor = ?1 AND state IN (${LIVE.map((_, i) => `?${i + 4}`).join(', ')})
+			AND created_at >= ?2 AND created_at < ?3)
+			OR (decided_by = ?1 AND state = 'pending' AND decided_at >= ?2 AND decided_at < ?3)
+			ORDER BY id`,
+			of,
+			from,
+			to,
+			...LIVE
+		)
+	).map((r) => r.id);
+	// Comments and requests are not events: they are hidden and cancelled as a person would, in
+	// the batch that appends the rollback, and showing a comment again undoes it as ever.
+	const comments = (
+		await all<{ id: number }>(
+			db,
+			`SELECT id FROM comments WHERE actor = ? AND hidden_at IS NULL
 			AND created_at >= ? AND created_at < ? ORDER BY id`,
 			of,
-			...LIVE,
+			from,
+			to
+		)
+	).map((r) => r.id);
+	const requests = (
+		await all<{ id: number }>(
+			db,
+			`SELECT id FROM role_requests WHERE first_by = ? AND state = 'open'
+			AND created_at >= ? AND created_at < ? ORDER BY id`,
+			of,
 			from,
 			to
 		)
@@ -227,8 +264,42 @@ async function compute(
 			`${suggestions.length} suggestions is over ${ROLLBACK_MAX_SUGGESTIONS}: narrow the window`
 		);
 	}
-	return { of, from, to, restore, unchanged, skipped, suggestions, problems };
+	if (comments.length > ROLLBACK_MAX_COMMENTS) {
+		problems.push(
+			`${comments.length} comments is over ${ROLLBACK_MAX_COMMENTS}: narrow the window`
+		);
+	}
+	return { of, from, to, restore, unchanged, skipped, suggestions, comments, requests, problems };
 }
+
+const hex = (bytes: ArrayBuffer) =>
+	[...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+/**
+ * The plan's fingerprint: every entry with its version and what it becomes, every skip, every
+ * suggestion, comment and request.
+ */
+export async function planDigest(plan: RollbackPlan): Promise<string> {
+	const canonical = JSON.stringify({
+		of: plan.of,
+		from: plan.from,
+		to: plan.to,
+		restore: plan.restore.map((r) => [r.wordId, r.version, r.events, r.created, r.doc]),
+		unchanged: plan.unchanged.map((u) => [u.wordId, u.events]),
+		skipped: plan.skipped.map((s) => [s.wordId, s.events, s.why, s.later]),
+		suggestions: plan.suggestions,
+		comments: plan.comments,
+		requests: plan.requests,
+		problems: plan.problems
+	});
+	return hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical)));
+}
+
+// D1 binds at most 100 parameters to a statement.
+const chunks = (ids: readonly number[], size = 90) =>
+	Array.from({ length: Math.ceil(ids.length / size) }, (_, i) =>
+		ids.slice(i * size, (i + 1) * size)
+	);
 
 const changesOf = (restore: readonly Restore[], actor: number, reason: string | null): Change[] =>
 	restore.map((r) => ({
@@ -256,8 +327,11 @@ export async function planRollback(
  * Rolls back one person's changes over a time window: every entry they changed in it goes back to
  * how it was before their first change there (one they made is rejected), unless someone changed
  * it after them, or it is ruled and this editor is not the owner: those are skipped and listed.
- * Their undecided suggestions opened in the window are rejected. One `rollback` event, then the
- * entries' `word.edit` events, then the rejections, in one batch. History keeps everything.
+ * Their undecided suggestions opened in the window, and those they accepted in it that wait for
+ * a second editor, are rejected; their comments in it are hidden and their requests in it that wait
+ * for a second editor cancelled. One `rollback` event, then the entries' `word.edit` events, then
+ * the rejections, in one batch with the comments and requests. History keeps everything. With
+ * `expect`, it refuses (`stale`) a plan that is not the dry run shown.
  */
 export async function rollback(
 	db: D1Database,
@@ -274,23 +348,31 @@ export async function rollback(
 			const me = await acting(db, user);
 			allow(can(me, 'rollback'), 'roll back');
 			const plan = await compute(db, me, input, dateOf(nowOf(options)));
+			if (input.expect !== undefined && (await planDigest(plan)) !== input.expect) {
+				throw new EditorialError('stale', ['the plan is not the one shown']);
+			}
 			if (plan.problems.length > 0) throw new EditorialError('invalid', plan.problems);
-			if (plan.restore.length === 0 && plan.suggestions.length === 0) {
+			if (
+				plan.restore.length === 0 &&
+				plan.suggestions.length === 0 &&
+				plan.comments.length === 0 &&
+				plan.requests.length === 0
+			) {
 				throw new EditorialError('unchanged', ['nothing to roll back']);
 			}
 			const entries =
 				plan.restore.length > 0
 					? await planEntryChanges(db, changesOf(plan.restore, me.id, reason))
 					: null;
-			const states = new Map(
-				(
-					await all<{ id: number; state: State; word_id: number | null }>(
-						db,
-						`SELECT id, state, word_id FROM suggestions WHERE id IN (${plan.suggestions.map(() => '?').join(', ') || 'NULL'})`,
-						...plan.suggestions
-					)
-				).map((r) => [r.id, r])
-			);
+			const states = new Map<number, { id: number; state: State; word_id: number | null }>();
+			for (const ids of chunks(plan.suggestions)) {
+				const rows = await all<{ id: number; state: State; word_id: number | null }>(
+					db,
+					`SELECT id, state, word_id FROM suggestions WHERE id IN (${ids.map(() => '?').join(', ')})`,
+					...ids
+				);
+				for (const r of rows) states.set(r.id, r);
+			}
 			const n = entries?.events.length ?? 0;
 			const drafts: EventDraft[] = [
 				{
@@ -332,7 +414,23 @@ export async function rollback(
 							decision: reason,
 							updated_at: at
 						});
-					})
+					}),
+					...chunks(plan.comments).map((ids) =>
+						db
+							.prepare(
+								`UPDATE comments SET hidden_at = ?, hidden_by = ?, hidden_reason = ?
+								WHERE hidden_at IS NULL AND id IN (${ids.map(() => '?').join(', ')})`
+							)
+							.bind(evs[0].at, me.id, reason, ...ids)
+					),
+					...chunks(plan.requests).map((ids) =>
+						db
+							.prepare(
+								`UPDATE role_requests SET state = 'cancelled', second_by = ?, closed_at = ?
+								WHERE state = 'open' AND id IN (${ids.map(() => '?').join(', ')})`
+							)
+							.bind(me.id, evs[0].at, ...ids)
+					)
 				],
 				result: plan
 			};

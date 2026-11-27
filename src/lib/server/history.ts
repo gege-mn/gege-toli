@@ -5,7 +5,14 @@ import { eventHash, GENESIS, hashInput } from '../events/hash.ts';
 import type { Role } from '../session.ts';
 import type { Word } from '../words.ts';
 import { first } from './db.ts';
-import { entriesByBichig, getEntries, getEntry, history, type Entry } from './entries.ts';
+import {
+	entriesByBichig,
+	entriesReplacedBy,
+	getEntries,
+	getEntry,
+	history,
+	type Entry
+} from './entries.ts';
 import {
 	COLUMNS,
 	recentEvents,
@@ -219,7 +226,10 @@ export async function logEvent(db: D1Database, id: number) {
 	};
 }
 
-/** What the entry page shows beside the entry: its replacement, its homographs, its reviewer. */
+/**
+ * What the entry page shows beside the entry: its replacement, the rejected entries it
+ * replaced, its homographs, its reviewer.
+ */
 export async function entryContext(db: D1Database, entry: Entry) {
 	const { word } = entry;
 	const replacement = word.replacedBy ? await getEntry(db, word.replacedBy) : null;
@@ -232,9 +242,13 @@ export async function entryContext(db: D1Database, entry: Entry) {
 	const homographs = (await entriesByBichig(db, word.bichig))
 		.filter((e) => e.word.id !== word.id)
 		.map(entryLink);
+	// A spelling address that names an entry and the rejected one it replaced goes to the
+	// entry, so the entry names what it replaced.
+	const replaces = (await entriesReplacedBy(db, word.id)).map(entryLink);
 	return {
 		replacement: replacement ? entryLink(replacement) : null,
 		onward: onward ? entryLink(onward) : null,
+		replaces,
 		homographs,
 		people: await people(db, [word.review?.by])
 	};

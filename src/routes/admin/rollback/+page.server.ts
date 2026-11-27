@@ -11,7 +11,7 @@ import {
 	type PlanView,
 	type RollbackDone
 } from '#lib/server/admin/rollback.ts';
-import { openSeal, planDigest, sealPlan } from '#lib/server/admin/seal.ts';
+import { openSeal, sealPlan } from '#lib/server/admin/seal.ts';
 import { EditorialError, planRollback, rollback } from '#lib/server/editorial/index.ts';
 import { bindings } from '#lib/server/platform.ts';
 import type { Role } from '#lib/session.ts';
@@ -137,15 +137,14 @@ export const actions: Actions = {
 		);
 		if (!check.ok) return failure('run', check.why, [], f);
 
-		const input = { of, from, to, reason: f.reason, code };
-		const ran = await attempt('run', f, async () => {
-			// What runs is what was shown: the plan is computed again and must be the same.
-			const now = await planRollback(db, me, input);
-			if ((await planDigest(now)) !== check.digest) return null;
-			return rollback(db, me, input);
-		});
-		if (!ran.ok) return ran.failure;
-		if (ran.value === null) return failure('run', 'outdated', [], f);
+		// What runs is what was shown: inside its transaction the rollback computes the plan again
+		// and refuses one whose digest is not the seal's, so nothing can change in between.
+		const input = { of, from, to, reason: f.reason, code, expect: check.digest };
+		const ran = await attempt('run', f, () => rollback(db, me, input));
+		if (!ran.ok) {
+			// Any entry that moved since the dry run is a plan that moved.
+			return ran.failure.data.code === 'stale' ? failure('run', 'outdated', [], f) : ran.failure;
+		}
 		redirect(303, localizeAt(event.url, `/admin/rollback?done=${ran.value.event.id}`));
 	}
 };

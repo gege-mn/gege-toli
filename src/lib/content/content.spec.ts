@@ -15,6 +15,9 @@ import {
 	textLocale
 } from './index';
 import { REASON_CODES, REASONS, reasonsMarkdown } from './reasons';
+import { SENT_COOKIE } from '../server/account';
+import { CHALLENGE_COOKIE, SESSION_COOKIE } from '../server/auth/cookies';
+import { LOCALE_COOKIE } from '../shell/locale';
 
 const ROUTES = [
 	'/',
@@ -48,6 +51,19 @@ const romanizes = (roman: string) =>
 				return false;
 			}
 		});
+
+describe('the privacy page', () => {
+	it('names every cookie the site sets, as deployed and in development', () => {
+		for (const locale of TEXT_LOCALES) {
+			const body = PAGES.privacy[locale].body;
+			for (const name of [SESSION_COOKIE, SENT_COOKIE, CHALLENGE_COOKIE]) {
+				expect(body, `${locale} ${name}`).toContain(`\`__Host-${name}\` (\`${name}\`)`);
+			}
+			expect(body, locale).toContain(`\`${LOCALE_COOKIE}\``);
+			expect(body.match(/`(?:__Host-)?toli-[a-z]+`/g)?.length, locale).toBe(7);
+		}
+	});
+});
 
 describe('pages', () => {
 	it.each(PAGE_NAMES)('%s exists in both languages, with the same placeholders', (name) => {
