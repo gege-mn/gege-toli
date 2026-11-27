@@ -49,5 +49,9 @@
 		"vite": "^8.3.8",
 		"vitest": "^5.1.0",
 		"wrangler": "^4.162.0"
+	},
+	"dependencies": {
+		"@gege-mn/ray": "^0.2.0",
+		"@simplewebauthn/server": "^14.1.0"
 	}
 }
