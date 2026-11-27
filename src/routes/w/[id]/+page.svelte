@@ -5,6 +5,7 @@
 	import { codePoints } from '#lib/bichig/codepoints.ts';
 	import { BASIS_TERMS, STATUS_TERMS } from '#lib/content/glossary.ts';
 	import { m } from '#lib/paraglide/messages.js';
+	import { numbered } from '#lib/people.ts';
 	import { getLocale, isBichig, isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
 	import { DATA_LICENCE, siteOrigin } from '#lib/shell/site.ts';
 	import Badge from '#lib/ui/Badge.svelte';
@@ -46,7 +47,7 @@
 		[
 			`${m.word_citeAuthors({}, { locale: citeIn })}.`,
 			`${quoted} (${word.roman}).`,
-			`${m.siteName({}, { locale: citeIn })}, № ${word.id}.`,
+			`${m.siteName({}, { locale: citeIn })}, ${numbered(word.id)}.`,
 			`${DATA_LICENCE.name}.`,
 			permanent
 		].join(' ')

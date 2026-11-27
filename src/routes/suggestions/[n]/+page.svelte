@@ -14,6 +14,7 @@
 		STATE_LABEL
 	} from '#lib/editorial/words.ts';
 	import { m } from '#lib/paraglide/messages.js';
+	import { numbered } from '#lib/people.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Bichig from '#lib/ui/Bichig.svelte';
@@ -39,7 +40,7 @@
 	const word = $derived(
 		s.kind === 'split' ? (s.proposal as { keep: Proposal }).keep : (s.proposal as Proposal)
 	);
-	const title = $derived(`${seoText(KIND_LABEL[s.kind])} № ${s.id}`);
+	const title = $derived(`${seoText(KIND_LABEL[s.kind])} ${numbered(s.id)}`);
 	const failed = $derived(form as { action?: string; errors?: FieldErrors } | null);
 	const errorsOf = (action: string): FieldErrors =>
 		failed?.action === action ? (failed.errors ?? {}) : {};

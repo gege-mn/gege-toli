@@ -4,6 +4,7 @@
 	import PageHead from '#lib/editorial/PageHead.svelte';
 	import WordForm from '#lib/editorial/WordForm.svelte';
 	import { seoText } from '#lib/editorial/words.ts';
+	import { numbered } from '#lib/people.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
@@ -21,7 +22,7 @@
 </script>
 
 <Seo
-	title={`${seoText(m.ed_suggestTitle)} № ${data.id}`}
+	title={`${seoText(m.ed_suggestTitle)} ${numbered(data.id)}`}
 	description={seoText(m.ed_suggestDescription)}
 	path={`/w/${data.id}/suggest`}
 	index={false}
