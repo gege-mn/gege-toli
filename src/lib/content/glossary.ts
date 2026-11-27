@@ -1,0 +1,187 @@
+import type { Role } from '../session.ts';
+import type { Basis, Kind, Pos, Status } from '../words.ts';
+import type { TextLocale } from './types.ts';
+
+export interface Term {
+	label: Record<TextLocale, string>;
+	/** The label in bichig, as romanization: a draft for the owner to review. */
+	roman: string;
+	meaning: Record<TextLocale, string>;
+}
+
+const term = (mn: string, en: string, roman: string, meaningMn: string, meaningEn: string) => ({
+	label: { 'mn-MN': mn, en },
+	roman,
+	meaning: { 'mn-MN': meaningMn, en: meaningEn }
+});
+
+export const STATUS_TERMS: Readonly<Record<Status, Term>> = {
+	ruled: term(
+		'Шийдсэн',
+		'Ruled',
+		'siidüγsen',
+		'Редактор шийдсэн. Шинэ шийдвэрээр л өөрчлөгдөнө.',
+		'Decided by an editor. It changes only by a newer ruling.'
+	),
+	proposed: term(
+		'Хянасан',
+		'Proposed',
+		'qinaγsan',
+		'Хүн шалгасан, редакторын шийдвэрийг хүлээж байна.',
+		'Checked by a person, not yet ruled.'
+	),
+	unreviewed: term(
+		'Хянаагүй',
+		'Unreviewed',
+		'qinaγ-a üγei',
+		'Хараахан хэн ч шалгаагүй. Ихэнхдээ зөв ч сайн таамаг л.',
+		'Not yet checked by a person. Usually right, but a good guess, not an authority.'
+	),
+	rejected: term(
+		'Хүчингүй',
+		'Rejected',
+		'küčün üγei',
+		'Буруу гэж шийдсэн бичлэг. Оронд нь орсон үгийг заана.',
+		'A spelling ruled wrong. It points to the word that replaced it.'
+	)
+};
+
+export const BASIS_TERMS: Readonly<Record<Basis, Term>> = {
+	reviewed: term(
+		'Шалгасан',
+		'Reviewed',
+		'silγaγsan',
+		'Хүн энэ үгийг нэг бүрчлэн шалгасан.',
+		'A person checked this word.'
+	),
+	rule: term(
+		'Дүрмээр',
+		'By rule',
+		'dürim-iyer',
+		'Нэг бүрчлэн биш, ерөнхий дүрмээр баталсан.',
+		'Approved by a general rule rather than one by one.'
+	)
+};
+
+export const ROLE_TERMS: Readonly<Record<Role, Term>> = {
+	contributor: term(
+		'Оролцогч',
+		'Contributor',
+		'orulčaγči',
+		'Засвар, шинэ үг санал болгож, дэмжиж, сэтгэгдэл бичнэ.',
+		'Suggests changes and new words, votes and comments.'
+	),
+	reviewer: term(
+		'Хянагч',
+		'Reviewer',
+		'qinaγči',
+		'Саналын нотолгоог шалгаж редакторт дэвшүүлнэ. Спам, давхардсан саналаас татгалзана.',
+		'Checks the evidence of suggestions and passes them to the editors; rejects spam and duplicates.'
+	),
+	editor: term(
+		'Редактор',
+		'Editor',
+		'rēdakht1or',
+		'Саналыг шийднэ. Үгийг засаж, шийдэж, салгана.',
+		'Decides suggestions; edits, rules and splits entries.'
+	),
+	owner: term(
+		'Эрхлэгч',
+		'Owner',
+		'erqileγči',
+		'Сайтыг ажиллуулдаг. Ганцаараа юу ч хийж чадна.',
+		'Runs the site, and can do anything alone.'
+	)
+};
+
+export const KIND_TERMS: Readonly<Record<Kind, Term>> = {
+	stem: term(
+		'Үндэс',
+		'Stem',
+		'ündüsü',
+		'Нөхцөл, дагавар залгаагүй үг.',
+		'The word itself, with no ending.'
+	),
+	form: term(
+		'Хэлбэр',
+		'Form',
+		'qelberi',
+		'Нөхцөл, дагавар залгасан хэлбэр.',
+		'An inflected or suffixed form.'
+	)
+};
+
+export const POS_TERMS: Readonly<Record<Pos, Term>> = {
+	noun: term('Нэр үг', 'Noun', 'ner-e üγe', 'Юмс, үзэгдлийн нэр.', 'Names a thing.'),
+	verb: term(
+		'Үйл үг',
+		'Verb',
+		'üile üγe',
+		'Үйл хөдлөл, байдлыг заана.',
+		'Names an action or a state.'
+	),
+	adjective: term(
+		'Тэмдэг нэр',
+		'Adjective',
+		'temdeγ ner-e',
+		'Юмсын шинж, чанарыг заана.',
+		'Describes a thing.'
+	),
+	adverb: term(
+		'Дайвар үг',
+		'Adverb',
+		'daiburi üγe',
+		'Үйлийн шинж, цаг, хэмжээг заана.',
+		'Says how, when or how much.'
+	),
+	pronoun: term(
+		'Төлөөний үг',
+		'Pronoun',
+		'tölüγen-ü üγe',
+		'Нэр, тэмдэг, тооны оронд орно.',
+		'Stands for a noun, an adjective or a number.'
+	),
+	numeral: term(
+		'Тооны нэр',
+		'Numeral',
+		'toγan-u ner-e',
+		'Тоо, дарааллыг заана.',
+		'Names a number or a place in order.'
+	),
+	postposition: term(
+		'Дагавар үг',
+		'Postposition',
+		'daγaburi üγe',
+		'Нэрийн араас орж харьцааг заана.',
+		'Follows a noun to show how it relates to the rest.'
+	),
+	particle: term(
+		'Сул үг',
+		'Particle',
+		'sula üγe',
+		'Үг, өгүүлбэрт утгын өнгө нэмнэ.',
+		'Adds a shade of meaning to a word or a sentence.'
+	),
+	conjunction: term(
+		'Холбоос үг',
+		'Conjunction',
+		'qolbuγasu üγe',
+		'Үг, өгүүлбэрийг холбоно.',
+		'Joins words or clauses.'
+	),
+	interjection: term(
+		'Аялга үг',
+		'Interjection',
+		'ayalγ-a üγe',
+		'Сэтгэлийн хөдлөл, дуудлагыг илэрхийлнэ.',
+		'Expresses a feeling or a call.'
+	)
+};
+
+export const GLOSSARY = {
+	status: STATUS_TERMS,
+	basis: BASIS_TERMS,
+	role: ROLE_TERMS,
+	kind: KIND_TERMS,
+	pos: POS_TERMS
+} as const;

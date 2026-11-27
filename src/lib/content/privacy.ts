@@ -1,0 +1,128 @@
+import type { Page } from './types.ts';
+
+export const privacy: Record<'mn-MN' | 'en', Page> = {
+	'mn-MN': {
+		title: 'Нууцлалын бодлого',
+		description: 'Гэгэ толь таны тухай юу хадгалдаг, яагаад, хэр удаан.',
+		updated: '2026-11-28',
+		body: `Гэгэ толийг «Лателиэр Гэгэ ХХК» ажиллуулдаг. Сайт таны тухай юу хадгалдаг, яагаад, хэр удаан хадгалдгийг энд бичлээ. Толийг уншиж, хайхад бүртгэл хэрэггүй, таны тухай юу ч хадгалахгүй.
+
+## Бүртгэлтэй бол
+
+- **И-мэйл хаяг**: нэвтрэх холбоос илгээхэд л хэрэглэнэ. Хэзээ ч нийтэд харуулахгүй, татаж авах өгөгдөлд оруулахгүй, худалдахгүй. Доорх и-мэйл илгээх үйлчилгээнээс өөр хэнд ч өгөхгүй.
+- **Нэр**: таны бичсэнээр. Нэрээр харагдахыг сонгосон бол оруулсан зүйл, оролцогчийн хуудас, татаж авах өгөгдөлд тань нийтэд харагдана. Дугаараар харагдахыг сонгосон бол нэрийг хадгалсаар байх ч харуулахгүй, өгөгдөлд оруулахгүй.
+- **Бүртгэлийн мэдээлэл**: эрх, бүртгэл үүсгэсэн огноо, нөхцөлийг зөвшөөрсөн огноо, нэрийг тань редактор шалгасан эсэх.
+- **Оруулсан зүйл**: санал, засвар, дэмжлэг, сэтгэгдэл. Эдгээр нийтэд ил, үүрд хадгалагдана ([нөхцөлийг](/terms) үзнэ үү).
+
+## Нэвтрэх
+
+- **Нэвтрэх холбоос**: 15 минут хүчинтэй, нэг удаа ажиллана. Сайт түүний хэшийг л хадгална.
+- **Нэвтэрсэн төлөв**: күүкид санамсаргүй түлхүүр хадгална. Сервер түлхүүрийн хэш, хэзээ нэвтэрсэн, хамгийн сүүлд хэзээ ашигласан, хэзээ дуусахыг хадгална. Сүүлд ашигласнаас хойш 30 хоногийн дараа дуусна.
+- **Нэвтрэх түлхүүр (passkey)**: сервер нийтийн түлхүүр, таны өгсөн нэр, хэзээ нэмсэн, хэзээ ашигласныг хадгална. Хурууны хээ, царай тань төхөөрөмжөөсөө гарахгүй.
+
+## IP хаяг
+
+Нэг сүлжээнээс ирэх хүсэлтийг хязгаарлахын тулд, жишээ нь нэвтрэх холбоос хэт олон удаа асуухаас сэргийлж, IP хаягийг тань түр ашиглана. Хязгаарын тоолуурт хэдхэн цаг хадгалж, нэг өдрийн дотор устгана. Бүртгэл, оруулсан зүйлтэй тань хамт хадгалахгүй.
+
+Нэвтрэх маягтыг Cloudflare Turnstile хамгаална: хүн хөтөч ашиглаж байгааг шалгахын тулд Cloudflare хөтчийн тань мэдээллийг боловсруулна.
+
+## Күүки
+
+- \`toli-session\`: нэвтэрсэн төлөв. Ашиглах бүрд шинэчлэгдэж, 30 хоног хадгалагдана.
+- Хэлний күүки: таны сонгосон хэл.
+- Нэвтрэх түлхүүрийн күүки: нэвтрэх түлхүүр нэмэх, ашиглах үед хэдхэн минут.
+
+Өөр күүки, хянах код байхгүй.
+
+## И-мэйл
+
+Нэвтрэх холбоосыг и-мэйл илгээх үйлчилгээгээр дамжуулна. Тэр үйлчилгээ таны хаяг, захидлыг хүргэхийн тулд л авна.
+
+## Сайтыг хаана байршуулдаг вэ?
+
+Сайт, өгөгдлийн сан, файлыг Cloudflare байршуулдаг, хүсэлт бүр түүний сүлжээгээр дамжина. Түүний сервер Монголоос гадна байж болно.
+
+## Зар, статистик
+
+Зар, зочдын статистик, хянах код байхгүй. Нэвтрэх хуудасны Turnstile-ээс өөр гадны скрипт ачаалахгүй.
+
+## Хэр удаан хадгалдаг вэ?
+
+- И-мэйл хаяг: бүртгэлээ устгуулах хүртэл.
+- Нэвтэрсэн төлөв: дуусах хүртэл.
+- Нэвтрэх холбоос: хүчингүй болмогц устгана.
+- IP хаяг: нэг өдрийн дотор устгана.
+- Оруулсан зүйл: үүрд.
+
+## Хүсэлт
+
+Нэр, нэрээр эсвэл дугаараар харагдахаа бүртгэлийнхээ хуудаснаас өөрөө сольж болно. Таны тухай юу хадгалж байгааг асуух, бүртгэлээ устгуулах бол [GitHub дээр](https://github.com/gege-mn/gege-toli/issues) бичээрэй. Хувийн мэдээллээ тэнд бүү бичээрэй: юу хүсэж байгаагаа л бичвэл бид хариулж, таныг мөн эсэхийг яаж батлахыг хэлнэ.
+
+## Өөрчлөлт
+
+Энэ бодлого өөрчлөгдвөл энэ хуудас, дээрх огноог шинэчилнэ.
+`
+	},
+	en: {
+		title: 'Privacy',
+		description: 'What Gege Toli keeps about you, why, and for how long.',
+		updated: '2026-11-28',
+		body: `Gege Toli is run by L'Atelier Gege LLC. This page says what the site keeps about you, why, and for how long. Reading and searching the dictionary needs no account, and nothing about you is kept.
+
+## If you have an account
+
+- **Your email address**: used only to send you sign-in links. It is never shown, never in the downloads, never sold, and given to no one but the email delivery service below.
+- **Your name**: as you write it. If you choose to be shown by name, it is public on your contributions, on your contributor page and in the downloads. If you choose to be shown by number, the name is still kept, but it is not shown or exported.
+- **About the account**: your role, when you joined, when you accepted the terms, and whether an editor has checked your name.
+- **What you contribute**: suggestions, edits, votes and comments. These are public and kept for good (see the [terms](/terms)).
+
+## Signing in
+
+- **A sign-in link**: it works once, for 15 minutes. The site keeps only its hash.
+- **A session**: a cookie holds a random token. The server keeps the token's hash, when the session began, when it was last used and when it expires: 30 days after it was last used.
+- **A passkey**: the server keeps its public key, the name you gave it, and when it was added and last used. Your fingerprint or face never leaves your device.
+
+## IP addresses
+
+Your IP address is used briefly to limit requests from one network, for example so that sign-in links cannot be asked for too often. It is kept in the limit's counter for a few hours and deleted within a day. It is never stored with your account or your contributions.
+
+The sign-in form is protected by Cloudflare Turnstile: to check that a person is using a browser, Cloudflare processes information from your browser.
+
+## Cookies
+
+- \`toli-session\`: your session. Renewed each time you use the site, it lasts 30 days.
+- A language cookie: the language you chose.
+- A passkey cookie: a few minutes, while you add or use a passkey.
+
+There are no other cookies, and no tracking.
+
+## Email
+
+Sign-in links are sent through an email delivery service, which receives your address and the message only to deliver it.
+
+## Hosting
+
+Cloudflare hosts the site, its database and its files, and every request passes through its network. Its servers may be outside Mongolia.
+
+## No ads, no analytics
+
+There are no ads, no visitor analytics and no tracking. The site loads no third-party scripts apart from Turnstile on the sign-in page.
+
+## How long things are kept
+
+- Your email address: until you ask for your account to be deleted.
+- A session: until it expires.
+- A sign-in link: deleted once it is no longer valid.
+- IP addresses: deleted within a day.
+- What you contribute: for good.
+
+## Asking us
+
+You can change your name, and whether you are shown by name or by number, yourself on your account page. To ask what we keep about you, or to have your account deleted, write [on GitHub](https://github.com/gege-mn/gege-toli/issues). Do not put personal details there: say what you need, and we will answer and tell you how to show that it is you.
+
+## Changes
+
+If this policy changes, this page and the date at the top are updated.
+`
+	}
+};
