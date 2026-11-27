@@ -318,6 +318,21 @@ bichig folds away FVS, MVS and NNBSP. Latin typed for Cyrillic ("baatar") is
 transliterated to Cyrillic first. Ties go to `ruled`, then `proposed`, then
 the rest.
 
+- `src/lib/search/keys.ts` writes an entry's keys (`searchKeys`) and its
+  `search_text` (`searchText`), and plans a query (`planQuery`);
+  `src/lib/search/latin.ts` reads Latin as Cyrillic; `src/lib/search/sql.ts`
+  builds the statement, which `server.ts` runs.
+- Bichig is keyed twice: as written (NNBSP read as MVS), and folded, with the
+  prefix `~` so the two never meet. That way a query typed with a
+  misspelling's exact FVS and MVS finds the misspelling ("did you mean"), not
+  the word it folds to. Matches through a folded key (bichig without its FVS and MVS,
+  romanization folded) come after every match of the query as typed, within a
+  stage. A romanized query is also turned into script and matched as bichig.
+- A query is cut at 64 characters and looked up by at most 16 keys.
+- Within each stage, rejected entries come after live ones. A row's `score`
+  says how it matched (`decodeScore`): stage, rank, folded or not, and which
+  Latin reading.
+
 ## Export and snapshots
 
 - Nightly, 03:00 UTC: the cron handler writes `export/` in R2 from D1 with
