@@ -2,7 +2,7 @@ import { ROLES, type Role, type SessionUser } from '../../session.ts';
 import type { Basis, Status, Word } from '../../words.ts';
 import { first } from '../db.ts';
 import { EntryError } from '../entries.ts';
-import { can } from '../policy.ts';
+import { atLeast, can } from '../policy.ts';
 
 export type EditorialErrorCode =
 	/** The person may not do this, or not to this. */
@@ -89,17 +89,33 @@ export interface PersonRow {
 	id: number;
 	role: Role;
 	blocked: boolean;
+	/** The account was deleted: its address is gone, and it can never sign in again. */
+	deleted: boolean;
 }
 
 export async function person(db: D1Database, id: number): Promise<PersonRow | null> {
-	const row = await first<UserRow>(
+	const row = await first<UserRow & { email: string | null }>(
 		db,
-		'SELECT id, role, name, terms_at, blocked_at FROM users WHERE id = ?',
+		'SELECT id, role, name, terms_at, blocked_at, email FROM users WHERE id = ?',
 		id
 	);
 	if (!row || !(ROLES as readonly string[]).includes(row.role)) return null;
-	return { id: row.id, role: row.role as Role, blocked: row.blocked_at !== null };
+	return {
+		id: row.id,
+		role: row.role as Role,
+		blocked: row.blocked_at !== null,
+		deleted: row.email === null
+	};
 }
+
+/**
+ * Whether the editor who asked for something that waits for a second editor
+ * still stands behind it: still an editor, not blocked, the account not
+ * deleted. A role kept by a deleted or blocked account must not carry a
+ * request or an acceptance through.
+ */
+export const stillEditor = (p: PersonRow | null): p is PersonRow =>
+	p !== null && !p.blocked && !p.deleted && atLeast(p.role, 'editor');
 
 /**
  * The acting person as the database has them now: a session made before a demotion or a block

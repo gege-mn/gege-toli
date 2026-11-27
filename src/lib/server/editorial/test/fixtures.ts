@@ -45,9 +45,12 @@ export async function reset(db: D1Database) {
 	await db.batch(
 		Object.entries(ROLES).map(([id, role]) =>
 			db
-				.prepare('INSERT INTO users (id, role, name, terms_at, created_at) VALUES (?, ?, ?, ?, ?)')
+				.prepare(
+					'INSERT INTO users (id, email, role, name, terms_at, created_at) VALUES (?, ?, ?, ?, ?, ?)'
+				)
 				.bind(
 					Number(id),
+					`person${id}@example.test`,
 					role,
 					Number(id) === NEW ? null : name,
 					Number(id) === NEW ? null : '2026-11-01T00:00:00.000Z',

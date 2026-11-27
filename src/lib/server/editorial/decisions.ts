@@ -2,7 +2,7 @@ import { isReasonCode, reason as reasonOf } from '../../content/reasons.ts';
 import type { SessionUser } from '../../session.ts';
 import { getEntry, planEntryChanges } from '../entries.ts';
 import { transact, type EventDraft, type StoredEvent } from '../events.ts';
-import { atLeast, can, needsSecondEditor } from '../policy.ts';
+import { can, needsSecondEditor } from '../policy.ts';
 import {
 	acting,
 	allow,
@@ -12,6 +12,7 @@ import {
 	LIMITS,
 	nowOf,
 	person,
+	stillEditor,
 	text,
 	type Options
 } from './common.ts';
@@ -223,8 +224,11 @@ export async function agree(
 					throw new EditorialError('same-editor', ['a second editor must be someone else']);
 				}
 				allow(can(me, 'second', { first: s.decidedBy! }), 'agree as the second editor');
-				const firstEditor = await person(db, s.decidedBy!);
-				if (!firstEditor || firstEditor.blocked || !atLeast(firstEditor.role, 'editor')) {
+				// The author agreeing would leave the change with one editor's judgment besides theirs.
+				if (s.actor === me.id) {
+					throw new EditorialError('same-editor', ['a second editor is not the suggestion’s author']);
+				}
+				if (!stillEditor(await person(db, s.decidedBy!))) {
 					throw new EditorialError('state', [
 						`contributor ${s.decidedBy}, who accepted it, is no longer an editor: reject it`
 					]);

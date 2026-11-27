@@ -844,9 +844,12 @@ basis: 'reviewed' }`, against `base_version`. If the entry has moved since,
   chosen, `base_version` the version accepted against. Nothing changes in the
   entry. `agree` by another editor (or the owner) applies it, reviewed by the
   first editor, and sets `second_by`. The first editor cannot agree, nor accept
-  again. The second is refused if the entry moved since (`stale`) or the first
-  is no longer an active editor (`state`); either way an editor may reject it,
-  and it can be suggested again.
+  again, and neither can the suggestion's author (`same-editor`): the change
+  would rest on one editor's judgment besides their own. The second is refused
+  if the entry moved since (`stale`) or the first is no longer an active
+  editor (`state`: demoted, blocked, or their account deleted, which keeps the
+  role on the row); either way an editor may reject it, and it can be
+  suggested again.
 - Votes (`1`, `-1`, or `0` to take one back; one per person, never on one's
   own, only while undecided) and comments (any state; reviewers hide and show
   them, the owner's only the owner) are not events.
@@ -882,7 +885,10 @@ part some of them and none to both, and gives both parts one status.
 - A request that waits is a `role_requests` row, one open per person. The
   second agrees by taking the same action or through `agreeRequest`; the
   editor who asked can withdraw it and another editor can decline it
-  (`cancelRequest`). It is void once the person's role has changed. Carrying
+  (`cancelRequest`), but never the person it is about. It is void once the
+  person's role has changed, and cannot be agreed to once the editor who asked
+  is demoted, blocked or has deleted their account (`state`); it is then
+  declined. Carrying
   it out appends `role.change` with `first`, and its reason is the request's.
 - Blocking is not public and not an event: `users.blocked_at` and
   `blocked_reason`, and a row in `blocks` for each block and unblock with who

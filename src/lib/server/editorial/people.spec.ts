@@ -177,6 +177,20 @@ describe('make an editor', () => {
 		expect(await roleOf(CARA)).toBe('reviewer');
 	});
 
+	it('is never cancelled by the person it is about', async () => {
+		await setRole(db, as(OWNER), EVE, { to: 'reviewer' });
+		await setRole(db, as(OWNER), CARA, { to: 'editor' });
+		const asked = await demote(db, as(ED), CARA, { reason: 'inactive' });
+		if (asked.state !== 'requested') throw new Error('not requested');
+		expect(await fails(cancelRequest(db, as(CARA), asked.requestId))).toEqual({
+			code: 'forbidden',
+			problems: ['not a request about you']
+		});
+		expect((await fails(agreeRequest(db, as(CARA), asked.requestId))).code).toBe('forbidden');
+		expect((await openRequests(db)).map((r) => r.id)).toEqual([asked.requestId]);
+		expect((await fails(cancelRequest(db, as(CARA), 99))).code).toBe('not-found');
+	});
+
 	it('is void when the person’s role changed meanwhile', async () => {
 		await ready();
 		await promote(db, as(ED), CARA);
@@ -191,6 +205,22 @@ describe('make an editor', () => {
 		await promote(db, as(ED), CARA);
 		await db.prepare("UPDATE users SET role = 'reviewer' WHERE id = ?").bind(ED).run();
 		expect((await fails(promote(db, as(EVE), CARA))).code).toBe('state');
+	});
+
+	it('refuses a second whose first was blocked or deleted their account, keeping the role', async () => {
+		await ready();
+		const asked = await promote(db, as(ED), CARA);
+		if (asked.state !== 'requested') throw new Error('not requested');
+		await db.prepare('UPDATE users SET email = NULL WHERE id = ?').bind(ED).run();
+		expect((await fails(promote(db, as(EVE), CARA))).code).toBe('state');
+		expect((await fails(agreeRequest(db, as(EVE), asked.requestId))).code).toBe('state');
+		await db
+			.prepare("UPDATE users SET email = 'back@example.test', blocked_at = '2026-11-02' WHERE id = ?")
+			.bind(ED)
+			.run();
+		expect((await fails(agreeRequest(db, as(EVE), asked.requestId))).code).toBe('state');
+		expect(await roleOf(CARA)).toBe('reviewer');
+		await cancelRequest(db, as(EVE), asked.requestId);
 	});
 });
 
