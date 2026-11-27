@@ -35,7 +35,14 @@ const PARAMS: Record<string, string[]> = {
 	info_dlTaken: ['date'],
 	info_dlExported: ['date'],
 	info_joined: ['date'],
-	seoInfoPersonNumbered: ['n']
+	seoInfoPersonNumbered: ['n'],
+	log_date: ['year', 'month', 'day'],
+	seo_wordTitle: ['cyrillic', 'roman'],
+	seo_wordDescription: ['cyrillic', 'roman'],
+	seo_historyTitle: ['cyrillic', 'roman'],
+	seo_historyDescription: ['cyrillic'],
+	seo_logEventTitle: ['n'],
+	seo_logEventDescription: ['n']
 };
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]);
 

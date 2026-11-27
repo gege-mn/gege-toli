@@ -1,0 +1,142 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { changeEntry, getEntry } from '#lib/server/entries.ts';
+import { appendEvents } from '#lib/server/events.ts';
+import { freshDb } from '#lib/server/test/db.ts';
+import { pageEvent, RAW_INVISIBLE } from '#lib/server/test/page.ts';
+import { clear, seedReal } from '#lib/server/test/real.ts';
+import { renderIn } from '#lib/testing/render.ts';
+import { load } from './+page.server.ts';
+import Page from './+page.svelte';
+
+let db: D1Database;
+let dispose: () => Promise<void>;
+beforeAll(async () => ({ db, dispose } = await freshDb()));
+afterAll(() => dispose());
+beforeEach(async () => {
+	await clear(db);
+	await seedReal(db, [3230, 46526, 46541]);
+});
+
+type Data = Awaited<ReturnType<typeof load>>;
+const open = async (query = '') => {
+	const { event, headers } = pageEvent(db, `/changes${query}`);
+	return { data: await load(event), headers };
+};
+const show = (locale: 'mn-Mong' | 'mn-MN' | 'en', data: Data) =>
+	renderIn(locale, Page, { data } as never, { path: '/changes', routeId: '/changes' });
+
+const happen = async () => {
+	const entry = (await getEntry(db, 46526))!;
+	await changeEntry(db, {
+		type: 'word.edit',
+		actor: 1,
+		id: 46526,
+		doc: { ...entry.word, pos: 'pronoun' },
+		reason: 'Төлөөний үг'
+	});
+	await appendEvents(db, [
+		{
+			actor: 1,
+			type: 'suggestion.open',
+			wordId: 3230,
+			suggestionId: 7,
+			data: { kind: 'edit', proposal: {} }
+		},
+		{ actor: 1, type: 'role.change', subject: 1, data: { from: 'reviewer', to: 'owner' } }
+	]);
+};
+
+describe('load /changes', () => {
+	it('gives the recent changes, no imports, and lets them be cached', async () => {
+		await happen();
+		const { data, headers } = await open();
+		expect(data.filter).toBe('all');
+		expect(data.events.map((e) => e.type)).toEqual(['role.change', 'suggestion.open', 'word.edit']);
+		expect(headers['cache-control']).toMatch(/^public/);
+		expect(JSON.parse(JSON.stringify(data))).toEqual(data);
+	});
+
+	it('filters by kind, ignores a kind it does not know, and pages by a cursor', async () => {
+		await happen();
+		expect((await open('?type=entries')).data.events.map((e) => e.type)).toEqual(['word.edit']);
+		expect((await open('?type=suggestions')).data.events.map((e) => e.type)).toEqual([
+			'suggestion.open'
+		]);
+		expect((await open('?type=roles')).data.events.map((e) => e.type)).toEqual(['role.change']);
+		expect((await open('?type=nope')).data.filter).toBe('all');
+		const all = (await open()).data.events;
+		const older = (await open(`?before=${all[0].id}`)).data;
+		expect(older.before).toBe(all[0].id);
+		expect(older.events.map((e) => e.id)).toEqual(all.slice(1).map((e) => e.id));
+		expect((await open('?before=abc')).data.before).toBeNull();
+	});
+});
+
+describe('the recent changes', () => {
+	it('lists each change with what it is about, the filters and the feed', async () => {
+		await happen();
+		const { data } = await open();
+		const { head, body } = show('en', data);
+		expect(head).toContain('<title>Recent changes · Gege Toli</title>');
+		expect(head).toContain(
+			'<link rel="alternate" type="application/atom+xml" title="Recent changes" href="https://toli.gege.mn/changes.atom"/>'
+		);
+		expect(body).toContain('Recent changes');
+		expect(body).toMatch(/href="\/en\/changes\?type=entries"/);
+		expect(body).toMatch(/aria-current="page"[^>]*>[\s\S]*?All/);
+		expect(body).toContain('Edited');
+		expect(body).toContain('href="/en/w/46526"');
+		expect(body).toContain('Part of speech');
+		expect(body).toContain('href="/en/suggestions/7"');
+		expect(body).toContain('Role changed');
+		expect(body).toContain('Owner');
+		expect(body).toContain('href="/en/log"');
+		expect(body).not.toContain('Imported into Gege Toli');
+	});
+
+	it('says so when nothing has changed', async () => {
+		const { data } = await open();
+		expect(data.events).toEqual([]);
+		expect(show('en', data).body).toContain('No changes yet');
+		expect(show('mn-MN', data).body).toContain('Одоохондоо өөрчлөлт алга');
+	});
+
+	it('offers the older changes when there are more', async () => {
+		const entry = (await getEntry(db, 3230))!;
+		for (let i = 0; i < 31; i++) {
+			await changeEntry(db, {
+				type: 'word.edit',
+				actor: 1,
+				id: 3230,
+				doc: { ...entry.word, unstableN: i % 2 === 0 ? true : undefined }
+			});
+		}
+		const { data } = await open();
+		expect(data.events).toHaveLength(30);
+		expect(data.next).toBe(data.events.at(-1)!.id);
+		expect(show('en', data).body).toContain(`href="/en/changes?before=${data.next}"`);
+		const older = (await open(`?type=entries&before=${data.next}`)).data;
+		const page = show('en', older);
+		expect(page.body).toContain('Newest');
+		expect(page.head).toContain('noindex');
+	});
+
+	it('is in bichig on the bichig site and in Cyrillic on the Cyrillic site', async () => {
+		await happen();
+		const { data } = await open();
+		const bichig = show('mn-Mong', data);
+		expect(bichig.head).toContain('<title>Сүүлийн өөрчлөлт · Гэгэ толь</title>');
+		expect(bichig.body).toMatch(/class="changes v[ "]/);
+		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Сүүлийн өөрчлөлт</span>');
+		expect(bichig.body).toContain('href="/changes?type=roles"');
+		expect(bichig.body).toContain('href="/w/46526"');
+		const cyrillic = show('mn-MN', data).body;
+		expect(cyrillic).toContain('Сүүлийн өөрчлөлт');
+		expect(cyrillic).toContain('href="/mn/changes?type=entries"');
+		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
+			const { head, body } = show(locale, data);
+			expect(body, locale).not.toMatch(RAW_INVISIBLE);
+			expect(head, locale).not.toMatch(RAW_INVISIBLE);
+		}
+	});
+});

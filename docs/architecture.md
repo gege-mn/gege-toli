@@ -768,6 +768,8 @@ draft 'Кирилл'` drafts the romanization from the converter and the
 | `src/lib/server/downloads.ts`         | the snapshot manifest and the export head from R2, as the download page shows them              |
 | `src/lib/people.ts`                   | a person's name in the page's script, with fallbacks; `№ n` for those shown by number           |
 | `src/lib/info/`                       | what the text pages share (`TextPage.svelte`) and the role and event labels                     |
+| `src/lib/server/history.ts`           | events as the history, changes and log pages show them; `people.ts`, `cache.ts`                 |
+| `src/lib/diff.ts`, `history.ts`       | an entry's changes field by field; the event views the pages are given                          |
 | `src/lib/shell/`                      | locales, the two shells, the rail and top bar, language menu and offer, bichig text             |
 | `src/lib/ui/`                         | components, each laid out in either mode                                                        |
 | `src/lib/testing/`                    | test helpers: `renderIn(locale, Component, props, page)`                                        |

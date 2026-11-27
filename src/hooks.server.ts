@@ -3,6 +3,7 @@ import type { Handle } from '@sveltejs/kit/hooks';
 import { paraglideMiddleware } from '#lib/paraglide/server.js';
 import { getTextDirection } from '#lib/paraglide/runtime.js';
 import { loadUser } from '#lib/server/auth/hook.ts';
+import { escapeScripts } from '#lib/ui/html.ts';
 import {
 	baseLocale,
 	isUnlocalized,
@@ -24,7 +25,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 			// The first paint is already in the language's mode: `app.html` has
 			// these as placeholders.
 			transformPageChunk: ({ html }) =>
-				html
+				escapeScripts(html)
 					.replace('%toli.lang%', locale)
 					.replace('%toli.dir%', getTextDirection(locale))
 					.replace('%toli.mode%', isVertical(locale) ? 'vertical' : 'horizontal')
