@@ -3,6 +3,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { ownerEmailSql } from '../src/lib/server/auth/email.ts';
 
 const root = join(import.meta.dirname, '..');
 const remote = process.argv.includes('--remote');
@@ -17,14 +18,15 @@ function fromDevVars(name: string) {
 	return undefined;
 }
 
-const email = (process.env.TOLI_OWNER_EMAIL || fromDevVars('TOLI_OWNER_EMAIL'))
-	?.trim()
-	.toLowerCase();
-if (!email) {
+const raw = (process.env.TOLI_OWNER_EMAIL || fromDevVars('TOLI_OWNER_EMAIL'))?.trim();
+if (!raw) {
 	console.error('Set TOLI_OWNER_EMAIL in the environment or in .dev.vars.');
 	process.exit(1);
 }
-if (!/^[^\s@'"\\]+@[^\s@'"\\]+\.[^\s@'"\\]+$/.test(email)) {
+let statements: string[];
+try {
+	statements = ownerEmailSql(raw);
+} catch {
 	console.error('TOLI_OWNER_EMAIL is not an email address.');
 	process.exit(1);
 }
@@ -39,8 +41,7 @@ execFileSync(
 		remote ? '--remote' : '--local',
 		'--yes',
 		'--command',
-		// Clears the address from anyone else first, since it is unique.
-		`UPDATE users SET email = NULL WHERE email = '${email}' AND id != 1; UPDATE users SET email = '${email}' WHERE id = 1`
+		statements.join('; ')
 	],
 	{ cwd: root, stdio: ['ignore', 'ignore', 'inherit'] }
 );

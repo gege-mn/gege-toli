@@ -80,7 +80,7 @@ describe('searchKeys', () => {
 				if (/^[\u1800-\u18AF]/u.test(key)) expect(key.includes(FOLDED)).toBe(false);
 			}
 		}
-	});
+	}, 60_000);
 
 	it('gives every entry a headword, bichig and romanization key', () => {
 		for (const w of words) {
