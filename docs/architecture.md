@@ -11,7 +11,12 @@ any code that departs from it.
 
 - SvelteKit 3, Svelte 5 (runes), TypeScript, Tailwind 4, Vite 8.
 - `@sveltejs/adapter-cloudflare` (Workers). A small entry in `worker/` wraps
-  SvelteKit's worker to add the `scheduled` handler for cron.
+  SvelteKit's worker to add the `scheduled` handler for cron; it is
+  `wrangler.jsonc`'s `main`, which wrangler bundles with the adapter's output.
+  The adapter deletes and rewrites whatever file `main` names, so it is handed
+  `.wrangler.sveltekit.jsonc`, a copy `vite.config.ts` writes with `main` set
+  to the adapter's own `.svelte-kit/cloudflare/_worker.js`. TypeScript reads
+  `worker/sveltekit.d.ts` for that built file.
 - D1 binding `DB`; R2 binding `FILES` (bucket `gege-toli`); secrets
   `RAY_API_KEY`, `TURNSTILE_SECRET` (declared in `wrangler.jsonc`, set locally
   in `.dev.vars`, see `.dev.vars.example`); vars `ORIGIN`, `TURNSTILE_SITE_KEY`,
@@ -628,28 +633,68 @@ the rest.
 The builders in `src/lib/server/export/` take plain rows and arrays and return
 text or bytes; the cron handler reads D1, calls them, and writes R2.
 
-- Nightly, 03:00 UTC: the cron handler writes `export/` in R2 from D1 with
+- Nightly, 03:00 UTC (`run.ts`, the cron `0 3 * * *` in `worker/scheduled.ts`,
+  after the auth cleanup): the export writes `export/` in R2 from D1 with
   paged queries (`wrangler d1 export` refuses databases with FTS5 tables):
   `words/<shard>.jsonl` (`shards.ts`), `contributors.jsonl`
   (`contributors.ts`), `events/<YYYY-MM>.jsonl` (`events.ts`), `head.json`
   (`head.ts`). Each file is in the repository's canonical form, so the
   repository's `check:data` passes on it.
+  - It is the state just after one event, the head it reads first (`read.ts`):
+    events up to it, and an entry changed after it read as its last `word.*`
+    event at or before it had it; one created after it is left out. An entry
+    that changes during the read and moves behind it makes the export read
+    again (`Moved`, three tries).
+  - It checks every link and hash of the chain as it writes the events, and
+    refuses to publish one that `check:data` would refuse.
+  - Every file goes up before `head.json`, which goes last, and only then are
+    keys the new export no longer has deleted, so a head never names a file
+    that is not there. A file larger than 8 MiB goes up as a multipart upload,
+    which no reader sees until it is complete; at most one part is held.
+  - Nothing is written when `export/head.json` already names the last event
+    and its files are all there at their sizes, and contributors.jsonl is
+    unchanged (a change of name or display is not an event). Nothing is
+    written from an empty log either, so a site not yet seeded cannot empty
+    the repository.
+  - Over the 53,643 seeded entries it reads D1 in about 60 queries of 2,000
+    rows, writes 30 files (29.9 MB) in 2 to 6 s, and peaks at about 49 MiB of
+    the isolate's memory (V8 heap and buffers, read through the inspector
+    under `wrangler dev`).
 - Contributors: `{ "id", "name" }` for those shown by name, `{ "id" }` for
   those shown by number or without a name yet; never an email. Only `id`,
   `name` and `display` of a user row are read. A number with no row is listed
-  as `{ "id" }`, so numbers still run from 1.
+  as `{ "id" }`, so numbers still run from 1. A blocked person stays credited
+  for what they did, under their name unless they chose their number: being
+  blocked is not in the export.
 - `head.json`, tab-indented, fields in this order: `event` and `hash` of the
   last event (0 and 64 zeros before the first), `at` (its time, or null),
   `exported` (when the export was written), the counts `words`, `contributors`
   and `events`, and `files`: every other file of the export as
   `{ name, bytes, sha256 }`, `name` being its path under `data/`, sorted.
   `check:data` checks a `data/head.json` against the files beside it.
-- Monthly, on the 1st: `snapshots/<YYYY-MM>/gege-toli-<YYYY-MM-DD>.jsonl.gz`
+- Monthly (`monthly.ts`, the cron `15 3 * * *`, an invocation of its own so
+  that none of the export's memory is still in use): on the 1st,
+  `snapshots/<YYYY-MM>/gege-toli-<YYYY-MM-DD>.jsonl.gz`
   (every entry, one per line, in bichig then id order), `.csv.gz`,
   `.sqlite.gz`, `SHA256SUMS` (`sums.ts`: `<hex>  <name>` lines, as
   `sha256sum -c` reads them), and `snapshots/manifest.json` (`manifest.ts`:
   `{ snapshots: [{ month, date, files: [{ name, bytes, sha256 }] }] }`, newest
-  first, one entry per month). Gzip is `CompressionStream` (`gzip.ts`).
+  first, one entry per month, each listing its files and `SHA256SUMS`, by
+  name, sorted). Gzip is `CompressionStream` (`gzip.ts`), streamed.
+  - It reads D1 as the export does, as of one head, in one pass over the
+    entries that feeds all three files. The manifest is written last, and a
+    month already in it with its files at their sizes is left alone, so the
+    job runs every night: on the 1st it takes the month, and if that night
+    fails the next night takes it, dated that day.
+  - sql.js keeps the SQLite file in memory and copies it to export it, beside
+    its own 21 MiB of WebAssembly memory. Over the seed the file is 33 MiB and
+    the job peaks at about 94 MiB of the isolate's 128 MB, in 3 to 9 s. Past
+    `SQLITE_BYTES` (40 MiB) the snapshot goes out with the JSONL and CSV only,
+    the manifest says so by what it lists, and the cron fails that night so
+    the log shows it. The file grows with the log, about 0.5 KB an event, so
+    that budget is some 14,000 events away: before then the SQLite build must
+    move out of the Worker (a JavaScript VFS that holds each page once, or a
+    build in the sync workflow).
 - CSV (`csv.ts`): RFC 4180 (CRLF, fields quoted only when they hold `"`, `,`,
   CR or LF), UTF-8 without a BOM, a header row, then one entry per row in
   bichig then id order. Columns: `id`, `lang`, `bichig`, `roman`, `cyrillic`
@@ -671,11 +716,28 @@ latin full names)`, and `events` with the D1 columns; indexes on bichig,
   688 KB of WebAssembly (about 356 KB gzipped) of the Worker's size.
 - `.github/workflows/sync.yml` runs at 03:30 UTC and by hand: it fetches
   `/data/head.json` from `vars.TOLI_ORIGIN` (default `https://toli.gege.mn`),
-  stops quietly if the site gives no head, and if its event or hash differs
-  from `data/head.json` it downloads every listed file, checks each size and
+  stops quietly if the site gives no head, and if its event, hash or list of
+  files (names, sizes, SHA-256) differs from `data/head.json` it downloads
+  every listed file, checks each size and
   SHA-256, replaces `data/words/`, `data/events/`, `data/contributors.jsonl` and
   `data/head.json`, runs `check:data`, and commits
   `Sync from <host>: event N` as `github-actions[bot]`.
+
+- `/data/<path>` serves `export/<path>` and `/dl/<path>` `snapshots/<path>`
+  (`serve.ts`), only for paths of the export's and the snapshots' shapes (a
+  snapshot's file named for a day of its own month), 404 for anything else.
+  GET and HEAD, `ETag` from R2 with `If-None-Match` (304), `Last-Modified`,
+  CORS for any origin, `X-Content-Type-Options: nosniff`. Types:
+  `application/json` for `head.json` and `manifest.json`, `application/jsonl`
+  for the export's files, `application/gzip` (never a `Content-Encoding`) and
+  `text/plain` for `SHA256SUMS`. `Cache-Control`: `head.json` 60 s, the rest
+  of the export and the manifest 300 s, a snapshot's files a day. Snapshot
+  files are `Content-Disposition: attachment` and take one byte range (206,
+  416 past the end, `If-Range` by ETag).
+- `pnpm run export:local` runs the export against the local D1 and R2 (those
+  of `pnpm run dev`), writes it into `export-local/data/` (ignored by git) and
+  checks it as `check:data` would; with `--snapshot` it takes the month's
+  snapshot too, into `export-local/snapshots/`.
 
 ## Editorial flow
 
@@ -829,40 +891,40 @@ draft 'Кирилл'` drafts the romanization from the converter and the
 
 ## Code layout
 
-| path                                  | what                                                                                            |
-| ------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `src/lib/words.ts`, `contributors.ts` | the public formats and their checks                                                             |
-| `src/lib/server/db.ts`                | D1 helpers: typed queries, batches, paging                                                      |
-| `src/lib/server/events.ts`            | the event log: append, read, verify the chain                                                   |
-| `src/lib/server/entries.ts`           | read and change entries; `planEntryChanges` for other batches                                   |
-| `src/lib/server/auth/`                | tokens, sessions, passkeys, mail, Turnstile, rate limits, `next.ts` (`safeNext`)                |
-| `src/lib/server/guard.ts`             | signed in, ready, allowed, fresh passkey: one call at the top of a load or action               |
-| `src/lib/server/account.ts`           | what the account forms read: the name without JavaScript, the sent-to cookie                    |
-| `src/lib/account/`                    | the name fields and their preview, the passkey buttons and their browser side                   |
-| `src/lib/server/policy.ts`            | roles, what each may do, promotion thresholds                                                   |
-| `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback                                        |
-| `src/lib/events/`                     | the event hash, the public event format and its file checker                                    |
-| `src/lib/server/export/`              | the nightly export and monthly snapshots                                                        |
-| `src/lib/search/`                     | folding (shared with the browser) and the search statement                                      |
-| `src/lib/server/search.ts`            | runs search and spelling lookups; `suggest.ts`, `feeds.ts`                                      |
-| `src/lib/server/platform.ts`          | bindings and `ORIGIN` for routes, the data centre's cache                                       |
-| `src/lib/server/cache.ts`             | `Cache-Control` for public pages, page numbers from the address                                 |
-| `src/lib/server/people.ts`            | contributors: names, counts, what each reviewed and did, role history                           |
-| `src/lib/server/texts.ts`             | the long texts for a page, with the live word count and links in its language                   |
-| `src/lib/server/downloads.ts`         | the snapshot manifest and the export head from R2, as the download page shows them              |
-| `src/lib/people.ts`                   | a person's name in the page's script, with fallbacks; `№ n` for those shown by number           |
-| `src/lib/info/`                       | what the text pages share (`TextPage.svelte`) and the role and event labels                     |
-| `src/lib/server/history.ts`           | events as the history, changes and log pages show them; `people.ts`, `cache.ts`                 |
-| `src/lib/diff.ts`, `history.ts`       | an entry's changes field by field; the event views the pages are given                          |
-| `src/lib/shell/`                      | locales, the two shells, the rail and top bar, language menu and offer, bichig text             |
-| `src/lib/ui/`                         | components, each laid out in either mode                                                        |
-| `src/lib/testing/`                    | test helpers: `renderIn(locale, Component, props, page)`                                        |
-| `src/lib/bichig/`                     | romanization, code points, checks, drafts for `ScriptInput`                                     |
-| `src/lib/content/`                    | long texts (Markdown in `.ts`), rejection reasons, glossary                                     |
-| `src/routes/`                         | pages, thin: they load through `src/lib/server` and render                                      |
-| `worker/`                             | the Worker entry: SvelteKit's fetch plus `scheduled`                                            |
-| `scripts/`                            | `check-data.ts`, `seed.ts`, `owner.ts`, `bichig-messages.ts`, `draft-bichig.ts`, `paraglide.js` |
-| `migrations/`                         | D1 migrations                                                                                   |
+| path                                  | what                                                                                                               |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `src/lib/words.ts`, `contributors.ts` | the public formats and their checks                                                                                |
+| `src/lib/server/db.ts`                | D1 helpers: typed queries, batches, paging                                                                         |
+| `src/lib/server/events.ts`            | the event log: append, read, verify the chain                                                                      |
+| `src/lib/server/entries.ts`           | read and change entries; `planEntryChanges` for other batches                                                      |
+| `src/lib/server/auth/`                | tokens, sessions, passkeys, mail, Turnstile, rate limits, `next.ts` (`safeNext`)                                   |
+| `src/lib/server/guard.ts`             | signed in, ready, allowed, fresh passkey: one call at the top of a load or action                                  |
+| `src/lib/server/account.ts`           | what the account forms read: the name without JavaScript, the sent-to cookie                                       |
+| `src/lib/account/`                    | the name fields and their preview, the passkey buttons and their browser side                                      |
+| `src/lib/server/policy.ts`            | roles, what each may do, promotion thresholds                                                                      |
+| `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback                                                           |
+| `src/lib/events/`                     | the event hash, the public event format and its file checker                                                       |
+| `src/lib/server/export/`              | the nightly export and monthly snapshots                                                                           |
+| `src/lib/search/`                     | folding (shared with the browser) and the search statement                                                         |
+| `src/lib/server/search.ts`            | runs search and spelling lookups; `suggest.ts`, `feeds.ts`                                                         |
+| `src/lib/server/platform.ts`          | bindings and `ORIGIN` for routes, the data centre's cache                                                          |
+| `src/lib/server/cache.ts`             | `Cache-Control` for public pages, page numbers from the address                                                    |
+| `src/lib/server/people.ts`            | contributors: names, counts, what each reviewed and did, role history                                              |
+| `src/lib/server/texts.ts`             | the long texts for a page, with the live word count and links in its language                                      |
+| `src/lib/server/downloads.ts`         | the snapshot manifest and the export head from R2, as the download page shows them                                 |
+| `src/lib/people.ts`                   | a person's name in the page's script, with fallbacks; `№ n` for those shown by number                              |
+| `src/lib/info/`                       | what the text pages share (`TextPage.svelte`) and the role and event labels                                        |
+| `src/lib/server/history.ts`           | events as the history, changes and log pages show them; `people.ts`, `cache.ts`                                    |
+| `src/lib/diff.ts`, `history.ts`       | an entry's changes field by field; the event views the pages are given                                             |
+| `src/lib/shell/`                      | locales, the two shells, the rail and top bar, language menu and offer, bichig text                                |
+| `src/lib/ui/`                         | components, each laid out in either mode                                                                           |
+| `src/lib/testing/`                    | test helpers: `renderIn(locale, Component, props, page)`                                                           |
+| `src/lib/bichig/`                     | romanization, code points, checks, drafts for `ScriptInput`                                                        |
+| `src/lib/content/`                    | long texts (Markdown in `.ts`), rejection reasons, glossary                                                        |
+| `src/routes/`                         | pages, thin: they load through `src/lib/server` and render                                                         |
+| `worker/`                             | the Worker entry: SvelteKit's fetch plus `scheduled`                                                               |
+| `scripts/`                            | `check-data.ts`, `seed.ts`, `owner.ts`, `export-local.ts`, `bichig-messages.ts`, `draft-bichig.ts`, `paraglide.js` |
+| `migrations/`                         | D1 migrations                                                                                                      |
 
 Server modules take the `D1Database` (and other bindings) as arguments, so
 tests can pass a local one. Routes get them through `bindings(event)`
@@ -896,7 +958,9 @@ No browser runs in tests for now. Vitest only:
   in-memory database; call it once per file in `beforeAll` and clear the
   tables a test uses in `beforeEach`).
 - `pnpm run test:seed` seeds the whole of `data/` into such a database and
-  verifies the chain and the counts; CI runs it after `pnpm run test`.
+  verifies the chain and the counts, then exports it and checks the words and
+  contributors come back byte for byte; CI runs it after `pnpm run test`.
+  `freshDb()` also gives an empty in-memory R2 bucket as `files`.
 - `pnpm run test:search` seeds it too and measures search: 30 queries in
   each script, one- to three-letter worst cases, suggestions as typed, the
   rows each statement reads, and that `search_keys` is read by index.

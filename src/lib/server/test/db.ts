@@ -34,8 +34,12 @@ const migrations = readdirSync(join(root, 'migrations'))
 	.sort()
 	.flatMap((f) => splitSql(readFileSync(join(root, 'migrations', f), 'utf8')));
 
-/** A fresh in-memory D1 with every migration applied. */
-export async function freshDb(): Promise<{ db: D1Database; dispose: () => Promise<void> }> {
+/** A fresh in-memory D1 with every migration applied, and an empty in-memory R2 bucket. */
+export async function freshDb(): Promise<{
+	db: D1Database;
+	files: R2Bucket;
+	dispose: () => Promise<void>;
+}> {
 	process.env.WRANGLER_LOG ??= 'error';
 	const proxy = await getPlatformProxy<Env>({
 		configPath: join(root, 'wrangler.jsonc'),
@@ -45,5 +49,5 @@ export async function freshDb(): Promise<{ db: D1Database; dispose: () => Promis
 	});
 	const db = proxy.env.DB;
 	await db.batch(migrations.map((sql) => db.prepare(sql)));
-	return { db, dispose: () => proxy.dispose() };
+	return { db, files: proxy.env.FILES, dispose: () => proxy.dispose() };
 }

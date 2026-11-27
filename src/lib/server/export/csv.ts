@@ -38,13 +38,16 @@ const row = (w: Word) => [
 	w.replacedBy === undefined ? '' : String(w.replacedBy)
 ];
 
+export const CSV_HEADER = CSV_COLUMNS.join(',') + '\r\n';
+
+/** One row of the CSV, with its CRLF. */
+export const csvLine = (word: Word) => row(word).map(csvField).join(',') + '\r\n';
+
 /**
  * Words → CSV (RFC 4180: CRLF, quoted where needed, a header row; UTF-8 without a BOM), in the
  * order of the word files. Invisible characters stay real characters: a CSV is read as text, and
  * an escape would be a different spelling to anyone matching on it.
  */
 export function renderCsv(words: Iterable<Word>): string {
-	const lines = [CSV_COLUMNS.join(',')];
-	for (const word of sortWords(words)) lines.push(row(word).map(csvField).join(','));
-	return lines.map((l) => l + '\r\n').join('');
+	return CSV_HEADER + sortWords(words).map(csvLine).join('');
 }

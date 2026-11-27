@@ -1,3 +1,5 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vitest/config';
@@ -7,6 +9,22 @@ import { PARAGLIDE } from './scripts/paraglide.js';
 
 // The adapter's platform emulation warns that the secrets are missing, which in tests they are.
 if (process.env.VITEST) process.env.WRANGLER_LOG ??= 'error';
+
+// The adapter deletes and rewrites the file wrangler.jsonc names as `main`, and ours is the entry
+// in worker/ that wraps the adapter's output. So the adapter reads a copy of wrangler.jsonc whose
+// `main` is its own output, kept beside the original so every relative path means the same.
+const MAIN = /"main"\s*:\s*"[^"]*"/;
+const wrangler = readFileSync(join(import.meta.dirname, 'wrangler.jsonc'), 'utf8');
+if (!MAIN.test(wrangler)) throw new Error('wrangler.jsonc names no main');
+const adapterConfig = join(import.meta.dirname, '.wrangler.sveltekit.jsonc');
+const copy = wrangler.replace(MAIN, '"main": ".svelte-kit/cloudflare/_worker.js"');
+let current = '';
+try {
+	current = readFileSync(adapterConfig, 'utf8');
+} catch {
+	// not written yet
+}
+if (current !== copy) writeFileSync(adapterConfig, copy);
 
 export default defineConfig({
 	plugins: [
@@ -18,7 +36,7 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter(),
+			adapter: adapter({ config: adapterConfig }),
 			// Relative, `resolve()` gives `../w/5` on the server, and `localize()`
 			// would make that `/en../w/5`.
 			paths: { relative: false }
@@ -38,7 +56,7 @@ export default defineConfig({
 				test: {
 					name: 'server',
 					environment: 'node',
-					include: ['src/**/*.{test,spec}.{js,ts}'],
+					include: ['src/**/*.{test,spec}.{js,ts}', 'worker/**/*.{test,spec}.{js,ts}'],
 					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}']
 				}
 			}
