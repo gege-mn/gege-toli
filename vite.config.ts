@@ -24,6 +24,10 @@ export default defineConfig({
 			paths: { relative: false }
 		})
 	],
+	// The Cloudflare adapter runs the server in an environment whose dependencies
+	// Vite pre-bundles; a pre-bundled copy of the kit throws `redirect()` and
+	// `error()` as objects the kit's own copy does not recognise, so each is a 500.
+	environments: { ssr: { optimizeDeps: { exclude: ['@sveltejs/kit'] } } },
 	test: {
 		expect: { requireAssertions: true },
 		// Several tests walk the whole dictionary; under a busy machine 5 s is not enough.

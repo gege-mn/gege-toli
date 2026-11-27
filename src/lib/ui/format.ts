@@ -21,7 +21,8 @@ const grouped = (n: number, separator: string) =>
 		.replace(/\B(?=(\d{3})+(?!\d))/g, separator);
 
 export function formatNumber(n: number, locale: Locale = getLocale()): string {
-	if (isBichig(locale)) return mongolianDigits(String(Math.trunc(n)));
+	// Noto Sans Mongolian has no comma but draws the no-break space.
+	if (isBichig(locale)) return mongolianDigits(grouped(n, '\u00A0'));
 	return grouped(n, locale === 'en' ? ',' : '\u00A0');
 }
 
@@ -35,6 +36,7 @@ const ENGLISH_DATE = new Intl.DateTimeFormat('en-GB', {
 /** A day (`YYYY-MM-DD`, or the start of an ISO time) as the language writes it. */
 export function formatDate(iso: string, locale: Locale = getLocale()): string {
 	const day = iso.slice(0, 10);
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return iso;
 	if (locale === 'en') return ENGLISH_DATE.format(new Date(`${day}T00:00:00Z`));
 	const dotted = day.replaceAll('-', '.');
 	// Noto Sans Mongolian has no full stop of the Latin kind; it has the middle dot.

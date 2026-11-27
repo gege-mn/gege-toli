@@ -88,8 +88,11 @@ export function kineticScroll(canvas: HTMLElement, options: CanvasOptions = {}):
 	const onWheel = (event: WheelEvent) => {
 		// Ctrl+wheel is pinch-zoom; a canvas that fits has nothing to scroll.
 		if (event.ctrlKey || max() <= 0 || canGoDown(event.deltaY)) return;
-		// Something that scrolls by itself: a dialog, a text field, a menu.
-		if (event.target instanceof Element && event.target.closest('dialog, textarea, [popover]'))
+		// Something that scrolls by itself: a dialog, a text field, a menu, a list of suggestions.
+		if (
+			event.target instanceof Element &&
+			event.target.closest('dialog, textarea, [popover], [role="listbox"]')
+		)
 			return;
 		// Trackpad swipes and Shift+wheel already scroll sideways.
 		if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) {

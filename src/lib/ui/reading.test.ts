@@ -10,7 +10,7 @@ describe('numbers, days and sizes', () => {
 	it('are written as each language writes them, in Mongolian digits on the bichig site', () => {
 		expect(formatNumber(53599, 'en')).toBe('53,599');
 		expect(formatNumber(53599, 'mn-MN')).toBe('53\u00A0599');
-		expect(formatNumber(53599, 'mn-Mong')).toBe('\u1815\u1813\u1815\u1819\u1819');
+		expect(formatNumber(53599, 'mn-Mong')).toBe('\u1815\u1813\u00A0\u1815\u1819\u1819');
 		expect(formatNumber(7, 'en')).toBe('7');
 		expect(formatDate('2026-11-28', 'en')).toBe('28 November 2026');
 		expect(formatDate('2026-11-28T10:00:00.000Z', 'mn-MN')).toBe('2026.11.28');
@@ -24,7 +24,7 @@ describe('numbers, days and sizes', () => {
 
 	it('give the bichig site a Cyrillic twin to read out', () => {
 		inLocale('mn-Mong');
-		expect(sayNumber(1200)).toEqual({ text: '\u1811\u1812\u1810\u1810', twin: '1\u00A0200' });
+		expect(sayNumber(1200)).toEqual({ text: '\u1811\u00A0\u1812\u1810\u1810', twin: '1\u00A0200' });
 		expect(sayFormatted(m.info_joined, { date: { date: '2026-11-28' } })).toEqual({
 			text: m.info_joined({ date: formatDate('2026-11-28', 'mn-Mong') }, { locale: 'mn-Mong' }),
 			twin: 'Бүртгүүлсэн: 2026.11.28'

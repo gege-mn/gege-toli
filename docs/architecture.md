@@ -533,6 +533,29 @@ the rest.
   Cache API under the query lower-cased, since a Worker's responses are
   not cached otherwise.
 
+### The search pages
+
+- `/` and `/search?q=&offset=` share `SearchBox` (`src/lib/ui/`): a `GET` form
+  to `/search`, which is all it is without JavaScript. Once mounted it is an
+  ARIA combobox over `/api/suggest` (typing debounced 150 ms, each new ask
+  aborting the one before and a late answer dropped: `combobox.ts`), and a
+  button opens `ScriptInput` in a dialog, loaded only then, for typing
+  bichig. Bichig can be pasted into the field as it is.
+- `/search` groups a page of hits (`groupHits`, `src/lib/search/results.ts`):
+  live misspellings first as "did you mean", then headword, other spelling,
+  bichig, romanization, loose and substring, entries matched by one form side
+  by side, every rejected entry last. Pages go by `offset`, from
+  `nextOffset`; there is no total. It is `noindex`.
+- `/s/[spelling]` answers one entry with a 307 to `/w/[id]` in the language
+  asked, several with a "which one?" list, none with a 404 from its own
+  `+error.svelte`, which offers the search and a new word.
+- Public pages that are the same for everyone call `cachePublic(event, s)`
+  (`platform.ts`): `public, max-age=s` and `vary: cookie`, only for those not
+  signed in, since a signed-in page carries the person's menu.
+- `ScriptInput`'s words are `scriptInput_…` messages (`script-labels.ts`), in
+  Cyrillic and English only: the tool lies flat in both modes, so the bichig
+  site gives it Cyrillic.
+
 ## Feeds and crawlers
 
 - `/changes.atom`: the latest 50 `word.create`, `word.edit` and `word.split`
@@ -787,6 +810,11 @@ request no `platform`, so they come from `cloudflare:workers`, and a test
 passes its own as `event.platform`.
 
 Tooling notes:
+
+- `vite.config.ts` keeps `@sveltejs/kit` out of the server environment's
+  pre-bundling: a pre-bundled copy throws `redirect()` and `error()` as
+  objects the kit's own copy does not recognise, and each became a 500 in
+  `dev`.
 
 - `_headers` (long cache for `/fonts/*`) sits in the project root, not
   `static/`: the Cloudflare adapter refuses it there.

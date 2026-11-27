@@ -125,7 +125,7 @@ describe('/download', () => {
 		expect(body).toContain('class="panel');
 		expect(body).toContain('lang="en"');
 		expect(body).toContain('href="/dl/2026-11/gege-toli-2026-11-01.csv.gz"');
-		expect(body).toContain('\u1815\u1813\u1815\u1819\u1819');
+		expect(body).toContain('\u1815\u1813\u00A0\u1815\u1819\u1819');
 		expect(body + head).not.toMatch(RAW_INVISIBLE);
 		expect(head).toContain('<link rel="canonical" href="https://toli.gege.mn/download"/>');
 	});
