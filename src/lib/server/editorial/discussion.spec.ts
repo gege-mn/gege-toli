@@ -60,6 +60,20 @@ describe('vote', () => {
 });
 
 describe('comments', () => {
+	it('keeps one comment when the same words are sent twice at once, and again later', async () => {
+		const id = await open();
+		const now = '2026-12-01T10:00:00.000Z';
+		const [a, b] = await Promise.all([
+			addComment(db, as(CARL), id, 'same words', at(now)),
+			addComment(db, as(CARL), id, 'same words', at(now))
+		]);
+		expect(a.id).toBe(b.id);
+		expect(await count(db, 'comments')).toBe(1);
+		await addComment(db, as(CARL), id, 'same words', at('2026-12-01T10:11:00.000Z'));
+		await addComment(db, as(REV), id, 'same words', at(now));
+		expect(await count(db, 'comments')).toBe(3);
+	});
+
 	it('adds trimmed comments within the limit, on decided suggestions too', async () => {
 		const id = await open();
 		const c = await addComment(db, as(CARL), id, '  where is it written?  ');

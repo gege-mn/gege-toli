@@ -62,6 +62,8 @@ export interface Comment {
 }
 
 /** Adds a comment to a suggestion, decided or not. */
+const REPEAT_MS = 10 * 60 * 1000;
+
 export async function addComment(
 	db: D1Database,
 	user: SessionUser | null,
@@ -75,15 +77,29 @@ export async function addComment(
 	await loadSuggestion(db, suggestionId);
 	await limited(db, 'comment', me, options);
 	const at = nowOf(options);
+	// One statement, so two submits of the same words racing each other leave one comment.
+	const since = new Date(Date.parse(at) - REPEAT_MS).toISOString();
 	const row = await first<{ id: number }>(
 		db,
-		'INSERT INTO comments (suggestion_id, actor, body, created_at) VALUES (?, ?, ?, ?) RETURNING id',
+		`INSERT INTO comments (suggestion_id, actor, body, created_at)
+		 SELECT ?1, ?2, ?3, ?4 WHERE NOT EXISTS (
+		   SELECT 1 FROM comments WHERE suggestion_id = ?1 AND actor = ?2 AND body = ?3 AND created_at >= ?5
+		 ) RETURNING id`,
 		suggestionId,
 		me.id,
 		said,
-		at
+		at,
+		since
 	);
-	return { id: row!.id, suggestionId, actor: me.id, body: said, createdAt: at };
+	if (row) return { id: row.id, suggestionId, actor: me.id, body: said, createdAt: at };
+	const same = await first<{ id: number; created_at: string }>(
+		db,
+		'SELECT id, created_at FROM comments WHERE suggestion_id = ? AND actor = ? AND body = ? ORDER BY id DESC LIMIT 1',
+		suggestionId,
+		me.id,
+		said
+	);
+	return { id: same!.id, suggestionId, actor: me.id, body: said, createdAt: same!.created_at };
 }
 
 /**
