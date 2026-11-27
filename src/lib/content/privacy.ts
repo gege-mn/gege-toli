@@ -28,7 +28,7 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 
 ## Күүки
 
-- \`toli-session\`: нэвтэрсэн төлөв. Ашиглах бүрд шинэчлэгдэж, 30 хоног хадгалагдана.
+- \`__Host-toli-session\`: нэвтэрсэн төлөв. Ашиглах бүрд шинэчлэгдэж, 30 хоног хадгалагдана.
 - Хэлний күүки: таны сонгосон хэл.
 - Нэвтрэх түлхүүрийн күүки: нэвтрэх түлхүүр нэмэх, ашиглах үед хэдхэн минут.
 
@@ -90,7 +90,7 @@ The sign-in form is protected by Cloudflare Turnstile: to check that a person is
 
 ## Cookies
 
-- \`toli-session\`: your session. Renewed each time you use the site, it lasts 30 days.
+- \`__Host-toli-session\`: your session. Renewed each time you use the site, it lasts 30 days.
 - A language cookie: the language you chose.
 - A passkey cookie: a few minutes, while you add or use a passkey.
 
