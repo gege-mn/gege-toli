@@ -126,7 +126,7 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 | `/terms`, `/privacy`      | everyone  | terms of contribution; privacy                                                        |
 | `/signin`, `/signin/sent` | everyone  | ask for a sign-in link                                                                |
 | `/auth/verify?token=`     | everyone  | the link's target: opens a session                                                    |
-| `/account/setup`          | signed in | first visit: name (bichig required), terms                                            |
+| `/account/setup`          | signed in | first visit: name (bichig required), terms; or delete the sign-in instead             |
 | `/account`                | signed in | name, how it is shown, passkeys, sign out, delete                                     |
 | `/account?passkey=1`      | signed in | the passkey check editor actions send to, then back to `redirectTo`                   |
 | `/signout`                | signed in | POST only: ends the session (a GET only goes home)                                    |
@@ -615,7 +615,9 @@ account pages call), `hook.ts` (`loadUser`, for `hooks.server.ts`),
   the change stands). Someone who has lost every passkey is helped by an
   editor (see above).
 - Deleting an account removes the address, sessions, passkeys and pending
-  links; the number, name and contributions stay, shown by number. Someone
+  links; the number, name and contributions stay, shown by number. Anyone
+  signed in may, set up or not: someone who will not accept the terms deletes
+  the sign-in from the setup page. Someone
   with passkeys confirms one in the last 5 minutes first; the owner cannot. The same address signing
   in later is a new contributor.
 - Rate limits are fixed windows in `limits` (`limits.ts` has the numbers):
