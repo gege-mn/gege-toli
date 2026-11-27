@@ -1,0 +1,108 @@
+<script lang="ts">
+	// Tabs that are links: each part of a list has its own address, so it works without
+	// JavaScript, can be shared and comes back on reload. They look like `Tabs`: a row across, a
+	// column down the left in the bichig site. A count stands upright after a tab's words.
+	import { isVertical } from '#lib/shell/locale.ts';
+	import { formatNumber } from './format.ts';
+	import Text from './Text.svelte';
+	import { spoken, type Label } from './words.ts';
+
+	type Props = {
+		/** What the set is (read out). */
+		label: Label;
+		tabs: readonly { href: string; label: Label; count?: number; current?: boolean }[];
+		class?: string;
+	};
+
+	let { label, tabs, class: className }: Props = $props();
+
+	const vertical = isVertical();
+</script>
+
+<nav class={['tabs', vertical && 'upright', className]} aria-label={spoken(label)}>
+	{#each tabs as tab (tab.href)}
+		<a href={tab.href} aria-current={tab.current ? 'page' : undefined}>
+			<Text of={tab.label} centre />
+			{#if tab.count !== undefined}
+				<span class="count upright-number">{formatNumber(tab.count)}</span>
+			{/if}
+		</a>
+	{/each}
+</nav>
+
+<style>
+	.tabs {
+		display: flex;
+		flex: none;
+		gap: 0.25rem;
+		padding: 0.25rem;
+		border-radius: var(--radius-md);
+		background: var(--color-wash);
+		overflow-x: auto;
+		scrollbar-width: none;
+	}
+
+	a {
+		display: inline-flex;
+		flex: 1 0 auto;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		min-height: 2.5rem;
+		padding: 0.375rem 0.875rem;
+		border-radius: var(--radius-sm);
+		color: var(--color-dim);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		text-decoration: none;
+		white-space: nowrap;
+		transition:
+			background-color 0.15s,
+			color 0.15s;
+	}
+
+	a:hover {
+		color: var(--color-ink);
+	}
+
+	a[aria-current='page'] {
+		background: var(--color-paper);
+		box-shadow: inset 0 0 0 1px var(--color-hairline);
+		color: var(--color-ink);
+	}
+
+	a:focus-visible {
+		border-radius: var(--radius-sm);
+	}
+
+	.count {
+		min-width: 1.5rem;
+		padding: 0 0.375rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--color-ink) 8%, transparent);
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		text-align: center;
+	}
+
+	.upright {
+		flex-direction: column;
+		align-self: flex-start;
+		max-height: 100%;
+		overflow: hidden auto;
+	}
+
+	.upright a {
+		flex: none;
+		flex-direction: column;
+		min-width: 2.75rem;
+		padding: 0.875rem 0.5rem;
+		font-size: 1.0625rem;
+		font-weight: 400;
+	}
+
+	.upright :global(.mongol) {
+		--leading: 1.4;
+		max-height: 12rem;
+	}
+</style>

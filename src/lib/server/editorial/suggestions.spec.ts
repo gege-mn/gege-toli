@@ -249,7 +249,15 @@ describe('getSuggestion', () => {
 		});
 		expect(view.diff.find((d) => d.field === 'bichig')).toMatchObject({ change: 'same' });
 		expect(view.comments).toEqual([
-			{ id: c.id, actor: CARL, body: null, hidden: true, hiddenBy: null, createdAt: c.createdAt }
+			{
+				id: c.id,
+				actor: CARL,
+				body: null,
+				hidden: true,
+				hiddenBy: null,
+				hiddenReason: null,
+				createdAt: c.createdAt
+			}
 		]);
 		expect(view.events.map((e) => e.type)).toEqual(['suggestion.open']);
 
