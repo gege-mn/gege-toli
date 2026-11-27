@@ -12,7 +12,7 @@ import FieldChanges from './FieldChanges.svelte';
 import { mongolianDigits } from '#lib/shell/text.ts';
 import { clock, day, numeral } from './format.ts';
 import Hash from './Hash.svelte';
-import { escapeScripts, pieces, scriptHtml } from './html.ts';
+import { escapePage, escapeScripts, pieces, scriptHtml } from './html.ts';
 import PersonName from './PersonName.svelte';
 import Segments from './Segments.svelte';
 import When from './When.svelte';
@@ -64,6 +64,14 @@ describe('scriptHtml and pieces', () => {
 			`<p>a${MVS}b</p><script type="application/ld+json">{"x":"a\\u180Eb"}</script><script>c("\\u180E")</script>`
 		);
 		expect((JSON.parse(/\{.*?\}/.exec(out)![0]) as { x: string }).x).toBe(`a${MVS}b`);
+	});
+
+	it('write every invisible character of a page as a reference, outside its scripts too', () => {
+		const ZWJ = String.fromCodePoint(0x200d);
+		const page = `<title>a${ZWJ}</title><input value="${MVS}a"><p>b${ZWJ}c</p><script>c("${MVS}")</script><style>p{}</style>`;
+		expect(escapePage(page)).toBe(
+			'<title>a&#x200D;</title><input value="&#x180E;a"><p>b&#x200D;c</p><script>c("\\u180E")</script><style>p{}</style>'
+		);
 	});
 });
 
