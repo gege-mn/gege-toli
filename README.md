@@ -105,6 +105,49 @@ is listed as `{"id": 7}`.
 }
 ```
 
+### The event log
+
+Every change made on the site is an event, and `data/events/<YYYY-MM>.jsonl`
+holds them, one per line in the order they happened, a file for each month
+(UTC). Events are never changed or removed, and each carries the hash of the
+one before it, so the log is a chain anyone can check: change, drop or reorder
+one event and every hash after it stops matching.
+
+| field        |           |                                                                                    |
+| ------------ | --------- | ---------------------------------------------------------------------------------- |
+| `id`         | always    | The event's number, rising from 1.                                                 |
+| `at`         | always    | When it happened, in UTC to the millisecond (`2026-11-27T00:00:00.000Z`).          |
+| `actor`      | always    | Who did it: a number in `data/contributors.jsonl`.                                 |
+| `type`       | always    | What happened: `word.import`, `word.edit`, `suggestion.accept`, `role.change`, ... |
+| `word`       | sometimes | The entry it changed or concerns.                                                  |
+| `suggestion` | sometimes | The suggestion it belongs to.                                                      |
+| `subject`    | sometimes | The contributor it is about, for a change of role.                                 |
+| `data`       | always    | What changed, by type; for a change to an entry, the whole entry after it.         |
+| `reason`     | sometimes | The words given with it.                                                           |
+| `prev`       | always    | The `hash` of the event before; 64 zeros for the first.                            |
+| `hash`       | always    | SHA-256 (hex) of the event, below.                                                 |
+
+An event's `hash` is the SHA-256 of these values joined by newlines (`\n`),
+an absent one as an empty string, in UTF-8: `prev`, `id`, `at`, `actor`,
+`type`, `word`, `suggestion`, `subject`, `data` written back with
+`JSON.stringify` (no spaces, keys in the order they appear), `reason`.
+
+`data/head.json` names the last event and its hash, the counts, and every file
+with its size in bytes and SHA-256, so a copy can be checked against it.
+
+### Snapshots
+
+On the 1st of each month the site also keeps a snapshot, compressed with gzip
+and listed with SHA-256 sums: all entries as one JSONL file, as CSV, and as a
+SQLite database (entries, their Cyrillic spellings and misspellings,
+contributors and the event log, with indexes). The CSV has a header row and the
+columns `id`, `lang`, `bichig`, `roman`, `cyrillic`, `kind`, `pos`, `status`,
+`misspellings`, `unstableN`, `review_by`, `review_date`, `review_basis` and
+`replacedBy`; several Cyrillic spellings or misspellings (in bichig) are joined
+with `; `. Unlike the JSONL files, the CSV and SQLite keep the invisible
+characters as real characters, not escapes, so text can be matched against them
+directly.
+
 ### Invisible characters
 
 Mongol bichig uses invisible characters: the free variation selectors FVS1–4
@@ -114,7 +157,8 @@ Mongol bichig uses invisible characters: the free variation selectors FVS1–4
 characters. Never strip or normalize them: they are part of the spelling.
 
 `pnpm run check:data` checks every line: its form, its spelling, its place and
-order, and that every reference resolves. CI runs it on every change.
+order, and that every reference resolves; and every event's place in the chain
+and its hash. CI runs it on every change.
 
 ## Contributing
 

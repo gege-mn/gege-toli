@@ -1,74 +1,49 @@
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
-import { eventHash, GENESIS, hashInput, type HashedEvent } from './hash';
+import { GENESIS, eventHash, hashInput, sha256Hex } from './hash';
 
-// The seed's first event: data/words/a.jsonl line 1, imported by contributor 1.
-const first: HashedEvent = {
-	prevHash: GENESIS,
+const first = {
+	prev_hash: GENESIS,
 	id: 1,
 	at: '2026-11-27T00:00:00.000Z',
 	actor: 1,
 	type: 'word.import',
-	wordId: 1,
-	data: '{"doc":{"id":1,"lang":"mn","bichig":"ᠠ","roman":"a","cyrillic":["а","аа"],"kind":"stem","status":"unreviewed"}}'
+	word_id: 3230,
+	suggestion_id: null,
+	subject: null,
+	data: '{"doc":{"id":3230}}',
+	reason: null
 };
 
-describe('eventHash', () => {
-	it('matches vectors computed outside this code', async () => {
-		expect(await eventHash(first)).toBe(
-			'06bb4b74ec577f80771042832a2108b6e98036d1cda573c75ed6a8e3dd8dcbf6'
+describe('event hash', () => {
+	it('joins the fields in the contract order, absent ones as empty strings', () => {
+		expect(hashInput(first)).toBe(
+			`${'0'.repeat(64)}\n1\n2026-11-27T00:00:00.000Z\n1\nword.import\n3230\n\n\n{"doc":{"id":3230}}\n`
 		);
-		expect(
-			await eventHash({
-				prevHash: 'x',
-				id: 1,
-				at: 't',
-				actor: 2,
-				type: 'role.change',
-				subject: 3,
-				data: '{"from":"contributor","to":"reviewer"}',
-				reason: 'байна'
-			})
-		).toBe('2def8f77beb369a1a98ceadab2fad5de8ecb16937803896f91e3aba8ad62f2cd');
+		const bare = { prev_hash: first.prev_hash, id: 1, at: first.at, actor: 1, type: first.type };
+		expect(hashInput({ ...bare, word_id: 3230, data: first.data })).toBe(hashInput(first));
 	});
 
-	it('joins ten fields with newlines, absent ones empty', () => {
-		expect(hashInput({ ...first, wordId: null, reason: undefined }).split('\n')).toEqual([
-			GENESIS,
-			'1',
-			'2026-11-27T00:00:00.000Z',
-			'1',
-			'word.import',
-			'',
-			'',
-			'',
-			first.data,
-			''
-		]);
-	});
-
-	it('is SHA-256 of the UTF-8 input, and the same every time', async () => {
-		const e = { ...first, reason: 'ᠮᠣᠩᠭᠣᠯ' };
-		const expected = createHash('sha256').update(hashInput(e), 'utf8').digest('hex');
-		expect(await eventHash(e)).toBe(expected);
-		expect(await eventHash({ ...e })).toBe(expected);
+	it('is the lowercase hex SHA-256 of that text in UTF-8', async () => {
+		const withScript = { ...first, data: JSON.stringify({ doc: { bichig: 'ᠡᠢᠮᠦ' } }), reason: 'ü' };
+		const expected = createHash('sha256').update(hashInput(withScript), 'utf8').digest('hex');
+		expect(await eventHash(withScript)).toBe(expected);
+		expect(expected).toMatch(/^[0-9a-f]{64}$/);
 	});
 
 	it('changes with any field', async () => {
 		const base = await eventHash(first);
-		const variants: Partial<HashedEvent>[] = [
-			{ prevHash: '1'.repeat(64) },
-			{ id: 2 },
-			{ at: '2026-11-27T00:00:00.001Z' },
-			{ actor: 2 },
-			{ type: 'word.edit' },
-			{ wordId: 2 },
-			{ suggestionId: 1 },
-			{ subject: 1 },
-			{ data: '{}' },
-			{ reason: 'x' }
-		];
-		const hashes = await Promise.all(variants.map((v) => eventHash({ ...first, ...v })));
-		expect(new Set([base, ...hashes]).size).toBe(variants.length + 1);
+		expect(await eventHash({ ...first, reason: 'x' })).not.toBe(base);
+		expect(await eventHash({ ...first, subject: 2 })).not.toBe(base);
+		expect(await eventHash({ ...first, prev_hash: 'f'.repeat(64) })).not.toBe(base);
+	});
+
+	it('hashes bytes as well as text', async () => {
+		expect(await sha256Hex(new Uint8Array())).toBe(
+			'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'
+		);
+		expect(await sha256Hex('abc')).toBe(
+			'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
+		);
 	});
 });

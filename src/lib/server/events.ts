@@ -59,6 +59,7 @@ export interface EventRow extends Record<string, unknown> {
 export interface Head {
 	id: number;
 	hash: string;
+	at?: string;
 }
 
 export const COLUMNS = [
@@ -97,9 +98,11 @@ export async function chain(head: Head, drafts: readonly EventDraft[], at: strin
 	const rows: EventRow[] = [];
 	let prev = head;
 	for (const d of drafts) {
+		const wanted = d.at ?? at;
+		// Times never go back, so each month's export file continues the one before.
 		const row: EventRow = {
 			id: prev.id + 1,
-			at: d.at ?? at,
+			at: prev.at && prev.at > wanted ? prev.at : wanted,
 			actor: d.actor,
 			type: d.type,
 			word_id: d.wordId ?? null,
@@ -110,26 +113,15 @@ export async function chain(head: Head, drafts: readonly EventDraft[], at: strin
 			prev_hash: prev.hash,
 			hash: ''
 		};
-		row.hash = await eventHash({
-			prevHash: row.prev_hash,
-			id: row.id,
-			at: row.at,
-			actor: row.actor,
-			type: row.type,
-			wordId: row.word_id,
-			suggestionId: row.suggestion_id,
-			subject: row.subject,
-			data: row.data,
-			reason: row.reason
-		});
+		row.hash = await eventHash(row);
 		rows.push(row);
-		prev = { id: row.id, hash: row.hash };
+		prev = { id: row.id, hash: row.hash, at: row.at };
 	}
 	return rows;
 }
 
 export async function head(db: D1Database): Promise<Head> {
-	const row = await first<Head>(db, 'SELECT id, hash FROM events ORDER BY id DESC LIMIT 1');
+	const row = await first<Head>(db, 'SELECT id, hash, at FROM events ORDER BY id DESC LIMIT 1');
 	return row ?? { id: 0, hash: GENESIS };
 }
 
@@ -277,18 +269,7 @@ export async function verifyChain(
 		for (const r of rows) {
 			if (r.id !== prev.id + 1 || prev.hash === '') return { ok: false, id: r.id, problem: 'gap' };
 			if (r.prev_hash !== prev.hash) return { ok: false, id: r.id, problem: 'prev_hash' };
-			const hash = await eventHash({
-				prevHash: r.prev_hash,
-				id: r.id,
-				at: r.at,
-				actor: r.actor,
-				type: r.type,
-				wordId: r.word_id,
-				suggestionId: r.suggestion_id,
-				subject: r.subject,
-				data: r.data,
-				reason: r.reason
-			});
+			const hash = await eventHash(r);
 			if (hash !== r.hash) return { ok: false, id: r.id, problem: 'hash' };
 			prev = { id: r.id, hash: r.hash };
 			checked++;

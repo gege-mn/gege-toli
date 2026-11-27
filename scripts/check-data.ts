@@ -1,14 +1,43 @@
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkContributors } from '../src/lib/contributors.ts';
+import { checkEventFiles } from '../src/lib/events/check.ts';
+import { checkHead } from '../src/lib/server/export/head.ts';
 import { checkWordFiles, hasRawInvisible } from '../src/lib/words.ts';
 
 const root = join(import.meta.dirname, '..');
-const dir = join(root, 'data/words');
-const files = new Map(readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), 'utf8')]));
-const contributors = checkContributors(readFileSync(join(root, 'data/contributors.jsonl'), 'utf8'));
+const data = join(root, 'data');
+const read = (dir: string) =>
+	new Map(readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), 'utf8')] as const));
+
+const files = read(join(data, 'words'));
+const contributorsText = readFileSync(join(data, 'contributors.jsonl'), 'utf8');
+const contributors = checkContributors(contributorsText);
 const problems = [...contributors.problems, ...checkWordFiles(files, contributors.ids)];
+const wordIds = new Set<number>();
+for (const text of files.values()) {
+	for (const m of text.matchAll(/^\{"id":(\d+),/gm)) wordIds.add(Number(m[1]));
+}
+
+let events: Awaited<ReturnType<typeof checkEventFiles>> | null = null;
+const eventFiles = existsSync(join(data, 'events')) ? read(join(data, 'events')) : null;
+if (eventFiles) {
+	events = await checkEventFiles(eventFiles, { contributors: contributors.ids, words: wordIds });
+	problems.push(...events.problems);
+}
+if (existsSync(join(data, 'head.json'))) {
+	const exported = new Map<string, string>([['contributors.jsonl', contributorsText]]);
+	for (const [f, text] of files) exported.set(`words/${f}`, text);
+	for (const [f, text] of eventFiles ?? []) exported.set(`events/${f}`, text);
+	const counts = {
+		words: wordIds.size,
+		contributors: contributors.ids.size,
+		events: events?.count ?? 0
+	};
+	const head = readFileSync(join(data, 'head.json'), 'utf8');
+	problems.push(...(await checkHead(head, exported, counts, events?.last ?? null)));
+}
 
 const tracked = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: root })
 	.toString()
@@ -26,4 +55,5 @@ if (problems.length > 0) {
 	process.exit(1);
 }
 const count = [...files.values()].reduce((n, t) => n + t.split('\n').length - 1, 0);
-console.log(`ok: ${count} words in ${files.size} files`);
+const tail = events ? `, ${events.count} events in ${eventFiles?.size ?? 0} files` : '';
+console.log(`ok: ${count} words in ${files.size} files${tail}`);

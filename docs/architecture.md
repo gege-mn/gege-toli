@@ -67,14 +67,14 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 
 ### Not localized
 
-| path                          | what                                                      |
-| ----------------------------- | --------------------------------------------------------- |
-| `/data/words/[shard].jsonl`   | last night's export, from R2                              |
-| `/data/contributors.jsonl`    | last night's contributors                                 |
-| `/data/events/[month].jsonl`  | last night's event log, one file per month                |
-| `/data/head.json`             | `{ event, hash, at, words, contributors }` of that export |
-| `/dl/[...path]`               | monthly snapshots from R2, `manifest.json` lists them     |
-| `/sitemap.xml`, `/robots.txt` |                                                           |
+| path                          | what                                                  |
+| ----------------------------- | ----------------------------------------------------- |
+| `/data/words/[shard].jsonl`   | last night's export, from R2                          |
+| `/data/contributors.jsonl`    | last night's contributors                             |
+| `/data/events/[month].jsonl`  | last night's event log, one file per month            |
+| `/data/head.json`             | what that export holds, below                         |
+| `/dl/[...path]`               | monthly snapshots from R2, `manifest.json` lists them |
+| `/sitemap.xml`, `/robots.txt` |                                                       |
 
 ## Data
 
@@ -246,9 +246,13 @@ log is a hash chain: each event's `hash` is the SHA-256 (hex) of
 prev_hash \n id \n at \n actor \n type \n word_id \n suggestion_id \n subject \n data \n reason
 ```
 
-with absent values as empty strings, numbers in decimal, `data` exactly as
-stored (the `JSON.stringify` of the value, no spaces), and the whole hashed as
-UTF-8 (`src/lib/events/hash.ts`). The first event's `prev_hash` is 64 zeros.
+with absent values as empty strings, numbers in decimal, and the whole hashed
+as UTF-8 (`src/lib/events/hash.ts`). `data` is the column's text, which is
+always `JSON.stringify` of the object (no spaces, invisible characters raw, not
+escaped), so the hash can be checked from the parsed object in an export file.
+The first event's `prev_hash` is 64 zeros. An append takes the later of now and
+the previous event's `at`, so times never go back and each month's file of the
+export continues the one before.
 Appending reads the last hash and inserts with it in one `batch`; because
 `prev_hash` is unique, a concurrent append fails and is retried, so the chain
 never forks. `src/lib/server/events.ts` is the only code that writes events.
@@ -289,6 +293,16 @@ once, on an empty migrated database, with `node scripts/seed.ts --remote`.
 
 Votes and comments are public but are opinions, not changes; they are not in
 the chain.
+
+In the export and the repository, `data/events/<YYYY-MM>.jsonl` holds the events
+of one UTC month, one per line, in id order, under public names and in this
+field order: `id`, `at`, `actor`, `type`, `word` (`word_id`), `suggestion`
+(`suggestion_id`), `subject`, `data` (the parsed object), `reason`, `prev`
+(`prev_hash`), `hash`. Absent values are left out; invisible characters are
+`\uXXXX` escapes, as in the word files. `src/lib/events/check.ts` checks the
+files: canonical form, each event in its month's file, ids rising, every `prev`
+the hash before it across files, every hash recomputed, `actor`, `subject` and
+`word` resolving.
 
 ## Roles
 
@@ -358,17 +372,57 @@ the rest.
 
 ## Export and snapshots
 
+The builders in `src/lib/server/export/` take plain rows and arrays and return
+text or bytes; the cron handler reads D1, calls them, and writes R2.
+
 - Nightly, 03:00 UTC: the cron handler writes `export/` in R2 from D1 with
   paged queries (`wrangler d1 export` refuses databases with FTS5 tables):
-  `words/<shard>.jsonl`, `contributors.jsonl`, `events/<YYYY-MM>.jsonl`,
-  `head.json`. Each file is in the repository's canonical form, so the
+  `words/<shard>.jsonl` (`shards.ts`), `contributors.jsonl`
+  (`contributors.ts`), `events/<YYYY-MM>.jsonl` (`events.ts`), `head.json`
+  (`head.ts`). Each file is in the repository's canonical form, so the
   repository's `check:data` passes on it.
 - Contributors: `{ "id", "name" }` for those shown by name, `{ "id" }` for
-  those shown by number; never an email.
-- Monthly, on the 1st: `snapshots/<YYYY-MM>/gege-toli-<YYYY-MM-DD>.jsonl.gz`,
-  `.csv.gz`, `.sqlite.gz`, `SHA256SUMS`, and `snapshots/manifest.json`.
-- `.github/workflows/sync.yml` runs at 03:30 UTC: if `/data/head.json` moved,
-  it downloads the export into `data/`, runs `check:data`, and commits.
+  those shown by number or without a name yet; never an email. Only `id`,
+  `name` and `display` of a user row are read. A number with no row is listed
+  as `{ "id" }`, so numbers still run from 1.
+- `head.json`, tab-indented, fields in this order: `event` and `hash` of the
+  last event (0 and 64 zeros before the first), `at` (its time, or null),
+  `exported` (when the export was written), the counts `words`, `contributors`
+  and `events`, and `files`: every other file of the export as
+  `{ name, bytes, sha256 }`, `name` being its path under `data/`, sorted.
+  `check:data` checks a `data/head.json` against the files beside it.
+- Monthly, on the 1st: `snapshots/<YYYY-MM>/gege-toli-<YYYY-MM-DD>.jsonl.gz`
+  (every entry, one per line, in bichig then id order), `.csv.gz`,
+  `.sqlite.gz`, `SHA256SUMS` (`sums.ts`: `<hex>  <name>` lines, as
+  `sha256sum -c` reads them), and `snapshots/manifest.json` (`manifest.ts`:
+  `{ snapshots: [{ month, date, files: [{ name, bytes, sha256 }] }] }`, newest
+  first, one entry per month). Gzip is `CompressionStream` (`gzip.ts`).
+- CSV (`csv.ts`): RFC 4180 (CRLF, fields quoted only when they hold `"`, `,`,
+  CR or LF), UTF-8 without a BOM, a header row, then one entry per row in
+  bichig then id order. Columns: `id`, `lang`, `bichig`, `roman`, `cyrillic`
+  (joined with `"; "`), `kind`, `pos`, `status`, `misspellings` (their bichig,
+  joined with `"; "`), `unstableN` (`true` or empty), `review_by`,
+  `review_date`, `review_basis`, `replacedBy`. Invisible characters are real
+  characters, not escapes: the file is a download for matching text, never
+  committed.
+- SQLite (`sqlite.ts`, sql.js): tables `meta (key, value)`, `words` (one row an
+  entry, `unstable_n` 0 or 1, `review_by`, `review_date`, `review_basis`,
+  `replaced_by`), `cyrillic (word_id, position, spelling)`, `misspellings
+(word_id, bichig, roman)`, `contributors (id, name JSON, bichig, cyrillic,
+latin full names)`, and `events` with the D1 columns; indexes on bichig,
+  roman, status, Cyrillic spelling, misspelling, and events by word, actor and
+  type. `PRAGMA user_version` is 1. The monthly job imports it with
+  `await import()` only, and hands it sql.js's `dist/sql-wasm-browser.wasm` as a
+  compiled `WebAssembly.Module` from a `.wasm` import, since a Worker cannot
+  compile WebAssembly from bytes. sql.js costs about 57 KB of JavaScript and
+  688 KB of WebAssembly (about 356 KB gzipped) of the Worker's size.
+- `.github/workflows/sync.yml` runs at 03:30 UTC and by hand: it fetches
+  `/data/head.json` from `vars.TOLI_ORIGIN` (default `https://toli.gege.mn`),
+  stops quietly if the site gives no head, and if its event or hash differs
+  from `data/head.json` it downloads every listed file, checks each size and
+  SHA-256, replaces `data/words/`, `data/events/`, `data/contributors.jsonl` and
+  `data/head.json`, runs `check:data`, and commits
+  `Sync from <host>: event N` as `github-actions[bot]`.
 
 ## Code layout
 
@@ -381,6 +435,7 @@ the rest.
 | `src/lib/server/auth/`                | tokens, sessions, passkeys, mail, Turnstile, rate limits      |
 | `src/lib/server/policy.ts`            | roles, what each may do, promotion thresholds                 |
 | `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback      |
+| `src/lib/events/`                     | the event hash, the public event format and its file checker  |
 | `src/lib/server/export/`              | the nightly export and monthly snapshots                      |
 | `src/lib/search/`                     | folding (shared with the browser) and `server.ts` queries     |
 | `src/lib/shell/`                      | locales, the two shells, the top bar, language menu and offer |
