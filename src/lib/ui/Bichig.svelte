@@ -3,8 +3,10 @@
 	// mode. With a twin (its Cyrillic), screen readers are given the twin and
 	// not the script, which few of them voice. A hyphen is drawn as the face's
 	// own (U+1806, on the spine of the word), while what a visitor copies is
-	// the spelling as stored.
+	// the spelling as stored. Invisible characters go into the page as
+	// character references, so no page source holds one as itself.
 	import type { ClassValue } from 'svelte/elements';
+	import { scriptHtml } from './html.ts';
 
 	type Props = {
 		text: string;
@@ -25,9 +27,10 @@
 		display: 'clamp(2.5rem, min(7vw, 9vh), 5rem)'
 	};
 
-	const parts = $derived(text.split('-'));
+	const parts = $derived(text.split('-').map(scriptHtml));
 </script>
 
+<!-- eslint-disable svelte/no-at-html-tags -- each part is escaped by scriptHtml -->
 <span
 	class={['mongol', 'bichig', className]}
 	style:font-size={SIZES[size] ?? size}
@@ -36,7 +39,7 @@
 >
 	{#each parts as part, i (i)}{#if i > 0}<span class="hyphen">
 				<span class="stored">-</span>
-			</span>{/if}{part}{/each}
+			</span>{/if}{@html part}{/each}
 </span>{#if twin}<span class="vh" lang="mn-Cyrl">{twin}</span>{/if}
 
 <style>
