@@ -50,7 +50,7 @@
 	const nameErrors = $derived((nameForm && 'errors' in nameForm && nameForm.errors) || []);
 	const hasPasskeys = $derived(data.passkeys.length > 0);
 	// Adding or removing a passkey on an account that has one needs one confirmed first.
-	const mayChange = $derived(!hasPasskeys || data.passkeyFresh);
+	const mayChange = $derived(!hasPasskeys || data.passkeyRecent);
 	const passkeyProblem = $derived(
 		form?.form === 'passkeys' && 'code' in form
 			? form.code === 'passkey-needed'
@@ -192,7 +192,7 @@
 									size="sm"
 									variant="danger"
 									label={m.account_passkeyRemove}
-									disabled={!data.passkeyFresh}
+									disabled={!data.passkeyRecent}
 								/>
 							</form>
 						</details>
@@ -246,7 +246,7 @@
 				{#if deleteProblem && !(form?.form === 'delete' && 'code' in form && form.code === 'unsure')}
 					<Notice tone="error" text={deleteProblem} />
 				{/if}
-				{#if hasPasskeys && !data.passkeyFresh}
+				{#if hasPasskeys && !data.passkeyRecent}
 					<p class="dim"><Text of={m.account_deletePasskeyFirst} /></p>
 				{/if}
 				<Button
@@ -254,7 +254,7 @@
 					variant="danger"
 					label={m.account_delete}
 					busy={busy === 'delete'}
-					disabled={hasPasskeys && !data.passkeyFresh}
+					disabled={hasPasskeys && !data.passkeyRecent}
 				/>
 			</form>
 		{/if}

@@ -1,6 +1,15 @@
 import type { FetchLike } from '@gege-mn/ray';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { mailLocale, sendSignInLink, signInMail } from './mail.ts';
+import { RayError } from '@gege-mn/ray';
+import {
+	mailFailure,
+	mailLocale,
+	MailNotSetUp,
+	noticeMail,
+	sendNotice,
+	sendSignInLink,
+	signInMail
+} from './mail.ts';
 
 const LINK = 'https://toli.gege.mn/auth/verify?token=abc_DEF-123';
 const HASH = 'a'.repeat(64);
@@ -106,5 +115,60 @@ describe('sendSignInLink', () => {
 				fetchFn
 			)
 		).rejects.toMatchObject({ status: 400, code: 'validation_error' });
+	});
+});
+
+describe('the passkey notice', () => {
+	it('says what was done, in the mail language, and what to do if it was not them', () => {
+		const added = noticeMail('passkey-added', 'mn-MN', PROD.ORIGIN);
+		expect(added.subject).toBe('Гэгэ толь: нэвтрэх түлхүүр нэмлээ');
+		expect(added.bodyText).toContain('Бүх төхөөрөмжөөс гарах');
+		expect(added.bodyHtml).toContain('<html lang="mn-MN">');
+		expect(added.bodyHtml).not.toContain('<a ');
+		const removed = noticeMail('passkey-removed', 'en', PROD.ORIGIN);
+		expect(removed.subject).toBe('A passkey was removed from your Gege Toli account');
+		expect(removed.bodyText).toContain('Sign out everywhere');
+		expect(removed.bodyText).toContain('toli.gege.mn');
+		for (const mail of [added, removed]) expect(JSON.stringify(mail)).not.toMatch(/[{}]{2}/);
+	});
+
+	it('is printed in development and sent through Ray deployed, once per key', async () => {
+		vi.spyOn(console, 'log').mockImplementation(() => {});
+		const fetchFn = ray();
+		const input = {
+			email: 'a@example.com',
+			notice: 'passkey-added' as const,
+			locale: 'en',
+			key: 'k1'
+		};
+		expect(await sendNotice({ ...PROD, ORIGIN: 'http://localhost:5173' }, input, fetchFn)).toEqual({
+			via: 'console'
+		});
+		expect(fetchFn).not.toHaveBeenCalled();
+		expect(await sendNotice(PROD, input, fetchFn)).toEqual({ via: 'ray', sendId: 'send-1' });
+		const [, init] = fetchFn.mock.calls[0];
+		expect(new Headers(init.headers).get('idempotency-key')).toBe('toli-notice-k1');
+		expect(JSON.parse(init.body as string)).toMatchObject({
+			content: noticeMail('passkey-added', 'en', PROD.ORIGIN),
+			recipient: { email: 'a@example.com' }
+		});
+		await expect(sendNotice({ ...PROD, RAY_API_KEY: undefined }, input, fetchFn)).rejects.toThrow(
+			MailNotSetUp
+		);
+	});
+});
+
+describe('mailFailure', () => {
+	it('gives Ray’s status and code, and nothing of a message', () => {
+		const e = new RayError({
+			status: 400,
+			code: 'validation_error',
+			message: 'a@example.com is not deliverable',
+			requestId: 'req-1'
+		});
+		expect(mailFailure(e)).toBe('ray 400 validation_error (request req-1)');
+		expect(mailFailure(new MailNotSetUp())).toContain('RAY_API_KEY');
+		expect(mailFailure(new TypeError('fetch to a@example.com failed'))).toBe('TypeError');
+		expect(mailFailure('a@example.com')).toBe('unknown');
 	});
 });

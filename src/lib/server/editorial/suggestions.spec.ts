@@ -15,11 +15,13 @@ import {
 } from './suggestions.ts';
 import {
 	as,
+	at,
 	CARA,
 	CARL,
 	chainOk,
 	count,
 	ED,
+	exhaust,
 	fails,
 	NEW,
 	OWNER,
@@ -111,7 +113,59 @@ describe('openSuggestion', () => {
 		const long = await fails(
 			openSuggestion(db, as(CARA), { proposal: proposal('aγula'), evidence: 'x'.repeat(2001) })
 		);
-		expect(long).toEqual({ code: 'invalid', problems: ['evidence is over 2000 characters'] });
+		expect(long).toEqual({ code: 'too-large', problems: ['evidence is over 2000 characters'] });
+	});
+
+	it('refuses a proposal over the size limits as too large, before anything is written', async () => {
+		const many = <T>(n: number, f: (i: number) => T) => Array.from({ length: n }, (_, i) => f(i));
+		const cases: [Record<string, unknown>, string][] = [
+			[{ bichig: toScript('a'.repeat(65)) }, 'bichig is over 64 characters'],
+			[{ roman: 'a'.repeat(129) }, 'roman is over 128 characters'],
+			[{ cyrillic: ['у'.repeat(65)] }, 'cyrillic 1 is over 64 characters'],
+			[{ cyrillic: many(17, (i) => 'уул' + 'а'.repeat(i)) }, 'over 16 Cyrillic forms'],
+			[
+				{ misspellings: many(33, (i) => ({ roman: 'a' + 'q'.repeat(i), bichig: 'x' })) },
+				'over 32 misspellings'
+			],
+			[
+				{ misspellings: [{ roman: 'aqula', bichig: toScript('a'.repeat(65)) }] },
+				'misspelling 1 bichig is over 64 characters'
+			],
+			[{ pos: 'n'.repeat(33) }, 'pos is over 32 characters']
+		];
+		for (const [over, problem] of cases) {
+			const out = await fails(
+				openSuggestion(db, as(CARA), { proposal: { ...proposal('aγula'), ...over } })
+			);
+			expect(out, problem).toEqual({ code: 'too-large', problems: [problem] });
+		}
+		const comment = await fails(
+			openSuggestion(db, as(CARA), { proposal: proposal('aγula'), comment: 'x'.repeat(2001) })
+		);
+		expect(comment.code).toBe('too-large');
+		expect(await count(db, 'suggestions')).toBe(0);
+		expect(await count(db, 'limits')).toBe(0);
+	});
+
+	it('limits how many suggestions a person opens in an hour', async () => {
+		const now = '2026-12-01T10:20:00.000Z';
+		await exhaust(db, 'suggest', CARA, now, 30);
+		const out = await fails(openSuggestion(db, as(CARA), { proposal: proposal('aγula') }, at(now)));
+		expect(out).toEqual({ code: 'limited', problems: ['too many (suggest) for now'] });
+		expect(await count(db, 'suggestions')).toBe(0);
+		expect(
+			(await openSuggestion(db, as(CARL), { proposal: proposal('aγula') }, at(now))).actor
+		).toBe(CARL);
+		expect(
+			(
+				await openSuggestion(
+					db,
+					as(CARA),
+					{ proposal: proposal('aγula') },
+					at('2026-12-01T11:00:00.000Z')
+				)
+			).actor
+		).toBe(CARA);
 	});
 
 	it('refuses what the rules across entries would refuse', async () => {

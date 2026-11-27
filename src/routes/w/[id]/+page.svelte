@@ -6,7 +6,7 @@
 	import { BASIS_TERMS, STATUS_TERMS } from '#lib/content/glossary.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, isBichig, isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
-	import { DATA_LICENCE, ORIGIN } from '#lib/shell/site.ts';
+	import { DATA_LICENCE, siteOrigin } from '#lib/shell/site.ts';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
@@ -23,6 +23,8 @@
 	import When from '#lib/ui/When.svelte';
 	import { spoken } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
+
+	const ORIGIN = $derived(siteOrigin());
 
 	let { data }: PageProps = $props();
 

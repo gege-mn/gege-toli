@@ -2,17 +2,18 @@ import type { Cookies } from '@sveltejs/kit';
 import { fullName } from '../../contributors.ts';
 import type { SessionUser } from '../../session.ts';
 import {
-	CHALLENGE_COOKIE,
-	SESSION_COOKIE,
+	challengeId,
 	clearChallengeCookie,
 	clearSessionCookie,
+	sessionToken,
 	setChallengeCookie,
 	setSessionCookie
 } from './cookies.ts';
 import { isToken, sha256Hex } from './crypto.ts';
 import { normalizeEmail } from './email.ts';
 import { dropEndedIpRows, limitSignInEmail, limitSignInIp } from './limits.ts';
-import { sendSignInLink, type MailEnv } from './mail.ts';
+import { isPasskeyRecent } from '../policy.ts';
+import { mailFailure, sendNotice, sendSignInLink, type MailEnv, type Notice } from './mail.ts';
 import { safeNext } from './next.ts';
 import { readName, type NameResult } from './names.ts';
 import {
@@ -58,6 +59,8 @@ export interface Deps {
 	fetch?: typeof fetch;
 	/** What sends the link; `sendSignInLink` (Ray, or the terminal locally). */
 	send?: typeof sendSignInLink;
+	/** What sends a passkey notice; `sendNotice`. */
+	notify?: typeof sendNotice;
 }
 
 type Fail<C extends string> = { ok: false; code: C };
@@ -93,7 +96,8 @@ export type SignInRequest =
  * Sends a sign-in link. The answer is the same whether or not the address has
  * an account (a first sign-in makes one), and a blocked person is silently sent
  * nothing. The IP is counted before Turnstile is asked, the address after it,
- * so nobody can use up another person's sign-ins without solving it.
+ * so nobody can use up another person's sign-ins without solving it, and then
+ * only from their own network (`limitSignInEmail`).
  */
 export async function requestSignIn(
 	db: D1Database,
@@ -119,7 +123,7 @@ export async function requestSignIn(
 	if (!(await verifyTurnstile(env, input.turnstileToken, input.ip, deps.fetch))) {
 		return { ok: false, code: 'turnstile' };
 	}
-	const byEmail = await limitSignInEmail(db, email, now);
+	const byEmail = await limitSignInEmail(db, email, input.ip, now);
 	if (!byEmail.ok) return { ok: false, code: 'limited', retryAfter: byEmail.retryAfter };
 
 	const user = await findUserByEmail(db, email);
@@ -134,7 +138,7 @@ export async function requestSignIn(
 			locale: input.locale
 		});
 	} catch (e) {
-		console.error('sign-in mail failed', e instanceof Error ? e.message : e);
+		console.error('sign-in mail failed:', mailFailure(e));
 		return { ok: false, code: 'unavailable' };
 	}
 	return { ok: true, email };
@@ -166,7 +170,7 @@ export async function verifySignIn(
 	if (user.blocked_at) return { ok: false, code: 'blocked' };
 
 	// A session already in this browser, perhaps someone else's, never carries over.
-	const previous = await sessionIdOf(cookies);
+	const previous = await sessionIdOf(cookies, env.ORIGIN);
 	if (previous) await deleteSession(db, previous);
 	const session = await createSession(db, user.id, now);
 	setSessionCookie(cookies, session.token, env.ORIGIN);
@@ -179,13 +183,13 @@ export async function verifySignIn(
 }
 
 /** The session id (the SHA-256 of the cookie's token) this browser holds, if it holds one. */
-export async function sessionIdOf(cookies: Cookies): Promise<string | null> {
-	const token = cookies.get(SESSION_COOKIE);
+export async function sessionIdOf(cookies: Cookies, origin: string): Promise<string | null> {
+	const token = sessionToken(cookies, origin);
 	return isToken(token) ? sha256Hex(token) : null;
 }
 
 export async function signOut(db: D1Database, env: AuthEnv, cookies: Cookies) {
-	const id = await sessionIdOf(cookies);
+	const id = await sessionIdOf(cookies, env.ORIGIN);
 	if (id) await deleteSession(db, id);
 	clearSessionCookie(cookies, env.ORIGIN);
 }
@@ -231,16 +235,20 @@ export type DeleteResult = { ok: true } | Fail<'owner' | 'passkey-needed'>;
  * and pending links go; the number, the name and every contribution stay
  * (the licence cannot be withdrawn), shown by number from now on. Signing in
  * with the same address later makes a new contributor. Someone with passkeys
- * confirms one first, so a stolen session cannot do this. The owner cannot.
+ * confirms one just before, so a stolen session cannot do this. The owner cannot.
  */
 export async function deleteAccount(
 	db: D1Database,
 	env: AuthEnv,
 	cookies: Cookies,
-	user: SessionUser
+	user: SessionUser,
+	now = new Date()
 ): Promise<DeleteResult> {
 	if (user.role === 'owner') return { ok: false, code: 'owner' };
-	if (!user.passkeyFresh && (await countPasskeys(db, user.id)) > 0) {
+	if (
+		(await countPasskeys(db, user.id)) > 0 &&
+		!(await passkeyRecent(db, env, cookies, user, now))
+	) {
 		return { ok: false, code: 'passkey-needed' };
 	}
 	await db.batch([
@@ -275,7 +283,7 @@ async function takeChallenge(
 	purpose: ChallengePurpose,
 	now: Date
 ) {
-	const id = cookies.get(CHALLENGE_COOKIE);
+	const id = challengeId(cookies, env.ORIGIN);
 	clearChallengeCookie(cookies, env.ORIGIN);
 	return isToken(id) ? consumeChallenge(db, { id, userId, purpose }, now) : null;
 }
@@ -283,13 +291,78 @@ async function takeChallenge(
 const isResponse = (value: unknown): value is { id: string } =>
 	typeof value === 'object' && value !== null && typeof (value as { id?: unknown }).id === 'string';
 
+/** The session this browser holds, if it is the person's. */
+async function ownSession(
+	db: D1Database,
+	env: AuthEnv,
+	cookies: Cookies,
+	user: SessionUser,
+	now: Date
+) {
+	const token = sessionToken(cookies, env.ORIGIN);
+	const session = isToken(token) ? await findSession(db, token, now) : null;
+	return session && session.user_id === user.id ? session : null;
+}
+
+/**
+ * Whether this session confirmed a passkey in the last few minutes
+ * (`PASSKEY_CHANGE_MINUTES`), which adding or removing a passkey and deleting
+ * the account need; the twelve hours editor actions allow are too long for a
+ * session that may have been taken meanwhile.
+ */
+export async function passkeyRecent(
+	db: D1Database,
+	env: AuthEnv,
+	cookies: Cookies,
+	user: SessionUser,
+	now = new Date()
+): Promise<boolean> {
+	const session = await ownSession(db, env, cookies, user, now);
+	return session !== null && isPasskeyRecent(session.passkey_at, now);
+}
+
 /**
  * Adding a passkey to an account that has one needs one of them confirmed in
- * this session, so a stolen session cannot add its own and pass for an
- * editor. The first passkey rests on the email sign-in alone.
+ * this session just now, so a stolen session cannot add its own and pass for
+ * an editor. The first passkey rests on the email sign-in alone.
  */
-async function mayChangePasskeys(db: D1Database, user: SessionUser) {
-	return user.passkeyFresh || (await countPasskeys(db, user.id)) === 0;
+async function mayChangePasskeys(
+	db: D1Database,
+	env: AuthEnv,
+	cookies: Cookies,
+	user: SessionUser,
+	now: Date
+) {
+	return (
+		(await countPasskeys(db, user.id)) === 0 || (await passkeyRecent(db, env, cookies, user, now))
+	);
+}
+
+/** Mails the person that a passkey was added or removed. A failed notice is logged, not fatal. */
+async function notify(
+	db: D1Database,
+	env: AuthEnv,
+	user: SessionUser,
+	notice: Notice,
+	passkeyId: string,
+	input: { locale?: string; now: Date },
+	deps: Deps
+) {
+	const row = await db
+		.prepare('SELECT email FROM users WHERE id = ?')
+		.bind(user.id)
+		.first<{ email: string | null }>();
+	if (!row?.email) return;
+	try {
+		await (deps.notify ?? sendNotice)(env, {
+			email: row.email,
+			notice,
+			locale: input.locale ?? 'mn-MN',
+			key: `${notice}-${(await sha256Hex(`${user.id}:${passkeyId}`)).slice(0, 32)}`
+		});
+	} catch (e) {
+		console.error('passkey notice failed:', mailFailure(e));
+	}
 }
 
 export type Begin<T> = { ok: true; options: T } | Fail<'passkey-needed' | 'none'>;
@@ -301,7 +374,9 @@ export async function beginPasskeyRegistration(
 	user: SessionUser,
 	now = new Date()
 ): Promise<Begin<Awaited<ReturnType<typeof registrationOptions>>>> {
-	if (!(await mayChangePasskeys(db, user))) return { ok: false, code: 'passkey-needed' };
+	if (!(await mayChangePasskeys(db, env, cookies, user, now))) {
+		return { ok: false, code: 'passkey-needed' };
+	}
 	const existing = await listPasskeys(db, user.id);
 	const options = await registrationOptions({
 		origin: env.ORIGIN,
@@ -324,12 +399,15 @@ export async function finishPasskeyRegistration(
 	env: AuthEnv,
 	cookies: Cookies,
 	user: SessionUser,
-	input: { response: unknown; name?: unknown },
-	now = new Date()
+	input: { response: unknown; name?: unknown; locale?: string },
+	now = new Date(),
+	deps: Deps = {}
 ): Promise<Finish> {
 	const challenge = await takeChallenge(db, env, cookies, user.id, 'register', now);
 	if (!challenge) return { ok: false, code: 'challenge' };
-	if (!(await mayChangePasskeys(db, user))) return { ok: false, code: 'passkey-needed' };
+	if (!(await mayChangePasskeys(db, env, cookies, user, now))) {
+		return { ok: false, code: 'passkey-needed' };
+	}
 	if (!isResponse(input.response)) return { ok: false, code: 'invalid' };
 	const passkey = await verifyRegistration({
 		origin: env.ORIGIN,
@@ -340,6 +418,7 @@ export async function finishPasskeyRegistration(
 	if (!(await addPasskey(db, user.id, passkey, passkeyName(input.name), now))) {
 		return { ok: false, code: 'invalid' };
 	}
+	await notify(db, env, user, 'passkey-added', passkey.id, { locale: input.locale, now }, deps);
 	return { ok: true, id: passkey.id };
 }
 
@@ -373,9 +452,8 @@ export async function finishPasskeyCheck(
 ): Promise<Finish> {
 	const challenge = await takeChallenge(db, env, cookies, user.id, 'authenticate', now);
 	if (!challenge) return { ok: false, code: 'challenge' };
-	const token = cookies.get(SESSION_COOKIE);
-	const session = isToken(token) ? await findSession(db, token, now) : null;
-	if (!session || session.user_id !== user.id) return { ok: false, code: 'invalid' };
+	const session = await ownSession(db, env, cookies, user, now);
+	if (!session) return { ok: false, code: 'invalid' };
 	if (!isResponse(response)) return { ok: false, code: 'invalid' };
 	const passkey = await getPasskey(db, user.id, response.id);
 	if (!passkey) return { ok: false, code: 'invalid' };
@@ -392,14 +470,23 @@ export async function finishPasskeyCheck(
 	return { ok: true, id: passkey.id };
 }
 
-/** Removes one of the person's passkeys; like adding one, it needs a passkey confirmed in this session. */
+/** Removes one of the person's passkeys; like adding one, it needs a passkey confirmed just now. */
 export async function removePasskey(
 	db: D1Database,
+	env: AuthEnv,
+	cookies: Cookies,
 	user: SessionUser,
-	id: string
+	id: string,
+	input: { locale?: string } = {},
+	now = new Date(),
+	deps: Deps = {}
 ): Promise<{ ok: true } | Fail<'passkey-needed' | 'none'>> {
-	if (!user.passkeyFresh) return { ok: false, code: 'passkey-needed' };
-	return (await deletePasskey(db, user.id, id)) ? { ok: true } : { ok: false, code: 'none' };
+	if (!(await passkeyRecent(db, env, cookies, user, now))) {
+		return { ok: false, code: 'passkey-needed' };
+	}
+	if (!(await deletePasskey(db, user.id, id))) return { ok: false, code: 'none' };
+	await notify(db, env, user, 'passkey-removed', id, { locale: input.locale, now }, deps);
+	return { ok: true };
 }
 
 export { listPasskeys, renamePasskey } from './store.ts';

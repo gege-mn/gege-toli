@@ -265,6 +265,33 @@ describe('a change to a ruled entry', () => {
 		});
 	});
 
+	it('refuses the second when the first was blocked or deleted their account', async () => {
+		const id = await ruled();
+		const s = await edit(id);
+		await accept(db, as(ED), s.id, { status: 'ruled' });
+		await db.prepare('UPDATE users SET email = NULL WHERE id = ?').bind(ED).run();
+		expect((await fails(agree(db, as(EVE), s.id))).code).toBe('state');
+		await db
+			.prepare(
+				"UPDATE users SET email = 'back@example.test', blocked_at = '2026-11-02' WHERE id = ?"
+			)
+			.bind(ED)
+			.run();
+		expect((await fails(agree(db, as(EVE), s.id))).code).toBe('state');
+		expect((await getSuggestion(db, null, s.id)).suggestion.state).toBe('pending');
+	});
+
+	it('refuses the suggestion’s author as the second editor', async () => {
+		const id = await ruled();
+		const s = await openSuggestion(db, as(EVE), {
+			wordId: id,
+			proposal: proposal('aγula', { cyrillic: ['агуул'] })
+		});
+		await accept(db, as(ED), s.id, { status: 'ruled' });
+		expect((await fails(agree(db, as(EVE), s.id))).code).toBe('same-editor');
+		expect((await agree(db, as(OWNER), s.id)).suggestion.secondBy).toBe(OWNER);
+	});
+
 	it('does not wait when the entry is only made ruled', async () => {
 		const id = await seed(db, word('aγula'));
 		const s = await edit(id);
@@ -319,7 +346,7 @@ describe('reject', () => {
 	it('refuses words over the limit', async () => {
 		const s = await openSuggestion(db, as(CARA), { proposal: proposal('aγula') });
 		const out = await fails(reject(db, as(ED), s.id, { code: 'other', words: 'ж'.repeat(1001) }));
-		expect(out.problems).toEqual(['words is over 1000 characters']);
+		expect(out).toEqual({ code: 'too-large', problems: ['words is over 1000 characters'] });
 	});
 });
 

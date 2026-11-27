@@ -3,7 +3,14 @@ import { all, first } from '../db.ts';
 import { freshDb } from '../test/db.ts';
 import { cleanup } from './cleanup.ts';
 import { sha256Hex } from './crypto.ts';
-import { ipSubject, limitSignInEmail, limitSignInIp, limitUser, windowLabel } from './limits.ts';
+import {
+	ipNetwork,
+	ipSubject,
+	limitSignInEmail,
+	limitSignInIp,
+	limitUser,
+	windowLabel
+} from './limits.ts';
 import {
 	addPasskey,
 	blockUser,
@@ -263,29 +270,67 @@ describe('rate limits', () => {
 		expect(ipSubject('::ffff:10.0.0.1')).toBe('10.0.0.1');
 	});
 
-	it('allows five sign-ins an hour per address, then waits for the next window', async () => {
+	it('counts a network as IPv4 by its /24 and IPv6 by its /48', () => {
+		expect(ipNetwork('1.2.3.4')).toBe('1.2.3.0/24');
+		expect(ipNetwork('::ffff:10.0.0.1')).toBe('10.0.0.0/24');
+		expect(ipNetwork('2001:db8:5:1:aaaa::1')).toBe('2001:db8:5::/48');
+		expect(ipNetwork('2001:db8::1')).toBe('2001:db8:0::/48');
+	});
+
+	it('allows five sign-ins an hour per address from one network, then waits for the next window', async () => {
 		for (let i = 0; i < 5; i++) {
-			expect(await limitSignInEmail(db, 'a@example.com', later(i * MIN))).toEqual({ ok: true });
+			const ok = await limitSignInEmail(db, 'a@example.com', `10.0.0.${i}`, later(i * MIN));
+			expect(ok).toEqual({ ok: true });
 		}
-		expect(await limitSignInEmail(db, 'a@example.com', later(6 * MIN))).toEqual({
+		expect(await limitSignInEmail(db, 'a@example.com', '10.0.0.99', later(6 * MIN))).toEqual({
 			ok: false,
 			retryAfter: 34 * 60
 		});
-		expect(await limitSignInEmail(db, 'b@example.com', later(6 * MIN))).toEqual({ ok: true });
-		expect(await limitSignInEmail(db, 'a@example.com', new Date('2026-11-28T11:00:00Z'))).toEqual({
-			ok: true
-		});
+		expect((await limitSignInEmail(db, 'b@example.com', '10.0.0.1', later(6 * MIN))).ok).toBe(true);
+		const nextHour = new Date('2026-11-28T11:00:00Z');
+		expect((await limitSignInEmail(db, 'a@example.com', '10.0.0.1', nextHour)).ok).toBe(true);
 	});
 
-	it('also holds an address to twenty a day across hours', async () => {
-		for (let h = 0; h < 4; h++) {
+	it('leaves an address its sign-ins from other networks when one network has used up its own', async () => {
+		for (let i = 0; i < 12; i++) await limitSignInEmail(db, 'a@example.com', '203.0.113.9', T0);
+		expect((await limitSignInEmail(db, 'a@example.com', '203.0.113.9', T0)).ok).toBe(false);
+		// The owner, elsewhere, still gets in: the refused requests were not counted over all.
+		expect(await limitSignInEmail(db, 'a@example.com', '198.51.100.4', T0)).toEqual({ ok: true });
+		expect(
+			await first(
+				db,
+				"SELECT count FROM limits WHERE key = 'signin:email:a@example.com:2026-11-28T10'"
+			)
+		).toEqual({ count: 6 });
+		// The network's row holds neither the IP nor the address, and goes with the IP rows.
+		const keys = (
+			await all<{ key: string }>(db, "SELECT key FROM limits WHERE key LIKE 'signin:ip:net:%'")
+		).map((r) => r.key);
+		expect(keys).toHaveLength(2);
+		expect(keys.join(' ')).not.toMatch(/203\.0|198\.51|example/);
+	});
+
+	it('holds an address to twenty an hour over all networks, and fifty a day', async () => {
+		for (let n = 0; n < 4; n++) {
 			for (let i = 0; i < 5; i++) {
-				const at = new Date(Date.UTC(2026, 10, 28, h, i));
-				expect((await limitSignInEmail(db, 'a@example.com', at)).ok).toBe(true);
+				expect((await limitSignInEmail(db, 'a@example.com', `10.0.${n}.${i}`, T0)).ok).toBe(true);
 			}
 		}
-		const result = await limitSignInEmail(db, 'a@example.com', new Date('2026-11-28T05:00:00Z'));
-		expect(result).toEqual({ ok: false, retryAfter: 19 * 3600 });
+		expect((await limitSignInEmail(db, 'a@example.com', '10.0.9.1', T0)).ok).toBe(false);
+		// The refused one counts toward the day: 21 so far, 29 to go.
+		for (let h = 1; h < 4; h++) {
+			for (let i = 0; i < (h === 3 ? 9 : 10); i++) {
+				const at = new Date(Date.UTC(2026, 10, 28, 10 + h, i));
+				expect((await limitSignInEmail(db, 'a@example.com', null, at)).ok).toBe(true);
+			}
+		}
+		const result = await limitSignInEmail(
+			db,
+			'a@example.com',
+			null,
+			new Date('2026-11-28T15:00:00Z')
+		);
+		expect(result).toEqual({ ok: false, retryAfter: 9 * 3600 });
 	});
 
 	it('counts concurrent requests, each of them', async () => {
@@ -314,16 +359,16 @@ describe('cleanup', () => {
 		await createSession(db, 2, T0);
 		const kept = await createSession(db, 2, later(2 * DAY));
 		await createChallenge(db, { userId: 2, challenge: 'a', purpose: 'register' }, T0);
-		await limitSignInEmail(db, 'a@example.com', T0);
+		await limitSignInEmail(db, 'a@example.com', null, T0);
 		await limitSignInIp(db, '1.2.3.4', later(31 * DAY));
-		await limitSignInEmail(db, 'b@example.com', later(31 * DAY));
+		await limitSignInEmail(db, 'b@example.com', '1.2.3.4', later(31 * DAY));
 
 		const now = later(31 * DAY);
 		expect(await cleanup({ DB: db }, now)).toEqual({
 			loginTokens: 2,
 			sessions: 1,
 			challenges: 1,
-			limits: 3
+			limits: 4
 		});
 		expect(await peekLoginToken(db, oldLink, T0)).toBe(false);
 		expect(await peekLoginToken(db, newLink, later(DAY))).toBe(false);

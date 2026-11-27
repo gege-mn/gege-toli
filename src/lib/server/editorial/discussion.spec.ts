@@ -6,10 +6,13 @@ import { addComment, hideComment, vote } from './discussion.ts';
 import { getSuggestion, openSuggestion } from './suggestions.ts';
 import {
 	as,
+	at,
 	CARA,
 	CARL,
 	count,
 	ED,
+	EVE,
+	exhaust,
 	fails,
 	NEW,
 	OWNER,
@@ -91,5 +94,64 @@ describe('comments', () => {
 		expect((await fails(hideComment(db, as(REV), mine.id))).code).toBe('forbidden');
 		await hideComment(db, as(OWNER), mine.id);
 		expect((await fails(hideComment(db, as(REV), 99))).code).toBe('not-found');
+	});
+
+	it('shows a hidden comment again only for someone of at least the hider’s role', async () => {
+		const id = await open();
+		const byEditor = await addComment(db, as(CARL), id, 'rude');
+		await hideComment(db, as(ED), byEditor.id);
+		expect(await fails(hideComment(db, as(REV), byEditor.id, false))).toEqual({
+			code: 'forbidden',
+			problems: ['shown again only by editor or above']
+		});
+		await hideComment(db, as(EVE), byEditor.id, false);
+
+		const byOwner = await addComment(db, as(CARL), id, 'ruder');
+		await hideComment(db, as(OWNER), byOwner.id);
+		expect((await fails(hideComment(db, as(ED), byOwner.id, false))).code).toBe('forbidden');
+		expect((await fails(hideComment(db, as(REV), byOwner.id, false))).code).toBe('forbidden');
+		await hideComment(db, as(OWNER), byOwner.id, false);
+
+		const byReviewer = await addComment(db, as(CARL), id, 'meh');
+		await hideComment(db, as(REV), byReviewer.id);
+		await hideComment(db, as(ED), byReviewer.id, false);
+	});
+});
+
+describe('limits', () => {
+	const now = '2026-12-01T10:20:00.000Z';
+
+	it('stops a person commenting past the hourly limit', async () => {
+		const id = await open();
+		await exhaust(db, 'comment', CARL, now, 30);
+		expect(await fails(addComment(db, as(CARL), id, 'one more', at(now)))).toEqual({
+			code: 'limited',
+			problems: ['too many (comment) for now']
+		});
+		expect(await count(db, 'comments')).toBe(0);
+		await addComment(db, as(REV), id, 'fine', at(now));
+	});
+
+	it('stops a person voting past the hourly limit', async () => {
+		const id = await open();
+		await exhaust(db, 'vote', CARL, now, 300);
+		expect((await fails(vote(db, as(CARL), id, 1, at(now)))).code).toBe('limited');
+		expect(await count(db, 'votes')).toBe(0);
+		await vote(db, as(CARL), id, 1, at('2026-12-01T11:00:00.000Z'));
+		expect(await count(db, 'votes')).toBe(1);
+	});
+
+	it('counts each comment and vote', async () => {
+		const id = await open();
+		await addComment(db, as(CARL), id, 'a', at(now));
+		await addComment(db, as(CARL), id, 'b', at(now));
+		await vote(db, as(CARL), id, 1, at(now));
+		expect(
+			await all(db, "SELECT key, count FROM limits WHERE key NOT LIKE 'suggest:%' ORDER BY key")
+		).toEqual([
+			{ key: `comment:${CARL}:2026-12-01`, count: 2 },
+			{ key: `comment:${CARL}:2026-12-01T10`, count: 2 },
+			{ key: `vote:${CARL}:2026-12-01T10`, count: 1 }
+		]);
 	});
 });

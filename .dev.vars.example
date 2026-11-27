@@ -1,5 +1,13 @@
-# Copy to .dev.vars (never committed) for local development.
-TOLI_OWNER_EMAIL=you@example.com
-RAY_API_KEY=
-# Cloudflare's always-pass Turnstile test secret.
+# Copy to .dev.vars (never committed) for local development. Wrangler reads it
+# for both `pnpm run dev` and `pnpm run preview`, over the production values in
+# wrangler.jsonc. Plain http on localhost is what makes the site development:
+# Turnstile's test keys, sign-in links printed in the terminal, cookies
+# without Secure and without the __Host- prefix.
+ORIGIN=http://localhost:5173
+# Cloudflare's always-pass Turnstile test keys.
+TURNSTILE_SITE_KEY=1x00000000000000000000AA
 TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+MAIL_FROM=
+RAY_EMAIL_CHANNEL=
+RAY_API_KEY=
+TOLI_OWNER_EMAIL=you@example.com

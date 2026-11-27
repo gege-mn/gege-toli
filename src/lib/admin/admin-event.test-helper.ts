@@ -2,10 +2,12 @@
 // admin pages' tests.
 
 import type { Locale } from '#lib/paraglide/runtime.js';
-import { SESSION_COOKIE } from '#lib/server/auth/cookies.ts';
+import { cookieName, SESSION_COOKIE } from '#lib/server/auth/cookies.ts';
 import { FakeCookies } from '#lib/server/test/cookies.ts';
 import { routeEvent } from '#lib/server/test/route.ts';
 import type { SessionUser } from '#lib/session.ts';
+
+const ORIGIN = 'https://toli.gege.mn';
 
 export interface AdminRequest {
 	db: D1Database;
@@ -29,8 +31,8 @@ export function adminEvent(
 		params,
 		form,
 		user,
-		origin: 'https://toli.gege.mn',
-		cookies: new FakeCookies({ [SESSION_COOKIE]: session })
+		origin: ORIGIN,
+		cookies: new FakeCookies({ [cookieName(SESSION_COOKIE, ORIGIN)]: session })
 	});
 	return { event: event as never, headers: event.headersSet };
 }

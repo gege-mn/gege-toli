@@ -12,3 +12,8 @@ export function publicPage(event: Pick<RequestEvent, 'setHeaders' | 'locals'>, s
 		vary: 'cookie'
 	});
 }
+
+/** Pages that are one person's, or carry a token or an address: never kept anywhere. */
+export function privatePage(event: Pick<RequestEvent, 'setHeaders'>): void {
+	event.setHeaders({ 'cache-control': 'private, no-store' });
+}

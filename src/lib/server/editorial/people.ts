@@ -1,5 +1,5 @@
 import type { Contributor } from '../../contributors.ts';
-import { atLeast, rank, type Role, type SessionUser } from '../../session.ts';
+import { rank, type Role, type SessionUser } from '../../session.ts';
 import { all, batch, first, page, prepare, type Page, type Value } from '../db.ts';
 import { transact, type StoredEvent } from '../events.ts';
 import { can, eligibility, personNeedsSecondEditor, type Action } from '../policy.ts';
@@ -11,6 +11,7 @@ import {
 	nowOf,
 	person,
 	required,
+	stillEditor,
 	text,
 	type Options,
 	type PersonRow
@@ -202,8 +203,7 @@ async function decide(
 	if (open.fromRole !== subject.role) {
 		throw new EditorialError('stale', [`contributor ${subject.id} is no longer ${open.fromRole}`]);
 	}
-	const firstEditor = await person(db, open.firstBy);
-	if (!firstEditor || firstEditor.blocked || !atLeast(firstEditor.role, 'editor')) {
+	if (!stillEditor(await person(db, open.firstBy))) {
 		throw new EditorialError('state', [
 			`contributor ${open.firstBy}, who asked, is no longer an editor: cancel the request`
 		]);
@@ -399,7 +399,7 @@ export async function agreeRequest(
 	);
 }
 
-/** Closes an open request: the editor who asked withdraws it, or another declines it. */
+/** Closes an open request: the editor who asked withdraws it, or another declines it; never the person it is about. */
 export async function cancelRequest(
 	db: D1Database,
 	user: SessionUser | null,
@@ -408,6 +408,14 @@ export async function cancelRequest(
 ): Promise<void> {
 	const me = await acting(db, user);
 	allow(can(me, 'decide'), 'cancel a request');
+	const row = await first<{ subject: number }>(
+		db,
+		'SELECT subject FROM role_requests WHERE id = ?',
+		requestId
+	);
+	if (!row) throw new EditorialError('not-found', [`request ${requestId}`]);
+	// A request is about its subject, who neither agrees to it nor declines it.
+	if (row.subject === me.id) throw new EditorialError('forbidden', ['not a request about you']);
 	const out = await prepare(
 		db,
 		"UPDATE role_requests SET state = 'cancelled', second_by = ?, closed_at = ? WHERE id = ? AND state = 'open'",

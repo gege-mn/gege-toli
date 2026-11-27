@@ -1,4 +1,5 @@
 import { beginPasskeyRegistration, finishPasskeyRegistration } from '#lib/server/auth/service.ts';
+import { localeOfPath } from '#lib/shell/locale.ts';
 import { ceremony } from '../ceremony.ts';
 import type { RequestHandler } from './$types';
 
@@ -9,6 +10,7 @@ export const POST: RequestHandler = (event) =>
 			? beginPasskeyRegistration(db, env, event.cookies, user)
 			: finishPasskeyRegistration(db, env, event.cookies, user, {
 					response: body.response,
-					name: body.name
+					name: body.name,
+					locale: localeOfPath(event.url.pathname)
 				})
 	);

@@ -27,6 +27,7 @@ const STATUS: Record<FailureCode, number> = {
 	duplicate: 409,
 	'same-editor': 409,
 	'too-large': 413,
+	limited: 429,
 	tampered: 400,
 	expired: 409,
 	outdated: 409

@@ -10,14 +10,27 @@ export const EDITOR_MIN_DAYS_AS_REVIEWER = 180;
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 
-/** Whether a passkey checked at `passkeyAt` still lets the session take editor actions at `now`. */
-export function isPasskeyFresh(passkeyAt: string | null | undefined, now: Date): boolean {
+/**
+ * Adding or removing a passkey, and deleting the account, need a check this recent: a session
+ * taken while its check is still fresh for editor actions must not add a passkey of its own.
+ */
+export const PASSKEY_CHANGE_MINUTES = 5;
+
+const checkedWithin = (passkeyAt: string | null | undefined, now: Date, ms: number) => {
 	if (!passkeyAt) return false;
 	const at = Date.parse(passkeyAt);
 	if (Number.isNaN(at)) return false;
 	const age = now.getTime() - at;
-	return age >= 0 && age < PASSKEY_FRESH_HOURS * HOUR;
-}
+	return age >= 0 && age < ms;
+};
+
+/** Whether a passkey checked at `passkeyAt` still lets the session take editor actions at `now`. */
+export const isPasskeyFresh = (passkeyAt: string | null | undefined, now: Date) =>
+	checkedWithin(passkeyAt, now, PASSKEY_FRESH_HOURS * HOUR);
+
+/** Whether a passkey checked at `passkeyAt` lets the session change its passkeys at `now`. */
+export const isPasskeyRecent = (passkeyAt: string | null | undefined, now: Date) =>
+	checkedWithin(passkeyAt, now, PASSKEY_CHANGE_MINUTES * 60 * 1000);
 
 /** Who may do each thing, by the least role that may, and what else it needs. */
 const RULES = {

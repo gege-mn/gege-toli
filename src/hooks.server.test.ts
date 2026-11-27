@@ -6,13 +6,21 @@ const PAGE = '<html lang="%toli.lang%" dir="%toli.dir%" data-mode="%toli.mode%">
 
 function event(
 	path: string,
-	{ cookie, dest = 'document', method = 'GET' } = {} as {
+	{
+		cookie,
+		dest = 'document',
+		method = 'GET',
+		host = 'https://toli.gege.mn',
+		origin = 'https://toli.gege.mn'
+	} = {} as {
 		cookie?: string;
 		dest?: string;
 		method?: string;
+		host?: string;
+		origin?: string;
 	}
 ) {
-	const url = new URL('https://toli.gege.mn' + path);
+	const url = new URL(host + path);
 	const headers = new Headers({ 'sec-fetch-dest': dest });
 	if (cookie) headers.set('cookie', cookie);
 	return {
@@ -22,6 +30,7 @@ function event(
 			get: (name: string) => (name === 'toli-locale' ? cookie?.split('=')[1] : undefined)
 		},
 		locals: {},
+		platform: { env: { ORIGIN: origin } },
 		route: { id: '/' }
 	} as unknown as RequestEvent;
 }
@@ -83,5 +92,58 @@ describe('a remembered language', () => {
 		expect((await answer('/w/5/__data.json', { cookie, dest: 'empty' })).response.status).toBe(200);
 		expect((await answer('/data/head.json', { cookie })).response.status).toBe(200);
 		expect((await answer('/w/5', { cookie, method: 'POST' })).response.status).toBe(200);
+	});
+});
+
+describe('the host', () => {
+	it('sends a page asked of another host to the same address on the site', async () => {
+		const { response } = await answer('/en/w/5?tab=history', {
+			host: 'https://gege-toli.example.workers.dev'
+		});
+		expect(response.status).toBe(308);
+		expect(response.headers.get('location')).toBe('https://toli.gege.mn/en/w/5?tab=history');
+		const head = await answer('/', { host: 'http://toli.gege.mn:8080', method: 'HEAD' });
+		expect(head.response.status).toBe(308);
+	});
+
+	it('refuses anything else asked of another host', async () => {
+		const { response } = await answer('/signin', { host: 'https://evil.example', method: 'POST' });
+		expect(response.status).toBe(421);
+	});
+
+	it('never runs a deployed site as development, and says what is missing on this machine', async () => {
+		const { response } = await answer('/', { host: 'http://localhost:5173' });
+		expect(response.status).toBe(500);
+		expect(await response.text()).toContain('.dev.vars');
+	});
+
+	it('serves the site’s own host, in development too', async () => {
+		expect((await answer('/en')).response.status).toBe(200);
+		const dev = { host: 'http://localhost:5173', origin: 'http://localhost:5173' };
+		expect((await answer('/en', dev)).response.status).toBe(200);
+		const other = await answer('/en', { ...dev, host: 'http://127.0.0.1:5173' });
+		expect(other.response.headers.get('location')).toBe('http://localhost:5173/en');
+	});
+});
+
+describe('the security headers', () => {
+	it('go on every answer: no sniffing, no framing, a referrer by origin, few powers', async () => {
+		for (const path of ['/', '/en/w/5', '/data/head.json']) {
+			const { headers } = (await answer(path)).response;
+			expect(headers.get('x-content-type-options')).toBe('nosniff');
+			expect(headers.get('x-frame-options')).toBe('DENY');
+			expect(headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
+			expect(headers.get('permissions-policy')).toContain('camera=()');
+			expect(headers.get('strict-transport-security')).toBe('max-age=31536000');
+		}
+		const moved = await answer('/en', { host: 'https://other.example' });
+		expect(moved.response.headers.get('x-frame-options')).toBe('DENY');
+	});
+
+	it('leave out HSTS in development, which must not stick to localhost', async () => {
+		const dev = { host: 'http://localhost:5173', origin: 'http://localhost:5173' };
+		const { headers } = (await answer('/en', dev)).response;
+		expect(headers.get('strict-transport-security')).toBeNull();
+		expect(headers.get('x-frame-options')).toBe('DENY');
 	});
 });

@@ -14,8 +14,10 @@
 		OG_LOCALE,
 		SPOKEN
 	} from '#lib/shell/locale.ts';
-	import { ORIGIN } from '#lib/shell/site.ts';
+	import { siteOrigin } from '#lib/shell/site.ts';
 	import { CARD } from './card.ts';
+
+	const ORIGIN = $derived(siteOrigin());
 
 	type Props = {
 		/** The page's own title; the site's name is put after it unless `bare`. */

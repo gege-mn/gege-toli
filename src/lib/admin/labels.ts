@@ -38,6 +38,7 @@ export const REFUSAL = {
 	duplicate: m.admin_errorDuplicate,
 	'same-editor': m.admin_errorSameEditor,
 	'too-large': m.admin_errorTooLarge,
+	limited: m.admin_errorLimited,
 	tampered: m.admin_errorTampered,
 	expired: m.admin_errorExpired,
 	outdated: m.admin_errorOutdated

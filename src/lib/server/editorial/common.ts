@@ -1,7 +1,8 @@
-import { ROLES, type Role, type SessionUser } from '../../session.ts';
+import { atLeast, ROLES, type Role, type SessionUser } from '../../session.ts';
 import type { Basis, Status, Word } from '../../words.ts';
 import { first } from '../db.ts';
 import { EntryError } from '../entries.ts';
+import { limitUser, type UserLimit } from '../auth/limits.ts';
 
 export type EditorialErrorCode =
 	/** The person may not do this, or not to this. */
@@ -20,15 +21,33 @@ export type EditorialErrorCode =
 	/** A second editor must be someone else. */
 	| 'same-editor'
 	/** Over a size limit. */
-	| 'too-large';
+	| 'too-large'
+	/** Too many of these in a short while: try again after `retryAfter` seconds. */
+	| 'limited';
 
 export class EditorialError extends Error {
 	readonly code: EditorialErrorCode;
 	readonly problems: string[];
-	constructor(code: EditorialErrorCode, problems: string[] = []) {
+	/** For `limited`: seconds until it may be tried again. */
+	readonly retryAfter?: number;
+	constructor(code: EditorialErrorCode, problems: string[] = [], retryAfter?: number) {
 		super(problems.length > 0 ? `${code}: ${problems.join('; ')}` : code);
 		this.code = code;
 		this.problems = problems;
+		if (retryAfter !== undefined) this.retryAfter = retryAfter;
+	}
+}
+
+/** Counts one suggestion, comment or vote by the person, refusing past the limits of limits.ts. */
+export async function limited(
+	db: D1Database,
+	action: UserLimit,
+	me: Pick<SessionUser, 'id'>,
+	options: Options = {}
+): Promise<void> {
+	const r = await limitUser(db, action, me.id, new Date(nowOf(options)));
+	if (!r.ok) {
+		throw new EditorialError('limited', [`too many (${action}) for now`], r.retryAfter);
 	}
 }
 
@@ -58,7 +77,14 @@ export const LIMITS = {
 	comment: 2000,
 	evidence: 2000,
 	/** A decision's or a direct action's own words. */
-	words: 1000
+	words: 1000,
+	// A proposal's fields, in characters (code points) and items. The longest in the seed are
+	// 21 (bichig, roman), 17 (a Cyrillic form), 5 Cyrillic forms and 11 misspellings.
+	bichig: 64,
+	roman: 128,
+	cyrillic: 64,
+	cyrillicForms: 16,
+	misspellings: 32
 } as const;
 
 /** Trimmed text within `max` characters, or null when empty; too long is refused. */
@@ -66,7 +92,7 @@ export function text(value: string | null | undefined, max: number, what: string
 	const t = (value ?? '').trim();
 	if (t === '') return null;
 	if ([...t].length > max)
-		throw new EditorialError('invalid', [`${what} is over ${max} characters`]);
+		throw new EditorialError('too-large', [`${what} is over ${max} characters`]);
 	return t;
 }
 
@@ -88,17 +114,33 @@ export interface PersonRow {
 	id: number;
 	role: Role;
 	blocked: boolean;
+	/** The account was deleted: its address is gone, and it can never sign in again. */
+	deleted: boolean;
 }
 
 export async function person(db: D1Database, id: number): Promise<PersonRow | null> {
-	const row = await first<UserRow>(
+	const row = await first<UserRow & { email: string | null }>(
 		db,
-		'SELECT id, role, name, terms_at, blocked_at FROM users WHERE id = ?',
+		'SELECT id, role, name, terms_at, blocked_at, email FROM users WHERE id = ?',
 		id
 	);
 	if (!row || !(ROLES as readonly string[]).includes(row.role)) return null;
-	return { id: row.id, role: row.role as Role, blocked: row.blocked_at !== null };
+	return {
+		id: row.id,
+		role: row.role as Role,
+		blocked: row.blocked_at !== null,
+		deleted: row.email === null
+	};
 }
+
+/**
+ * Whether the editor who asked for something that waits for a second editor
+ * still stands behind it: still an editor, not blocked, the account not
+ * deleted. A role kept by a deleted or blocked account must not carry a
+ * request or an acceptance through.
+ */
+export const stillEditor = (p: PersonRow | null): p is PersonRow =>
+	p !== null && !p.blocked && !p.deleted && atLeast(p.role, 'editor');
 
 /**
  * The acting person as the database has them now: a session made before a demotion or a block

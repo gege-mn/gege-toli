@@ -14,7 +14,6 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import * as fontkit from 'fontkit';
-import { ORIGIN } from '../src/lib/shell/site.ts';
 import { CARD } from '../src/lib/ui/card.ts';
 
 const root = join(import.meta.dirname, '..');
@@ -85,7 +84,7 @@ function line(text: string, size: number, weight: number, x: number, y: number) 
 
 const name = messages.siteName;
 const tagline = messages.siteDescription;
-const host = new URL(ORIGIN).host;
+const host = 'toli.gege.mn';
 
 const MARK = 136;
 const title = line(name, 132, 600, MARGIN, 392);
