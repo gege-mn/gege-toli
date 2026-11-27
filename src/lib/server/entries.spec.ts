@@ -10,9 +10,10 @@ import {
 	getEntries,
 	getEntry,
 	history,
+	planEntryChanges,
 	type WordInput
 } from './entries';
-import { verifyChain } from './events';
+import { transact, verifyChain } from './events';
 import { freshDb } from './test/db';
 
 let db: D1Database;
@@ -298,5 +299,72 @@ describe('changeEntry: split', () => {
 		expect(out.problems).toEqual(['new entry: roman does not spell bichig']);
 		expect((await getEntry(db, 1))?.version).toBe(1);
 		expect(await getEntry(db, 2)).toBeNull();
+	});
+});
+
+describe('planEntryChanges', () => {
+	it('plans several changes for one batch, numbering new entries in turn', async () => {
+		await create(word('aγula'));
+		const { events, result } = await transact(db, async () => {
+			const plan = await planEntryChanges(db, [
+				{ type: 'word.create', actor: 1, doc: word('ger') },
+				{
+					type: 'word.edit',
+					actor: 1,
+					id: 1,
+					doc: word('aγula', { pos: 'noun' }),
+					expectedVersion: 1
+				},
+				{ type: 'word.create', actor: 1, doc: word('kele') }
+			]);
+			return { ...plan, result: plan.changed };
+		});
+		expect(result).toEqual([
+			{ id: 2, version: 1 },
+			{ id: 1, version: 2 },
+			{ id: 3, version: 1 }
+		]);
+		expect(events.map((e) => [e.type, e.wordId])).toEqual([
+			['word.create', 2],
+			['word.edit', 1],
+			['word.create', 3]
+		]);
+		expect((await getEntry(db, 3))?.lastEvent).toBe(events[2].id);
+		expect((await verifyChain(db)).ok).toBe(true);
+	});
+
+	it('judges the changes against each other, naming the entry of each problem', async () => {
+		const out = await failure(
+			planEntryChanges(db, [
+				{ type: 'word.create', actor: 1, doc: word('ger') },
+				{
+					type: 'word.create',
+					actor: 1,
+					doc: word('aγula', { misspellings: [{ roman: 'ger', bichig: toScript('ger') }] })
+				},
+				{ type: 'word.create', actor: 1, doc: word('kele', { roman: 'ger' }) }
+			])
+		);
+		expect(out).toEqual({ code: 'invalid', problems: ['entry 3: roman does not spell bichig'] });
+		const cross = await failure(
+			planEntryChanges(db, [
+				{ type: 'word.create', actor: 1, doc: word('ger') },
+				{
+					type: 'word.create',
+					actor: 1,
+					doc: word('aγula', { misspellings: [{ roman: 'ger', bichig: toScript('ger') }] })
+				}
+			])
+		);
+		expect(cross.problems).toEqual([
+			'entry 2 lists this spelling as a misspelling',
+			'misspelling ger is entry 1'
+		]);
+	});
+
+	it('refuses the same entry twice', async () => {
+		await create(word('aγula'));
+		const edit = { type: 'word.edit', actor: 1, id: 1, doc: word('aγula') } as const;
+		await expect(planEntryChanges(db, [edit, edit])).rejects.toThrow('entry 1 changed twice');
 	});
 });

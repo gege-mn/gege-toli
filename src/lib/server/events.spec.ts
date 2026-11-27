@@ -144,7 +144,12 @@ describe('verifyChain', () => {
 	});
 
 	it('catches a rehashed row by the link after it', async () => {
-		await db.prepare("UPDATE events SET hash = 'f' || substr(hash, 2) WHERE id = 2").run();
+		// Flip the first digit: overwriting it with a fixed one leaves a hash that starts with it as it was.
+		await db
+			.prepare(
+				"UPDATE events SET hash = (CASE substr(hash, 1, 1) WHEN 'f' THEN 'e' ELSE 'f' END) || substr(hash, 2) WHERE id = 2"
+			)
+			.run();
 		expect(await verifyChain(db)).toEqual({ ok: false, id: 2, problem: 'hash' });
 		expect(await verifyChain(db, { from: 3 })).toEqual({ ok: false, id: 3, problem: 'prev_hash' });
 	});

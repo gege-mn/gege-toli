@@ -282,21 +282,45 @@ function prepareWord(input: WordInput, id: number): { word: Word; problems: stri
 	return { word, problems: wordProblems(word) };
 }
 
+export interface EntryPlan {
+	/** The changes' events, in the order of `changes`; a split has two. */
+	events: EventDraft[];
+	/** What writes the entries, given exactly these events as appended. */
+	statements: (events: readonly StoredEvent[]) => D1PreparedStatement[];
+	/** Per change: the entry, its version after, and a split's new entry. */
+	changed: { id: number; version: number; intoId?: number }[];
+}
+
 /**
- * Creates, edits or splits an entry: validated alone and against the others, written to words,
- * search_keys and search_text with its event in one batch. A stale `expectedVersion` is a
- * conflict, and so is an entry that changed while this one was being written.
+ * Validates changes to distinct entries, alone and against the rest and each other, and plans
+ * their events and writes, for a caller that appends them with events of its own inside
+ * `transact`. Throws EntryError as changeEntry does. Reads the database: call it within the
+ * plan, so a lost race reads again.
  */
-export async function changeEntry(db: D1Database, change: Change): Promise<Changed> {
-	const { events, result } = await transact(db, async () => {
-		const prior = new Map<number, Word>();
+export async function planEntryChanges(
+	db: D1Database,
+	changes: readonly Change[]
+): Promise<EntryPlan> {
+	const prior = new Map<number, Word>();
+	const words: Word[] = [];
+	const problems: string[] = [];
+	const planned: { change: Change; id: number; version: number; main: Word; into?: Word }[] = [];
+	let free = 0;
+	const allocate = async () => {
+		if (free === 0) free = await nextId(db);
+		return free++;
+	};
+	const several = changes.length > 1;
+
+	for (const change of changes) {
 		let id: number;
 		let version = 1;
 		if (change.type === 'word.create') {
-			id = await nextId(db);
+			id = await allocate();
 		} else {
+			if (prior.has(change.id)) throw new Error(`entry ${change.id} changed twice in one plan`);
 			const entry = await getEntry(db, change.id);
-			if (!entry) throw new EntryError('not-found');
+			if (!entry) throw new EntryError('not-found', several ? [`entry ${change.id}`] : []);
 			if (change.expectedVersion !== undefined && change.expectedVersion !== entry.version) {
 				throw new EntryError('conflict', [
 					`entry ${change.id} is at version ${entry.version}, not ${change.expectedVersion}`
@@ -306,54 +330,79 @@ export async function changeEntry(db: D1Database, change: Change): Promise<Chang
 			version = entry.version + 1;
 			prior.set(id, entry.word);
 		}
-
+		const at = several ? `entry ${id}: ` : '';
 		const main = prepareWord(change.doc, id);
-		const words = [main.word];
-		const problems = [...main.problems];
-		let intoId: number | undefined;
+		words.push(main.word);
+		problems.push(...main.problems.map((p) => at + p));
+		const item: (typeof planned)[number] = { change, id, version, main: main.word };
 		if (change.type === 'word.split') {
-			intoId = await nextId(db);
-			const into = prepareWord(change.into, intoId);
+			const into = prepareWord(change.into, await allocate());
 			words.push(into.word);
-			problems.push(...into.problems.map((p) => `new entry: ${p}`));
+			problems.push(...into.problems.map((p) => `${at}new entry: ${p}`));
+			item.into = into.word;
 		}
-		if (problems.length === 0) problems.push(...(await crossProblems(db, words, prior)));
-		if (problems.length > 0) throw new EntryError('invalid', problems);
+		planned.push(item);
+	}
+	if (problems.length === 0) problems.push(...(await crossProblems(db, words, prior)));
+	if (problems.length > 0) throw new EntryError('invalid', problems);
 
+	const events: EventDraft[] = [];
+	for (const { change, id, version, main, into } of planned) {
 		const common = {
 			actor: change.actor,
 			reason: change.reason ?? null,
 			suggestionId: change.suggestionId ?? null
 		};
-		const drafts: EventDraft[] = [
-			{
-				...common,
-				type: change.type,
-				wordId: id,
-				data:
-					change.type === 'word.create'
-						? { doc: main.word }
-						: change.type === 'word.edit'
-							? { doc: main.word, version }
-							: { doc: main.word, into: intoId }
-			}
-		];
-		if (intoId !== undefined) {
-			drafts.push({
+		events.push({
+			...common,
+			type: change.type,
+			wordId: id,
+			data:
+				change.type === 'word.create'
+					? { doc: main }
+					: change.type === 'word.edit'
+						? { doc: main, version }
+						: { doc: main, into: into?.id }
+		});
+		if (into) {
+			events.push({
 				...common,
 				type: 'word.create',
-				wordId: intoId,
-				data: { doc: words[1], from: id }
+				wordId: into.id,
+				data: { doc: into, from: id }
 			});
 		}
-		return {
-			events: drafts,
-			statements: (evs: StoredEvent[]) => [
-				...writeStatements(db, main.word, version, evs[0].id, evs[0].at),
-				...(intoId !== undefined ? writeStatements(db, words[1], 1, evs[1].id, evs[1].at) : [])
-			],
-			result: { id, version, intoId }
-		};
+	}
+	return {
+		events,
+		statements: (evs) => {
+			const out: D1PreparedStatement[] = [];
+			let i = 0;
+			for (const { version, main, into } of planned) {
+				const e = evs[i++];
+				out.push(...writeStatements(db, main, version, e.id, e.at));
+				if (into) {
+					const f = evs[i++];
+					out.push(...writeStatements(db, into, 1, f.id, f.at));
+				}
+			}
+			return out;
+		},
+		changed: planned.map(({ id, version, into }) =>
+			into ? { id, version, intoId: into.id } : { id, version }
+		)
+	};
+}
+
+/**
+ * Creates, edits or splits an entry: validated alone and against the others, written to words,
+ * search_keys and search_text with its event in one batch. A stale `expectedVersion` is a
+ * conflict, and so is an entry that changed while this one was being written.
+ */
+export async function changeEntry(db: D1Database, change: Change): Promise<Changed> {
+	const { events, result } = await transact(db, async () => {
+		const plan = await planEntryChanges(db, [change]);
+		return { events: plan.events, statements: plan.statements, result: plan.changed[0] };
 	});
 	const out: Changed = { id: result.id, version: result.version, event: events[0] };
 	if (result.intoId !== undefined) out.into = { id: result.intoId, event: events[1] };

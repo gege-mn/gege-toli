@@ -1,0 +1,113 @@
+import { toScript } from '@gege-mn/mongol-bichig';
+import type { Role, SessionUser } from '../../../session.ts';
+import type { Word } from '../../../words.ts';
+import { changeEntry, type WordInput } from '../../entries.ts';
+import { verifyChain } from '../../events.ts';
+import { EditorialError } from '../common.ts';
+import type { Proposal } from '../proposal.ts';
+
+/** The people every editorial test starts with. */
+export const OWNER = 1;
+export const ED = 2;
+export const EVE = 3;
+export const REV = 4;
+export const CARA = 5;
+export const CARL = 6;
+/** Signed up, but no name and no terms yet. */
+export const NEW = 7;
+
+const ROLES: Record<number, Role> = {
+	[OWNER]: 'owner',
+	[ED]: 'editor',
+	[EVE]: 'editor',
+	[REV]: 'reviewer',
+	[CARA]: 'contributor',
+	[CARL]: 'contributor',
+	[NEW]: 'contributor'
+};
+
+const TABLES = [
+	'events',
+	'words',
+	'search_keys',
+	'search_text',
+	'users',
+	'suggestions',
+	'votes',
+	'comments',
+	'role_requests',
+	'blocks'
+];
+
+export async function reset(db: D1Database) {
+	await db.batch(TABLES.map((t) => db.prepare(`DELETE FROM ${t}`)));
+	const name = JSON.stringify({ bichig: { given: toScript('bayar'), father: toScript('dorji') } });
+	await db.batch(
+		Object.entries(ROLES).map(([id, role]) =>
+			db
+				.prepare('INSERT INTO users (id, role, name, terms_at, created_at) VALUES (?, ?, ?, ?, ?)')
+				.bind(
+					Number(id),
+					role,
+					Number(id) === NEW ? null : name,
+					Number(id) === NEW ? null : '2026-11-01T00:00:00.000Z',
+					'2026-11-01T00:00:00.000Z'
+				)
+		)
+	);
+}
+
+/** The session of person `id`, with their fixture role unless given, ready and passkey-fresh. */
+export const as = (id: number, over: Partial<SessionUser> = {}): SessionUser => ({
+	id,
+	role: ROLES[id] ?? 'contributor',
+	name: null,
+	display: 'named',
+	ready: id !== NEW,
+	passkeyFresh: true,
+	...over
+});
+
+export const proposal = (roman: string, over: Partial<Proposal> = {}): Proposal => ({
+	lang: 'mn',
+	bichig: toScript(roman),
+	roman,
+	cyrillic: ['уул'],
+	kind: 'stem',
+	...over
+});
+
+export const word = (roman: string, over: Partial<Word> = {}): WordInput => ({
+	...proposal(roman),
+	status: 'unreviewed',
+	...over
+});
+
+export const review = (by = OWNER, date = '2026-11-28') =>
+	({ by, date, basis: 'reviewed' }) as const;
+
+/** An entry made by the owner, outside any suggestion. */
+export const seed = async (db: D1Database, doc: WordInput) =>
+	(await changeEntry(db, { type: 'word.create', actor: OWNER, doc })).id;
+
+/** The EditorialError a promise rejects with. */
+export async function fails(p: Promise<unknown>): Promise<{ code: string; problems: string[] }> {
+	try {
+		await p;
+	} catch (e) {
+		if (e instanceof EditorialError) return { code: e.code, problems: e.problems };
+		throw e;
+	}
+	throw new Error('it did not fail');
+}
+
+export const at = (iso: string) => ({ now: () => iso });
+
+export async function chainOk(db: D1Database) {
+	const v = await verifyChain(db);
+	if (!v.ok) throw new Error(`the chain breaks at event ${v.id}: ${v.problem}`);
+	return v.checked;
+}
+
+export const count = async (db: D1Database, table: string) =>
+	(await db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).first<{ n: number }>())!.n;

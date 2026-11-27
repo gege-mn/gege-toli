@@ -1,0 +1,139 @@
+import { ROLES, type Role, type SessionUser } from '../../session.ts';
+import type { Basis, Status, Word } from '../../words.ts';
+import { first } from '../db.ts';
+import { EntryError } from '../entries.ts';
+import { can } from '../policy.ts';
+
+export type EditorialErrorCode =
+	/** The person may not do this, or not to this. */
+	| 'forbidden'
+	| 'not-found'
+	/** The proposal or the input fails the checks; `problems` says how. */
+	| 'invalid'
+	/** The thing is not in a state that allows this (a decided suggestion, an open request…). */
+	| 'state'
+	/** The entry changed since the suggestion was written or accepted: look again. */
+	| 'stale'
+	/** It would change nothing. */
+	| 'unchanged'
+	/** The same person already has this open. */
+	| 'duplicate'
+	/** A second editor must be someone else. */
+	| 'same-editor'
+	/** Over a size limit. */
+	| 'too-large';
+
+export class EditorialError extends Error {
+	readonly code: EditorialErrorCode;
+	readonly problems: string[];
+	constructor(code: EditorialErrorCode, problems: string[] = []) {
+		super(problems.length > 0 ? `${code}: ${problems.join('; ')}` : code);
+		this.code = code;
+		this.problems = problems;
+	}
+}
+
+/** Runs `fn`, turning the entries layer's refusals into editorial ones. */
+export async function entryErrors<T>(fn: () => Promise<T>): Promise<T> {
+	try {
+		return await fn();
+	} catch (e) {
+		if (e instanceof EntryError) {
+			const code =
+				e.code === 'conflict' ? 'stale' : e.code === 'not-found' ? 'not-found' : 'invalid';
+			throw new EditorialError(code, e.problems);
+		}
+		throw e;
+	}
+}
+
+export interface Options {
+	/** The time of the change, ISO 8601; for tests. */
+	now?: () => string;
+}
+
+export const nowOf = (options: Options = {}) => options.now?.() ?? new Date().toISOString();
+export const dateOf = (iso: string) => iso.slice(0, 10);
+
+export const LIMITS = {
+	comment: 2000,
+	evidence: 2000,
+	/** A decision's or a direct action's own words. */
+	words: 1000
+} as const;
+
+/** Trimmed text within `max` characters, or null when empty; too long is refused. */
+export function text(value: string | null | undefined, max: number, what: string): string | null {
+	const t = (value ?? '').trim();
+	if (t === '') return null;
+	if ([...t].length > max)
+		throw new EditorialError('invalid', [`${what} is over ${max} characters`]);
+	return t;
+}
+
+export function required(value: string | null | undefined, max: number, what: string): string {
+	const t = text(value, max, what);
+	if (t === null) throw new EditorialError('invalid', [`${what} is required`]);
+	return t;
+}
+
+interface UserRow {
+	id: number;
+	role: string;
+	name: string | null;
+	terms_at: string | null;
+	blocked_at: string | null;
+}
+
+export interface PersonRow {
+	id: number;
+	role: Role;
+	blocked: boolean;
+}
+
+export async function person(db: D1Database, id: number): Promise<PersonRow | null> {
+	const row = await first<UserRow>(
+		db,
+		'SELECT id, role, name, terms_at, blocked_at FROM users WHERE id = ?',
+		id
+	);
+	if (!row || !(ROLES as readonly string[]).includes(row.role)) return null;
+	return { id: row.id, role: row.role as Role, blocked: row.blocked_at !== null };
+}
+
+/**
+ * The acting person as the database has them now: a session made before a demotion or a block
+ * must not carry the old role. The passkey check is the session's and is kept.
+ */
+export async function acting(db: D1Database, user: SessionUser | null): Promise<SessionUser> {
+	if (!user) throw new EditorialError('forbidden', ['not signed in']);
+	const row = await first<UserRow>(
+		db,
+		'SELECT id, role, name, terms_at, blocked_at FROM users WHERE id = ?',
+		user.id
+	);
+	if (!row || !(ROLES as readonly string[]).includes(row.role)) {
+		throw new EditorialError('forbidden', ['no such person']);
+	}
+	if (row.blocked_at !== null) throw new EditorialError('forbidden', ['blocked']);
+	return {
+		...user,
+		role: row.role as Role,
+		ready: user.ready && row.name !== null && row.terms_at !== null
+	};
+}
+
+/** Refuses unless `can` allows it; the message names the action. */
+export function allow(ok: boolean, action: string): void {
+	if (!ok) throw new EditorialError('forbidden', [`may not ${action}`]);
+}
+
+export const mayDecide = (me: SessionUser) => can(me, 'decide');
+
+/** The review an editor's decision gives an entry of `status`: none while it is unreviewed. */
+export const reviewFor = (
+	status: Status,
+	by: number,
+	date: string,
+	basis: Basis = 'reviewed'
+): Word['review'] => (status === 'unreviewed' ? undefined : { by, date, basis });

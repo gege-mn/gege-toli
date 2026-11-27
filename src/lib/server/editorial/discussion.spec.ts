@@ -1,0 +1,95 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { all } from '../db.ts';
+import { freshDb } from '../test/db.ts';
+import { reject } from './decisions.ts';
+import { addComment, hideComment, vote } from './discussion.ts';
+import { getSuggestion, openSuggestion } from './suggestions.ts';
+import {
+	as,
+	CARA,
+	CARL,
+	count,
+	ED,
+	fails,
+	NEW,
+	OWNER,
+	proposal,
+	reset,
+	REV
+} from './test/fixtures.ts';
+
+let db: D1Database;
+let dispose: () => Promise<void>;
+beforeAll(async () => ({ db, dispose } = await freshDb()));
+afterAll(() => dispose());
+beforeEach(() => reset(db));
+
+const open = async () => (await openSuggestion(db, as(CARA), { proposal: proposal('aγula') })).id;
+
+describe('vote', () => {
+	it('keeps one vote per person, changed or taken back, and appends no event', async () => {
+		const id = await open();
+		const events = await count(db, 'events');
+		await vote(db, as(CARL), id, 1);
+		await vote(db, as(REV), id, 1);
+		await vote(db, as(CARL), id, -1);
+		expect((await getSuggestion(db, as(CARL), id)).votes).toEqual({ up: 1, down: 1, mine: -1 });
+		await vote(db, as(CARL), id, 0);
+		await vote(db, as(CARL), id, 0);
+		expect((await getSuggestion(db, as(CARL), id)).votes).toEqual({ up: 1, down: 0, mine: 0 });
+		expect(await count(db, 'events')).toBe(events);
+	});
+
+	it('refuses one’s own suggestion, a decided one, a bad value and the not-ready', async () => {
+		const id = await open();
+		expect(await fails(vote(db, as(CARA), id, 1))).toEqual({
+			code: 'forbidden',
+			problems: ['not on your own suggestion']
+		});
+		expect((await fails(vote(db, as(CARL), id, 2 as 1))).code).toBe('invalid');
+		expect((await fails(vote(db, as(NEW), id, 1))).code).toBe('forbidden');
+		expect((await fails(vote(db, null, id, 1))).code).toBe('forbidden');
+		expect((await fails(vote(db, as(CARL), 99, 1))).code).toBe('not-found');
+		await reject(db, as(ED), id, { code: 'spam' });
+		expect((await fails(vote(db, as(CARL), id, 1))).code).toBe('state');
+		expect(await count(db, 'votes')).toBe(0);
+	});
+});
+
+describe('comments', () => {
+	it('adds trimmed comments within the limit, on decided suggestions too', async () => {
+		const id = await open();
+		const c = await addComment(db, as(CARL), id, '  where is it written?  ');
+		expect(c).toMatchObject({ suggestionId: id, actor: CARL, body: 'where is it written?' });
+		expect((await fails(addComment(db, as(CARL), id, '   '))).problems).toEqual([
+			'comment is required'
+		]);
+		expect((await fails(addComment(db, as(CARL), id, 'ж'.repeat(2001)))).problems).toEqual([
+			'comment is over 2000 characters'
+		]);
+		expect((await addComment(db, as(CARL), id, 'ж'.repeat(2000))).body).toHaveLength(2000);
+		await reject(db, as(ED), id, { code: 'spam' });
+		await addComment(db, as(CARA), id, 'it was not spam');
+		expect((await fails(addComment(db, as(NEW), id, 'hi'))).code).toBe('forbidden');
+		expect((await fails(addComment(db, as(CARL), 99, 'hi'))).code).toBe('not-found');
+		expect((await getSuggestion(db, null, id)).comments).toHaveLength(3);
+	});
+
+	it('lets a reviewer hide and show a comment, but not the owner’s', async () => {
+		const id = await open();
+		const c = await addComment(db, as(CARL), id, 'buy now');
+		expect((await fails(hideComment(db, as(CARA), c.id))).code).toBe('forbidden');
+		await hideComment(db, as(REV), c.id);
+		expect(await all(db, 'SELECT hidden_by FROM comments')).toEqual([{ hidden_by: REV }]);
+		expect((await fails(hideComment(db, as(REV), c.id))).code).toBe('unchanged');
+		await hideComment(db, as(ED), c.id, false);
+		expect((await getSuggestion(db, null, id)).comments[0]).toMatchObject({
+			body: 'buy now',
+			hidden: false
+		});
+		const mine = await addComment(db, as(OWNER), id, 'noted');
+		expect((await fails(hideComment(db, as(REV), mine.id))).code).toBe('forbidden');
+		await hideComment(db, as(OWNER), mine.id);
+		expect((await fails(hideComment(db, as(REV), 99))).code).toBe('not-found');
+	});
+});
