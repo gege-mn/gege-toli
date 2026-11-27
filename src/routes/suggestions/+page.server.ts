@@ -1,5 +1,6 @@
 import { isListTab, peopleOf, suggestionsIn, type ListTab } from '#lib/server/editorial/pages.ts';
 import { numberQuery } from '#lib/server/editorial/params.ts';
+import { publicPage } from '#lib/server/cache.ts';
 import { bindings } from '#lib/server/platform.ts';
 import type { PageServerLoad } from './$types';
 
@@ -19,8 +20,7 @@ export const load: PageServerLoad = async (event) => {
 		{ ...(wordId !== null ? { wordId } : {}), ...(actor !== null ? { actor } : {}) },
 		{ before, limit: PAGE_SIZE }
 	);
-	// The page is the same for everyone signed out; the shell shows who is signed in.
-	if (!event.locals.user) event.setHeaders({ 'cache-control': 'public, max-age=60' });
+	publicPage(event);
 	return {
 		tab,
 		wordId,

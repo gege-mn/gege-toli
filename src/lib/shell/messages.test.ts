@@ -28,7 +28,15 @@ const isSeo = (key: string) => key.startsWith('seo');
 const HORIZONTAL_ONLY = ['offerText', 'offerSwitch', 'offerDismiss'];
 
 /** The words a message is given; every other message is given none. */
-const PARAMS: Record<string, string[]> = { pageNumber: ['page'] };
+const PARAMS: Record<string, string[]> = {
+	pageNumber: ['page'],
+	info_updated: ['date'],
+	info_dlNoSnapshotHint: ['date'],
+	info_dlTaken: ['date'],
+	info_dlExported: ['date'],
+	info_joined: ['date'],
+	seoInfoPersonNumbered: ['n']
+};
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]);
 
 describe('the bichig messages (mn-Mong)', () => {

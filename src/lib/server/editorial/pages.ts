@@ -2,11 +2,11 @@
 // review queue, the entries that may hold several words, and the entries a new word may
 // already be.
 
-import type { Contributor } from '../../contributors.ts';
-import type { Duplicate, EntryLine, PersonView } from '../../editorial/types.ts';
+import type { Duplicate, EntryLine } from '../../editorial/types.ts';
 import type { Word } from '../../words.ts';
-import { all, first, page, type Page } from '../db.ts';
+import { first, page, type Page } from '../db.ts';
 import { entriesByBichig } from '../entries.ts';
+import { people } from '../people.ts';
 import { lookupSpelling } from '../search.ts';
 import {
 	LIVE,
@@ -18,34 +18,9 @@ import {
 	type SuggestionSummary
 } from './suggestions.ts';
 
-/** The people `ids` name, each once; a number with no row is shown by number. */
-export async function peopleByIds(
-	db: D1Database,
-	ids: readonly (number | null | undefined)[]
-): Promise<Record<number, PersonView>> {
-	const want = [...new Set(ids.filter((id): id is number => typeof id === 'number'))];
-	const out: Record<number, PersonView> = {};
-	for (const id of want) out[id] = { id, name: null };
-	for (let i = 0; i < want.length; i += 100) {
-		const chunk = want.slice(i, i + 100);
-		const rows = await all<{ id: number; name: string | null; display: string }>(
-			db,
-			`SELECT id, name, display FROM users WHERE id IN (${chunk.map(() => '?').join(', ')})`,
-			...chunk
-		);
-		for (const r of rows) {
-			out[r.id] = {
-				id: r.id,
-				name: r.display === 'named' && r.name ? (JSON.parse(r.name) as Contributor['name']) : null
-			};
-		}
-	}
-	return out;
-}
-
 /** The people a list of suggestions names: their authors and deciders. */
 export const peopleOf = (db: D1Database, items: readonly SuggestionSummary[]) =>
-	peopleByIds(
+	people(
 		db,
 		items.flatMap((s) => [s.actor, s.decidedBy, s.secondBy])
 	);
@@ -149,7 +124,7 @@ export const suggestionsIn = (
 ) => listSuggestions(db, { states: LIST_TABS[tab], ...filter }, options);
 
 export { LIVE };
-export type { Duplicate, EntryLine, PersonView };
+export type { Duplicate, EntryLine };
 
 /**
  * The live entries spelled the same as a new word, in bichig (exactly, as written) or in any of

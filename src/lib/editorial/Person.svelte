@@ -1,41 +1,23 @@
 <script lang="ts">
-	// A person named on a page, linked to their contributions: by name in the page's script, or
-	// by number. A bichig name stands in its column, with the Cyrillic for screen readers.
-	import { localize } from '#lib/shell/locale.ts';
-	import Bichig from '#lib/ui/Bichig.svelte';
+	// A person a suggestion names, out of the people its page was given, linked to their page.
+	import PersonName from '#lib/ui/PersonName.svelte';
 	import type { PersonView } from './types.ts';
-	import { personWords } from './words.ts';
 
-	type Props = { id: number; people: Record<number, PersonView>; link?: boolean };
+	type Props = { id: number; people: Record<number, PersonView> };
 
-	let { id, people, link = true }: Props = $props();
-
-	const w = $derived(personWords(people[id], id));
+	let { id, people }: Props = $props();
 </script>
 
-{#snippet name()}
-	{#if typeof w === 'string'}<span class="name">{w}</span>{:else}<Bichig
-			text={w.text}
-			twin={w.twin}
-			size="1.0625rem"
-		/>{/if}
-{/snippet}
-
-{#if link}<a class="person" href={localize(`/u/${id}`)}>{@render name()}</a>{:else}<span
-		class="person">{@render name()}</span
-	>{/if}
+<PersonName person={people[id] ?? { id, name: null }} link class="person" />
 
 <style>
-	.person {
+	:global(a.person) {
 		color: inherit;
 		font-weight: 500;
-	}
-
-	a.person {
 		text-decoration: none;
 	}
 
-	a.person:hover {
+	:global(a.person:hover) {
 		color: var(--color-acc);
 	}
 </style>

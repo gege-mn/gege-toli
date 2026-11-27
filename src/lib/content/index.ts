@@ -1,5 +1,5 @@
 import { about } from './about.ts';
-import { renderMarkdown, type RenderOptions } from './markdown.ts';
+import { renderWithOutline, type Heading, type RenderOptions } from './markdown.ts';
 import { policy } from './policy.ts';
 import { privacy } from './privacy.ts';
 import { reasonsMarkdown } from './reasons.ts';
@@ -7,7 +7,14 @@ import { terms } from './terms.ts';
 import type { Page, TextLocale } from './types.ts';
 
 export { aboutBichig } from './about.ts';
-export { escapeHtml, isSafeUrl, linksIn, renderMarkdown } from './markdown.ts';
+export {
+	escapeHtml,
+	isSafeUrl,
+	linksIn,
+	renderMarkdown,
+	renderWithOutline,
+	type Heading
+} from './markdown.ts';
 export { TEXT_LOCALES, type Page, type TextLocale } from './types.ts';
 
 export const PAGES = { about, policy, terms, privacy } as const;
@@ -45,6 +52,8 @@ export function pageMarkdown(
 
 export interface RenderedPage extends Omit<Page, 'body'> {
 	html: string;
+	/** Its headings of level 2 and 3, each with the id it has in `html`. */
+	headings: Heading[];
 }
 
 export function renderPage(
@@ -58,6 +67,6 @@ export function renderPage(
 		title,
 		description,
 		updated,
-		html: renderMarkdown(pageMarkdown(name, locale, values), options)
+		...renderWithOutline(pageMarkdown(name, locale, values), options)
 	};
 }

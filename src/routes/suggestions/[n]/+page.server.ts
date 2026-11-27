@@ -21,9 +21,10 @@ import {
 	ready,
 	routeWithNext
 } from '#lib/server/editorial/page-guard.ts';
-import { peopleByIds } from '#lib/server/editorial/pages.ts';
 import { here, numberParam } from '#lib/server/editorial/params.ts';
 import { formNumber, formText, overLimit, refused } from '#lib/server/editorial/post.ts';
+import { publicPage } from '#lib/server/cache.ts';
+import { people as peopleByIds } from '#lib/server/people.ts';
 import { bindings } from '#lib/server/platform.ts';
 import { atLeast, can } from '#lib/server/policy.ts';
 import type { SessionUser } from '#lib/session.ts';
@@ -67,7 +68,7 @@ export const load: PageServerLoad = async (event) => {
 		agree: editor && s.state === 'pending' && s.decidedBy !== user?.id,
 		hide: role !== null && atLeast(role.role, 'reviewer')
 	};
-	if (!user) event.setHeaders({ 'cache-control': 'public, max-age=60' });
+	publicPage(event);
 	return {
 		view: { ...view, entry: view.entry && { word: view.entry.word, version: view.entry.version } },
 		people,

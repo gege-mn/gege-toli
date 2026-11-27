@@ -1,12 +1,12 @@
 // The plain data the editorial pages are given, shared by their server loads and components.
 
-import type { Contributor } from '../contributors.ts';
+import type { FullName } from '../people.ts';
 import type { Status } from '../words.ts';
 
 /** How a page names a person: their name, or null to be shown by number. */
 export interface PersonView {
 	id: number;
-	name: Contributor['name'] | null;
+	name: FullName | null;
 }
 
 /** An entry, short, as a list shows it. */

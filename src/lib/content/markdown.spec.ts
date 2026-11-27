@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isSafeUrl, linksIn, renderMarkdown as md } from './markdown';
+import { isSafeUrl, linksIn, renderMarkdown as md, renderWithOutline } from './markdown';
 
 describe('renderMarkdown', () => {
 	it('renders headings, paragraphs and rules', () => {
@@ -107,5 +107,19 @@ describe('renderMarkdown', () => {
 		expect(md('## Гарчиг\r\n\r\nМонгол *бичиг*\r\n')).toBe(
 			'<h2>Гарчиг</h2>\n<p>Монгол <em>бичиг</em></p>'
 		);
+	});
+
+	it('gives headings ids in their own words, once each, for a table of contents', () => {
+		const { html, headings } = renderWithOutline(
+			'## Who *decides*\n\ntext\n\n### [Хэн](/a) шийддэг вэ?\n\n## Who decides\n\n#### Deep'
+		);
+		expect(headings).toEqual([
+			{ level: 2, id: 'who-decides', text: 'Who decides' },
+			{ level: 3, id: 'хэн-шийддэг-вэ', text: 'Хэн шийддэг вэ?' },
+			{ level: 2, id: 'who-decides-2', text: 'Who decides' }
+		]);
+		expect(html).toContain('<h2 id="who-decides">Who <em>decides</em></h2>');
+		expect(html).toContain('<h4>Deep</h4>');
+		expect(md('## A')).toBe('<h2>A</h2>');
 	});
 });
