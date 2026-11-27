@@ -3,8 +3,10 @@
 	// mode. With a twin (its Cyrillic), screen readers are given the twin and
 	// not the script, which few of them voice. A hyphen is drawn as the face's
 	// own (U+1806, on the spine of the word), while what a visitor copies is
-	// the spelling as stored.
+	// the spelling as stored. Invisible characters go into the page as
+	// character references, so no page source holds one as itself.
 	import type { ClassValue } from 'svelte/elements';
+	import { scriptHtml } from './html.ts';
 
 	type Props = {
 		text: string;
@@ -34,9 +36,11 @@
 	lang="mn-Mong"
 	aria-hidden={twin ? 'true' : undefined}
 >
+	<!-- eslint-disable svelte/no-at-html-tags -- escaped by scriptHtml -->
 	{#each parts as part, i (i)}{#if i > 0}<span class="hyphen">
 				<span class="stored">-</span>
-			</span>{/if}{part}{/each}
+			</span>{/if}{@html scriptHtml(part)}{/each}
+	<!-- eslint-enable svelte/no-at-html-tags -->
 </span>{#if twin}<span class="vh" lang="mn-Cyrl">{twin}</span>{/if}
 
 <style>
