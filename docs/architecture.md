@@ -690,9 +690,10 @@ the rest.
   language prefixes leave alone). Each lists every live entry's three
   addresses, each with all three as `xhtml:link` alternates (`mn-Mong`,
   `mn-MN`, `en`) and the bichig one as `x-default`.
-- `/robots.txt` keeps crawlers off search results, the API, accounts,
-  sign-in, review, admin, the suggest and split forms (in every language),
-  and the export's files, and names the sitemap. `ORIGIN` gives every
+- `/robots.txt` keeps crawlers off the API and admin (in every language)
+  and the export's files, and names the sitemap. It blocks no page that says
+  `noindex` (search, accounts, sign-in, review, the suggest and split forms):
+  a blocked page is never fetched, so its `noindex` would never be read. `ORIGIN` gives every
   absolute address.
 
 ## Export and snapshots
@@ -965,8 +966,22 @@ the window. Nothing is deleted: every undone event stays in the history.
   which scrolls down inside itself, and `canvas.ts` leaves the wheel to that
   box while it can still scroll. `RadioGroup` (choices as cards, side by side
   in bichig) and `Turnstile` are in the kit; numbers and dates from data go
-  through `formatNumber` and `formatDate` (`src/lib/ui/format.ts`: Mongolian
-  digits, shown upright, on the bichig site).
+  through `sayNumber`, `sayNumeral`, `sayNumbered` (`№ n`), `sayDate` or
+  `sayFigures` (`src/lib/ui/format.ts`) into `Figure.svelte`: Mongolian digits
+  standing upright on the bichig site, hidden from screen readers, with the
+  Cyrillic site's form read beside them. Inside a column of words (`Text`),
+  runs of up to three Mongolian digits stand upright; longer ones lie down.
+- **Focus.** A busy `Button` is `aria-disabled`, not `disabled`, so a pressed
+  submit keeps its focus; after a form comes back with a problem,
+  `focusProblem()` (`src/lib/ui/submit.ts`) moves focus to the first invalid
+  field. On the canvas, a link to a part of the page (`#today`) goes through
+  the canvas's glide and lands clear of the rail (`VerticalShell`). Touch
+  targets are 44px, grown with `::after` where the box is drawn smaller.
+- **Share card.** Every page has `static/og/toli-1.png` (named in
+  `src/lib/ui/card.ts`), drawn by `pnpm run og` (`scripts/og-card.ts`): the
+  mark and the Cyrillic name and tagline, set from the self-hosted
+  Commissioner as outlines and drawn by resvg. It has no bichig, which needs a
+  real shaper. A page may pass its own `image` to `Seo`.
 - **Words.** Components take a `Label`: a parameterless Paraglide message
   (`label={m.close}`), `say(m.key, inputs)` for one with inputs, or a string of
   data. On the bichig site every word shown is bichig, `aria-hidden`, with its
@@ -984,47 +999,55 @@ draft 'Кирилл'` drafts the romanization from the converter and the
   hairline, no shadows. Commissioner across, Noto Sans Mongolian 3.103 for the
   script, both self-hosted in `static/fonts/` (`README.md` there). Review
   status: ruled green and filled, proposed blue, unreviewed grey and dashed,
-  rejected red and outlined, each with its own icon.
+  rejected red and outlined, each with its own icon. Each face falls back to
+  the other (Noto has no Latin or Cyrillic, Commissioner no Mongolian digits),
+  so neither drops to a system face. `src/lib/ui/contrast.test.ts` computes
+  every text and background pair the site relies on from `layout.css`, day
+  and night: text 4.5:1, a field's edge (`--color-edge`) and the focus ring
+  3:1.
+- **Cyrillic beside the script** (`Gloss.svelte`): where a first visitor
+  decides (a page's heading, a form's lead), the Cyrillic stands small and
+  dim beside the bichig, hidden from screen readers.
 
 ## Code layout
 
-| path                                  | what                                                                                                                                   |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/lib/words.ts`, `contributors.ts` | the public formats and their checks                                                                                                    |
-| `src/lib/server/db.ts`                | D1 helpers: typed queries, batches, paging                                                                                             |
-| `src/lib/server/events.ts`            | the event log: append, read, verify the chain                                                                                          |
-| `src/lib/server/entries.ts`           | read and change entries; `planEntryChanges` for other batches                                                                          |
-| `src/lib/server/auth/`                | tokens, sessions, passkeys, mail, Turnstile, rate limits, `next.ts` (`safeNext`)                                                       |
-| `src/lib/server/guard.ts`             | signed in, ready, allowed, fresh passkey: one call at the top of a load or action                                                      |
-| `src/lib/server/account.ts`           | what the account forms read: the name without JavaScript, the sent-to cookie                                                           |
-| `src/lib/account/`                    | the name fields and their preview, the passkey buttons and their browser side                                                          |
-| `src/lib/server/policy.ts`            | roles, what each may do, promotion thresholds                                                                                          |
-| `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback; the editorial pages' reads and posts                                         |
-| `src/lib/editorial/`                  | what the editorial pages share with the browser: the proposal diff, the word form, field errors                                        |
-| `src/lib/server/admin/`               | what the admin pages read and do: people, abilities, passkey resets, the rollback seal                                                 |
-| `src/lib/admin/`                      | the admin pages' components, labels and steps                                                                                          |
-| `src/lib/events/`                     | the event hash, the public event format and its file checker                                                                           |
-| `src/lib/server/export/`              | the nightly export and monthly snapshots                                                                                               |
-| `src/lib/search/`                     | folding (shared with the browser) and the search statement                                                                             |
-| `src/lib/server/search.ts`            | runs search and spelling lookups; `suggest.ts`, `feeds.ts`                                                                             |
-| `src/lib/server/platform.ts`          | bindings and `ORIGIN` for routes, the data centre's cache                                                                              |
-| `src/lib/server/cache.ts`             | `Cache-Control` for public pages, page numbers from the address                                                                        |
-| `src/lib/server/people.ts`            | contributors: names, counts, what each reviewed and did, role history                                                                  |
-| `src/lib/server/texts.ts`             | the long texts for a page, with the live word count and links in its language                                                          |
-| `src/lib/server/downloads.ts`         | the snapshot manifest and the export head from R2, as the download page shows them                                                     |
-| `src/lib/people.ts`                   | a person's name in the page's script, with fallbacks; `№ n` for those shown by number                                                  |
-| `src/lib/info/`                       | what the text pages share (`TextPage.svelte`) and the role and event labels                                                            |
-| `src/lib/server/history.ts`           | events as the history, changes and log pages show them; `people.ts`, `cache.ts`                                                        |
-| `src/lib/diff.ts`, `history.ts`       | an entry's changes field by field; the event views the pages are given                                                                 |
-| `src/lib/shell/`                      | locales, the two shells, the rail and top bar, language menu and offer, bichig text                                                    |
-| `src/lib/ui/`                         | components, each laid out in either mode                                                                                               |
-| `src/lib/testing/`                    | test helpers: `renderIn(locale, Component, props, page)`                                                                               |
-| `src/lib/bichig/`                     | romanization, code points, checks, drafts for `ScriptInput`                                                                            |
-| `src/lib/content/`                    | long texts (Markdown in `.ts`), rejection reasons, glossary                                                                            |
-| `src/routes/`                         | pages, thin: they load through `src/lib/server` and render                                                                             |
-| `worker/`                             | the Worker entry: SvelteKit's fetch plus `scheduled`                                                                                   |
-| `scripts/`                            | `check-data.ts`, `seed.ts`, `owner.ts`, `owner-recover.ts`, `export-local.ts`, `bichig-messages.ts`, `draft-bichig.ts`, `paraglide.js` |
-| `migrations/`                         | D1 migrations                                                                                                                          |
+| path                                  | what                                                                                                                                                 |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/words.ts`, `contributors.ts` | the public formats and their checks                                                                                                                  |
+| `src/lib/server/db.ts`                | D1 helpers: typed queries, batches, paging                                                                                                           |
+| `src/lib/server/events.ts`            | the event log: append, read, verify the chain                                                                                                        |
+| `src/lib/server/entries.ts`           | read and change entries; `planEntryChanges` for other batches                                                                                        |
+| `src/lib/server/auth/`                | tokens, sessions, passkeys, mail, Turnstile, rate limits, `next.ts` (`safeNext`)                                                                     |
+| `src/lib/server/guard.ts`             | signed in, ready, allowed, fresh passkey: one call at the top of a load or action                                                                    |
+| `src/lib/server/account.ts`           | what the account forms read: the name without JavaScript, the sent-to cookie                                                                         |
+| `src/lib/account/`                    | the name fields and their preview, the passkey buttons and their browser side                                                                        |
+| `src/lib/server/policy.ts`            | roles, what each may do, promotion thresholds                                                                                                        |
+| `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback; the editorial pages' reads and posts                                                       |
+| `src/lib/editorial/`                  | what the editorial pages share with the browser: the proposal diff, the word form, field errors                                                      |
+| `src/lib/server/admin/`               | what the admin pages read and do: people, abilities, passkey resets, the rollback seal                                                               |
+| `src/lib/admin/`                      | the admin pages' components, labels and steps                                                                                                        |
+| `src/lib/events/`                     | the event hash, the public event format and its file checker                                                                                         |
+| `src/lib/server/export/`              | the nightly export and monthly snapshots                                                                                                             |
+| `src/lib/search/`                     | folding (shared with the browser) and the search statement                                                                                           |
+| `src/lib/server/search.ts`            | runs search and spelling lookups; `suggest.ts`, `feeds.ts`                                                                                           |
+| `src/lib/server/platform.ts`          | bindings and `ORIGIN` for routes, the data centre's cache                                                                                            |
+| `src/lib/server/cache.ts`             | `Cache-Control` for public pages, page numbers from the address                                                                                      |
+| `src/lib/server/people.ts`            | contributors: names, counts, what each reviewed and did, role history                                                                                |
+| `src/lib/server/texts.ts`             | the long texts for a page, with the live word count and links in its language                                                                        |
+| `src/lib/server/downloads.ts`         | the snapshot manifest and the export head from R2, as the download page shows them                                                                   |
+| `src/lib/people.ts`                   | a person's name in the page's script, with fallbacks; `№ n` for those shown by number                                                                |
+| `src/lib/info/`                       | what the text pages share (`TextPage.svelte`) and the role and event labels                                                                          |
+| `src/lib/server/history.ts`           | events as the history, changes and log pages show them; `people.ts`, `cache.ts`                                                                      |
+| `src/lib/diff.ts`, `history.ts`       | an entry's changes field by field; the event views the pages are given                                                                               |
+| `src/lib/shell/`                      | locales, the two shells, the rail and top bar, language menu and offer, bichig text                                                                  |
+| `src/lib/ui/`                         | components, each laid out in either mode                                                                                                             |
+| `src/lib/testing/`                    | test helpers: `renderIn(locale, Component, props, page)`                                                                                             |
+| `src/lib/bichig/`                     | romanization, code points, checks, drafts for `ScriptInput`                                                                                          |
+| `src/lib/content/`                    | long texts (Markdown in `.ts`), rejection reasons, glossary                                                                                          |
+| `src/routes/`                         | pages, thin: they load through `src/lib/server` and render                                                                                           |
+| `worker/`                             | the Worker entry: SvelteKit's fetch plus `scheduled`                                                                                                 |
+| `scripts/`                            | `check-data.ts`, `seed.ts`, `owner.ts`, `owner-recover.ts`, `export-local.ts`, `bichig-messages.ts`, `draft-bichig.ts`, `og-card.ts`, `paraglide.js` |
+| `migrations/`                         | D1 migrations                                                                                                                                        |
 
 Server modules take the `D1Database` (and other bindings) as arguments, so
 tests can pass a local one. Routes get them through `bindings(event)`
@@ -1038,7 +1061,7 @@ Tooling notes:
   pre-bundling: a pre-bundled copy throws `redirect()` and `error()` as
   objects the kit's own copy does not recognise, and each became a 500 in
   `dev`.
-- `_headers` (long cache for `/fonts/*`) sits in the project root, not
+- `_headers` (long cache for `/fonts/*` and `/og/*`) sits in the project root, not
   `static/`: the Cloudflare adapter refuses it there.
 - `tsconfig.json` has `checkJs: false`, because Paraglide's compiled JS in
   `src/lib/paraglide/` (generated, ignored) does not type-check against the
@@ -1049,7 +1072,8 @@ Tooling notes:
 
 ## Testing
 
-No browser runs in tests for now. Vitest only:
+No browser runs in tests for now; what only a browser can show is checked by
+eye from `docs/browser-checks.md` before a release. Vitest only:
 
 - Pure modules (folding, formats, policy, hashing, export rendering) are unit
   tested.

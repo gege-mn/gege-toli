@@ -199,19 +199,11 @@ export async function sitemapPage(
 	].join('\n');
 }
 
-// Pages that are for one person, or endless (every query is a page), in every language.
-const PRIVATE = [
-	'/api/',
-	'/search',
-	'/account',
-	'/signin',
-	'/auth/',
-	'/review',
-	'/admin',
-	'/new',
-	'/w/*/suggest',
-	'/w/*/split'
-];
+// The API and admin hold nothing for a crawler, in any language. Every other
+// private or endless page (search, accounts, sign-in, review, the suggest and
+// split forms) says `noindex` instead: a page blocked here is never fetched,
+// so its `noindex` is never read, and a link to it can still be listed.
+const PRIVATE = ['/api/', '/admin'];
 // Big files for people to download, not pages to index.
 const FILES = ['/data/', '/dl/'];
 

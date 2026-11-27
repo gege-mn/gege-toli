@@ -13,7 +13,8 @@
 	import Card from '#lib/ui/Card.svelte';
 	import CopyButton from '#lib/ui/CopyButton.svelte';
 	import EntryCard from '#lib/ui/EntryCard.svelte';
-	import { numeral, termLabel, termMeaning } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayNumbered, termLabel, termMeaning } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Person from '#lib/ui/Person.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -63,8 +64,13 @@
 		name: headword,
 		alternateName: [...word.cyrillic.slice(1), word.roman],
 		termCode: String(word.id),
-		description: termMeaning(status, 'mn-MN'),
-		inLanguage: 'mn',
+		description: termMeaning(status, locale === 'en' ? 'en' : 'mn-MN'),
+		// The term is Mongolian in Cyrillic; the description is in the page's language.
+		inLanguage: isBichig(locale)
+			? ['mn-Mong', 'mn-Cyrl']
+			: locale === 'en'
+				? ['mn-Cyrl', 'en']
+				: 'mn-Cyrl',
 		url: ORIGIN + localize(`/w/${word.id}`),
 		license: DATA_LICENCE.href,
 		inDefinedTermSet: {
@@ -92,7 +98,9 @@
 
 	<header class="hero">
 		<p class="number">
-			<span class={vertical ? 'upright-number' : undefined}>№ {numeral(word.id)}</span>
+			<span class={vertical ? 'upright-number' : undefined}>
+				<Figure of={sayNumbered(word.id)} />
+			</span>
 		</p>
 		<h1 class="title">
 			<Bichig text={word.bichig} twin={headword} size="var(--hero)" class="script" />
@@ -146,7 +154,13 @@
 			<ul class="misspellings">
 				{#each word.misspellings as wrong (wrong.bichig)}
 					<li>
-						<Bichig text={wrong.bichig} twin={wrong.roman} size="xl" class="wrong" />
+						<Bichig
+							text={wrong.bichig}
+							twin={wrong.roman}
+							twinLang="mn-Latn"
+							size="xl"
+							class="wrong"
+						/>
 						<span class="roman" lang="mn-Latn" aria-hidden="true">{wrong.roman}</span>
 					</li>
 				{/each}
@@ -615,11 +629,15 @@
 		font-size: 1.0625rem;
 	}
 
+	/* Cyrillic that wraps into several columns needs a definite length of
+	   column (its height) to count them by; without one it is laid out as a
+	   single column and the rest is clipped. The window gives the length. */
 	.v .meaning {
 		max-width: none;
 		font-size: 0.875rem;
 		white-space: normal;
-		max-height: min(100%, 22rem);
+		height: min(22rem, calc(100dvh - 8rem));
+		max-height: none;
 	}
 
 	.v .facts,
@@ -709,7 +727,7 @@
 	}
 
 	.v .citation {
-		max-height: min(100%, 24rem);
+		height: min(24rem, calc(100dvh - 8rem));
 		border-left: 0;
 		border-top: 3px solid var(--color-acc);
 		border-radius: 0 0 var(--radius-sm) var(--radius-sm);

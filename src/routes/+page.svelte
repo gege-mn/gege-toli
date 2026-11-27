@@ -18,7 +18,9 @@
 	import Button from '#lib/ui/Button.svelte';
 	import EntryItem from '#lib/ui/EntryItem.svelte';
 	import Examples from '#lib/ui/Examples.svelte';
-	import { formatDate, formatNumber } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayDate, sayNumber } from '#lib/ui/format.ts';
+	import Gloss from '#lib/ui/Gloss.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import type { IconName } from '#lib/ui/icons.ts';
 	import SearchBox from '#lib/ui/SearchBox.svelte';
@@ -82,9 +84,7 @@
 				<p class="lead"><Text of={m.siteDescription} /></p>
 				<!-- Most readers of the bichig site read Cyrillic faster: here, where a
 				     first visitor decides, the words stand beside the script too. -->
-				<p class="gloss" lang="mn-Cyrl" aria-hidden="true">
-					{m.siteDescription({}, { locale: SPOKEN })}
-				</p>
+				<Gloss of={m.siteDescription} />
 			{:else}
 				<div class="words">
 					<h1 id="home-title">{m.siteName()}</h1>
@@ -108,14 +108,14 @@
 	<section class="counts" aria-labelledby="home-counts">
 		<h2 id="home-counts"><Text of={m.search_counts} /></h2>
 		<div class="total">
-			<span class="number upright-number">{formatNumber(data.counts.total)}</span>
+			<span class="number upright-number"><Figure of={sayNumber(data.counts.total)} /></span>
 			<span class="label"><Text of={m.search_countTotal} /></span>
 		</div>
 		<ul class="statuses">
 			{#each STATUSES as status (status)}
 				<li>
 					<StatusBadge {status} />
-					<span class="number upright-number">{formatNumber(data.counts[status])}</span>
+					<span class="number upright-number"><Figure of={sayNumber(data.counts[status])} /></span>
 				</li>
 			{/each}
 		</ul>
@@ -133,7 +133,9 @@
 							{#snippet note()}
 								<span class="change">
 									<Text of={CHANGE[change.type] ?? m.search_changeEdit} />
-									<time class="upright-number" datetime={change.at}>{formatDate(change.at)}</time>
+									<time class="upright-number" datetime={change.at}>
+										<Figure of={sayDate(change.at)} />
+									</time>
 								</span>
 							{/snippet}
 						</EntryItem>
@@ -421,16 +423,6 @@
 	.v .empty :global(.mongol) {
 		--leading: 1.6;
 		max-height: calc(100dvh - 6rem);
-	}
-
-	.gloss {
-		max-height: 100%;
-		color: var(--color-dim);
-		font-size: 0.8125rem;
-		font-weight: 500;
-		line-height: 1.3;
-		writing-mode: vertical-lr;
-		white-space: nowrap;
 	}
 
 	/* The field lies flat, standing at the height a hand reaches first. */

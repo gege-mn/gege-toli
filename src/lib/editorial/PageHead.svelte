@@ -2,7 +2,8 @@
 	// The head of an editorial page: its title and what it is for. On the bichig site the title's
 	// Cyrillic stands beside it too, small, since this is where a visitor decides what to do.
 	import type { Snippet } from 'svelte';
-	import { isVertical, SPOKEN } from '#lib/shell/locale.ts';
+	import { isVertical } from '#lib/shell/locale.ts';
+	import Gloss from '#lib/ui/Gloss.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import type { Message } from '#lib/ui/words.ts';
 
@@ -16,7 +17,7 @@
 <header class={['head', vertical ? 'v' : 'h']}>
 	<h1><Text of={title} /></h1>
 	{#if vertical}
-		<p class="gloss" lang="mn-Cyrl" aria-hidden="true">{title({}, { locale: SPOKEN })}</p>
+		<Gloss of={title} />
 	{/if}
 	{#if lead}<p class="lead"><Text of={lead} /></p>{/if}
 	{@render after?.()}
@@ -77,15 +78,5 @@
 	.v .lead :global(.mongol) {
 		--leading: 1.6;
 		max-height: calc(100dvh - 4rem);
-	}
-
-	.gloss {
-		max-height: 100%;
-		color: var(--color-dim);
-		font-size: 0.8125rem;
-		font-weight: 500;
-		line-height: 1.3;
-		writing-mode: vertical-lr;
-		white-space: nowrap;
 	}
 </style>

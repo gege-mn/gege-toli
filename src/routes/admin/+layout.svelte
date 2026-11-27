@@ -75,6 +75,7 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
+		min-height: 2.75rem;
 		padding: 0.5rem 0.875rem;
 		border-radius: var(--radius-md);
 		color: var(--color-dim);

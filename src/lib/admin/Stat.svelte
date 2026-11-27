@@ -4,7 +4,8 @@
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import type { Label } from '#lib/ui/words.ts';
-	import { formatNumber } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayNumber } from '#lib/ui/format.ts';
 
 	type Props = { value: number; label: Label; href?: string; tone?: 'plain' | 'warn' };
 
@@ -18,7 +19,7 @@
 	{href}
 	class={['stat', tone, vertical && 'v', href && 'link']}
 >
-	<span class="value upright-number">{formatNumber(value)}</span>
+	<span class="value upright-number"><Figure of={sayNumber(value)} /></span>
 	<span class="label"><Text of={label} /></span>
 </svelte:element>
 

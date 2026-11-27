@@ -7,10 +7,11 @@
 	// panels between them.
 	import { m } from '#lib/paraglide/messages.js';
 	import type { FileLink, SnapshotFile } from '#lib/server/downloads.ts';
-	import { isVertical } from '#lib/shell/locale.ts';
+	import { getLocale, isBichig, isVertical, SPOKEN } from '#lib/shell/locale.ts';
 	import { DATA_LICENCE, ORIGIN, REPOSITORY } from '#lib/shell/site.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import Figure from '#lib/ui/Figure.svelte';
 	import { formatBytes, sayFormatted, sayNumber } from '#lib/ui/format.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -57,8 +58,13 @@
 		description: m.seoInfoDownloadDescription(),
 		url: ORIGIN + '/download',
 		license: DATA_LICENCE.href,
-		creator: { '@type': 'Organization', name: 'Gege Toli contributors' },
-		distribution: (newest?.files ?? []).map((f) => ({
+		// Cyrillic on the bichig site, as its other metadata is.
+		creator: {
+			'@type': 'Organization',
+			name: m.word_citeAuthors({}, { locale: isBichig() ? SPOKEN : getLocale() })
+		},
+		// Left out, not empty, before the first snapshot.
+		distribution: newest?.files.map((f) => ({
 			'@type': 'DataDownload',
 			encodingFormat: f.label,
 			contentUrl: ORIGIN + f.href
@@ -147,7 +153,7 @@
 				{#each [{ label: m.info_dlWords, n: today.words }, { label: m.info_peopleTitle, n: today.contributors }, { label: m.info_dlEvents, n: today.events }] as count, i (i)}
 					<div>
 						<dt><Text of={count.label} /></dt>
-						<dd><Text of={sayNumber(count.n)} class="number" /></dd>
+						<dd><Figure of={sayNumber(count.n)} class="number" /></dd>
 					</div>
 				{/each}
 			</dl>

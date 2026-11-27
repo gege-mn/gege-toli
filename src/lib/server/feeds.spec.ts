@@ -247,21 +247,24 @@ describe('GET /sitemap.xml', () => {
 });
 
 describe('GET /robots.txt', () => {
-	it('keeps crawlers off private and endless pages in every language, and names the sitemap', async () => {
+	it('keeps crawlers off the API, admin and files only, and names the sitemap', async () => {
 		const response = await robotsGET(event('/robots.txt'));
 		const body = await response.text();
 		expect(response.headers.get('content-type')).toBe('text/plain; charset=utf-8');
 		expect(body.startsWith('User-agent: *\n')).toBe(true);
+		for (const p of ['/api/', '/admin', '/en/admin', '/mn/admin', '/data/', '/dl/']) {
+			expect(body).toContain(`Disallow: ${p}\n`);
+		}
+		// Pages that say `noindex` must be fetched for it to be read.
 		for (const p of [
 			'/search',
-			'/mn/search',
 			'/en/search',
-			'/api/',
 			'/account',
-			'/en/admin',
+			'/signin',
+			'/review',
 			'/mn/w/*/suggest'
 		]) {
-			expect(body).toContain(`Disallow: ${p}\n`);
+			expect(body).not.toContain(`Disallow: ${p}\n`);
 		}
 		expect(body).not.toMatch(/Disallow: \/(w|s|mn|en)?\n/);
 		expect(body).toContain(`\nSitemap: ${ORIGIN}/sitemap.xml\n`);

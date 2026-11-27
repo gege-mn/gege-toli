@@ -7,7 +7,8 @@
 	import Badge from '#lib/ui/Badge.svelte';
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
-	import { formatDate, formatNumber } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayDate, sayNumber } from '#lib/ui/format.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Label } from '#lib/ui/words.ts';
@@ -52,20 +53,24 @@
 	</span>
 	<span class="by">
 		<Person id={item.actor} {people} />
-		<time class="date" datetime={item.createdAt}>{formatDate(item.createdAt)}</time>
+		<time class="date" datetime={item.createdAt}><Figure of={sayDate(item.createdAt)} /></time>
 	</span>
 	<span class="counts">
-		<span class="count" aria-label="{spoken(m.ed_votesFor)}: {item.up}">
+		<!-- A span's aria-label is not read out: each count says what it counts in hidden words. -->
+		<span class="count">
 			<Icon name="chevron-up" size={16} />
-			<span class="upright-number">{formatNumber(item.up)}</span>
+			<span class="vh">{spoken(m.ed_votesFor)}:</span>
+			<span class="upright-number"><Figure of={sayNumber(item.up)} /></span>
 		</span>
-		<span class="count" aria-label="{spoken(m.ed_votesAgainst)}: {item.down}">
+		<span class="count">
 			<Icon name="chevron-down" size={16} />
-			<span class="upright-number">{formatNumber(item.down)}</span>
+			<span class="vh">{spoken(m.ed_votesAgainst)}:</span>
+			<span class="upright-number"><Figure of={sayNumber(item.down)} /></span>
 		</span>
-		<span class="count" aria-label="{spoken(m.ed_comments)}: {item.comments}">
+		<span class="count">
 			<Icon name="suggest" size={16} />
-			<span class="upright-number">{formatNumber(item.comments)}</span>
+			<span class="vh">{spoken(m.ed_comments)}:</span>
+			<span class="upright-number"><Figure of={sayNumber(item.comments)} /></span>
 		</span>
 	</span>
 	{#if action}

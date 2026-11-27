@@ -61,7 +61,13 @@
 	>
 		<Icon name="user" size={18} />
 		{#if name && bichig}
-			<Bichig text={name} class="name" />
+			<span class="fit" style:--letters={[...name].length}>
+				<Bichig
+					text={name}
+					class="name"
+					size="clamp(0.6875rem, calc(12.7rem / var(--letters)), 1.25rem)"
+				/>
+			</span>
 		{:else}
 			<span class={['name', bichig && 'number upright-number']}>{name ?? number}</span>
 		{/if}
@@ -168,6 +174,13 @@
 		--leading: 1.3;
 		max-height: 7rem;
 		overflow: hidden;
+	}
+
+	/* A long name is set smaller to stand whole in the pill rather than be
+	   cut off at its foot: a letter takes about 0.55em down the column, so
+	   7rem holds 12.7rem / letters of type. Only the very longest is cut. */
+	.fit {
+		display: contents;
 	}
 
 	.upright .number {

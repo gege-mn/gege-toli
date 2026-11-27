@@ -5,7 +5,6 @@
 	import { applySpine } from '@gege-mn/vertical-ui';
 	import { dev } from '$app/env';
 	import HorizontalShell from '#lib/shell/HorizontalShell.svelte';
-	import LanguageOffer from '#lib/shell/LanguageOffer.svelte';
 	import { getLocale, isBichig, isVertical } from '#lib/shell/locale.ts';
 	import VerticalShell from '#lib/shell/VerticalShell.svelte';
 	import type { LayoutProps } from './$types';
@@ -35,7 +34,6 @@
 
 {#if isVertical(locale)}
 	<VerticalShell user={data.user}>{@render children()}</VerticalShell>
-	<LanguageOffer />
 {:else}
 	<HorizontalShell user={data.user}>{@render children()}</HorizontalShell>
 {/if}

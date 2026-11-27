@@ -12,7 +12,8 @@
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { sayDate, sayFormatted, sayNumber } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayDate, sayFormatted, sayNumber, sayNumbered } from '#lib/ui/format.ts';
 	import Pagination from '#lib/ui/Pagination.svelte';
 	import PersonName from '#lib/ui/PersonName.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -85,7 +86,7 @@
 		<div class="who">
 			<h1>
 				{#if vertical && !name}
-					<span class="upright-number">{numbered(person.id)}</span>
+					<span class="upright-number"><Figure of={sayNumbered(person.id)} /></span>
 				{:else}
 					<PersonName {person} />
 				{/if}
@@ -102,7 +103,9 @@
 						{/each}
 					</dl>
 				{/if}
-				{#if isBichig()}<p class="number upright-number">{numbered(person.id)}</p>{/if}
+				{#if isBichig()}<p class="number upright-number">
+						<Figure of={sayNumbered(person.id)} />
+					</p>{/if}
 				<p class="facts">
 					{#if person.role}<Badge label={roleLabel(person.role)} tone="accent" />{/if}
 					{#if person.joined}
@@ -126,7 +129,7 @@
 		{#each tally as t, i (i)}
 			<div>
 				<dt><Text of={t.label} /></dt>
-				<dd><Text of={sayNumber(t.n)} class="figure" /></dd>
+				<dd><Figure of={sayNumber(t.n)} /></dd>
 			</div>
 		{/each}
 	</dl>
@@ -137,7 +140,7 @@
 			<ol class="roles">
 				{#each data.roles as change (change.id)}
 					<li>
-						<time datetime={change.at}><Text of={sayDate(change.at)} /></time>
+						<time datetime={change.at}><Figure of={sayDate(change.at)} /></time>
 						<span class="change">
 							<Badge label={roleLabel(change.from)} />
 							<Icon name="arrow-right" size={16} class="arrow" />
@@ -163,7 +166,7 @@
 					<li>
 						{@render entry(item)}
 						<StatusBadge status={item.status} />
-						<time datetime={item.date}><Text of={sayDate(item.date)} /></time>
+						<time datetime={item.date}><Figure of={sayDate(item.date)} /></time>
 					</li>
 				{/each}
 			</ol>
@@ -198,10 +201,10 @@
 						{#if work.suggestion !== null}
 							<a class="suggestion" href={localize(`/suggestions/${work.suggestion}`)}>
 								<Text of={m.info_suggestion} />
-								<span class="upright-number">{numbered(work.suggestion)}</span>
+								<span class="upright-number"><Figure of={sayNumbered(work.suggestion)} /></span>
 							</a>
 						{/if}
-						<time datetime={work.at}><Text of={sayDate(work.at)} /></time>
+						<time datetime={work.at}><Figure of={sayDate(work.at)} /></time>
 					</li>
 				{/each}
 			</ol>

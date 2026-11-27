@@ -147,10 +147,22 @@
 	}
 
 	.upright > :global(*),
-	.upright :global(ul > li) {
+	.upright :global(:is(ul, ol) > li) {
 		inline-size: var(--measure);
+		/* A block cannot be split between columns. One taller than a column
+		   scrolls within itself, with a scrollbar to say so, rather than run
+		   off the foot of the page unseen. */
+		max-block-size: 100%;
+		overflow-y: auto;
 		margin: 0;
 		writing-mode: horizontal-tb;
+	}
+
+	/* In a short window a column is short: wider blocks are fewer lines tall. */
+	@media (height < 34rem) {
+		.upright {
+			--measure: min(34rem, calc(100vw - var(--rail) - 3 * var(--space)));
+		}
 	}
 
 	.upright > :global(* + *),
@@ -166,13 +178,22 @@
 
 	/* A long list would run off the foot of a column, so its items flow on
 	   their own; the bullet is drawn, since the list box is gone. */
-	.upright :global(ul) {
+	.upright :global(:is(ul, ol)) {
 		display: contents;
 	}
 
-	.upright :global(ul > li) {
+	.upright :global(ol) {
+		counter-reset: item;
+	}
+
+	.upright :global(:is(ul, ol) > li) {
 		position: relative;
 		padding-left: 1.1em;
+	}
+
+	.upright :global(ol > li) {
+		padding-left: 1.6em;
+		counter-increment: item;
 	}
 
 	.upright :global(ul > li::before) {
@@ -180,5 +201,13 @@
 		position: absolute;
 		left: 0.2em;
 		color: var(--color-dim);
+	}
+
+	.upright :global(ol > li::before) {
+		content: counter(item) '.';
+		position: absolute;
+		left: 0;
+		color: var(--color-dim);
+		font-variant-numeric: tabular-nums;
 	}
 </style>

@@ -2,7 +2,7 @@ import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
 import { nameValues } from '#lib/server/auth/names.ts';
 import { locales, type Locale } from '#lib/shell/locale.ts';
-import { renderIn } from '#lib/testing/render.ts';
+import { renderIn, skippedHeading } from '#lib/testing/render.ts';
 import VerifyPage from '../auth/verify/+page.svelte';
 import SentPage from '../signin/sent/+page.svelte';
 import SignInPage from '../signin/+page.svelte';
@@ -190,5 +190,19 @@ describe.each(locales)('the account pages in %s', (locale) => {
 		expect(body).toContain('name="sure"');
 		expect(body).not.toContain('id="editor-title"');
 		expect(body).toContain('CC BY 4.0');
+	});
+
+	it('go down their headings one level at a time', () => {
+		const setup = renderIn(
+			locale,
+			SetupPage,
+			page({ number: 12, values: nameValues(null), display: 'numbered', redirectTo: null }),
+			{ path: '/account/setup', routeId: '/account/setup' }
+		).body;
+		expect(skippedHeading(setup)).toBeNull();
+		// The preview is not a live region: it would be read out at every key typed.
+		expect(setup).not.toContain('aria-live="polite"><h');
+		expect(setup).toMatch(/<section class="preview[^"]*" aria-labelledby="[^"]*">/);
+		if (vertical) expect(setup).toContain('<span class="vh" lang="mn-Cyrl">№ 12</span>');
 	});
 });

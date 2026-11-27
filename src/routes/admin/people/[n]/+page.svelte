@@ -4,7 +4,8 @@
 	// may do about them. Each action opens its confirmation here (`?do=`),
 	// which says what will happen and asks why, and works without JavaScript.
 	import Confirm from '#lib/admin/Confirm.svelte';
-	import { formatDate, formatNumber } from '#lib/ui/format.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { formatNumber, sayDate, sayFigures } from '#lib/ui/format.ts';
 	import FreeText from '#lib/admin/FreeText.svelte';
 	import { REQUEST, ROLE, THRESHOLD, THRESHOLDS_FOR, type Threshold } from '#lib/admin/labels.ts';
 	import { numbered, spokenName } from '#lib/people.ts';
@@ -79,7 +80,7 @@
 		</div>
 		<p class="joined">
 			<Text of={m.admin_joined} />
-			<span class="upright-number">{formatDate(p.createdAt)}</span>
+			<span class="upright-number"><Figure of={sayDate(p.createdAt)} /></span>
 		</p>
 		<div class="links">
 			<Button
@@ -321,7 +322,7 @@
 		<Section id="block" title={m.admin_blockedTitle} tone="wash">
 			<p class="line">
 				<Text of={m.admin_blockedSince} />
-				<span class="upright-number">{formatDate(p.blockedAt)}</span>
+				<span class="upright-number"><Figure of={sayDate(p.blockedAt)} /></span>
 			</p>
 			{#if p.blockedReason}<FreeText text={p.blockedReason} />{/if}
 			<p class="private"><Icon name="info" size={16} /><Text of={m.admin_reasonPrivate} /></p>
@@ -341,10 +342,14 @@
 						<Icon name={met ? 'done' : 'unreviewed'} size={18} />
 						<Text of={THRESHOLD[t]} />
 						{#if prog && t !== 'verified'}
+							{@const unit = t === 'share' ? '%' : ''}
 							<span class="upright-number figure">
-								{formatNumber(prog.value)}{t === 'share' ? '%' : ''} / {formatNumber(
-									prog.target
-								)}{t === 'share' ? '%' : ''}
+								<Figure
+									of={sayFigures(
+										(l) =>
+											`${formatNumber(prog.value, l)}${unit} / ${formatNumber(prog.target, l)}${unit}`
+									)}
+								/>
 							</span>
 						{/if}
 						<span class="vh"><Text of={met ? m.admin_met : m.admin_unmet} /></span>
@@ -393,7 +398,7 @@
 			<ul class="list">
 				{#each d.blocks as b (`b${b.id}`)}
 					<li class="row">
-						<span class="upright-number date">{formatDate(b.at)}</span>
+						<span class="upright-number date"><Figure of={sayDate(b.at)} /></span>
 						<Badge
 							label={b.action === 'block' ? m.admin_blocked : m.admin_unblocked}
 							tone={b.action === 'block' ? 'danger' : 'ok'}
@@ -412,7 +417,7 @@
 				{/each}
 				{#each d.resets as r (`r${r.id}`)}
 					<li class="row">
-						<span class="upright-number date">{formatDate(r.at)}</span>
+						<span class="upright-number date"><Figure of={sayDate(r.at)} /></span>
 						<Badge label={m.admin_passkeysCleared} tone="warn" icon="key" />
 						<span class="meta">
 							<Text of={m.admin_by} />
@@ -609,5 +614,13 @@
 	.v .threshold :global(.mongol),
 	.v .meta :global(.mongol) {
 		max-height: 12rem;
+	}
+
+	/* Many badges, or a long line of facts, go on in the next column. */
+	.v .badges,
+	.v .meta {
+		flex-wrap: wrap;
+		align-content: flex-start;
+		max-height: calc(100dvh - 8rem);
 	}
 </style>

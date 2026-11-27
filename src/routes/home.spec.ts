@@ -3,7 +3,7 @@ import type { Locale } from '#lib/paraglide/runtime.js';
 import { changeEntry } from '#lib/server/entries.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import { putWords, realWords } from '#lib/server/test/words.ts';
-import { renderIn, strayInvisibles } from '#lib/testing/render.ts';
+import { renderIn, skippedHeading, strayInvisibles } from '#lib/testing/render.ts';
 import type { EntrySummary } from '#lib/ui/entry.ts';
 import { formatNumber } from '#lib/ui/format.ts';
 import { load } from './+page.server';
@@ -162,5 +162,21 @@ describe('the home page', () => {
 		const words = [...body.matchAll(/<span class="mongol text[^"]*"([^>]*)>/g)];
 		expect(words.length).toBeGreaterThan(8);
 		for (const [span, rest] of words) expect(rest, span).toContain('aria-hidden="true"');
+	});
+
+	it('reads every number and day in Cyrillic on the bichig site, and keeps its headings in order', async () => {
+		await edit();
+		const { data } = await call();
+		const counted = { ...data, counts: { ...data.counts, total: 53643 } };
+		const { body } = render('mn-Mong', counted);
+		expect(body).toContain(
+			`aria-hidden="true">${formatNumber(53643, 'mn-Mong')}</span><span class="vh" lang="mn-Cyrl">${formatNumber(53643, 'mn-MN')}</span>`
+		);
+		expect(body).toMatch(
+			/<time[^>]*><span[^>]*aria-hidden="true">[᠐-᠙·]+<\/span><span class="vh" lang="mn-Cyrl">\d{4}\.\d\d\.\d\d<\/span><\/time>/u
+		);
+		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
+			expect(skippedHeading(render(locale, counted).body), locale).toBeNull();
+		}
 	});
 });
