@@ -1,6 +1,6 @@
 // ScriptInput's words in the page's language. The tool is laid out across in
 // every mode, so on the bichig site it speaks Cyrillic, which lies flat as it
-// does. Its drafting words are not here yet: a page that drafts adds them.
+// does.
 
 import type { ScriptInputLabels } from '#lib/bichig/labels.ts';
 import { m } from '#lib/paraglide/messages.js';
@@ -55,6 +55,23 @@ export function scriptInputLabels(locale: Locale = getLocale()): Partial<ScriptI
 		noRomanization: (cp) => m.scriptInput_noRomanization({ cp }, o),
 		fix: m.scriptInput_fix({}, o),
 		fixAll: m.scriptInput_fixAll({}, o),
-		fixRemove: (from) => m.scriptInput_fixRemove({ from }, o)
+		fixRemove: (from) => m.scriptInput_fixRemove({ from }, o),
+		draft: m.scriptInput_draft({}, o),
+		draftInput: m.scriptInput_draftInput({}, o),
+		draftButton: m.scriptInput_draftButton({}, o),
+		drafting: m.scriptInput_drafting({}, o),
+		draftNone: m.scriptInput_draftNone({}, o),
+		draftFailed: m.scriptInput_draftFailed({}, o),
+		draftNotice: m.scriptInput_draftNotice({}, o),
+		draftConfirm: m.scriptInput_draftConfirm({}, o),
+		draftOthers: m.scriptInput_draftOthers({}, o),
+		draftUse: (roman) => m.scriptInput_draftUse({ roman }, o),
+		provenance: {
+			lexicon: m.scriptInput_sourceReviewed({}, o),
+			harvested: m.scriptInput_sourceLikely({}, o),
+			toli: m.scriptInput_sourceLikely({}, o),
+			guess: m.scriptInput_sourceGuess({}, o)
+		},
+		verbForm: m.scriptInput_verbForm({}, o)
 	};
 }

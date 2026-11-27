@@ -98,7 +98,7 @@ describe('the recent changes', () => {
 		const { data } = await open();
 		expect(data.events).toEqual([]);
 		expect(show('en', data).body).toContain('No changes yet');
-		expect(show('mn-MN', data).body).toContain('Одоохондоо өөрчлөлт алга');
+		expect(show('mn-MN', data).body).toContain('Өөрчлөлт хараахан алга');
 	});
 
 	it('offers the older changes when there are more', async () => {

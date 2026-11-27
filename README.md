@@ -66,7 +66,7 @@ as they review them.
 | `replacedBy`   | sometimes | On a `rejected` entry: the `id` of the entry that replaced it.                        |
 
 A review's `basis` is `reviewed` when a person checked the word, or `rule` when
-it was approved by a general rule rather than one by one.
+a general rule decided it rather than one by one.
 
 ### Status
 

@@ -1,4 +1,5 @@
 import { Ray, type FetchLike } from '@gege-mn/ray';
+import { m } from '../../paraglide/messages.js';
 import { isLocalOrigin } from './origin.ts';
 
 export const SIGNIN_MINUTES = 15;
@@ -17,6 +18,7 @@ export type MailLocale = 'mn-MN' | 'en';
 export const mailLocale = (locale: string): MailLocale => (locale === 'en' ? 'en' : 'mn-MN');
 
 interface Text {
+	site: string;
 	subject: string;
 	lead: string;
 	button: string;
@@ -24,21 +26,16 @@ interface Text {
 	ignore: string;
 }
 
-const TEXT: Record<MailLocale, Text> = {
-	'mn-MN': {
-		subject: 'Gege Toli: нэвтрэх холбоос',
-		lead: 'Доорх холбоосоор Gege Toli руу нэвтэрнэ үү.',
-		button: 'Нэвтрэх',
-		once: `Холбоос ${SIGNIN_MINUTES} минутын дотор ганц л удаа ажиллана.`,
-		ignore: 'Нэвтрэхийг хүсээгүй бол юу ч хийх хэрэггүй.'
-	},
-	en: {
-		subject: 'Your sign-in link for Gege Toli',
-		lead: 'Open this link to sign in to Gege Toli.',
-		button: 'Sign in',
-		once: `It works once, within ${SIGNIN_MINUTES} minutes.`,
-		ignore: 'If you did not ask to sign in, you need not do anything.'
-	}
+const text = (locale: MailLocale): Text => {
+	const o = { locale };
+	return {
+		site: m.siteName({}, o),
+		subject: m.mail_subject({}, o),
+		lead: m.mail_lead({}, o),
+		button: m.signIn({}, o),
+		once: m.account_linkOnce({}, o),
+		ignore: m.mail_ignore({}, o)
+	};
 };
 
 const escapeHtml = (s: string) =>
@@ -52,9 +49,9 @@ const escapeHtml = (s: string) =>
 export function signInMail(link: string, locale: MailLocale, origin: string) {
 	// Ray renders inline content as Mustache; the text has no braces, and the link must not bring any.
 	if (/[{}]/.test(link)) throw new Error('a sign-in link has no braces');
-	const t = TEXT[locale];
+	const t = text(locale);
 	const host = new URL(origin).host;
-	const bodyText = [t.lead, '', link, '', t.once, t.ignore, '', `Gege Toli · ${host}`].join('\n');
+	const bodyText = [t.lead, '', link, '', t.once, t.ignore, '', `${t.site} · ${host}`].join('\n');
 	const href = escapeHtml(link);
 	const bodyHtml = `<!doctype html>
 <html lang="${locale}">
@@ -63,7 +60,7 @@ export function signInMail(link: string, locale: MailLocale, origin: string) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f4ef;">
 <tr><td align="center" style="padding:32px 16px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background:#ffffff;border-radius:8px;">
-<tr><td style="padding:28px 28px 8px;font:600 18px/1.3 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#1d1b18;">Gege Toli</td></tr>
+<tr><td style="padding:28px 28px 8px;font:600 18px/1.3 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#1d1b18;">${escapeHtml(t.site)}</td></tr>
 <tr><td style="padding:8px 28px 20px;font:16px/1.5 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#1d1b18;">${escapeHtml(t.lead)}</td></tr>
 <tr><td style="padding:0 28px 24px;"><a href="${href}" style="display:inline-block;padding:12px 24px;border-radius:6px;background:#1d1b18;color:#ffffff;font:600 16px/1 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;text-decoration:none;">${escapeHtml(t.button)}</a></td></tr>
 <tr><td style="padding:0 28px 24px;font:14px/1.5 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#57534e;">${escapeHtml(t.once)} ${escapeHtml(t.ignore)}</td></tr>

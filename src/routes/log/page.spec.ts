@@ -108,10 +108,10 @@ describe('the log', () => {
 	it('runs as columns on the bichig site, in Cyrillic on the Cyrillic site', async () => {
 		const { data } = await list();
 		const bichig = showList('mn-Mong', data);
-		expect(bichig.head).toContain('<title>Үйл явдлын бүртгэл · Гэгэ толь</title>');
+		expect(bichig.head).toContain('<title>Өөрчлөлтийн бүртгэл · Гэгэ толь</title>');
 		expect(bichig.body).toMatch(/class="log v[ "]/);
 		expect(bichig.body).toContain('class="chain');
-		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Үйл явдлын бүртгэл</span>');
+		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Өөрчлөлтийн бүртгэл</span>');
 		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Гэгэ толинд оруулсан</span>');
 		expect(bichig.body).toMatch(/upright-number[^>]*>[᠐-᠙]+</u);
 		expect(showList('mn-MN', data).body).toContain('Гинжийг өөрөө шалгах');

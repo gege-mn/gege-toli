@@ -85,7 +85,7 @@ describe('the page of an entry', () => {
 		// The review, by name, linked.
 		expect(body).toMatch(/href="\/en\/u\/1"[^>]*>[\s\S]*Batmend Ganbaatar/);
 		expect(body).toContain('27 Nov 2026');
-		expect(body).toContain('A person checked this word.');
+		expect(body).toContain('A person checked this word on its own.');
 		// What to do, and the citation with the permanent address.
 		expect(body).toContain('href="/en/w/3230/suggest"');
 		expect(body).toContain('href="/en/w/3230/history"');

@@ -27,8 +27,8 @@ export const REASONS: readonly Reason[] = [
 	{
 		code: 'incorrect',
 		reviewer: false,
-		label: { 'mn-MN': 'Буруу бичлэг', en: 'Wrong spelling' },
-		roman: 'buruγu bičilγe',
+		label: { 'mn-MN': 'Бичлэг буруу', en: 'Wrong spelling' },
+		roman: 'bičilγe buruγu',
 		meaning: {
 			'mn-MN': 'Санал болгосон бичлэг буруу.',
 			en: 'The suggested spelling is not right.'

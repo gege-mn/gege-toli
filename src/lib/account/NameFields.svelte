@@ -12,14 +12,15 @@
 	import { formatNumber } from '#lib/ui/format.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import ScriptInput from '#lib/ui/ScriptInput.svelte';
+	import { lintLocale as scriptLintLocale } from '#lib/ui/script-labels.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
 	import { spoken } from '#lib/ui/words.ts';
 	import {
 		fieldError,
 		fullIn,
+		nameInputLabels,
 		PART_LABEL,
-		scriptInputLabels,
 		SCRIPT_LABEL,
 		type NameError,
 		type NameValues
@@ -45,8 +46,8 @@
 		return state;
 	});
 
-	const labels = scriptInputLabels(spoken(m.account_inBichig));
-	const lintLocale = vertical ? 'mn' : undefined;
+	const labels = nameInputLabels(spoken(m.account_inBichig));
+	const lintLocale = scriptLintLocale();
 	const shownBichig = $derived(fullIn(fields, 'bichig'));
 	const shownCyrillic = $derived(fullIn(fields, 'cyrillic'));
 	const shownLatin = $derived(fullIn(fields, 'latin'));

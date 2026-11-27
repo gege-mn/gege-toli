@@ -28,10 +28,13 @@ const isSeo = (key: string) => key.startsWith('seo');
 const HORIZONTAL_ONLY = ['offerText', 'offerSwitch', 'offerDismiss'];
 /**
  * ScriptInput's words: it is a tool laid out across in every mode, so the
- * bichig site gives it its Cyrillic, which lies flat, as the tool does.
+ * bichig site gives it its Cyrillic, which lies flat, as the tool does. And
+ * the words of the sign-in mail and the Atom feed, which mail clients and
+ * feed readers cannot set vertically: Cyrillic and English only.
  */
+const ACROSS_PREFIXES = ['scriptInput_', 'mail_', 'feed_'];
 const isAcrossOnly = (key: string) =>
-	HORIZONTAL_ONLY.includes(key) || key.startsWith('scriptInput_');
+	HORIZONTAL_ONLY.includes(key) || ACROSS_PREFIXES.some((prefix) => key.startsWith(prefix));
 
 /** The words a message is given; every other message is given none. */
 const PARAMS: Record<string, string[]> = {
@@ -58,7 +61,8 @@ const PARAMS: Record<string, string[]> = {
 	scriptInput_previewAlt: ['roman'],
 	scriptInput_outsideScript: ['cp'],
 	scriptInput_noRomanization: ['cp'],
-	scriptInput_fixRemove: ['from']
+	scriptInput_fixRemove: ['from'],
+	scriptInput_draftUse: ['roman']
 };
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]);
 
@@ -111,6 +115,18 @@ describe('the bichig messages (mn-Mong)', () => {
 		expect(phrase('ner-e,').endsWith('\u1802')).toBe(true);
 		expect(phrase('12')).toBe('\u1811\u1812');
 		expect(phrase('{page} CC')).toBe('{page} CC');
+	});
+
+	it('ask with the fullwidth question mark, which the bichig font has', () => {
+		expect(phrase('ali üge we?').endsWith('\uFF1F')).toBe(true);
+		for (const value of Object.values(bichigMessages)) expect(value).not.toContain('?');
+	});
+
+	it('keep Latin names as written', () => {
+		expect(phrase('GitHub deger-e').startsWith('GitHub ')).toBe(true);
+		expect(phrase('SQLite gzip JSONL')).toBe('SQLite gzip JSONL');
+		expect(bichigMessages.info_dlRepo.startsWith('GitHub ')).toBe(true);
+		for (const value of Object.values(roman)) expect(value).not.toContain('gitqab');
 	});
 
 	it('spell the site name as gege toli', () => {

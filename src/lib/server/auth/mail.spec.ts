@@ -21,7 +21,7 @@ describe('signInMail', () => {
 		expect(mailLocale('mn-Mong')).toBe('mn-MN');
 		expect(mailLocale('mn-MN')).toBe('mn-MN');
 		expect(mailLocale('en')).toBe('en');
-		expect(signInMail(LINK, 'mn-MN', PROD.ORIGIN).subject).toBe('Gege Toli: нэвтрэх холбоос');
+		expect(signInMail(LINK, 'mn-MN', PROD.ORIGIN).subject).toBe('Гэгэ толь: нэвтрэх холбоос');
 		expect(signInMail(LINK, 'en', PROD.ORIGIN).subject).toBe('Your sign-in link for Gege Toli');
 	});
 
@@ -31,8 +31,10 @@ describe('signInMail', () => {
 		expect(mn.bodyText).toContain('15 минутын дотор ганц л удаа');
 		expect(mn.bodyHtml).toContain(`href="${LINK}"`);
 		expect(mn.bodyHtml).toContain('<html lang="mn-MN">');
+		expect(mn.bodyText).toContain('Гэгэ толь · toli.gege.mn');
+		expect(mn.bodyHtml).not.toContain('Gege Toli');
 		const en = signInMail(LINK, 'en', PROD.ORIGIN);
-		expect(en.bodyText).toContain('It works once, within 15 minutes.');
+		expect(en.bodyText).toContain('The link works once, within 15 minutes.');
 		expect(en.bodyText).toContain('toli.gege.mn');
 	});
 

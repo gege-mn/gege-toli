@@ -18,7 +18,7 @@ export const about: Record<'mn-MN' | 'en', Page> = {
 
 ## Яаж хайх вэ?
 
-Үгээ кирилл, монгол бичиг, латин галигийн аль нэгээр нь бичээд хайна. Кирилл үгийг латин үсгээр бичсэн ч олдоно: *baatar* гэвэл «баатар» гарна. Ө, ү, й үсгийг андуурсан ч гайгүй: яг таарах үг олдохгүй бол ойролцоо бичлэгээр хайна. Түгээмэл алдаатай бичлэгээр хайвал зөв үгийг нь санал болгоно.
+Үгээ кирилл, монгол бичиг, латин галигийн аль нэгээр нь бичээд хайна. Кирилл үгийг латин үсгээр бичсэн ч олдоно: *baatar* гэвэл «баатар» гарна. Ө, ү, й үсгийг андуурсан ч гайгүй: яг таарах үг олдохгүй бол ойролцоо бичлэгээр хайна. Түгээмэл буруу бичлэгээр хайвал зөв үгийг нь санал болгоно.
 
 Ижил бичигддэг үгс тус тусдаа, өөр өөрийн дугаартай. Ийм бичлэгээр хайвал алийг нь хайж байгааг тань асууна.
 
@@ -32,11 +32,11 @@ export const about: Record<'mn-MN' | 'en', Page> = {
 
 Өөрчлөлт бүрд хийсэн хүний нэрийг, эсвэл тэр хүн хүсвэл дугаарыг нь тэмдэглэж, үгийн түүхэнд үлдээнэ. Нууцаар юу ч өөрчлөхгүй.
 
-Бүх өөрчлөлт нэг [өөрчлөлтийн бүртгэлд](/log) дарааллаараа орно. Өөрчлөлт бүр өмнөхийнхөө хэшийг агуулдаг тул хуучин өөрчлөлтийг засвал түүнээс хойших бүх хэш таарахаа болино. Бүртгэлийг хэн ч татаж аваад, эхний өөрчлөлтөөс нь эхлэн шалгаж болно.
+Бүх өөрчлөлт нэг [өөрчлөлтийн бүртгэлд](/log) дарааллаараа орно. Өөрчлөлт бүрт өмнөхийнх нь хэш бий, тиймээс хуучин өөрчлөлтийг засвал түүнээс хойших бүх хэш таарахаа болино. Бүртгэлийг хэн ч татаж аваад, эхний өөрчлөлтөөс нь эхлэн шалгаж болно.
 
 ## Татаж авах
 
-[Татаж авах хуудсанд](/download) өнөөдрийн өгөгдөл, сар бүрийн 1-нд авсан хуулбар JSONL, CSV, SQLite хэлбэрээр бий. Өгөгдлийг шөнө бүр GitHub руу хуулдаг: [github.com/gege-mn/gege-toli](https://github.com/gege-mn/gege-toli).
+[Татаж авах хуудсанд](/download) өнөөдрийн өгөгдөл, сар бүрийн 1-нд авсан хуулбар JSONL, CSV, SQLite хэлбэрээр бий. Өгөгдлийг өдөр бүр GitHub руу хуулдаг: [github.com/gege-mn/gege-toli](https://github.com/gege-mn/gege-toli).
 
 ## Лиценз
 
@@ -56,7 +56,7 @@ export const about: Record<'mn-MN' | 'en', Page> = {
 
 ## How far to trust a word
 
-Every word has one of four statuses.
+Every entry has one of four statuses.
 
 - **Ruled**: an editor decided it. It changes only by a newer ruling, with a second editor's agreement.
 - **Proposed**: a person checked it, and it is waiting for an editor.
@@ -83,7 +83,7 @@ All changes go into one [log](/log), in order. Each change carries the hash of t
 
 ## Downloads
 
-The [downloads page](/download) has today's data and a snapshot taken on the 1st of every month, as JSONL, CSV and SQLite. Every night the data is also copied to GitHub: [github.com/gege-mn/gege-toli](https://github.com/gege-mn/gege-toli).
+The [downloads page](/download) has today's export and a snapshot taken on the 1st of every month, as JSONL, CSV and SQLite. Every night the data is also copied to GitHub: [github.com/gege-mn/gege-toli](https://github.com/gege-mn/gege-toli).
 
 ## Licence
 

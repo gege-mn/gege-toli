@@ -202,7 +202,7 @@ describe('the status of an entry', () => {
 			'Rejected'
 		]);
 		const v = renderIn('mn-Mong', StatusBadge, { status: 'ruled' }).body;
-		expect(v).toContain('Батлагдсан');
+		expect(v).toContain('Шийдсэн');
 		expect(v).toContain('upright');
 	});
 
