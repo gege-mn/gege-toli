@@ -195,7 +195,7 @@ describe('FieldChanges', () => {
 			changes: diffWords(null, eimu),
 			people: { 1: NAMED }
 		}).body;
-		expect(en).toContain('Spelling');
+		expect(en).toContain('Bichig');
 		expect(en).toContain('ᠡᠢᠮᠦ');
 		expect(en).toContain('Batmend Ganbaatar');
 		expect(en).toContain('27 Nov 2026');

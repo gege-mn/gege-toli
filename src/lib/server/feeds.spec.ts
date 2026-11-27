@@ -126,7 +126,7 @@ describe('GET /changes.atom', () => {
 		expect(edit).toContain('Шалтгаан · Reason: a &lt; b &amp; &quot;c&quot;');
 		expect(edit).toContain('<author><name>№ 2</name><uri>https://toli.example/u/2</uri></author>');
 		expect(edit).toContain(doc(10579).bichig);
-		expect(edit).toContain('Батлагдсан · ruled');
+		expect(edit).toContain('Шийдсэн · Ruled');
 		expect(create).toContain('<title>Нэмсэн: ийм · Added: eimü</title>');
 		expect(create).toContain('<author><name>Бат Ган · Bat Gan</name>');
 		for (const e of entries) {

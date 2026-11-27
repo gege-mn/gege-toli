@@ -672,9 +672,12 @@ the rest.
 - Public pages that are the same for everyone call `cachePublic(event, s)`
   (`platform.ts`): `public, max-age=s` and `vary: cookie`, only for those not
   signed in, since a signed-in page carries the person's menu.
-- `ScriptInput`'s words are `scriptInput_…` messages (`script-labels.ts`), in
-  Cyrillic and English only: the tool lies flat in both modes, so the bichig
-  site gives it Cyrillic.
+- `ScriptInput`'s words, drafting included, are `scriptInput_…` messages
+  (`scriptInputLabels()` in `script-labels.ts`, which every page that shows the
+  tool uses), in Cyrillic and English only: the tool lies flat in both modes,
+  so the bichig site gives it Cyrillic. The sign-in mail (`mail_…`) and the
+  Atom feed (`feed_…`) are the same: mail clients and feed readers cannot set
+  bichig vertically. Their messages are looked up with an explicit locale.
 
 ## Feeds and crawlers
 

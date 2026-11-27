@@ -48,18 +48,18 @@ export const STATUS_TERMS: Readonly<Record<Status, Term>> = {
 
 export const BASIS_TERMS: Readonly<Record<Basis, Term>> = {
 	reviewed: term(
-		'Шалгасан',
-		'Reviewed',
-		'silγaγsan',
-		'Хүн энэ үгийг нэг бүрчлэн шалгасан.',
-		'A person checked this word.'
+		'Нэг бүрчлэн',
+		'One by one',
+		'nige bürčilen',
+		'Хүн энэ үгийг дангаар нь шалгасан.',
+		'A person checked this word on its own.'
 	),
 	rule: term(
 		'Дүрмээр',
 		'By rule',
 		'dürim-iyer',
-		'Нэг бүрчлэн биш, ерөнхий дүрмээр баталсан.',
-		'Approved by a general rule rather than one by one.'
+		'Нэг бүрчлэн биш, ерөнхий дүрмээр шийдсэн.',
+		'Decided by a general rule rather than one by one.'
 	)
 };
 
@@ -81,7 +81,7 @@ export const ROLE_TERMS: Readonly<Record<Role, Term>> = {
 	editor: term(
 		'Редактор',
 		'Editor',
-		'rēdakht1or',
+		'rēdakht1ur',
 		'Саналыг шийднэ. Үгийг засаж, шийдэж, салгана.',
 		'Decides suggestions; edits, rules and splits entries.'
 	),

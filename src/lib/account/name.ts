@@ -1,11 +1,12 @@
 // The name form's words and checks as the page shows them: which message goes
 // next to which field, and the name as it will be shown.
 
-import { DEFAULT_LABELS, MN_LABELS, type ScriptInputLabels } from '#lib/bichig/labels.ts';
+import type { ScriptInputLabels } from '#lib/bichig/labels.ts';
 import { fullName, NAME_PARTS, type Name, type Script } from '#lib/contributors.ts';
 import { m } from '#lib/paraglide/messages.js';
 import type { NameError, NameField, NameValues } from '#lib/server/auth/names.ts';
 import { getLocale, type Locale } from '#lib/shell/locale.ts';
+import { scriptInputLabels } from '#lib/ui/script-labels.ts';
 import type { Message } from '#lib/ui/words.ts';
 
 export type { NameError, NameField, NameValues };
@@ -61,6 +62,9 @@ export function fullIn(values: NameValues, script: Script): string {
 }
 
 /** The bichig field's own words, in the page's language; on the bichig site it lies flat, so Cyrillic. */
-export function scriptInputLabels(label: string, locale: Locale = getLocale()): ScriptInputLabels {
-	return { ...(locale === 'en' ? DEFAULT_LABELS : MN_LABELS), label };
+export function nameInputLabels(
+	label: string,
+	locale: Locale = getLocale()
+): Partial<ScriptInputLabels> {
+	return { ...scriptInputLabels(locale), label };
 }

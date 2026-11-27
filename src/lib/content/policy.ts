@@ -15,7 +15,7 @@ export const policy: Record<'mn-MN' | 'en', Page> = {
 
 - **Оролцогч**: нэвтэрсэн хэн бүхэн. Засвар, шинэ үг санал болгоно. Бусдын саналыг дэмжиж эсвэл эсэргүүцэж, сэтгэгдэл бичнэ. Нээлттэй байгаа саналаа буцааж авч болно.
 - **Хянагч**: оролцогчийн хийдэг бүхнээс гадна нотолгоог нь шалгасан саналыг редакторт дэвшүүлнэ. Спам, давхардсан саналаас татгалзаж, дүрэм зөрчсөн сэтгэгдлийг нууна.
-- **Редактор**: аль ч саналыг хүлээн авч эсвэл татгалзана. Үгийг засаж, шийдэж, хүчингүй болгож, салгана. Хэн нэгний өөрчлөлтийг буцаана. Оролцогчийг хянагч болгоно. Өөр нэг редактортой хамт шинэ редактор томилно. Эрх бууруулж, хориглоно. Ийм үйлдэл хийхийн өмнө сүүлийн 12 цагийн дотор нэвтрэх түлхүүрээ (passkey) шалгуулсан байна.
+- **Редактор**: аль ч саналыг хүлээн авч эсвэл татгалзана. Үгийг засаж, шийдэж, хүчингүй болгож, салгана. Хэн нэгний өөрчлөлтийг буцаана. Оролцогчийг хянагч болгоно. Өөр нэг редактортой хамт шинэ редактор томилно. Эрх бууруулж, хориглоно. Ийм үйлдэл хийхийн өмнө сүүлийн 12 цагийн дотор нэвтрэх түлхүүрээрээ (passkey) баталгаажуулсан байна.
 - **Эрхлэгч**: сайтыг ажиллуулдаг 1 дугаартай оролцогч. Ганцаараа юу ч хийж чадна, гэхдээ үйлдэл нь бусдынх шиг бүртгэлд орно.
 
 ## Санал яаж шийдвэр болдог вэ?
@@ -101,7 +101,7 @@ Every word in the dictionary has its own number. For now the words are all Mongo
 ## Who decides
 
 - **Contributors**: anyone who has signed in. They suggest changes and new words, vote on others' suggestions and comment. They can withdraw their own suggestion while it is open.
-- **Reviewers**: everything a contributor does, and they mark a suggestion *proposed* once they have checked its evidence, which passes it to the editors. They reject spam and duplicates, and hide comments that break the rules.
+- **Reviewers**: can do everything a contributor can, and mark a suggestion *proposed* once they have checked its evidence, which passes it to the editors. They reject spam and duplicates, and hide comments that break the rules.
 - **Editors**: accept or reject any suggestion. Edit, rule, reject or split an entry. Roll back a person's changes. Make a contributor a reviewer. Make an editor, with a second editor. Demote and block. Before any of this, they must have confirmed their passkey within the last 12 hours.
 - **The owner**: contributor 1, who runs the site. The owner can do anything alone, and the owner's actions go into the log like everyone else's.
 

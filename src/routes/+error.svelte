@@ -7,22 +7,24 @@
 	import Text from '#lib/ui/Text.svelte';
 
 	const vertical = isVertical();
-	const missing = $derived(page.status === 404);
+	const text = $derived(
+		page.status === 404
+			? { seo: m.seoNotFoundTitle, title: m.pageNotFound, hint: m.notFoundHint }
+			: page.status === 403
+				? { seo: m.seoForbiddenTitle, title: m.pageForbidden, hint: m.forbiddenHint }
+				: { seo: m.seoErrorTitle, title: m.pageError, hint: m.errorHint }
+	);
 </script>
 
-<Seo
-	title={missing ? m.seoNotFoundTitle() : m.seoErrorTitle()}
-	path={delocalize(page.url.pathname)}
-	index={false}
-/>
+<Seo title={text.seo()} path={delocalize(page.url.pathname)} index={false} />
 
 <section class={['error', vertical ? 'v' : 'h']}>
 	<span class="status upright-number" aria-hidden="true">{page.status}</span>
-	<h1><Text of={missing ? m.pageNotFound : m.pageError} /></h1>
-	<p class="hint"><Text of={missing ? m.notFoundHint : m.errorHint} /></p>
+	<h1><Text of={text.title} /></h1>
+	<p class="hint"><Text of={text.hint} /></p>
 	{#if vertical}
 		<p class="gloss" lang="mn-Cyrl" aria-hidden="true">
-			{(missing ? m.pageNotFound : m.pageError)({}, { locale: SPOKEN })}
+			{text.title({}, { locale: SPOKEN })}
 		</p>
 	{/if}
 	<Button label={m.goHome} href={localize('/')} variant="primary" />

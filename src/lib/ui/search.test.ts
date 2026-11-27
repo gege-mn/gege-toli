@@ -47,8 +47,8 @@ describe('SearchBox', () => {
 describe('EntryItem', () => {
 	it('shows the bichig, Cyrillic, romanization and status, and leads to the entry', () => {
 		for (const [locale, prefix, status] of [
-			['mn-Mong', '', 'Санал болгосон'],
-			['mn-MN', '/mn', 'Санал болгосон'],
+			['mn-Mong', '', 'Хянасан'],
+			['mn-MN', '/mn', 'Хянасан'],
 			['en', '/en', 'Proposed']
 		] as const) {
 			const entry = { ...saya, id: 26027, status: 'proposed' as const };
@@ -70,9 +70,9 @@ describe('EntryItem', () => {
 		expect(body).toContain('Rejected');
 		expect(body).toContain('<a class="replaced');
 		expect(body).toContain('href="/en/w/31916"');
-		expect(body).toContain('Its replacement');
+		expect(body).toContain('Replaced by');
 		const v = renderIn('mn-Mong', EntryItem, { entry }).body;
-		expect(v).toContain('<span class="vh" lang="mn-Cyrl">Орлох үг</span>');
+		expect(v).toContain('<span class="vh" lang="mn-Cyrl">Оронд нь орсон үг</span>');
 	});
 });
 
@@ -98,6 +98,10 @@ describe('ScriptInput’s words', () => {
 		expect(en.helperKey?.('-')).toBe(DEFAULT_LABELS.helperKey('-'));
 		expect(en.romanError?.('x', 3)).toBe(DEFAULT_LABELS.romanError('x', 3));
 		expect(en.previewAlt?.('aγula')).toBe(DEFAULT_LABELS.previewAlt('aγula'));
+		expect(en.provenance).toEqual(DEFAULT_LABELS.provenance);
+		expect(en.draftUse?.('aγula')).toBe(DEFAULT_LABELS.draftUse('aγula'));
+		expect(en.verbForm).toBe(DEFAULT_LABELS.verbForm);
+		expect(scriptInputLabels('mn-MN').provenance?.harvested).toBe('магадлалтай бичлэг');
 		expect(scriptInputLabels('mn-MN').label).toBe('Монгол бичгээр');
 		expect(JSON.stringify(scriptInputLabels('mn-Mong'))).toBe(
 			JSON.stringify(scriptInputLabels('mn-MN'))

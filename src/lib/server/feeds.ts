@@ -1,4 +1,6 @@
+import { STATUS_TERMS } from '../content/glossary.ts';
 import { fullName, type Contributor } from '../contributors.ts';
+import { m } from '../paraglide/messages.js';
 import type { Status, Word } from '../words.ts';
 import { all } from './db.ts';
 import { head, recentWordChanges, type StoredEvent } from './events.ts';
@@ -26,28 +28,33 @@ export const xml = (text: string) =>
 		.replace(/"/g, '&quot;')
 		.replace(/'/g, '&apos;');
 
+const both = (message: (inputs: object, options: { locale: 'mn-MN' | 'en' }) => string) =>
+	[message({}, { locale: 'mn-MN' }), message({}, { locale: 'en' })] as [string, string];
+const joined = (pair: [string, string]) => pair.join(' · ');
+const [siteMn, siteEn] = both(m.siteName);
+const [changesMn, changesEn] = both(m.changes_title);
+
 const FEED_TEXT = {
-	title: 'Гэгэ толь: сүүлийн өөрчлөлт · Gege Toli: recent changes',
-	subtitle:
-		'Монгол бичгийн нээлттэй толийн үгсийн өөрчлөлт · Changes to the open dictionary of Mongol bichig',
-	site: 'Гэгэ толь · Gege Toli',
+	title: `${siteMn}: ${changesMn.toLowerCase()} · ${siteEn}: ${changesEn.toLowerCase()}`,
+	subtitle: joined(both(m.feed_subtitle)),
+	site: `${siteMn} · ${siteEn}`,
 	rights: 'CC BY 4.0',
-	reason: 'Шалтгаан · Reason',
-	into: 'Шинэ үг · New entry'
+	reason: joined(both(m.history_reason)),
+	into: joined(both(m.history_splitInto))
 };
 
 const ACTION: Record<string, [string, string]> = {
-	'word.create': ['Нэмсэн', 'Added'],
-	'word.edit': ['Зассан', 'Edited'],
-	'word.split': ['Салгасан', 'Split']
+	'word.create': both(m.search_changeCreate),
+	'word.edit': both(m.search_changeEdit),
+	'word.split': both(m.search_changeSplit)
 };
 
-const STATUS: Record<Status, [string, string]> = {
-	ruled: ['Батлагдсан', 'ruled'],
-	proposed: ['Санал болгосон', 'proposed'],
-	unreviewed: ['Хянаагүй', 'unreviewed'],
-	rejected: ['Татгалзсан', 'rejected']
-};
+const STATUS = Object.fromEntries(
+	Object.entries(STATUS_TERMS).map(([status, term]) => [
+		status,
+		[term.label['mn-MN'], term.label.en]
+	])
+) as Record<Status, [string, string]>;
 
 interface UserRow extends Record<string, unknown> {
 	id: number;

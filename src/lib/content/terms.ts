@@ -7,9 +7,9 @@ export const terms: Record<'mn-MN' | 'en', Page> = {
 		updated: '2026-11-28',
 		body: `Гэгэ толийг (toli.gege.mn) Монгол Улсад бүртгэлтэй «Лателиэр Гэгэ ХХК» ажиллуулдаг. Бүртгэл үүсгэж оролцвол энэ нөхцөлийг зөвшөөрсөнд тооцно. Өгөгдлийг ашиглахад доорх лиценз үйлчилнэ.
 
-## Таны оруулсан зүйл
+## Оруулсан зүйл тань
 
-Санал, бичлэг, нотолгоо, сэтгэгдэл, дэмжлэг, хянагч эсвэл редакторын хувьд хийсэн засвар зэрэг таны оруулсан бүх зүйлийг хэн бүхэнд [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) лицензээр олгоно. Олгосон лицензээ буцааж авах аргагүй: оролцохоо больсон ч, бүртгэлээ устгуулсан ч оруулсан зүйл тань толинд болон бусдын авсан хуулбарт үлдэнэ.
+Санал, бичлэг, нотолгоо, сэтгэгдэл, дэмжлэг, хянагч эсвэл редакторын хувьд хийсэн засвар зэрэг таны оруулсан бүх зүйлийг хэн бүхэнд [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) лицензээр олгоно. Олгосон лицензээ буцааж авах аргагүй: оролцохоо больсон ч, бүртгэлээ устгасан ч оруулсан зүйл тань толинд болон бусдын авсан хуулбарт үлдэнэ.
 
 Өөрт эрх байгаа зүйлээ л оруулна: өөрийн дүгнэлт, өөрийн олсон нотолгоо. Зохиогч нь зөвшөөрөөгүй ном, мэдээллийн сангаас бөөнөөр нь хуулж болохгүй. Нотолгоо болгож ном, хуудсыг нь нэрлэж, хэдэн үг иш татаж болно.
 
@@ -17,7 +17,7 @@ export const terms: Record<'mn-MN' | 'en', Page> = {
 
 Оруулсан зүйл бүрд хууль ёсны нэр, эсвэл хүсвэл оролцогчийн дугаар тань харагдана. Нэрээ монгол бичгээр заавал бичнэ, кирилл, латинаар бичих нь таны дур. Нэрээр эсвэл дугаараар харагдахаа хүссэн үедээ бүртгэлийнхээ хуудаснаас сольж, дахин буцааж болно.
 
-Сольсон даруйд сайт дээр, татаж авах өгөгдөлд дараагийн шөнө нь шинэчлэгдэнэ. Өмнө нь татаж авсан хуулбар, GitHub дээрх өмнөх хувилбарт хуучнаараа үлдэнэ. Тэдгээрийг бид буцааж авч чадахгүй.
+Сольсон даруйд сайт дээр, татаж авах өгөгдөлд 24 цагийн дотор шинэчлэгдэнэ. Өмнө нь татаж авсан хуулбар, GitHub дээрх өмнөх хувилбарт хуучнаараа үлдэнэ. Тэдгээрийг бид буцааж авч чадахгүй.
 
 Жинхэнэ нэрээ бичнэ үү. Редактор болохын өмнө нэрийг тань өөр редактор шалгана.
 
@@ -29,7 +29,7 @@ export const terms: Record<'mn-MN' | 'en', Page> = {
 
 Нэг хүн нэг бүртгэлтэй. И-мэйлээр ирсэн холбоосоор нэвтэрнэ. И-мэйлээ хамгаалаарай: түүнийг уншиж чадах хүн таны нэрээр нэвтэрч чадна. Редактор мөн нэвтрэх түлхүүр (passkey) ашиглана.
 
-Оролцохоо хүссэн үедээ больж, бүртгэлээ устгуулж болно. Тэгвэл и-мэйлийг тань устгана. Оруулсан зүйл тань сонгосон ёсоор нэр эсвэл дугаартайгаа үлдэнэ.
+Оролцохоо хүссэн үедээ больж, бүртгэлийнхээ хуудаснаас бүртгэлээ өөрөө устгаж болно. Тэгвэл и-мэйл хаягийг тань устгана. Оруулсан зүйл тань сонгосон ёсоор нэр эсвэл дугаартайгаа үлдэнэ.
 
 ## Хориглох
 
@@ -49,7 +49,7 @@ export const terms: Record<'mn-MN' | 'en', Page> = {
 
 ## Нөхцөл өөрчлөгдвөл
 
-Энэ нөхцөлийг өөрчилж болно. Хэзээ өөрчилснийг дээрх огноо заана. Томоохон өөрчлөлтийг хүчин төгөлдөр болохоос өмнө сайт дээр мэдэгдэж, хэрэгтэй бол дахин зөвшөөрөл авна. Аль хэдийн оруулсан зүйл юу ч өөрчлөгдсөн CC BY 4.0 лицензтэй хэвээр үлдэнэ.
+Энэ нөхцөлийг өөрчилж болно. Хэзээ өөрчилснийг дээрх огноо заана. Томоохон өөрчлөлтийг хүчин төгөлдөр болохоос өмнө сайт дээр мэдэгдэж, хэрэгтэй бол дахин зөвшөөрөл авна. Нөхцөл яаж ч өөрчлөгдсөн, аль хэдийн оруулсан зүйл CC BY 4.0 лицензтэй хэвээр үлдэнэ.
 
 ## Асуулт
 
@@ -64,7 +64,7 @@ export const terms: Record<'mn-MN' | 'en', Page> = {
 
 ## What you contribute
 
-Everything you contribute, including suggestions, spellings, evidence, comments, votes and the edits you make as a reviewer or an editor, you license to everyone under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). That licence cannot be withdrawn: what you gave stays in the dictionary and in the copies others have made, even if you stop contributing or close your account.
+Everything you contribute, including suggestions, spellings, evidence, comments, votes and the edits you make as a reviewer or an editor, you license to everyone under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). That licence cannot be withdrawn: what you gave stays in the dictionary and in the copies others have made, even if you stop contributing or delete your account.
 
 Contribute only what you have the right to give: your own judgement and the evidence you found. Do not copy in bulk from a book or a database whose authors have not allowed it. Naming a book and its page as evidence, or quoting a few words of it, is fine.
 
@@ -84,7 +84,7 @@ Every change, suggestion, decision, vote and comment is public and stays in the 
 
 One account per person. You sign in with a link sent to your email address. Keep your email safe: anyone who can read it can sign in as you. Editors also use a passkey.
 
-You can stop at any time and ask us to close your account. We then delete your email address. Your contributions stay, credited by name or by number as you chose.
+You can stop at any time and delete your account yourself on your account page. Your email address is then deleted. Your contributions stay, credited by name or by number as you chose.
 
 ## Blocking
 

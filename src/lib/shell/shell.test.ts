@@ -233,4 +233,15 @@ describe('the pages of the shell', () => {
 		expect(body).toContain('This page could not be opened');
 		expect(body).toContain('Try again in a moment.');
 	});
+
+	it('say a forbidden page is not open to the account, not that it failed', () => {
+		const status = { status: 403, routeId: '/admin', error: { message: 'x' } };
+		const en = renderIn('en', ErrorPage, {}, status);
+		expect(en.body).toContain('This page is not open to your account');
+		expect(en.body).not.toContain('Try again in a moment.');
+		expect(en.head).toContain('<title>This page is not open to your account · Gege Toli</title>');
+		expect(renderIn('mn-MN', ErrorPage, {}, status).body).toContain(
+			'Энэ хуудсанд эрх тань хүрэхгүй'
+		);
+	});
 });

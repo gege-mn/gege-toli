@@ -17,18 +17,18 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 ## Нэвтрэх
 
 - **Нэвтрэх холбоос**: 15 минут хүчинтэй, нэг удаа ажиллана. Сайт түүний хэшийг л хадгална.
-- **Нэвтэрсэн төлөв**: күүкид санамсаргүй түлхүүр хадгална. Сервер түлхүүрийн хэш, хэзээ нэвтэрсэн, хамгийн сүүлд хэзээ ашигласан, хэзээ дуусахыг хадгална. Сүүлд ашигласнаас хойш 30 хоногийн дараа дуусна.
+- **Нэвтрэлт**: күүкид санамсаргүй код хадгална. Сервер кодын хэш, хэзээ нэвтэрсэн, хамгийн сүүлд хэзээ ашигласан, хэзээ дуусахыг хадгална. Сүүлд ашигласнаас хойш 30 хоногийн дараа дуусна.
 - **Нэвтрэх түлхүүр (passkey)**: сервер нийтийн түлхүүр, таны өгсөн нэр, хэзээ нэмсэн, хэзээ ашигласныг хадгална. Хурууны хээ, царай тань төхөөрөмжөөсөө гарахгүй.
 
 ## IP хаяг
 
-Нэг сүлжээнээс ирэх хүсэлтийг хязгаарлахын тулд, жишээ нь нэвтрэх холбоос хэт олон удаа асуухаас сэргийлж, IP хаягийг тань түр ашиглана. Хязгаарын тоолуурт хэдхэн цаг хадгалж, нэг өдрийн дотор устгана. Бүртгэл, оруулсан зүйлтэй тань хамт хадгалахгүй.
+Нэг сүлжээнээс хэт олон хүсэлт ирэхээс сэргийлж (жишээ нь нэвтрэх холбоосыг дахин дахин хүсэх) IP хаягийг тань түр ашиглана. Хязгаарын тоолуурт хэдхэн цаг хадгалж, нэг өдрийн дотор устгана. Бүртгэл, оруулсан зүйлтэй тань хамт хадгалахгүй.
 
 Нэвтрэх маягтыг Cloudflare Turnstile хамгаална: хүн хөтөч ашиглаж байгааг шалгахын тулд Cloudflare хөтчийн тань мэдээллийг боловсруулна.
 
 ## Күүки
 
-- \`toli-session\`: нэвтэрсэн төлөв. Ашиглах бүрд шинэчлэгдэж, 30 хоног хадгалагдана.
+- \`toli-session\`: нэвтрэлт. Ашиглах бүрд шинэчлэгдэж, 30 хоног хадгалагдана.
 - Хэлний күүки: таны сонгосон хэл.
 - Нэвтрэх түлхүүрийн күүки: нэвтрэх түлхүүр нэмэх, ашиглах үед хэдхэн минут.
 
@@ -36,7 +36,7 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 
 ## И-мэйл
 
-Нэвтрэх холбоосыг и-мэйл илгээх үйлчилгээгээр дамжуулна. Тэр үйлчилгээ таны хаяг, захидлыг хүргэхийн тулд л авна.
+Нэвтрэх холбоосыг и-мэйл илгээх үйлчилгээгээр дамжуулна. Тэр үйлчилгээ хаяг, захидлыг тань зөвхөн хүргэхэд ашиглана.
 
 ## Сайтыг хаана байршуулдаг вэ?
 
@@ -48,15 +48,15 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 
 ## Хэр удаан хадгалдаг вэ?
 
-- И-мэйл хаяг: бүртгэлээ устгуулах хүртэл.
-- Нэвтэрсэн төлөв: дуусах хүртэл.
+- И-мэйл хаяг: бүртгэлээ устгах хүртэл.
+- Нэвтрэлт: дуусах хүртэл.
 - Нэвтрэх холбоос: хүчингүй болмогц устгана.
 - IP хаяг: нэг өдрийн дотор устгана.
 - Оруулсан зүйл: үүрд.
 
 ## Хүсэлт
 
-Нэр, нэрээр эсвэл дугаараар харагдахаа бүртгэлийнхээ хуудаснаас өөрөө сольж болно. Таны тухай юу хадгалж байгааг асуух, бүртгэлээ устгуулах бол [GitHub дээр](https://github.com/gege-mn/gege-toli/issues) бичээрэй. Хувийн мэдээллээ тэнд бүү бичээрэй: юу хүсэж байгаагаа л бичвэл бид хариулж, таныг мөн эсэхийг яаж батлахыг хэлнэ.
+Нэр, нэрээр эсвэл дугаараар харагдахаа бүртгэлийнхээ хуудаснаас өөрөө сольж, бүртгэлээ тэндээс устгаж болно. Таны тухай юу хадгалж байгааг асуух бол [GitHub дээр](https://github.com/gege-mn/gege-toli/issues) бичээрэй. Хувийн мэдээллээ тэнд бүү бичээрэй: юу хүсэж байгаагаа л бичвэл бид хариулж, таныг мөн эсэхийг яаж батлахыг хэлнэ.
 
 ## Өөрчлөлт
 
@@ -110,7 +110,7 @@ There are no ads, no visitor analytics and no tracking. The site loads no third-
 
 ## How long things are kept
 
-- Your email address: until you ask for your account to be deleted.
+- Your email address: until you delete your account.
 - A session: until it expires.
 - A sign-in link: deleted once it is no longer valid.
 - IP addresses: deleted within a day.
@@ -118,7 +118,7 @@ There are no ads, no visitor analytics and no tracking. The site loads no third-
 
 ## Asking us
 
-You can change your name, and whether you are shown by name or by number, yourself on your account page. To ask what we keep about you, or to have your account deleted, write [on GitHub](https://github.com/gege-mn/gege-toli/issues). Do not put personal details there: say what you need, and we will answer and tell you how to show that it is you.
+You can change your name and whether you are shown by name or by number, and delete your account, yourself on your account page. To ask what we keep about you, write [on GitHub](https://github.com/gege-mn/gege-toli/issues). Do not put personal details there: say what you need, and we will answer and tell you how to show that it is you.
 
 ## Changes
 

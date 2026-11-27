@@ -129,7 +129,7 @@ describe('the search page', () => {
 		expect(rejected).toBeGreaterThan(body.indexOf('Headwords'));
 		expect(body.indexOf('href="/en/w/31911"')).toBeGreaterThan(rejected);
 		expect(body).toContain('href="/en/w/31916"');
-		expect(body).toContain('Its replacement');
+		expect(body).toContain('Replaced by');
 	});
 
 	it('asks "did you mean" for a misspelling, and shows what was typed struck out', async () => {
@@ -162,7 +162,7 @@ describe('the search page', () => {
 		const { body } = await page('mn-Mong', q('сая'));
 		expect(body).toMatch(/class="search-page v/);
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Толгой үг</span>');
-		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Татгалзсан үг</span>');
+		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Хүчингүй үг</span>');
 		expect(body).toContain('href="/w/31913"');
 		const columns = [...body.matchAll(/<span class="[^"]*\bmongol\b[^"]*"([^>]*)>/g)];
 		expect(columns.length).toBeGreaterThan(5);

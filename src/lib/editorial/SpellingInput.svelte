@@ -4,11 +4,11 @@
 	// field under `romanName`, which the server reads and checks. ScriptInput lies across in
 	// both modes, with Cyrillic words on the bichig site, as fields for typing do.
 	import { onMount } from 'svelte';
-	import { MN_LABELS } from '#lib/bichig/labels-mn.ts';
 	import type { ScriptInputLabels } from '#lib/bichig/labels.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale } from '#lib/shell/locale.ts';
 	import ScriptInput from '#lib/ui/ScriptInput.svelte';
+	import { lintLocale, scriptInputLabels } from '#lib/ui/script-labels.ts';
 	import TextField from '#lib/ui/TextField.svelte';
 	import { spoken, type Label } from '#lib/ui/words.ts';
 
@@ -49,7 +49,7 @@
 	onMount(() => (js = true));
 
 	const labels = $derived<Partial<ScriptInputLabels>>({
-		...(getLocale() === 'en' ? {} : MN_LABELS),
+		...scriptInputLabels(),
 		...(legend ? { label: legend } : {})
 	});
 </script>
@@ -64,7 +64,7 @@
 			{draft}
 			{cyrillic}
 			{labels}
-			lintLocale={getLocale() === 'en' ? 'en' : 'mn'}
+			lintLocale={lintLocale()}
 		/>
 		{#if error}<p class="error" role="alert">{spoken(error)}</p>{/if}
 	</div>
