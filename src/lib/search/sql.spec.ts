@@ -1,17 +1,19 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Word } from '../words.ts';
-import { MAX_KEYS, RANKS, type Rank } from './keys.ts';
+import { keyedForms, MAX_KEYS, planQuery, RANKS, type Rank } from './keys.ts';
 import {
 	decodeScore,
 	DEFAULT_LIMIT,
 	ftsMatch,
 	ftsPhrase,
+	MAX_COMPOUND,
 	MAX_LIMIT,
 	MAX_OFFSET,
 	page,
 	prefixEnd,
 	searchQuery,
+	SHORT_KEY,
 	type Match,
 	type SearchRow
 } from './sql.ts';
@@ -83,9 +85,18 @@ describe('searchQuery, built', () => {
 
 	it('looks each key up exactly and by a range', () => {
 		const query = searchQuery('гэр', { substring: false });
-		expect(query?.params).toEqual(['гэр', 'гэр', prefixEnd('гэр')]);
-		expect(query?.sql).toContain('WHERE key = ?');
-		expect(query?.sql).toContain('WHERE key >= ? AND key < ?');
+		expect(query?.params).toEqual(['гэр', prefixEnd('гэр')]);
+		expect(query?.sql).toContain('ON s.key = q.key');
+		expect(query?.sql).toContain('ON q.short = 0 AND s.key >= q.key AND s.key < q.hi');
+		expect(query?.sql).not.toContain('search_keys_short');
+	});
+
+	it('stays within D1’s five terms of a compound SELECT however many keys there are', () => {
+		for (const q of ['гэр', 'tsetseg', 'vuoiyetsshkh'.repeat(6), toScript('ger'), ...NASTY]) {
+			const query = searchQuery(q);
+			if (query === null) continue;
+			expect(query.sql.split('UNION ALL').length).toBeLessThanOrEqual(MAX_COMPOUND);
+		}
 	});
 
 	it('bounds a prefix with U+FFFF', () => {
@@ -330,6 +341,26 @@ describe('searchQuery against the data', () => {
 		for (const h of prefix) {
 			expect(byId.get(h.id)?.cyrillic.some((c) => c.startsWith('баатар'))).toBe(true);
 		}
+	});
+
+	it('matches a prefix of one or two letters only to short keys', () => {
+		expect(searchQuery('ба')?.sql).toContain('INDEXED BY search_keys_short');
+		for (const q of ['х', 'ба', 'k', toScript('ba')]) {
+			const prefix = hits(q, { substring: false, limit: MAX_LIMIT }).filter(
+				(h) => h.stage === 'prefix'
+			);
+			expect(prefix.length, q).toBeGreaterThan(0);
+			const keys = planQuery(q).keys.map((k) => k.key);
+			for (const h of prefix) {
+				const forms = keyedForms(byId.get(h.id) as Word);
+				const short = forms.some(
+					(f) => [...f.key].length <= SHORT_KEY && keys.some((k) => f.key.startsWith(k))
+				);
+				expect(short, `${q} ${h.id}`).toBe(true);
+			}
+		}
+		const long = hits('баа', { substring: false, limit: MAX_LIMIT });
+		expect(long.some((h) => (byId.get(h.id)?.cyrillic[0].length ?? 0) > SHORT_KEY)).toBe(true);
 	});
 
 	it('finds a prefix of bichig and of romanization', () => {

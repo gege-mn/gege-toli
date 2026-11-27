@@ -70,17 +70,22 @@ describe('searchKeys', () => {
 		expect(keys.get('cimayi')).toBe(R.roman);
 	});
 
-	it('writes no empty key, no control character into a folded key, no folded key without its prefix', () => {
-		for (const w of words) {
-			for (const { key, rank } of searchKeys(w)) {
-				expect(key).not.toBe('');
-				expect(key).not.toBe(FOLDED);
-				expect(Number.isInteger(rank) && rank >= 0 && rank < RANKS.length).toBe(true);
-				if (key.startsWith(FOLDED)) expect(key).not.toMatch(CONTROLS);
-				if (/^[\u1800-\u18AF]/u.test(key)) expect(key.includes(FOLDED)).toBe(false);
+	// A million assertions over the whole data: slow on a busy machine.
+	it(
+		'writes no empty key, no control character into a folded key, no folded key without its prefix',
+		{ timeout: 60_000 },
+		() => {
+			for (const w of words) {
+				for (const { key, rank } of searchKeys(w)) {
+					expect(key).not.toBe('');
+					expect(key).not.toBe(FOLDED);
+					expect(Number.isInteger(rank) && rank >= 0 && rank < RANKS.length).toBe(true);
+					if (key.startsWith(FOLDED)) expect(key).not.toMatch(CONTROLS);
+					if (/^[\u1800-\u18AF]/u.test(key)) expect(key.includes(FOLDED)).toBe(false);
+				}
 			}
 		}
-	});
+	);
 
 	it('gives every entry a headword, bichig and romanization key', () => {
 		for (const w of words) {

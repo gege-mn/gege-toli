@@ -34,6 +34,7 @@ CREATE TABLE search_keys (
   PRIMARY KEY (key, word_id, rank)
 ) WITHOUT ROWID;
 CREATE INDEX search_keys_word ON search_keys (word_id);
+CREATE INDEX search_keys_short ON search_keys (key) WHERE length(key) <= 6;
 CREATE VIRTUAL TABLE search_text USING fts5 (word_id UNINDEXED, text, tokenize = 'trigram');
 `;
 

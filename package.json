@@ -29,6 +29,7 @@
 		"gen": "wrangler types",
 		"check:data": "node scripts/check-data.ts",
 		"test:seed": "vitest --run src/lib/server/seed.full.spec.ts",
+		"test:search": "vitest --run src/lib/server/search.full.spec.ts",
 		"db:migrate": "wrangler d1 migrations apply DB --local",
 		"db:seed": "node scripts/seed.ts",
 		"db:reset": "node scripts/seed.ts --reset",

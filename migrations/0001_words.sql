@@ -19,6 +19,8 @@ CREATE TABLE search_keys (                   -- folded keys, see "Search"
   PRIMARY KEY (key, word_id, rank)
 ) WITHOUT ROWID;
 CREATE INDEX search_keys_word ON search_keys (word_id);
+-- Short keys alone, for prefixes of one or two letters (SHORT_KEY in src/lib/search/sql.ts).
+CREATE INDEX search_keys_short ON search_keys (key) WHERE length(key) <= 6;
 
 -- rowid is the word id, so an entry's row is replaced without scanning the table.
 CREATE VIRTUAL TABLE search_text USING fts5 (word_id UNINDEXED, text, tokenize = 'trigram');
@@ -40,3 +42,4 @@ CREATE INDEX events_word ON events (word_id, id);
 CREATE INDEX events_actor ON events (actor, id);
 CREATE INDEX events_suggestion ON events (suggestion_id, id);
 CREATE INDEX events_subject ON events (subject, id);
+CREATE INDEX events_type ON events (type, id);
