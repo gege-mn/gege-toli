@@ -35,7 +35,8 @@
 		"db:reset": "node scripts/seed.ts --reset",
 		"db:owner": "node scripts/owner.ts",
 		"messages": "node scripts/bichig-messages.ts",
-		"draft": "node scripts/draft-bichig.ts"
+		"draft": "node scripts/draft-bichig.ts",
+		"owner:recover": "node scripts/owner-recover.ts"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
