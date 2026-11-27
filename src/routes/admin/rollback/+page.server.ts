@@ -2,7 +2,7 @@ import { redirect, type RequestEvent } from '@sveltejs/kit';
 import { isReasonCode } from '#lib/content/reasons.ts';
 import { SESSION_COOKIE } from '#lib/server/auth/cookies.ts';
 import { attempt, failure, fields, positive, utcTime } from '#lib/server/admin/forms.ts';
-import { admin, adminAction } from '#lib/server/admin/page-guard.ts';
+import { allowed, freshPasskey, ready } from '#lib/server/guard.ts';
 import { getPerson, namesOf, type Name } from '#lib/server/admin/people.ts';
 import {
 	rollbackDone,
@@ -39,7 +39,7 @@ interface Shown {
 }
 
 export const load: PageServerLoad = async (event): Promise<Shown> => {
-	const viewer = admin(event);
+	const viewer = allowed(event, 'see-admin');
 	const db = bindings(event).DB;
 	const q = event.url.searchParams;
 	const now = Date.now();
@@ -113,7 +113,10 @@ export const load: PageServerLoad = async (event): Promise<Shown> => {
 
 export const actions: Actions = {
 	run: async (event) => {
-		const me = adminAction(event);
+		// Every admin action: an editor or the owner, set up, with a passkey checked lately.
+		allowed(event, 'see-admin');
+		ready(event);
+		const me = freshPasskey(event);
 		const db = bindings(event).DB;
 		const f = fields(await event.request.formData());
 		const of = positive(f.of);

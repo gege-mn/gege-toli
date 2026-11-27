@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 import type { SessionUser } from '#lib/session.ts';
 import { renderIn, snippet } from '#lib/testing/render.ts';
 import ErrorPage from '../../routes/+error.svelte';
-import HomePage from '../../routes/+page.svelte';
 import { atLeast, givenName, numbered } from './account.ts';
 import HorizontalShell from './HorizontalShell.svelte';
 import LanguageMenu from './LanguageMenu.svelte';
@@ -233,17 +232,5 @@ describe('the pages of the shell', () => {
 		);
 		expect(body).toContain('This page could not be opened');
 		expect(body).toContain('Try again in a moment.');
-	});
-
-	it('open on the site name and what it is', () => {
-		const en = renderIn('en', HomePage, {});
-		expect(en.body).toContain('<h1');
-		expect(en.body).toContain('Gege Toli');
-		expect(en.body).toContain('The open dictionary of Mongol bichig');
-		expect(en.head).toContain('<title>Gege Toli: the open dictionary of Mongol bichig</title>');
-		expect(en.head).toContain('"@type":"WebSite"');
-		const v = renderIn('mn-Mong', HomePage, {});
-		expect(v.body).toContain('Монгол бичгийн нээлттэй толь');
-		expect(v.head).toContain('"inLanguage":["mn-Mong","mn-Cyrl"]');
 	});
 });

@@ -1,12 +1,21 @@
-// The admin pages' guards, until `src/lib/server/guard.ts` lands in main: the
-// same names and behaviour, so the swap is an import path. Someone signed out
-// goes to sign in, someone without a name or the terms to the account setup,
-// someone without a recent passkey check to the account page's check, each in
-// the page's own language and brought back afterwards; a role too low is 403.
+// What a page asks of the person before it shows or does anything, in one
+// call at the top of its `load` or action. Each returns the signed-in person
+// or answers for the page: someone signed out goes to sign in, someone without
+// a name or the terms to the account setup, an editor without a recent passkey
+// check to the account page's check (`/account?passkey=1`), each in the page's
+// own language and brought back here afterwards. Someone whose role is too low
+// gets a 403.
+//
+//   const user = signedIn(event);                // signed in
+//   const user = ready(event);                   // and has a name and the terms
+//   const user = allowed(event, 'suggest');      // may do this, all of it checked
+//   const user = allowed(event, 'second', { first: editorId });
+//   const user = freshPasskey(event);            // has checked a passkey lately
 
 import { error, redirect, type RequestEvent } from '@sveltejs/kit';
 import { localeOfPath, localize } from '#lib/shell/locale.ts';
 import type { SessionUser } from '#lib/session.ts';
+import { safeNext } from './auth/next.ts';
 import {
 	atLeast,
 	can,
@@ -15,7 +24,9 @@ import {
 	needsPasskey,
 	type Action,
 	type Contexts
-} from '../policy.ts';
+} from './policy.ts';
+
+export { safeNext };
 
 export type GuardEvent = Pick<RequestEvent, 'locals' | 'url'>;
 
@@ -35,6 +46,13 @@ export function routeWithNext(url: URL, route: string, next: string | null): str
 	const path = next ? `${route}${join}redirectTo=${encodeURIComponent(next)}` : route;
 	return localize(path, localeOfPath(url.pathname));
 }
+
+/** Where `redirectTo` in the address says to go next, if it is a safe place. */
+export const nextOf = (url: URL): string | null => safeNext(url.searchParams.get('redirectTo'));
+
+/** Where to go once done: `redirectTo` if it is safe, or a route in the page's language. */
+export const nextOr = (url: URL, next: unknown, route = '/') =>
+	safeNext(next) ?? localize(route, localeOfPath(url.pathname));
 
 /** The account page, opened to confirm a passkey, then back to `redirectTo`. */
 export const PASSKEY_CHECK = '/account?passkey=1';
@@ -78,20 +96,3 @@ export function allowed<A extends Action>(
 	if (!can(user, action, ...context)) error(403, 'This cannot be done here');
 	return user;
 }
-
-/** The admin pages' own check: an editor or the owner may see them. */
-export const admin = (event: GuardEvent) => allowed(event, 'see-admin');
-
-/**
- * An admin action: an editor or the owner, ready, with a fresh passkey. What
- * the action does to whom is checked again by the editorial domain.
- */
-export function adminAction(event: GuardEvent): SessionUser {
-	const user = admin(event);
-	if (!user.ready) sendTo(event.url, '/account/setup');
-	if (!user.passkeyFresh) sendTo(event.url, PASSKEY_CHECK);
-	return user;
-}
-
-/** Where the passkey check sends the person back to this page. */
-export const passkeyLink = (url: URL) => routeWithNext(url, PASSKEY_CHECK, hereOf(url));

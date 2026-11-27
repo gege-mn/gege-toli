@@ -4,10 +4,10 @@
 	// may do about them. Each action opens its confirmation here (`?do=`),
 	// which says what will happen and asks why, and works without JavaScript.
 	import Confirm from '#lib/admin/Confirm.svelte';
-	import { formatDate, formatNumber } from '#lib/admin/format.ts';
+	import { formatDate, formatNumber } from '#lib/ui/format.ts';
 	import FreeText from '#lib/admin/FreeText.svelte';
 	import { REQUEST, ROLE, THRESHOLD, THRESHOLDS_FOR, type Threshold } from '#lib/admin/labels.ts';
-	import { nameOf } from '#lib/admin/names.ts';
+	import { numbered, spokenName } from '#lib/people.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import RequestItem from '#lib/admin/RequestItem.svelte';
 	import RoleBadge from '#lib/admin/RoleBadge.svelte';
@@ -62,7 +62,7 @@
 	const waits = (mode: 'direct' | 'request' | undefined): Label[] =>
 		mode === 'request' ? [m.admin_pointRequest] : [];
 
-	const title = $derived(nameOf(p.name, p.id).spoken);
+	const title = $derived(p.name ? spokenName(p.name, p.id) : numbered(p.id));
 </script>
 
 <Seo title={m.seo_adminPersonTitle({ name: title })} path={`/admin/people/${p.id}`} index={false} />

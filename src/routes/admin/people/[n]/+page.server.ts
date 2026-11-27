@@ -1,7 +1,7 @@
 import { error, redirect, type RequestEvent } from '@sveltejs/kit';
 import { abilities, type Abilities } from '#lib/server/admin/abilities.ts';
 import { attempt, failure, fields, positive } from '#lib/server/admin/forms.ts';
-import { admin, adminAction } from '#lib/server/admin/page-guard.ts';
+import { allowed, freshPasskey, ready } from '#lib/server/guard.ts';
 import { personDetail } from '#lib/server/admin/people.ts';
 import { OUTCOMES, STEPS, type Outcome, type Step } from '#lib/admin/steps.ts';
 import { resetPasskeys, setVerified } from '#lib/server/admin/recovery.ts';
@@ -49,7 +49,7 @@ const number = (event: Pick<RequestEvent, 'params'>) => {
 };
 
 export const load: PageServerLoad = async (event) => {
-	const viewer = admin(event);
+	const viewer = allowed(event, 'see-admin');
 	const n = number(event);
 	const db = bindings(event).DB;
 	const now = new Date();
@@ -116,7 +116,10 @@ const fromResult = (r: PersonResult, applied: Outcome): Outcome =>
 /** An action of this page: guarded, its reason required when it takes one, then back to the page. */
 function act(name: Step, needsReason: boolean, run: Run) {
 	return async (event: RequestEvent) => {
-		const me = adminAction(event);
+		// Every admin action: an editor or the owner, set up, with a passkey checked lately.
+		allowed(event, 'see-admin');
+		ready(event);
+		const me = freshPasskey(event);
 		const n = number(event);
 		const f = fields(await event.request.formData());
 		if (needsReason && (f.reason ?? '').trim() === '') {

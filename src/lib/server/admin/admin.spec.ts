@@ -281,7 +281,7 @@ describe('abilities', () => {
 			reason: 'r',
 			createdAt: NOW
 		} as const;
-		const eligible = { next: 'editor', eligible: true, unmet: [] } as const;
+		const eligible = { next: 'editor' as const, eligible: true, unmet: [] };
 		const mine = abilities(as(ED), person(REV), request as never, eligible);
 		expect(mine.agree).toBeNull();
 		expect(mine.cancel).toEqual({ request, own: true });

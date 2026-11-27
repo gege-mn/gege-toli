@@ -5,7 +5,7 @@
 	// entry, by anyone but the owner, nothing changes at once: the change is
 	// filed as accepted by this editor and waits for a second.
 	import Confirm from '#lib/admin/Confirm.svelte';
-	import { formatDate, formatNumber } from '#lib/admin/format.ts';
+	import { formatDate, formatNumber } from '#lib/ui/format.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import Refusal from '#lib/admin/Refusal.svelte';
 	import Section from '#lib/admin/Section.svelte';

@@ -1,17 +1,15 @@
 <script lang="ts">
-	// A person on the admin pages: their name in the page's script and their
-	// number, linked to their admin page unless `link` is false. A name in
-	// bichig stands in its own column in either mode.
-	import type { Contributor } from '#lib/contributors.ts';
-	import { numbered } from '#lib/shell/account.ts';
+	// A person on the admin pages: their name as the site shows names, and
+	// always their number, linked to their admin page unless `link` is false.
+	// Editors see the name even of someone shown by number elsewhere.
+	import { numbered, type FullName } from '#lib/people.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
-	import Bichig from '#lib/ui/Bichig.svelte';
-	import { formatNumber } from './format.ts';
-	import { nameOf } from './names.ts';
+	import Name from '#lib/ui/PersonName.svelte';
+	import { numeral } from '#lib/ui/format.ts';
 
 	type Props = {
 		id: number;
-		name: Contributor['name'] | null | undefined;
+		name: FullName | null | undefined;
 		link?: boolean;
 		class?: string;
 	};
@@ -19,18 +17,15 @@
 	let { id, name, link = true, class: className }: Props = $props();
 
 	const vertical = isVertical();
-	const n = $derived(nameOf(name, id));
-	const number = $derived(vertical ? `№ ${formatNumber(id)}` : numbered(id));
 </script>
 
 {#snippet inside()}
-	{#if n.bichig}<Bichig text={n.bichig} twin={n.spoken} size="1em" class="script" />{/if}
-	{#if n.across}<span class="across">{n.across}</span>{/if}
+	{#if name}<Name person={{ id, name }} class="script" />{/if}
 	<span
 		class={['number', vertical && 'upright-number']}
 		aria-hidden={vertical ? 'true' : undefined}
 	>
-		{number}
+		{vertical ? `№ ${numeral(id)}` : numbered(id)}
 	</span>{#if vertical}<span class="vh">{numbered(id)}</span>{/if}
 {/snippet}
 
@@ -54,7 +49,6 @@
 		text-decoration: none;
 	}
 
-	a.person:hover .across,
 	a.person:hover :global(.script) {
 		color: var(--color-acc);
 	}

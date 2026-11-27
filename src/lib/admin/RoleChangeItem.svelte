@@ -7,7 +7,7 @@
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import { formatDate } from './format.ts';
+	import { formatDate } from '#lib/ui/format.ts';
 	import FreeText from './FreeText.svelte';
 	import PersonName from './PersonName.svelte';
 	import RoleBadge from './RoleBadge.svelte';

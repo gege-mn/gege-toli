@@ -1,6 +1,6 @@
 // Import this module only with `await import()`, from the monthly job: it pulls in sql.js.
 import initSqlJs from 'sql.js/dist/sql-wasm-browser.js';
-import type { SqlJsStatic } from 'sql.js';
+import type { SqlJsStatic, Statement } from 'sql.js';
 import { fullName, type Contributor } from '../../contributors.ts';
 import type { LogEvent } from '../../events/event.ts';
 import type { Word } from '../../words.ts';
@@ -112,78 +112,128 @@ function load(wasm: WebAssembly.Module): Promise<SqlJsStatic> {
 	return ready;
 }
 
+/** A snapshot's SQLite file, filled a batch at a time so that no list of every row is held. */
+export interface SqliteBuilder {
+	/** Words are inserted as given; pass them in file order for a file in that order. */
+	addWords(words: Iterable<Word>): void;
+	addContributors(contributors: Iterable<Contributor>): void;
+	addEvents(events: Iterable<LogEvent>): void;
+	/** The file's size so far, in bytes. */
+	size(): number;
+	/** Writes `meta`, commits, and returns the file. */
+	finish(meta?: Record<string, string | number>): Uint8Array;
+	/** Frees the database; call it in every case, after `finish` or instead of it. */
+	close(): void;
+}
+
+export async function openSqlite(wasm: WebAssembly.Module): Promise<SqliteBuilder> {
+	const SQL = await load(wasm);
+	const db = new SQL.Database();
+	const statements: Statement[] = [];
+	const prepare = (sql: string) => {
+		const s = db.prepare(sql);
+		statements.push(s);
+		return s;
+	};
+	const free = () => statements.splice(0).forEach((s) => s.free());
+	try {
+		db.exec('PRAGMA user_version = 1;' + SCHEMA);
+		db.exec('BEGIN');
+	} catch (e) {
+		db.close();
+		throw e;
+	}
+	const word = prepare('INSERT INTO words VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+	const cyrillic = prepare('INSERT INTO cyrillic VALUES (?, ?, ?)');
+	const miss = prepare('INSERT INTO misspellings VALUES (?, ?, ?)');
+	const person = prepare('INSERT INTO contributors VALUES (?, ?, ?, ?, ?)');
+	const event = prepare('INSERT INTO events VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+	let open = true;
+
+	return {
+		addWords(words) {
+			for (const w of words) {
+				word.run([
+					w.id,
+					w.lang,
+					w.bichig,
+					w.roman,
+					w.kind,
+					w.pos ?? null,
+					w.status,
+					w.unstableN ? 1 : 0,
+					w.review?.by ?? null,
+					w.review?.date ?? null,
+					w.review?.basis ?? null,
+					w.replacedBy ?? null
+				]);
+				w.cyrillic.forEach((c, i) => cyrillic.run([w.id, i + 1, c]));
+				for (const m of w.misspellings ?? []) miss.run([w.id, m.bichig, m.roman]);
+			}
+		},
+		addContributors(contributors) {
+			for (const c of contributors) {
+				const n = c.name;
+				person.run([
+					c.id,
+					n ? JSON.stringify(n) : null,
+					n ? fullName(n.bichig) : null,
+					n?.cyrillic ? fullName(n.cyrillic) : null,
+					n?.latin ? fullName(n.latin) : null
+				]);
+			}
+		},
+		addEvents(events) {
+			for (const e of events) {
+				event.run([
+					e.id,
+					e.at,
+					e.actor,
+					e.type,
+					e.word ?? null,
+					e.suggestion ?? null,
+					e.subject ?? null,
+					JSON.stringify(e.data),
+					e.reason ?? null,
+					e.prev,
+					e.hash
+				]);
+			}
+		},
+		size() {
+			const [pages, size] = db
+				.exec('PRAGMA page_count; PRAGMA page_size')
+				.map((r) => Number(r.values[0][0]));
+			return pages * size;
+		},
+		finish(meta = {}) {
+			const m = prepare('INSERT INTO meta VALUES (?, ?)');
+			for (const [key, value] of Object.entries(meta)) m.run([key, String(value)]);
+			free();
+			db.exec('COMMIT');
+			return db.export();
+		},
+		close() {
+			if (!open) return;
+			open = false;
+			free();
+			db.close();
+		}
+	};
+}
+
 /** The snapshot's SQLite file. */
 export async function buildSqlite(
 	input: SqliteInput,
 	wasm: WebAssembly.Module
 ): Promise<Uint8Array> {
-	const SQL = await load(wasm);
-	const db = new SQL.Database();
+	const builder = await openSqlite(wasm);
 	try {
-		db.exec('PRAGMA user_version = 1;' + SCHEMA);
-		db.exec('BEGIN');
-		const meta = db.prepare('INSERT INTO meta VALUES (?, ?)');
-		for (const [key, value] of Object.entries(input.meta ?? {})) meta.run([key, String(value)]);
-		meta.free();
-
-		const word = db.prepare('INSERT INTO words VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
-		const cyrillic = db.prepare('INSERT INTO cyrillic VALUES (?, ?, ?)');
-		const miss = db.prepare('INSERT INTO misspellings VALUES (?, ?, ?)');
-		for (const w of sortWords(input.words)) {
-			word.run([
-				w.id,
-				w.lang,
-				w.bichig,
-				w.roman,
-				w.kind,
-				w.pos ?? null,
-				w.status,
-				w.unstableN ? 1 : 0,
-				w.review?.by ?? null,
-				w.review?.date ?? null,
-				w.review?.basis ?? null,
-				w.replacedBy ?? null
-			]);
-			w.cyrillic.forEach((c, i) => cyrillic.run([w.id, i + 1, c]));
-			for (const m of w.misspellings ?? []) miss.run([w.id, m.bichig, m.roman]);
-		}
-		word.free();
-		cyrillic.free();
-		miss.free();
-
-		const person = db.prepare('INSERT INTO contributors VALUES (?, ?, ?, ?, ?)');
-		for (const c of input.contributors) {
-			const n = c.name;
-			person.run([
-				c.id,
-				n ? JSON.stringify(n) : null,
-				n ? fullName(n.bichig) : null,
-				n?.cyrillic ? fullName(n.cyrillic) : null,
-				n?.latin ? fullName(n.latin) : null
-			]);
-		}
-		person.free();
-
-		const event = db.prepare('INSERT INTO events VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
-		for (const e of input.events) {
-			event.run([
-				e.id,
-				e.at,
-				e.actor,
-				e.type,
-				e.word ?? null,
-				e.suggestion ?? null,
-				e.subject ?? null,
-				JSON.stringify(e.data),
-				e.reason ?? null,
-				e.prev,
-				e.hash
-			]);
-		}
-		event.free();
-		db.exec('COMMIT');
-		return db.export();
+		builder.addWords(sortWords(input.words));
+		builder.addContributors(input.contributors);
+		builder.addEvents(input.events);
+		return builder.finish(input.meta);
 	} finally {
-		db.close();
+		builder.close();
 	}
 }

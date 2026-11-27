@@ -26,6 +26,12 @@ const isSeo = (key: string) => key.startsWith('seo');
 
 /** Said only in the offered language, over the bichig site, never in bichig. */
 const HORIZONTAL_ONLY = ['offerText', 'offerSwitch', 'offerDismiss'];
+/**
+ * ScriptInput's words: it is a tool laid out across in every mode, so the
+ * bichig site gives it its Cyrillic, which lies flat, as the tool does.
+ */
+const isAcrossOnly = (key: string) =>
+	HORIZONTAL_ONLY.includes(key) || key.startsWith('scriptInput_');
 
 /** The words a message is given; every other message is given none. */
 const PARAMS: Record<string, string[]> = {
@@ -37,7 +43,22 @@ const PARAMS: Record<string, string[]> = {
 	info_dlTaken: ['date'],
 	info_dlExported: ['date'],
 	info_joined: ['date'],
-	seoInfoPersonNumbered: ['n']
+	seoInfoPersonNumbered: ['n'],
+	log_date: ['year', 'month', 'day'],
+	seo_wordTitle: ['cyrillic', 'roman'],
+	seo_wordDescription: ['cyrillic', 'roman'],
+	seo_historyTitle: ['cyrillic', 'roman'],
+	seo_historyDescription: ['cyrillic'],
+	seo_logEventTitle: ['n'],
+	seo_logEventDescription: ['n'],
+	search_suggestCount: ['count'],
+	scriptInput_romanError: ['char', 'position'],
+	scriptInput_helperKey: ['key'],
+	scriptInput_helperFvs: ['key', 'selector'],
+	scriptInput_previewAlt: ['roman'],
+	scriptInput_outsideScript: ['cp'],
+	scriptInput_noRomanization: ['cp'],
+	scriptInput_fixRemove: ['from']
 };
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]);
 
@@ -103,9 +124,9 @@ describe.each(across)('the %s messages', (locale) => {
 	const messages = read(locale);
 
 	it('say everything the bichig site says, and the offer', () => {
-		expect(Object.keys(messages).sort()).toEqual(
-			[...Object.keys(bichig), ...HORIZONTAL_ONLY].sort()
-		);
+		const across = Object.keys(messages).filter(isAcrossOnly);
+		expect(across).toEqual(expect.arrayContaining(HORIZONTAL_ONLY));
+		expect(Object.keys(messages).sort()).toEqual([...Object.keys(bichig), ...across].sort());
 	});
 
 	it('hold no Mongolian script and no invisible character', () => {

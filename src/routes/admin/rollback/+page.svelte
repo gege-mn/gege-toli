@@ -4,7 +4,7 @@
 	// exactly what would happen, and only its own signed plan can be run, with
 	// a reason. A plan that moved since it was shown is refused and shown again.
 	import Confirm from '#lib/admin/Confirm.svelte';
-	import { formatNumber, formatTime } from '#lib/admin/format.ts';
+	import { clock, formatDate, formatNumber } from '#lib/ui/format.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import Refusal from '#lib/admin/Refusal.svelte';
 	import Section from '#lib/admin/Section.svelte';
@@ -79,7 +79,11 @@
 			<Notice tone="success" text={m.admin_rollbackDone} live />
 			<p class="line">
 				<PersonName id={done.of} name={data.names[done.of]} />
-				<span class="upright-number">{formatTime(done.from)} – {formatTime(done.to)}</span>
+				<span class="upright-number">
+					{formatDate(done.from)}
+					{clock(done.from)} – {formatDate(done.to)}
+					{clock(done.to)}
+				</span>
 			</p>
 			<Button label={m.admin_rollbackEvent} href={localize(`/log/${done.event}`)} icon="changes" />
 			<div class="stats">
@@ -153,7 +157,11 @@
 			<Section id="plan" title={m.admin_rollbackPlanTitle} tone="wash">
 				<p class="line">
 					{#if data.subject}<PersonName id={data.subject.id} name={data.subject.name} />{/if}
-					<span class="upright-number">{formatTime(plan.from)} – {formatTime(plan.to)}</span>
+					<span class="upright-number">
+						{formatDate(plan.from)}
+						{clock(plan.from)} – {formatDate(plan.to)}
+						{clock(plan.to)}
+					</span>
 				</p>
 				<div class="stats">
 					<Stat value={view.restore.length} label={m.admin_rollbackRestore} />

@@ -1,7 +1,7 @@
 import { error, redirect, type RequestEvent } from '@sveltejs/kit';
 import { entryAdmin, formOf, proposalFromForm } from '#lib/server/admin/entry.ts';
 import { attempt, failure, fields, positive } from '#lib/server/admin/forms.ts';
-import { admin, adminAction } from '#lib/server/admin/page-guard.ts';
+import { allowed, freshPasskey, ready } from '#lib/server/guard.ts';
 import {
 	editEntry,
 	EditorialError,
@@ -22,7 +22,7 @@ const idOf = (event: Pick<RequestEvent, 'params'>) => {
 };
 
 export const load: PageServerLoad = async (event) => {
-	const viewer = admin(event);
+	const viewer = allowed(event, 'see-admin');
 	const id = idOf(event);
 	const shown = await entryAdmin(bindings(event).DB, id, viewer);
 	if (!shown) error(404, 'No such entry');
@@ -47,7 +47,10 @@ type Run = (
 /** A direct action: guarded, with a reason and the version looked at, then back to the page. */
 function act(name: 'edit' | 'rule' | 'reject', run: Run) {
 	return async (event: RequestEvent) => {
-		const me = adminAction(event);
+		// Every admin action: an editor or the owner, set up, with a passkey checked lately.
+		allowed(event, 'see-admin');
+		ready(event);
+		const me = freshPasskey(event);
 		const id = idOf(event);
 		const f = fields(await event.request.formData());
 		const version = positive(f.version);

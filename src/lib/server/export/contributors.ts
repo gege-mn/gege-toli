@@ -34,20 +34,26 @@ export function publicContributor(row: UserRow): Contributor {
 }
 
 /**
- * Users → `contributors.jsonl`. Numbers run from 1 with one line each, so a number with no row
+ * Users → the public contributors, numbers running from 1 with one each, so a number with no row
  * (a person removed) is listed by number alone.
  */
-export function renderContributors(rows: Iterable<UserRow>): string {
+export function contributorList(rows: Iterable<UserRow>): Contributor[] {
 	const byId = new Map<number, UserRow>();
 	let max = 0;
 	for (const row of rows) {
 		byId.set(row.id, row);
 		if (row.id > max) max = row.id;
 	}
-	const lines: string[] = [];
+	const out: Contributor[] = [];
 	for (let id = 1; id <= max; id++) {
 		const row = byId.get(id);
-		lines.push(formatContributor(row ? publicContributor(row) : { id }) + '\n');
+		out.push(row ? publicContributor(row) : { id });
 	}
-	return lines.join('');
+	return out;
 }
+
+/** Users → `contributors.jsonl`. */
+export const renderContributors = (rows: Iterable<UserRow>) =>
+	contributorList(rows)
+		.map((c) => formatContributor(c) + '\n')
+		.join('');

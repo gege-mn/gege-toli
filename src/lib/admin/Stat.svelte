@@ -4,7 +4,7 @@
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import type { Label } from '#lib/ui/words.ts';
-	import { formatNumber } from './format.ts';
+	import { formatNumber } from '#lib/ui/format.ts';
 
 	type Props = { value: number; label: Label; href?: string; tone?: 'plain' | 'warn' };
 

@@ -22,25 +22,25 @@ import { sealPlan } from '#lib/server/admin/seal.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import type { SessionUser } from '#lib/session.ts';
 import { renderIn, snippet } from '#lib/testing/render.ts';
-import { load as layoutLoad } from '../../routes/admin/+layout.server.ts';
+import { load as layoutLoadRaw } from '../../routes/admin/+layout.server.ts';
 import Layout from '../../routes/admin/+layout.svelte';
-import { load as overviewLoad } from '../../routes/admin/+page.server.ts';
+import { load as overviewLoadRaw } from '../../routes/admin/+page.server.ts';
 import Overview from '../../routes/admin/+page.svelte';
 import {
 	actions as entryActions,
-	load as entryLoad
+	load as entryLoadRaw
 } from '../../routes/admin/entry/[id]/+page.server.ts';
 import Entry from '../../routes/admin/entry/[id]/+page.svelte';
-import { load as peopleLoad } from '../../routes/admin/people/+page.server.ts';
+import { load as peopleLoadRaw } from '../../routes/admin/people/+page.server.ts';
 import People from '../../routes/admin/people/+page.svelte';
 import {
 	actions as personActions,
-	load as personLoad
+	load as personLoadRaw
 } from '../../routes/admin/people/[n]/+page.server.ts';
 import Person from '../../routes/admin/people/[n]/+page.svelte';
 import {
 	actions as rollbackActions,
-	load as rollbackLoad
+	load as rollbackLoadRaw
 } from '../../routes/admin/rollback/+page.server.ts';
 import Rollback from '../../routes/admin/rollback/+page.svelte';
 import {
@@ -49,6 +49,20 @@ import {
 	RAW_INVISIBLE,
 	type AdminRequest
 } from './admin-event.test-helper.ts';
+import type { LayoutServerData as LayoutData } from '../../routes/admin/$types';
+import type { PageServerData as OverviewData } from '../../routes/admin/$types';
+import type { PageServerData as EntryData } from '../../routes/admin/entry/[id]/$types';
+import type { PageServerData as PeopleData } from '../../routes/admin/people/$types';
+import type { PageServerData as PersonData } from '../../routes/admin/people/[n]/$types';
+import type { PageServerData as RollbackData } from '../../routes/admin/rollback/$types';
+
+// SvelteKit's `PageServerLoad` type forgets what each load returns.
+const layoutLoad = (event: never) => layoutLoadRaw(event) as LayoutData;
+const overviewLoad = (event: never) => overviewLoadRaw(event) as Promise<OverviewData>;
+const entryLoad = (event: never) => entryLoadRaw(event) as Promise<EntryData>;
+const peopleLoad = (event: never) => peopleLoadRaw(event) as Promise<PeopleData>;
+const personLoad = (event: never) => personLoadRaw(event) as Promise<PersonData>;
+const rollbackLoad = (event: never) => rollbackLoadRaw(event) as Promise<RollbackData>;
 
 let db: D1Database;
 let dispose: () => Promise<void>;
@@ -98,7 +112,7 @@ describe('who may see the admin pages', () => {
 		['/admin/people/5', personLoad, { n: '5' }],
 		['/admin/rollback', rollbackLoad, {}],
 		['/admin/entry/1', entryLoad, { id: '1' }]
-	] as const;
+	] as [string, (e: never) => Promise<unknown>, Record<string, string>][];
 
 	it('sends the signed out to sign in, in their language, and back', async () => {
 		for (const [path, load, params] of pages) {

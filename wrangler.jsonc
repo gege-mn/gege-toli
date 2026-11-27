@@ -3,7 +3,7 @@
 	"name": "gege-toli",
 	"compatibility_date": "2026-11-27",
 	"compatibility_flags": ["nodejs_als"],
-	"main": ".svelte-kit/cloudflare/_worker.js",
+	"main": "worker/index.ts",
 	"assets": {
 		"binding": "ASSETS",
 		"directory": ".svelte-kit/cloudflare"
@@ -20,6 +20,8 @@
 		}
 	],
 	"r2_buckets": [{ "binding": "FILES", "bucket_name": "gege-toli" }],
+	// The nightly export, then the month’s snapshot (worker/scheduled.ts).
+	"triggers": { "crons": ["0 3 * * *", "15 3 * * *"] },
 	"vars": {
 		"ORIGIN": "http://localhost:5173",
 		// Cloudflare's always-pass test keys; production sets real ones.

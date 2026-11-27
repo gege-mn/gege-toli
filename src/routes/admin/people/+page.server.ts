@@ -1,12 +1,12 @@
 import { positive } from '#lib/server/admin/forms.ts';
-import { admin } from '#lib/server/admin/page-guard.ts';
+import { allowed } from '#lib/server/guard.ts';
 import { searchPeople } from '#lib/server/admin/people.ts';
 import { bindings } from '#lib/server/platform.ts';
 import { ROLES, type Role } from '#lib/session.ts';
 import type { PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
-	admin(event);
+	allowed(event, 'see-admin');
 	const params = event.url.searchParams;
 	const q = (params.get('q') ?? '').trim().slice(0, 64);
 	const rawRole = params.get('role') ?? '';

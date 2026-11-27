@@ -19,6 +19,18 @@ const hex = (ch: string) => (ch.codePointAt(0) ?? 0).toString(16).toUpperCase().
 export const scriptHtml = (text: string) =>
 	text.replace(/[&<>"']/g, (ch) => ESCAPES[ch]).replace(INVISIBLE, (ch) => `&#x${hex(ch)};`);
 
+/**
+ * A page with the invisible characters inside its scripts (the page's data, its JSON-LD) as
+ * `\\uXXXX` escapes, which JavaScript and JSON read back as the characters. Outside a script
+ * they are references already (`scriptHtml`).
+ */
+export const escapeScripts = (html: string) =>
+	html.replace(
+		/(<script\b[^>]*>)([\s\S]*?)(<\/script>)/g,
+		(_, open: string, body: string, close: string) =>
+			open + body.replace(INVISIBLE, (ch) => `\\u${hex(ch)}`) + close
+	);
+
 /** One piece of text, or an invisible character named by its code. */
 export type Piece = { text: string } | { code: string };
 

@@ -1,0 +1,300 @@
+<script lang="ts">
+	// One event of the dictionary: what happened, when and by whom, why, and
+	// what it changed. The history of an entry shows each change in full; the
+	// list of recent changes names the entry and the fields that changed.
+	import { REASONS } from '#lib/content/reasons.ts';
+	import { ROLE_TERMS } from '#lib/content/glossary.ts';
+	import type { Contributor } from '#lib/contributors.ts';
+	import type { EntryLink, EventView } from '#lib/history.ts';
+	import { m } from '#lib/paraglide/messages.js';
+	import { isVertical, localize } from '#lib/shell/locale.ts';
+	import Card from './Card.svelte';
+	import EntryCard from './EntryCard.svelte';
+	import { EVENT_ICON, EVENT_LABEL, FIELD_LABEL } from './events.ts';
+	import FieldChanges from './FieldChanges.svelte';
+	import { numeral, termLabel } from './format.ts';
+	import Hash from './Hash.svelte';
+	import Icon from './Icon.svelte';
+	import Person from './Person.svelte';
+	import Text from './Text.svelte';
+	import When from './When.svelte';
+
+	type People = Readonly<Record<number, { id: number; name: Contributor['name'] | null }>>;
+
+	type Props = {
+		event: EventView;
+		people: People;
+		entries: Readonly<Record<number, EntryLink>>;
+		/** `full` shows every change; `summary` names the entry and the fields. */
+		detail?: 'full' | 'summary';
+		as?: 'li' | 'div';
+		class?: string;
+	};
+
+	let { event, people, entries, detail = 'full', as = 'li', class: className }: Props = $props();
+
+	const vertical = isVertical();
+	const who = (id: number) => people[id] ?? { id, name: null };
+	const reason = $derived(event.code ? REASONS.find((r) => r.code === event.code) : undefined);
+	const entry = $derived(event.wordId !== null ? entries[event.wordId] : undefined);
+	const related = $derived(
+		event.into !== undefined
+			? { label: m.history_splitInto, entry: entries[event.into] }
+			: event.from !== undefined
+				? { label: m.history_splitFrom, entry: entries[event.from] }
+				: undefined
+	);
+	// The first state of an entry is every field it has, not a change of any.
+	const fields = $derived(
+		event.type === 'word.import' || event.type === 'word.create' ? [] : (event.changes ?? [])
+	);
+</script>
+
+<Card {as} pad="md" class={['event', vertical ? 'v' : 'h', className].filter(Boolean).join(' ')}>
+	<header class="head">
+		<span class={['icon', event.type.split('.')[0]]}>
+			<Icon name={EVENT_ICON[event.type]} size={18} />
+		</span>
+		<h3 class="what"><Text of={EVENT_LABEL[event.type]} /></h3>
+		<p class="meta">
+			<When at={event.at} time />
+			<Person person={who(event.actor)} />
+		</p>
+	</header>
+
+	{#if detail === 'summary' && entry}
+		<EntryCard {entry} size="md" />
+	{/if}
+
+	{#if event.role && event.subject !== null}
+		<p class="role">
+			<Person person={who(event.subject)} />
+			<span class="term"><Text of={termLabel(ROLE_TERMS[event.role.from])} /></span>
+			<span class="arrow" aria-hidden="true"><Icon name="arrow-right" size={16} /></span>
+			<span class="term strong"><Text of={termLabel(ROLE_TERMS[event.role.to])} /></span>
+		</p>
+	{/if}
+
+	{#if related?.entry}
+		<div class="related">
+			<p class="label"><Text of={related.label} /></p>
+			<EntryCard entry={related.entry} size="md" />
+		</div>
+	{/if}
+
+	{#if event.suggestionId !== null}
+		<p class="suggestion">
+			<a href={localize(`/suggestions/${event.suggestionId}`)}>
+				<Text of={m.history_suggestion} />
+				<span class={['number', vertical && 'upright-number']}>
+					№ {numeral(event.suggestionId)}
+				</span>
+			</a>
+		</p>
+	{/if}
+
+	{#if reason}
+		<p class="term reason-code"><Text of={termLabel(reason)} /></p>
+	{/if}
+
+	{#if event.reason}
+		<blockquote class="reason">
+			<p class="label"><Text of={m.history_reason} /></p>
+			<p class="said">{event.reason}</p>
+		</blockquote>
+	{/if}
+
+	{#if detail === 'full' && event.changes && event.changes.length > 0}
+		<FieldChanges changes={event.changes} {people} />
+	{:else if detail === 'summary' && fields.length > 0}
+		<p class="fields">
+			<span class="label"><Text of={m.changes_changed} /></span>
+			{#each fields as change (change.field)}<span class="field">
+					<Text of={FIELD_LABEL[change.field]} />
+				</span>{/each}
+		</p>
+	{/if}
+
+	<footer class="foot">
+		<a class="link" href={localize(`/log/${event.id}`)}>
+			<Text of={m.history_event} />
+			<span class={['number', vertical && 'upright-number']}>№ {numeral(event.id)}</span>
+		</a>
+		<Hash hash={event.hash} label={m.history_hash} />
+	</footer>
+</Card>
+
+<style>
+	p,
+	h3,
+	blockquote {
+		margin: 0;
+	}
+
+	.head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.375rem 0.75rem;
+	}
+
+	.icon {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 999px;
+		background: var(--color-wash);
+		color: var(--color-ink);
+	}
+
+	.icon.word {
+		background: color-mix(in srgb, var(--color-acc) 12%, transparent);
+		color: var(--color-acc);
+	}
+
+	.icon.suggestion {
+		background: color-mix(in srgb, var(--color-info) 12%, transparent);
+		color: var(--color-info);
+	}
+
+	.what {
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.75rem;
+		margin-left: auto;
+		color: var(--color-dim);
+		font-size: 0.875rem;
+	}
+
+	.label {
+		color: var(--color-dim);
+		font-size: 0.8125rem;
+	}
+
+	.role,
+	.fields,
+	.suggestion,
+	.related {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.375rem 0.625rem;
+	}
+
+	.arrow {
+		display: inline-flex;
+		color: var(--color-dim);
+	}
+
+	.strong {
+		font-weight: 600;
+	}
+
+	.suggestion a,
+	.link {
+		color: var(--color-acc);
+		text-decoration: none;
+	}
+
+	.suggestion a:hover,
+	.link:hover {
+		text-decoration: underline;
+	}
+
+	.reason {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding: 0.625rem 0.875rem;
+		border-left: 3px solid var(--color-hairline);
+		background: var(--color-wash);
+		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+	}
+
+	.said {
+		white-space: pre-line;
+		overflow-wrap: anywhere;
+	}
+
+	.field {
+		padding: 0.125rem 0.5rem;
+		border-radius: 999px;
+		background: var(--color-wash);
+		font-size: 0.8125rem;
+	}
+
+	.number {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 0.875rem;
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--color-hairline);
+		font-size: 0.875rem;
+	}
+
+	/* In columns: the event's parts stand side by side, the icon on top of the
+	   first. Text from people (a reason) is Cyrillic or Latin, lying sideways. */
+	:global(.event.v) {
+		height: 100%;
+	}
+
+	:global(.event.v) .head,
+	:global(.event.v) .meta,
+	:global(.event.v) .role,
+	:global(.event.v) .fields,
+	:global(.event.v) .suggestion,
+	:global(.event.v) .related,
+	:global(.event.v) .foot {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-items: center;
+		max-height: 100%;
+	}
+
+	:global(.event.v) .meta {
+		margin: 0;
+	}
+
+	:global(.event.v) .what {
+		font-size: 1.125rem;
+		font-weight: 400;
+	}
+
+	:global(.event.v) .reason {
+		flex-direction: row;
+		max-height: 100%;
+		border-left: 0;
+		border-top: 3px solid var(--color-hairline);
+		border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+		padding: 0.75rem 0.625rem;
+	}
+
+	:global(.event.v) .said {
+		max-height: min(100%, 20rem);
+		writing-mode: vertical-lr;
+	}
+
+	:global(.event.v) .foot {
+		padding: 0 0 0 0.75rem;
+		border-top: 0;
+		border-left: 1px solid var(--color-hairline);
+		align-self: stretch;
+	}
+
+	:global(.event.v) :global(.mongol) {
+		--leading: 1.45;
+		max-height: 100%;
+	}
+</style>
