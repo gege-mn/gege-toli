@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
-import { publicPage, positive } from '#lib/server/cache.ts';
+import { publicPage } from '#lib/server/cache.ts';
+import { positive } from '#lib/server/params.ts';
 import { getEntry } from '#lib/server/entries.ts';
 import { entryHistory } from '#lib/server/history.ts';
 import { bindings } from '#lib/server/platform.ts';

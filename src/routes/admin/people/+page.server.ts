@@ -1,4 +1,4 @@
-import { positive } from '#lib/server/admin/forms.ts';
+import { positive } from '#lib/server/params.ts';
 import { allowed } from '#lib/server/guard.ts';
 import { searchPeople } from '#lib/server/admin/people.ts';
 import { bindings } from '#lib/server/platform.ts';

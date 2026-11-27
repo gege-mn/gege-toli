@@ -12,7 +12,3 @@ export function publicPage(event: Pick<RequestEvent, 'setHeaders' | 'locals'>, s
 		vary: 'cookie'
 	});
 }
-
-/** A whole number from 1 as written in an address, or null: no signs, no leading zeros. */
-export const positive = (text: string | null | undefined): number | null =>
-	text && /^[1-9]\d{0,14}$/.test(text) ? Number(text) : null;

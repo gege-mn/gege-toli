@@ -6,7 +6,7 @@ import {
 	queueCounts,
 	suggestionsIn
 } from '#lib/server/editorial/pages.ts';
-import { numberQuery } from '#lib/server/editorial/params.ts';
+import { numberQuery } from '#lib/server/params.ts';
 import { bindings } from '#lib/server/platform.ts';
 import { can } from '#lib/server/policy.ts';
 import type { PageServerLoad } from './$types';

@@ -13,7 +13,7 @@ import {
 import { nextOf, ready } from '#lib/server/guard.ts';
 import { bindings } from '#lib/server/platform.ts';
 import { atLeast } from '#lib/session.ts';
-import { localeOfPath, localize } from '#lib/shell/locale.ts';
+import { localizeAt } from '#lib/shell/locale.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
@@ -87,7 +87,7 @@ export const actions: Actions = {
 		const user = ready(event);
 		const env = bindings(event);
 		await signOutEverywhere(env.DB, env, event.cookies, user.id);
-		redirect(303, localize('/', localeOfPath(event.url.pathname)));
+		redirect(303, localizeAt(event.url, '/'));
 	},
 
 	delete: async (event) => {
@@ -98,6 +98,6 @@ export const actions: Actions = {
 		}
 		const result = await deleteAccount(env.DB, env, event.cookies, user);
 		if (!result.ok) return fail(403, { form: 'delete', code: result.code });
-		redirect(303, localize('/signin?deleted', localeOfPath(event.url.pathname)));
+		redirect(303, localizeAt(event.url, '/signin?deleted'));
 	}
 };

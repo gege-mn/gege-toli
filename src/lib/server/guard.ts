@@ -13,7 +13,7 @@
 //   const user = freshPasskey(event);            // has checked a passkey lately
 
 import { error, redirect, type RequestEvent } from '@sveltejs/kit';
-import { localeOfPath, localize } from '#lib/shell/locale.ts';
+import { localizeAt } from '#lib/shell/locale.ts';
 import { atLeast, type SessionUser } from '#lib/session.ts';
 import { safeNext } from './auth/next.ts';
 import { can, isWrite, minRole, needsPasskey, type Action, type Contexts } from './policy.ts';
@@ -36,7 +36,7 @@ export function hereOf(url: URL): string {
 export function routeWithNext(url: URL, route: string, next: string | null): string {
 	const join = route.includes('?') ? '&' : '?';
 	const path = next ? `${route}${join}redirectTo=${encodeURIComponent(next)}` : route;
-	return localize(path, localeOfPath(url.pathname));
+	return localizeAt(url, path);
 }
 
 /** Where `redirectTo` in the address says to go next, if it is a safe place. */
@@ -44,7 +44,7 @@ export const nextOf = (url: URL): string | null => safeNext(url.searchParams.get
 
 /** Where to go once done: `redirectTo` if it is safe, or a route in the page's language. */
 export const nextOr = (url: URL, next: unknown, route = '/') =>
-	safeNext(next) ?? localize(route, localeOfPath(url.pathname));
+	safeNext(next) ?? localizeAt(url, route);
 
 /** The account page, opened to confirm a passkey, then back to `redirectTo`. */
 export const PASSKEY_CHECK = '/account?passkey=1';

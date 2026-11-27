@@ -8,9 +8,10 @@ import {
 	proposalOf
 } from '#lib/server/editorial/index.ts';
 import { allowed } from '#lib/server/guard.ts';
-import { here, numberParam } from '#lib/server/editorial/params.ts';
+import { numberParam } from '#lib/server/params.ts';
 import { overLimit, proposalOfPost, readWordPost, refused } from '#lib/server/editorial/post.ts';
 import { bindings } from '#lib/server/platform.ts';
+import { localizeAt } from '#lib/shell/locale.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 export const load: PageServerLoad = async (event) => {
@@ -56,6 +57,6 @@ export const actions: Actions = {
 			if (e instanceof EditorialError) return refused(e, { values });
 			throw e;
 		}
-		redirect(303, here(event.url, `/suggestions/${made}?done=sent`));
+		redirect(303, localizeAt(event.url, `/suggestions/${made}?done=sent`));
 	}
 };

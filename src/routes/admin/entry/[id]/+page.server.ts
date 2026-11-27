@@ -1,7 +1,8 @@
 import { error, redirect, type RequestEvent } from '@sveltejs/kit';
 import { entryAdmin, formOf, proposalFromForm } from '#lib/server/admin/entry.ts';
-import { attempt, failure, fields, positive } from '#lib/server/admin/forms.ts';
-import { allowed, freshPasskey, ready } from '#lib/server/guard.ts';
+import { attempt, failure, fields } from '#lib/server/admin/forms.ts';
+import { positive } from '#lib/server/params.ts';
+import { allowed } from '#lib/server/guard.ts';
 import {
 	editEntry,
 	EditorialError,
@@ -12,7 +13,7 @@ import {
 } from '#lib/server/editorial/index.ts';
 import { bindings } from '#lib/server/platform.ts';
 import type { SessionUser } from '#lib/session.ts';
-import { localeOfPath, localize } from '#lib/shell/locale.ts';
+import { localizeAt } from '#lib/shell/locale.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const idOf = (event: Pick<RequestEvent, 'params'>) => {
@@ -47,10 +48,9 @@ type Run = (
 /** A direct action: guarded, with a reason and the version looked at, then back to the page. */
 function act(name: 'edit' | 'rule' | 'reject', run: Run) {
 	return async (event: RequestEvent) => {
-		// Every admin action: an editor or the owner, set up, with a passkey checked lately.
-		allowed(event, 'see-admin');
-		ready(event);
-		const me = freshPasskey(event);
+		// An editor or the owner, set up, with a passkey checked lately; `editEntry` and the
+		// others check what they act on.
+		const me = allowed(event, 'edit-entry');
 		const id = idOf(event);
 		const f = fields(await event.request.formData());
 		const version = positive(f.version);
@@ -59,7 +59,7 @@ function act(name: 'edit' | 'rule' | 'reject', run: Run) {
 		if (!r.ok) return r.failure;
 		const out = r.value;
 		const query = out.state === 'pending' ? `done=pending&s=${out.suggestionId}` : 'done=applied';
-		redirect(303, localize(`/admin/entry/${id}?${query}`, localeOfPath(event.url.pathname)));
+		redirect(303, localizeAt(event.url, `/admin/entry/${id}?${query}`));
 	};
 }
 

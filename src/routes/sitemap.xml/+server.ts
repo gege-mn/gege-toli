@@ -1,5 +1,6 @@
 import { error } from '@sveltejs/kit';
 import { sitemapIndex, sitemapPage } from '#lib/server/feeds.ts';
+import { positive } from '#lib/server/params.ts';
 import { bindings, edgeCached, origin } from '#lib/server/platform.ts';
 import type { RequestHandler } from './$types';
 
@@ -15,8 +16,8 @@ const xml = (body: string) =>
 // language prefixes, rather than addresses of their own.
 export const GET: RequestHandler = (event) => {
 	const param = event.url.searchParams.get('page');
-	if (param !== null && !/^[1-9]\d{0,5}$/.test(param)) error(404);
-	const page = param === null ? null : Number(param);
+	const page = param === null ? null : positive(param);
+	if (param !== null && page === null) error(404);
 	const key = `${origin(event)}/sitemap.xml${page === null ? '' : `?page=${page}`}`;
 	return edgeCached(event, key, async () => {
 		const db = bindings(event).DB;

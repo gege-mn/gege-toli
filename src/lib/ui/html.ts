@@ -9,6 +9,9 @@ const ESCAPES: Record<string, string> = {
 	"'": '&#39;'
 };
 
+/** Text as it may stand in HTML, in an element or an attribute. */
+export const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (ch) => ESCAPES[ch]);
+
 const hex = (ch: string) => (ch.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0');
 
 /**
@@ -17,7 +20,7 @@ const hex = (ch: string) => (ch.codePointAt(0) ?? 0).toString(16).toUpperCase().
  * page's source shows where each one is.
  */
 export const scriptHtml = (text: string) =>
-	text.replace(/[&<>"']/g, (ch) => ESCAPES[ch]).replace(INVISIBLE, (ch) => `&#x${hex(ch)};`);
+	escapeHtml(text).replace(INVISIBLE, (ch) => `&#x${hex(ch)};`);
 
 /**
  * A page with the invisible characters inside its scripts (the page's data, its JSON-LD) as
