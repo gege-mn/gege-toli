@@ -1,0 +1,86 @@
+import { escapeInvisibles, hasRawInvisible } from './words.ts';
+
+export const SCRIPTS = ['bichig', 'cyrillic', 'latin'] as const;
+export const NAME_PARTS = ['given', 'middle', 'father', 'family'] as const;
+
+export type Script = (typeof SCRIPTS)[number];
+export type NamePart = (typeof NAME_PARTS)[number];
+export type Name = { given: string } & Partial<Record<Exclude<NamePart, 'given'>, string>>;
+
+export interface Contributor {
+	id: number;
+	name: { bichig: Name } & Partial<Record<Exclude<Script, 'bichig'>, Name>>;
+}
+
+const PART: Record<Script, RegExp> = {
+	bichig: /^[\u1820-\u18AF][\u1800-\u18AF]*$/u,
+	cyrillic: /^[А-ЯЁӨҮ][а-яёөү]*(?:-[А-ЯЁӨҮ][а-яёөү]*)*$/u,
+	latin: /^\p{Lu}[\p{Ll}'’]*(?:[- ]\p{Lu}[\p{Ll}'’]*)*$/u
+};
+
+export const formatContributor = (c: Contributor) => escapeInvisibles(JSON.stringify(c));
+
+/** A name written out in one script: given, middle, father's, family. */
+export const fullName = (name: Name) =>
+	NAME_PARTS.map((p) => name[p])
+		.filter(Boolean)
+		.join(' ');
+
+function nameProblems(script: Script, value: unknown): string[] {
+	if (typeof value !== 'object' || value === null) return [`${script} name is missing`];
+	const name = value as Record<string, unknown>;
+	const keys = Object.keys(name);
+	const out: string[] = [];
+	if (keys.join() !== NAME_PARTS.filter((p) => p in name).join()) {
+		out.push(`${script} name parts must be ${NAME_PARTS.join(', ')}, in that order`);
+	}
+	if (!('given' in name)) out.push(`${script} name has no given name`);
+	if (!('father' in name) && !('family' in name)) {
+		out.push(`${script} name needs a father's name or a family name`);
+	}
+	for (const key of keys) {
+		const part = name[key];
+		if (typeof part !== 'string' || !PART[script].test(part)) {
+			out.push(`${script} ${key} name is not written in ${script}`);
+		}
+	}
+	return out;
+}
+
+/** Problems in data/contributors.jsonl, and the contributor numbers it defines. */
+export function checkContributors(text: string): { problems: string[]; ids: Set<number> } {
+	const problems: string[] = [];
+	const ids = new Set<number>();
+	const at = (n: number, msg: string) => problems.push(`contributors.jsonl:${n}: ${msg}`);
+	if (text.includes('\r')) problems.push('contributors.jsonl: CR line endings');
+	if (!text.endsWith('\n') || text.endsWith('\n\n')) {
+		problems.push('contributors.jsonl: must end in one newline');
+	}
+	if (hasRawInvisible(text)) problems.push('contributors.jsonl: raw invisible character');
+
+	text
+		.replace(/\n$/, '')
+		.split('\n')
+		.forEach((line, i) => {
+			const n = i + 1;
+			let value: unknown;
+			try {
+				value = JSON.parse(line);
+			} catch {
+				return at(n, 'not JSON');
+			}
+			const c = value as Contributor;
+			if (Object.keys(c ?? {}).join() !== 'id,name') return at(n, 'must be { id, name }');
+			if (c.id !== n) at(n, `id must be ${n}: numbers run from 1, one per line`);
+			const scripts = SCRIPTS.filter((s) => s in (c.name ?? {}));
+			if (!scripts.includes('bichig') || Object.keys(c.name).join() !== scripts.join()) {
+				return at(n, `name is bichig, then optionally cyrillic and latin, in that order`);
+			}
+			for (const script of scripts) nameProblems(script, c.name[script]).forEach((p) => at(n, p));
+			const parts = scripts.map((s) => Object.keys(c.name[s] ?? {}).join());
+			if (new Set(parts).size > 1) at(n, 'every script must give the same name parts');
+			if (line !== formatContributor(c)) at(n, 'not in canonical form');
+			ids.add(c.id);
+		});
+	return { problems, ids };
+}

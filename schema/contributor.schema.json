@@ -1,0 +1,115 @@
+{
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"$id": "https://github.com/gege-mn/gege-toli/schema/contributor.schema.json",
+	"title": "Gege Toli contributor",
+	"description": "One line of data/contributors.jsonl. The name is given in bichig, and optionally in Cyrillic and Latin; every script given has the same name parts.",
+	"type": "object",
+	"additionalProperties": false,
+	"required": ["id", "name"],
+	"properties": {
+		"id": {
+			"type": "integer",
+			"minimum": 1
+		},
+		"name": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["bichig"],
+			"properties": {
+				"bichig": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": ["given"],
+					"properties": {
+						"given": {
+							"type": "string",
+							"pattern": "^[\\u1820-\\u18AF][\\u1800-\\u18AF]*$"
+						},
+						"middle": {
+							"type": "string",
+							"pattern": "^[\\u1820-\\u18AF][\\u1800-\\u18AF]*$"
+						},
+						"father": {
+							"type": "string",
+							"pattern": "^[\\u1820-\\u18AF][\\u1800-\\u18AF]*$"
+						},
+						"family": {
+							"type": "string",
+							"pattern": "^[\\u1820-\\u18AF][\\u1800-\\u18AF]*$"
+						}
+					},
+					"anyOf": [
+						{
+							"required": ["father"]
+						},
+						{
+							"required": ["family"]
+						}
+					]
+				},
+				"cyrillic": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": ["given"],
+					"properties": {
+						"given": {
+							"type": "string",
+							"pattern": "^[А-ЯЁӨҮ][а-яёөү]*(?:-[А-ЯЁӨҮ][а-яёөү]*)*$"
+						},
+						"middle": {
+							"type": "string",
+							"pattern": "^[А-ЯЁӨҮ][а-яёөү]*(?:-[А-ЯЁӨҮ][а-яёөү]*)*$"
+						},
+						"father": {
+							"type": "string",
+							"pattern": "^[А-ЯЁӨҮ][а-яёөү]*(?:-[А-ЯЁӨҮ][а-яёөү]*)*$"
+						},
+						"family": {
+							"type": "string",
+							"pattern": "^[А-ЯЁӨҮ][а-яёөү]*(?:-[А-ЯЁӨҮ][а-яёөү]*)*$"
+						}
+					},
+					"anyOf": [
+						{
+							"required": ["father"]
+						},
+						{
+							"required": ["family"]
+						}
+					]
+				},
+				"latin": {
+					"type": "object",
+					"additionalProperties": false,
+					"required": ["given"],
+					"properties": {
+						"given": {
+							"type": "string",
+							"pattern": "^\\p{Lu}[\\p{Ll}'’]*(?:[- ]\\p{Lu}[\\p{Ll}'’]*)*$"
+						},
+						"middle": {
+							"type": "string",
+							"pattern": "^\\p{Lu}[\\p{Ll}'’]*(?:[- ]\\p{Lu}[\\p{Ll}'’]*)*$"
+						},
+						"father": {
+							"type": "string",
+							"pattern": "^\\p{Lu}[\\p{Ll}'’]*(?:[- ]\\p{Lu}[\\p{Ll}'’]*)*$"
+						},
+						"family": {
+							"type": "string",
+							"pattern": "^\\p{Lu}[\\p{Ll}'’]*(?:[- ]\\p{Lu}[\\p{Ll}'’]*)*$"
+						}
+					},
+					"anyOf": [
+						{
+							"required": ["father"]
+						},
+						{
+							"required": ["family"]
+						}
+					]
+				}
+			}
+		}
+	}
+}
