@@ -24,6 +24,10 @@ export default defineConfig({
 			paths: { relative: false }
 		})
 	],
+	// The Cloudflare adapter's SSR environment pre-bundles its dependencies in
+	// development, SvelteKit with them: a second copy whose `redirect()` and
+	// `error()` the running SvelteKit does not recognise, so each answered 500.
+	environments: { ssr: { optimizeDeps: { exclude: ['@sveltejs/kit'] } } },
 	test: {
 		expect: { requireAssertions: true },
 		// Several tests walk the whole dictionary; under a busy machine 5 s is not enough.

@@ -105,3 +105,60 @@ export const DEFAULT_LABELS: ScriptInputLabels = {
 	},
 	verbForm: 'verb form: check with care'
 };
+
+/** The labels in Cyrillic Mongolian, for the Cyrillic site and for the bichig one, where the field lies flat. */
+export const MN_LABELS: ScriptInputLabels = {
+	label: 'Монгол бичгээр',
+	modeGroup: 'Юугаар бичих вэ',
+	modeRoman: 'Галиг',
+	modeKeyboard: 'Монгол бичгийн гар',
+	romanInput: 'Галиг',
+	romanHint:
+		'Үгээ сонгодог галигаар бичнэ, жишээ нь aγula. Зураас дагавар залгана (MVS). Үсгийн ард 1–4 цифр бичвэл тэр үсгийн өөр хэлбэр сонгогдоно (FVS1–4).',
+	romanNone: 'Энэ бичлэг галиггүй байна. Доорх шалгалтын заасныг засах юм уу дахин бичнэ үү.',
+	romanError: (char, position) => `${char} (${position}-р тэмдэгт) галигт байхгүй.`,
+	helperGroup: 'Латин гарт байхгүй үсэг, тэмдэг',
+	helperKey: (key) =>
+		key === '-'
+			? 'Зураас оруулах: дагавар залгагч (MVS)'
+			: SELECTOR[key]
+				? `${key} оруулах: хувилбар сонгогч ${SELECTOR[key]}`
+				: `${key} оруулах`,
+	keyboardInput: 'Монгол бичиг',
+	keyboardHint: 'Товч бүр гар дээрх байрлалаараа бичнэ. Зураасын товч дагавар залгагч (MVS) бичнэ.',
+	layout: 'Гарын байрлал',
+	layoutSystem: 'Өөрийн гар',
+	layoutName: (_id, name) => name,
+	preview: 'Бичигдсэн нь',
+	previewAlt: (roman) => `Монгол бичиг: ${roman}`,
+	previewEmpty: 'Одоохондоо юу ч бичээгүй.',
+	romanization: 'Галиг',
+	codePoints: 'Юникод код',
+	checks: 'Шалгалт',
+	clean: 'Алдаа олдсонгүй.',
+	severity: { error: 'Алдаа', warning: 'Анхааруулга', info: 'Зөвлөмж' },
+	outsideScript: (cp) => `${cp} монгол бичгийн тэмдэгт биш тул бичлэгт орохгүй.`,
+	noRomanization: (cp) => `${cp} галиггүй тул бичлэгт орохгүй.`,
+	fix: 'Засах',
+	fixAll: 'Бүгдийг засах',
+	fixChange: (from, to) => `${from} → ${to}`,
+	fixRemove: (from) => `хасах: ${from}`,
+	draft: 'Кириллээс буулгах',
+	draftInput: 'Кирилл үг',
+	draftButton: 'Буулгах',
+	drafting: 'Буулгаж байна…',
+	draftNone: 'Энэ үгийг буулгаж чадсангүй.',
+	draftFailed: 'Буулгаж чадсангүй. Дахин оролдоно уу.',
+	draftNotice:
+		'Машины буулгалт ихэвчлэн алдаатай байдаг. Шалгаж, хэрэгтэй бол засаад баталгаажуулна уу.',
+	draftConfirm: 'Энэ бичлэгийг баталгаажуулах',
+	draftOthers: 'Бусад хувилбар',
+	draftUse: (roman) => `Сонгох: ${roman}`,
+	provenance: {
+		lexicon: 'хянасан үгийн жагсаалтаас',
+		harvested: 'хянаагүй үгийн жагсаалтаас',
+		toli: 'хянаагүй толийн жагсаалтаас',
+		guess: 'таамаг, ихэвчлэн буруу'
+	},
+	verbForm: 'үйл үгийн хэлбэр: сайн шалгана уу'
+};
