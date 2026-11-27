@@ -9,6 +9,7 @@ import {
 	allow,
 	EditorialError,
 	entryErrors,
+	limited,
 	LIMITS,
 	reviewFor,
 	text,
@@ -224,14 +225,18 @@ export async function openSuggestion(
 ): Promise<Suggestion> {
 	const evidence = text(input.evidence, LIMITS.evidence, 'evidence');
 	const comment = text(input.comment, LIMITS.comment, 'comment');
+	const { proposal, problems } = readProposal(input.proposal);
+	if (problems.length > 0) throw new EditorialError('invalid', problems);
+	// Counted once, outside the transaction, which runs again on a lost race.
+	const who = await acting(db, user);
+	allow(can(who, 'suggest'), 'suggest');
+	await limited(db, 'suggest', who, options);
 	const { result } = await entryErrors(() =>
 		transact(
 			db,
 			async () => {
 				const me = await acting(db, user);
 				allow(can(me, 'suggest'), 'suggest');
-				const { proposal, problems } = readProposal(input.proposal);
-				if (problems.length > 0) throw new EditorialError('invalid', problems);
 
 				const wordId = input.wordId ?? null;
 				let entry: Entry | null = null;

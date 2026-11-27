@@ -12,6 +12,8 @@ export interface PageState {
 	status: number;
 	error: { message: string } | null;
 	params: Record<string, string>;
+	/** The root layout's data; `origin` is the site's address. */
+	data: Record<string, unknown>;
 }
 
 /** Makes the page's language `locale`, as a request to one of its addresses would. */
@@ -33,7 +35,7 @@ export function renderIn<Props extends Record<string, unknown>>(
 			params: page.params ?? {},
 			status: page.status ?? 200,
 			error: page.error ?? null,
-			data: {},
+			data: { origin: 'https://toli.gege.mn', ...page.data },
 			form: null,
 			state: {}
 		}

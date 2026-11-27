@@ -1,6 +1,6 @@
 import { redirect, type RequestEvent } from '@sveltejs/kit';
 import { isReasonCode } from '#lib/content/reasons.ts';
-import { SESSION_COOKIE } from '#lib/server/auth/cookies.ts';
+import { sessionToken } from '#lib/server/auth/cookies.ts';
 import { attempt, failure, fields, positive, utcTime } from '#lib/server/admin/forms.ts';
 import { allowed, freshPasskey, ready } from '#lib/server/guard.ts';
 import { getPerson, namesOf, type Name } from '#lib/server/admin/people.ts';
@@ -20,7 +20,8 @@ import type { Actions, PageServerLoad } from './$types';
 const HOUR = 60 * 60 * 1000;
 
 /** The session's own token signs the plan; without one there is no one to show it to. */
-const secretOf = (event: Pick<RequestEvent, 'cookies'>) => event.cookies.get(SESSION_COOKIE) ?? '';
+const secretOf = (event: Pick<RequestEvent, 'cookies' | 'platform'>) =>
+	sessionToken(event.cookies, bindings(event).ORIGIN) ?? '';
 
 const minute = (ms: number) => new Date(Math.ceil(ms / 60000) * 60000).toISOString();
 

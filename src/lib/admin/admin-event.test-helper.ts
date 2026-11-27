@@ -28,9 +28,9 @@ export function adminEvent(
 	const event = {
 		url,
 		params,
-		platform: { env: { DB: db } },
+		platform: { env: { DB: db, ORIGIN: 'https://toli.gege.mn' } },
 		locals: { user },
-		cookies: { get: (name: string) => (name === 'toli-session' ? session : undefined) },
+		cookies: { get: (name: string) => (name === '__Host-toli-session' ? session : undefined) },
 		request: new Request(url, form ? { method: 'POST', body } : {}),
 		setHeaders: (h: Record<string, string>) => Object.assign(headers, h)
 	};

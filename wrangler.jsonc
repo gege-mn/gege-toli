@@ -8,8 +8,10 @@
 		"binding": "ASSETS",
 		"directory": ".svelte-kit/cloudflare"
 	},
-	"workers_dev": true,
-	"preview_urls": true,
+	// Only toli.gege.mn: hooks.server.ts refuses any other host, and a second address would be
+	// one more place the site answers without its own origin.
+	"workers_dev": false,
+	"preview_urls": false,
 	"d1_databases": [
 		{
 			"binding": "DB",
@@ -22,11 +24,14 @@
 	"r2_buckets": [{ "binding": "FILES", "bucket_name": "gege-toli" }],
 	// The nightly export, then the month’s snapshot (worker/scheduled.ts).
 	"triggers": { "crons": ["0 3 * * *", "15 3 * * *"] },
+	// The production values. `.dev.vars` (from `.dev.vars.example`) overrides them on this
+	// machine for both `pnpm run dev` and `pnpm run preview`.
 	"vars": {
-		"ORIGIN": "http://localhost:5173",
-		// Cloudflare's always-pass test keys; production sets real ones.
-		"TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
-		"MAIL_FROM": "toli@example.com",
+		"ORIGIN": "https://toli.gege.mn",
+		// Turnstile's site key for toli.gege.mn; set the real one before the first deploy.
+		"TURNSTILE_SITE_KEY": "0x4AAAAAAAAAAAAAAAAAAAAA",
+		// Empty: the Ray channel's own sender.
+		"MAIL_FROM": "",
 		// The Ray email channel config id; set before the first deploy.
 		"RAY_EMAIL_CHANNEL": ""
 	},

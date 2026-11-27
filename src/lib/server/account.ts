@@ -4,7 +4,7 @@
 import type { Cookies } from '@sveltejs/kit';
 import { parseRoman } from '#lib/bichig/roman.ts';
 import { NAME_FIELDS } from './auth/names.ts';
-import { isInsecureLocal } from './auth/origin.ts';
+import { cookieBase, cookieName } from './auth/cookies.ts';
 import { SIGNIN_MINUTES } from './auth/mail.ts';
 
 /**
@@ -32,11 +32,16 @@ export function nameInput(form: FormData): Record<string, unknown> {
 export const SENT_COOKIE = 'toli-sent';
 
 export function setSentCookie(cookies: Cookies, email: string, origin: string) {
-	cookies.set(SENT_COOKIE, email, {
-		path: '/',
-		httpOnly: true,
-		secure: !isInsecureLocal(origin),
-		sameSite: 'lax',
+	cookies.set(cookieName(SENT_COOKIE, origin), email, {
+		...cookieBase(origin),
 		maxAge: SIGNIN_MINUTES * 60
 	});
+}
+
+export const sentTo = (cookies: Pick<Cookies, 'get'>, origin: string) =>
+	cookies.get(cookieName(SENT_COOKIE, origin));
+
+/** Signed in, the address need not wait in a cookie for the rest of the link's life. */
+export function clearSentCookie(cookies: Cookies, origin: string) {
+	cookies.delete(cookieName(SENT_COOKIE, origin), cookieBase(origin));
 }

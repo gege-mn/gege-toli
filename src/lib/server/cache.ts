@@ -13,6 +13,11 @@ export function publicPage(event: Pick<RequestEvent, 'setHeaders' | 'locals'>, s
 	});
 }
 
+/** Pages that are one person's, or carry a token or an address: never kept anywhere. */
+export function privatePage(event: Pick<RequestEvent, 'setHeaders'>): void {
+	event.setHeaders({ 'cache-control': 'private, no-store' });
+}
+
 /** A whole number from 1 as written in an address, or null: no signs, no leading zeros. */
 export const positive = (text: string | null | undefined): number | null =>
 	text && /^[1-9]\d{0,14}$/.test(text) ? Number(text) : null;

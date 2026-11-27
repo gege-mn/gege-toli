@@ -25,6 +25,8 @@ export const terms: Record<'mn-MN' | 'en', Page> = {
 
 Өөрчлөлт, санал, шийдвэр, дэмжлэг, сэтгэгдэл бүр нийтэд ил, түүхэнд үлдэнэ. Өөрчлөлт бүр өмнөхтэйгөө хэшээр холбогдож өөрчлөлтийн бүртгэлд орно. Тэндээс юуг ч хасахгүй. Дүрэм зөрчсөн сэтгэгдлийг хянагч нууж болно, гэхдээ бүртгэлээс юу ч устахгүй. Үүрд ил байлгахыг хүсэхгүй зүйлээ бүү бичээрэй.
 
+Эрх солигдсон нь ч бүртгэлд орно. Хэн нэгэн хянагч, редактор болох, эрх нь буурахад бүртгэл, татаж авах өгөгдөлд оролцогчийн дугаартай нь харагдана. Дугаараар харагдахыг сонгосон ч мөн адил: бүртгэлийн аль ч мөрийг нууж чадахгүй.
+
 ## Бүртгэл
 
 Нэг хүн нэг бүртгэлтэй. И-мэйлээр ирсэн холбоосоор нэвтэрнэ. И-мэйлээ хамгаалаарай: түүнийг уншиж чадах хүн таны нэрээр нэвтэрч чадна. Редактор мөн нэвтрэх түлхүүр (passkey) ашиглана.
@@ -79,6 +81,8 @@ Write your real name. Before you become an editor, another editor checks it.
 ## History is public and permanent
 
 Every change, suggestion, decision, vote and comment is public and stays in the history. Changes go into a log in which each one is chained to the one before by its hash, so nothing is ever taken out of it. A reviewer may hide a comment that breaks the rules, but nothing is deleted from the log. Do not write anything you would not want public for good.
+
+Changes of role are in the log too. When someone becomes a reviewer or an editor, or loses that role, the log and the downloads show it under their contributor number. This holds for those shown by number as well: no entry in the log can be hidden.
 
 ## Accounts
 

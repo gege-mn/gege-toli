@@ -1,4 +1,4 @@
-import { isLocalOrigin } from './origin.ts';
+import { isDevelopment } from './origin.ts';
 
 const VERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
@@ -15,9 +15,9 @@ export interface TurnstileEnv {
 	TURNSTILE_SECRET?: string;
 }
 
-/** The key the sign-in form's widget uses: the test key on this machine, so the real one need not list localhost. */
+/** The key the sign-in form's widget uses: the test key in development, so the real one need not list localhost. */
 export function turnstileSiteKey(env: TurnstileEnv): string {
-	return isLocalOrigin(env.ORIGIN) ? TEST_SITE_KEY : (env.TURNSTILE_SITE_KEY ?? '');
+	return isDevelopment(env.ORIGIN) ? TEST_SITE_KEY : (env.TURNSTILE_SITE_KEY ?? '');
 }
 
 /**
@@ -32,7 +32,7 @@ export async function verifyTurnstile(
 	fetchFn: typeof fetch = fetch
 ): Promise<boolean> {
 	if (typeof token !== 'string' || !token || token.length > 2048) return false;
-	const local = isLocalOrigin(env.ORIGIN);
+	const local = isDevelopment(env.ORIGIN);
 	const secret = local ? TEST_SECRET : env.TURNSTILE_SECRET;
 	if (!secret) return false;
 

@@ -27,6 +27,22 @@ describe('what a page tells search engines', () => {
 		expect(head).not.toContain('noindex');
 	});
 
+	it('takes the site’s address from ORIGIN, as the root layout gives it', () => {
+		const { head } = renderIn(
+			'mn-MN',
+			Seo,
+			{ title: 'Санал', path: '/suggestions', image: '/og/home.png' },
+			{ path: '/suggestions', data: { origin: 'http://localhost:4173' } }
+		);
+		expect(head).toContain('<link rel="canonical" href="http://localhost:4173/mn/suggestions"/>');
+		expect(head).toContain('hreflang="en" href="http://localhost:4173/en/suggestions"');
+		expect(head).toContain(
+			'<meta property="og:url" content="http://localhost:4173/mn/suggestions"/>'
+		);
+		expect(head).toContain('content="http://localhost:4173/og/home.png"');
+		expect(head).not.toContain('toli.gege.mn');
+	});
+
 	it('names the bichig site in Cyrillic, which is what people search with', () => {
 		const { head } = renderIn('mn-Mong', Seo, { title: 'Санал', path: '/suggestions' });
 		expect(head).toContain('<title>Санал · Гэгэ толь</title>');

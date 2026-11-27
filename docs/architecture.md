@@ -21,7 +21,51 @@ any code that departs from it.
   `RAY_API_KEY`, `TURNSTILE_SECRET` (declared in `wrangler.jsonc`, set locally
   in `.dev.vars`, see `.dev.vars.example`); vars `ORIGIN`, `TURNSTILE_SITE_KEY`,
   `MAIL_FROM`, `RAY_EMAIL_CHANNEL` (the Ray email channel config the sign-in
-  link goes out through; Ray needs one on every send).
+  link goes out through; Ray needs one on every send). `wrangler.jsonc` holds
+  the production values (`ORIGIN` `https://toli.gege.mn`; the Turnstile site
+  key and the Ray channel are placeholders to set before the first deploy;
+  `MAIL_FROM` empty, the channel's own sender); `workers_dev` and
+  `preview_urls` are off, so the site has no address but its own.
+
+### Development and production
+
+- `.dev.vars` (copied from `.dev.vars.example`, never committed) overrides the
+  vars on this machine for `pnpm run dev` (the adapter's platform proxy reads
+  it) and `pnpm run preview` (`wrangler dev`), with `ORIGIN`
+  `http://localhost:5173`. `preview` serves on 4173 and passes
+  `--var ORIGIN:http://localhost:4173`, so its links, passkeys, sitemap,
+  robots.txt and feed name the port it is on.
+- Development is `ORIGIN` being plain http on localhost (`isDevelopment` in
+  `auth/origin.ts`). It alone gives Turnstile's test keys (and skips the
+  hostname check), prints sign-in links and passkey notices in the terminal
+  instead of mailing them, and sets cookies without `Secure` and without the
+  `__Host-` prefix.
+- `hooks.server.ts` refuses every request whose host is not `ORIGIN`'s: a
+  `GET` or `HEAD` is sent (308) to the same path and query on `ORIGIN`, any
+  other method gets 421. So a deployed site, which is reached only as
+  toli.gege.mn, cannot run as development: given a local `ORIGIN` by mistake
+  it would answer nothing. On localhost without `.dev.vars` (so with the
+  production `ORIGIN`) it answers 500, saying to copy `.dev.vars.example`.
+- Security headers. Pages carry the Content-Security-Policy SvelteKit writes
+  (`csp` in `vite.config.ts`, a nonce for its own inline scripts on every
+  render): `default-src 'self'`, scripts from the site and Turnstile's
+  origin, frames from Turnstile only, inline styles (Svelte writes `style`
+  attributes), images from the site and `data:`, `object-src 'none'`,
+  `base-uri` and `form-action` `'self'`, `frame-ancestors 'none'`.
+  Turnstile is allowed on every page, not only `/signin`: after client-side
+  navigation a page keeps the policy of the page the visit began on. The JSON-LD
+  blocks are data, which the policy does not run. Every answer also carries
+  (`securityHeaders` in `src/lib/server/headers.ts`, added in the hook unless
+  the route set its own) `X-Content-Type-Options: nosniff`,
+  `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`,
+  a `Permissions-Policy` turning off camera, microphone, geolocation, payment,
+  USB, serial, Bluetooth and topics, and, but in development,
+  `Strict-Transport-Security: max-age=31536000` (no `includeSubDomains`: other
+  hosts under gege.mn are not this site's to bind).
+- Tests pass their own `ORIGIN` in `platform.env` (route tests
+  `http://localhost:5173`, page and hook tests `https://toli.gege.mn`), so they
+  run the same with or without a `.dev.vars`. The scripts (`seed.ts`,
+  `owner.ts`, `owner-recover.ts`, `export-local.ts`) read no `ORIGIN`.
 - Paraglide 2 for interface strings. `@gege-mn/mongol-bichig` (romanization ↔
   script), `@gege-mn/gege-linter` (checks submitted bichig),
   `@gege-mn/gege-converter` (drafts a bichig spelling from Cyrillic for
@@ -60,36 +104,36 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 
 ### Pages
 
-| route                     | who       | what                                                                    |
-| ------------------------- | --------- | ----------------------------------------------------------------------- |
-| `/`                       | everyone  | search, counts, recent changes                                          |
-| `/search?q=`              | everyone  | results for Cyrillic, romanization, Latin-typed Cyrillic or bichig      |
-| `/s/[spelling]`           | everyone  | one entry → redirect to it; several → "which one?" list                 |
-| `/w/[id]`                 | everyone  | an entry; a `rejected` one shows and links its replacement              |
-| `/w/[id]/history`         | everyone  | every event of the entry, newest first, with hashes                     |
-| `/w/[id]/suggest`         | signed in | suggest a change to the entry                                           |
-| `/w/[id]/split`           | editor    | split an entry that holds several words                                 |
-| `/new`                    | signed in | suggest a new entry                                                     |
-| `/suggestions`            | everyone  | open and recent suggestions                                             |
-| `/suggestions/[n]`        | everyone  | one suggestion: the change as a diff, votes, comments, the decision     |
-| `/review`                 | reviewer+ | the queue: open, proposed, may-be-several-words, awaiting second editor |
-| `/changes`                | everyone  | recent events; `/changes.atom` the same as a feed                       |
-| `/log`, `/log/[n]`        | everyone  | the event log with its hash chain                                       |
-| `/contributors`, `/u/[n]` | everyone  | contributors; one contributor's work and role history                   |
-| `/download`               | everyone  | monthly snapshots and today's export                                    |
-| `/about`, `/policy`       | everyone  | how the dictionary works; the editorial policy                          |
-| `/terms`, `/privacy`      | everyone  | terms of contribution; privacy                                          |
-| `/signin`, `/signin/sent` | everyone  | ask for a sign-in link                                                  |
-| `/auth/verify?token=`     | everyone  | the link's target: opens a session                                      |
-| `/account/setup`          | signed in | first visit: name (bichig required), terms                              |
-| `/account`                | signed in | name, how it is shown, passkeys, sign out, delete                       |
-| `/account?passkey=1`      | signed in | the passkey check editor actions send to, then back to `redirectTo`     |
-| `/signout`                | signed in | POST only: ends the session (a GET only goes home)                      |
-| `/admin`                  | editor+   | counts, requests waiting for a second editor, promotion candidates      |
-| `/admin/people`           | editor+   | people by number or name, role and block                                |
-| `/admin/people/[n]`       | editor+   | a person's roles, work, thresholds, and what the viewer may do to them  |
-| `/admin/rollback`         | editor+   | one person's changes in a window: the dry run, then the run             |
-| `/admin/entry/[id]`       | editor+   | an editor's own edit, rule and reject of an entry, and the split link   |
+| route                     | who       | what                                                                                  |
+| ------------------------- | --------- | ------------------------------------------------------------------------------------- |
+| `/`                       | everyone  | search, counts, recent changes                                                        |
+| `/search?q=`              | everyone  | results for Cyrillic, romanization, Latin-typed Cyrillic or bichig                    |
+| `/s/[spelling]`           | everyone  | one entry → redirect to it; several → "which one?" list                               |
+| `/w/[id]`                 | everyone  | an entry; a `rejected` one shows and links its replacement                            |
+| `/w/[id]/history`         | everyone  | every event of the entry, newest first, with hashes                                   |
+| `/w/[id]/suggest`         | signed in | suggest a change to the entry                                                         |
+| `/w/[id]/split`           | editor    | split an entry that holds several words                                               |
+| `/new`                    | signed in | suggest a new entry                                                                   |
+| `/suggestions`            | everyone  | open and recent suggestions                                                           |
+| `/suggestions/[n]`        | everyone  | one suggestion: the change as a diff, votes, comments, the decision                   |
+| `/review`                 | reviewer+ | the queue: open, proposed, may-be-several-words, awaiting second editor               |
+| `/changes`                | everyone  | recent events; `/changes.atom` the same as a feed                                     |
+| `/log`, `/log/[n]`        | everyone  | the event log with its hash chain                                                     |
+| `/contributors`, `/u/[n]` | everyone  | contributors; one contributor's work and role history (not for those shown by number) |
+| `/download`               | everyone  | monthly snapshots and today's export                                                  |
+| `/about`, `/policy`       | everyone  | how the dictionary works; the editorial policy                                        |
+| `/terms`, `/privacy`      | everyone  | terms of contribution; privacy                                                        |
+| `/signin`, `/signin/sent` | everyone  | ask for a sign-in link                                                                |
+| `/auth/verify?token=`     | everyone  | the link's target: opens a session                                                    |
+| `/account/setup`          | signed in | first visit: name (bichig required), terms                                            |
+| `/account`                | signed in | name, how it is shown, passkeys, sign out, delete                                     |
+| `/account?passkey=1`      | signed in | the passkey check editor actions send to, then back to `redirectTo`                   |
+| `/signout`                | signed in | POST only: ends the session (a GET only goes home)                                    |
+| `/admin`                  | editor+   | counts, requests waiting for a second editor, promotion candidates                    |
+| `/admin/people`           | editor+   | people by number or name, role and block                                              |
+| `/admin/people/[n]`       | editor+   | a person's roles, work, thresholds, and what the viewer may do to them                |
+| `/admin/rollback`         | editor+   | one person's changes in a window: the dry run, then the run                           |
+| `/admin/entry/[id]`       | editor+   | an editor's own edit, rule and reject of an entry, and the split link                 |
 
 The admin pages:
 
@@ -135,10 +179,23 @@ The texts, the downloads and the contributors:
   suggestions the person opened, reviews the entries whose `review.by` is
   theirs, changes every event they made but `word.import`. Someone shown by
   number is given to the page as their number only: no name, role, joined day
-  or role history leaves the server.
+  or role history leaves the server for that page. Their role changes are
+  still public: each is a `role.change` event with the person as `subject`,
+  shown in `/log` and written to the export's event files, and the chain
+  cannot hide one of its events. The terms and the privacy page say so.
 - Public pages that are the same for everyone set `Cache-Control` through
   `publicPage(event, seconds)` (`src/lib/server/cache.ts`): `public` with
-  `stale-while-revalidate`, `private, no-cache` when signed in.
+  `stale-while-revalidate`, `private, no-cache` when signed in, `Vary:
+cookie` either way; it is the one helper for this. `/account`,
+  `/account/setup`, `/signin`, `/signin/sent` and `/auth/verify` are
+  `private, no-store` (`privatePage`), and `noindex` with no canonical or
+  alternates: robots.txt keeps crawlers off them too.
+- Every page is given `origin`, the site's address from `ORIGIN`, by the root
+  layout; `siteOrigin()` (`src/lib/shell/site.ts`) reads it for canonical
+  links, `hreflang`, `og:url` and structured data, so they name the same host
+  as the sitemap, robots.txt and the feed.
+- `/favicon.ico` is `static/favicon.ico`, the mark of `favicon.svg` at 16, 32
+  and 48 pixels, for what asks for it by that name.
 
 ### Not localized
 
@@ -487,14 +544,22 @@ the hash before it across files, every hash recomputed, `actor`, `subject` and
 ## Accounts
 
 - Sign-in is a link by email: a 32-byte token, kept only as its SHA-256, good
-  for 15 minutes and once. In development (`ORIGIN` on localhost) the link is
-  printed in the terminal instead of mailed; a deployed site without
-  `RAY_API_KEY` or `RAY_EMAIL_CHANNEL` refuses to sign anyone in rather than
-  write working links into its logs. The mail is in Cyrillic for bichig and
+  for 15 minutes and once. In development (see "Development and production"
+  below) the link is printed in the terminal instead of mailed; a deployed
+  site without `RAY_API_KEY` or `RAY_EMAIL_CHANNEL` refuses to sign anyone in
+  rather than write working links into its logs. A failed send is logged as
+  Ray's status, code and request id only (`mailFailure`), never its message,
+  which can quote the address back. The mail is in Cyrillic for bichig and
   Cyrillic visitors, in English for English ones. Turnstile guards the form; requests are rate-limited per
   address and per IP.
-- A session is a 32-byte token in the cookie `toli-session` (`HttpOnly`,
-  `Secure`, `SameSite=Lax`, 30 days, renewed on use), kept as its SHA-256.
+- A session is a 32-byte token in the cookie `__Host-toli-session`
+  (`HttpOnly`, `Secure`, `SameSite=Lax`, `Path=/`, no `Domain`, 30 days,
+  renewed on use), kept as its SHA-256. The prefix makes the browser refuse
+  the cookie unless it is set so, which keeps any other host under gege.mn
+  from setting or shadowing it. In development over plain http a browser
+  would drop a `__Host-` cookie, so the cookies there are `toli-session`,
+  `toli-challenge` and `toli-sent`, without `Secure`; deployed, all three take
+  the prefix (`cookieName` in `auth/cookies.ts`).
 - A new person sets their name first: bichig required, Cyrillic and Latin
   optional, given name, optional middle name, a father's or a family name or
   both. They accept the terms: contributions are licensed CC BY 4.0, which
@@ -538,18 +603,31 @@ account pages call), `hook.ts` (`loadUser`, for `hooks.server.ts`),
   ago or more, so most requests write nothing. Signing in replaces any session
   the browser already holds.
 - Adding or removing a passkey on an account that has one needs one of its
-  passkeys confirmed in this session, so a stolen session cannot add its own
-  and pass for an editor. The first rests on the email sign-in alone. Someone
-  who has lost every passkey is helped by an editor (see above).
+  passkeys confirmed in this session in the last 5 minutes
+  (`PASSKEY_CHANGE_MINUTES`, `passkeyRecent`), not the 12 hours editor
+  actions allow, so a session taken while its check is still good for editor
+  work cannot add a passkey of its own. The first rests on the email sign-in
+  alone. Every passkey added or removed sends the person a notice by mail
+  (`sendNotice`, printed in development; a notice that fails is logged and
+  the change stands). Someone who has lost every passkey is helped by an
+  editor (see above).
 - Deleting an account removes the address, sessions, passkeys and pending
   links; the number, name and contributions stay, shown by number. Someone
-  with passkeys confirms one first; the owner cannot. The same address signing
+  with passkeys confirms one in the last 5 minutes first; the owner cannot. The same address signing
   in later is a new contributor.
 - Rate limits are fixed windows in `limits` (`limits.ts` has the numbers):
-  sign-in requests per IP (an hour; IPv6 by its /64) before Turnstile, per
-  address (an hour and a day) after it, and suggestions, comments and votes
-  per person. IP rows are dropped as their hour ends on the next sign-in
-  request, and every IP row goes in the nightly cleanup, so none lives a day.
+  sign-in requests per IP (30 an hour; IPv6 by its /64) before Turnstile;
+  after it, per address from the requester's network (5 an hour; IPv4 by its
+  /24, IPv6 by its /48), then per address over all networks (20 an hour, 50 a
+  day); and suggestions, comments and votes per person. The count per
+  address and network is the tight one, and a request it refuses is not
+  counted over all networks, so someone solving Turnstile to lock a known
+  address out uses up only the sign-ins from their own network: locking out
+  its owner takes four networks every hour. Its row is keyed by a SHA-256 of
+  the network and the address, so it holds neither, under `signin:ip:` so it
+  goes with the IP rows. IP rows are dropped as their hour ends on the next
+  sign-in request, and every IP row goes in the nightly cleanup, so none
+  lives a day.
 - SvelteKit's origin check covers form posts. The passkey ceremonies post JSON
   with `fetch`; their endpoints check `isJsonFromSite(request, ORIGIN)`.
 
@@ -557,13 +635,15 @@ account pages call), `hook.ts` (`loadUser`, for `hooks.server.ts`),
 
 - `/signin` posts the address, Turnstile's `cf-turnstile-response` and
   `redirectTo` to `requestSignIn`, with `getClientAddress()` as the IP; the
-  widget's script loads on this page only, with the test site key on
-  localhost. On success it sets `toli-sent` (the address, `HttpOnly`, as long
-  as the link works), so `/signin/sent` can show where the link went without
-  the address in the URL.
+  widget's script loads on this page only, with the test site key in
+  development. On success it sets `toli-sent` (the address, `HttpOnly`, as
+  long as the link works), so `/signin/sent` can show where the link went
+  without the address in the URL. A successful sign-in at `/auth/verify`
+  clears it.
 - `redirectTo` is only ever a path on this site (`safeNext` in
   `auth/next.ts`: from the root, no `//`, no backslash, no control characters,
-  never a sign-in page). It rides in the sign-in link itself, so it survives a
+  no dot segments and no `%2F` or `%5C` in the path, encoded or not, nothing
+  that resolves to a path starting `//`, never a sign-in page). It rides in the sign-in link itself, so it survives a
   link opened in another browser; `/auth/verify` sends a person without a name
   to `/account/setup?redirectTo=…` and everyone else to it, or home.
 - The verify page is `no-store` and `no-referrer`: its address holds the token.
@@ -669,9 +749,8 @@ the rest.
 - `/s/[spelling]` answers one entry with a 307 to `/w/[id]` in the language
   asked, several with a "which one?" list, none with a 404 from its own
   `+error.svelte`, which offers the search and a new word.
-- Public pages that are the same for everyone call `cachePublic(event, s)`
-  (`platform.ts`): `public, max-age=s` and `vary: cookie`, only for those not
-  signed in, since a signed-in page carries the person's menu.
+- Public pages that are the same for everyone call `publicPage(event, s)`
+  (`cache.ts`), as every public page does (see above): one helper.
 - `ScriptInput`'s words, drafting included, are `scriptInput_…` messages
   (`scriptInputLabels()` in `script-labels.ts`, which every page that shows the
   tool uses), in Cyrillic and English only: the tool lies flat in both modes,
@@ -787,9 +866,20 @@ latin full names)`, and `events` with the D1 columns; indexes on bichig,
   stops quietly if the site gives no head, and if its event, hash or list of
   files (names, sizes, SHA-256) differs from `data/head.json` it downloads
   every listed file, checks each size and
-  SHA-256, replaces `data/words/`, `data/events/`, `data/contributors.jsonl` and
-  `data/head.json`, runs `check:data`, and commits
-  `Sync from <host>: event N` as `github-actions[bot]`.
+  SHA-256, checks that the export continues the committed log
+  (`scripts/check-sync.ts`, `src/lib/events/sync.ts`), replaces `data/words/`,
+  `data/events/`, `data/contributors.jsonl` and `data/head.json`, runs
+  `check:data`, and commits `Sync from <host>: event N` as
+  `github-actions[bot]`.
+- The continuation check fails the run, naming each problem, unless the
+  site's head event is at or after the committed one; the committed head's
+  event is in the site's event files with the same hash, in the same month's
+  file and written byte for byte the same; every committed month before that
+  one is byte-identical on the site and none is missing; and the head's own
+  month starts with the committed file. So a site that rewrote, reordered or
+  cut short its log (a restore from an old backup, a bug, a hand on the
+  database) cannot take the mirror with it: the run stops, and a person looks.
+  With nothing committed yet (no head, or event 0) it takes the first export.
 
 - `/data/<path>` serves `export/<path>` and `/dl/<path>` `snapshots/<path>`
   (`serve.ts`), only for paths of the export's and the snapshots' shapes (a
@@ -815,7 +905,8 @@ and the acting `SessionUser`, re-reads that person's role and block from
 `can()` itself, and commits each public change in the batch that appends its
 event. Refusals are `EditorialError` with a code (`forbidden`, `not-found`,
 `invalid`, `state`, `stale`, `unchanged`, `duplicate`, `same-editor`,
-`too-large`) and problems; pages map the codes to messages.
+`too-large`, `limited`) and problems; pages map the codes to messages.
+`limited` carries `retryAfter`, in seconds.
 
 ### Suggestions
 
@@ -826,7 +917,16 @@ across entries that `changeEntry` applies, as if accepted, and differ from the
 entry (compared in script: two romanizations of one bichig are one spelling;
 the same words on a rejected entry ask to bring it back). A person has at most
 one undecided suggestion per entry, and per bichig for new entries. Evidence
-and comments are up to 2000 characters, a decision's words up to 1000.
+and comments are up to 2000 characters, a decision's words up to 1000, and a
+proposal's bichig up to 64, its romanization 128, each Cyrillic form 64, with
+at most 16 Cyrillic forms and 32 misspellings (each misspelling's bichig and
+romanization as the word's), `lang`, `kind` and `pos` 32 (`LIMITS` in
+`editorial/common.ts`; the seed's longest are 21, 21, 17, 5 and 11). Anything
+over a limit is `too-large`, checked before the proposal is read further.
+`openSuggestion`, `addComment` and `vote` each count against the person's
+limits (`limitUser`, `auth/limits.ts`) and refuse past them as `limited`; a
+suggestion is counted once its proposal reads cleanly, outside the
+transaction, so a retried race is not counted twice.
 
 States:
 
@@ -855,12 +955,16 @@ basis: 'reviewed' }`, against `base_version`. If the entry has moved since,
   chosen, `base_version` the version accepted against. Nothing changes in the
   entry. `agree` by another editor (or the owner) applies it, reviewed by the
   first editor, and sets `second_by`. The first editor cannot agree, nor accept
-  again. The second is refused if the entry moved since (`stale`) or the first
-  is no longer an active editor (`state`); either way an editor may reject it,
-  and it can be suggested again.
+  again, and neither can the suggestion's author (`same-editor`): the change
+  would rest on one editor's judgment besides their own. The second is refused
+  if the entry moved since (`stale`) or the first is no longer an active
+  editor (`state`: demoted, blocked, or their account deleted, which keeps the
+  role on the row); either way an editor may reject it, and it can be
+  suggested again.
 - Votes (`1`, `-1`, or `0` to take one back; one per person, never on one's
   own, only while undecided) and comments (any state; reviewers hide and show
-  them, the owner's only the owner) are not events.
+  them, the owner's only the owner, and a hidden one is shown again only by
+  someone of at least the hider's role as it is now) are not events.
 - `getSuggestion` gives the page the diff, field by field, against the entry
   as it was at `base_version` (from its history: version _n_ is its _n_th word
   event), and, for an undecided one whose entry has moved, against the entry
@@ -893,7 +997,10 @@ part some of them and none to both, and gives both parts one status.
 - A request that waits is a `role_requests` row, one open per person. The
   second agrees by taking the same action or through `agreeRequest`; the
   editor who asked can withdraw it and another editor can decline it
-  (`cancelRequest`). It is void once the person's role has changed. Carrying
+  (`cancelRequest`), but never the person it is about. It is void once the
+  person's role has changed, and cannot be agreed to once the editor who asked
+  is demoted, blocked or has deleted their account (`state`); it is then
+  declined. Carrying
   it out appends `role.change` with `first`, and its reason is the request's.
 - Blocking is not public and not an event: `users.blocked_at` and
   `blocked_reason`, and a row in `blocks` for each block and unblock with who

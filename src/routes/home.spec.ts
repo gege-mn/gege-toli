@@ -8,6 +8,7 @@ import type { EntrySummary } from '#lib/ui/entry.ts';
 import { formatNumber } from '#lib/ui/format.ts';
 import { load } from './+page.server';
 import HomePage from './+page.svelte';
+import * as layout from './+layout.server.ts';
 
 const words = realWords([3230, 4786, 18615, 31911, 31913, 31916, 26027]);
 
@@ -82,12 +83,15 @@ describe('the home page load', () => {
 		expect(data.counts.unreviewed).toBe(1);
 	});
 
-	it('lets the browser keep the page for those not signed in only', async () => {
+	it('lets the browser keep the page for those not signed in, and a signed-in copy only for them', async () => {
 		expect((await call()).headers).toEqual({
-			'cache-control': 'public, max-age=60',
+			'cache-control': 'public, max-age=60, stale-while-revalidate=600',
 			vary: 'cookie'
 		});
-		expect((await call(true)).headers).toEqual({});
+		expect((await call(true)).headers).toEqual({
+			'cache-control': 'private, no-cache',
+			vary: 'cookie'
+		});
 	});
 });
 
@@ -178,5 +182,15 @@ describe('the home page', () => {
 		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
 			expect(skippedHeading(render(locale, counted).body), locale).toBeNull();
 		}
+	});
+});
+
+describe('the root layout', () => {
+	it('gives every page the site’s address from ORIGIN, and who is signed in', async () => {
+		const data = await layout.load({
+			locals: { user: null },
+			platform: { env: { ORIGIN: 'http://localhost:4173/' } }
+		} as never);
+		expect(data).toEqual({ user: null, origin: 'http://localhost:4173' });
 	});
 });

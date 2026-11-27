@@ -8,7 +8,7 @@ import { freshDb } from '../test/db.ts';
 import { CHALLENGE_COOKIE, SESSION_COOKIE } from './cookies.ts';
 import { ownerEmailSql } from './email.ts';
 import { loadUserAt } from './hook.ts';
-import type { sendSignInLink } from './mail.ts';
+import { sendSignInLink } from './mail.ts';
 import {
 	acceptTerms,
 	beginPasskeyCheck,
@@ -18,6 +18,7 @@ import {
 	finishPasskeyCheck,
 	finishPasskeyRegistration,
 	listPasskeys,
+	passkeyRecent,
 	removePasskey,
 	requestSignIn,
 	setDisplay,
@@ -156,11 +157,13 @@ describe('requestSignIn', () => {
 				{ fetch: passing, send: box.send, now: at }
 			);
 		for (let i = 0; i < 5; i++) expect((await ask('a@example.com', `10.0.0.${i}`)).ok).toBe(true);
-		expect(await ask('a@example.com', '10.0.1.1')).toEqual({
+		expect(await ask('a@example.com', '10.0.0.99')).toEqual({
 			ok: false,
 			code: 'limited',
 			retryAfter: 3600
 		});
+		// From another network the address still gets its link.
+		expect((await ask('a@example.com', '10.0.1.1')).ok).toBe(true);
 		for (let i = 0; i < 30; i++) expect((await ask(`p${i}@example.com`, '10.9.9.9')).ok).toBe(true);
 		expect(await ask('q@example.com', '10.9.9.9')).toMatchObject({ ok: false, code: 'limited' });
 		expect(await ask('q@example.com', '10.9.9.8')).toMatchObject({ ok: true });
@@ -181,7 +184,10 @@ describe('requestSignIn', () => {
 			db,
 			"SELECT key FROM limits WHERE key LIKE 'signin:ip:%'"
 		);
-		expect(keys.map((k) => k.key)).toEqual(['signin:ip:10.0.0.1:2026-11-28T12']);
+		expect(keys.map((k) => k.key).filter((k) => !k.startsWith('signin:ip:net:'))).toEqual([
+			'signin:ip:10.0.0.1:2026-11-28T12'
+		]);
+		expect(keys.filter((k) => k.key.startsWith('signin:ip:net:'))).toHaveLength(1);
 	});
 
 	it('sends a blocked person nothing, with the same answer', async () => {
@@ -211,6 +217,37 @@ describe('requestSignIn', () => {
 		);
 		expect(result).toEqual({ ok: false, code: 'unavailable' });
 		vi.restoreAllMocks();
+	});
+
+	it('logs only the status and code of a failed send, never Ray’s words, which may hold the address', async () => {
+		const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+		const result = await requestSignIn(
+			db,
+			{
+				ORIGIN: 'https://toli.gege.mn',
+				TURNSTILE_SECRET: 'secret',
+				RAY_API_KEY: 'ck_test',
+				RAY_EMAIL_CHANNEL: 'channel-1'
+			},
+			{ email: 'secret.person@example.com', ip: null, turnstileToken: 'ok', locale: 'en' },
+			{
+				fetch: () => Promise.resolve(Response.json({ success: true, hostname: 'toli.gege.mn' })),
+				send: (env, input) =>
+					sendSignInLink(env, input, () =>
+						Promise.resolve(
+							Response.json(
+								{ error: 'validation_error', message: `${input.email} is not deliverable` },
+								{ status: 400, headers: { 'x-request-id': 'req-1' } }
+							)
+						)
+					)
+			}
+		);
+		expect(result).toEqual({ ok: false, code: 'unavailable' });
+		const logged = log.mock.calls.flat().map(String).join(' ');
+		expect(logged).toContain('ray 400 validation_error');
+		expect(logged).not.toContain('secret.person');
+		log.mockRestore();
 	});
 });
 
@@ -417,15 +454,106 @@ describe('passkeys', () => {
 		const stale = await reload();
 		expect(await register(cookies, stale, laptop)).toEqual({ ok: false, code: 'passkey-needed' });
 		const [only] = await listPasskeys(db, 2);
-		expect(await removePasskey(db, stale, only.id)).toEqual({ ok: false, code: 'passkey-needed' });
+		expect(await removePasskey(db, env, cookies, stale, only.id)).toEqual({
+			ok: false,
+			code: 'passkey-needed'
+		});
 
 		expect((await check(cookies, stale, phone)).ok).toBe(true);
 		const fresh = await reload();
 		expect((await register(cookies, fresh, laptop)).ok).toBe(true);
 		expect(await listPasskeys(db, 2)).toHaveLength(2);
 		expect(await register(cookies, fresh, laptop)).toEqual({ ok: false, code: 'invalid' });
-		expect(await removePasskey(db, fresh, only.id)).toEqual({ ok: true });
+		expect(await removePasskey(db, env, cookies, fresh, only.id)).toEqual({ ok: true });
 		expect(await listPasskeys(db, 2)).toHaveLength(1);
+	});
+
+	it('needs the check within five minutes, though editor actions take it for twelve hours', async () => {
+		const { cookies, reload } = await editor();
+		const phone = await new Authenticator(ORIGIN).init();
+		const laptop = await new Authenticator(ORIGIN).init();
+		await register(cookies, await reload(), phone);
+		expect((await check(cookies, await reload(), phone)).ok).toBe(true);
+		const later = new Date(Date.now() + 6 * 60_000);
+		const user = (await loadUserAt(fakeEvent(db, cookies), later))!;
+		expect(user.passkeyFresh).toBe(true);
+		expect(await passkeyRecent(db, env, cookies, user, later)).toBe(false);
+
+		expect(await beginPasskeyRegistration(db, env, cookies, user, later)).toEqual({
+			ok: false,
+			code: 'passkey-needed'
+		});
+		const [only] = await listPasskeys(db, 2);
+		expect(await removePasskey(db, env, cookies, user, only.id, {}, later)).toEqual({
+			ok: false,
+			code: 'passkey-needed'
+		});
+		// Within the five minutes it goes through.
+		const begun = await beginPasskeyRegistration(db, env, cookies, user);
+		const response = await laptop.register(begun.ok ? begun.options.challenge : '');
+		const late = new Date(Date.now() + 4 * 60_000 + 59_000);
+		expect(
+			await finishPasskeyRegistration(db, env, cookies, user, { response }, late)
+		).toMatchObject({ ok: true });
+		expect(await deleteAccount(db, env, cookies, user, later)).toEqual({
+			ok: false,
+			code: 'passkey-needed'
+		});
+	});
+
+	it('mails a notice when a passkey is added or removed', async () => {
+		const { cookies, reload } = await editor();
+		const phone = await new Authenticator(ORIGIN).init();
+		const laptop = await new Authenticator(ORIGIN).init();
+		const notices: { email: string; notice: string; locale: string; key: string }[] = [];
+		const notify = (_env: unknown, input: (typeof notices)[number]) => {
+			notices.push(input);
+			return Promise.resolve({ via: 'console' as const });
+		};
+		const user = await reload();
+		const first = await beginPasskeyRegistration(db, env, cookies, user);
+		const added = await finishPasskeyRegistration(
+			db,
+			env,
+			cookies,
+			user,
+			{ response: await phone.register(first.ok ? first.options.challenge : ''), locale: 'en' },
+			new Date(),
+			{ notify }
+		);
+		expect(added.ok).toBe(true);
+		await check(cookies, user, phone);
+		const second = await beginPasskeyRegistration(db, env, cookies, user);
+		await finishPasskeyRegistration(
+			db,
+			env,
+			cookies,
+			user,
+			{ response: await laptop.register(second.ok ? second.options.challenge : '') },
+			new Date(),
+			{ notify }
+		);
+		const [one] = await listPasskeys(db, 2);
+		await removePasskey(db, env, cookies, user, one.id, { locale: 'mn-Mong' }, new Date(), {
+			notify
+		});
+		expect(notices.map((n) => [n.email, n.notice, n.locale])).toEqual([
+			['ed@example.com', 'passkey-added', 'en'],
+			['ed@example.com', 'passkey-added', 'mn-MN'],
+			['ed@example.com', 'passkey-removed', 'mn-Mong']
+		]);
+		expect(new Set(notices.map((n) => n.key)).size).toBe(3);
+		expect(notices.every((n) => /^passkey-(added|removed)-[0-9a-f]{32}$/.test(n.key))).toBe(true);
+
+		// A notice that cannot go out is logged without the address, and the change stands.
+		const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+		const [left] = await listPasskeys(db, 2);
+		const failing = () => Promise.reject(new Error('ed@example.com bounced'));
+		expect(
+			await removePasskey(db, env, cookies, user, left.id, {}, new Date(), { notify: failing })
+		).toEqual({ ok: true });
+		expect(log.mock.calls.flat().join(' ')).not.toContain('ed@example.com');
+		log.mockRestore();
 	});
 
 	it('refuses a missing or reused challenge, a replay, someone else’s passkey and garbage', async () => {
@@ -499,12 +627,15 @@ describe('deleteAccount', () => {
 				"INSERT INTO passkeys (id, user_id, public_key, counter, created_at) VALUES ('k', 2, 'p', 0, 'now')"
 			)
 			.run();
-		const fresh = { ...user!, passkeyFresh: true };
-		expect(await deleteAccount(db, env, cookies, { ...user!, passkeyFresh: false })).toEqual({
+		expect(await deleteAccount(db, env, cookies, { ...user!, passkeyFresh: true })).toEqual({
 			ok: false,
 			code: 'passkey-needed'
 		});
-		expect(await deleteAccount(db, env, cookies, fresh)).toEqual({ ok: true });
+		await db
+			.prepare('UPDATE sessions SET passkey_at = ? WHERE user_id = 2')
+			.bind(new Date().toISOString())
+			.run();
+		expect(await deleteAccount(db, env, cookies, user!)).toEqual({ ok: true });
 		expect(
 			await first(db, 'SELECT email, display, name IS NOT NULL AS named FROM users WHERE id = 2')
 		).toEqual({ email: null, display: 'numbered', named: 1 });
