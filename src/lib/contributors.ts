@@ -9,7 +9,8 @@ export type Name = { given: string } & Partial<Record<Exclude<NamePart, 'given'>
 
 export interface Contributor {
 	id: number;
-	name: { bichig: Name } & Partial<Record<Exclude<Script, 'bichig'>, Name>>;
+	/** Absent for someone who chose to be shown by their number only. */
+	name?: { bichig: Name } & Partial<Record<Exclude<Script, 'bichig'>, Name>>;
 }
 
 const PART: Record<Script, RegExp> = {
@@ -70,17 +71,23 @@ export function checkContributors(text: string): { problems: string[]; ids: Set<
 				return at(n, 'not JSON');
 			}
 			const c = value as Contributor;
-			if (Object.keys(c ?? {}).join() !== 'id,name') return at(n, 'must be { id, name }');
+			const keys = Object.keys(c ?? {}).join();
+			if (keys !== 'id,name' && keys !== 'id') return at(n, 'must be { id, name } or { id }');
 			if (c.id !== n) at(n, `id must be ${n}: numbers run from 1, one per line`);
+			ids.add(c.id);
+			if (c.name === undefined) {
+				if (line !== formatContributor(c)) at(n, 'not in canonical form');
+				return;
+			}
 			const scripts = SCRIPTS.filter((s) => s in (c.name ?? {}));
 			if (!scripts.includes('bichig') || Object.keys(c.name).join() !== scripts.join()) {
 				return at(n, `name is bichig, then optionally cyrillic and latin, in that order`);
 			}
-			for (const script of scripts) nameProblems(script, c.name[script]).forEach((p) => at(n, p));
-			const parts = scripts.map((s) => Object.keys(c.name[s] ?? {}).join());
+			const name = c.name;
+			for (const script of scripts) nameProblems(script, name[script]).forEach((p) => at(n, p));
+			const parts = scripts.map((s) => Object.keys(name[s] ?? {}).join());
 			if (new Set(parts).size > 1) at(n, 'every script must give the same name parts');
 			if (line !== formatContributor(c)) at(n, 'not in canonical form');
-			ids.add(c.id);
 		});
 	return { problems, ids };
 }

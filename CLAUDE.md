@@ -1,0 +1,36 @@
+# gege-toli
+
+The open dictionary of Mongol bichig: the data (`data/`, CC BY 4.0) and the
+site toli.gege.mn (SvelteKit on Cloudflare, MIT). **This repository is
+public**: nothing private goes in it, no email address, secret, private
+repository's name or internal note.
+
+`docs/architecture.md` is the contract: tables, event log, routes, roles,
+layout. Read it before changing code, and change it with the code.
+
+## Commands
+
+`pnpm run check:data` · `pnpm run check` · `pnpm run lint` · `pnpm run test`
+must all pass before anything is called done. `pnpm run format` writes the
+house style. `pnpm run dev` runs the site against the local D1.
+
+## Rules
+
+- **Invisible characters are never written raw**, in any file: FVS1–4, MVS,
+  ZWJ, ZWNJ, NNBSP (U+180A–180F, U+200B–200D, U+202F). Write `\uXXXX` escapes
+  or build them from code points. File-writing tools can turn a `\u` escape
+  into the raw character: after writing a file that mentions one, run
+  `pnpm run check:data`, which scans every file.
+- **Compare in script, never in romanization.** γ/g and q/k are one letter
+  each: `toScript(a) === toScript(b)`.
+- **`data/` is written by tools only**: the site's export, or a script that
+  writes the canonical form. Never by hand.
+- **The data names no tool, converter or source**, and carries no notes. It is
+  the words, their review, and the contributors.
+- **Every change to an entry is an event** (`src/lib/server/events.ts`); no
+  code writes `words` without one.
+- **A ruled entry changes only by an editor, with a second editor's
+  agreement** unless the owner does it.
+- **Bichig interface text is written as romanization** and turned into script
+  by the build; the owner reviews it before it ships.
+- pnpm only. Commit the lockfile with any dependency change.

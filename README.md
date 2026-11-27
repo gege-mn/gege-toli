@@ -82,7 +82,8 @@ it was approved by a general rule rather than one by one.
 `data/contributors.jsonl` holds one person per line, numbered from 1. Each name
 is written in bichig, and optionally also in Cyrillic and Latin, with the same
 parts in each: a given name, an optional middle name, and a father's name or a
-family name or both.
+family name or both. Someone who chose to be shown by their number alone
+is listed as `{"id": 7}`.
 
 ```jsonl
 {

@@ -2,7 +2,7 @@ import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
 import { checkContributors, formatContributor, fullName, type Contributor } from './contributors';
 
-const person: Contributor = {
+const person: Contributor & { name: NonNullable<Contributor['name']> } = {
 	id: 1,
 	name: {
 		bichig: { given: toScript('bayar'), father: toScript('dorji') },
@@ -18,6 +18,10 @@ describe('checkContributors', () => {
 		const bichigOnly = { id: 1, name: { bichig: person.name.bichig } };
 		expect(checkContributors(lines(bichigOnly)).problems).toEqual([]);
 		expect(fullName(person.name.cyrillic!)).toBe('Баяр Дорж');
+	});
+
+	it('lets someone be shown by number only', () => {
+		expect(checkContributors(lines(person, { id: 2 })).problems).toEqual([]);
 	});
 
 	it('requires the bichig name', () => {
