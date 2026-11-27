@@ -9,5 +9,24 @@
 		"directory": ".svelte-kit/cloudflare"
 	},
 	"workers_dev": true,
-	"preview_urls": true
+	"preview_urls": true,
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "gege-toli",
+			// A placeholder until the database is created at the first deploy.
+			"database_id": "00000000-0000-0000-0000-000000000000",
+			"migrations_dir": "migrations"
+		}
+	],
+	"r2_buckets": [{ "binding": "FILES", "bucket_name": "gege-toli" }],
+	"vars": {
+		"ORIGIN": "http://localhost:5173",
+		// Cloudflare's always-pass test keys; production sets real ones.
+		"TURNSTILE_SITE_KEY": "1x00000000000000000000AA",
+		"MAIL_FROM": "toli@example.com",
+		// The Ray email channel config id; set before the first deploy.
+		"RAY_EMAIL_CHANNEL": ""
+	},
+	"secrets": { "required": ["RAY_API_KEY", "TURNSTILE_SECRET"] }
 }

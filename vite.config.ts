@@ -2,6 +2,9 @@ import { defineConfig } from 'vitest/config';
 import adapter from '@sveltejs/adapter-cloudflare';
 import { sveltekit } from '@sveltejs/kit/vite';
 
+// The adapter's platform emulation warns that the secrets are missing, which in tests they are.
+if (process.env.VITEST) process.env.WRANGLER_LOG ??= 'error';
+
 export default defineConfig({
 	plugins: [
 		sveltekit({

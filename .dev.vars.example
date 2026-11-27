@@ -1,0 +1,5 @@
+# Copy to .dev.vars (never committed) for local development.
+TOLI_OWNER_EMAIL=you@example.com
+RAY_API_KEY=
+# Cloudflare's always-pass Turnstile test secret.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
