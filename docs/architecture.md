@@ -374,6 +374,38 @@ the hash before it across files, every hash recomputed, `actor`, `subject` and
 - The owner is contributor 1. `pnpm run db:owner` gives the address in
   `TOLI_OWNER_EMAIL` (`.dev.vars`, never committed) to contributor 1.
 
+### The auth modules
+
+`src/lib/server/auth/`: `store.ts` (rows: users, links, sessions, passkeys,
+challenges), `limits.ts` (rate limits), `service.ts` (what the sign-in and
+account pages call), `hook.ts` (`loadUser`, for `hooks.server.ts`),
+`cleanup.ts` (`cleanup(env)`, for the nightly cron), `csrf.ts`, `email.ts`.
+
+- A first sign-in makes the person the next contributor. Asking for a link
+  answers the same whether or not the address has an account; a blocked person
+  is sent nothing.
+- `/auth/verify` answers a GET with `checkSignInToken` and a button, and calls
+  `verifySignIn` only on the POST: mail scanners open links, and a GET that
+  used the token would spend it before the person clicks.
+- A session is renewed (row and cookie) only when it was last renewed a day
+  ago or more, so most requests write nothing. Signing in replaces any session
+  the browser already holds.
+- Adding or removing a passkey on an account that has one needs one of its
+  passkeys confirmed in this session, so a stolen session cannot add its own
+  and pass for an editor. The first rests on the email sign-in alone. Someone
+  who has lost every passkey is helped by an editor (`clearPasskeys`).
+- Deleting an account removes the address, sessions, passkeys and pending
+  links; the number, name and contributions stay, shown by number. Someone
+  with passkeys confirms one first; the owner cannot. The same address signing
+  in later is a new contributor.
+- Rate limits are fixed windows in `limits` (`limits.ts` has the numbers):
+  sign-in requests per IP (an hour; IPv6 by its /64) before Turnstile, per
+  address (an hour and a day) after it, and suggestions, comments and votes
+  per person. IP rows are dropped as their hour ends on the next sign-in
+  request, and every IP row goes in the nightly cleanup, so none lives a day.
+- SvelteKit's origin check covers form posts. The passkey ceremonies post JSON
+  with `fetch`; their endpoints check `isJsonFromSite(request, ORIGIN)`.
+
 ## Search
 
 `src/lib/search/fold.ts` turns text into keys. A query is folded the same
