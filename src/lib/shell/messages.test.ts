@@ -31,7 +31,13 @@ const HORIZONTAL_ONLY = ['offerText', 'offerSwitch', 'offerDismiss'];
 const PARAMS: Record<string, string[]> = {
 	pageNumber: ['page'],
 	seo_adminPersonTitle: ['name'],
-	seo_adminEntryTitle: ['id']
+	seo_adminEntryTitle: ['id'],
+	info_updated: ['date'],
+	info_dlNoSnapshotHint: ['date'],
+	info_dlTaken: ['date'],
+	info_dlExported: ['date'],
+	info_joined: ['date'],
+	seoInfoPersonNumbered: ['n']
 };
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]);
 
