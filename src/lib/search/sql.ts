@@ -59,10 +59,15 @@ const whole = (value: number | undefined, fallback: number, max: number) =>
 		? fallback
 		: Math.min(max, Math.max(0, Math.trunc(value)));
 
-// Scores are built from small whole numbers of our own, never from the query,
-// so they are written into the statement; every string is a parameter.
-const score = (stage: number, k: QueryKey) =>
-	`${stage * 1000 + k.tier * 100 + k.alt} + MAX(rank, ${k.rank}) * 10`;
+/** D1 refuses a compound SELECT of more than five terms; the statement has at most four. */
+export const MAX_COMPOUND = 5;
+/** A key shorter than this is a short prefix, which matches only short keys. */
+export const SHORT_PREFIX = 3;
+/**
+ * The longest key a short prefix matches, as `search_keys_short` (migrations/0001) indexes
+ * them: a one-letter prefix otherwise reads tens of thousands of rows, on every keystroke.
+ */
+export const SHORT_KEY = 6;
 
 /**
  * The statement for a search, its parameters, and how it was planned; `null`
@@ -70,25 +75,38 @@ const score = (stage: number, k: QueryKey) =>
  * prefix, then substring; within each, live entries before rejected ones, then
  * by how the key matched (`RANKS`), then ruled, proposed, the rest, then the
  * shorter key, then the entry number.
+ *
+ * The query's keys are a VALUES table joined to `search_keys`, each key with
+ * the upper bound of its prefix range, its tier and Latin reading (`base`),
+ * its best rank, and whether it is a short prefix (`SHORT_PREFIX`). CROSS JOIN keeps the keys as the outer loop, so each key is
+ * one index lookup or one index range. Scores are built from small whole
+ * numbers of our own, never from the query, so they are written into the
+ * statement; every string is a parameter.
  */
 export function searchQuery(q: string, options: SearchOptions = {}): SearchQuery | null {
 	const plan = planQuery(q);
 	if (plan.keys.length === 0) return null;
 	const limit = whole(options.limit, DEFAULT_LIMIT, MAX_LIMIT) || DEFAULT_LIMIT;
 	const offset = whole(options.offset, 0, MAX_OFFSET);
-	const parts: string[] = [];
 	const params: string[] = [];
-
-	for (const k of plan.keys) {
-		parts.push(`SELECT word_id, ${score(0, k)} AS score, 0 AS len FROM search_keys WHERE key = ?`);
-		params.push(k.key);
-	}
+	const isShort = (k: QueryKey) => [...k.key].length < SHORT_PREFIX;
+	const rows = plan.keys.map((k) => {
+		params.push(k.key, prefixEnd(k.key));
+		return `(?, ?, ${k.tier * 100 + k.alt}, ${k.rank}, ${isShort(k) ? 1 : 0})`;
+	});
+	const score = (stage: number) => `${stage * 1000} + q.base + MAX(s.rank, q.rank) * 10`;
+	const parts = [
+		`SELECT s.word_id, ${score(0)} AS score, 0 AS len FROM q CROSS JOIN search_keys AS s ON s.key = q.key`
+	];
 	if (options.prefix !== false) {
-		for (const k of plan.keys) {
+		const prefix = `SELECT s.word_id, ${score(1)} AS score, length(s.key) AS len FROM q CROSS JOIN`;
+		if (plan.keys.some((k) => !isShort(k))) {
+			parts.push(`${prefix} search_keys AS s ON q.short = 0 AND s.key >= q.key AND s.key < q.hi`);
+		}
+		if (plan.keys.some(isShort)) {
 			parts.push(
-				`SELECT word_id, ${score(1, k)} AS score, length(key) AS len FROM search_keys WHERE key >= ? AND key < ?`
+				`${prefix} search_keys AS s INDEXED BY search_keys_short ON q.short = 1 AND s.key >= q.key AND s.key < q.hi AND length(s.key) <= ${SHORT_KEY}`
 			);
-			params.push(k.key, prefixEnd(k.key));
 		}
 	}
 	const match = options.substring === false ? null : ftsMatch(plan.texts);
@@ -100,6 +118,7 @@ export function searchQuery(q: string, options: SearchOptions = {}): SearchQuery
 	}
 
 	const sql = [
+		`WITH q (key, hi, base, rank, short) AS (VALUES ${rows.join(', ')})`,
 		'SELECT w.id AS id, w.doc AS doc, w.status AS status, m.score AS score',
 		'FROM (SELECT word_id, MIN(score) AS score, MIN(len) AS len FROM (',
 		parts.join('\nUNION ALL\n'),

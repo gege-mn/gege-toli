@@ -64,7 +64,10 @@ export const isBichig = (locale: Locale = getLocale()) => locale === 'mn-Mong';
  * nightly export, the snapshots, the sitemap and robots.txt.
  */
 export const isUnlocalized = (path: string) =>
-	/^\/(data|dl)(\/|$)/.test(path) || path === '/sitemap.xml' || path === '/robots.txt';
+	/^\/(data|dl|api)(\/|$)/.test(path) ||
+	path === '/sitemap.xml' ||
+	path === '/robots.txt' ||
+	path === '/changes.atom';
 
 const prefixed = (pathname: string, prefix: string) =>
 	prefix !== '' && (pathname === prefix || pathname.startsWith(prefix + '/'));

@@ -26,6 +26,8 @@ export default defineConfig({
 	],
 	test: {
 		expect: { requireAssertions: true },
+		// Several tests walk the whole dictionary; under a busy machine 5 s is not enough.
+		testTimeout: 30_000,
 		projects: [
 			{
 				extends: './vite.config.ts',

@@ -82,14 +82,17 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 
 ### Not localized
 
-| path                          | what                                                  |
-| ----------------------------- | ----------------------------------------------------- |
-| `/data/words/[shard].jsonl`   | last night's export, from R2                          |
-| `/data/contributors.jsonl`    | last night's contributors                             |
-| `/data/events/[month].jsonl`  | last night's event log, one file per month            |
-| `/data/head.json`             | what that export holds, below                         |
-| `/dl/[...path]`               | monthly snapshots from R2, `manifest.json` lists them |
-| `/sitemap.xml`, `/robots.txt` |                                                       |
+| path                         | what                                                   |
+| ---------------------------- | ------------------------------------------------------ |
+| `/data/words/[shard].jsonl`  | last night's export, from R2                           |
+| `/data/contributors.jsonl`   | last night's contributors                              |
+| `/data/events/[month].jsonl` | last night's event log, one file per month             |
+| `/data/head.json`            | what that export holds, below                          |
+| `/dl/[...path]`              | monthly snapshots from R2, `manifest.json` lists them  |
+| `/sitemap.xml`               | the sitemap index; `?page=n` the sitemaps, below       |
+| `/robots.txt`                |                                                        |
+| `/changes.atom`              | the latest changes to entries, in Cyrillic and English |
+| `/api/suggest?q=`            | suggestions as a query is typed, below                 |
 
 ## Data
 
@@ -130,6 +133,8 @@ CREATE TABLE search_keys (                   -- folded keys, see "Search"
   PRIMARY KEY (key, word_id, rank)
 ) WITHOUT ROWID;
 CREATE INDEX search_keys_word ON search_keys (word_id);
+-- Short keys alone, for prefixes of one or two letters (SHORT_KEY in src/lib/search/sql.ts).
+CREATE INDEX search_keys_short ON search_keys (key) WHERE length(key) <= 6;
 
 -- rowid is the word id, so an entry's row is replaced without scanning the table.
 CREATE VIRTUAL TABLE search_text USING fts5 (word_id UNINDEXED, text, tokenize = 'trigram');
@@ -151,6 +156,7 @@ CREATE INDEX events_word ON events (word_id, id);
 CREATE INDEX events_actor ON events (actor, id);
 CREATE INDEX events_suggestion ON events (suggestion_id, id);
 CREATE INDEX events_subject ON events (subject, id);
+CREATE INDEX events_type ON events (type, id);
 ```
 
 `0002_people.sql`, owned by auth:
@@ -418,10 +424,11 @@ bichig folds away FVS, MVS and NNBSP. Latin typed for Cyrillic ("baatar") is
 transliterated to Cyrillic first. Ties go to `ruled`, then `proposed`, then
 the rest.
 
-- `src/lib/search/keys.ts` writes an entry's keys (`searchKeys`) and its
+- `src/lib/search/keys.ts` writes an entry's keys (`searchKeys`, from
+  `keyedForms`, which also says which part of the entry each key is) and its
   `search_text` (`searchText`), and plans a query (`planQuery`);
   `src/lib/search/latin.ts` reads Latin as Cyrillic; `src/lib/search/sql.ts`
-  builds the statement, which `server.ts` runs.
+  builds the statement, which `src/lib/server/search.ts` runs.
 - Bichig is keyed twice: as written (NNBSP read as MVS), and folded, with the
   prefix `~` so the two never meet. That way a query typed with a
   misspelling's exact FVS and MVS finds the misspelling ("did you mean"), not
@@ -429,9 +436,48 @@ the rest.
   romanization folded) come after every match of the query as typed, within a
   stage. A romanized query is also turned into script and matched as bichig.
 - A query is cut at 64 characters and looked up by at most 16 keys.
+- The statement joins the query's keys, as a VALUES table, to `search_keys`:
+  D1 refuses a compound SELECT of more than five terms, so it cannot be a
+  UNION of one SELECT per key. It is at most four: exact, prefix, short
+  prefix, substring.
+- A key of one or two characters matches by prefix only keys of at most six
+  (`search_keys_short`, a partial index), so that a first keystroke reads a
+  few thousand rows, not tens of thousands.
 - Within each stage, rejected entries come after live ones. A row's `score`
   says how it matched (`decodeScore`): stage, rank, folded or not, and which
   Latin reading.
+- `src/lib/server/search.ts` runs it: `search` gives a page of hits, each the
+  entry's number, bichig, romanization, Cyrillic, status and replacement,
+  with how it matched (the rank or `substring`, the stage, folded or not)
+  and the form it matched (a Cyrillic spelling, the bichig, the
+  romanization, or the misspelling, for "did you mean"), with `hasMore` and
+  `nextOffset`. `lookupSpelling` is `/s/[spelling]`: exact matches only, a
+  Cyrillic headword or spelling, a bichig spelling or misspelling as typed,
+  or a romanization turned into script and matched as bichig; one hit is the
+  redirect, several a list.
+- `/api/suggest?q=` (`src/lib/server/suggest.ts`) gives at most ten live
+  entries, exact and prefix matches only, as
+  `{ items: [{ id, bichig, roman, cyrillic, match, text? }] }`, `cyrillic`
+  the headword and `text` the form matched when it is not. It is cached a
+  minute in the browser and five minutes in the data centre, through the
+  Cache API under the query lower-cased, since a Worker's responses are
+  not cached otherwise.
+
+## Feeds and crawlers
+
+- `/changes.atom`: the latest 50 `word.create`, `word.edit` and `word.split`
+  events (`recentWordChanges`; the seed's imports are not changes), each
+  titled in Cyrillic and English, linking the entry in its three languages,
+  by its contributor's name or number. Cached five minutes.
+- `/sitemap.xml` is an index of sitemaps, one per 2,000 entry numbers that
+  hold a live entry, at `/sitemap.xml?page=n` (the same address, which the
+  language prefixes leave alone). Each lists every live entry's three
+  addresses, each with all three as `xhtml:link` alternates (`mn-Mong`,
+  `mn-MN`, `en`) and the bichig one as `x-default`.
+- `/robots.txt` keeps crawlers off search results, the API, accounts,
+  sign-in, review, admin, the suggest and split forms (in every language),
+  and the export's files, and names the sitemap. `ORIGIN` gives every
+  absolute address.
 
 ## Export and snapshots
 
@@ -529,7 +575,9 @@ draft 'Кирилл'` drafts the romanization from the converter and the
 | `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback                                        |
 | `src/lib/events/`                     | the event hash, the public event format and its file checker                                    |
 | `src/lib/server/export/`              | the nightly export and monthly snapshots                                                        |
-| `src/lib/search/`                     | folding (shared with the browser) and `server.ts` queries                                       |
+| `src/lib/search/`                     | folding (shared with the browser) and the search statement                                      |
+| `src/lib/server/search.ts`            | runs search and spelling lookups; `suggest.ts`, `feeds.ts`                                      |
+| `src/lib/server/platform.ts`          | bindings and `ORIGIN` for routes, the data centre's cache                                       |
 | `src/lib/shell/`                      | locales, the two shells, the rail and top bar, language menu and offer, bichig text             |
 | `src/lib/ui/`                         | components, each laid out in either mode                                                        |
 | `src/lib/testing/`                    | test helpers: `renderIn(locale, Component, props, page)`                                        |
@@ -541,7 +589,10 @@ draft 'Кирилл'` drafts the romanization from the converter and the
 | `migrations/`                         | D1 migrations                                                                                   |
 
 Server modules take the `D1Database` (and other bindings) as arguments, so
-tests can pass a local one; routes get them from `platform.env`.
+tests can pass a local one. Routes get them through `bindings(event)`
+(`src/lib/server/platform.ts`): SvelteKit 3's Cloudflare adapter gives a
+request no `platform`, so they come from `cloudflare:workers`, and a test
+passes its own as `event.platform`.
 
 Tooling notes:
 
@@ -566,6 +617,9 @@ No browser runs in tests for now. Vitest only:
   tables a test uses in `beforeEach`).
 - `pnpm run test:seed` seeds the whole of `data/` into such a database and
   verifies the chain and the counts; CI runs it after `pnpm run test`.
+- `pnpm run test:search` seeds it too and measures search: 30 queries in
+  each script, one- to three-letter worst cases, suggestions as typed, the
+  rows each statement reads, and that `search_keys` is read by index.
 - Pages are tested by calling their `load` and actions with that database,
   and components by rendering with `svelte/server`. `renderIn` from
   `src/lib/testing/render.ts` renders in a language with the page state the

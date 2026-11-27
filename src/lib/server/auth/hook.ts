@@ -1,5 +1,6 @@
 import type { RequestEvent } from '@sveltejs/kit';
 import type { SessionUser } from '../../session.ts';
+import { bindings } from '../platform.ts';
 import { isPasskeyFresh } from '../policy.ts';
 import { SESSION_COOKIE, clearSessionCookie, setSessionCookie } from './cookies.ts';
 import { isToken } from './crypto.ts';
@@ -13,8 +14,14 @@ export async function loadUser(event: RequestEvent): Promise<SessionUser | null>
 export async function loadUserAt(event: RequestEvent, now: Date): Promise<SessionUser | null> {
 	const token = event.cookies.get(SESSION_COOKIE);
 	if (token === undefined) return null;
-	const env = event.platform?.env;
-	if (!env?.DB) return null;
+	let env: Env;
+	try {
+		env = bindings(event);
+		if (!env?.DB) return null;
+	} catch {
+		// Prerendering has no bindings, and the adapter's stand-in throws when one is read.
+		return null;
+	}
 	if (!isToken(token)) {
 		clearSessionCookie(event.cookies, env.ORIGIN);
 		return null;
