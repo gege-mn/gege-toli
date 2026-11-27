@@ -851,9 +851,20 @@ latin full names)`, and `events` with the D1 columns; indexes on bichig,
   stops quietly if the site gives no head, and if its event, hash or list of
   files (names, sizes, SHA-256) differs from `data/head.json` it downloads
   every listed file, checks each size and
-  SHA-256, replaces `data/words/`, `data/events/`, `data/contributors.jsonl` and
-  `data/head.json`, runs `check:data`, and commits
-  `Sync from <host>: event N` as `github-actions[bot]`.
+  SHA-256, checks that the export continues the committed log
+  (`scripts/check-sync.ts`, `src/lib/events/sync.ts`), replaces `data/words/`,
+  `data/events/`, `data/contributors.jsonl` and `data/head.json`, runs
+  `check:data`, and commits `Sync from <host>: event N` as
+  `github-actions[bot]`.
+- The continuation check fails the run, naming each problem, unless the
+  site's head event is at or after the committed one; the committed head's
+  event is in the site's event files with the same hash, in the same month's
+  file and written byte for byte the same; every committed month before that
+  one is byte-identical on the site and none is missing; and the head's own
+  month starts with the committed file. So a site that rewrote, reordered or
+  cut short its log (a restore from an old backup, a bug, a hand on the
+  database) cannot take the mirror with it: the run stops, and a person looks.
+  With nothing committed yet (no head, or event 0) it takes the first export.
 
 - `/data/<path>` serves `export/<path>` and `/dl/<path>` `snapshots/<path>`
   (`serve.ts`), only for paths of the export's and the snapshots' shapes (a
