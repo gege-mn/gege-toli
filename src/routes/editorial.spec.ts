@@ -1,0 +1,872 @@
+import { toScript } from '@gege-mn/mongol-bichig';
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { limitUser } from '#lib/server/auth/limits.ts';
+import { changeEntry, getEntry } from '#lib/server/entries.ts';
+import {
+	accept,
+	addComment,
+	getSuggestion,
+	loadSuggestion,
+	markProposed,
+	openSuggestion,
+	proposalOf,
+	type Proposal
+} from '#lib/server/editorial/index.ts';
+import {
+	as,
+	CARA,
+	CARL,
+	ED,
+	EVE,
+	NEW,
+	OWNER,
+	proposal,
+	reset,
+	REV
+} from '#lib/server/editorial/test/fixtures.ts';
+import {
+	act,
+	dataOf,
+	load,
+	RAW_INVISIBLE,
+	seedReal,
+	type Answer
+} from '#lib/server/editorial/test/route.ts';
+import { freshDb } from '#lib/server/test/db.ts';
+import type { Locale } from '#lib/paraglide/runtime.js';
+import { renderIn } from '#lib/testing/render.ts';
+import * as newPage from './new/+page.server.ts';
+import NewPage from './new/+page.svelte';
+import * as reviewPage from './review/+page.server.ts';
+import ReviewPage from './review/+page.svelte';
+import * as listPage from './suggestions/+page.server.ts';
+import ListPage from './suggestions/+page.svelte';
+import * as onePage from './suggestions/[n]/+page.server.ts';
+import OnePage from './suggestions/[n]/+page.svelte';
+import * as splitPage from './w/[id]/split/+page.server.ts';
+import SplitPage from './w/[id]/split/+page.svelte';
+import * as suggestPage from './w/[id]/suggest/+page.server.ts';
+import SuggestPage from './w/[id]/suggest/+page.svelte';
+
+// Real entries: а/аа (two headwords, unreviewed), авдаг (ruled, three spellings), ийм (ruled,
+// with misspellings), цаас (unreviewed, an unstable н).
+const A = 1;
+const ABDAG = 709;
+const IIM = 3230;
+const TSAAS = 45355;
+
+let db: D1Database;
+let dispose: () => Promise<void>;
+beforeAll(async () => ({ db, dispose } = await freshDb()));
+afterAll(() => dispose());
+beforeEach(async () => {
+	await reset(db);
+	await db.prepare('DELETE FROM limits').run();
+	await seedReal(db, [A, ABDAG, IIM, TSAAS]);
+});
+
+const LOCALES: Locale[] = ['mn-Mong', 'mn-MN', 'en'];
+
+async function base(id: number): Promise<Proposal> {
+	const entry = await getEntry(db, id);
+	return proposalOf(entry!.word);
+}
+
+/** CARA's suggestion on цаас: a second Cyrillic spelling. */
+async function onTsaas(by = CARA) {
+	const p = await base(TSAAS);
+	return openSuggestion(db, as(by), {
+		wordId: TSAAS,
+		proposal: { ...p, cyrillic: ['цаас', 'цаасан'] },
+		evidence: 'Seen in a 1957 school book.'
+	});
+}
+
+const redirectTo = (a: Answer) => {
+	if (a.kind !== 'redirect') throw new Error(`expected a redirect, got ${JSON.stringify(a)}`);
+	return a.location;
+};
+
+const failed = (a: Answer) => {
+	if (a.kind !== 'fail') throw new Error(`expected a refusal, got ${JSON.stringify(a)}`);
+	return { status: a.status, errors: a.data.errors as Record<string, string> };
+};
+
+type Data<P extends { load: unknown }> = Exclude<
+	Awaited<ReturnType<P['load'] extends (...a: never[]) => infer R ? () => R : never>>,
+	void
+>;
+
+function show(
+	locale: Locale,
+	Page: unknown,
+	data: unknown,
+	path: string,
+	routeId: string,
+	form: unknown = null
+) {
+	const { head, body } = renderIn(locale, Page as never, { data, form } as never, {
+		path,
+		routeId
+	});
+	expect(body).not.toMatch(RAW_INVISIBLE);
+	expect(head).not.toMatch(RAW_INVISIBLE);
+	return { head, body };
+}
+
+describe('/w/[id]/suggest', () => {
+	const path = `/w/${TSAAS}/suggest`;
+	const params = { id: String(TSAAS) };
+
+	it('sends the signed-out to sign in, the unready to set up, and 404s an unknown entry', async () => {
+		expect(redirectTo(await load(suggestPage, { db, path, params }))).toBe(
+			`/en/signin?redirectTo=${encodeURIComponent(`/en${path}`)}`
+		);
+		expect(redirectTo(await load(suggestPage, { db, path, params, user: as(NEW) }))).toMatch(
+			/^\/en\/account\/setup\?redirectTo=/
+		);
+		const none = await load(suggestPage, {
+			db,
+			path: '/w/99999/suggest',
+			params: { id: '99999' },
+			user: as(CARA)
+		});
+		expect(none).toEqual({ kind: 'error', status: 404 });
+		const bad = await load(suggestPage, { db, path, params: { id: '01' }, user: as(CARA) });
+		expect(bad).toEqual({ kind: 'error', status: 404 });
+	});
+
+	it('gives the entry as it is and a form that starts from it', async () => {
+		const data = dataOf<Data<typeof suggestPage>>(
+			await load(suggestPage, { db, path, params, user: as(CARA) })
+		);
+		expect(data.base).toMatchObject({ roman: 'čaγasu', cyrillic: ['цаас'], unstableN: true });
+		expect(data.start).toMatchObject({ bichig: data.base.bichig, cyrillic: ['цаас'] });
+		expect(data.open).toBeNull();
+		expect(JSON.parse(JSON.stringify(data))).toEqual(data);
+	});
+
+	it('takes a suggestion typed as romanization, without JavaScript, and links it after', async () => {
+		const posted = await act(suggestPage, 'default', {
+			db,
+			path,
+			params,
+			user: as(CARA),
+			form: {
+				bichig: '',
+				roman: 'čaγasu',
+				cyrillic: ['цаас', ' Цаасан ', ''],
+				kind: 'stem',
+				pos: '',
+				unstableN: '1',
+				misspellingRoman: ['', 'čaγas'],
+				evidence: 'Seen in a 1957 school book.',
+				comment: ''
+			}
+		});
+		const location = redirectTo(posted);
+		const n = Number(/^\/en\/suggestions\/(\d+)\?done=sent$/.exec(location)?.[1]);
+		const s = await loadSuggestion(db, n);
+		expect(s?.proposal).toMatchObject({
+			bichig: toScript('čaγasu'),
+			roman: 'čaγasu',
+			cyrillic: ['цаас', 'цаасан'],
+			misspellings: [{ bichig: toScript('čaγas'), roman: 'čaγas' }]
+		});
+		const again = dataOf<Data<typeof suggestPage>>(
+			await load(suggestPage, { db, path, params, user: as(CARA) })
+		);
+		expect(again.open).toBe(n);
+	});
+
+	it('takes the script ScriptInput posts, and keeps the entry’s romanization for its own bichig', async () => {
+		const ijm = await base(IIM);
+		const posted = await act(suggestPage, 'default', {
+			db,
+			path: `/w/${IIM}/suggest`,
+			params: { id: String(IIM) },
+			user: as(CARL),
+			form: {
+				bichig: ijm.bichig,
+				roman: 'something else',
+				cyrillic: ['ийм', 'иймэрхүү'],
+				kind: 'stem',
+				misspelling: ijm.misspellings!.map((m) => m.bichig),
+				evidence: 'A newspaper.'
+			}
+		});
+		const n = Number(/suggestions\/(\d+)/.exec(redirectTo(posted))?.[1]);
+		expect((await loadSuggestion(db, n))?.proposal).toMatchObject({
+			roman: 'eimü',
+			misspellings: ijm.misspellings
+		});
+	});
+
+	it('puts each problem beside its field', async () => {
+		const post = (form: Record<string, string | string[]>) =>
+			act(suggestPage, 'default', { db, path, params, user: as(CARA), form });
+		const empty = failed(await post({ roman: '', cyrillic: [''], kind: 'x', evidence: '' }));
+		expect(empty).toEqual({
+			status: 400,
+			errors: { bichig: 'required', cyrillic: 'required', kind: 'choose', evidence: 'required' }
+		});
+		const unreadable = failed(
+			await post({ roman: 'q!!', cyrillic: ['цаас'], kind: 'stem', evidence: 'x' })
+		);
+		expect(unreadable.errors).toEqual({ bichig: 'unreadable' });
+		const same = failed(
+			await post({
+				roman: 'čaγasu',
+				cyrillic: ['цаас'],
+				kind: 'stem',
+				unstableN: '1',
+				evidence: 'x'
+			})
+		);
+		expect(same.errors).toEqual({ form: 'unchanged' });
+		const wrongScript = failed(
+			await post({ bichig: 'abc', cyrillic: ['цаас'], kind: 'stem', evidence: 'x' })
+		);
+		expect(wrongScript.errors.bichig).toBe('script');
+	});
+
+	it('refuses a second open suggestion on the entry, and past the hourly limit', async () => {
+		await onTsaas();
+		const form = { roman: 'čaγasun', cyrillic: ['цаасан'], kind: 'stem', evidence: 'x' };
+		expect(
+			failed(await act(suggestPage, 'default', { db, path, params, user: as(CARA), form })).errors
+		).toEqual({
+			form: 'duplicate'
+		});
+		for (let i = 0; i < 30; i++) await limitUser(db, 'suggest', CARL);
+		const limited = failed(
+			await act(suggestPage, 'default', { db, path, params, user: as(CARL), form })
+		);
+		expect(limited).toEqual({ status: 429, errors: { form: 'rate' } });
+	});
+
+	it('renders in every language, the bichig in columns with Cyrillic beside it', async () => {
+		const data = dataOf(await load(suggestPage, { db, path, params, user: as(CARA) }));
+		const bichig = show('mn-Mong', SuggestPage, data, path, '/w/[id]/suggest');
+		expect(bichig.body).toContain('lang="mn-Mong"');
+		expect(bichig.body).toContain('цаас');
+		// Without JavaScript, the spelling is typed as romanization.
+		expect(bichig.body).toContain('name="roman"');
+		expect(bichig.body).toContain('value="čaγasu"');
+		expect(show('mn-MN', SuggestPage, data, path, '/w/[id]/suggest').body).toContain(
+			'Хаана бичсэнийг харсан бэ?'
+		);
+		const en = show('en', SuggestPage, data, path, '/w/[id]/suggest');
+		expect(en.body).toContain('Where have you seen it written?');
+		expect(en.head).toContain('noindex');
+	});
+
+	it('links the open suggestion instead of a second form', async () => {
+		const s = await onTsaas();
+		const data = dataOf(await load(suggestPage, { db, path, params, user: as(CARA) }));
+		const { body } = show('en', SuggestPage, data, path, '/w/[id]/suggest');
+		expect(body).toContain(`href="/en/suggestions/${s.id}"`);
+		expect(body).not.toContain('name="evidence"');
+	});
+
+	it('shows a refusal beside its field, keeping what was typed', async () => {
+		const data = dataOf(await load(suggestPage, { db, path, params, user: as(CARA) }));
+		const form = {
+			values: {
+				form: {
+					bichig: '',
+					roman: 'q!!',
+					cyrillic: ['цаасан'],
+					kind: 'stem',
+					pos: '',
+					misspellings: [],
+					unstableN: false
+				},
+				evidence: '',
+				comment: 'kept'
+			},
+			errors: { bichig: 'unreadable', evidence: 'required' }
+		};
+		const { body } = show('en', SuggestPage, data, path, '/w/[id]/suggest', form);
+		expect(body).toContain('value="q!!"');
+		expect(body).toContain('value="цаасан"');
+		expect(body).toContain('kept');
+		expect(body).toMatch(/aria-invalid="true"/);
+	});
+});
+
+describe('/new', () => {
+	it('needs a ready person, and starts from the Cyrillic a search gives it', async () => {
+		expect(redirectTo(await load(newPage, { db, path: '/new' }))).toMatch(/^\/en\/signin/);
+		const data = dataOf<Data<typeof newPage>>(
+			await load(newPage, { db, path: '/new?cyrillic=%20Шинэ', user: as(CARA) })
+		);
+		expect(data.start.cyrillic).toEqual(['шинэ']);
+	});
+
+	it('finds the entries a new word already is, by bichig or by Cyrillic', async () => {
+		const checked = dataOf<{ duplicates: { id: number; same: string[] }[] }>(
+			await act(newPage, 'check', {
+				db,
+				path: '/new',
+				user: as(CARA),
+				form: { roman: 'čaγasu', cyrillic: ['цаас'], kind: 'stem' }
+			})
+		);
+		expect(checked.duplicates).toEqual([
+			expect.objectContaining({ id: TSAAS, same: ['bichig', 'cyrillic'] })
+		]);
+		const byCyrillic = dataOf<{ duplicates: { id: number; same: string[] }[] }>(
+			await act(newPage, 'check', {
+				db,
+				path: '/new',
+				user: as(CARA),
+				form: { roman: 'abuγ', cyrillic: ['аа'], kind: 'stem' }
+			})
+		);
+		expect(byCyrillic.duplicates.map((d) => [d.id, d.same])).toEqual([[A, ['cyrillic']]]);
+	});
+
+	it('takes a new word, and gives back the entries it may be when it refuses', async () => {
+		const posted = await act(newPage, 'default', {
+			db,
+			path: '/mn/new',
+			locale: 'mn-MN',
+			user: as(CARA),
+			form: { roman: 'sinekü', cyrillic: ['шинэхэн'], kind: 'stem', evidence: 'Heard and read.' }
+		});
+		expect(redirectTo(posted)).toMatch(/^\/mn\/suggestions\/\d+\?done=sent$/);
+		const r = await act(newPage, 'default', {
+			db,
+			path: '/new',
+			user: as(CARL),
+			form: { roman: 'čaγasu', cyrillic: ['цаас'], kind: 'stem', evidence: '' }
+		});
+		expect(failed(r).errors).toEqual({ evidence: 'required' });
+		expect(r.kind === 'fail' && r.data.duplicates).toEqual([
+			expect.objectContaining({ id: TSAAS })
+		]);
+	});
+
+	it('renders in every language, telling that a draft is to be checked', async () => {
+		const data = dataOf(await load(newPage, { db, path: '/new', user: as(CARA) }));
+		const form = {
+			checked: true,
+			duplicates: [
+				{
+					id: TSAAS,
+					bichig: toScript('čaγasu'),
+					roman: 'čaγasu',
+					cyrillic: ['цаас'],
+					status: 'unreviewed',
+					same: ['bichig']
+				}
+			]
+		};
+		for (const locale of LOCALES) {
+			const { body } = show(locale, NewPage, data, '/new', '/new', form);
+			expect(body).toContain(`/w/${TSAAS}`);
+			expect(body).toContain('formaction="?/check"');
+		}
+		expect(show('en', NewPage, data, '/new', '/new').body).toContain('the converter’s guess');
+		expect(show('mn-Mong', NewPage, data, '/new', '/new', form).body).toContain('цаас');
+	});
+});
+
+describe('/suggestions', () => {
+	beforeEach(async () => {
+		const a = await onTsaas();
+		await markProposed(db, as(REV), a.id, {});
+		await openSuggestion(db, as(CARL), {
+			wordId: A,
+			proposal: { ...(await base(A)), cyrillic: ['а'] },
+			evidence: 'x'
+		});
+	});
+
+	it('lists a tab, filtered by entry and person, and lets the signed-out copy be cached', async () => {
+		const open = await load(listPage, { db, path: '/suggestions' });
+		const data = dataOf<Data<typeof listPage>>(open);
+		expect(data.tab).toBe('open');
+		expect(data.items.map((s) => s.wordId)).toEqual([A]);
+		expect(data.people[CARL]).toBeDefined();
+		expect(open.kind === 'data' && open.headers['cache-control']).toMatch(/^public/);
+		const proposed = dataOf<Data<typeof listPage>>(
+			await load(listPage, { db, path: '/suggestions?tab=proposed' })
+		);
+		expect(proposed.items.map((s) => s.wordId)).toEqual([TSAAS]);
+		const byPerson = dataOf<Data<typeof listPage>>(
+			await load(listPage, { db, path: `/suggestions?tab=proposed&person=${CARL}` })
+		);
+		expect(byPerson.items).toEqual([]);
+		const byEntry = dataOf<Data<typeof listPage>>(
+			await load(listPage, { db, path: `/suggestions?entry=${A}&tab=nonsense` })
+		);
+		expect(byEntry.tab).toBe('open');
+		expect(byEntry.items).toHaveLength(1);
+		const mine = await load(listPage, { db, path: '/suggestions', user: as(CARA) });
+		expect(mine.kind === 'data' && mine.headers['cache-control']).toBe('private, no-cache');
+	});
+
+	it('pages from the newest', async () => {
+		for (const [roman, cyrillic] of [
+			['qara', 'хар'],
+			['čaγan', 'цагаан'],
+			['sira', 'шар']
+		]) {
+			await openSuggestion(db, as(CARA), {
+				proposal: proposal(roman, { cyrillic: [cyrillic] }),
+				evidence: 'x'
+			});
+		}
+		const first = dataOf<Data<typeof listPage>>(await load(listPage, { db, path: '/suggestions' }));
+		expect(first.items).toHaveLength(4);
+		expect(first.next).toBeNull();
+		const older = dataOf<Data<typeof listPage>>(
+			await load(listPage, { db, path: `/suggestions?before=${first.items[1].id}` })
+		);
+		expect(older.items.map((s) => s.id)).toEqual(first.items.slice(2).map((s) => s.id));
+	});
+
+	it('renders in every language, with tabs, filters and an empty state', async () => {
+		const data = dataOf(await load(listPage, { db, path: '/suggestions' }));
+		const bichig = show('mn-Mong', ListPage, data, '/suggestions', '/suggestions');
+		expect(bichig.body).toContain('aria-current="page"');
+		expect(bichig.body).toContain('аа');
+		expect(show('mn-MN', ListPage, data, '/suggestions', '/suggestions').body).toContain('Санал');
+		const en = show('en', ListPage, data, '/suggestions', '/suggestions');
+		expect(en.body).toContain('name="entry"');
+		expect(en.body).toContain('href="/en/suggestions?tab=decided"');
+		const none = dataOf(await load(listPage, { db, path: '/suggestions?tab=decided' }));
+		expect(show('en', ListPage, none, '/suggestions', '/suggestions').body).toContain(
+			'No suggestions here'
+		);
+	});
+});
+
+describe('/suggestions/[n]', () => {
+	const at = (n: number) => ({ path: `/suggestions/${n}`, params: { n: String(n) } });
+	const may = async (n: number, user: ReturnType<typeof as> | null) =>
+		dataOf<Data<typeof onePage>>(await load(onePage, { db, ...at(n), user })).may;
+
+	it('shows the change, the evidence, the votes and who may do what, by role', async () => {
+		const s = await onTsaas();
+		const data = dataOf<Data<typeof onePage>>(await load(onePage, { db, ...at(s.id) }));
+		expect(data.view.diff.filter((d) => d.change !== 'same')).toEqual([
+			expect.objectContaining({ field: 'cyrillic', added: ['цаасан'], removed: [] })
+		]);
+		expect(data.view.suggestion.evidence).toContain('1957');
+		expect(data.people[CARA]).toBeDefined();
+		expect(JSON.parse(JSON.stringify(data))).toEqual(data);
+
+		expect(await may(s.id, null)).toMatchObject({ vote: false, comment: false, accept: false });
+		expect(await may(s.id, as(CARA))).toMatchObject({ vote: false, withdraw: true, reject: false });
+		expect(await may(s.id, as(CARL))).toMatchObject({
+			vote: true,
+			withdraw: false,
+			propose: false
+		});
+		expect(await may(s.id, as(REV))).toMatchObject({
+			propose: true,
+			reject: true,
+			accept: false,
+			hide: true
+		});
+		expect(await may(s.id, as(ED))).toMatchObject({ accept: true, reject: true, agree: false });
+		expect((await load(onePage, { db, ...at(999) })).kind).toBe('error');
+	});
+
+	it('takes votes from others, never on one’s own, and takes one back', async () => {
+		const s = await onTsaas();
+		const vote = (user: number, value: string) =>
+			act(onePage, 'vote', { db, ...at(s.id), user: as(user), form: { value } });
+		expect(redirectTo(await vote(CARL, '1'))).toBe(`/en/suggestions/${s.id}`);
+		expect(failed(await vote(CARA, '1')).status).toBe(403);
+		expect(failed(await vote(CARL, '7')).errors).toEqual({ form: 'invalid' });
+		let view = await getSuggestion(db, as(CARL), s.id);
+		expect(view.votes).toEqual({ up: 1, down: 0, mine: 1 });
+		await vote(CARL, '0');
+		view = await getSuggestion(db, as(CARL), s.id);
+		expect(view.votes).toEqual({ up: 0, down: 0, mine: 0 });
+		expect(
+			redirectTo(await act(onePage, 'vote', { db, ...at(s.id), form: { value: '1' } }))
+		).toMatch(/^\/en\/signin/);
+	});
+
+	it('takes comments, which reviewers hide with a reason and show again', async () => {
+		const s = await onTsaas();
+		expect(
+			redirectTo(
+				await act(onePage, 'comment', {
+					db,
+					...at(s.id),
+					user: as(CARL),
+					form: { body: 'Also in 1960.' }
+				})
+			)
+		).toBe(`/en/suggestions/${s.id}`);
+		expect(
+			failed(
+				await act(onePage, 'comment', { db, ...at(s.id), user: as(CARL), form: { body: ' ' } })
+			).errors
+		).toEqual({
+			comment: 'required'
+		});
+		const [c] = (await getSuggestion(db, as(REV), s.id)).comments;
+		const hide = (user: number, form: Record<string, string>) =>
+			act(onePage, 'hide', {
+				db,
+				...at(s.id),
+				user: as(user),
+				form: { comment: String(c.id), ...form }
+			});
+		expect(await hide(CARL, { reason: 'no' })).toEqual({ kind: 'error', status: 403 });
+		expect(failed(await hide(REV, { reason: '' })).errors).toEqual({ words: 'required' });
+		await hide(REV, { reason: 'Off topic.' });
+		const seen = (await getSuggestion(db, as(REV), s.id)).comments[0];
+		expect(seen).toMatchObject({ hidden: true, hiddenReason: 'Off topic.', body: 'Also in 1960.' });
+		const public_ = (await getSuggestion(db, null, s.id)).comments[0];
+		expect(public_).toMatchObject({ hidden: true, body: null, hiddenReason: null });
+		await hide(REV, { hidden: '0' });
+		expect((await getSuggestion(db, null, s.id)).comments[0].hidden).toBe(false);
+		expect((await getSuggestion(db, as(REV), s.id)).comments[0].hiddenReason).toBeNull();
+	});
+
+	it('stops comments past the hourly limit', async () => {
+		const s = await onTsaas();
+		for (let i = 0; i < 30; i++) await limitUser(db, 'comment', CARL);
+		const r = await act(onePage, 'comment', {
+			db,
+			...at(s.id),
+			user: as(CARL),
+			form: { body: 'One more.' }
+		});
+		expect(failed(r)).toEqual({ status: 429, errors: { form: 'rate' } });
+	});
+
+	it('lets the author withdraw, once confirmed', async () => {
+		const s = await onTsaas();
+		const withdraw = (form: Record<string, string>, user = CARA) =>
+			act(onePage, 'withdraw', { db, ...at(s.id), user: as(user), form });
+		expect(failed(await withdraw({})).errors).toEqual({ confirm: 'confirm' });
+		expect(failed(await withdraw({ confirm: '1' }, CARL)).status).toBe(403);
+		expect(redirectTo(await withdraw({ confirm: '1' }))).toBe(
+			`/en/suggestions/${s.id}?done=withdrawn`
+		);
+		expect((await loadSuggestion(db, s.id))?.state).toBe('withdrawn');
+	});
+
+	it('lets a reviewer mark it proposed or reject it as spam, but not decide', async () => {
+		const s = await onTsaas();
+		const r = (name: string, form: Record<string, string>, user = REV) =>
+			act(onePage, name, { db, ...at(s.id), user: as(user), form });
+		expect(failed(await r('reject', { code: 'incorrect', words: '', confirm: '1' })).status).toBe(
+			403
+		);
+		expect(await r('accept', { status: 'ruled', confirm: '1' })).toEqual({
+			kind: 'error',
+			status: 403
+		});
+		expect(failed(await r('propose', { confirm: '1' }, CARL)).status).toBe(403);
+		expect(redirectTo(await r('propose', { confirm: '1', words: 'Good evidence.' }))).toBe(
+			`/en/suggestions/${s.id}?done=proposed`
+		);
+		expect(failed(await r('reject', { code: 'nonsense', confirm: '1' })).errors).toEqual({
+			code: 'choose'
+		});
+		expect(failed(await r('reject', { code: 'other', confirm: '1' })).errors).toEqual({
+			words: 'other'
+		});
+		expect(redirectTo(await r('reject', { code: 'spam', confirm: '1' }))).toBe(
+			`/en/suggestions/${s.id}?done=rejected`
+		);
+		expect(await loadSuggestion(db, s.id)).toMatchObject({ state: 'rejected', reasonCode: 'spam' });
+	});
+
+	it('asks an editor for a fresh passkey before a decision', async () => {
+		const s = await onTsaas();
+		const stale = as(ED, { passkeyFresh: false });
+		const r = await act(onePage, 'accept', {
+			db,
+			...at(s.id),
+			user: stale,
+			form: { status: 'ruled', confirm: '1' }
+		});
+		expect(redirectTo(r)).toBe(
+			`/en/account?passkey=1&redirectTo=${encodeURIComponent(`/en/suggestions/${s.id}`)}`
+		);
+		const data = dataOf<Data<typeof onePage>>(
+			await load(onePage, { db, ...at(s.id), user: stale })
+		);
+		expect(data.may.accept).toBe(true);
+		expect(data.passkeyFresh).toBe(false);
+		const { body } = show('en', OnePage, data, `/suggestions/${s.id}`, '/suggestions/[n]');
+		expect(body).toContain('href="/en/account?passkey=1&amp;redirectTo=');
+		expect(body).not.toContain('action="?/accept"');
+	});
+
+	it('changes an unreviewed entry when one editor accepts', async () => {
+		const s = await onTsaas();
+		const r = await act(onePage, 'accept', {
+			db,
+			...at(s.id),
+			user: as(ED),
+			form: { status: 'ruled', confirm: '1', words: '' }
+		});
+		expect(redirectTo(r)).toBe(`/en/suggestions/${s.id}?done=accepted`);
+		expect((await getEntry(db, TSAAS))?.word).toMatchObject({
+			cyrillic: ['цаас', 'цаасан'],
+			status: 'ruled'
+		});
+	});
+
+	it('waits for a second editor on a ruled entry, who must be someone else', async () => {
+		const p = await base(IIM);
+		const s = await openSuggestion(db, as(CARA), {
+			wordId: IIM,
+			proposal: { ...p, cyrillic: ['ийм', 'иймэрхүү'] },
+			evidence: 'x'
+		});
+		const decide = (name: string, user: number, form: Record<string, string> = {}) =>
+			act(onePage, name, { db, ...at(s.id), user: as(user), form: { confirm: '1', ...form } });
+		expect(redirectTo(await decide('accept', ED, { status: 'ruled' }))).toBe(
+			`/en/suggestions/${s.id}?done=pending`
+		);
+		expect((await getEntry(db, IIM))?.word.cyrillic).toEqual(['ийм']);
+		const first = dataOf<Data<typeof onePage>>(
+			await load(onePage, { db, ...at(s.id), user: as(ED) })
+		);
+		expect(first).toMatchObject({ firstEditor: true, may: { agree: false } });
+		expect(failed(await decide('agree', ED)).errors).toEqual({ form: 'sameEditor' });
+		const second = dataOf<Data<typeof onePage>>(
+			await load(onePage, { db, ...at(s.id), user: as(EVE) })
+		);
+		expect(second.may.agree).toBe(true);
+		expect(redirectTo(await decide('agree', EVE, { words: 'Agreed.' }))).toBe(
+			`/en/suggestions/${s.id}?done=accepted`
+		);
+		expect((await getEntry(db, IIM))?.word.cyrillic).toEqual(['ийм', 'иймэрхүү']);
+		expect(await loadSuggestion(db, s.id)).toMatchObject({
+			state: 'accepted',
+			decidedBy: ED,
+			secondBy: EVE
+		});
+	});
+
+	it('shows a stale suggestion against both, and accepts it only against the entry as it is now', async () => {
+		const s = await onTsaas();
+		const entry = (await getEntry(db, TSAAS))!;
+		await changeEntry(db, {
+			type: 'word.edit',
+			actor: OWNER,
+			id: TSAAS,
+			doc: { ...entry.word, pos: 'noun' },
+			expectedVersion: entry.version
+		});
+		const data = dataOf<Data<typeof onePage>>(
+			await load(onePage, { db, ...at(s.id), user: as(ED) })
+		);
+		expect(data.view.stale).toBe(true);
+		expect(data.view.current?.map((d) => d.field)).toContain('pos');
+		const { body } = show('en', OnePage, data, `/suggestions/${s.id}`, '/suggestions/[n]');
+		expect(body).toContain('Against the entry as it is now');
+		expect(body).toContain(`name="version" value="${entry.version + 1}"`);
+		const blind = await act(onePage, 'accept', {
+			db,
+			...at(s.id),
+			user: as(ED),
+			form: { status: 'ruled', confirm: '1' }
+		});
+		expect(failed(blind)).toEqual({ status: 409, errors: { form: 'stale' } });
+		const seen = await act(onePage, 'accept', {
+			db,
+			...at(s.id),
+			user: as(ED),
+			form: { status: 'ruled', confirm: '1', version: String(entry.version + 1) }
+		});
+		expect(redirectTo(seen)).toMatch(/done=accepted$/);
+	});
+
+	it('renders in every language: diff, votes, comments, decision and events', async () => {
+		const s = await onTsaas();
+		await addComment(db, as(CARL), s.id, 'Also in 1960.');
+		await accept(db, as(ED), s.id, { status: 'ruled', words: 'Well shown.' });
+		const data = dataOf(await load(onePage, { db, ...at(s.id), user: as(CARL) }));
+		const bichig = show('mn-Mong', OnePage, data, `/suggestions/${s.id}`, '/suggestions/[n]');
+		expect(bichig.body).toContain('цаасан');
+		expect(bichig.body).toContain('lang="mn-Mong"');
+		expect(bichig.body).toContain('Also in 1960.');
+		expect(show('mn-MN', OnePage, data, `/suggestions/${s.id}`, '/suggestions/[n]').body).toContain(
+			'Well shown.'
+		);
+		const en = show('en', OnePage, data, `/suggestions/${s.id}`, '/suggestions/[n]');
+		expect(en.body).toContain('name="body"');
+		expect(en.body).toContain('href="/en/log/');
+		expect(en.head).toContain(`/en/suggestions/${s.id}`);
+	});
+});
+
+describe('/review', () => {
+	it('is for reviewers and up', async () => {
+		expect(redirectTo(await load(reviewPage, { db, path: '/review' }))).toMatch(/^\/en\/signin/);
+		expect(await load(reviewPage, { db, path: '/review', user: as(CARA) })).toEqual({
+			kind: 'error',
+			status: 403
+		});
+		expect((await load(reviewPage, { db, path: '/review', user: as(REV) })).kind).toBe('data');
+	});
+
+	it('counts each part, and leaves out of “pending” what the viewer accepted', async () => {
+		await onTsaas();
+		const p = await base(IIM);
+		const s = await openSuggestion(db, as(CARL), {
+			wordId: IIM,
+			proposal: { ...p, pos: 'pronoun' },
+			evidence: 'x'
+		});
+		await accept(db, as(ED), s.id, { status: 'ruled' });
+		const ed = dataOf<Data<typeof reviewPage>>(
+			await load(reviewPage, { db, path: '/review?tab=pending', user: as(ED) })
+		);
+		expect(ed.counts).toEqual({ open: 1, proposed: 0, pending: 0, split: 1 });
+		expect(ed.items).toEqual([]);
+		const eve = dataOf<Data<typeof reviewPage>>(
+			await load(reviewPage, { db, path: '/review?tab=pending', user: as(EVE) })
+		);
+		expect(eve.counts.pending).toBe(1);
+		expect(eve.items.map((i) => i.id)).toEqual([s.id]);
+		const split = dataOf<Data<typeof reviewPage>>(
+			await load(reviewPage, { db, path: '/review?tab=split', user: as(REV) })
+		);
+		expect(split.entries.map((e) => e.id)).toEqual([A]);
+		expect(split.editor).toBe(false);
+	});
+
+	it('renders in every language, with counts and next steps', async () => {
+		await onTsaas();
+		const data = dataOf(await load(reviewPage, { db, path: '/review', user: as(ED) }));
+		for (const locale of LOCALES) {
+			const { body } = show(locale, ReviewPage, data, '/review', '/review');
+			expect(body).toContain(`/suggestions/`);
+		}
+		expect(show('en', ReviewPage, data, '/review', '/review').body).toContain('Check it');
+		const split = dataOf(await load(reviewPage, { db, path: '/review?tab=split', user: as(ED) }));
+		expect(show('mn-Mong', ReviewPage, split, '/review', '/review').body).toContain(
+			`/w/${A}/split`
+		);
+		const empty = dataOf(
+			await load(reviewPage, { db, path: '/review?tab=proposed', user: as(ED) })
+		);
+		expect(show('en', ReviewPage, empty, '/review', '/review').body).toContain(
+			'Nothing waits here'
+		);
+	});
+});
+
+describe('/w/[id]/split', () => {
+	const at = (id: number) => ({ path: `/w/${id}/split`, params: { id: String(id) } });
+
+	it('is for editors with a fresh passkey', async () => {
+		expect(await load(splitPage, { db, ...at(A), user: as(REV) })).toEqual({
+			kind: 'error',
+			status: 403
+		});
+		expect(
+			redirectTo(await load(splitPage, { db, ...at(A), user: as(ED, { passkeyFresh: false }) }))
+		).toMatch(/^\/en\/account\?passkey=1&redirectTo=/);
+		const data = dataOf<Data<typeof splitPage>>(
+			await load(splitPage, { db, ...at(A), user: as(ED) })
+		);
+		expect(data).toMatchObject({ splittable: true, second: false, status: 'unreviewed' });
+		const one = dataOf<Data<typeof splitPage>>(
+			await load(splitPage, { db, ...at(TSAAS), user: as(ED) })
+		);
+		expect(one.splittable).toBe(false);
+	});
+
+	it('previews both entries without JavaScript, and splits an unreviewed entry at once', async () => {
+		const preview = dataOf<{ parts: { keep: Proposal; into: Proposal } }>(
+			await act(splitPage, 'preview', {
+				db,
+				...at(A),
+				user: as(ED),
+				form: { move: ['аа'], kind: 'stem' }
+			})
+		);
+		expect(preview.parts.keep.cyrillic).toEqual(['а']);
+		expect(preview.parts.into.cyrillic).toEqual(['аа']);
+		const r = await act(splitPage, 'default', {
+			db,
+			...at(A),
+			user: as(ED),
+			form: {
+				move: ['аа'],
+				kind: 'stem',
+				status: 'proposed',
+				reason: 'Two words.',
+				confirm: '1',
+				version: '1'
+			}
+		});
+		const into = Number(/^\/en\/w\/1\/split\?done=split&into=(\d+)$/.exec(redirectTo(r))?.[1]);
+		expect((await getEntry(db, A))?.word).toMatchObject({ cyrillic: ['а'], status: 'proposed' });
+		expect((await getEntry(db, into))?.word).toMatchObject({
+			cyrillic: ['аа'],
+			status: 'proposed'
+		});
+	});
+
+	it('wants something to move, something to stay, a reason and a confirmation', async () => {
+		const post = (form: Record<string, string | string[]>) =>
+			act(splitPage, 'default', { db, ...at(A), user: as(ED), form: { kind: 'stem', ...form } });
+		expect(failed(await post({})).errors).toEqual({
+			parts: 'emptyPart',
+			words: 'required',
+			confirm: 'confirm'
+		});
+		expect(failed(await post({ move: ['а', 'аа'], reason: 'x', confirm: '1' })).errors).toEqual({
+			parts: 'emptyPart'
+		});
+		const stale = failed(await post({ move: ['аа'], reason: 'x', confirm: '1', version: '9' }));
+		expect(stale).toEqual({ status: 409, errors: { form: 'stale' } });
+	});
+
+	it('waits for a second editor on a ruled entry', async () => {
+		const r = await act(splitPage, 'default', {
+			db,
+			...at(ABDAG),
+			user: as(ED),
+			form: {
+				move: ['авдаггүй'],
+				kind: 'form',
+				reason: 'The negative is its own word.',
+				confirm: '1'
+			}
+		});
+		const n = Number(/^\/en\/suggestions\/(\d+)\?done=pending$/.exec(redirectTo(r))?.[1]);
+		expect((await getEntry(db, ABDAG))?.word.cyrillic).toHaveLength(3);
+		const agreed = await act(onePage, 'agree', {
+			db,
+			path: `/suggestions/${n}`,
+			params: { n: String(n) },
+			user: as(EVE),
+			form: { confirm: '1' }
+		});
+		expect(redirectTo(agreed)).toMatch(/done=accepted$/);
+		expect((await getEntry(db, ABDAG))?.word.cyrillic).toEqual(['авдаг', 'авдагаас']);
+	});
+
+	it('renders in every language, with both entries', async () => {
+		const data = dataOf(await load(splitPage, { db, ...at(ABDAG), user: as(ED) }));
+		for (const locale of LOCALES) {
+			const { body } = show(locale, SplitPage, data, `/w/${ABDAG}/split`, '/w/[id]/split', {
+				pick: { move: ['авдаггүй'], moveMisspellings: [], kind: 'form', pos: '' }
+			});
+			expect(body).toContain('авдаггүй');
+			expect(body).toContain('name="move"');
+		}
+		expect(show('en', SplitPage, data, `/w/${ABDAG}/split`, '/w/[id]/split').body).toContain(
+			'waits for a second editor'
+		);
+	});
+});

@@ -46,7 +46,9 @@ export function readWordPost(data: FormData): WordPost {
 	if (main === null) errors.bichig = 'required';
 	else if (main === 'unreadable') errors.bichig = 'unreadable';
 
-	const cyrillic = strs(data, 'cyrillic').map(cleanCyrillic).filter((c) => c !== '');
+	const cyrillic = strs(data, 'cyrillic')
+		.map(cleanCyrillic)
+		.filter((c) => c !== '');
 	if (cyrillic.length === 0) errors.cyrillic = 'required';
 
 	const kindValue = str(data.get('kind'));
@@ -99,7 +101,9 @@ export function proposalOfPost(form: WordForm, base: Proposal | null): Proposal 
 		...p,
 		roman: roman.get(p.bichig) ?? p.roman,
 		...(p.misspellings
-			? { misspellings: p.misspellings.map((m) => ({ ...m, roman: roman.get(m.bichig) ?? m.roman })) }
+			? {
+					misspellings: p.misspellings.map((m) => ({ ...m, roman: roman.get(m.bichig) ?? m.roman }))
+				}
 			: {})
 	};
 }

@@ -46,7 +46,8 @@ export const KIND_LABEL: Record<string, Message> = {
 };
 
 /** A message for search engines and shared links: Cyrillic on the bichig site. */
-export const seoText = (message: Message) => (isBichig() ? message({}, { locale: SPOKEN }) : message());
+export const seoText = (message: Message) =>
+	isBichig() ? message({}, { locale: SPOKEN }) : message();
 
 /** What a page says after an action brought the person back to it (`?done=`). */
 export const DONE: Record<string, Message> = {

@@ -78,7 +78,9 @@
 								{@const added = d.added.some((a) => a.bichig === s.bichig)}
 								<li class={[added && 'added']}>
 									<Bichig text={s.bichig} />
-									<code class="side" lang="mn-Latn">{#if added}<ins>{s.roman}</ins>{:else}{s.roman}{/if}</code>
+									<code class="side" lang="mn-Latn">
+										{#if added}<ins>{s.roman}</ins>{:else}{s.roman}{/if}
+									</code>
 								</li>
 							{/each}
 							{#each d.removed as s (s.bichig)}

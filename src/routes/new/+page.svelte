@@ -21,7 +21,12 @@
 
 	let { data, form }: PageProps = $props();
 
-	type Result = { values?: Posted; duplicates?: Duplicate[]; checked?: boolean; errors?: FieldErrors };
+	type Result = {
+		values?: Posted;
+		duplicates?: Duplicate[];
+		checked?: boolean;
+		errors?: FieldErrors;
+	};
 
 	const vertical = isVertical();
 	const result = $derived(form as Result | null);
@@ -98,7 +103,10 @@
 								<span class="tags">
 									<StatusBadge status={d.status} />
 									{#each d.same as same (same)}
-										<Badge label={same === 'bichig' ? m.ed_dupBichig : m.ed_dupCyrillic} tone="warn" />
+										<Badge
+											label={same === 'bichig' ? m.ed_dupBichig : m.ed_dupCyrillic}
+											tone="warn"
+										/>
 									{/each}
 								</span>
 								<Button

@@ -280,7 +280,8 @@ CREATE TABLE comments (
   body          TEXT NOT NULL,
   created_at    TEXT NOT NULL,
   hidden_at     TEXT,
-  hidden_by     INTEGER
+  hidden_by     INTEGER,
+  hidden_reason TEXT                          -- why a reviewer hid it (0005); only reviewers and up see it
 );
 CREATE INDEX comments_suggestion ON comments (suggestion_id, id);
 CREATE INDEX comments_actor ON comments (actor, id);
@@ -315,6 +316,13 @@ CREATE INDEX blocks_subject ON blocks (subject, id);
 ```sql
 CREATE INDEX words_review_by ON words (json_extract(doc, '$.review.by'))
   WHERE json_extract(doc, '$.review.by') IS NOT NULL;
+```
+
+`0005_comment_reasons.sql`, for the suggestion page: a reviewer hides a
+comment with a reason, which the page shows to reviewers beside it.
+
+```sql
+ALTER TABLE comments ADD COLUMN hidden_reason TEXT;
 ```
 
 ### The event log
@@ -717,6 +725,36 @@ entries' `word.edit` events, the `suggestion.reject` events, all with the
 rollback's reason. At most 100 entries and 300 suggestions; past that, narrow
 the window. Nothing is deleted: every undone event stays in the history.
 
+### The editorial pages
+
+`/w/[id]/suggest`, `/new`, `/suggestions`, `/suggestions/[n]`, `/review` and
+`/w/[id]/split` load and post through `src/lib/server/editorial/`
+(`pages.ts` for the queue, the people named and the duplicate check,
+`post.ts` for reading the word form and turning refusals into field errors).
+
+- Every form posts without JavaScript. ScriptInput needs it, so the page
+  first renders a romanization field (`roman`, `misspellingRoman`), which
+  the server reads with `parseRoman`; with JavaScript, ScriptInput posts the
+  script itself (`bichig`, `misspelling`). Where a posted spelling is the
+  entry's own, the entry's romanization is kept: one bichig has several.
+- The diff the suggestion page shows is computed by `getSuggestion`; the
+  form's live preview runs the same `diffProposal`, which therefore lives in
+  `src/lib/editorial/diff.ts` (re-exported by the server's `proposal.ts`).
+- A refusal comes back as `{ errors: { field: key } }`, shown beside the
+  field in the page's language (`src/lib/editorial/errors.ts`).
+- Every decision has a box to tick that the change and its evidence were
+  read; accepting a stale suggestion posts the entry's version as it stands,
+  so it is accepted only against what the editor saw. After an action the
+  page comes back with `?done=` and says what happened.
+- Suggestions, comments and votes count against `limitUser`; past the limit
+  the form says so (429).
+- A reviewer hides a comment with a reason (`comments.hidden_reason`), shown
+  to reviewers and up; showing it again clears it.
+- Until `src/lib/server/guard.ts` is in main, the pages guard with
+  `src/lib/server/editorial/page-guard.ts`, which behaves the same under
+  the same names: sign-in, account setup and passkey check, each with
+  `redirectTo`, or a 403.
+
 ## Interface
 
 - **Two shells.** The root layout picks `VerticalShell` (bichig: a rail down
@@ -756,7 +794,8 @@ draft 'Кирилл'` drafts the romanization from the converter and the
 | `src/lib/server/entries.ts`           | read and change entries; `planEntryChanges` for other batches                                   |
 | `src/lib/server/auth/`                | tokens, sessions, passkeys, mail, Turnstile, rate limits                                        |
 | `src/lib/server/policy.ts`            | roles, what each may do, promotion thresholds                                                   |
-| `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback                                        |
+| `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback; the editorial pages' reads and posts  |
+| `src/lib/editorial/`                  | what the editorial pages share with the browser: the proposal diff, the word form, field errors |
 | `src/lib/events/`                     | the event hash, the public event format and its file checker                                    |
 | `src/lib/server/export/`              | the nightly export and monthly snapshots                                                        |
 | `src/lib/search/`                     | folding (shared with the browser) and the search statement                                      |

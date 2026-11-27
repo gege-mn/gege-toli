@@ -116,7 +116,7 @@ export async function hideComment(
 		'UPDATE comments SET hidden_at = ?, hidden_by = ?, hidden_reason = ? WHERE id = ?',
 		hidden ? nowOf(options) : null,
 		hidden ? me.id : null,
-		reason,
+		hidden ? reason : null,
 		commentId
 	);
 }

@@ -63,7 +63,10 @@ export const load: PageServerLoad = async (event) => {
 				s.state === 'proposed' ||
 				(s.state === 'pending' && s.decidedBy === user?.id)),
 		propose: role !== null && can(role, 'mark-proposed', { owner: s.actor }) && s.state === 'open',
-		reject: role !== null && !mine && (editor ? live : can(role, 'reject-spam') && s.state !== 'pending' && live),
+		reject:
+			role !== null &&
+			!mine &&
+			(editor ? live : can(role, 'reject-spam') && s.state !== 'pending' && live),
 		accept: editor && (s.state === 'open' || s.state === 'proposed'),
 		agree: editor && s.state === 'pending' && s.decidedBy !== user?.id,
 		hide: role !== null && atLeast(role.role, 'reviewer')
@@ -99,14 +102,17 @@ async function act(
 		done = await run(db, n, data);
 	} catch (e) {
 		if (e instanceof EditorialError) return refused(e, { action: name });
-		if (e instanceof Refusal) return fail(400, { action: name, errors: e.errors });
+		if (e instanceof Refusal) return fail(e.status, { action: name, errors: e.errors });
 		throw e;
 	}
 	redirect(303, here(event.url, `/suggestions/${n}${done ? `?done=${done}` : ''}`));
 }
 
 class Refusal extends Error {
-	constructor(readonly errors: FieldErrors) {
+	constructor(
+		readonly errors: FieldErrors,
+		readonly status = 400
+	) {
 		super('refused');
 	}
 }
@@ -118,7 +124,7 @@ function confirmed(data: FormData) {
 
 const limited = async (db: D1Database, what: 'vote' | 'comment', user: SessionUser) => {
 	const over = await overLimit(db, what, user.id);
-	if (over) throw new Refusal({ form: 'rate' });
+	if (over) throw new Refusal({ form: 'rate' }, 429);
 };
 
 export const actions: Actions = {

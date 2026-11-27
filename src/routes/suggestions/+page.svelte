@@ -16,7 +16,12 @@
 
 	const vertical = isVertical();
 
-	type Query = { tab?: string; entry?: number | null; person?: number | null; before?: number | null };
+	type Query = {
+		tab?: string;
+		entry?: number | null;
+		person?: number | null;
+		before?: number | null;
+	};
 
 	/** The list's address, as bichig has it, with what is not the default left out. */
 	function path(q: Query): string {

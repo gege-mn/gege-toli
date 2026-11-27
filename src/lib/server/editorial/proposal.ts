@@ -47,4 +47,3 @@ export function readProposal(
 	}
 	return { proposal, problems };
 }
-

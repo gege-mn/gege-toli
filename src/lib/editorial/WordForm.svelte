@@ -297,8 +297,7 @@
 						label={m.ed_addMisspelling}
 						icon="plus"
 						size="sm"
-						onclick={() =>
-							misspellings.push({ key: key(), bichig: '', roman: '', valid: false })}
+						onclick={() => misspellings.push({ key: key(), bichig: '', roman: '', valid: false })}
 					/>
 				{/if}
 			{/snippet}

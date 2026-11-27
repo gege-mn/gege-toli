@@ -262,6 +262,7 @@
 	"ed_reviewLead": "What waits for a reviewer or an editor. Open suggestions need a first look, and proposed ones an editor’s decision.",
 	"ed_tabSplit": "May hold several words",
 	"ed_splitHint": "These entries have several Cyrillic headwords. Split those that are different words, and rule the rest as one.",
+	"ed_actCheck": "Check it",
 	"ed_actDecide": "Decide",
 	"ed_queueEmpty": "Nothing waits here",
 	"ed_queueEmptyHint": "Everything here has been seen to.",
@@ -303,5 +304,5 @@
 	"ed_errInvalid": "This could not be saved. Check the fields.",
 	"ed_errConfirm": "Tick this to confirm.",
 	"ed_errOther": "Say why in your own words.",
-	"ed_errDraft": "Check and confirm the draft first."
+	"ed_errDraft": "Check the spelling and confirm it first."
 }

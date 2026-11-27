@@ -322,7 +322,10 @@
 						<span class="upright-number">{formatNumber(b.n)}</span>
 					</button>
 				{:else}
-					<span class="vote-count" aria-label="{spoken(b.v === 1 ? m.ed_votesFor : m.ed_votesAgainst)}: {b.n}">
+					<span
+						class="vote-count"
+						aria-label="{spoken(b.v === 1 ? m.ed_votesFor : m.ed_votesAgainst)}: {b.n}"
+					>
 						<Text of={b.v === 1 ? m.ed_votesFor : m.ed_votesAgainst} centre />
 						<span class="upright-number">{formatNumber(b.n)}</span>
 					</span>

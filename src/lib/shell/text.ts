@@ -175,7 +175,8 @@ const ROMAN = {
 	ed_fieldUnstableN: 'toγtaburi ügei n', // Тогтворгүй н
 	ed_unstableNHint: 'ečüs-ün n ni γarču, gegdeǰü baidaγ, ǰisiy-e ni usu, usun.', // Эцсийн н нь гарч, гээгдэж байдаг, жишээ нь ус, усан.
 	ed_fieldEvidence: 'qamiγ-a bičigsen-i qaraγsan bui?', // Хаана бичсэнийг харсан бэ?
-	ed_evidenceHint: 'nom, sonin, sambar-a, wēb qaγudasu geged ner-e-yi ni bičigerei. on, qayaγ ni baibal bür sain. rēdakht1ur silγan-a. notalaγ-a ügei bičilge-yi abqu ügei.', // Ном, сонин, самбар, вэб хуудас гээд нэрийг нь бичээрэй. Он, хаяг нь байвал бүр сайн. Редактор шалгана. Нотолгоогүй бичлэгийг авахгүй.
+	ed_evidenceHint:
+		'nom, sonin, sambar-a, wēb qaγudasu geged ner-e-yi ni bičigerei. on, qayaγ ni baibal bür sain. rēdakht1ur silγan-a. notalaγ-a ügei bičilge-yi abqu ügei.', // Ном, сонин, самбар, вэб хуудас гээд нэрийг нь бичээрэй. Он, хаяг нь байвал бүр сайн. Редактор шалгана. Нотолгоогүй бичлэгийг авахгүй.
 	ed_fieldComment: 'tailburi', // Тайлбар
 	ed_commentHint: 'qinaγči-du medeqü qereγtei öγer-e ǰüil.', // Хянагчид мэдэх хэрэгтэй өөр зүйл.
 	ed_preview: 'tan-u öγerečilelte', // Таны өөрчлөлт
@@ -193,25 +194,33 @@ const ROMAN = {
 	ed_langMn: 'mongγul', // Монгол
 	ed_fieldStatus: 'tölüb', // Төлөв
 	ed_suggestTitle: 'ǰasaburi sanal bolγaqu', // Засвар санал болгох
-	ed_suggestLead: 'buruγu ǰüil-i ǰasaγad qamiγ-a bičigsen-i qaraγsan-iyan kelegerei. sanal büri-yi qinaγči, rēdakht1ur ungsin-a.', // Буруу зүйлийг засаад хаана бичсэнийг харснаа хэлээрэй. Санал бүрийг хянагч, редактор уншина.
-	ed_suggestDescription: 'mongγul bičig-ün negegelte-tei toli gege toli-yin üγen-dü ǰasaburi sanal bolγaqu.', // Монгол бичгийн нээлттэй толь Гэгэ толийн үгэнд засвар санал болгох.
+	ed_suggestLead:
+		'buruγu ǰüil-i ǰasaγad qamiγ-a bičigsen-i qaraγsan-iyan kelegerei. sanal büri-yi qinaγči, rēdakht1ur ungsin-a.', // Буруу зүйлийг засаад хаана бичсэнийг харснаа хэлээрэй. Санал бүрийг хянагч, редактор уншина.
+	ed_suggestDescription:
+		'mongγul bičig-ün negegelte-tei toli gege toli-yin üγen-dü ǰasaburi sanal bolγaqu.', // Монгол бичгийн нээлттэй толь Гэгэ толийн үгэнд засвар санал болгох.
 	ed_entryNow: 'odu-yin baidal', // Одоогийн байдал
 	ed_yourOpen: 'ene üγen-dü tan-u siidügdegsen ügei sanal bain-a.', // Энэ үгэнд таны шийдэгдээгүй санал байна.
 	ed_openIt: 'negegekü', // Нээх
 	ed_ruledNote: 'ene üγe-yi siidügsen. qoyar rēdakht1ur ǰöbsiyerebel l öγerečilegden-e.', // Энэ үгийг шийдсэн. Хоёр редактор зөвшөөрвөл л өөрчлөгдөнө.
-	ed_rejectedNote: 'ene üγe küčün ügei boluγsan. öγerečilekü ügei ilegebel sergügekü-yi küsegsen gesen üγe.', // Энэ үг хүчингүй болсон. Өөрчлөхгүй илгээвэл сэргээхийг хүссэн гэсэн үг.
+	ed_rejectedNote:
+		'ene üγe küčün ügei boluγsan. öγerečilekü ügei ilegebel sergügekü-yi küsegsen gesen üγe.', // Энэ үг хүчингүй болсон. Өөрчлөхгүй илгээвэл сэргээхийг хүссэн гэсэн үг.
 	ed_newTitle: 'sin-e üγe sanal bolγaqu', // Шинэ үг санал болгох
-	ed_newLead: 'tolin-du qaraqan baiqu ügei üγe-yi nemen-e. eqileged qaiǰu üǰegerei, öger-e bičilge-ber baiǰu maγad ügei.', // Толинд хараахан байхгүй үгийг нэмнэ. Эхлээд хайж үзээрэй, өөр бичлэгээр байж магадгүй.
+	ed_newLead:
+		'tolin-du qaraqan baiqu ügei üγe-yi nemen-e. eqileged qaiǰu üǰegerei, öger-e bičilge-ber baiǰu maγad ügei.', // Толинд хараахан байхгүй үгийг нэмнэ. Эхлээд хайж үзээрэй, өөр бичлэгээр байж магадгүй.
 	ed_newDescription: 'mongγul bičig-ün negegelte-tei toli gege tolin-du sin-e üγe sanal bolγaqu.', // Монгол бичгийн нээлттэй толь Гэгэ толинд шинэ үг санал болгох.
-	ed_draftNotice: 'khirill-eče γarγaγsan noγuraγ bol qörbüleγči-yin taγamaγ, olanki ni aldatai. üsüg büri-yi silγaǰu ǰasaγad batulaγaǰiγularai. mašin1-u bičilge-yi öber-ün dügnelte metü ilegekü-yi ǰirum qoriγlan-a.', // Кириллээс гаргасан ноорог бол хөрвүүлэгчийн таамаг, ихэнхдээ алдаатай. Үсэг бүрийг шалгаж засаад баталгаажуулаарай. Машины бичлэгийг өөрийн дүгнэлт мэт илгээхийг журам хориглоно.
+	ed_draftNotice:
+		'khirill-eče γarγaγsan noγuraγ bol qörbüleγči-yin taγamaγ, olanki ni aldatai. üsüg büri-yi silγaǰu ǰasaγad batulaγaǰiγularai. mašin1-u bičilge-yi öber-ün dügnelte metü ilegekü-yi ǰirum qoriγlan-a.', // Кириллээс гаргасан ноорог бол хөрвүүлэгчийн таамаг, ихэнхдээ алдаатай. Үсэг бүрийг шалгаж засаад баталгаажуулаарай. Машины бичлэгийг өөрийн дүгнэлт мэт илгээхийг журам хориглоно.
 	ed_dupTitle: 'tolin-du ali qedü-yin bain-a', // Толинд аль хэдийн байна
-	ed_dupText: 'edeger üγe iǰil bičig esebel khirilltei. tan-u üγe teden-ü niγen bol tegün-dü ǰasaburi sanal bolγaγarai.', // Эдгээр үг ижил бичиг эсвэл кириллтэй. Таны үг тэдний нэг бол түүнд засвар санал болгоорой.
+	ed_dupText:
+		'edeger üγe iǰil bičig esebel khirilltei. tan-u üγe teden-ü niγen bol tegün-dü ǰasaburi sanal bolγaγarai.', // Эдгээр үг ижил бичиг эсвэл кириллтэй. Таны үг тэдний нэг бол түүнд засвар санал болгоорой.
 	ed_dupBichig: 'iǰil bičiγ', // Ижил бичиг
 	ed_dupCyrillic: 'iǰil khirill', // Ижил кирилл
 	ed_dupNone: 'eimü bičiγ, khirilltei üγe tolin-du alaγ-a.', // Ийм бичиг, кириллтэй үг толинд алга.
 	ed_check: 'toli-ača silγaqu', // Толиос шалгах
-	ed_listDescription: 'gege tolin-du sanal bolγaγsan sin-e üγe, ǰasaburi, demǰilγe, sedqiγdel, siidbüri-yin qamtu.', // Гэгэ толинд санал болгосон шинэ үг, засвар: дэмжлэг, сэтгэгдэл, шийдвэрийн хамт.
-	ed_listLead: 'nebtersen qümün büri üγe, ǰasaburi sanal bolγaǰu bolun-a. qinaγči notalaγ-a-yi silγaǰu, rēdakht1ur siidün-e.', // Нэвтэрсэн хүн бүр үг, засвар санал болгож болно. Хянагч нотолгоог шалгаж, редактор шийднэ.
+	ed_listDescription:
+		'gege tolin-du sanal bolγaγsan sin-e üγe, ǰasaburi, demǰilγe, sedqiγdel, siidbüri-yin qamtu.', // Гэгэ толинд санал болгосон шинэ үг, засвар: дэмжлэг, сэтгэгдэл, шийдвэрийн хамт.
+	ed_listLead:
+		'nebtersen qümün büri üγe, ǰasaburi sanal bolγaǰu bolun-a. qinaγči notalaγ-a-yi silγaǰu, rēdakht1ur siidün-e.', // Нэвтэрсэн хүн бүр үг, засвар санал болгож болно. Хянагч нотолгоог шалгаж, редактор шийднэ.
 	ed_tabs: 'yamar sanal', // Ямар санал
 	ed_stateOpen: 'negegelte-tei', // Нээлттэй
 	ed_stateProposed: 'debsiγülüγsen', // Дэвшүүлсэн
@@ -233,7 +242,8 @@ const ROMAN = {
 	ed_votesAgainst: 'eserγüčeγsen', // Эсэргүүцсэн
 	ed_older: 'qaγučin', // Хуучин
 	ed_newest: 'qamuγ-un sin-e', // Хамгийн шинэ
-	ed_oneDescription: 'gege tolin-du ireγsen sanal, öγerečilelte, notalaγ-a, demǰilγe, sedqiγdel, siidbüri.', // Гэгэ толинд ирсэн санал: өөрчлөлт, нотолгоо, дэмжлэг, сэтгэгдэл, шийдвэр.
+	ed_oneDescription:
+		'gege tolin-du ireγsen sanal, öγerečilelte, notalaγ-a, demǰilγe, sedqiγdel, siidbüri.', // Гэгэ толинд ирсэн санал: өөрчлөлт, нотолгоо, дэмжлэг, сэтгэгдэл, шийдвэр.
 	ed_change: 'öγerečilelte', // Өөрчлөлт
 	ed_staleTitle: 'sanal bičigsen-eče qoisi üγe öγerečilegdegsen', // Санал бичснээс хойш үг өөрчлөгдсөн
 	ed_staleText: 'siidekü-eče-ben emün-e odu-yin üγetei daqin qaričaγuluγarai.', // Шийдэхээсээ өмнө одоогийн үгтэй дахин харьцуулаарай.
@@ -262,7 +272,8 @@ const ROMAN = {
 	ed_secondBy: 'ǰöbsiyereγsen', // Зөвшөөрсөн
 	ed_acceptedAs: 'üγe-yin tölüb', // Үгийн төлөв
 	ed_reason: 'siltaγan', // Шалтгаан
-	ed_pendingNote: 'rēdakht1ur ǰöbsiyeregsen. qoyar-daqi rēdakht1ur ǰöbsiyerebel üγe öγerečilegden-e.', // Редактор зөвшөөрсөн. Хоёр дахь редактор зөвшөөрвөл үг өөрчлөгдөнө.
+	ed_pendingNote:
+		'rēdakht1ur ǰöbsiyeregsen. qoyar-daqi rēdakht1ur ǰöbsiyerebel üγe öγerečilegden-e.', // Редактор зөвшөөрсөн. Хоёр дахь редактор зөвшөөрвөл үг өөрчлөгдөнө.
 	ed_events: 'büridkel-dü', // Бүртгэлд
 	ed_evOpen: 'negegegsen', // Нээсэн
 	ed_evWord: 'üγe öγerečileγdeγsen', // Үг өөрчлөгдсөн
@@ -279,7 +290,8 @@ const ROMAN = {
 	ed_wordsHint: 'sanal bolγaγsan kümün qaran-a. 《busud》 siltaγan-du ǰabal bičin-e.', // Санал болгосон хүн харна. «Бусад» шалтгаанд заавал бичнэ.
 	ed_confirm: 'öγerečilelte, notalaγ-a-yi ungsiγsan', // Өөрчлөлт, нотолгоог уншсан
 	ed_confirmStale: 'odu-yin üγetei qaričaγuluγsan', // Одоогийн үгтэй харьцуулсан
-	ed_passkeyNeeded: 'rēdakht1ur-un siidbüri-dü segül-ün 12 čaγ-tu silγaγuluγsan nebterekü tülkigür kereγtei.', // Редакторын шийдвэрт сүүлийн 12 цагт шалгуулсан нэвтрэх түлхүүр хэрэгтэй.
+	ed_passkeyNeeded:
+		'rēdakht1ur-un siidbüri-dü segül-ün 12 čaγ-tu silγaγuluγsan nebterekü tülkigür kereγtei.', // Редакторын шийдвэрт сүүлийн 12 цагт шалгуулсан нэвтрэх түлхүүр хэрэгтэй.
 	ed_passkeyCheck: 'tülkigür-iyen silγaγulqu', // Түлхүүрээ шалгуулах
 	ed_ownSuggestion: 'ene tan-u sanal.', // Энэ таны санал.
 	ed_firstEditorNote: 'ta ǰöbsiyereγsen tula qoyar-daqi rēdakht1ur öγer-e qümün bain-a.', // Та зөвшөөрсөн тул хоёр дахь редактор өөр хүн байна.
@@ -290,16 +302,21 @@ const ROMAN = {
 	ed_donePending: 'ǰöbsiyerel-e. odu qoyar-daqi rēdakht1ur-i küliyen-e.', // Зөвшөөрлөө. Одоо хоёр дахь редакторыг хүлээнэ.
 	ed_doneRejected: 'tataγalǰal-a.', // Татгалзлаа.
 	ed_doneSplit: 'salγal-a. sin-e üγe belen.', // Салгалаа. Шинэ үг бэлэн.
-	ed_reviewDescription: 'gege toli-yin qinaqu daraγalal, qinaγči, rēdakht1ur-i qüliyeǰü bui sanal, üγe.', // Гэгэ толийн хянах дараалал: хянагч, редакторыг хүлээж буй санал, үг.
-	ed_reviewLead: 'qinaγči, rēdakht1ur-i küliyeǰü bui ǰüil. negegelte-tei sanal-i eqileged qinaǰu, debsigülügsen-i rēdakht1ur siidün-e.', // Хянагч, редакторыг хүлээж буй зүйл. Нээлттэй саналыг эхлээд хянаж, дэвшүүлснийг редактор шийднэ.
+	ed_reviewDescription:
+		'gege toli-yin qinaqu daraγalal, qinaγči, rēdakht1ur-i qüliyeǰü bui sanal, üγe.', // Гэгэ толийн хянах дараалал: хянагч, редакторыг хүлээж буй санал, үг.
+	ed_reviewLead:
+		'qinaγči, rēdakht1ur-i küliyeǰü bui ǰüil. negegelte-tei sanal-i eqileged qinaǰu, debsigülügsen-i rēdakht1ur siidün-e.', // Хянагч, редакторыг хүлээж буй зүйл. Нээлттэй саналыг эхлээд хянаж, дэвшүүлснийг редактор шийднэ.
 	ed_tabSplit: 'qedüi qedün üγe baiǰu maγad ügei', // Хэд хэдэн үг байж магадгүй
-	ed_splitHint: 'edeger üγe qedüi qedün khirill toluγai üγetei. öger-e öger-e üγe bol salγaǰu, niγen üγe bol siidügerei.', // Эдгээр үг хэд хэдэн кирилл толгой үгтэй. Өөр өөр үг бол салгаж, нэг үг бол шийдээрэй.
+	ed_splitHint:
+		'edeger üγe qedüi qedün khirill toluγai üγetei. öger-e öger-e üγe bol salγaǰu, niγen üγe bol siidügerei.', // Эдгээр үг хэд хэдэн кирилл толгой үгтэй. Өөр өөр үг бол салгаж, нэг үг бол шийдээрэй.
+	ed_actCheck: 'silγaqu', // Шалгах
 	ed_actDecide: 'siidqü', // Шийдэх
 	ed_queueEmpty: 'qüliyeǰü bui ǰüil alaγ-a', // Хүлээж буй зүйл алга
 	ed_queueEmptyHint: 'ende baiγsan bükün-i üǰegsen.', // Энд байсан бүхнийг үзсэн.
 	ed_splitTitle: 'üγe-yi salγaqu', // Үгийг салгах
 	ed_splitDescription: 'gege toli-yin qedüi qedün üγetei bičilge-yi salγaqu.', // Гэгэ толийн хэд хэдэн үгтэй бичлэгийг салгах.
-	ed_splitLead: 'sin-e üγen-dü silǰiqü bičilγe-yi songγun-a. üγe büri-tü yadaǰi niγen khirill toluγai üγe üledeǰü, niγen bičilγe qoyaγula-du ni oruqu üγei.', // Шинэ үгэнд шилжих бичлэгийг сонгоно. Үг бүрт ядаж нэг кирилл толгой үг үлдэж, нэг бичлэг хоёуланд нь орохгүй.
+	ed_splitLead:
+		'sin-e üγen-dü silǰiqü bičilγe-yi songγun-a. üγe büri-tü yadaǰi niγen khirill toluγai üγe üledeǰü, niγen bičilγe qoyaγula-du ni oruqu üγei.', // Шинэ үгэнд шилжих бичлэгийг сонгоно. Үг бүрт ядаж нэг кирилл толгой үг үлдэж, нэг бичлэг хоёуланд нь орохгүй.
 	ed_moveCyrillic: 'sin-e üγen-dü silǰiqü khirill bičilγe', // Шинэ үгэнд шилжих кирилл бичлэг
 	ed_moveMisspellings: 'sin-e üγen-dü silǰiqü aldatai bičilγe', // Шинэ үгэнд шилжих алдаатай бичлэг
 	ed_newEntry: 'sin-e üγe', // Шинэ үг
@@ -315,7 +332,8 @@ const ROMAN = {
 	ed_errScript: 'üγe-yi mongγul bičiγ-iyer bičin-e üü.', // Үгийг монгол бичгээр бичнэ үү.
 	ed_errRoman: 'γaliγ ni ene bičiγtei taγaraqu üγei bain-a.', // Галиг нь энэ бичигтэй таарахгүй байна.
 	ed_errUnreadable: 'ene songγudaγ γaliγ bisi bain-a. üsüγ-iyen silγan-a uu.', // Энэ сонгодог галиг биш байна. Үсгээ шалгана уу.
-	ed_errCyrillic: 'bičilγe büri-yi niγen udaγ-a, khirill ǰiǰiγ üsüγ-iyer, talabur-tu niγen üγe bičin-e üü.', // Бичлэг бүрийг нэг удаа, кирилл жижиг үсгээр, талбарт нэг үг бичнэ үү.
+	ed_errCyrillic:
+		'bičilγe büri-yi niγen udaγ-a, khirill ǰiǰiγ üsüγ-iyer, talabur-tu niγen üγe bičin-e üü.', // Бичлэг бүрийг нэг удаа, кирилл жижиг үсгээр, талбарт нэг үг бичнэ үү.
 	ed_errChoose: 'ǰiγsaγalta-ača niγen-i songγun-a uu.', // Жагсаалтаас нэгийг сонгоно уу.
 	ed_errSame: 'aldatai bičilge ni üγe öber-iyen baiǰu bolqu ügei.', // Алдаатай бичлэг нь үг өөрөө байж болохгүй.
 	ed_errTwice: 'aldatai bičilγe büri-yi niγen l udaγ-a bičin-e.', // Алдаатай бичлэг бүрийг нэг л удаа бичнэ.
@@ -335,7 +353,7 @@ const ROMAN = {
 	ed_errInvalid: 'qadaγalaǰu čidaγsan ügei. talabur-ud-iyan silγan-a uu.', // Хадгалж чадсангүй. Талбаруудаа шалгана уу.
 	ed_errConfirm: 'čaγtalaǰu batulaγaǰiγulun-a uu.', // Чагталж баталгаажуулна уу.
 	ed_errOther: 'siltaγan-iyan öber-ün üγe-ber bičin-e üü.', // Шалтгаанаа өөрийн үгээр бичнэ үү.
-	ed_errDraft: 'eqileγed noγuraγ-iyan silγaǰu batulaγaǰiγulun-a uu.' // Эхлээд ноорогоо шалгаж баталгаажуулна уу.
+	ed_errDraft: 'eqileγed bičilγe-ben silγaǰu batulaγaǰiγulun-a uu.' // Эхлээд бичлэгээ шалгаж баталгаажуулна уу.
 } as const;
 
 export type TextKey = keyof typeof ROMAN;
