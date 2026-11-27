@@ -1,7 +1,7 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { cleanCyrillic, emptyForm } from '#lib/editorial/form.ts';
 import { EditorialError, openSuggestion } from '#lib/server/editorial/index.ts';
-import { allowed } from '#lib/server/editorial/page-guard.ts';
+import { allowed } from '#lib/server/guard.ts';
 import { duplicatesOf } from '#lib/server/editorial/pages.ts';
 import { here } from '#lib/server/editorial/params.ts';
 import { overLimit, proposalOfPost, readWordPost, refused } from '#lib/server/editorial/post.ts';

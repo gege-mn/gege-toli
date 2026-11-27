@@ -14,13 +14,7 @@ import {
 	vote,
 	withdrawSuggestion
 } from '#lib/server/editorial/index.ts';
-import {
-	allowed,
-	hereOf,
-	passkeyCheck,
-	ready,
-	routeWithNext
-} from '#lib/server/editorial/page-guard.ts';
+import { allowed, hereOf, PASSKEY_CHECK, ready, routeWithNext } from '#lib/server/guard.ts';
 import { here, numberParam } from '#lib/server/editorial/params.ts';
 import { formNumber, formText, overLimit, refused } from '#lib/server/editorial/post.ts';
 import { publicPage } from '#lib/server/cache.ts';
@@ -78,7 +72,7 @@ export const load: PageServerLoad = async (event) => {
 		may,
 		editor,
 		passkeyFresh: user?.passkeyFresh ?? false,
-		passkeyHref: passkeyCheck(event.url),
+		passkeyHref: routeWithNext(event.url, PASSKEY_CHECK, hereOf(event.url)),
 		signInHref: routeWithNext(event.url, '/signin', hereOf(event.url)),
 		mine,
 		firstEditor: s.state === 'pending' && user !== null && s.decidedBy === user.id,

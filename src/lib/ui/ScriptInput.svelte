@@ -11,6 +11,8 @@
 	cyrillic   starting text for "Draft from Cyrillic"
 	draft      show the draft section (true)
 	name       when set, a hidden input posts value under this name
+	romanName  when set, the romanization field posts under this name, so a
+	           form still works without JavaScript (the server reads it then)
 	lintLocale the linter's language for its findings ('en')
 	disabled
 	labels     any of ScriptInputLabels, English by default
@@ -36,6 +38,7 @@
 		cyrillic?: string;
 		draft?: boolean;
 		name?: string;
+		romanName?: string;
 		lintLocale?: Locale;
 		disabled?: boolean;
 		labels?: Partial<ScriptInputLabels>;
@@ -50,6 +53,7 @@
 		cyrillic = '',
 		draft = true,
 		name,
+		romanName,
 		lintLocale = 'en',
 		disabled = false,
 		labels = {}
@@ -203,6 +207,7 @@
 			<label for="{id}-roman">{L.romanInput}</label>
 			<input
 				id="{id}-roman"
+				name={romanName}
 				class="roman"
 				type="text"
 				lang="mn-Latn"

@@ -37,3 +37,18 @@ export async function edgeCached(
 	if (response.status === 200) later(event, cache.put(request, response.clone()));
 	return response;
 }
+
+interface PageEvent {
+	locals: App.Locals;
+	setHeaders: (headers: Record<string, string>) => void;
+}
+
+/**
+ * Lets the browser keep a public page for `seconds`, for visitors who are not
+ * signed in: a signed-in page carries the person's menu. `vary: cookie`, so
+ * that signing in, or choosing a language, is never answered from that copy.
+ */
+export function cachePublic(event: PageEvent, seconds: number): void {
+	if (event.locals.user) return;
+	event.setHeaders({ 'cache-control': `public, max-age=${seconds}`, vary: 'cookie' });
+}

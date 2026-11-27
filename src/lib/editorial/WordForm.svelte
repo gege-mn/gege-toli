@@ -13,7 +13,6 @@
 	import Field from '#lib/ui/Field.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Select from '#lib/ui/Select.svelte';
-	import Text from '#lib/ui/Text.svelte';
 	import TextArea from '#lib/ui/TextArea.svelte';
 	import { spoken, type Label } from '#lib/ui/words.ts';
 	import { KINDS, POS, type Kind, type Pos } from '#lib/words.ts';
@@ -255,52 +254,50 @@
 			optional
 			group
 		>
-			{#snippet children()}
-				<ol class="rows">
-					{#each misspellings as row, i (row.key)}
-						<li class="row misspelling">
-							<SpellingInput
-								bind:value={row.bichig}
-								bind:roman={row.roman}
-								bind:valid={row.valid}
-								name="misspelling"
-								romanName="misspellingRoman"
-								label={m.ed_fieldMisspellings}
-								legend={spoken(m.ed_fieldMisspellings)}
-								optional
+			<ol class="rows">
+				{#each misspellings as row, i (row.key)}
+					<li class="row misspelling">
+						<SpellingInput
+							bind:value={row.bichig}
+							bind:roman={row.roman}
+							bind:valid={row.valid}
+							name="misspelling"
+							romanName="misspellingRoman"
+							label={m.ed_fieldMisspellings}
+							legend={spoken(m.ed_fieldMisspellings)}
+							optional
+						/>
+						{#if js}
+							<Button
+								label={m.ed_remove}
+								icon="close"
+								iconOnly
+								size="sm"
+								variant="quiet"
+								onclick={() => misspellings.splice(i, 1)}
 							/>
-							{#if js}
-								<Button
-									label={m.ed_remove}
-									icon="close"
-									iconOnly
-									size="sm"
-									variant="quiet"
-									onclick={() => misspellings.splice(i, 1)}
-								/>
-							{/if}
-						</li>
-					{/each}
-					{#if !js}
-						<li class="row misspelling">
-							<SpellingInput
-								name="misspelling"
-								romanName="misspellingRoman"
-								label={m.ed_fieldMisspellings}
-								optional
-							/>
-						</li>
-					{/if}
-				</ol>
-				{#if js}
-					<Button
-						label={m.ed_addMisspelling}
-						icon="plus"
-						size="sm"
-						onclick={() => misspellings.push({ key: key(), bichig: '', roman: '', valid: false })}
-					/>
+						{/if}
+					</li>
+				{/each}
+				{#if !js}
+					<li class="row misspelling">
+						<SpellingInput
+							name="misspelling"
+							romanName="misspellingRoman"
+							label={m.ed_fieldMisspellings}
+							optional
+						/>
+					</li>
 				{/if}
-			{/snippet}
+			</ol>
+			{#if js}
+				<Button
+					label={m.ed_addMisspelling}
+					icon="plus"
+					size="sm"
+					onclick={() => misspellings.push({ key: key(), bichig: '', roman: '', valid: false })}
+				/>
+			{/if}
 		</Field>
 	</div>
 

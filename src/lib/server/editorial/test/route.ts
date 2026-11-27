@@ -95,7 +95,11 @@ export async function answer(handler: Handler, call: Call): Promise<Answer> {
 	try {
 		const out = await handler(event as never);
 		if (isActionFailure(out)) {
-			return { kind: 'fail', status: out.status, data: out.data as Record<string, unknown> };
+			return {
+				kind: 'fail',
+				status: out.status,
+				data: out.data ?? {}
+			};
 		}
 		return { kind: 'data', data: (out ?? {}) as Record<string, unknown>, headers };
 	} catch (e) {

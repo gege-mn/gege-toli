@@ -119,7 +119,8 @@ export function refused<T extends Record<string, unknown>>(e: unknown, extra: T 
 /** Counts one more of `action` for the person; a refusal to show when they are over the limit. */
 export async function overLimit(db: D1Database, action: UserLimit, userId: number) {
 	const r = await limitUser(db, action, userId);
-	return r.ok ? null : fail(429, { errors: { form: 'rate' } as FieldErrors });
+	const errors: FieldErrors = { form: 'rate' };
+	return r.ok ? null : fail(429, { errors });
 }
 
 export const formText = (data: FormData, name: string) => str(data.get(name)).trim();

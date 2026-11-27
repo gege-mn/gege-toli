@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
 	import PageHead from '#lib/editorial/PageHead.svelte';
+	import { listPath } from '#lib/editorial/paths.ts';
 	import SuggestionItem from '#lib/editorial/SuggestionItem.svelte';
 	import { seoText, STATE_LABEL } from '#lib/editorial/words.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
@@ -18,13 +19,7 @@
 
 	const vertical = isVertical();
 
-	const path = (tab: string, before?: number | null) => {
-		const params = new URLSearchParams();
-		if (tab !== 'open') params.set('tab', tab);
-		if (before) params.set('before', String(before));
-		const query = params.toString();
-		return '/review' + (query ? `?${query}` : '');
-	};
+	const path = (tab: string, before?: number | null) => listPath('/review', { tab, before });
 
 	const tabs = $derived(
 		(

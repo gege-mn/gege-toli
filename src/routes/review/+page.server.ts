@@ -1,4 +1,4 @@
-import { allowed } from '#lib/server/editorial/page-guard.ts';
+import { allowed } from '#lib/server/guard.ts';
 import {
 	awaitingSecondFor,
 	needsSplitEntries,

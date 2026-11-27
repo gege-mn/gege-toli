@@ -112,34 +112,30 @@
 			<input type="hidden" name="version" value={data.version} />
 
 			<Field id="move" label={m.ed_moveCyrillic} error={errorText(errors.parts)} group>
-				{#snippet children()}
-					<ul class="picks">
-						{#each data.base.cyrillic as c (c)}
-							<li>
-								<Checkbox label={c} name="move" value={c} bind:checked={move[c]} lang="mn-Cyrl" />
-							</li>
-						{/each}
-					</ul>
-				{/snippet}
+				<ul class="picks">
+					{#each data.base.cyrillic as c (c)}
+						<li>
+							<Checkbox label={c} name="move" value={c} bind:checked={move[c]} lang="mn-Cyrl" />
+						</li>
+					{/each}
+				</ul>
 			</Field>
 
 			{#if (data.base.misspellings ?? []).length > 0}
 				<Field id="move-misspellings" label={m.ed_moveMisspellings} optional group>
-					{#snippet children()}
-						<ul class="picks">
-							{#each data.base.misspellings ?? [] as s (s.bichig)}
-								<li>
-									<Checkbox
-										label={s.roman}
-										name="moveMisspelling"
-										value={s.bichig}
-										bind:checked={moveMs[s.bichig]}
-										lang="mn-Latn"
-									/>
-								</li>
-							{/each}
-						</ul>
-					{/snippet}
+					<ul class="picks">
+						{#each data.base.misspellings ?? [] as s (s.bichig)}
+							<li>
+								<Checkbox
+									label={s.roman}
+									name="moveMisspelling"
+									value={s.bichig}
+									bind:checked={moveMs[s.bichig]}
+									lang="mn-Latn"
+								/>
+							</li>
+						{/each}
+					</ul>
 				</Field>
 			{/if}
 

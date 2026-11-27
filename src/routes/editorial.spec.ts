@@ -92,10 +92,14 @@ const failed = (a: Answer) => {
 	return { status: a.status, errors: a.data.errors as Record<string, string> };
 };
 
-type Data<P extends { load: unknown }> = Exclude<
-	Awaited<ReturnType<P['load'] extends (...a: never[]) => infer R ? () => R : never>>,
-	void
->;
+interface Datas {
+	suggest: import('./w/[id]/suggest/$types').PageServerData;
+	new: import('./new/$types').PageServerData;
+	list: import('./suggestions/$types').PageServerData;
+	one: import('./suggestions/[n]/$types').PageServerData;
+	review: import('./review/$types').PageServerData;
+	split: import('./w/[id]/split/$types').PageServerData;
+}
 
 function show(
 	locale: Locale,
@@ -137,7 +141,7 @@ describe('/w/[id]/suggest', () => {
 	});
 
 	it('gives the entry as it is and a form that starts from it', async () => {
-		const data = dataOf<Data<typeof suggestPage>>(
+		const data = dataOf<Datas['suggest']>(
 			await load(suggestPage, { db, path, params, user: as(CARA) })
 		);
 		expect(data.base).toMatchObject({ roman: 'čaγasu', cyrillic: ['цаас'], unstableN: true });
@@ -173,7 +177,7 @@ describe('/w/[id]/suggest', () => {
 			cyrillic: ['цаас', 'цаасан'],
 			misspellings: [{ bichig: toScript('čaγas'), roman: 'čaγas' }]
 		});
-		const again = dataOf<Data<typeof suggestPage>>(
+		const again = dataOf<Datas['suggest']>(
 			await load(suggestPage, { db, path, params, user: as(CARA) })
 		);
 		expect(again.open).toBe(n);
@@ -298,7 +302,7 @@ describe('/w/[id]/suggest', () => {
 describe('/new', () => {
 	it('needs a ready person, and starts from the Cyrillic a search gives it', async () => {
 		expect(redirectTo(await load(newPage, { db, path: '/new' }))).toMatch(/^\/en\/signin/);
-		const data = dataOf<Data<typeof newPage>>(
+		const data = dataOf<Datas['new']>(
 			await load(newPage, { db, path: '/new?cyrillic=%20Шинэ', user: as(CARA) })
 		);
 		expect(data.start.cyrillic).toEqual(['шинэ']);
@@ -386,20 +390,20 @@ describe('/suggestions', () => {
 
 	it('lists a tab, filtered by entry and person, and lets the signed-out copy be cached', async () => {
 		const open = await load(listPage, { db, path: '/suggestions' });
-		const data = dataOf<Data<typeof listPage>>(open);
+		const data = dataOf<Datas['list']>(open);
 		expect(data.tab).toBe('open');
 		expect(data.items.map((s) => s.wordId)).toEqual([A]);
 		expect(data.people[CARL]).toBeDefined();
 		expect(open.kind === 'data' && open.headers['cache-control']).toMatch(/^public/);
-		const proposed = dataOf<Data<typeof listPage>>(
+		const proposed = dataOf<Datas['list']>(
 			await load(listPage, { db, path: '/suggestions?tab=proposed' })
 		);
 		expect(proposed.items.map((s) => s.wordId)).toEqual([TSAAS]);
-		const byPerson = dataOf<Data<typeof listPage>>(
+		const byPerson = dataOf<Datas['list']>(
 			await load(listPage, { db, path: `/suggestions?tab=proposed&person=${CARL}` })
 		);
 		expect(byPerson.items).toEqual([]);
-		const byEntry = dataOf<Data<typeof listPage>>(
+		const byEntry = dataOf<Datas['list']>(
 			await load(listPage, { db, path: `/suggestions?entry=${A}&tab=nonsense` })
 		);
 		expect(byEntry.tab).toBe('open');
@@ -419,10 +423,10 @@ describe('/suggestions', () => {
 				evidence: 'x'
 			});
 		}
-		const first = dataOf<Data<typeof listPage>>(await load(listPage, { db, path: '/suggestions' }));
+		const first = dataOf<Datas['list']>(await load(listPage, { db, path: '/suggestions' }));
 		expect(first.items).toHaveLength(4);
 		expect(first.next).toBeNull();
-		const older = dataOf<Data<typeof listPage>>(
+		const older = dataOf<Datas['list']>(
 			await load(listPage, { db, path: `/suggestions?before=${first.items[1].id}` })
 		);
 		expect(older.items.map((s) => s.id)).toEqual(first.items.slice(2).map((s) => s.id));
@@ -447,11 +451,11 @@ describe('/suggestions', () => {
 describe('/suggestions/[n]', () => {
 	const at = (n: number) => ({ path: `/suggestions/${n}`, params: { n: String(n) } });
 	const may = async (n: number, user: ReturnType<typeof as> | null) =>
-		dataOf<Data<typeof onePage>>(await load(onePage, { db, ...at(n), user })).may;
+		dataOf<Datas['one']>(await load(onePage, { db, ...at(n), user })).may;
 
 	it('shows the change, the evidence, the votes and who may do what, by role', async () => {
 		const s = await onTsaas();
-		const data = dataOf<Data<typeof onePage>>(await load(onePage, { db, ...at(s.id) }));
+		const data = dataOf<Datas['one']>(await load(onePage, { db, ...at(s.id) }));
 		expect(data.view.diff.filter((d) => d.change !== 'same')).toEqual([
 			expect.objectContaining({ field: 'cyrillic', added: ['цаасан'], removed: [] })
 		]);
@@ -595,9 +599,7 @@ describe('/suggestions/[n]', () => {
 		expect(redirectTo(r)).toBe(
 			`/en/account?passkey=1&redirectTo=${encodeURIComponent(`/en/suggestions/${s.id}`)}`
 		);
-		const data = dataOf<Data<typeof onePage>>(
-			await load(onePage, { db, ...at(s.id), user: stale })
-		);
+		const data = dataOf<Datas['one']>(await load(onePage, { db, ...at(s.id), user: stale }));
 		expect(data.may.accept).toBe(true);
 		expect(data.passkeyFresh).toBe(false);
 		const { body } = show('en', OnePage, data, `/suggestions/${s.id}`, '/suggestions/[n]');
@@ -633,14 +635,10 @@ describe('/suggestions/[n]', () => {
 			`/en/suggestions/${s.id}?done=pending`
 		);
 		expect((await getEntry(db, IIM))?.word.cyrillic).toEqual(['ийм']);
-		const first = dataOf<Data<typeof onePage>>(
-			await load(onePage, { db, ...at(s.id), user: as(ED) })
-		);
+		const first = dataOf<Datas['one']>(await load(onePage, { db, ...at(s.id), user: as(ED) }));
 		expect(first).toMatchObject({ firstEditor: true, may: { agree: false } });
 		expect(failed(await decide('agree', ED)).errors).toEqual({ form: 'sameEditor' });
-		const second = dataOf<Data<typeof onePage>>(
-			await load(onePage, { db, ...at(s.id), user: as(EVE) })
-		);
+		const second = dataOf<Datas['one']>(await load(onePage, { db, ...at(s.id), user: as(EVE) }));
 		expect(second.may.agree).toBe(true);
 		expect(redirectTo(await decide('agree', EVE, { words: 'Agreed.' }))).toBe(
 			`/en/suggestions/${s.id}?done=accepted`
@@ -663,9 +661,7 @@ describe('/suggestions/[n]', () => {
 			doc: { ...entry.word, pos: 'noun' },
 			expectedVersion: entry.version
 		});
-		const data = dataOf<Data<typeof onePage>>(
-			await load(onePage, { db, ...at(s.id), user: as(ED) })
-		);
+		const data = dataOf<Datas['one']>(await load(onePage, { db, ...at(s.id), user: as(ED) }));
 		expect(data.view.stale).toBe(true);
 		expect(data.view.current?.map((d) => d.field)).toContain('pos');
 		const { body } = show('en', OnePage, data, `/suggestions/${s.id}`, '/suggestions/[n]');
@@ -725,17 +721,17 @@ describe('/review', () => {
 			evidence: 'x'
 		});
 		await accept(db, as(ED), s.id, { status: 'ruled' });
-		const ed = dataOf<Data<typeof reviewPage>>(
+		const ed = dataOf<Datas['review']>(
 			await load(reviewPage, { db, path: '/review?tab=pending', user: as(ED) })
 		);
 		expect(ed.counts).toEqual({ open: 1, proposed: 0, pending: 0, split: 1 });
 		expect(ed.items).toEqual([]);
-		const eve = dataOf<Data<typeof reviewPage>>(
+		const eve = dataOf<Datas['review']>(
 			await load(reviewPage, { db, path: '/review?tab=pending', user: as(EVE) })
 		);
 		expect(eve.counts.pending).toBe(1);
 		expect(eve.items.map((i) => i.id)).toEqual([s.id]);
-		const split = dataOf<Data<typeof reviewPage>>(
+		const split = dataOf<Datas['review']>(
 			await load(reviewPage, { db, path: '/review?tab=split', user: as(REV) })
 		);
 		expect(split.entries.map((e) => e.id)).toEqual([A]);
@@ -774,13 +770,9 @@ describe('/w/[id]/split', () => {
 		expect(
 			redirectTo(await load(splitPage, { db, ...at(A), user: as(ED, { passkeyFresh: false }) }))
 		).toMatch(/^\/en\/account\?passkey=1&redirectTo=/);
-		const data = dataOf<Data<typeof splitPage>>(
-			await load(splitPage, { db, ...at(A), user: as(ED) })
-		);
+		const data = dataOf<Datas['split']>(await load(splitPage, { db, ...at(A), user: as(ED) }));
 		expect(data).toMatchObject({ splittable: true, second: false, status: 'unreviewed' });
-		const one = dataOf<Data<typeof splitPage>>(
-			await load(splitPage, { db, ...at(TSAAS), user: as(ED) })
-		);
+		const one = dataOf<Datas['split']>(await load(splitPage, { db, ...at(TSAAS), user: as(ED) }));
 		expect(one.splittable).toBe(false);
 	});
 

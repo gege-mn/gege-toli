@@ -4,7 +4,7 @@ import { isKind, isPos } from '#lib/editorial/form.ts';
 import { splitParts, type SplitPick } from '#lib/editorial/split.ts';
 import { getEntry } from '#lib/server/entries.ts';
 import { EditorialError, proposalOf, splitEntry } from '#lib/server/editorial/index.ts';
-import { allowed } from '#lib/server/editorial/page-guard.ts';
+import { allowed } from '#lib/server/guard.ts';
 import { here, numberParam, numberQuery } from '#lib/server/editorial/params.ts';
 import { formNumber, formText, refused } from '#lib/server/editorial/post.ts';
 import { bindings } from '#lib/server/platform.ts';

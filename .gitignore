@@ -30,5 +30,13 @@ worker-configuration.d.ts
 .dev.vars*
 !.dev.vars.example
 
+<<<<<<< HEAD
+# The copy of wrangler.jsonc that adapter-cloudflare reads (vite.config.ts)
+/.wrangler.sveltekit.jsonc
+
+# pnpm run export:local
+/export-local
+=======
 # Paraglide's output, compiled from messages/ by the Vite plugin and `pnpm run messages`
 /src/lib/paraglide/
+>>>>>>> main

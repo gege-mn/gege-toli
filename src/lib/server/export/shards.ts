@@ -16,11 +16,15 @@ export function canonicalWord(word: Word): Word {
 	return out as unknown as Word;
 }
 
-const byBichigThenId = (a: Word, b: Word) =>
+/** File order: by bichig (UTF-16 code units), then by id. */
+export const compareWords = (a: Pick<Word, 'bichig' | 'id'>, b: Pick<Word, 'bichig' | 'id'>) =>
 	a.bichig < b.bichig ? -1 : a.bichig > b.bichig ? 1 : a.id - b.id;
 
-/** Words in file order: by bichig (UTF-16 code units), then by id. */
-export const sortWords = (words: Iterable<Word>) => [...words].sort(byBichigThenId);
+/** Words in file order. */
+export const sortWords = (words: Iterable<Word>) => [...words].sort(compareWords);
+
+/** One line of a word file. */
+export const wordLine = (word: Word) => formatWord(canonicalWord(word)) + '\n';
 
 /** Words → `<letter>.jsonl` → contents, exactly as `data/words` keeps them. */
 export function renderShards(words: Iterable<Word>): Map<string, string> {
@@ -29,7 +33,7 @@ export function renderShards(words: Iterable<Word>): Map<string, string> {
 		const name = shardOf(word.bichig);
 		const list = lines.get(name) ?? [];
 		if (list.length === 0) lines.set(name, list);
-		list.push(formatWord(canonicalWord(word)) + '\n');
+		list.push(wordLine(word));
 	}
 	return new Map(
 		[...lines].sort(([a], [b]) => (a < b ? -1 : 1)).map(([name, list]) => [name, list.join('')])
@@ -37,7 +41,4 @@ export function renderShards(words: Iterable<Word>): Map<string, string> {
 }
 
 /** All words as one JSONL text, for the monthly snapshot. */
-export const renderWordsJsonl = (words: Iterable<Word>) =>
-	sortWords(words)
-		.map((w) => formatWord(canonicalWord(w)) + '\n')
-		.join('');
+export const renderWordsJsonl = (words: Iterable<Word>) => sortWords(words).map(wordLine).join('');

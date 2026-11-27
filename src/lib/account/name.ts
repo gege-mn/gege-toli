@@ -1,0 +1,66 @@
+// The name form's words and checks as the page shows them: which message goes
+// next to which field, and the name as it will be shown.
+
+import { DEFAULT_LABELS, MN_LABELS, type ScriptInputLabels } from '#lib/bichig/labels.ts';
+import { fullName, NAME_PARTS, type Name, type Script } from '#lib/contributors.ts';
+import { m } from '#lib/paraglide/messages.js';
+import type { NameError, NameField, NameValues } from '#lib/server/auth/names.ts';
+import { getLocale, type Locale } from '#lib/shell/locale.ts';
+import type { Message } from '#lib/ui/words.ts';
+
+export type { NameError, NameField, NameValues };
+
+export const PART_LABEL = {
+	given: m.account_partGiven,
+	middle: m.account_partMiddle,
+	father: m.account_partFather,
+	family: m.account_partFamily
+} as const satisfies Record<(typeof NAME_PARTS)[number], Message>;
+
+export const SCRIPT_LABEL = {
+	bichig: m.account_inBichig,
+	cyrillic: m.account_inCyrillic,
+	latin: m.account_inLatin
+} as const satisfies Record<Script, Message>;
+
+const WRONG_SCRIPT: Record<Script, Message> = {
+	bichig: m.account_errorBichig,
+	cyrillic: m.account_errorCyrillic,
+	latin: m.account_errorLatin
+};
+
+/** What is wrong with one field, if anything; a missing father's or family name shows at the father's. */
+export function fieldError(errors: readonly NameError[], field: NameField): Message | undefined {
+	const [script, part] = field.split('.') as [Script, string];
+	for (const e of errors) {
+		if ('field' in e && e.field === field) {
+			if (e.code === 'missing') return m.account_errorMissing;
+			if (e.code === 'too-long') return m.account_errorTooLong;
+			return WRONG_SCRIPT[script];
+		}
+		if (e.code === 'father-or-family' && e.script === script && part === 'father') {
+			return m.account_errorFatherOrFamily;
+		}
+	}
+	return undefined;
+}
+
+/** What is wrong with the name as a whole, rather than with one field. */
+export function nameError(errors: readonly NameError[]): Message | undefined {
+	if (errors.some((e) => e.code === 'parts-differ')) return m.account_errorPartsDiffer;
+	if (errors.some((e) => e.code === 'invalid')) return m.account_errorInvalid;
+	return undefined;
+}
+
+/** The name in one script as it would be written out, or '' when nothing is typed in it. */
+export function fullIn(values: NameValues, script: Script): string {
+	const name = Object.fromEntries(
+		NAME_PARTS.map((p) => [p, values[`${script}.${p}`].trim()]).filter(([, v]) => v !== '')
+	) as unknown as Name;
+	return fullName(name);
+}
+
+/** The bichig field's own words, in the page's language; on the bichig site it lies flat, so Cyrillic. */
+export function scriptInputLabels(label: string, locale: Locale = getLocale()): ScriptInputLabels {
+	return { ...(locale === 'en' ? DEFAULT_LABELS : MN_LABELS), label };
+}

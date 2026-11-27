@@ -7,7 +7,7 @@ import {
 	openSuggestion,
 	proposalOf
 } from '#lib/server/editorial/index.ts';
-import { allowed } from '#lib/server/editorial/page-guard.ts';
+import { allowed } from '#lib/server/guard.ts';
 import { here, numberParam } from '#lib/server/editorial/params.ts';
 import { overLimit, proposalOfPost, readWordPost, refused } from '#lib/server/editorial/post.ts';
 import { bindings } from '#lib/server/platform.ts';

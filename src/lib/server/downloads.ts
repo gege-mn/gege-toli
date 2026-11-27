@@ -1,9 +1,9 @@
 import { parseManifest, type Manifest } from './export/manifest.ts';
 import type { Head } from './export/head.ts';
 
-/** Where the monthly job keeps its list, and the nightly export its head, in R2. */
-export const MANIFEST_KEY = 'snapshots/manifest.json';
-export const HEAD_KEY = 'export/head.json';
+import { HEAD_KEY, MANIFEST_KEY } from './export/keys.ts';
+
+export { HEAD_KEY, MANIFEST_KEY };
 
 type Files = Pick<R2Bucket, 'get'>;
 

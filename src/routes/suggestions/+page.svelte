@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { m } from '#lib/paraglide/messages.js';
 	import PageHead from '#lib/editorial/PageHead.svelte';
+	import { listPath } from '#lib/editorial/paths.ts';
 	import SuggestionItem from '#lib/editorial/SuggestionItem.svelte';
 	import { seoText, STATE_LABEL } from '#lib/editorial/words.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
@@ -24,15 +25,7 @@
 	};
 
 	/** The list's address, as bichig has it, with what is not the default left out. */
-	function path(q: Query): string {
-		const params = new URLSearchParams();
-		if (q.tab && q.tab !== 'open') params.set('tab', q.tab);
-		if (q.entry) params.set('entry', String(q.entry));
-		if (q.person) params.set('person', String(q.person));
-		if (q.before) params.set('before', String(q.before));
-		const query = params.toString();
-		return '/suggestions' + (query ? `?${query}` : '');
-	}
+	const path = (q: Query) => listPath('/suggestions', q);
 
 	const filter = $derived({ entry: data.wordId, person: data.actor });
 	const tabs = $derived(
