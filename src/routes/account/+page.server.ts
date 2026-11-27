@@ -11,7 +11,7 @@ import {
 	setName,
 	signOutEverywhere
 } from '#lib/server/auth/service.ts';
-import { nextOf, ready } from '#lib/server/guard.ts';
+import { nextOf, ready, signedIn } from '#lib/server/guard.ts';
 import { bindings } from '#lib/server/platform.ts';
 import { atLeast } from '#lib/session.ts';
 import { localeOfPath, localizeAt } from '#lib/shell/locale.ts';
@@ -99,8 +99,9 @@ export const actions: Actions = {
 		redirect(303, localizeAt(event.url, '/'));
 	},
 
+	// Someone who signed in but would not accept the terms may still take their address away.
 	delete: async (event) => {
-		const user = ready(event);
+		const user = signedIn(event);
 		const env = bindings(event);
 		if ((await event.request.formData()).get('sure') !== 'yes') {
 			return fail(400, { form: 'delete', code: 'unsure' });

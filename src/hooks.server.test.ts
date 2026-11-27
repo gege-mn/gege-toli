@@ -35,13 +35,13 @@ function event(
 	} as unknown as RequestEvent;
 }
 
-async function answer(path: string, options?: Parameters<typeof event>[1]) {
+async function answer(path: string, options?: Parameters<typeof event>[1], page = PAGE) {
 	const e = event(path, options);
 	let html = '';
 	const response = await handle({
 		event: e,
 		resolve: async (_event, opts) => {
-			html = (await opts?.transformPageChunk?.({ html: PAGE, done: true })) ?? PAGE;
+			html = (await opts?.transformPageChunk?.({ html: page, done: true })) ?? page;
 			return new Response(html, { headers: { 'content-type': 'text/html' } });
 		}
 	});
@@ -59,6 +59,12 @@ describe('the head of every page', () => {
 		expect((await answer('/en')).html).toBe(
 			'<html lang="en" dir="ltr" data-mode="horizontal"></html>'
 		);
+	});
+
+	it('holds no invisible character as itself, in a comment or a query a person typed', async () => {
+		const zwj = String.fromCodePoint(0x200d);
+		const { html } = await answer('/en/search', undefined, `<p>a${zwj}</p><input value="${zwj}">`);
+		expect(html).toBe('<p>a&#x200D;</p><input value="&#x200D;">');
 	});
 
 	it('says its language in a header too', async () => {

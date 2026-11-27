@@ -87,10 +87,14 @@ export const LIMITS = {
 	misspellings: 32
 } as const;
 
+// Format characters (ZWJ, ZWSP, a byte-order mark, bidi marks, MVS) and the free variation
+// selectors draw nothing: text of only these is as empty as text of only spaces.
+const UNSEEN = /[\p{Cf}\p{White_Space}\u180B-\u180F]/gu;
+
 /** Trimmed text within `max` characters, or null when empty; too long is refused. */
 export function text(value: string | null | undefined, max: number, what: string): string | null {
 	const t = (value ?? '').trim();
-	if (t === '') return null;
+	if (t.replace(UNSEEN, '') === '') return null;
 	if ([...t].length > max)
 		throw new EditorialError('too-large', [`${what} is over ${max} characters`]);
 	return t;

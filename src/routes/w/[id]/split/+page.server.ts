@@ -57,7 +57,7 @@ export const actions: Actions = {
 		const pick = pickOf(data, formText(data, 'kind') || base.kind);
 		return { pick, parts: splitParts(base, pick), reason: formText(data, 'reason') };
 	},
-	default: async (event) => {
+	split: async (event) => {
 		const user = allowed(event, 'split-entry');
 		const { id, entry, base } = await entryOf(event);
 		const data = await event.request.formData();

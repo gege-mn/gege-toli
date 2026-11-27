@@ -325,7 +325,7 @@ describe('/new', () => {
 	});
 
 	it('takes a new word, and gives back the entries it may be when it refuses', async () => {
-		const posted = await act(newPage, 'default', {
+		const posted = await act(newPage, 'send', {
 			db,
 			path: '/mn/new',
 			locale: 'mn-MN',
@@ -333,7 +333,7 @@ describe('/new', () => {
 			form: { roman: 'sinekü', cyrillic: ['шинэхэн'], kind: 'stem', evidence: 'Heard and read.' }
 		});
 		expect(redirectTo(posted)).toMatch(/^\/mn\/suggestions\/\d+\?done=sent$/);
-		const r = await act(newPage, 'default', {
+		const r = await act(newPage, 'send', {
 			db,
 			path: '/new',
 			user: as(CARL),
@@ -364,6 +364,7 @@ describe('/new', () => {
 			const { body } = show(locale, NewPage, data, '/new', '/new', form);
 			expect(body).toContain(`/w/${TSAAS}`);
 			expect(body).toContain('formaction="?/check"');
+			expect(body).toContain('action="?/send"');
 		}
 		expect(show('en', NewPage, data, '/new', '/new').body).toContain('the converter’s guess');
 		expect(show('mn-Mong', NewPage, data, '/new', '/new', form).body).toContain('цаас');
@@ -780,7 +781,7 @@ describe('/w/[id]/split', () => {
 		);
 		expect(preview.parts.keep.cyrillic).toEqual(['а']);
 		expect(preview.parts.into.cyrillic).toEqual(['аа']);
-		const r = await act(splitPage, 'default', {
+		const r = await act(splitPage, 'split', {
 			db,
 			...at(A),
 			user: as(ED),
@@ -803,7 +804,7 @@ describe('/w/[id]/split', () => {
 
 	it('wants something to move, something to stay, a reason and a confirmation', async () => {
 		const post = (form: Record<string, string | string[]>) =>
-			act(splitPage, 'default', { db, ...at(A), user: as(ED), form: { kind: 'stem', ...form } });
+			act(splitPage, 'split', { db, ...at(A), user: as(ED), form: { kind: 'stem', ...form } });
 		expect(failed(await post({})).errors).toEqual({
 			parts: 'emptyPart',
 			words: 'required',
@@ -817,7 +818,7 @@ describe('/w/[id]/split', () => {
 	});
 
 	it('waits for a second editor on a ruled entry', async () => {
-		const r = await act(splitPage, 'default', {
+		const r = await act(splitPage, 'split', {
 			db,
 			...at(ABDAG),
 			user: as(ED),
@@ -849,6 +850,7 @@ describe('/w/[id]/split', () => {
 			});
 			expect(body).toContain('авдаггүй');
 			expect(body).toContain('name="move"');
+			expect(body).toContain('action="?/split"');
 		}
 		expect(show('en', SplitPage, data, `/w/${ABDAG}/split`, '/w/[id]/split').body).toContain(
 			'waits for a second editor'

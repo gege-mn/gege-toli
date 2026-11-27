@@ -6,7 +6,7 @@ import { loadUser } from '#lib/server/auth/hook.ts';
 import { isDevelopment, isLocalHost, isSiteHost } from '#lib/server/auth/origin.ts';
 import { securityHeaders, withHeaders } from '#lib/server/headers.ts';
 import { bindings } from '#lib/server/platform.ts';
-import { escapeScripts } from '#lib/ui/html.ts';
+import { escapePage } from '#lib/ui/html.ts';
 import {
 	baseLocale,
 	isUnlocalized,
@@ -36,7 +36,7 @@ const answer: Handle = async ({ event, resolve }) => {
 			// The first paint is already in the language's mode: `app.html` has
 			// these as placeholders.
 			transformPageChunk: ({ html }) =>
-				escapeScripts(html)
+				escapePage(html)
 					.replace('%toli.lang%', locale)
 					.replace('%toli.dir%', getTextDirection(locale))
 					.replace('%toli.mode%', isVertical(locale) ? 'vertical' : 'horizontal')

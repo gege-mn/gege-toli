@@ -118,6 +118,17 @@ describe.each(locales)('the account pages in %s', (locale) => {
 		expect(body).toMatch(/href="[^"]*\/terms"/);
 	});
 
+	it('let someone who will not accept the terms delete the sign-in', () => {
+		const { body } = renderIn(
+			locale,
+			SetupPage,
+			page({ number: 12, values: nameValues(null), display: 'named', redirectTo: null }),
+			{ path: '/account/setup', routeId: '/account/setup' }
+		);
+		expect(body).toMatch(/action="[^"]*\/account\?\/delete"/);
+		expect(body).toContain('name="sure"');
+	});
+
 	it('put each problem at its field', () => {
 		const values = { ...nameValues(null), 'cyrillic.given': 'Bayar' };
 		const { body } = renderIn(

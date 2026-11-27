@@ -126,7 +126,7 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 | `/terms`, `/privacy`      | everyone  | terms of contribution; privacy                                                        |
 | `/signin`, `/signin/sent` | everyone  | ask for a sign-in link                                                                |
 | `/auth/verify?token=`     | everyone  | the link's target: opens a session                                                    |
-| `/account/setup`          | signed in | first visit: name (bichig required), terms                                            |
+| `/account/setup`          | signed in | first visit: name (bichig required), terms; or delete the sign-in instead             |
 | `/account`                | signed in | name, how it is shown, passkeys, sign out, delete                                     |
 | `/account?passkey=1`      | signed in | the passkey check editor actions send to, then back to `redirectTo`                   |
 | `/signout`                | signed in | POST only: ends the session (a GET only goes home)                                    |
@@ -632,7 +632,9 @@ account pages call), `hook.ts` (`loadUser`, for `hooks.server.ts`),
   the change stands). Someone who has lost every passkey is helped by an
   editor (see above).
 - Deleting an account removes the address, sessions, passkeys and pending
-  links; the number, name and contributions stay, shown by number. Someone
+  links; the number, name and contributions stay, shown by number. Anyone
+  signed in may, set up or not: someone who will not accept the terms deletes
+  the sign-in from the setup page. Someone
   with passkeys confirms one in the last 5 minutes first; the owner cannot. The same address signing
   in later is a new contributor.
 - Rate limits are fixed windows in `limits` (`limits.ts` has the numbers):
@@ -1018,7 +1020,9 @@ part some of them and none to both, and gives both parts one status.
   checking the name against an official document (`setVerified`; it is not an
   event). The owner promotes without it.
 - A request that waits is a `role_requests` row, one open per person. The
-  second agrees by taking the same action or through `agreeRequest`; the
+  second agrees by taking the same action or through `agreeRequest`, and so
+  does the owner, whose doing so carries the request out (`first` is still
+  the editor who asked) rather than acting alone over it; the
   editor who asked can withdraw it and another editor can decline it
   (`cancelRequest`), but never the person it is about. It is void once the
   person's role has changed, and cannot be agreed to once the editor who asked
@@ -1160,7 +1164,7 @@ they test; `*.full.spec.ts` run over all of `data/` (`test:seed`,
 
 | path                                     | what                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/hooks.server.ts`                    | the host check, the user from the session, `lang`, `dir` and `data-mode` on `<html>`, the language redirect, security headers                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `src/hooks.server.ts`                    | the host check, the user from the session, `lang`, `dir` and `data-mode` on `<html>`, invisibles as escapes (`escapePage`), the language redirect, security headers                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `src/hooks.ts`                           | `reroute`: a language prefix off the path; the files that are the same in every language have no address under one                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | `src/app.html`, `app.d.ts`               | the page skeleton; `Locals` and `Platform`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `src/lib/words.ts`, `contributors.ts`    | the public formats (an entry, a contributor), their canonical form and their checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |

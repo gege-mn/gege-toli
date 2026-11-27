@@ -98,6 +98,17 @@
 	<Button type="submit" variant="primary" icon="done" label={m.account_setupSave} busy={saving} />
 </form>
 
+<form
+	method="POST"
+	action={`${localize('/account')}?/delete`}
+	class={['leave', vertical ? 'v' : 'h']}
+>
+	<h2><Text of={m.account_delete} /></h2>
+	<p class="dim"><Text of={m.account_deleteGoes} /></p>
+	<Checkbox label={m.account_deleteSure} name="sure" value="yes" required />
+	<Button type="submit" variant="danger" label={m.account_delete} />
+</form>
+
 <style>
 	.setup {
 		display: flex;
@@ -107,6 +118,31 @@
 	h2,
 	p {
 		margin: 0;
+	}
+
+	/* Turning the terms down: the sign-in, and the address with it, can go. */
+	.leave {
+		display: flex;
+		gap: 0.875rem;
+	}
+
+	.leave h2 {
+		font-size: 1.125rem;
+		font-weight: 600;
+	}
+
+	.dim {
+		color: var(--color-dim);
+	}
+
+	.h.leave {
+		gap: 0.875rem;
+		padding-top: 0;
+		margin-top: 3rem;
+	}
+
+	.h.leave > :global(.button) {
+		align-self: flex-start;
 	}
 
 	.terms {

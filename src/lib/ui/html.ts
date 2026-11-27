@@ -24,8 +24,8 @@ export const scriptHtml = (text: string) =>
 
 /**
  * A page with the invisible characters inside its scripts (the page's data, its JSON-LD) as
- * `\\uXXXX` escapes, which JavaScript and JSON read back as the characters. Outside a script
- * they are references already (`scriptHtml`).
+ * `\\uXXXX` escapes, which JavaScript and JSON read back as the characters; `escapePage` does
+ * the rest of the page.
  */
 export const escapeScripts = (html: string) =>
 	html.replace(
@@ -33,6 +33,18 @@ export const escapeScripts = (html: string) =>
 		(_, open: string, body: string, close: string) =>
 			open + body.replace(INVISIBLE, (ch) => `\\u${hex(ch)}`) + close
 	);
+
+/**
+ * A whole page as it is sent: inside scripts as `escapeScripts` writes them, and everywhere else
+ * (text a person typed, such as a comment or a query, an attribute, the title) as character
+ * references, which HTML reads back as the characters in text and attributes alike. Styles are
+ * left as they are: CSS does not read references.
+ */
+export const escapePage = (html: string) =>
+	escapeScripts(html)
+		.split(/(<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>)/)
+		.map((part, i) => (i % 2 === 1 ? part : part.replace(INVISIBLE, (ch) => `&#x${hex(ch)};`)))
+		.join('');
 
 /** One piece of text, or an invisible character named by its code. */
 export type Piece = { text: string } | { code: string };

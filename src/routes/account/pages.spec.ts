@@ -460,6 +460,21 @@ describe('/account', () => {
 		expect(await first(db, 'SELECT COUNT(*) AS n FROM sessions')).toEqual({ n: 0 });
 	});
 
+	it('deletes the account of someone who never finished setting it up', async () => {
+		// They signed in, then turned the terms down: their address is still theirs to take away.
+		const person = await signedInAs(db, 'declined@example.com');
+		const r = await act(accountPage, 'delete', {
+			path: '/en/account',
+			user: await person.user(),
+			form: { sure: 'yes' },
+			cookies: person.cookies
+		});
+		expect(r).toEqual({ kind: 'redirect', status: 303, location: '/en/signin?deleted' });
+		expect(await first(db, 'SELECT email FROM users WHERE id = ?', person.id)).toEqual({
+			email: null
+		});
+	});
+
 	it('never deletes the owner', async () => {
 		const person = await ready('owner@example.com', 'owner');
 		const r = await act(accountPage, 'delete', {

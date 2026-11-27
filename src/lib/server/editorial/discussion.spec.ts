@@ -67,6 +67,11 @@ describe('comments', () => {
 		expect((await fails(addComment(db, as(CARL), id, '   '))).problems).toEqual([
 			'comment is required'
 		]);
+		// Only invisible characters (ZWJ, ZWSP, a byte-order mark, MVS, FVS1) is nothing to read.
+		const unseen = String.fromCodePoint(0x200d, 0x200b, 0xfeff, 0x180e, 0x180b, 0x20);
+		expect((await fails(addComment(db, as(CARL), id, unseen))).problems).toEqual([
+			'comment is required'
+		]);
 		expect((await fails(addComment(db, as(CARL), id, 'ж'.repeat(2001)))).problems).toEqual([
 			'comment is over 2000 characters'
 		]);
