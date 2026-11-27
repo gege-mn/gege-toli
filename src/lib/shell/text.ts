@@ -74,7 +74,48 @@ const ROMAN = {
 	statusRuled: 'batulaγdaγsan', // Батлагдсан
 	statusProposed: 'sanal bolγaγsan', // Санал болгосон
 	statusUnreviewed: 'qinaγsan ügei', // Хянаагүй
-	statusRejected: 'tataγalǰaγsan' // Татгалзсан
+	statusRejected: 'tataγalǰaγsan', // Татгалзсан
+
+	// Search, on the home page and its own
+	search_title: 'üge qaiqu', // Үг хайх
+	search_label: 'qaiqu üge', // Хайх үг
+	search_prompt: 'qaiqu üge-ben bičin-e üü.', // Хайх үгээ бичнэ үү.
+	search_scripts: 'khirill, latin, mongγul bičig-iyer qaiǰu bolun-a.', // Кирилл, латин, монгол бичгээр хайж болно.
+	search_bichigKeyboard: 'mongγul bičig-iyer bičikü', // Монгол бичгээр бичих
+	search_bichigDialog: 'mongγul bičig-iyer qaiqu', // Монгол бичгээр хайх
+	search_suggestions: 'sanal bolγaqu üge', // Санал болгох үг
+	search_suggestCount: 'sanal bolγaqu üge {count}', // Санал болгох үг: {count}
+	search_suggestNone: 'toqiraqu üge alaγ-a', // Тохирох үг алга
+	search_examples: 'ǰišiy-e ni', // Жишээ нь
+	search_counts: 'toli-du', // Толинд
+	search_countTotal: 'neite üge', // Нийт үг
+	search_recent: 'segül-ün öγerečilelte', // Сүүлийн өөрчлөлт
+	search_recentEmpty: 'odu-bar öγerečilelte alaγ-a.', // Одоогоор өөрчлөлт алга.
+	search_recentAll: 'bügüde öγerečilelte', // Бүх өөрчлөлт
+	search_changeCreate: 'nemegsen', // Нэмсэн
+	search_changeEdit: 'ǰasaγsan', // Зассан
+	search_changeSplit: 'salγaγsan', // Салгасан
+	search_paths: 'busu', // Бусад
+	search_pathSuggestions: 'sin-e üge, ǰasabur sanal bolγaqu', // Шинэ үг, засвар санал болгох
+	search_pathDownload: 'toli-yi bütün-iyer ni tataqu', // Толийг бүтнээр нь татах
+	search_pathAbout: 'toli-yin tuqai', // Толийн тухай
+	search_didYouMean: 'egün-i qaiγsan uu?', // Үүнийг хайсан уу?
+	search_misspelling: 'buruγu bičilge', // Буруу бичлэг
+	search_groupHeadword: 'toluγai üge', // Толгой үг
+	search_groupSpelling: 'öger-e bičilge', // Өөр бичлэг
+	search_groupBichig: 'mongγul bičig-iyer', // Монгол бичгээр
+	search_groupRoman: 'γalig-iyar', // Галигаар
+	search_groupLoose: 'töstei üge', // Төстэй үг
+	search_groupSubstring: 'öger-e üge-yin dotur-a', // Өөр үгийн дотор
+	search_groupRejected: 'tataγalǰaγsan üge', // Татгалзсан үг
+	search_replacedBy: 'orulaqu üge', // Орлох үг
+	search_noneTitle: 'oldaγsan ügei', // Олдсонгүй
+	search_noneHint: 'öger-e bičig-iyer qaiǰu üǰegerei.', // Өөр бичгээр хайж үзээрэй.
+	search_noneNew: 'sin-e üge sanal bolγaqu', // Шинэ үг санал болгох
+	spelling_which: 'ali üge we?', // Аль үг вэ?
+	spelling_whichHint: 'ene bičilge-tei qedün qedün üge bain-a.', // Энэ бичлэгтэй хэд хэдэн үг байна.
+	spelling_noneTitle: 'eimü bičilge-tei üge alaγ-a', // Ийм бичлэгтэй үг алга
+	spelling_noneHint: 'qaiγad üǰegerei, esebel sin-e üge sanal bolγaγarai.' // Хайгаад үзээрэй, эсвэл шинэ үг санал болгоорой.
 } as const;
 
 export type TextKey = keyof typeof ROMAN;

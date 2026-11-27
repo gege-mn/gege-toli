@@ -1,0 +1,22 @@
+import { describe, expect, it } from 'vitest';
+import { formatDate, formatNumber, mongolianDigits } from './format';
+
+describe('numbers and dates', () => {
+	it('are in Mongolian digits on the bichig site, grouped by a no-break space', () => {
+		expect(formatNumber(53643, 'mn-Mong')).toBe('᠕᠓ ᠖᠔᠓');
+		expect(formatNumber(7, 'mn-Mong')).toBe('᠗');
+		expect(formatDate('2026-11-28T10:00:00.000Z', 'mn-Mong')).toBe(mongolianDigits('2026.11.28'));
+	});
+
+	it('follow the language elsewhere', () => {
+		expect(formatNumber(53643, 'en')).toBe('53,643');
+		expect(formatNumber(53643, 'mn-MN')).toMatch(/^53.643$/);
+		expect(formatDate('2026-11-28T23:30:00.000Z', 'en')).toBe('Nov 28, 2026');
+		expect(formatDate('2026-11-28T00:10:00.000Z', 'mn-MN')).toContain('2026');
+		expect(formatDate('2026-11-28T00:10:00.000Z', 'mn-MN')).toContain('28');
+	});
+
+	it('leave what is not a date as it is', () => {
+		expect(formatDate('soon', 'en')).toBe('soon');
+	});
+});
