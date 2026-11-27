@@ -31,7 +31,10 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
+		"@gege-mn/gege-converter": "^0.8.1",
+		"@gege-mn/gege-linter": "^0.13.0",
 		"@gege-mn/mongol-bichig": "^0.4.0",
+		"@gege-mn/typepad": "^0.3.8",
 		"@sveltejs/adapter-cloudflare": "^8.0.2",
 		"@sveltejs/kit": "^3.2.0",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",

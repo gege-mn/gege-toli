@@ -347,6 +347,7 @@ the rest.
 | `src/lib/search/`                     | folding (shared with the browser) and `server.ts` queries     |
 | `src/lib/shell/`                      | locales, the two shells, the top bar, language menu and offer |
 | `src/lib/ui/`                         | components                                                    |
+| `src/lib/bichig/`                     | romanization, code points, checks, drafts for `ScriptInput`   |
 | `src/lib/content/`                    | long texts: about, policy, terms, privacy, per language       |
 | `src/routes/`                         | pages, thin: they load through `src/lib/server` and render    |
 | `worker/`                             | the Worker entry: SvelteKit's fetch plus `scheduled`          |
