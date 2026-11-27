@@ -10,12 +10,10 @@
 	type Props = {
 		text: string;
 		label: Label;
-		/** What it says once the text is copied. */
-		copied?: Label;
 		size?: 'md' | 'sm';
 	};
 
-	let { text, label, copied = m.word_copied, size = 'sm' }: Props = $props();
+	let { text, label, size = 'sm' }: Props = $props();
 
 	let ready = $state(false);
 	let done = $state(false);
@@ -40,11 +38,11 @@
 
 {#if ready}
 	<Button
-		label={done ? copied : label}
+		label={done ? m.word_copied : label}
 		icon={done ? 'done' : 'copy'}
 		variant="quiet"
 		{size}
 		onclick={copy}
 	/>
-	<span class="vh" role="status">{done ? spoken(copied) : ''}</span>
+	<span class="vh" role="status">{done ? spoken(m.word_copied) : ''}</span>
 {/if}

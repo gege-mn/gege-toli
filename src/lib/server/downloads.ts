@@ -3,8 +3,6 @@ import type { Head } from './export/head.ts';
 
 import { HEAD_KEY, MANIFEST_KEY } from './export/keys.ts';
 
-export { HEAD_KEY, MANIFEST_KEY };
-
 type Files = Pick<R2Bucket, 'get'>;
 
 async function readText(files: Files | undefined, key: string): Promise<string | null> {
@@ -37,10 +35,10 @@ export async function readHead(files: Files | undefined): Promise<Head | null> {
 	}
 }
 
-export const FORMATS = ['jsonl', 'csv', 'sqlite'] as const;
+const FORMATS = ['jsonl', 'csv', 'sqlite'] as const;
 export type Format = (typeof FORMATS)[number];
 
-export const FORMAT_NAMES: Readonly<Record<Format, string>> = {
+const FORMAT_NAMES: Readonly<Record<Format, string>> = {
 	jsonl: 'JSONL',
 	csv: 'CSV',
 	sqlite: 'SQLite'
@@ -71,7 +69,7 @@ const formatOf = (name: string): Format | null =>
 	FORMATS.find((f) => name.endsWith(`.${f}.gz`)) ?? null;
 
 /** `/dl/<path>` serves `snapshots/<path>` from R2. */
-export const snapshotHref = (month: string, name: string) =>
+const snapshotHref = (month: string, name: string) =>
 	`/dl/${encodeURIComponent(month)}/${encodeURIComponent(name)}`;
 
 export function snapshotViews(manifest: Manifest | null): SnapshotView[] {

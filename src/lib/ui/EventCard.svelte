@@ -27,21 +27,12 @@
 		entries: Readonly<Record<number, EntryLink>>;
 		/** `full` shows every change; `summary` names the entry and the fields. */
 		detail?: 'full' | 'summary';
-		as?: 'li' | 'div';
 		/** The level of its heading: 2 under a page's h1, 3 inside a section. */
 		level?: 2 | 3;
 		class?: string;
 	};
 
-	let {
-		event,
-		people,
-		entries,
-		detail = 'full',
-		as = 'li',
-		level = 2,
-		class: className
-	}: Props = $props();
+	let { event, people, entries, detail = 'full', level = 2, class: className }: Props = $props();
 
 	const vertical = isVertical();
 	const who = (id: number) => people[id] ?? { id, name: null };
@@ -60,7 +51,7 @@
 	);
 </script>
 
-<Card {as} pad="md" class={['event', vertical ? 'v' : 'h', className].filter(Boolean).join(' ')}>
+<Card as="li" pad="md" class={['event', vertical ? 'v' : 'h', className].filter(Boolean).join(' ')}>
 	<header class="head">
 		<span class={['icon', event.type.split('.')[0]]}>
 			<Icon name={EVENT_ICON[event.type]} size={18} />

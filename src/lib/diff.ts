@@ -25,7 +25,7 @@ export type FieldChange =
 export type Field = FieldChange['field'];
 
 /** The order changes are listed in: the entry's own field order. */
-export const DIFF_FIELDS: readonly Field[] = [
+const DIFF_FIELDS: readonly Field[] = [
 	'bichig',
 	'roman',
 	'lang',

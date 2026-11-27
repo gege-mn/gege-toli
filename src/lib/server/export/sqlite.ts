@@ -6,7 +6,7 @@ import type { LogEvent } from '../../events/event.ts';
 import type { Word } from '../../words.ts';
 import { sortWords } from './shards.ts';
 
-export const SCHEMA = `
+const SCHEMA = `
 CREATE TABLE meta (
   key   TEXT PRIMARY KEY,
   value TEXT NOT NULL

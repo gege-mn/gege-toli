@@ -1,6 +1,6 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 
-export const LANGS = ['mn'] as const;
+const LANGS = ['mn'] as const;
 export const KINDS = ['stem', 'form'] as const;
 export const STATUSES = ['ruled', 'proposed', 'unreviewed', 'rejected'] as const;
 export const BASES = ['reviewed', 'rule'] as const;

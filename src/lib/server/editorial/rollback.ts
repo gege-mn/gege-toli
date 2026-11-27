@@ -27,8 +27,8 @@ import {
 import { LIVE, updateSuggestion, type State } from './suggestions.ts';
 
 /** A rollback is one batch: at most this many entries restored and suggestions rejected. */
-export const ROLLBACK_MAX_ENTRIES = 100;
-export const ROLLBACK_MAX_SUGGESTIONS = 300;
+const ROLLBACK_MAX_ENTRIES = 100;
+const ROLLBACK_MAX_SUGGESTIONS = 300;
 
 export interface RollbackInput {
 	/** Whose changes. */

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 /** R2 takes the parts of a multipart upload at one size, 5 MiB or more, but for the last. */
-export const PART_BYTES = 8 * 1024 * 1024;
+const PART_BYTES = 8 * 1024 * 1024;
 const MIN_PART_BYTES = 5 * 1024 * 1024;
 
 const encoder = new TextEncoder();

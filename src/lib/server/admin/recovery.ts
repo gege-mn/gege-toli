@@ -75,7 +75,7 @@ export async function setVerified(
 }
 
 /** The owner is contributor 1, and the site cannot recover the owner. */
-export const OWNER_ID = 1;
+const OWNER_ID = 1;
 
 /**
  * What `pnpm run owner:recover` runs: the owner's passkeys, sessions and

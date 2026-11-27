@@ -11,8 +11,8 @@ import { eventsTo, exportHead, Moved, readUsers, wordsAsOf, type ExportHead } fr
 import { wordLine } from './shards.ts';
 import { fileSum, type FileSum } from './sums.ts';
 
-export const JSONL = 'application/jsonl; charset=utf-8';
-export const JSON_TYPE = 'application/json; charset=utf-8';
+const JSONL = 'application/jsonl; charset=utf-8';
+const JSON_TYPE = 'application/json; charset=utf-8';
 
 export interface ExportEnv {
 	DB: D1Database;

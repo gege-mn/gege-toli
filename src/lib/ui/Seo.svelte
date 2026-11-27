@@ -26,10 +26,6 @@
 		/** False keeps the page out of search results: searches, errors, private pages. */
 		index?: boolean;
 		bare?: boolean;
-		/** A picture for shared links, 1200 x 630 PNG, from the root of the site; the site's card by default. */
-		image?: string;
-		/** What the picture shows, read out where it cannot be seen. */
-		imageAlt?: string;
 		type?: 'website' | 'article' | 'profile';
 		/** Structured data (schema.org), written into the page as JSON-LD. */
 		data?: Record<string, unknown>;
@@ -41,8 +37,6 @@
 		path,
 		index = true,
 		bare = false,
-		image = CARD,
-		imageAlt,
 		type = 'website',
 		data
 	}: Props = $props();
@@ -51,7 +45,7 @@
 	// The card's words are Cyrillic; its description is the bichig site's in Cyrillic too.
 	const said = isBichig(locale) ? SPOKEN : locale;
 	const alt = $derived(
-		imageAlt ?? `${m.siteName({}, { locale: said })}: ${m.siteDescription({}, { locale: said })}`
+		`${m.siteName({}, { locale: said })}: ${m.siteDescription({}, { locale: said })}`
 	);
 	const site = m.seoSite();
 	const full = $derived(bare ? title : `${title} · ${site}`);
@@ -83,7 +77,7 @@
 	{#each locales.filter((other) => other !== locale && OG_LOCALE[other] !== OG_LOCALE[locale]) as other (other)}
 		<meta property="og:locale:alternate" content={OG_LOCALE[other]} />
 	{/each}
-	<meta property="og:image" content={ORIGIN + image} />
+	<meta property="og:image" content={ORIGIN + CARD} />
 	<meta property="og:image:type" content="image/png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />

@@ -11,7 +11,7 @@ export const FEED_SIZE = 50;
 export const SITEMAP_ENTRIES = 2000;
 
 /** The three languages of a page and where each lives; bichig, at the root, is the default. */
-export const LANGUAGES = [
+const LANGUAGES = [
 	{ hreflang: 'mn-Mong', prefix: '' },
 	{ hreflang: 'mn-MN', prefix: '/mn' },
 	{ hreflang: 'en', prefix: '/en' }
@@ -77,7 +77,7 @@ export interface FeedItem {
 }
 
 /** The Atom feed of the latest changes to entries, in Cyrillic and English. */
-export function atomFeed(origin: string, items: readonly FeedItem[], updated: string): string {
+function atomFeed(origin: string, items: readonly FeedItem[], updated: string): string {
 	const entries = items.map(({ event, author }) => {
 		const data = event.data as { doc: Word; into?: number };
 		const w = data.doc;

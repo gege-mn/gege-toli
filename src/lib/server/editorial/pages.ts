@@ -9,7 +9,6 @@ import { entriesByBichig } from '../entries.ts';
 import { people } from '../people.ts';
 import { lookupSpelling } from '../search.ts';
 import {
-	LIVE,
 	listSuggestions,
 	SUGGESTION_COLUMNS,
 	toSuggestion,
@@ -25,7 +24,7 @@ export const peopleOf = (db: D1Database, items: readonly SuggestionSummary[]) =>
 		items.flatMap((s) => [s.actor, s.decidedBy, s.secondBy])
 	);
 
-export const lineOf = (w: Word): EntryLine => ({
+const lineOf = (w: Word): EntryLine => ({
 	id: w.id,
 	bichig: w.bichig,
 	roman: w.roman,
@@ -123,7 +122,6 @@ export const suggestionsIn = (
 	options: ListOptions
 ) => listSuggestions(db, { states: LIST_TABS[tab], ...filter }, options);
 
-export { LIVE };
 export type { Duplicate, EntryLine };
 
 /**

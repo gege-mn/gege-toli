@@ -9,7 +9,7 @@ import { getLocale, isBichig, SPOKEN, type Locale } from '#lib/shell/locale.ts';
 const SELECTOR: Record<string, string> = { '1': 'FVS1', '2': 'FVS2', '3': 'FVS3', '4': 'FVS4' };
 
 /** The language ScriptInput is labelled in on a page of `locale`. */
-export const scriptInputLocale = (locale: Locale = getLocale()): Locale =>
+const scriptInputLocale = (locale: Locale = getLocale()): Locale =>
 	isBichig(locale) ? SPOKEN : locale;
 
 /** The linter's language for its findings. */

@@ -7,18 +7,18 @@ import { keyRows, WORD_COLUMNS, wordRow } from './entries.ts';
 import { chain, COLUMNS, type Head } from './events.ts';
 
 export const SEED_AT = '2026-11-27T00:00:00.000Z';
-export const SEED_ACTOR = 1;
+const SEED_ACTOR = 1;
 
 /** Kept well under D1's 100 KB per statement. */
 const STATEMENT_BYTES = 90_000;
 
-export const literal = (v: Value) =>
+const literal = (v: Value) =>
 	v === null ? 'NULL' : typeof v === 'number' ? String(v) : `'${v.replaceAll("'", "''")}'`;
 
 const bytes = (text: string) => new TextEncoder().encode(text).length;
 
 /** Multi-row INSERTs with literal values, each under the statement size limit. */
-export function insertSql(
+function insertSql(
 	table: string,
 	columns: readonly string[],
 	rows: Iterable<readonly Value[]>

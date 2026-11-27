@@ -74,16 +74,6 @@ export async function batch(db: D1Database, statements: D1PreparedStatement[]) {
 	return db.batch(statements);
 }
 
-/**
- * Runs statements in batches of `size`, one after another. Each batch is atomic; the whole is
- * not. For bulk work that can be resumed, never for a change that must land whole.
- */
-export async function batchInChunks(db: D1Database, statements: D1PreparedStatement[], size = 200) {
-	for (let i = 0; i < statements.length; i += size) {
-		await db.batch(statements.slice(i, i + size));
-	}
-}
-
 export interface Page<T> {
 	items: T[];
 	/** Pass as `before` (newest-first) or `after` (oldest-first) for the next page; null at the end. */

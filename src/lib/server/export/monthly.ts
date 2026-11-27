@@ -10,7 +10,7 @@ import { wordLine } from './shards.ts';
 import type { SqliteBuilder } from './sqlite.ts';
 import { renderSums } from './sums.ts';
 
-export const GZIP = 'application/gzip';
+const GZIP = 'application/gzip';
 const TEXT = 'text/plain; charset=utf-8';
 const JSON_TYPE = 'application/json; charset=utf-8';
 
@@ -115,7 +115,7 @@ export async function runSnapshot(
  * it, beside its own 21 MiB of WebAssembly memory, so the job needs a little over twice this
  * under a Worker's 128 MB; past it the snapshot goes out without its SQLite file, and says so.
  */
-export const SQLITE_BYTES = 40 * 1024 * 1024;
+const SQLITE_BYTES = 40 * 1024 * 1024;
 
 async function build(env: SnapshotEnv, options: SnapshotOptions, base: string, date: string) {
 	const { DB: db, FILES: bucket } = env;

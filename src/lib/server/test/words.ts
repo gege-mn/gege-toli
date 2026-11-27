@@ -1,10 +1,8 @@
 import { searchText } from '../../search/keys.ts';
 import { loadWords } from '../../search/test/words.ts';
 import type { Word } from '../../words.ts';
-import { batchInChunks, insertRows } from '../db.ts';
+import { insertRows } from '../db.ts';
 import { keyRows, WORD_COLUMNS, wordRow } from '../entries.ts';
-
-export { loadWords };
 
 /** Real entries of data/: those numbered, and those with a Cyrillic spelling that `starts`. */
 export function realWords(ids: readonly number[], starts: readonly string[] = []): Word[] {
@@ -12,6 +10,11 @@ export function realWords(ids: readonly number[], starts: readonly string[] = []
 	return loadWords().filter(
 		(w) => want.has(w.id) || w.cyrillic.some((c) => starts.some((s) => c.startsWith(s)))
 	);
+}
+
+// Each batch is atomic, the whole is not: fine for filling a test database.
+async function batchInChunks(db: D1Database, statements: D1PreparedStatement[], size = 200) {
+	for (let i = 0; i < statements.length; i += size) await db.batch(statements.slice(i, i + size));
 }
 
 /** Writes entries and their search rows straight into the tables, without events. */

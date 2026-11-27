@@ -17,7 +17,6 @@ import Pagination from './Pagination.svelte';
 import { pageItems } from './pagination.ts';
 import Select from './Select.svelte';
 import StatusBadge from './StatusBadge.svelte';
-import Tabs from './Tabs.svelte';
 import TextArea from './TextArea.svelte';
 import TextField from './TextField.svelte';
 import Text from './Text.svelte';
@@ -258,26 +257,6 @@ describe('the surfaces', () => {
 		expect(body).toContain('Nothing yet');
 		expect(body).toContain('Suggest the first word');
 		expect(body).toContain('href="/en/new"');
-	});
-});
-
-describe('the tabs', () => {
-	const tabs = [
-		{ value: 'a', label: m.navSearch },
-		{ value: 'b', label: m.navChanges }
-	] as const;
-
-	it('run across, and stand down the edge in bichig', () => {
-		const h = renderIn('en', Tabs, { label: 'Views', id: 't', tabs, value: 'b' }).body;
-		expect(h).toContain('role="tablist"');
-		expect(h).toContain('aria-orientation="horizontal"');
-		expect(h).toMatch(
-			/id="t-tab-b"[^>]*aria-selected="true"[^>]*aria-controls="t-panel-b"[^>]*tabindex="0"/
-		);
-		expect(h).toMatch(/id="t-tab-a"[^>]*aria-selected="false"[^>]*tabindex="-1"/);
-		const v = renderIn('mn-Mong', Tabs, { label: m.navLabel, id: 't', tabs, value: 'a' }).body;
-		expect(v).toContain('aria-orientation="vertical"');
-		expect(v).toContain('aria-label="Үндсэн цэс"');
 	});
 });
 

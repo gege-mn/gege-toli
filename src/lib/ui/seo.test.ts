@@ -46,16 +46,12 @@ describe('what a page tells search engines', () => {
 			title: 'Gege Toli',
 			bare: true,
 			path: '/',
-			image: '/og/home.png',
 			data: { '@type': 'WebSite', name: '</script><script>alert(1)' }
 		});
 		expect(head).toContain('<title>Gege Toli</title>');
 		expect(head).toContain('<script type="application/ld+json">{"@context":"https://schema.org"');
 		expect(head).not.toContain('</script><script>alert');
 		expect(head).toContain('\\u003c/script>');
-		expect(head).toContain(
-			'<meta property="og:image" content="https://toli.gege.mn/og/home.png"/>'
-		);
 		expect(head).toContain('summary_large_image');
 	});
 

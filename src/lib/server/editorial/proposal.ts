@@ -3,7 +3,6 @@ import { proposalOf, type Proposal } from '../../editorial/diff.ts';
 
 export {
 	diffProposal,
-	PROPOSAL_FIELDS,
 	proposalOf,
 	sameProposal,
 	type DiffChange,

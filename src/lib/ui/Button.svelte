@@ -2,7 +2,6 @@
 	// A button, or a link that looks like one (`href`). Across it holds a line;
 	// in the bichig site it stands upright, a tall rounded tab with its icon on
 	// top and its word in a column under it.
-	import type { Snippet } from 'svelte';
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Icon from './Icon.svelte';
@@ -30,8 +29,6 @@
 		busy?: boolean;
 		/** Fills its row (across) or its column (in bichig). */
 		block?: boolean;
-		/** Something after the label, such as a count. */
-		after?: Snippet;
 		class?: string;
 	} & Omit<HTMLButtonAttributes & HTMLAnchorAttributes, 'type' | 'class' | 'children'>;
 
@@ -46,7 +43,6 @@
 		disabled = false,
 		busy = false,
 		block = false,
-		after,
 		class: className,
 		...rest
 	}: Props = $props();
@@ -71,7 +67,6 @@
 {#snippet inside()}
 	{#if icon}<Icon name={icon} size={size === 'sm' ? 16 : 18} />{/if}
 	{#if !iconOnly}<Text of={label} centre />{/if}
-	{@render after?.()}
 {/snippet}
 
 {#if href && !disabled}

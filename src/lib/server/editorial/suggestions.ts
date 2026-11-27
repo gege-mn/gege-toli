@@ -411,24 +411,11 @@ export async function listSuggestions(
 	};
 }
 
-export const openSuggestions = (db: D1Database, options: ListOptions = {}) =>
-	listSuggestions(db, { states: LIVE }, options);
-export const recentSuggestions = (db: D1Database, options: ListOptions = {}) =>
-	listSuggestions(db, {}, options);
-export const suggestionsByEntry = (db: D1Database, wordId: number, options: ListOptions = {}) =>
-	listSuggestions(db, { wordId }, options);
 export const suggestionsByPerson = (db: D1Database, actor: number, options: ListOptions = {}) =>
 	listSuggestions(db, { actor }, options);
-/** Accepted by one editor, waiting for a second: for the review queue. */
-export const awaitingSecond = (db: D1Database, options: ListOptions = {}) =>
-	listSuggestions(db, { states: ['pending'] }, options);
 
 /** The entry as it was at `version`, from its history: version n is its nth word event. */
-export async function docAtVersion(
-	db: D1Database,
-	wordId: number,
-	version: number
-): Promise<Word | null> {
+async function docAtVersion(db: D1Database, wordId: number, version: number): Promise<Word | null> {
 	if (!Number.isInteger(version) || version < 1) return null;
 	const row = await first<{ data: string }>(
 		db,

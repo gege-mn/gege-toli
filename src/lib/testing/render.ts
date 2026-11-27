@@ -65,7 +65,7 @@ export function strayInvisibles(html: string): string[] {
 }
 
 /** The levels of the headings in rendered HTML, in order: `[1, 2, 2, 3]`. */
-export const headingLevels = (html: string) =>
+const headingLevels = (html: string) =>
 	[...html.matchAll(/<h([1-6])[\s>]/g)].map((m) => Number(m[1]));
 
 /** The first heading that skips a level (an h3 straight after an h1), or null when none does. */

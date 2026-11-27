@@ -62,7 +62,7 @@ export const COLUMNS = [
 	'hash'
 ] as const;
 
-export const fromRow = (r: EventRow): StoredEvent => ({
+const fromRow = (r: EventRow): StoredEvent => ({
 	id: r.id,
 	at: r.at,
 	actor: r.actor,

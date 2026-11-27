@@ -45,7 +45,7 @@ function view(e: StoredEvent, before: Word | null | undefined): EventView {
 	return out;
 }
 
-export const entryLink = ({ word }: Entry): EntryLink => ({
+const entryLink = ({ word }: Entry): EntryLink => ({
 	id: word.id,
 	bichig: word.bichig,
 	roman: word.roman,
@@ -87,7 +87,7 @@ export const CHANGE_FILTERS = ['all', 'entries', 'suggestions', 'roles'] as cons
 export type ChangeFilter = (typeof CHANGE_FILTERS)[number];
 
 /** What each filter of `/changes` lists. The import is the seed of the dictionary, not a change. */
-export const FILTER_TYPES: Readonly<Record<ChangeFilter, readonly EventType[]>> = {
+const FILTER_TYPES: Readonly<Record<ChangeFilter, readonly EventType[]>> = {
 	entries: [...WORD_CHANGES, 'rollback'],
 	suggestions: [
 		'suggestion.open',

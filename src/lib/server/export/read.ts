@@ -13,7 +13,7 @@ export interface ExportHead {
 }
 
 /** Rows per query: the export reads a whole table in few of D1's 1,000 queries a run. */
-export const PAGE_SIZE = 2000;
+const PAGE_SIZE = 2000;
 
 export async function exportHead(db: D1Database): Promise<ExportHead> {
 	const row = await first<{ id: number; hash: string; at: string }>(
