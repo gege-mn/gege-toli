@@ -272,7 +272,9 @@ describe('a change to a ruled entry', () => {
 		await db.prepare('UPDATE users SET email = NULL WHERE id = ?').bind(ED).run();
 		expect((await fails(agree(db, as(EVE), s.id))).code).toBe('state');
 		await db
-			.prepare("UPDATE users SET email = 'back@example.test', blocked_at = '2026-11-02' WHERE id = ?")
+			.prepare(
+				"UPDATE users SET email = 'back@example.test', blocked_at = '2026-11-02' WHERE id = ?"
+			)
 			.bind(ED)
 			.run();
 		expect((await fails(agree(db, as(EVE), s.id))).code).toBe('state');
@@ -344,7 +346,7 @@ describe('reject', () => {
 	it('refuses words over the limit', async () => {
 		const s = await openSuggestion(db, as(CARA), { proposal: proposal('aγula') });
 		const out = await fails(reject(db, as(ED), s.id, { code: 'other', words: 'ж'.repeat(1001) }));
-		expect(out.problems).toEqual(['words is over 1000 characters']);
+		expect(out).toEqual({ code: 'too-large', problems: ['words is over 1000 characters'] });
 	});
 });
 

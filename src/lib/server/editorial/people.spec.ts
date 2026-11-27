@@ -215,7 +215,9 @@ describe('make an editor', () => {
 		expect((await fails(promote(db, as(EVE), CARA))).code).toBe('state');
 		expect((await fails(agreeRequest(db, as(EVE), asked.requestId))).code).toBe('state');
 		await db
-			.prepare("UPDATE users SET email = 'back@example.test', blocked_at = '2026-11-02' WHERE id = ?")
+			.prepare(
+				"UPDATE users SET email = 'back@example.test', blocked_at = '2026-11-02' WHERE id = ?"
+			)
 			.bind(ED)
 			.run();
 		expect((await fails(agreeRequest(db, as(EVE), asked.requestId))).code).toBe('state');

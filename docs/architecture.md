@@ -804,7 +804,8 @@ and the acting `SessionUser`, re-reads that person's role and block from
 `can()` itself, and commits each public change in the batch that appends its
 event. Refusals are `EditorialError` with a code (`forbidden`, `not-found`,
 `invalid`, `state`, `stale`, `unchanged`, `duplicate`, `same-editor`,
-`too-large`) and problems; pages map the codes to messages.
+`too-large`, `limited`) and problems; pages map the codes to messages.
+`limited` carries `retryAfter`, in seconds.
 
 ### Suggestions
 
@@ -815,7 +816,16 @@ across entries that `changeEntry` applies, as if accepted, and differ from the
 entry (compared in script: two romanizations of one bichig are one spelling;
 the same words on a rejected entry ask to bring it back). A person has at most
 one undecided suggestion per entry, and per bichig for new entries. Evidence
-and comments are up to 2000 characters, a decision's words up to 1000.
+and comments are up to 2000 characters, a decision's words up to 1000, and a
+proposal's bichig up to 64, its romanization 128, each Cyrillic form 64, with
+at most 16 Cyrillic forms and 32 misspellings (each misspelling's bichig and
+romanization as the word's), `lang`, `kind` and `pos` 32 (`LIMITS` in
+`editorial/common.ts`; the seed's longest are 21, 21, 17, 5 and 11). Anything
+over a limit is `too-large`, checked before the proposal is read further.
+`openSuggestion`, `addComment` and `vote` each count against the person's
+limits (`limitUser`, `auth/limits.ts`) and refuse past them as `limited`; a
+suggestion is counted once its proposal reads cleanly, outside the
+transaction, so a retried race is not counted twice.
 
 States:
 
@@ -852,7 +862,8 @@ basis: 'reviewed' }`, against `base_version`. If the entry has moved since,
   suggested again.
 - Votes (`1`, `-1`, or `0` to take one back; one per person, never on one's
   own, only while undecided) and comments (any state; reviewers hide and show
-  them, the owner's only the owner) are not events.
+  them, the owner's only the owner, and a hidden one is shown again only by
+  someone of at least the hider's role as it is now) are not events.
 - `getSuggestion` gives the page the diff, field by field, against the entry
   as it was at `base_version` (from its history: version _n_ is its _n_th word
   event), and, for an undecided one whose entry has moved, against the entry

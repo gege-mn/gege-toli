@@ -226,7 +226,9 @@ export async function agree(
 				allow(can(me, 'second', { first: s.decidedBy! }), 'agree as the second editor');
 				// The author agreeing would leave the change with one editor's judgment besides theirs.
 				if (s.actor === me.id) {
-					throw new EditorialError('same-editor', ['a second editor is not the suggestion’s author']);
+					throw new EditorialError('same-editor', [
+						'a second editor is not the suggestion’s author'
+					]);
 				}
 				if (!stillEditor(await person(db, s.decidedBy!))) {
 					throw new EditorialError('state', [

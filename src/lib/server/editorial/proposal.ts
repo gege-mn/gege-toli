@@ -1,4 +1,5 @@
 import { canonicalWord, FIELDS, wordProblems, type Status, type Word } from '../../words.ts';
+import { EditorialError, LIMITS } from './common.ts';
 
 /** What a suggestion proposes: the entry's words, without its number, status and review. */
 export type Proposal = Omit<Word, 'id' | 'status' | 'review'>;
@@ -25,9 +26,41 @@ export function proposalOf(word: Word): Proposal {
 export const wordOf = (p: Proposal, status: Status, review: Word['review']) =>
 	({ ...p, status, ...(review ? { review } : {}) }) as Omit<Word, 'id'>;
 
+const chars = (v: unknown) => (typeof v === 'string' ? [...v].length : 0);
+
+/** What in an untrusted proposal is over the size limits; the rest is for `wordProblems`. */
+export function sizeProblems(value: Record<string, unknown>): string[] {
+	const out: string[] = [];
+	const over = (what: string, v: unknown, max: number) => {
+		if (chars(v) > max) out.push(`${what} is over ${max} characters`);
+	};
+	over('bichig', value.bichig, LIMITS.bichig);
+	over('roman', value.roman, LIMITS.roman);
+	if (Array.isArray(value.cyrillic)) {
+		if (value.cyrillic.length > LIMITS.cyrillicForms) {
+			out.push(`over ${LIMITS.cyrillicForms} Cyrillic forms`);
+		} else value.cyrillic.forEach((c, i) => over(`cyrillic ${i + 1}`, c, LIMITS.cyrillic));
+	}
+	if (Array.isArray(value.misspellings)) {
+		if (value.misspellings.length > LIMITS.misspellings) {
+			out.push(`over ${LIMITS.misspellings} misspellings`);
+		} else {
+			value.misspellings.forEach((m: unknown, i) => {
+				if (typeof m !== 'object' || m === null) return;
+				const { bichig, roman } = m as Record<string, unknown>;
+				over(`misspelling ${i + 1} bichig`, bichig, LIMITS.bichig);
+				over(`misspelling ${i + 1} roman`, roman, LIMITS.roman);
+			});
+		}
+	}
+	for (const key of ['lang', 'kind', 'pos'] as const) over(key, value[key], 32);
+	return out;
+}
+
 /**
  * A proposal from untrusted input, in canonical order, and what is wrong with it alone.
- * `replacedBy` is only an editor's, when rejecting an entry.
+ * `replacedBy` is only an editor's, when rejecting an entry. One over the size limits is
+ * refused at once (`too-large`), before anything else reads it.
  */
 export function readProposal(
 	value: unknown,
@@ -36,6 +69,8 @@ export function readProposal(
 	if (typeof value !== 'object' || value === null || Array.isArray(value)) {
 		return { proposal: value as Proposal, problems: ['not an object'] };
 	}
+	const large = sizeProblems(value as Record<string, unknown>);
+	if (large.length > 0) throw new EditorialError('too-large', large);
 	const problems: string[] = [];
 	for (const key of Object.keys(value)) {
 		if (OMITTED.has(key)) problems.push(`a proposal does not set ${key}`);

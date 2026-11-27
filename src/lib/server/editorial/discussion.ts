@@ -1,7 +1,17 @@
 import type { SessionUser } from '../../session.ts';
 import { first, run } from '../db.ts';
-import { can } from '../policy.ts';
-import { acting, allow, EditorialError, LIMITS, nowOf, required, type Options } from './common.ts';
+import { can, rank } from '../policy.ts';
+import type { Role } from '../../session.ts';
+import {
+	acting,
+	allow,
+	EditorialError,
+	limited,
+	LIMITS,
+	nowOf,
+	required,
+	type Options
+} from './common.ts';
 import { LIVE, loadSuggestion } from './suggestions.ts';
 
 // Votes and comments are opinions, not changes: they are not in the event log.
@@ -27,6 +37,7 @@ export async function vote(
 	if (!LIVE.includes(s.state)) {
 		throw new EditorialError('state', [`suggestion ${suggestionId} is ${s.state}`]);
 	}
+	await limited(db, 'vote', me, options);
 	if (value === 0) {
 		await run(db, 'DELETE FROM votes WHERE suggestion_id = ? AND actor = ?', suggestionId, me.id);
 		return;
@@ -62,6 +73,7 @@ export async function addComment(
 	allow(can(me, 'comment'), 'comment');
 	const text = required(body, LIMITS.comment, 'comment');
 	await loadSuggestion(db, suggestionId);
+	await limited(db, 'comment', me, options);
 	const at = nowOf(options);
 	const row = await first<{ id: number }>(
 		db,
@@ -76,7 +88,7 @@ export async function addComment(
 
 /**
  * Hides a comment, or shows it again (`hidden` false). Reviewers and above; a comment by the
- * owner only the owner hides.
+ * owner only the owner hides, and only someone of at least the hider's role shows it again.
  */
 export async function hideComment(
 	db: D1Database,
@@ -87,9 +99,15 @@ export async function hideComment(
 ): Promise<void> {
 	const me = await acting(db, user);
 	allow(can(me, 'hide-comment'), 'hide a comment');
-	const c = await first<{ actor: number; hidden_at: string | null; role: string | null }>(
+	const c = await first<{
+		actor: number;
+		hidden_at: string | null;
+		role: string | null;
+		hider_role: string | null;
+	}>(
 		db,
-		`SELECT c.actor, c.hidden_at, u.role FROM comments c LEFT JOIN users u ON u.id = c.actor
+		`SELECT c.actor, c.hidden_at, u.role, h.role AS hider_role FROM comments c
+		LEFT JOIN users u ON u.id = c.actor LEFT JOIN users h ON h.id = c.hidden_by
 		WHERE c.id = ?`,
 		commentId
 	);
@@ -99,6 +117,10 @@ export async function hideComment(
 	}
 	if ((c.hidden_at !== null) === hidden) {
 		throw new EditorialError('unchanged', [hidden ? 'already hidden' : 'not hidden']);
+	}
+	// A reviewer cannot overturn an editor's or the owner's hiding: the hider's role as it is now.
+	if (!hidden && c.hider_role !== null && rank(me.role) < rank(c.hider_role as Role)) {
+		throw new EditorialError('forbidden', [`shown again only by ${c.hider_role} or above`]);
 	}
 	await run(
 		db,

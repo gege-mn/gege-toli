@@ -36,7 +36,8 @@ const TABLES = [
 	'votes',
 	'comments',
 	'role_requests',
-	'blocks'
+	'blocks',
+	'limits'
 ];
 
 export async function reset(db: D1Database) {
@@ -105,6 +106,13 @@ export async function fails(p: Promise<unknown>): Promise<{ code: string; proble
 }
 
 export const at = (iso: string) => ({ now: () => iso });
+
+/** Uses up person `id`'s hourly allowance of `action` for the hour of `iso`. */
+export const exhaust = (db: D1Database, action: string, id: number, iso: string, max: number) =>
+	db
+		.prepare('INSERT INTO limits (key, count, expires_at) VALUES (?, ?, ?)')
+		.bind(`${action}:${id}:${iso.slice(0, 13)}`, max, '2100-01-01T00:00:00.000Z')
+		.run();
 
 export async function chainOk(db: D1Database) {
 	const v = await verifyChain(db);

@@ -2,13 +2,7 @@ import type { Contributor } from '../../contributors.ts';
 import type { Role, SessionUser } from '../../session.ts';
 import { all, batch, first, page, prepare, type Page, type Value } from '../db.ts';
 import { transact, type StoredEvent } from '../events.ts';
-import {
-	can,
-	eligibility,
-	personNeedsSecondEditor,
-	rank,
-	type Action
-} from '../policy.ts';
+import { can, eligibility, personNeedsSecondEditor, rank, type Action } from '../policy.ts';
 import {
 	acting,
 	allow,

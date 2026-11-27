@@ -476,6 +476,7 @@
 	"admin_errorDuplicate": "A request like this is already open.",
 	"admin_errorSameEditor": "The second editor must be someone else.",
 	"admin_errorTooLarge": "It is too large.",
+	"admin_errorLimited": "Too many in a short while. Wait a little and try again.",
 	"admin_errorTampered": "This form is not the plan shown here. See what would happen again.",
 	"admin_errorExpired": "The plan is too old. Here it is again: read it, then run it.",
 	"admin_errorOutdated": "The changes moved since you looked. Here is the new plan: read it again.",
