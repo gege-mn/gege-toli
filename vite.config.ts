@@ -65,7 +65,22 @@ export default defineConfig({
 	// The Cloudflare adapter runs the server in an environment whose dependencies
 	// Vite pre-bundles; a pre-bundled copy of the kit throws `redirect()` and
 	// `error()` as objects the kit's own copy does not recognise, so each is a 500.
-	environments: { ssr: { optimizeDeps: { exclude: ['@sveltejs/kit'] } } },
+	// The rest are found only when a page first imports them, and the reload
+	// that follows answers that first request with a 500; bundle them up front.
+	environments: {
+		ssr: {
+			optimizeDeps: {
+				exclude: ['@sveltejs/kit'],
+				include: [
+					'@gege-mn/ray',
+					'@gege-mn/vertical-ui',
+					'@gege-mn/vertical-ui/debug',
+					'@gege-mn/mongol-bichig',
+					'@simplewebauthn/server'
+				]
+			}
+		}
+	},
 	test: {
 		expect: { requireAssertions: true },
 		// Several tests walk the whole dictionary; under a busy machine 5 s is not enough.
