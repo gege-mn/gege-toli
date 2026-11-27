@@ -332,8 +332,9 @@ the hash before it across files, every hash recomputed, `actor`, `subject` and
   decided ones accepted, 30 days since the first; to editor at 180 days as
   reviewer and a checked legal name. The numbers live in
   `src/lib/server/policy.ts`.
-- Every rejection carries a reason code and may carry words; the contributor
-  sees both.
+- Every rejection carries a reason code (`src/lib/content/reasons.ts`; a
+  reviewer may use only `spam` and `duplicate`) and may carry words; the
+  contributor sees both.
 
 ## Accounts
 
@@ -441,7 +442,7 @@ latin full names)`, and `events` with the D1 columns; indexes on bichig,
 | `src/lib/shell/`                      | locales, the two shells, the top bar, language menu and offer |
 | `src/lib/ui/`                         | components                                                    |
 | `src/lib/bichig/`                     | romanization, code points, checks, drafts for `ScriptInput`   |
-| `src/lib/content/`                    | long texts: about, policy, terms, privacy, per language       |
+| `src/lib/content/`                    | long texts (Markdown in `.ts`), rejection reasons, glossary   |
 | `src/routes/`                         | pages, thin: they load through `src/lib/server` and render    |
 | `worker/`                             | the Worker entry: SvelteKit's fetch plus `scheduled`          |
 | `scripts/`                            | `check-data.ts`, `seed.ts`, `owner.ts`                        |
