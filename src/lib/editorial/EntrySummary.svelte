@@ -6,12 +6,12 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
+	import { kindLabel, posLabel } from '#lib/ui/format.ts';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import type { Label } from '#lib/ui/words.ts';
 	import type { Status } from '#lib/words.ts';
 	import type { Proposal } from './diff.ts';
-	import { kindWords, posWords } from './words.ts';
 
 	type Props = {
 		word: Proposal;
@@ -56,12 +56,12 @@
 		</div>
 		<div class="item">
 			<dt><Text of={m.ed_fieldKind} /></dt>
-			<dd><Text of={kindWords(word.kind)} /></dd>
+			<dd><Text of={kindLabel(word.kind)} /></dd>
 		</div>
 		{#if word.pos}
 			<div class="item">
 				<dt><Text of={m.ed_fieldPos} /></dt>
-				<dd><Text of={posWords(word.pos)} /></dd>
+				<dd><Text of={posLabel(word.pos)} /></dd>
 			</div>
 		{/if}
 		{#if word.misspellings?.length}

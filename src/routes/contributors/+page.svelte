@@ -2,13 +2,12 @@
 	// Everyone who has worked on the dictionary, most first. Across, a row
 	// each; on the bichig canvas, a strip each, the name standing in its
 	// column, read left to right.
-	import { roleLabel } from '#lib/info/labels.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
-	import { sayNumber } from '#lib/ui/format.ts';
+	import { roleLabel, sayNumber } from '#lib/ui/format.ts';
 	import Pagination from '#lib/ui/Pagination.svelte';
 	import PersonName from '#lib/ui/PersonName.svelte';
 	import Seo from '#lib/ui/Seo.svelte';

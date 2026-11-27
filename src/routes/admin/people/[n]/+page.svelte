@@ -4,9 +4,9 @@
 	// may do about them. Each action opens its confirmation here (`?do=`),
 	// which says what will happen and asks why, and works without JavaScript.
 	import Confirm from '#lib/admin/Confirm.svelte';
-	import { formatDate, formatNumber } from '#lib/ui/format.ts';
+	import { formatDate, formatNumber, roleLabel } from '#lib/ui/format.ts';
 	import FreeText from '#lib/admin/FreeText.svelte';
-	import { REQUEST, ROLE, THRESHOLD, THRESHOLDS_FOR, type Threshold } from '#lib/admin/labels.ts';
+	import { REQUEST, THRESHOLD, THRESHOLDS_FOR, type Threshold } from '#lib/admin/labels.ts';
 	import { numbered, spokenName } from '#lib/people.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import RequestItem from '#lib/admin/RequestItem.svelte';
@@ -140,7 +140,7 @@
 				<Select
 					label={m.admin_demoteTo}
 					name="to"
-					options={dm.to.map((r) => ({ value: r, label: ROLE[r] }))}
+					options={dm.to.map((r) => ({ value: r, label: roleLabel(r) }))}
 					value={dm.to[dm.to.length - 1]}
 				/>
 			{/snippet}
@@ -188,7 +188,7 @@
 				<Select
 					label={m.admin_setRoleTo}
 					name="to"
-					options={roles.map((r) => ({ value: r, label: ROLE[r] }))}
+					options={roles.map((r) => ({ value: r, label: roleLabel(r) }))}
 					value={roles[0]}
 				/>
 			{/snippet}

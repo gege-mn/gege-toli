@@ -3,7 +3,7 @@ import type { Profile } from '../people.ts';
 import { ROLES, type Role } from '../session.ts';
 import type { Status, Word } from '../words.ts';
 import { all, first } from './db.ts';
-import { EVENT_TYPES, type EventType } from './events.ts';
+import { EVENT_TYPES, type EventType } from '../events/event.ts';
 
 /** A contributor as the public pages show them: a name only for those shown by it. */
 export interface Person {

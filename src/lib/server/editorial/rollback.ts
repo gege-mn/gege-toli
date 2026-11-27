@@ -3,7 +3,14 @@ import type { SessionUser } from '../../session.ts';
 import type { Word } from '../../words.ts';
 import { all, first } from '../db.ts';
 import { EntryError, getEntries, planEntryChanges, type Change } from '../entries.ts';
-import { transact, type EventDraft, type StoredEvent } from '../events.ts';
+import {
+	transact,
+	typesIn,
+	WORD_CHANGES,
+	WORD_EVENTS,
+	type EventDraft,
+	type StoredEvent
+} from '../events.ts';
 import { can, needsSecondEditor } from '../policy.ts';
 import {
 	acting,
@@ -74,8 +81,8 @@ export interface RollbackPlan {
 	problems: string[];
 }
 
-const WORD_EVENTS = "('word.import', 'word.create', 'word.edit', 'word.split')";
-const CHANGES = "('word.create', 'word.edit', 'word.split')";
+const VERSIONS = typesIn(WORD_EVENTS);
+const CHANGES = typesIn(WORD_CHANGES);
 
 const instant = (iso: string, what: string) => {
 	const t = Date.parse(iso);
@@ -136,7 +143,7 @@ async function compute(
 		const later = (
 			await all<{ id: number }>(
 				db,
-				`SELECT id FROM events WHERE word_id = ? AND id > ? AND type IN ${WORD_EVENTS} ORDER BY id`,
+				`SELECT id FROM events WHERE word_id = ? AND id > ? AND type IN ${VERSIONS} ORDER BY id`,
 				wordId,
 				ids[0]
 			)
@@ -153,7 +160,7 @@ async function compute(
 		}
 		const before = await first<{ data: string }>(
 			db,
-			`SELECT data FROM events WHERE word_id = ? AND id < ? AND type IN ${WORD_EVENTS}
+			`SELECT data FROM events WHERE word_id = ? AND id < ? AND type IN ${VERSIONS}
 			ORDER BY id DESC LIMIT 1`,
 			wordId,
 			ids[0]

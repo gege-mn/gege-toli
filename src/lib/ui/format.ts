@@ -1,18 +1,14 @@
-// Numbers, dates and sizes as each language writes them. The bichig site
-// writes Mongolian digits, as its interface text does, and gives screen
-// readers the Cyrillic site's form as the twin.
+// Numbers, dates, sizes and glossary terms as each language writes them. The
+// bichig site writes Mongolian digits, as its interface text does, and gives
+// screen readers the Cyrillic site's form as the twin.
 
 import { m } from '#lib/paraglide/messages.js';
-import type { Term } from '#lib/content/glossary.ts';
+import { KIND_TERMS, POS_TERMS, ROLE_TERMS, STATUS_TERMS, type Term } from '#lib/content/glossary.ts';
+import type { Role } from '#lib/session.ts';
 import { getLocale, isBichig, SPOKEN, type Locale } from '#lib/shell/locale.ts';
-import { phrase } from '#lib/shell/text.ts';
+import { mongolianDigits, phrase } from '#lib/shell/text.ts';
+import type { Kind, Pos, Status } from '#lib/words.ts';
 import type { Words } from './words.ts';
-
-const MONGOLIAN_ZERO = 0x1810;
-
-/** Latin digits as Mongolian digits (U+1810–U+1819). */
-export const mongolianDigits = (text: string) =>
-	text.replace(/\d/g, (d) => String.fromCodePoint(MONGOLIAN_ZERO + Number(d)));
 
 // A no-break space between thousands, as Mongolian typesetting has it.
 const grouped = (n: number, separator: string) =>
@@ -90,11 +86,12 @@ export function sayFormatted<K extends string>(
 	return isBichig() ? { text, twin: message(inputs(SPOKEN), { locale: SPOKEN }) } : text;
 }
 
-export const mongolDigits = mongolianDigits;
-
 /** A number that names something (an entry, an event): no grouping, Mongolian digits in bichig. */
 export const numeral = (n: number, locale: Locale = getLocale()) =>
-	isBichig(locale) ? mongolDigits(String(n)) : String(n);
+	isBichig(locale) ? mongolianDigits(String(n)) : String(n);
+
+/** A number that names something, after `№`: `№ 45279`, with Mongolian digits in bichig. */
+export const numberLabel = (n: number, locale: Locale = getLocale()) => `№ ${numeral(n, locale)}`;
 
 const across = (iso: string, locale: Locale) =>
 	new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'mn', {
@@ -111,9 +108,9 @@ export function day(iso: string, locale: Locale = getLocale()): Words {
 	const d = new Date(iso);
 	const text = m.log_date(
 		{
-			year: mongolDigits(String(d.getUTCFullYear())),
-			month: mongolDigits(String(d.getUTCMonth() + 1)),
-			day: mongolDigits(String(d.getUTCDate()))
+			year: mongolianDigits(String(d.getUTCFullYear())),
+			month: mongolianDigits(String(d.getUTCMonth() + 1)),
+			day: mongolianDigits(String(d.getUTCDate()))
 		},
 		{ locale }
 	);
@@ -123,13 +120,25 @@ export function day(iso: string, locale: Locale = getLocale()): Words {
 /** The time of day in UTC, `09:05 UTC`, written across in every language. */
 export const clock = (iso: string) => `${iso.slice(11, 16)} UTC`;
 
-/** A glossary term's name: its bichig on the bichig site, read out in Cyrillic. */
-export function termLabel(term: Term, locale: Locale = getLocale()): Words {
+/** A glossary term's or a reason's name: its bichig on the bichig site, read out in Cyrillic. */
+export function termLabel(term: Pick<Term, 'label' | 'roman'>, locale: Locale = getLocale()): Words {
 	return isBichig(locale)
 		? { text: phrase(term.roman), twin: term.label['mn-MN'] }
 		: term.label[locale === 'en' ? 'en' : 'mn-MN'];
 }
 
 /** What a glossary term means. The bichig site reads it in Cyrillic, as it reads long texts. */
-export const termMeaning = (term: Term, locale: Locale = getLocale()) =>
+export const termMeaning = (term: Pick<Term, 'meaning'>, locale: Locale = getLocale()) =>
 	term.meaning[locale === 'en' ? 'en' : 'mn-MN'];
+
+export const roleLabel = (role: Role, locale: Locale = getLocale()) =>
+	termLabel(ROLE_TERMS[role], locale);
+
+export const statusLabel = (status: Status, locale: Locale = getLocale()) =>
+	termLabel(STATUS_TERMS[status], locale);
+
+export const kindLabel = (kind: Kind, locale: Locale = getLocale()) =>
+	termLabel(KIND_TERMS[kind], locale);
+
+export const posLabel = (pos: Pos, locale: Locale = getLocale()) =>
+	termLabel(POS_TERMS[pos], locale);

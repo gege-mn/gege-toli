@@ -10,14 +10,3 @@
 
 <PersonName person={people[id] ?? { id, name: null }} link class="person" />
 
-<style>
-	:global(a.person) {
-		color: inherit;
-		font-weight: 500;
-		text-decoration: none;
-	}
-
-	:global(a.person:hover) {
-		color: var(--color-acc);
-	}
-</style>

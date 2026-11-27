@@ -77,10 +77,6 @@ const ROMAN = {
 	optional: 'ǰabal bisi', // заавал биш
 
 	// The review status of an entry or a suggestion
-	statusRuled: 'siidügsen', // Шийдсэн
-	statusProposed: 'qinaγsan', // Хянасан
-	statusUnreviewed: 'qinaγsan ügei', // Хянаагүй
-	statusRejected: 'küčün ügei', // Хүчингүй
 
 	// The admin pages
 	admin_navLabel: 'uduridulγ-a-yin cēsē', // Удирдлагын цэс
@@ -100,10 +96,6 @@ const ROMAN = {
 	admin_statPeople: 'qümün', // Хүн
 	admin_statBlocked: 'qoriγlaγsan', // Хориглосон
 	admin_statRequests: 'neγeγeltetei qüselte', // Нээлттэй хүсэлт
-	admin_roleContributor: 'orulčaγči', // Оролцогч
-	admin_roleReviewer: 'qinaγči', // Хянагч
-	admin_roleEditor: 'rēdakht1ur', // Редактор
-	admin_roleOwner: 'erqileγči', // Эрхлэгч
 	admin_awaitingTitle: 'tan-i qüliyeǰü bain-a', // Таныг хүлээж байна
 	admin_awaitingHint:
 		'öγer-e rēdakht1ur qüseγsen. qoyar-daqi rēdakht1ur ǰöbsiyereqü qürtel-e yaγu-ču öγerečileγdeqü üγei.', // Өөр редактор хүссэн. Хоёр дахь редактор зөвшөөрөх хүртэл юу ч өөрчлөгдөхгүй.
@@ -330,8 +322,6 @@ const ROMAN = {
 	admin_fieldCyrillic: 'khirill', // Кирилл
 	admin_fieldCyrillicHint: 'mör büri-tü niγen bičilγe. eqin-ü ni toluγai üγe.', // Мөр бүрт нэг бичлэг. Эхнийх нь толгой үг.
 	admin_fieldKind: 'törül', // Төрөл
-	admin_kindStem: 'ündüsü', // Үндэс
-	admin_kindForm: 'qelberi', // Хэлбэр
 	admin_fieldPos: 'üges-ün aimaγ', // Үгсийн аймаг
 	admin_posNone: 'todurqai üγei', // Тодорхойгүй
 	admin_fieldMisspellings: 'buruγu bičilγe', // Буруу бичлэг
@@ -355,16 +345,6 @@ const ROMAN = {
 	admin_splitTitle: 'salγaqu', // Салгах
 	admin_splitHint: 'qedü qedün khirill toluγai üγetei tula qedü qedün üγe baiǰu bolun-a.', // Хэд хэдэн кирилл толгой үгтэй тул хэд хэдэн үг байж болно.
 	admin_split: 'üγe-yi salγaqu', // Үгийг салгах
-	admin_posNoun: 'ner-e üγe', // Нэр үг
-	admin_posVerb: 'üile üγe', // Үйл үг
-	admin_posAdjective: 'temdeγ ner-e', // Тэмдэг нэр
-	admin_posAdverb: 'daiburi üγe', // Дайвар үг
-	admin_posPronoun: 'tölüγen-ü üγe', // Төлөөний үг
-	admin_posNumeral: 'toγan-u ner-e', // Тооны нэр
-	admin_posPostposition: 'daγaburi üγe', // Дагавар үг
-	admin_posParticle: 'sula üγe', // Сул үг
-	admin_posConjunction: 'qolbuγasu üγe', // Холбоос үг
-	admin_posInterjection: 'ayalγ-a üγe', // Аялга үг
 
 	// The pages about the site, the downloads and the contributors
 	info_aboutTitle: 'gege toli-yin tuqai', // Гэгэ толийн тухай
@@ -434,16 +414,6 @@ const ROMAN = {
 	info_noReviews: 'qinaγsan üge alaγ-a', // Хянасан үг алга
 	info_noWork: 'ögerečilelte qaraqan alaγ-a', // Өөрчлөлт хараахан алга
 	info_suggestion: 'sanal', // Санал
-	info_evCreate: 'sin-e üge nemegsen', // Шинэ үг нэмсэн
-	info_evEdit: 'üge ǰasaγsan', // Үг зассан
-	info_evSplit: 'üge salγaγsan', // Үг салгасан
-	info_evOpen: 'sanal γarγaγsan', // Санал гаргасан
-	info_evPropose: 'sanal-i debsigülügsen', // Саналыг дэвшүүлсэн
-	info_evAccept: 'sanal küliyen abuγsan', // Санал хүлээн авсан
-	info_evReject: 'sanal-ača tataγalǰaγsan', // Саналаас татгалзсан
-	info_evWithdraw: 'sanal-iyan bučaγaǰu abuγsan', // Саналаа буцааж авсан
-	info_evRole: 'erke ögerečilegsen', // Эрх өөрчилсөн
-	info_evRollback: 'ögerečilelte bučaγaγsan', // Өөрчлөлт буцаасан
 	// An entry: /w/[id]
 	word_romanization: 'γaliγ', // Галиг
 	word_spellings: 'khirill bičilge', // Кирилл бичлэг
@@ -574,9 +544,6 @@ const ROMAN = {
 	search_recent: 'segül-ün öγerečilelte', // Сүүлийн өөрчлөлт
 	search_recentEmpty: 'ögerečilelte qaraqan alaγ-a.', // Өөрчлөлт хараахан алга.
 	search_recentAll: 'bügüde öγerečilelte', // Бүх өөрчлөлт
-	search_changeCreate: 'nemegsen', // Нэмсэн
-	search_changeEdit: 'ǰasaγsan', // Зассан
-	search_changeSplit: 'salγaγsan', // Салгасан
 	search_paths: 'busu', // Бусад
 	search_pathSuggestions: 'sin-e üge, ǰasabur sanal bolγaqu', // Шинэ үг, засвар санал болгох
 	search_pathDownload: 'toli-yi bütün-iyer ni tataqu', // Толийг бүтнээр нь татах
@@ -678,10 +645,6 @@ const ROMAN = {
 	account_nameTitle: 'ner-e', // Нэр
 	account_number: 'orulčaγči-yin toγ-a', // Оролцогчийн дугаар
 	account_role: 'erke', // Эрх
-	account_roleContributor: 'orulčaγči', // Оролцогч
-	account_roleReviewer: 'qinaγči', // Хянагч
-	account_roleEditor: 'rēdakht1ur', // Редактор
-	account_roleOwner: 'erqileγči', // Эрхлэгч
 	account_save: 'qadaγalaqu', // Хадгалах
 	account_saved: 'qadaγalal-a.', // Хадгаллаа.
 	account_passkeys: 'nebterekü tülkigür', // Нэвтрэх түлхүүр
@@ -924,6 +887,10 @@ export type TextKey = keyof typeof ROMAN;
 
 const DIGIT_ZERO = 0x1810;
 
+/** Latin digits as Mongolian digits (U+1810–U+1819). */
+export const mongolianDigits = (text: string) =>
+	text.replace(/\d/g, (d) => String.fromCodePoint(DIGIT_ZERO + Number(d)));
+
 const MARKS: Record<string, string> = {
 	',': '\u1802',
 	'.': '\u1803',
@@ -943,9 +910,7 @@ const LATIN = new Set(['gzip']);
 const KEPT = /^(?:[A-Z][A-Za-z0-9]*|\{\w+\}%?|\d+\.\d+)$/;
 
 function word(token: string): string {
-	if (/^\d+$/.test(token)) {
-		return [...token].map((d) => String.fromCodePoint(DIGIT_ZERO + Number(d))).join('');
-	}
+	if (/^\d+$/.test(token)) return mongolianDigits(token);
 	if (KEPT.test(token) || LATIN.has(token)) return token;
 	return token
 		.split(/([.,?《》])/)

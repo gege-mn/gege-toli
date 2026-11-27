@@ -3,7 +3,6 @@
 	// what it changed. The history of an entry shows each change in full; the
 	// list of recent changes names the entry and the fields that changed.
 	import { REASONS } from '#lib/content/reasons.ts';
-	import { ROLE_TERMS } from '#lib/content/glossary.ts';
 	import type { Contributor } from '#lib/contributors.ts';
 	import type { EntryLink, EventView } from '#lib/history.ts';
 	import { m } from '#lib/paraglide/messages.js';
@@ -12,10 +11,10 @@
 	import EntryCard from './EntryCard.svelte';
 	import { EVENT_ICON, EVENT_LABEL, FIELD_LABEL } from './events.ts';
 	import FieldChanges from './FieldChanges.svelte';
-	import { numeral, termLabel } from './format.ts';
+	import { numeral, roleLabel, termLabel } from './format.ts';
 	import Hash from './Hash.svelte';
 	import Icon from './Icon.svelte';
-	import Person from './Person.svelte';
+	import PersonName from './PersonName.svelte';
 	import Text from './Text.svelte';
 	import When from './When.svelte';
 
@@ -58,7 +57,7 @@
 		<h3 class="what"><Text of={EVENT_LABEL[event.type]} /></h3>
 		<p class="meta">
 			<When at={event.at} time />
-			<Person person={who(event.actor)} />
+			<PersonName person={who(event.actor)} link />
 		</p>
 	</header>
 
@@ -68,10 +67,10 @@
 
 	{#if event.role && event.subject !== null}
 		<p class="role">
-			<Person person={who(event.subject)} />
-			<span class="term"><Text of={termLabel(ROLE_TERMS[event.role.from])} /></span>
+			<PersonName person={who(event.subject)} link />
+			<span class="term"><Text of={roleLabel(event.role.from)} /></span>
 			<span class="arrow" aria-hidden="true"><Icon name="arrow-right" size={16} /></span>
-			<span class="term strong"><Text of={termLabel(ROLE_TERMS[event.role.to])} /></span>
+			<span class="term strong"><Text of={roleLabel(event.role.to)} /></span>
 		</p>
 	{/if}
 

@@ -2,13 +2,13 @@
 	// An entry as a link: its bichig, its Cyrillic and romanization, and the
 	// shape of its review status. Across the words stand beside the script; in
 	// the bichig site they lie in columns after it.
-	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import type { Status } from '#lib/words.ts';
 	import Bichig from './Bichig.svelte';
 	import Card from './Card.svelte';
+	import { statusLabel } from './format.ts';
 	import Icon from './Icon.svelte';
-	import { spoken, type Message } from './words.ts';
+	import { spoken } from './words.ts';
 
 	type Props = {
 		entry: { id: number; bichig: string; roman: string; cyrillic: string[]; status: Status };
@@ -20,12 +20,6 @@
 	let { entry, as = 'div', size = 'lg', class: className }: Props = $props();
 
 	const vertical = isVertical();
-	const STATUS: Record<Status, Message> = {
-		ruled: m.statusRuled,
-		proposed: m.statusProposed,
-		unreviewed: m.statusUnreviewed,
-		rejected: m.statusRejected
-	};
 </script>
 
 <Card
@@ -41,7 +35,7 @@
 	</span>
 	<span class={['state', entry.status]}>
 		<Icon name={entry.status} size={16} />
-		<span class="vh">{spoken(STATUS[entry.status])}</span>
+		<span class="vh">{spoken(statusLabel(entry.status))}</span>
 	</span>
 </Card>
 

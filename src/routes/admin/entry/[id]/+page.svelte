@@ -5,7 +5,7 @@
 	// entry, by anyone but the owner, nothing changes at once: the change is
 	// filed as accepted by this editor and waits for a second.
 	import Confirm from '#lib/admin/Confirm.svelte';
-	import { formatDate, formatNumber } from '#lib/ui/format.ts';
+	import { formatDate, formatNumber, kindLabel, posLabel, statusLabel } from '#lib/ui/format.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import Refusal from '#lib/admin/Refusal.svelte';
 	import Section from '#lib/admin/Section.svelte';
@@ -36,28 +36,14 @@
 	const ruled = $derived(w.status === 'ruled');
 	const splittable = $derived(w.cyrillic.length >= 2 && w.status !== 'rejected');
 
-	const STATUS_OPTIONS = [
-		{ value: 'ruled', label: m.statusRuled },
-		{ value: 'proposed', label: m.statusProposed },
-		{ value: 'unreviewed', label: m.statusUnreviewed }
-	] as const;
-	const KIND_LABEL = { stem: m.admin_kindStem, form: m.admin_kindForm } as const;
-	const kinds = KINDS.map((k) => ({ value: k, label: KIND_LABEL[k] }));
-	const POS_LABEL = {
-		noun: m.admin_posNoun,
-		verb: m.admin_posVerb,
-		adjective: m.admin_posAdjective,
-		adverb: m.admin_posAdverb,
-		pronoun: m.admin_posPronoun,
-		numeral: m.admin_posNumeral,
-		postposition: m.admin_posPostposition,
-		particle: m.admin_posParticle,
-		conjunction: m.admin_posConjunction,
-		interjection: m.admin_posInterjection
-	} as const;
+	const STATUS_OPTIONS = (['ruled', 'proposed', 'unreviewed'] as const).map((value) => ({
+		value,
+		label: statusLabel(value)
+	}));
+	const kinds = KINDS.map((k) => ({ value: k, label: kindLabel(k) }));
 	const poses = [
 		{ value: '' as const, label: m.admin_posNone },
-		...POS.map((p) => ({ value: p, label: POS_LABEL[p] }))
+		...POS.map((p) => ({ value: p, label: posLabel(p) }))
 	];
 </script>
 

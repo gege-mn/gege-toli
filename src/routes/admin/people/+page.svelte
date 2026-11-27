@@ -2,8 +2,7 @@
 	// People, found by number or by name in any script, filtered by role and
 	// by block, newest first. The form is a plain GET, so every search has its
 	// own address.
-	import { formatDate } from '#lib/ui/format.ts';
-	import { ROLE } from '#lib/admin/labels.ts';
+	import { formatDate, roleLabel } from '#lib/ui/format.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import RoleBadge from '#lib/admin/RoleBadge.svelte';
 	import Section from '#lib/admin/Section.svelte';
@@ -25,7 +24,7 @@
 	const vertical = isVertical();
 	const roles = [
 		{ value: '', label: m.admin_filterAll },
-		...ROLES.map((role) => ({ value: role, label: ROLE[role] }))
+		...ROLES.map((role) => ({ value: role, label: roleLabel(role) }))
 	];
 	const blocks = [
 		{ value: '', label: m.admin_filterAll },

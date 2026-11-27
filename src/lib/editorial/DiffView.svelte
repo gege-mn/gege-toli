@@ -5,11 +5,11 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
+	import { kindLabel, posLabel } from '#lib/ui/format.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import type { Label, Message } from '#lib/ui/words.ts';
 	import type { Kind, Pos } from '#lib/words.ts';
 	import type { FieldDiff } from './diff.ts';
-	import { kindWords, posWords } from './words.ts';
 
 	type Props = {
 		diff: readonly FieldDiff[];
@@ -43,8 +43,8 @@
 	{#if v === undefined}<span class="none">—</span>
 	{:else if field === 'bichig'}<Bichig text={String(v)} size="lg" />
 	{:else if field === 'roman'}<code class="side" lang="mn-Latn">{v}</code>
-	{:else if field === 'kind'}<Text of={kindWords(v as Kind)} />
-	{:else if field === 'pos'}<Text of={posWords(v as Pos)} />
+	{:else if field === 'kind'}<Text of={kindLabel(v as Kind)} />
+	{:else if field === 'pos'}<Text of={posLabel(v as Pos)} />
 	{:else if field === 'unstableN'}<Text of={v ? m.ed_yes : m.ed_no} />
 	{:else if field === 'lang'}<Text of={m.ed_langMn} />
 	{:else if field === 'replacedBy'}<a class="upright-number" href={localize(`/w/${v}`)}>№ {v}</a>

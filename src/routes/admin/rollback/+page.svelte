@@ -4,7 +4,7 @@
 	// exactly what would happen, and only its own signed plan can be run, with
 	// a reason. A plan that moved since it was shown is refused and shown again.
 	import Confirm from '#lib/admin/Confirm.svelte';
-	import { clock, formatDate, formatNumber } from '#lib/ui/format.ts';
+	import { clock, formatDate, formatNumber, termLabel } from '#lib/ui/format.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import Refusal from '#lib/admin/Refusal.svelte';
 	import Section from '#lib/admin/Section.svelte';
@@ -12,8 +12,7 @@
 	import { REASONS } from '#lib/content/reasons.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { EntryLook } from '#lib/server/admin/rollback.ts';
-	import { getLocale, isBichig, isVertical, localize } from '#lib/shell/locale.ts';
-	import { phrase } from '#lib/shell/text.ts';
+	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
@@ -39,13 +38,7 @@
 	const nothing = $derived(!!view && view.restore.length === 0 && view.suggestions.length === 0);
 	const failed = $derived(form && form.form === 'run' ? form : null);
 
-	const locale = getLocale();
-	const reasons = REASONS.map((r) => ({
-		value: r.code,
-		label: isBichig(locale)
-			? { text: phrase(r.roman), twin: r.label['mn-MN'] }
-			: r.label[locale === 'en' ? 'en' : 'mn-MN']
-	}));
+	const reasons = REASONS.map((r) => ({ value: r.code, label: termLabel(r) }));
 </script>
 
 <Seo title={m.seo_adminRollbackTitle()} path="/admin/rollback" index={false} />

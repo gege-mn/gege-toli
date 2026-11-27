@@ -38,6 +38,16 @@
 {/if}
 
 <style>
+	a.person {
+		color: inherit;
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	a.person:hover {
+		color: var(--color-acc);
+	}
+
 	.number {
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;

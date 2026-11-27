@@ -44,9 +44,9 @@ const FEED_TEXT = {
 };
 
 const ACTION: Record<string, [string, string]> = {
-	'word.create': both(m.search_changeCreate),
-	'word.edit': both(m.search_changeEdit),
-	'word.split': both(m.search_changeSplit)
+	'word.create': both(m.log_typeCreate),
+	'word.edit': both(m.log_typeEdit),
+	'word.split': both(m.log_typeSplit)
 };
 
 const STATUS = Object.fromEntries(

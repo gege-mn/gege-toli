@@ -8,6 +8,7 @@ import Button from './Button.svelte';
 import Card from './Card.svelte';
 import Checkbox from './Checkbox.svelte';
 import Dialog from './Dialog.svelte';
+import { statusLabel } from './format.ts';
 import EmptyState from './EmptyState.svelte';
 import Icon from './Icon.svelte';
 import { ICONS, type IconName } from './icons.ts';
@@ -142,8 +143,8 @@ describe('the form controls', () => {
 
 	it('choose from a select across, and from radios standing as columns in bichig', () => {
 		const options = [
-			{ value: 'ruled', label: m.statusRuled },
-			{ value: 'proposed', label: m.statusProposed }
+			{ value: 'ruled', label: statusLabel('ruled') },
+			{ value: 'proposed', label: statusLabel('proposed') }
 		] as const;
 		const h = renderIn('en', Select, {
 			label: 'Status',

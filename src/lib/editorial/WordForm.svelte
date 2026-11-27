@@ -11,6 +11,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
 	import Field from '#lib/ui/Field.svelte';
+	import { kindLabel, posLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import TextArea from '#lib/ui/TextArea.svelte';
@@ -21,7 +22,6 @@
 	import { errorText, type ErrorKey, type FieldErrors } from './errors.ts';
 	import { proposalFrom, type WordForm } from './form.ts';
 	import SpellingInput from './SpellingInput.svelte';
-	import { kindWords, posWords } from './words.ts';
 
 	type Props = {
 		/** The entry as it stands; null for a new one. */
@@ -100,10 +100,10 @@
 		[cyrillic[i], cyrillic[j]] = [cyrillic[j], cyrillic[i]];
 	}
 
-	const kinds = KINDS.map((k) => ({ value: k, label: kindWords(k) }));
+	const kinds = KINDS.map((k) => ({ value: k, label: kindLabel(k) }));
 	const poses = [
 		{ value: '' as const, label: m.ed_posNone },
-		...POS.map((p) => ({ value: p, label: posWords(p) }))
+		...POS.map((p) => ({ value: p, label: posLabel(p) }))
 	];
 
 	const err = (key: ErrorKey | undefined) => errorText(key);

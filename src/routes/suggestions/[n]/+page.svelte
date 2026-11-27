@@ -11,8 +11,7 @@
 		reasonMeaning,
 		reasonWords,
 		seoText,
-		STATE_LABEL,
-		termWords
+		STATE_LABEL
 	} from '#lib/editorial/words.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
@@ -21,7 +20,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
-	import { formatDate, formatNumber } from '#lib/ui/format.ts';
+	import { formatDate, formatNumber, statusLabel, termLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -58,7 +57,7 @@
 	const reasons = $derived(
 		REASONS.filter((r) => data.editor || r.reviewer).map((r) => ({
 			value: r.code,
-			label: termWords(r)
+			label: termLabel(r)
 		}))
 	);
 	const editorBlocked = $derived(data.editor && !data.passkeyFresh);
@@ -209,8 +208,8 @@
 							name="status"
 							value="ruled"
 							options={[
-								{ value: 'ruled', label: m.statusRuled },
-								{ value: 'proposed', label: m.statusProposed }
+								{ value: 'ruled', label: statusLabel('ruled') },
+								{ value: 'proposed', label: statusLabel('proposed') }
 							]}
 							error={err('accept', 'status')}
 						/>

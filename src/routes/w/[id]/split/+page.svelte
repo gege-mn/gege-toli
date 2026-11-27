@@ -5,13 +5,14 @@
 	import { errorText, type FieldErrors } from '#lib/editorial/errors.ts';
 	import PageHead from '#lib/editorial/PageHead.svelte';
 	import { splitParts, type SplitPick } from '#lib/editorial/split.ts';
-	import { kindWords, posWords, seoText } from '#lib/editorial/words.ts';
+	import { seoText } from '#lib/editorial/words.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
 	import Field from '#lib/ui/Field.svelte';
+	import { kindLabel, posLabel, statusLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -52,16 +53,15 @@
 		pos
 	});
 	const parts = $derived(splitParts(data.base, pick));
-	const kinds = KINDS.map((k) => ({ value: k, label: kindWords(k) }));
+	const kinds = KINDS.map((k) => ({ value: k, label: kindLabel(k) }));
 	const poses = [
 		{ value: '' as const, label: m.ed_posNone },
-		...POS.map((p) => ({ value: p, label: posWords(p) }))
+		...POS.map((p) => ({ value: p, label: posLabel(p) }))
 	];
-	const statuses = [
-		{ value: 'ruled' as const, label: m.statusRuled },
-		{ value: 'proposed' as const, label: m.statusProposed },
-		{ value: 'unreviewed' as const, label: m.statusUnreviewed }
-	];
+	const statuses = (['ruled', 'proposed', 'unreviewed'] as const).map((value) => ({
+		value,
+		label: statusLabel(value)
+	}));
 </script>
 
 <Seo
