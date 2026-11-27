@@ -36,6 +36,8 @@ const isAcrossOnly = (key: string) =>
 /** The words a message is given; every other message is given none. */
 const PARAMS: Record<string, string[]> = {
 	pageNumber: ['page'],
+	seo_adminPersonTitle: ['name'],
+	seo_adminEntryTitle: ['id'],
 	info_updated: ['date'],
 	info_dlNoSnapshotHint: ['date'],
 	info_dlTaken: ['date'],

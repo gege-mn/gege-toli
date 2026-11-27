@@ -1,0 +1,716 @@
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import type { Locale } from '#lib/paraglide/runtime.js';
+import { first } from '#lib/server/db.ts';
+import { getEntry } from '#lib/server/entries.ts';
+import { editEntry, openRequests, planRollback, setRole } from '#lib/server/editorial/index.ts';
+import {
+	as,
+	at,
+	CARA,
+	ED,
+	EVE,
+	NEW,
+	OWNER,
+	proposal,
+	reset,
+	REV,
+	review,
+	seed,
+	word
+} from '#lib/server/editorial/test/fixtures.ts';
+import { sealPlan } from '#lib/server/admin/seal.ts';
+import { freshDb } from '#lib/server/test/db.ts';
+import type { SessionUser } from '#lib/session.ts';
+import { renderIn, snippet } from '#lib/testing/render.ts';
+import { load as layoutLoadRaw } from '../../routes/admin/+layout.server.ts';
+import Layout from '../../routes/admin/+layout.svelte';
+import { load as overviewLoadRaw } from '../../routes/admin/+page.server.ts';
+import Overview from '../../routes/admin/+page.svelte';
+import {
+	actions as entryActions,
+	load as entryLoadRaw
+} from '../../routes/admin/entry/[id]/+page.server.ts';
+import Entry from '../../routes/admin/entry/[id]/+page.svelte';
+import { load as peopleLoadRaw } from '../../routes/admin/people/+page.server.ts';
+import People from '../../routes/admin/people/+page.svelte';
+import {
+	actions as personActions,
+	load as personLoadRaw
+} from '../../routes/admin/people/[n]/+page.server.ts';
+import Person from '../../routes/admin/people/[n]/+page.svelte';
+import {
+	actions as rollbackActions,
+	load as rollbackLoadRaw
+} from '../../routes/admin/rollback/+page.server.ts';
+import Rollback from '../../routes/admin/rollback/+page.svelte';
+import {
+	adminEvent,
+	outcome,
+	RAW_INVISIBLE,
+	type AdminRequest
+} from './admin-event.test-helper.ts';
+import type { LayoutServerData as LayoutData } from '../../routes/admin/$types';
+import type { PageServerData as OverviewData } from '../../routes/admin/$types';
+import type { PageServerData as EntryData } from '../../routes/admin/entry/[id]/$types';
+import type { PageServerData as PeopleData } from '../../routes/admin/people/$types';
+import type { PageServerData as PersonData } from '../../routes/admin/people/[n]/$types';
+import type { PageServerData as RollbackData } from '../../routes/admin/rollback/$types';
+
+// SvelteKit's `PageServerLoad` type forgets what each load returns.
+const layoutLoad = (event: never) => layoutLoadRaw(event) as LayoutData;
+const overviewLoad = (event: never) => overviewLoadRaw(event) as Promise<OverviewData>;
+const entryLoad = (event: never) => entryLoadRaw(event) as Promise<EntryData>;
+const peopleLoad = (event: never) => peopleLoadRaw(event) as Promise<PeopleData>;
+const personLoad = (event: never) => personLoadRaw(event) as Promise<PersonData>;
+const rollbackLoad = (event: never) => rollbackLoadRaw(event) as Promise<RollbackData>;
+
+let db: D1Database;
+let dispose: () => Promise<void>;
+beforeAll(async () => ({ db, dispose } = await freshDb()));
+afterAll(() => dispose());
+beforeEach(async () => {
+	await reset(db);
+	await db.batch(
+		['passkeys', 'sessions', 'challenges', 'passkey_resets'].map((t) =>
+			db.prepare(`DELETE FROM ${t}`)
+		)
+	);
+	// The fixture's people have no address, as deleted accounts do; these are live.
+	await db.prepare("UPDATE users SET email = 'address-' || id").run();
+});
+
+const LOCALES: Locale[] = ['mn-Mong', 'mn-MN', 'en'];
+
+type Req = Omit<AdminRequest, 'db'> & { db?: D1Database };
+const ev = (path: string, r: Req) => adminEvent(path, { db, ...r });
+
+/** A load's result, the layout's data with it, as the page gets them. */
+async function view(path: string, load: (e: never) => unknown, r: Req) {
+	const { event } = ev(path, r);
+	const layout = layoutLoad(ev(path, r).event);
+	return { ...layout, ...((await load(event)) as object) } as never;
+}
+
+const roleOf = async (id: number) =>
+	(await first<{ role: string }>(db, 'SELECT role FROM users WHERE id = ?', id))?.role;
+
+/** Posts a form to an action, as `user`. */
+async function post(
+	path: string,
+	action: ((e: never) => unknown) | undefined,
+	user: SessionUser | null,
+	form: Record<string, string>,
+	more: Req = { user }
+) {
+	return outcome(() => action!(ev(path, { ...more, user, form }).event) as Promise<unknown>);
+}
+
+describe('who may see the admin pages', () => {
+	const pages = [
+		['/admin', overviewLoad, {}],
+		['/admin/people', peopleLoad, {}],
+		['/admin/people/5', personLoad, { n: '5' }],
+		['/admin/rollback', rollbackLoad, {}],
+		['/admin/entry/1', entryLoad, { id: '1' }]
+	] as [string, (e: never) => Promise<unknown>, Record<string, string>][];
+
+	it('sends the signed out to sign in, in their language, and back', async () => {
+		for (const [path, load, params] of pages) {
+			expect(await outcome(() => layoutLoad(ev(path, { user: null, params }).event))).toEqual({
+				redirect: `/signin?redirectTo=${encodeURIComponent(path)}`
+			});
+			expect(
+				await outcome(() => load(ev(path, { user: null, params, locale: 'mn-MN' }).event))
+			).toEqual({
+				redirect: `/mn/signin?redirectTo=${encodeURIComponent(`/mn${path}`)}`
+			});
+		}
+	});
+
+	it('refuses contributors and reviewers with 403, on every page', async () => {
+		await seed(db, word('aγula'));
+		for (const user of [as(CARA), as(REV), as(NEW)]) {
+			for (const [path, load, params] of pages) {
+				expect(await outcome(() => layoutLoad(ev(path, { user, params }).event))).toEqual({
+					status: 403
+				});
+				expect(await outcome(() => load(ev(path, { user, params }).event))).toEqual({
+					status: 403
+				});
+			}
+		}
+	});
+
+	it('lets editors and the owner look without a fresh passkey, and links the check', async () => {
+		await seed(db, word('aγula'));
+		for (const user of [as(ED, { passkeyFresh: false }), as(OWNER)]) {
+			for (const [path, load, params] of pages) {
+				const { event, headers } = ev(path, { user, params });
+				const layout = layoutLoad(event);
+				expect(layout.viewer.passkeyLink).toBe(
+					`/account?passkey=1&redirectTo=${encodeURIComponent(path)}`
+				);
+				expect(headers['cache-control']).toBe('private, no-store');
+				expect(await outcome(() => load(ev(path, { user, params }).event))).toHaveProperty('value');
+			}
+		}
+	});
+
+	it('sends an action without a fresh passkey to the check, and one before setup to setup', async () => {
+		const path = '/admin/people/5?do=block&/block';
+		const params = { n: '5' };
+		expect(
+			await post(
+				path,
+				personActions.block,
+				as(ED, { passkeyFresh: false }),
+				{ reason: 'r' },
+				{
+					user: null,
+					params
+				}
+			)
+		).toEqual({
+			redirect: `/account?passkey=1&redirectTo=${encodeURIComponent('/admin/people/5?do=block')}`
+		});
+		expect(
+			await post(
+				path,
+				personActions.block,
+				as(ED, { ready: false }),
+				{ reason: 'r' },
+				{
+					user: null,
+					params
+				}
+			)
+		).toEqual({
+			redirect: `/account/setup?redirectTo=${encodeURIComponent('/admin/people/5?do=block')}`
+		});
+		expect(
+			await post(path, personActions.block, as(REV), { reason: 'r' }, { user: null, params })
+		).toEqual({ status: 403 });
+		expect(await first(db, 'SELECT blocked_at FROM users WHERE id = ?', CARA)).toEqual({
+			blocked_at: null
+		});
+	});
+});
+
+describe('/admin', () => {
+	it('counts people and shows the requests waiting for a second editor, not one’s own', async () => {
+		await db.prepare("UPDATE users SET verified = '{}' WHERE id = ?").bind(REV).run();
+		await db
+			.prepare(
+				"INSERT INTO role_requests (subject, action, from_role, to_role, first_by, reason, state, created_at) VALUES (?, 'make-editor', 'reviewer', 'editor', ?, 'trusted', 'open', ?)"
+			)
+			.bind(REV, ED, '2026-11-28T00:00:00.000Z')
+			.run();
+		const ed = (await overviewLoad(ev('/admin', { user: as(ED) }).event)).overview;
+		expect(ed.people).toMatchObject({ editor: 2, total: 7 });
+		expect(ed.awaiting).toEqual([]);
+		expect(ed.mine.map((r) => r.subject)).toEqual([REV]);
+		const eve = (await overviewLoad(ev('/admin', { user: as(EVE) }).event)).overview;
+		expect(eve.awaiting.map((r) => [r.subject, r.firstBy])).toEqual([[REV, ED]]);
+		expect(eve.mine).toEqual([]);
+	});
+});
+
+describe('/admin/people', () => {
+	it('searches by number and filters by role and block', async () => {
+		const ids = async (q: string) =>
+			(await peopleLoad(ev(`/admin/people${q}`, { user: as(ED) }).event)).people.map((p) => p.id);
+		expect(await ids('?q=4')).toEqual([REV]);
+		expect(await ids('?role=editor')).toEqual([EVE, ED]);
+		expect(await ids('?role=nonsense')).toHaveLength(7);
+		expect(await ids('?blocked=1')).toEqual([]);
+		const filter = (await peopleLoad(ev('/admin/people?role=x&blocked=2', { user: as(ED) }).event))
+			.filter;
+		expect(filter).toEqual({ q: '', role: '', blocked: '' });
+	});
+});
+
+describe('/admin/people/[n]', () => {
+	const load = (n: number, user: SessionUser, query = '') =>
+		personLoad(ev(`/admin/people/${n}${query}`, { user, params: { n: String(n) } }).event);
+	const act = (
+		n: number,
+		name: keyof typeof personActions,
+		user: SessionUser,
+		form: Record<string, string>
+	) =>
+		post(`/admin/people/${n}?do=${name}&/${name}`, personActions[name], user, form, {
+			user,
+			params: { n: String(n) }
+		});
+
+	it('is 404 for no one, and shows a step only when it is offered', async () => {
+		expect(await outcome(() => load(99, as(ED)))).toEqual({ status: 404 });
+		expect(await outcome(() => load(0, as(ED)))).toEqual({ status: 404 });
+		expect((await load(CARA, as(ED), '?do=block')).step).toBe('block');
+		expect((await load(CARA, as(ED), '?do=setRole')).step).toBeNull();
+		expect((await load(CARA, as(OWNER), '?do=setRole')).step).toBe('setRole');
+		expect((await load(CARA, as(ED), '?do=nonsense&done=nonsense')).step).toBeNull();
+		expect((await load(CARA, as(ED), '?done=blocked')).done).toBe('blocked');
+	});
+
+	it('promotes, blocks with a private reason, and refuses an empty reason', async () => {
+		expect(await act(CARA, 'promote', as(ED), { reason: ' ' })).toMatchObject({
+			failure: 400,
+			data: { form: 'promote', code: 'invalid' }
+		});
+		// Not yet eligible: the form comes back with what was typed.
+		expect(await act(CARA, 'promote', as(ED), { reason: 'good work' })).toMatchObject({
+			data: { form: 'promote', values: { reason: 'good work' } }
+		});
+		expect(await roleOf(CARA)).toBe('contributor');
+		expect(await act(CARA, 'promote', as(OWNER), { reason: 'good work' })).toEqual({
+			redirect: '/admin/people/5?done=promoted'
+		});
+		expect(await roleOf(CARA)).toBe('reviewer');
+		expect(await act(CARA, 'block', as(ED), { reason: 'spam, privately' })).toEqual({
+			redirect: '/admin/people/5?done=blocked'
+		});
+		expect(await first(db, 'SELECT blocked_reason FROM users WHERE id = ?', CARA)).toEqual({
+			blocked_reason: 'spam, privately'
+		});
+		const d = await load(CARA, as(EVE));
+		expect(d.can.unblock).toEqual({ mode: 'direct' });
+		expect(d.detail.person.blockedReason).toBe('spam, privately');
+		expect(await act(CARA, 'unblock', as(EVE), { reason: 'sorry' })).toEqual({
+			redirect: '/admin/people/5?done=unblocked'
+		});
+	});
+
+	it('makes an editor only when a second editor agrees, never the same one', async () => {
+		await setRole(db, as(OWNER), CARA, { to: 'reviewer' }, at('2026-01-01T00:00:00.000Z'));
+		expect(await act(CARA, 'verify', as(ED), {})).toEqual({
+			redirect: '/admin/people/5?done=verified'
+		});
+
+		expect((await load(CARA, as(ED))).can.promote).toMatchObject({
+			to: 'editor',
+			mode: 'request',
+			eligible: true
+		});
+		expect(await act(CARA, 'promote', as(ED), { reason: 'trusted' })).toEqual({
+			redirect: '/admin/people/5?done=requested'
+		});
+		expect(await roleOf(CARA)).toBe('reviewer');
+		const [request] = await openRequests(db);
+
+		const mine = await load(CARA, as(ED));
+		expect(mine.can.agree).toBeNull();
+		expect(mine.can.cancel).toMatchObject({ own: true });
+		expect(await act(CARA, 'agree', as(ED), { request: String(request.id) })).toMatchObject({
+			failure: 409,
+			data: { code: 'same-editor' }
+		});
+		expect(await act(CARA, 'agree', as(EVE), { request: '999' })).toMatchObject({
+			failure: 409,
+			data: { code: 'state' }
+		});
+		expect(await act(REV, 'agree', as(EVE), { request: String(request.id) })).toMatchObject({
+			failure: 409,
+			data: { code: 'state' }
+		});
+		expect((await load(CARA, as(EVE))).can.agree?.id).toBe(request.id);
+		expect(await act(CARA, 'agree', as(EVE), { request: String(request.id) })).toEqual({
+			redirect: '/admin/people/5?done=agreed'
+		});
+		expect(await roleOf(CARA)).toBe('editor');
+		const roles = (await load(CARA, as(OWNER))).detail.roles;
+		expect(roles[0]).toMatchObject({ actor: EVE, from: 'reviewer', to: 'editor', first: ED });
+	});
+
+	it('lets an editor withdraw a request and another decline one', async () => {
+		expect(await act(EVE, 'demote', as(ED), { to: 'reviewer', reason: 'quiet' })).toEqual({
+			redirect: '/admin/people/3?done=requested'
+		});
+		let [request] = await openRequests(db);
+		expect(await act(EVE, 'cancel', as(ED), { request: String(request.id) })).toEqual({
+			redirect: '/admin/people/3?done=cancelled'
+		});
+		await act(EVE, 'block', as(ED), { reason: 'r' });
+		[request] = await openRequests(db);
+		expect(await act(EVE, 'cancel', as(OWNER), { request: String(request.id) })).toEqual({
+			redirect: '/admin/people/3?done=cancelled'
+		});
+		expect(await openRequests(db)).toEqual([]);
+		expect(await roleOf(EVE)).toBe('editor');
+	});
+
+	it('sets a role, the owner’s alone', async () => {
+		expect(await act(CARA, 'setRole', as(ED), { to: 'editor', reason: 'r' })).toMatchObject({
+			failure: 403
+		});
+		expect(await act(CARA, 'setRole', as(OWNER), { to: 'editor', reason: 'r' })).toEqual({
+			redirect: '/admin/people/5?done=role-set'
+		});
+		expect(await roleOf(CARA)).toBe('editor');
+	});
+
+	it('clears passkeys with a reason, and only the owner an editor’s', async () => {
+		await db
+			.prepare(
+				"INSERT INTO passkeys (id, user_id, public_key, counter, created_at) VALUES ('p5', 5, 'k', 0, ''), ('p3', 3, 'k', 0, '')"
+			)
+			.run();
+		expect((await load(CARA, as(ED))).can.clearPasskeys).toBe(true);
+		expect((await load(EVE, as(ED))).can.clearPasskeys).toBe(false);
+		expect(await act(CARA, 'clearPasskeys', as(ED), { reason: '' })).toMatchObject({
+			failure: 400
+		});
+		expect(await act(CARA, 'clearPasskeys', as(ED), { reason: 'asked by phone' })).toEqual({
+			redirect: '/admin/people/5?done=passkeys-cleared'
+		});
+		expect(await act(EVE, 'clearPasskeys', as(ED), { reason: 'r' })).toMatchObject({
+			failure: 403
+		});
+		expect(await act(EVE, 'clearPasskeys', as(OWNER), { reason: 'r' })).toEqual({
+			redirect: '/admin/people/3?done=passkeys-cleared'
+		});
+		const d = await load(CARA, as(EVE));
+		expect(d.detail.passkeys).toBe(0);
+		expect(d.detail.resets).toMatchObject([{ actor: ED, reason: 'asked by phone', removed: 1 }]);
+	});
+});
+
+describe('/admin/rollback', () => {
+	const FROM = '2026-11-27T00:00';
+	const TO = '2026-11-28T00:00';
+	const ask = `?of=${EVE}&from=${FROM}&to=${TO}`;
+	const dry = (user: SessionUser, query = ask, session?: string) =>
+		rollbackLoad(ev(`/admin/rollback${query}`, { user, session }).event);
+	const run = (user: SessionUser, form: Record<string, string>, session?: string) =>
+		post(`/admin/rollback${ask}&/run`, rollbackActions.run, user, form, { user, session });
+
+	let entry: number;
+	beforeEach(async () => {
+		entry = await seed(db, word('aγula'));
+		await editEntry(
+			db,
+			as(EVE),
+			entry,
+			{ proposal: proposal('aγula', { pos: 'noun' }), status: 'proposed', reason: 'r', version: 1 },
+			at('2026-11-27T10:00:00.000Z')
+		);
+	});
+
+	const sealed = async (user = as(ED)) => {
+		const shown = await dry(user);
+		expect(shown.plan).not.toBeNull();
+		return {
+			of: String(EVE),
+			from: shown.plan!.from,
+			to: shown.plan!.to,
+			seal: shown.plan!.seal,
+			reason: 'vandalism',
+			code: 'other'
+		};
+	};
+
+	it('shows the dry run of what was asked, and nothing before it is asked', async () => {
+		expect((await dry(as(ED), '')).plan).toBeNull();
+		const shown = await dry(as(ED));
+		expect(shown.plan?.view.restore.map((r) => r.now.id)).toEqual([entry]);
+		expect(shown.plan?.from).toBe('2026-11-27T00:00:00.000Z');
+		expect((await dry(as(ED), '?of=x&from=soon&to=2026-11-28')).invalid).toEqual(['of', 'from']);
+		expect((await dry(as(ED, { passkeyFresh: false }))).locked).toBe(true);
+		expect((await dry(as(ED), `?of=${OWNER}&from=${FROM}&to=${TO}`)).refused?.code).toBe(
+			'forbidden'
+		);
+	});
+
+	it('runs what was shown, and links the rollback and the entries it changed', async () => {
+		const form = await sealed();
+		const r = await run(as(ED), form);
+		expect(r).toHaveProperty('redirect');
+		const id = Number((r as { redirect: string }).redirect.split('done=')[1]);
+		const done = (await dry(as(ED), `?done=${id}`)).done!;
+		expect(done).toMatchObject({ event: id, of: EVE, actor: ED });
+		expect(done.entries.map((e) => e.id)).toEqual([entry]);
+		expect((await getEntry(db, entry))?.word.pos).toBeUndefined();
+	});
+
+	it('refuses without a reason, with an unknown code, or with a seal it did not write', async () => {
+		const form = await sealed();
+		expect(await run(as(ED), { ...form, reason: '' })).toMatchObject({
+			failure: 400,
+			data: { code: 'invalid' }
+		});
+		expect(await run(as(ED), { ...form, code: 'nonsense' })).toMatchObject({
+			failure: 400,
+			data: { code: 'invalid' }
+		});
+		expect(await run(as(ED), { ...form, seal: '' })).toMatchObject({
+			failure: 400,
+			data: { code: 'tampered' }
+		});
+		const [i, d, s] = form.seal.split('.');
+		const other = (d[0] === 'a' ? 'b' : 'a') + d.slice(1);
+		expect(await run(as(ED), { ...form, seal: `${i}.${other}.${s}` })).toMatchObject({
+			data: { code: 'tampered' }
+		});
+		expect(await run(as(ED), { ...form, to: '2026-11-29T00:00' })).toMatchObject({
+			data: { code: 'tampered' }
+		});
+		expect(await run(as(ED), form, 'another-session')).toMatchObject({
+			data: { code: 'tampered' }
+		});
+		expect(await run(as(EVE), form)).toMatchObject({ data: { code: 'tampered' } });
+		expect(await run(as(REV), form)).toEqual({ status: 403 });
+		expect(await first(db, "SELECT COUNT(*) AS n FROM events WHERE type = 'rollback'")).toEqual({
+			n: 0
+		});
+	});
+
+	it('refuses an old dry run, and one whose plan has moved since', async () => {
+		const form = await sealed();
+		const plan = await planRollback(db, as(ED), {
+			of: EVE,
+			from: form.from,
+			to: form.to,
+			reason: ''
+		});
+		const old = await sealPlan(
+			'session-token',
+			{ viewer: ED, of: EVE, from: form.from, to: form.to },
+			plan,
+			new Date(Date.now() - 31 * 60_000)
+		);
+		expect(await run(as(ED), { ...form, seal: old })).toMatchObject({
+			failure: 409,
+			data: { code: 'expired' }
+		});
+
+		await editEntry(
+			db,
+			as(EVE),
+			await seed(db, word('dalai')),
+			{
+				proposal: proposal('dalai', { kind: 'form' }),
+				status: 'proposed',
+				reason: 'r',
+				version: 1
+			},
+			at('2026-11-27T11:00:00.000Z')
+		);
+		expect(await run(as(ED), form)).toMatchObject({ failure: 409, data: { code: 'outdated' } });
+		expect(await first(db, "SELECT COUNT(*) AS n FROM events WHERE type = 'rollback'")).toEqual({
+			n: 0
+		});
+		expect(await run(as(ED), await sealed())).toHaveProperty('redirect');
+	});
+});
+
+describe('/admin/entry/[id]', () => {
+	const path = (id: number, a: string) => `/admin/entry/${id}?/${a}`;
+	const act = (
+		id: number,
+		a: 'edit' | 'rule' | 'reject',
+		user: SessionUser,
+		form: Record<string, string>
+	) => post(path(id, a), entryActions[a], user, form, { user, params: { id: String(id) } });
+	const load = (id: number, user: SessionUser, query = '') =>
+		entryLoad(ev(`/admin/entry/${id}${query}`, { user, params: { id: String(id) } }).event);
+
+	it('is 404 for no entry, and gives the form as the entry is', async () => {
+		expect(await outcome(() => load(99, as(ED)))).toEqual({ status: 404 });
+		const id = await seed(
+			db,
+			word('aγula', { cyrillic: ['уул', 'уулын'], misspellings: undefined })
+		);
+		const d = await load(id, as(ED), '?done=pending&s=3');
+		expect(d.edit).toMatchObject({
+			roman: 'aγula',
+			cyrillic: 'уул\nуулын',
+			kind: 'stem',
+			status: 'unreviewed'
+		});
+		expect([d.done, d.suggestion, d.entry.version, d.entry.needsSecond]).toEqual([
+			'pending',
+			3,
+			1,
+			false
+		]);
+	});
+
+	it('edits, rules and rejects, each with a reason and the version looked at', async () => {
+		const id = await seed(db, word('aγula'));
+		const edit = {
+			roman: 'aγula',
+			cyrillic: 'уул',
+			kind: 'stem',
+			pos: 'noun',
+			status: 'proposed',
+			reason: 'pos'
+		};
+		expect(await act(id, 'edit', as(ED), edit)).toMatchObject({
+			failure: 400,
+			data: { form: 'edit' }
+		});
+		expect(await act(id, 'edit', as(ED), { ...edit, version: '1' })).toEqual({
+			redirect: `/admin/entry/${id}?done=applied`
+		});
+		expect(await act(id, 'edit', as(ED), { ...edit, pos: 'verb', version: '1' })).toMatchObject({
+			failure: 409,
+			data: { code: 'stale' }
+		});
+		expect(await act(id, 'edit', as(ED), { ...edit, roman: '', version: '2' })).toMatchObject({
+			failure: 400,
+			data: { code: 'invalid', values: { roman: '' } }
+		});
+		expect(await act(id, 'rule', as(ED), { reason: 'checked', version: '2' })).toEqual({
+			redirect: `/admin/entry/${id}?done=applied`
+		});
+		expect((await load(id, as(ED))).entry.word.status).toBe('ruled');
+	});
+
+	it('files a change to a ruled entry for a second editor, unless the owner makes it', async () => {
+		const id = await seed(db, word('aγula', { status: 'ruled', review: review() }));
+		const other = await seed(db, word('aγulan'));
+		expect((await load(id, as(ED))).entry.needsSecond).toBe(true);
+		expect((await load(id, as(OWNER))).entry.needsSecond).toBe(false);
+		expect(
+			await act(id, 'reject', as(ED), { reason: 'r', version: '1', replacedBy: 'two' })
+		).toMatchObject({
+			failure: 400,
+			data: { code: 'invalid' }
+		});
+		const r = await act(id, 'reject', as(ED), {
+			reason: 'r',
+			version: '1',
+			replacedBy: String(other)
+		});
+		expect((r as { redirect: string }).redirect).toMatch(
+			new RegExp(`^/admin/entry/${id}\\?done=pending&s=\\d+$`)
+		);
+		const d = await load(id, as(EVE));
+		expect(d.entry.word.status).toBe('ruled');
+		expect(d.entry.waiting.map((w) => w.by)).toEqual([ED]);
+		expect(await act(id, 'rule', as(REV), { reason: 'r', version: '1' })).toEqual({ status: 403 });
+	});
+});
+
+describe('the pages, in each language', () => {
+	const pageOf = async (
+		locale: Locale,
+		path: string,
+		load: (e: never) => unknown,
+		params = {},
+		user = as(ED)
+	) => view(path, load, { user, params, locale });
+
+	const check = (locale: Locale, body: string, words: string[]) => {
+		expect(body).not.toMatch(RAW_INVISIBLE);
+		if (locale === 'mn-Mong') {
+			expect(body).toMatch(/[ᠠ-ᡂ]/);
+			expect(body).toContain('class="vh"');
+		}
+		for (const w of words) expect(body).toContain(w);
+	};
+
+	beforeEach(async () => {
+		await seed(db, word('aγula', { cyrillic: ['уул', 'уулын'] }));
+		await editEntry(
+			db,
+			as(EVE),
+			1,
+			{
+				proposal: proposal('aγula', { pos: 'noun', cyrillic: ['уул', 'уулын'] }),
+				status: 'proposed',
+				reason: 'r',
+				version: 1
+			},
+			at('2026-11-27T10:00:00.000Z')
+		);
+	});
+
+	it('render the layout, the overview and the people', async () => {
+		for (const locale of LOCALES) {
+			const say = (s: string, mn: string, en: string) =>
+				locale === 'en' ? en : locale === 'mn-MN' ? mn : s;
+			const layout = renderIn(
+				locale,
+				Layout,
+				{
+					data: await pageOf(locale, '/admin', () => ({})),
+					children: snippet('<p>inside</p>')
+				} as never,
+				{ path: '/admin', routeId: '/admin' }
+			);
+			check(locale, layout.body, ['inside', say('Тойм', 'Тойм', 'Overview')]);
+			const unfresh = renderIn(
+				locale,
+				Layout,
+				{
+					data: await pageOf(locale, '/admin', () => ({}), {}, as(ED, { passkeyFresh: false })),
+					children: snippet('')
+				} as never,
+				{ path: '/admin' }
+			);
+			expect(unfresh.body).toContain('passkey=1');
+
+			const o = renderIn(
+				locale,
+				Overview,
+				{ data: await pageOf(locale, '/admin', overviewLoad) } as never,
+				{ path: '/admin' }
+			);
+			check(locale, o.body, [say('Хүн', 'Хүн', 'People')]);
+
+			const p = renderIn(
+				locale,
+				People,
+				{ data: await pageOf(locale, '/admin/people', peopleLoad) } as never,
+				{ path: '/admin/people' }
+			);
+			check(locale, p.body, ['/admin/people/5', 'method="GET"']);
+		}
+	});
+
+	it('render a person, with the confirmation of a step and its required reason', async () => {
+		for (const locale of LOCALES) {
+			const data = await pageOf(locale, '/admin/people/5?do=block', personLoad, { n: '5' });
+			const { body } = renderIn(locale, Person, { data, form: null } as never, {
+				path: '/admin/people/5'
+			});
+			check(locale, body, ['method="POST"', '?do=block&amp;/block', 'name="reason"', 'required']);
+			const failed = renderIn(
+				locale,
+				Person,
+				{
+					data,
+					form: {
+						form: 'block',
+						code: 'invalid',
+						problems: ['reason is required'],
+						values: { reason: 'typed' }
+					}
+				} as never,
+				{ path: '/admin/people/5' }
+			);
+			check(locale, failed.body, ['typed', 'role="alert"']);
+		}
+	});
+
+	it('render the rollback’s dry run with its seal, and the entry’s forms', async () => {
+		for (const locale of LOCALES) {
+			const data = await pageOf(
+				locale,
+				`/admin/rollback?of=${EVE}&from=2026-11-27T00:00&to=2026-11-28T00:00`,
+				rollbackLoad
+			);
+			const { body } = renderIn(locale, Rollback, { data, form: null } as never, {
+				path: '/admin/rollback'
+			});
+			check(locale, body, ['name="seal"', '/w/1', 'name="reason"']);
+
+			const e = await pageOf(locale, '/admin/entry/1', entryLoad, { id: '1' });
+			const entry = renderIn(locale, Entry, { data: e, form: null } as never, {
+				path: '/admin/entry/1'
+			});
+			check(locale, entry.body, ['?/edit', '?/reject', '/w/1/split', 'name="version"']);
+		}
+	});
+});

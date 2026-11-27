@@ -9,7 +9,7 @@
 		label: Label;
 		value?: string;
 		name?: string;
-		type?: 'text' | 'email' | 'search' | 'url' | 'tel' | 'password' | 'number';
+		type?: 'text' | 'email' | 'search' | 'url' | 'tel' | 'password' | 'number' | 'datetime-local';
 		hint?: Label;
 		error?: Label;
 		optional?: boolean;

@@ -85,7 +85,35 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 | `/account`                | signed in | name, how it is shown, passkeys, sign out, delete                       |
 | `/account?passkey=1`      | signed in | the passkey check editor actions send to, then back to `redirectTo`     |
 | `/signout`                | signed in | POST only: ends the session (a GET only goes home)                      |
-| `/admin`                  | editor+   | people and roles, promotion candidates, rollback                        |
+| `/admin`                  | editor+   | counts, requests waiting for a second editor, promotion candidates      |
+| `/admin/people`           | editor+   | people by number or name, role and block                                |
+| `/admin/people/[n]`       | editor+   | a person's roles, work, thresholds, and what the viewer may do to them  |
+| `/admin/rollback`         | editor+   | one person's changes in a window: the dry run, then the run             |
+| `/admin/entry/[id]`       | editor+   | an editor's own edit, rule and reject of an entry, and the split link   |
+
+The admin pages:
+
+- Editors and the owner only: the signed out go to sign in, anyone else gets
+  403, and nothing there is cached (`private, no-store`). Looking needs no
+  passkey; every action, and the rollback's dry run, needs one confirmed in
+  the last 12 hours, and the pages link the check
+  (`/account?passkey=1&redirectTo=…`) until then. They guard with
+  `src/lib/server/guard.ts`: `allowed(event, 'see-admin')`, and
+  `freshPasskey` for an action.
+- Every action is a plain form, without JavaScript: `?do=<step>` shows its
+  confirmation, what it will do, and a reason field where the action takes
+  one; the post goes back to the page with `?done=<outcome>`, or shows the
+  domain's refusal beside the form with what was typed. What a viewer is
+  offered (`abilities()`) follows `can()` and the second-editor rules; the
+  editorial domain checks each again.
+- The person's page shows the private side too: the block reason, the
+  blocks, the passkey resets. It says so.
+- The rollback runs only what its dry run showed. The page that shows the
+  plan seals it: an HMAC-SHA256, keyed by the session's own token, of the
+  viewer, the person, the window, the time and the plan's SHA-256. The run
+  refuses a seal that does not hold (`tampered`), one older than 30 minutes
+  (`expired`), and a plan that, computed again, is not the one shown
+  (`outdated`), and shows the new dry run instead.
 
 The texts, the downloads and the contributors:
 
@@ -324,6 +352,20 @@ CREATE INDEX words_review_by ON words (json_extract(doc, '$.review.by'))
   WHERE json_extract(doc, '$.review.by') IS NOT NULL;
 ```
 
+`0005_admin.sql`, for the admin pages:
+
+```sql
+CREATE TABLE passkey_resets (                 -- who cleared whose passkeys, and why; not public
+  id      INTEGER PRIMARY KEY,
+  subject INTEGER NOT NULL,
+  actor   INTEGER NOT NULL,                   -- the editor, or the subject themselves from owner:recover
+  reason  TEXT NOT NULL,
+  removed INTEGER NOT NULL,                   -- how many passkeys there were
+  at      TEXT NOT NULL
+);
+CREATE INDEX passkey_resets_subject ON passkey_resets (subject, id);
+```
+
 ### The event log
 
 Every public change is an event, appended and never updated or deleted. The
@@ -456,6 +498,20 @@ the hash before it across files, every hash recomputed, `actor`, `subject` and
   minutes, its id in the cookie `toli-challenge`.
 - The owner is contributor 1. `pnpm run db:owner` gives the address in
   `TOLI_OWNER_EMAIL` (`.dev.vars`, never committed) to contributor 1.
+- Someone who has lost every passkey asks an editor, who clears them from
+  `/admin/people/[n]` with a reason saying how they knew it was that person.
+  It removes the passkeys and ends every session and challenge, so whoever
+  holds an old session cannot add a passkey of their own; the person signs in
+  by email and adds a new one. Only the owner clears an editor's: an editor's
+  powers would otherwise rest on an inbox. Each clearing is a row in
+  `passkey_resets`, not an event, shown only to editors.
+- The owner, who has no one above them, recovers with
+  `pnpm run owner:recover` (`scripts/owner-recover.ts`): it clears contributor
+  1's passkeys, sessions and challenges, logs it in `passkey_resets` as
+  `owner:recover`, and checks that nothing is left. It is local by default;
+  `node scripts/owner-recover.ts --remote` does it in production, run by the
+  owner by hand from a checkout with Wrangler signed in. Nothing changes when
+  contributor 1 is not the owner. Then sign in by email and add a passkey.
 
 ### The auth modules
 
@@ -476,7 +532,7 @@ account pages call), `hook.ts` (`loadUser`, for `hooks.server.ts`),
 - Adding or removing a passkey on an account that has one needs one of its
   passkeys confirmed in this session, so a stolen session cannot add its own
   and pass for an editor. The first rests on the email sign-in alone. Someone
-  who has lost every passkey is helped by an editor (`clearPasskeys`).
+  who has lost every passkey is helped by an editor (see above).
 - Deleting an account removes the address, sessions, passkeys and pending
   links; the number, name and contributions stay, shown by number. Someone
   with passkeys confirms one first; the owner cannot. The same address signing
@@ -819,7 +875,9 @@ part some of them and none to both, and gives both parts one status.
 - Promotion by an editor needs `eligibility()` met: accepted and decided
   suggestions and the first one's date from `suggestions`, time as reviewer
   from the last `role.change` to `reviewer`, the checked name from
-  `users.verified`. The owner promotes without it.
+  `users.verified`, which an editor marks from the person's admin page after
+  checking the name against an official document (`setVerified`; it is not an
+  event). The owner promotes without it.
 - A request that waits is a `role_requests` row, one open per person. The
   second agrees by taking the same action or through `agreeRequest`; the
   editor who asked can withdraw it and another editor can decline it
@@ -891,40 +949,42 @@ draft 'Кирилл'` drafts the romanization from the converter and the
 
 ## Code layout
 
-| path                                  | what                                                                                                               |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `src/lib/words.ts`, `contributors.ts` | the public formats and their checks                                                                                |
-| `src/lib/server/db.ts`                | D1 helpers: typed queries, batches, paging                                                                         |
-| `src/lib/server/events.ts`            | the event log: append, read, verify the chain                                                                      |
-| `src/lib/server/entries.ts`           | read and change entries; `planEntryChanges` for other batches                                                      |
-| `src/lib/server/auth/`                | tokens, sessions, passkeys, mail, Turnstile, rate limits, `next.ts` (`safeNext`)                                   |
-| `src/lib/server/guard.ts`             | signed in, ready, allowed, fresh passkey: one call at the top of a load or action                                  |
-| `src/lib/server/account.ts`           | what the account forms read: the name without JavaScript, the sent-to cookie                                       |
-| `src/lib/account/`                    | the name fields and their preview, the passkey buttons and their browser side                                      |
-| `src/lib/server/policy.ts`            | roles, what each may do, promotion thresholds                                                                      |
-| `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback                                                           |
-| `src/lib/events/`                     | the event hash, the public event format and its file checker                                                       |
-| `src/lib/server/export/`              | the nightly export and monthly snapshots                                                                           |
-| `src/lib/search/`                     | folding (shared with the browser) and the search statement                                                         |
-| `src/lib/server/search.ts`            | runs search and spelling lookups; `suggest.ts`, `feeds.ts`                                                         |
-| `src/lib/server/platform.ts`          | bindings and `ORIGIN` for routes, the data centre's cache                                                          |
-| `src/lib/server/cache.ts`             | `Cache-Control` for public pages, page numbers from the address                                                    |
-| `src/lib/server/people.ts`            | contributors: names, counts, what each reviewed and did, role history                                              |
-| `src/lib/server/texts.ts`             | the long texts for a page, with the live word count and links in its language                                      |
-| `src/lib/server/downloads.ts`         | the snapshot manifest and the export head from R2, as the download page shows them                                 |
-| `src/lib/people.ts`                   | a person's name in the page's script, with fallbacks; `№ n` for those shown by number                              |
-| `src/lib/info/`                       | what the text pages share (`TextPage.svelte`) and the role and event labels                                        |
-| `src/lib/server/history.ts`           | events as the history, changes and log pages show them; `people.ts`, `cache.ts`                                    |
-| `src/lib/diff.ts`, `history.ts`       | an entry's changes field by field; the event views the pages are given                                             |
-| `src/lib/shell/`                      | locales, the two shells, the rail and top bar, language menu and offer, bichig text                                |
-| `src/lib/ui/`                         | components, each laid out in either mode                                                                           |
-| `src/lib/testing/`                    | test helpers: `renderIn(locale, Component, props, page)`                                                           |
-| `src/lib/bichig/`                     | romanization, code points, checks, drafts for `ScriptInput`                                                        |
-| `src/lib/content/`                    | long texts (Markdown in `.ts`), rejection reasons, glossary                                                        |
-| `src/routes/`                         | pages, thin: they load through `src/lib/server` and render                                                         |
-| `worker/`                             | the Worker entry: SvelteKit's fetch plus `scheduled`                                                               |
-| `scripts/`                            | `check-data.ts`, `seed.ts`, `owner.ts`, `export-local.ts`, `bichig-messages.ts`, `draft-bichig.ts`, `paraglide.js` |
-| `migrations/`                         | D1 migrations                                                                                                      |
+| path                                  | what                                                                                                                                   |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/lib/words.ts`, `contributors.ts` | the public formats and their checks                                                                                                    |
+| `src/lib/server/db.ts`                | D1 helpers: typed queries, batches, paging                                                                                             |
+| `src/lib/server/events.ts`            | the event log: append, read, verify the chain                                                                                          |
+| `src/lib/server/entries.ts`           | read and change entries; `planEntryChanges` for other batches                                                                          |
+| `src/lib/server/auth/`                | tokens, sessions, passkeys, mail, Turnstile, rate limits, `next.ts` (`safeNext`)                                                       |
+| `src/lib/server/guard.ts`             | signed in, ready, allowed, fresh passkey: one call at the top of a load or action                                                      |
+| `src/lib/server/account.ts`           | what the account forms read: the name without JavaScript, the sent-to cookie                                                           |
+| `src/lib/account/`                    | the name fields and their preview, the passkey buttons and their browser side                                                          |
+| `src/lib/server/policy.ts`            | roles, what each may do, promotion thresholds                                                                                          |
+| `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback                                                                               |
+| `src/lib/server/admin/`               | what the admin pages read and do: people, abilities, passkey resets, the rollback seal                                                 |
+| `src/lib/admin/`                      | the admin pages' components, labels and steps                                                                                          |
+| `src/lib/events/`                     | the event hash, the public event format and its file checker                                                                           |
+| `src/lib/server/export/`              | the nightly export and monthly snapshots                                                                                               |
+| `src/lib/search/`                     | folding (shared with the browser) and the search statement                                                                             |
+| `src/lib/server/search.ts`            | runs search and spelling lookups; `suggest.ts`, `feeds.ts`                                                                             |
+| `src/lib/server/platform.ts`          | bindings and `ORIGIN` for routes, the data centre's cache                                                                              |
+| `src/lib/server/cache.ts`             | `Cache-Control` for public pages, page numbers from the address                                                                        |
+| `src/lib/server/people.ts`            | contributors: names, counts, what each reviewed and did, role history                                                                  |
+| `src/lib/server/texts.ts`             | the long texts for a page, with the live word count and links in its language                                                          |
+| `src/lib/server/downloads.ts`         | the snapshot manifest and the export head from R2, as the download page shows them                                                     |
+| `src/lib/people.ts`                   | a person's name in the page's script, with fallbacks; `№ n` for those shown by number                                                  |
+| `src/lib/info/`                       | what the text pages share (`TextPage.svelte`) and the role and event labels                                                            |
+| `src/lib/server/history.ts`           | events as the history, changes and log pages show them; `people.ts`, `cache.ts`                                                        |
+| `src/lib/diff.ts`, `history.ts`       | an entry's changes field by field; the event views the pages are given                                                                 |
+| `src/lib/shell/`                      | locales, the two shells, the rail and top bar, language menu and offer, bichig text                                                    |
+| `src/lib/ui/`                         | components, each laid out in either mode                                                                                               |
+| `src/lib/testing/`                    | test helpers: `renderIn(locale, Component, props, page)`                                                                               |
+| `src/lib/bichig/`                     | romanization, code points, checks, drafts for `ScriptInput`                                                                            |
+| `src/lib/content/`                    | long texts (Markdown in `.ts`), rejection reasons, glossary                                                                            |
+| `src/routes/`                         | pages, thin: they load through `src/lib/server` and render                                                                             |
+| `worker/`                             | the Worker entry: SvelteKit's fetch plus `scheduled`                                                                                   |
+| `scripts/`                            | `check-data.ts`, `seed.ts`, `owner.ts`, `owner-recover.ts`, `export-local.ts`, `bichig-messages.ts`, `draft-bichig.ts`, `paraglide.js` |
+| `migrations/`                         | D1 migrations                                                                                                                          |
 
 Server modules take the `D1Database` (and other bindings) as arguments, so
 tests can pass a local one. Routes get them through `bindings(event)`
