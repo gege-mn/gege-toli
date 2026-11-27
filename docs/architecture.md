@@ -80,19 +80,44 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 | `/account`                | signed in | name, how it is shown, passkeys, sign out                               |
 | `/admin`                  | editor+   | people and roles, promotion candidates, rollback                        |
 
+The texts, the downloads and the contributors:
+
+- `/about`, `/policy`, `/terms` and `/privacy` render `src/lib/content/`
+  through `src/lib/server/texts.ts`; `/about` fills in the live word count
+  (all entries but the rejected). Across, they are long-form reading with a
+  "last updated" date, and `/policy` and `/terms` list their sections
+  (`renderWithOutline` gives the h2 and h3 ids). On the bichig canvas the
+  title stands in bichig and the Cyrillic text lies across in reading panels
+  that fill a column and then the next (`Prose.svelte`), since the texts have
+  no bichig; `/about` first shows its bichig summary (`aboutBichig`) in
+  columns.
+- `/download` reads `snapshots/manifest.json` and `export/head.json` from R2
+  (`src/lib/server/downloads.ts`); with no manifest it says the first snapshot
+  comes on the 1st. A snapshot file is served at `/dl/<month>/<name>`, which
+  is `snapshots/<month>/<name>` in R2, and `/dl/<month>/SHA256SUMS` beside it.
+- `/contributors` and `/u/[n]` read `src/lib/server/people.ts`. Its counts are
+  kept simple: accepted suggestions are the `suggestion.accept` events on
+  suggestions the person opened, reviews the entries whose `review.by` is
+  theirs, changes every event they made but `word.import`. Someone shown by
+  number is given to the page as their number only: no name, role, joined day
+  or role history leaves the server.
+- Public pages that are the same for everyone set `Cache-Control` through
+  `publicPage(event, seconds)` (`src/lib/server/cache.ts`): `public` with
+  `stale-while-revalidate`, `private, no-cache` when signed in.
+
 ### Not localized
 
-| path                         | what                                                   |
-| ---------------------------- | ------------------------------------------------------ |
-| `/data/words/[shard].jsonl`  | last night's export, from R2                           |
-| `/data/contributors.jsonl`   | last night's contributors                              |
-| `/data/events/[month].jsonl` | last night's event log, one file per month             |
-| `/data/head.json`            | what that export holds, below                          |
-| `/dl/[...path]`              | monthly snapshots from R2, `manifest.json` lists them  |
-| `/sitemap.xml`               | the sitemap index; `?page=n` the sitemaps, below       |
-| `/robots.txt`                |                                                        |
-| `/changes.atom`              | the latest changes to entries, in Cyrillic and English |
-| `/api/suggest?q=`            | suggestions as a query is typed, below                 |
+| path                         | what                                                                                                      |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `/data/words/[shard].jsonl`  | last night's export, from R2                                                                              |
+| `/data/contributors.jsonl`   | last night's contributors                                                                                 |
+| `/data/events/[month].jsonl` | last night's event log, one file per month                                                                |
+| `/data/head.json`            | what that export holds, below                                                                             |
+| `/dl/[...path]`              | monthly snapshots from R2, `manifest.json` lists them; `/dl/<month>/<name>` is `snapshots/<month>/<name>` |
+| `/sitemap.xml`               | the sitemap index; `?page=n` the sitemaps, below                                                          |
+| `/robots.txt`                |                                                                                                           |
+| `/changes.atom`              | the latest changes to entries, in Cyrillic and English                                                    |
+| `/api/suggest?q=`            | suggestions as a query is typed, below                                                                    |
 
 ## Data
 
@@ -256,6 +281,13 @@ CREATE TABLE comments (
   hidden_by     INTEGER
 );
 CREATE INDEX comments_suggestion ON comments (suggestion_id, id);
+```
+
+`0004_people.sql`, for the contributors' pages:
+
+```sql
+CREATE INDEX words_review_by ON words (json_extract(doc, '$.review.by'))
+  WHERE json_extract(doc, '$.review.by') IS NOT NULL;
 ```
 
 ### The event log
@@ -578,6 +610,12 @@ draft 'Кирилл'` drafts the romanization from the converter and the
 | `src/lib/search/`                     | folding (shared with the browser) and the search statement                                      |
 | `src/lib/server/search.ts`            | runs search and spelling lookups; `suggest.ts`, `feeds.ts`                                      |
 | `src/lib/server/platform.ts`          | bindings and `ORIGIN` for routes, the data centre's cache                                       |
+| `src/lib/server/cache.ts`             | `Cache-Control` for public pages, page numbers from the address                                 |
+| `src/lib/server/people.ts`            | contributors: names, counts, what each reviewed and did, role history                           |
+| `src/lib/server/texts.ts`             | the long texts for a page, with the live word count and links in its language                   |
+| `src/lib/server/downloads.ts`         | the snapshot manifest and the export head from R2, as the download page shows them              |
+| `src/lib/people.ts`                   | a person's name in the page's script, with fallbacks; `№ n` for those shown by number           |
+| `src/lib/info/`                       | what the text pages share (`TextPage.svelte`) and the role and event labels                     |
 | `src/lib/shell/`                      | locales, the two shells, the rail and top bar, language menu and offer, bichig text             |
 | `src/lib/ui/`                         | components, each laid out in either mode                                                        |
 | `src/lib/testing/`                    | test helpers: `renderIn(locale, Component, props, page)`                                        |

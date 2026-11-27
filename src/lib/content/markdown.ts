@@ -6,6 +6,15 @@
 export interface RenderOptions {
 	/** Rewrites a relative link, for example to add the locale's prefix. */
 	href?: (url: string) => string;
+	/** Gives each heading of level 2 and 3 an id, so a table of contents can link to it. */
+	ids?: boolean;
+}
+
+export interface Heading {
+	level: number;
+	id: string;
+	/** The heading's text, without its Markdown. */
+	text: string;
 }
 
 export interface Link {
@@ -44,6 +53,26 @@ const PUNCTUATION = /[!-/:-@[-`{-~]/;
 interface Context {
 	options: RenderOptions;
 	links: Link[];
+	headings: Heading[];
+}
+
+const plain = (text: string) =>
+	text
+		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+		.replace(/\\([!-/:-@[-`{-~])/g, '$1')
+		.replace(/[*_`]/g, '')
+		.trim();
+
+// An id made of the heading's own words, in any script: `## Who decides` is `who-decides`.
+function headingId(text: string, taken: readonly Heading[]): string {
+	const base =
+		text
+			.toLowerCase()
+			.replace(/[^\p{L}\p{N}]+/gu, '-')
+			.replace(/^-+|-+$/g, '') || 'section';
+	let id = base;
+	for (let n = 2; taken.some((h) => h.id === id); n++) id = `${base}-${n}`;
+	return id;
 }
 
 function linkHtml(label: string, url: string, ctx: Context, inLink: boolean): string {
@@ -232,7 +261,14 @@ function blocks(lines: string[], ctx: Context): string[] {
 		const heading = HEADING.exec(line);
 		if (heading) {
 			const level = heading[1].length;
-			out.push(`<h${level}>${inline(heading[2], ctx)}</h${level}>`);
+			let attrs = '';
+			if (ctx.options.ids && (level === 2 || level === 3)) {
+				const text = plain(heading[2]);
+				const id = headingId(text, ctx.headings);
+				ctx.headings.push({ level, id, text });
+				attrs = ` id="${escapeHtml(id)}"`;
+			}
+			out.push(`<h${level}${attrs}>${inline(heading[2], ctx)}</h${level}>`);
 			i++;
 			continue;
 		}
@@ -288,13 +324,19 @@ function blocks(lines: string[], ctx: Context): string[] {
 }
 
 function parse(markdown: string, options: RenderOptions) {
-	const ctx: Context = { options, links: [] };
+	const ctx: Context = { options, links: [], headings: [] };
 	const html = blocks(markdown.replace(/\r\n?/g, '\n').split('\n'), ctx).join('\n');
-	return { html, links: ctx.links };
+	return { html, links: ctx.links, headings: ctx.headings };
 }
 
 export const renderMarkdown = (markdown: string, options: RenderOptions = {}) =>
 	parse(markdown, options).html;
+
+/** The text as HTML, and its headings of level 2 and 3 with the ids they were given. */
+export function renderWithOutline(markdown: string, options: RenderOptions = {}) {
+	const { html, headings } = parse(markdown, { ...options, ids: true });
+	return { html, headings };
+}
 
 /** Every link target in a text, and whether it is rendered as a link. */
 export const linksIn = (markdown: string) => parse(markdown, {}).links;
