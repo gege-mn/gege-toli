@@ -555,7 +555,8 @@ account pages call), `hook.ts` (`loadUser`, for `hooks.server.ts`),
   the address in the URL.
 - `redirectTo` is only ever a path on this site (`safeNext` in
   `auth/next.ts`: from the root, no `//`, no backslash, no control characters,
-  never a sign-in page). It rides in the sign-in link itself, so it survives a
+  no dot segments and no `%2F` or `%5C` in the path, encoded or not, nothing
+  that resolves to a path starting `//`, never a sign-in page). It rides in the sign-in link itself, so it survives a
   link opened in another browser; `/auth/verify` sends a person without a name
   to `/account/setup?redirectTo=…` and everyone else to it, or home.
 - The verify page is `no-store` and `no-referrer`: its address holds the token.

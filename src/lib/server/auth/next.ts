@@ -7,6 +7,12 @@ const SIGN_IN_PAGES = /^(?:\/(?:mn|en))?\/(?:signin|signout|auth)(?:\/|$)/;
 // eslint-disable-next-line no-control-regex
 const CONTROL = /[\u0000-\u001F\u007F]/;
 
+// A dot segment, as written or encoded, and an encoded slash or backslash:
+// resolving `/.//evil.example` or `/%2e//x` leaves `//evil.example`, which a
+// browser reads as another host.
+const DOT_SEGMENT = /(?:^|\/)(?:\.|%2e){1,2}(?:\/|\?|#|$)/i;
+const ENCODED_SLASH = /%(?:2f|5c)/i;
+
 /**
  * Where to go back to after signing in, from a `redirectTo` that anyone can
  * write into an address: a path on this site, from its root, or null. Never
@@ -18,6 +24,8 @@ export function safeNext(raw: unknown): string | null {
 	if (!raw.startsWith('/') || raw.startsWith('//') || raw.includes('\\') || CONTROL.test(raw)) {
 		return null;
 	}
+	const path = raw.split(/[?#]/, 1)[0];
+	if (DOT_SEGMENT.test(path) || ENCODED_SLASH.test(path)) return null;
 	let url: URL;
 	try {
 		url = new URL(raw, BASE);
@@ -25,5 +33,8 @@ export function safeNext(raw: unknown): string | null {
 		return null;
 	}
 	if (url.origin !== BASE || SIGN_IN_PAGES.test(url.pathname)) return null;
-	return url.pathname + url.search + url.hash;
+	if (url.pathname.startsWith('//') || url.pathname.includes('\\')) return null;
+	const next = url.pathname + url.search + url.hash;
+	// What a browser makes of the answer, read again, must still be this site.
+	return new URL(next, BASE).origin === BASE ? next : null;
 }

@@ -68,6 +68,45 @@ describe('safeNext', () => {
 		}
 		expect(safeNext('/signing-off')).toBe('/signing-off');
 	});
+
+	it('refuses paths that resolve, or a browser reads, as another host', () => {
+		for (const bad of [
+			'/.//evil.example',
+			'/..//evil.example',
+			'/a/..//evil.example',
+			'/a/./..//evil.example',
+			'/%2e//evil.example',
+			'/%2E%2e//evil.example',
+			'/.%2e//evil.example',
+			'/%2e/%2e%2e//evil.example',
+			'/%2F%2Fevil.example',
+			'/%2f/evil.example',
+			'/%5Cevil.example',
+			'/%5cevil.example',
+			'/\\evil.example',
+			'/\t/evil.example',
+			'/\n/evil.example',
+			'/\r\n/evil.example',
+			'/./\\evil.example',
+			'https:evil.example',
+			'https:/evil.example',
+			'http://evil.example',
+			'/.',
+			'/..',
+			'/a/..',
+			'/a/%2e%2e?x=1'
+		]) {
+			expect(safeNext(bad), JSON.stringify(bad)).toBeNull();
+		}
+	});
+
+	it('keeps dots and encodings that are not segments or slashes', () => {
+		expect(safeNext('/w/5.json')).toBe('/w/5.json');
+		expect(safeNext('/a..b/c')).toBe('/a..b/c');
+		expect(safeNext('/search?q=..%2F%2F')).toBe('/search?q=..%2F%2F');
+		expect(safeNext('/search?q=%D0%B0')).toBe('/search?q=%D0%B0');
+		expect(safeNext('/a#/..//evil.example')).toBe('/a#/..//evil.example');
+	});
 });
 
 describe('the guards', () => {
