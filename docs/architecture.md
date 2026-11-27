@@ -36,6 +36,21 @@ A first visit opens in bichig; another language is offered, never forced, and a
 choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 `/w/5`. Pages are listed below without their prefix.
 
+- The locale is read from the prefix by a custom Paraglide strategy
+  (`src/lib/shell/locale.ts`: `PREFIX`, `localize`, `delocalize`); every
+  internal link is `localize(path)`. `hooks.server.ts` writes `lang`, `dir`
+  and `data-mode` on `<html>` before the first paint.
+- The cookie `toli-locale` (a year, written in the browser by the language
+  menu and the offer) is the only thing that moves a visitor: a `GET` of a
+  document at an unprefixed address is sent (307, `vary: cookie`) to the same
+  page in the remembered language. A prefixed address is always shown as
+  asked, and `Accept-Language` never moves anyone.
+- The offer (`LanguageOffer.svelte`) is decided in the browser from
+  `navigator.languages`, on bichig pages only, while nothing is remembered;
+  saying no remembers bichig.
+- Paths that are not localized have no prefixed address: `/en/data/head.json`
+  is a 404.
+
 ### Pages
 
 | route                     | who       | what                                                                    |
@@ -332,29 +347,70 @@ the rest.
 - `.github/workflows/sync.yml` runs at 03:30 UTC: if `/data/head.json` moved,
   it downloads the export into `data/`, runs `check:data`, and commits.
 
+## Interface
+
+- **Two shells.** The root layout picks `VerticalShell` (bichig: a rail down
+  the left edge with the mark, the site's name, the places as icons named in
+  bichig beside them, the language and the account; the page on a canvas that
+  scrolls sideways, `canvas.ts` mapping the wheel and keys onto it; the footer
+  at the canvas's far right end) or `HorizontalShell` (the `TopBar` and an
+  ordinary page). The places are listed once, in `src/lib/shell/nav.ts`.
+- **One component per page, laid out by mode** (`isVertical()`): pages build
+  from `src/lib/ui`, whose components lay themselves out in either mode.
+- **Words.** Components take a `Label`: a parameterless Paraglide message
+  (`label={m.close}`), `say(m.key, inputs)` for one with inputs, or a string of
+  data. On the bichig site every word shown is bichig, `aria-hidden`, with its
+  Cyrillic twin for screen readers (`Text.svelte`, `Bichig.svelte`); accessible
+  names (`spoken()`) are Cyrillic there, and there are no tooltips over bichig.
+- **Bichig interface text** is romanization in `src/lib/shell/text.ts`;
+  `pnpm run messages` (run by `dev`, `build`, `check`, `test`) writes it into
+  `messages/mn-Mong.json`, invisible characters as `\uXXXX`, and keeps that
+  file's hand-written `seo...` keys, which are Cyrillic and Latin. `pnpm run
+draft 'Кирилл'` drafts the romanization from the converter and the
+  dictionary. The other languages are `messages/mn-MN.json` and
+  `messages/en.json`, with every key, plus the offer's.
+- **Look.** Tokens are in `src/routes/layout.css` (`@theme static`): paper,
+  ink, the violet accent, a night palette that follows the system, one
+  hairline, no shadows. Commissioner across, Noto Sans Mongolian 3.103 for the
+  script, both self-hosted in `static/fonts/` (`README.md` there). Review
+  status: ruled green and filled, proposed blue, unreviewed grey and dashed,
+  rejected red and outlined, each with its own icon.
+
 ## Code layout
 
-| path                                  | what                                                          |
-| ------------------------------------- | ------------------------------------------------------------- |
-| `src/lib/words.ts`, `contributors.ts` | the public formats and their checks                           |
-| `src/lib/server/db.ts`                | D1 helpers: typed queries, batches, paging                    |
-| `src/lib/server/events.ts`            | the event log: append, read, verify the chain                 |
-| `src/lib/server/entries.ts`           | read and change entries; every change goes through events     |
-| `src/lib/server/auth/`                | tokens, sessions, passkeys, mail, Turnstile, rate limits      |
-| `src/lib/server/policy.ts`            | roles, what each may do, promotion thresholds                 |
-| `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback      |
-| `src/lib/server/export/`              | the nightly export and monthly snapshots                      |
-| `src/lib/search/`                     | folding (shared with the browser) and `server.ts` queries     |
-| `src/lib/shell/`                      | locales, the two shells, the top bar, language menu and offer |
-| `src/lib/ui/`                         | components                                                    |
-| `src/lib/content/`                    | long texts: about, policy, terms, privacy, per language       |
-| `src/routes/`                         | pages, thin: they load through `src/lib/server` and render    |
-| `worker/`                             | the Worker entry: SvelteKit's fetch plus `scheduled`          |
-| `scripts/`                            | `check-data.ts`, `seed.ts`, `owner.ts`                        |
-| `migrations/`                         | D1 migrations                                                 |
+| path                                  | what                                                                                            |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `src/lib/words.ts`, `contributors.ts` | the public formats and their checks                                                             |
+| `src/lib/server/db.ts`                | D1 helpers: typed queries, batches, paging                                                      |
+| `src/lib/server/events.ts`            | the event log: append, read, verify the chain                                                   |
+| `src/lib/server/entries.ts`           | read and change entries; every change goes through events                                       |
+| `src/lib/server/auth/`                | tokens, sessions, passkeys, mail, Turnstile, rate limits                                        |
+| `src/lib/server/policy.ts`            | roles, what each may do, promotion thresholds                                                   |
+| `src/lib/server/editorial/`           | suggestions, votes, comments, decisions, roles, rollback                                        |
+| `src/lib/server/export/`              | the nightly export and monthly snapshots                                                        |
+| `src/lib/search/`                     | folding (shared with the browser) and `server.ts` queries                                       |
+| `src/lib/shell/`                      | locales, the two shells, the rail and top bar, language menu and offer, bichig text             |
+| `src/lib/ui/`                         | components, each laid out in either mode                                                        |
+| `src/lib/testing/`                    | test helpers: `renderIn(locale, Component, props, page)`                                        |
+| `src/lib/content/`                    | long texts: about, policy, terms, privacy, per language                                         |
+| `src/routes/`                         | pages, thin: they load through `src/lib/server` and render                                      |
+| `worker/`                             | the Worker entry: SvelteKit's fetch plus `scheduled`                                            |
+| `scripts/`                            | `check-data.ts`, `seed.ts`, `owner.ts`, `bichig-messages.ts`, `draft-bichig.ts`, `paraglide.js` |
+| `migrations/`                         | D1 migrations                                                                                   |
 
 Server modules take the `D1Database` (and other bindings) as arguments, so
 tests can pass a local one; routes get them from `platform.env`.
+
+Tooling notes:
+
+- `_headers` (long cache for `/fonts/*`) sits in the project root, not
+  `static/`: the Cloudflare adapter refuses it there.
+- `tsconfig.json` has `checkJs: false`, because Paraglide's compiled JS in
+  `src/lib/paraglide/` (generated, ignored) does not type-check against the
+  Workers `Request` types.
+- ESLint's `svelte/no-navigation-without-resolve` ignores links: every link is
+  built by `localize()`, there is no base path, and `resolve()` accepts only
+  routes that exist.
 
 ## Testing
 
@@ -366,4 +422,6 @@ No browser runs in tests for now. Vitest only:
   (`src/lib/server/test/db.ts` gives each test file a fresh, migrated
   database).
 - Pages are tested by calling their `load` and actions with that database,
-  and components by rendering with `svelte/server`.
+  and components by rendering with `svelte/server`. `renderIn` from
+  `src/lib/testing/render.ts` renders in a language with the page state the
+  shell reads from `$app/state`.
