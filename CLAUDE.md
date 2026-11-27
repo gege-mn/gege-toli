@@ -12,7 +12,10 @@ layout. Read it before changing code, and change it with the code.
 
 `pnpm run check:data` · `pnpm run check` · `pnpm run lint` · `pnpm run test`
 must all pass before anything is called done. `pnpm run format` writes the
-house style. `pnpm run dev` runs the site against the local D1.
+house style. `pnpm run dev` runs the site against the local D1;
+`pnpm run db:reset` rebuilds that database from `data/`, and `pnpm run db:owner`
+gives contributor 1 the address in `TOLI_OWNER_EMAIL`. `pnpm run test:seed`
+seeds all of `data/` into a test database and verifies its hash chain.
 
 ## Rules
 

@@ -264,3 +264,27 @@ export function checkWordFiles(
 	}
 	return out;
 }
+
+const ordered = (value: Record<string, unknown>, keys: readonly string[]) => {
+	const out: Record<string, unknown> = {};
+	for (const k of keys) if (value[k] !== undefined) out[k] = value[k];
+	for (const k of Object.keys(value)) if (!(k in out) && value[k] !== undefined) out[k] = value[k];
+	return out;
+};
+
+/**
+ * The word with its fields, and those of its misspellings and review, in canonical order, and
+ * undefined fields dropped. Unknown fields are kept, last, so `wordProblems` still sees them.
+ */
+export function canonicalWord(word: Word): Word {
+	const w = ordered(word as unknown as Record<string, unknown>, FIELDS);
+	if (Array.isArray(w.misspellings)) {
+		w.misspellings = (w.misspellings as Record<string, unknown>[]).map((m) =>
+			typeof m === 'object' && m !== null ? ordered(m, ['roman', 'bichig']) : m
+		);
+	}
+	if (typeof w.review === 'object' && w.review !== null) {
+		w.review = ordered(w.review as Record<string, unknown>, ['by', 'date', 'basis']);
+	}
+	return w as unknown as Word;
+}

@@ -13,7 +13,8 @@ any code that departs from it.
 - `@sveltejs/adapter-cloudflare` (Workers). A small entry in `worker/` wraps
   SvelteKit's worker to add the `scheduled` handler for cron.
 - D1 binding `DB`; R2 binding `FILES` (bucket `gege-toli`); secrets
-  `RAY_API_KEY`, `TURNSTILE_SECRET`; vars `ORIGIN`, `TURNSTILE_SITE_KEY`,
+  `RAY_API_KEY`, `TURNSTILE_SECRET` (declared in `wrangler.jsonc`, set locally
+  in `.dev.vars`, see `.dev.vars.example`); vars `ORIGIN`, `TURNSTILE_SITE_KEY`,
   `MAIL_FROM`.
 - Paraglide 2 for interface strings. `@gege-mn/mongol-bichig` (romanization ↔
   script), `@gege-mn/gege-linter` (checks submitted bichig),
@@ -104,6 +105,7 @@ CREATE TABLE words (
 );
 CREATE INDEX words_bichig ON words (bichig, id);
 CREATE INDEX words_status ON words (status);
+CREATE INDEX words_needs_split ON words (id) WHERE needs_split = 1;
 
 CREATE TABLE search_keys (                   -- folded keys, see "Search"
   key     TEXT NOT NULL,
@@ -113,6 +115,7 @@ CREATE TABLE search_keys (                   -- folded keys, see "Search"
 ) WITHOUT ROWID;
 CREATE INDEX search_keys_word ON search_keys (word_id);
 
+-- rowid is the word id, so an entry's row is replaced without scanning the table.
 CREATE VIRTUAL TABLE search_text USING fts5 (word_id UNINDEXED, text, tokenize = 'trigram');
 
 CREATE TABLE events (
@@ -131,6 +134,7 @@ CREATE TABLE events (
 CREATE INDEX events_word ON events (word_id, id);
 CREATE INDEX events_actor ON events (actor, id);
 CREATE INDEX events_suggestion ON events (suggestion_id, id);
+CREATE INDEX events_subject ON events (subject, id);
 ```
 
 `0002_people.sql`, owned by auth:
@@ -156,6 +160,7 @@ CREATE TABLE sessions (
   seen_at     TEXT NOT NULL,
   passkey_at  TEXT                           -- last passkey check in this session
 );
+CREATE INDEX sessions_user ON sessions (user_id);
 CREATE TABLE login_tokens (
   id         TEXT PRIMARY KEY,               -- SHA-256 of the emailed token, hex
   email      TEXT NOT NULL,
@@ -173,6 +178,7 @@ CREATE TABLE passkeys (
   created_at  TEXT NOT NULL,
   used_at     TEXT
 );
+CREATE INDEX passkeys_user ON passkeys (user_id);
 CREATE TABLE challenges (
   id         TEXT PRIMARY KEY,               -- random, in a short-lived cookie
   user_id    INTEGER,
@@ -239,17 +245,25 @@ log is a hash chain: each event's `hash` is the SHA-256 (hex) of
 prev_hash \n id \n at \n actor \n type \n word_id \n suggestion_id \n subject \n data \n reason
 ```
 
-with absent values as empty strings. The first event's `prev_hash` is 64 zeros.
+with absent values as empty strings, numbers in decimal, `data` exactly as
+stored (the `JSON.stringify` of the value, no spaces), and the whole hashed as
+UTF-8 (`src/lib/events/hash.ts`). The first event's `prev_hash` is 64 zeros.
 Appending reads the last hash and inserts with it in one `batch`; because
 `prev_hash` is unique, a concurrent append fails and is retried, so the chain
 never forks. `src/lib/server/events.ts` is the only code that writes events.
 
+The same uniqueness makes every change serializable: a change reads the head,
+then whatever it depends on (an entry's version, the next free number), and
+commits its rows in the batch that appends its event, which fails if any other
+event landed in between. So `transact` re-reads and re-checks on a lost race,
+and an entry's `version` check cannot be outrun.
+
 | type                  | word  | data                                                     |
 | --------------------- | ----- | -------------------------------------------------------- |
 | `word.import`         | yes   | `{ doc }`: the entry as imported                         |
-| `word.create`         | yes   | `{ doc }`                                                |
+| `word.create`         | yes   | `{ doc, from? }`: `from` is the entry it was split from  |
 | `word.edit`           | yes   | `{ doc, version }`: the entry after the change           |
-| `word.split`          | yes   | `{ doc, into: id }`: this entry after, and the new one   |
+| `word.split`          | yes   | `{ doc, into: id }`: this entry after, and the new one's |
 | `suggestion.open`     | maybe | `{ kind, proposal }`                                     |
 | `suggestion.propose`  | maybe | `{}`                                                     |
 | `suggestion.accept`   | maybe | `{ second? }`                                            |
@@ -258,9 +272,19 @@ never forks. `src/lib/server/events.ts` is the only code that writes events.
 | `role.change`         | no    | `{ from, to }`, `subject` is the person                  |
 | `rollback`            | no    | `{ of: actor, from, to, events: [ids], skipped: [ids] }` |
 
+A split appends two events in one batch: `word.split` on the entry that
+stays, then `word.create` with `from` for the new one.
+
 The seed imports every entry of `data/words` as a `word.import` event by
-contributor 1 at `2026-11-27T00:00:00.000Z`, in file order, so anyone can
-rebuild the first 53,643 hashes from the repository and check them.
+contributor 1 at `2026-11-27T00:00:00.000Z`, in file order (shards by name,
+lines in order; event _n_ is the _n_th line), with `data` `{"doc":<the line,
+parsed and re-serialized>}`, so anyone can rebuild the first 53,643 hashes from
+the repository and check them.
+
+`pnpm run db:reset` deletes the local database, applies the migrations and
+seeds it; `db:migrate` and `db:seed` do each step. The seed writes its SQL to
+`.wrangler/seed/` and runs it with `wrangler d1 execute`. Production is seeded
+once, on an empty migrated database, with `node scripts/seed.ts --remote`.
 
 Votes and comments are public but are opinions, not changes; they are not in
 the chain.
@@ -363,7 +387,10 @@ No browser runs in tests for now. Vitest only:
 - Pure modules (folding, formats, policy, hashing, export rendering) are unit
   tested.
 - Server modules run against a real local D1 from `getPlatformProxy`
-  (`src/lib/server/test/db.ts` gives each test file a fresh, migrated
-  database).
+  (`freshDb()` in `src/lib/server/test/db.ts` gives a fresh, migrated,
+  in-memory database; call it once per file in `beforeAll` and clear the
+  tables a test uses in `beforeEach`).
+- `pnpm run test:seed` seeds the whole of `data/` into such a database and
+  verifies the chain and the counts; CI runs it after `pnpm run test`.
 - Pages are tested by calling their `load` and actions with that database,
   and components by rendering with `svelte/server`.

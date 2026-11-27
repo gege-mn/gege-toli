@@ -25,9 +25,14 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
-		"test": "vitest --run",
+		"test": "vitest --run --exclude '**/*.full.spec.ts'",
 		"gen": "wrangler types",
-		"check:data": "node scripts/check-data.ts"
+		"check:data": "node scripts/check-data.ts",
+		"test:seed": "vitest --run src/lib/server/seed.full.spec.ts",
+		"db:migrate": "wrangler d1 migrations apply DB --local",
+		"db:seed": "node scripts/seed.ts",
+		"db:reset": "node scripts/seed.ts --reset",
+		"db:owner": "node scripts/owner.ts"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
