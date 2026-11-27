@@ -1,18 +1,158 @@
+import { isRomanizable, toScript } from '@gege-mn/mongol-bichig';
 import type { Word } from '../words.ts';
+import {
+	capQuery,
+	classify,
+	exactBichig,
+	foldBichig,
+	foldCyrillic,
+	foldLoose,
+	foldRoman,
+	FOLDED,
+	type Script
+} from './fold.ts';
+import { latinToCyrillic } from './latin.ts';
 
-// A stand-in until the search branch lands its folding; the signatures are the contract.
+/** What a key of an entry is, best first; the index is its `rank`. */
+export const RANKS = ['headword', 'spelling', 'bichig', 'roman', 'misspelling', 'loose'] as const;
+export type Rank = (typeof RANKS)[number];
+const RANK = Object.fromEntries(RANKS.map((r, i) => [r, i])) as Record<Rank, number>;
 
-export function searchKeys(word: Word): { key: string; rank: number }[] {
-	const [head, ...rest] = word.cyrillic;
-	return [
-		{ key: head, rank: 0 },
-		...rest.map((key) => ({ key, rank: 1 })),
-		{ key: word.bichig, rank: 2 },
-		{ key: word.roman, rank: 3 },
-		...(word.misspellings ?? []).map((m) => ({ key: m.bichig, rank: 4 }))
-	];
+/** The most keys a query is looked up by. */
+export const MAX_KEYS = 16;
+
+export interface SearchKey {
+	key: string;
+	rank: number;
 }
 
+/** How a query key was made from the query. */
+export type Via =
+	| 'cyrillic'
+	| 'loose'
+	| 'bichig'
+	| 'bichig-folded'
+	| 'roman'
+	| 'roman-folded'
+	| 'latin'
+	| 'latin-loose';
+
+export interface QueryKey {
+	key: string;
+	/** The best rank a match through this key can have: a loose key never matches better than loose. */
+	rank: number;
+	/** 0 for the query as typed; 1 for a folded key, whose matches come after every match of tier 0. */
+	tier: 0 | 1;
+	/** Which Latin reading the key comes from, 0 the likeliest; 0 for other keys. */
+	alt: number;
+	via: Via;
+}
+
+class Keys {
+	readonly list: SearchKey[] = [];
+	private readonly at = new Map<string, number>();
+
+	add(key: string, rank: number) {
+		if (key === '' || key === FOLDED) return;
+		const i = this.at.get(key);
+		if (i === undefined) {
+			this.at.set(key, this.list.length);
+			this.list.push({ key, rank });
+		} else if (rank < this.list[i].rank) this.list[i].rank = rank;
+	}
+}
+
+/**
+ * Every key an entry is found by, each once with its best rank. Folded bichig
+ * keys carry the `FOLDED` prefix, so a query typed with a misspelling's exact
+ * FVS and MVS finds the misspelling, not the word it folds to.
+ */
+export function searchKeys(word: Word): SearchKey[] {
+	const keys = new Keys();
+	word.cyrillic.forEach((c, i) =>
+		keys.add(foldCyrillic(c), i === 0 ? RANK.headword : RANK.spelling)
+	);
+	keys.add(exactBichig(word.bichig), RANK.bichig);
+	keys.add(FOLDED + foldBichig(word.bichig), RANK.bichig);
+	keys.add(foldRoman(word.roman), RANK.roman);
+	for (const m of word.misspellings ?? []) {
+		keys.add(exactBichig(m.bichig), RANK.misspelling);
+		keys.add(FOLDED + foldBichig(m.bichig), RANK.misspelling);
+		keys.add(foldRoman(m.roman), RANK.misspelling);
+	}
+	for (const c of word.cyrillic) keys.add(foldLoose(c), RANK.loose);
+	return keys.list;
+}
+
+/** The entry's text for substring search: its folded forms, each once, by spaces. */
 export function searchText(word: Word): string {
-	return [...word.cyrillic, word.roman, word.bichig].join(' ');
+	const forms = new Set<string>();
+	for (const c of word.cyrillic) forms.add(foldCyrillic(c));
+	for (const c of word.cyrillic) forms.add(foldLoose(c));
+	forms.add(foldBichig(word.bichig));
+	forms.add(foldRoman(word.roman));
+	for (const m of word.misspellings ?? []) {
+		forms.add(foldBichig(m.bichig));
+		forms.add(foldRoman(m.roman));
+	}
+	forms.delete('');
+	return [...forms].join(' ');
 }
+
+const romanScript = (q: string) => {
+	const s = q.normalize('NFC').toLowerCase().replace(/\s+/gu, '');
+	if (s === '' || !isRomanizable(s)) return '';
+	try {
+		return exactBichig(toScript(s));
+	} catch {
+		return '';
+	}
+};
+
+export interface QueryPlan {
+	script: Script | null;
+	keys: QueryKey[];
+	/** Folded forms of the query for substring search; FTS5 escaping is the SQL builder's. */
+	texts: string[];
+}
+
+/** How a query is looked up: its script, the keys to match, the texts for substring search. */
+export function planQuery(q: string): QueryPlan {
+	const text = capQuery(q);
+	const script = classify(text);
+	const keys: QueryKey[] = [];
+	const texts: string[] = [];
+	const seen = new Set<string>();
+	const add = (key: string, via: Via, rank: number, tier: 0 | 1 = 0, alt = 0) => {
+		if (key === '' || key === FOLDED || seen.has(key) || keys.length >= MAX_KEYS) return;
+		seen.add(key);
+		keys.push({ key, rank, tier, alt, via });
+	};
+	const addText = (t: string) => {
+		if (t !== '' && !texts.includes(t)) texts.push(t);
+	};
+
+	if (script === 'bichig') {
+		const exact = exactBichig(text);
+		add(exact, 'bichig', RANK.bichig);
+		add(FOLDED + foldBichig(text), 'bichig-folded', RANK.bichig, 1);
+		addText(foldBichig(text));
+	} else if (script === 'cyrillic') {
+		add(foldCyrillic(text), 'cyrillic', RANK.headword);
+		add(foldLoose(text), 'loose', RANK.loose);
+		addText(foldCyrillic(text));
+		addText(foldLoose(text));
+	} else if (script === 'latin') {
+		const readings = latinToCyrillic(text);
+		readings.forEach((c, alt) => add(foldCyrillic(c), 'latin', RANK.headword, 0, alt));
+		add(romanScript(text), 'roman', RANK.roman);
+		readings.forEach((c, alt) => add(foldLoose(c), 'latin-loose', RANK.loose, 0, alt));
+		add(foldRoman(text), 'roman-folded', RANK.roman, 1);
+		for (const c of readings) addText(foldCyrillic(c));
+		addText(foldRoman(text));
+	}
+	return { script, keys, texts };
+}
+
+/** The keys a query is matched by, with the best rank each can reach and how each was made. */
+export const queryKeys = (q: string): QueryKey[] => planQuery(q).keys;
