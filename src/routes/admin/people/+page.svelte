@@ -2,11 +2,11 @@
 	// People, found by number or by name in any script, filtered by role and
 	// by block, newest first. The form is a plain GET, so every search has its
 	// own address.
+	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { roleLabel, sayDate } from '#lib/ui/format.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import RoleBadge from '#lib/admin/RoleBadge.svelte';
-	import None from '#lib/admin/None.svelte';
 	import Section from '#lib/admin/Section.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { ROLES } from '#lib/session.ts';
@@ -67,21 +67,23 @@
 			autocomplete="off"
 			class="q"
 		/>
-		<Select label={m.admin_filterRole} name="role" options={roles} value={data.filter.role} />
+		<Select label={m.admin_filterRole} name="role" options={roles} value={data.filter.role} quiet />
 		<Select
 			label={m.admin_filterBlock}
 			name="blocked"
 			options={blocks}
 			value={data.filter.blocked}
+			quiet
 		/>
 		<Button label={m.admin_search} type="submit" icon="search" variant="primary" />
 	</form>
 
 	<Section id="results" title={m.admin_resultsTitle} count={data.people.length}>
 		{#if data.people.length === 0}
-			<None
-				text={filtered ? m.admin_peopleNone : m.admin_peopleEmpty}
-				more={filtered ? m.admin_peopleNoneHint : undefined}
+			<EmptyState
+				quiet
+				title={filtered ? m.admin_peopleNone : m.admin_peopleEmpty}
+				text={filtered ? m.admin_peopleNoneHint : undefined}
 				icon="user"
 			/>
 		{:else}
@@ -250,11 +252,6 @@
 		flex-wrap: nowrap;
 		align-items: flex-start;
 		max-height: 100%;
-	}
-
-	/* A field's label and help only cap themselves at the field's height. */
-	.v .search :global(.mongol) {
-		max-height: calc(var(--room) - 3rem);
 	}
 
 	.v .more {

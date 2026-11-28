@@ -3,7 +3,9 @@ import { positive } from '#lib/server/params.ts';
 import {
 	CHANGE_FILTERS,
 	foundation,
+	foundingSplit,
 	recentChanges,
+	reviewsBefore,
 	type ChangeFilter
 } from '#lib/server/history.ts';
 import { bindings } from '#lib/server/platform.ts';
@@ -24,10 +26,17 @@ export const load = (async (event) => {
 	// The import the dictionary began with closes the list of all changes, or of the entries',
 	// on its last page.
 	const closing = !changes.next && (filter === 'all' || filter === 'entries');
+	const start = closing ? await foundation(db) : null;
+	// What it began with: how many of its entries are words, and the reviews they came with,
+	// the ones home lists as ruled lately before the site made any.
+	const [split, reviews] = start
+		? await Promise.all([foundingSplit(db, start), reviewsBefore(db, start)])
+		: [null, []];
 	return {
 		filter,
 		before,
 		...changes,
-		foundation: closing ? await foundation(db) : null
+		foundation: start && split ? { ...start, ...split } : null,
+		reviews
 	};
 }) satisfies PageServerLoad;

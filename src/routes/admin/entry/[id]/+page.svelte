@@ -375,10 +375,4 @@
 		--leading: 1.4;
 		max-height: calc(var(--room) - 2rem);
 	}
-
-	/* A field's label and help only cap themselves at the field's height,
-	   which is itself only a cap, so they would run under the tool bar. */
-	.v .form :global(.mongol) {
-		max-height: calc(var(--room) - 3rem);
-	}
 </style>

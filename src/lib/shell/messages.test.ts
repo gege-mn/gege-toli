@@ -86,6 +86,8 @@ const PARAMS: Record<string, string[]> = {
 	changes_began: ['count'],
 	log_count: ['count'],
 	info_reviewedCount: ['count'],
+	info_reviewedOne: ['count'],
+	changes_beganSplit: ['words', 'rejected'],
 	info_importedCount: ['count'],
 	search_found: ['count'],
 	search_none: ['q'],

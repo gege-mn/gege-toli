@@ -60,7 +60,7 @@ describe('/about', () => {
 		const en = await about('en');
 		expect(en.body).toContain('<h1');
 		expect(en.body).toContain('About Gege Toli</h1>');
-		expect(en.body).toContain('Last updated 28 November 2026');
+		expect(en.body).toContain('Last updated Nov 28, 2026');
 		expect(en.body).toContain('<time datetime="2026-11-28">');
 		expect(en.body).not.toContain('upright');
 		expect(en.head).toContain('<title>About Gege Toli · Gege Toli</title>');

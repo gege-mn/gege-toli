@@ -13,7 +13,7 @@ describe('numbers and dates', () => {
 			expect(formatDate('2026-11-28T10:00:00.000Z', locale)).toBe('2026.11.28');
 			expect(formatDate('2026-11-28', locale)).toBe('2026.11.28');
 		}
-		expect(formatDate('2026-11-28T23:30:00.000Z', 'en')).toBe('28 November 2026');
+		expect(formatDate('2026-11-28T23:30:00.000Z', 'en')).toBe('Nov 28, 2026');
 	});
 
 	it('leave what is not a date as it is', () => {

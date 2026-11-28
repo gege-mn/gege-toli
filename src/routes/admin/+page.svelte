@@ -2,8 +2,6 @@
 	// The admin overview: how many people hold each role, then what waits for
 	// this editor (requests another editor started), their own requests, the
 	// people who could be promoted, and the latest role changes.
-	import Counts from '#lib/admin/Counts.svelte';
-	import None from '#lib/admin/None.svelte';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import RequestItem from '#lib/admin/RequestItem.svelte';
 	import RoleBadge from '#lib/admin/RoleBadge.svelte';
@@ -13,6 +11,8 @@
 	import type { Eligibility } from '#lib/server/policy.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
+	import Stats from '#lib/ui/Stats.svelte';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { roleLabel } from '#lib/ui/format.ts';
@@ -68,7 +68,7 @@
 
 	<section class="people" aria-labelledby="people-title">
 		<h2 id="people-title" class="vh"><Text of={m.admin_peopleTitle} /></h2>
-		<Counts items={counts} />
+		<Stats items={counts} />
 	</section>
 
 	<div class="main">
@@ -80,7 +80,7 @@
 			tone={o.awaiting.length > 0 ? 'accent' : 'plain'}
 		>
 			{#if o.awaiting.length === 0}
-				<None text={m.admin_awaitingEmpty} />
+				<EmptyState quiet title={m.admin_awaitingEmpty} icon="done" />
 			{:else}
 				<ul class="list">
 					{#each o.awaiting as request (request.id)}
@@ -122,7 +122,7 @@
 			count={o.candidates.length}
 		>
 			{#if o.candidates.length === 0}
-				<None text={m.admin_candidatesEmpty} icon="user" />
+				<EmptyState quiet title={m.admin_candidatesEmpty} icon="user" />
 			{:else}
 				<ul class="list">
 					{#each o.candidates as c (c.id)}
@@ -158,7 +158,7 @@
 
 	<Section id="recent" title={m.admin_recentTitle} class="recent">
 		{#if o.recent.length === 0}
-			<None text={m.admin_recentEmpty} icon="changes" />
+			<EmptyState quiet title={m.admin_recentEmpty} icon="changes" />
 		{:else}
 			<ul class="list">
 				{#each o.recent as change (change.event)}

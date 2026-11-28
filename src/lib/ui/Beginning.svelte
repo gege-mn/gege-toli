@@ -1,7 +1,8 @@
 <script lang="ts">
 	// The import the dictionary began with, as one line of its history: tens of
 	// thousands of `word.import` events read as what they were, the day the
-	// dictionary opened with its words. It closes a list of changes, oldest
+	// dictionary opened with its words, and how many of them are words: the
+	// count every other page shows leaves out the rejected spellings. It closes a list of changes, oldest
 	// last, and leads to those events in the log.
 	import type { FullName } from '#lib/people.ts';
 	import { m } from '#lib/paraglide/messages.js';
@@ -19,6 +20,9 @@
 			at: string;
 			actor: { id: number; name?: FullName | null };
 			last: number;
+			/** How it splits: words, and entries now rejected as wrong spellings. */
+			words?: number;
+			rejected?: number;
 		};
 		as?: 'div' | 'li';
 	};
@@ -32,6 +36,16 @@
 	<span class="tile" aria-hidden="true"><Icon name="book" size={24} /></span>
 	<span class="text">
 		<strong><Text of={sayFormatted(m.changes_began, { count: { number: of.count } })} /></strong>
+		{#if of.rejected && of.words !== undefined}
+			<span class="split">
+				<Text
+					of={sayFormatted(m.changes_beganSplit, {
+						words: { number: of.words },
+						rejected: { number: of.rejected }
+					})}
+				/>
+			</span>
+		{/if}
 		<span class="meta">
 			<PersonName person={of.actor} link class="who" />
 			<When at={of.at} class="when" />
@@ -69,6 +83,10 @@
 
 	strong {
 		font-weight: 600;
+	}
+
+	.split {
+		font-size: 0.9375rem;
 	}
 
 	.meta {

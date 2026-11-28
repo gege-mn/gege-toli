@@ -80,7 +80,9 @@
 			key: `review-${d.date}`,
 			date: d.date,
 			icon: 'review',
-			text: sayFormatted(m.info_reviewedCount, { count: { number: d.count } })
+			text: sayFormatted(d.count === 1 ? m.info_reviewedOne : m.info_reviewedCount, {
+				count: { number: d.count }
+			})
 		}));
 		if (data.imported)
 			out.push({

@@ -197,6 +197,7 @@
 	let cyrillicText = $derived(cyrillic ?? '');
 	let drafting = $state(false);
 	const canDraft = $derived(!drafting && cyrillicText.trim() !== '');
+	const waiting = $derived(!drafting && cyrillicText.trim() === '');
 	let draftError = $state(false);
 	let candidates = $state.raw<DraftCandidate[] | null>(null);
 
@@ -429,12 +430,23 @@
 						/>
 					</div>
 				{/if}
-				<button type="button" class="act draw" disabled={!canDraft} onclick={makeDraft}>
+				<button
+					type="button"
+					class="act draw"
+					disabled={!canDraft}
+					aria-describedby={waiting ? `${id}-draft-waiting` : undefined}
+					onclick={makeDraft}
+				>
 					<span class={mongol}>
 						{@render say(drafting ? L.drafting : L.draft, drafting ? T.drafting : T.draft)}
 					</span>
 					{#if cyrillic && !up}<span class="from" lang="mn-Cyrl">{cyrillic}</span>{/if}
 				</button>
+				{#if waiting}
+					<p id="{id}-draft-waiting" class={['hint', mongol]}>
+						{@render say(L.draftWaiting, T.draftWaiting)}
+					</p>
+				{/if}
 				<div class="said-draft" aria-live="polite">
 					{#if draftError}
 						<p class={['bad', mongol]}>{@render say(L.draftFailed, T.draftFailed)}</p>

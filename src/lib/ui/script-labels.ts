@@ -73,6 +73,7 @@ function labelsIn(locale: Locale): Partial<ScriptInputLabels> {
 		draft: m.scriptInput_draft({}, v),
 		draftInput: m.scriptInput_draftInput({}, v),
 		draftButton: m.scriptInput_draftButton({}, v),
+		draftWaiting: m.scriptInput_draftWaiting({}, v),
 		drafting: m.scriptInput_drafting({}, v),
 		draftNone: m.scriptInput_draftNone({}, v),
 		draftFailed: m.scriptInput_draftFailed({}, v),

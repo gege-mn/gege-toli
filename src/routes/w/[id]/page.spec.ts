@@ -90,7 +90,7 @@ describe('the page of an entry', () => {
 		expect(body).toContain('iimü');
 		// The review, by name, linked.
 		expect(body).toMatch(/href="\/en\/u\/1"[^>]*>[\s\S]*Batmend Ganbaatar/);
-		expect(body).toContain('27 November 2026');
+		expect(body).toContain('Nov 27, 2026');
 		// What to do, in one toolbar, and the citation with the permanent address.
 		expect(body).toMatch(/role="toolbar"[\s\S]*href="\/en\/w\/3230\/suggest"/);
 		expect(body).toContain('href="/en/w/3230/history"');

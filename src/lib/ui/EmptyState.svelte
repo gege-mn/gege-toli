@@ -1,6 +1,8 @@
 <script lang="ts">
 	// What a list or a search shows when there is nothing in it: what that
-	// means, and what to do next.
+	// means, and what to do next. `quiet` makes it one dim line with a small
+	// icon and no frame, for a part of a page one reads past on the way to
+	// what is there (an editor's queue that is empty).
 	import type { Snippet } from 'svelte';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Icon from './Icon.svelte';
@@ -14,20 +16,30 @@
 		icon?: IconName;
 		/** A button or a link to what comes next. */
 		action?: Snippet;
+		/** One quiet line, not a framed block. */
+		quiet?: boolean;
 		class?: string;
 	};
 
-	let { title, text, icon = 'empty', action, class: className }: Props = $props();
+	let { title, text, icon = 'empty', action, quiet = false, class: className }: Props = $props();
 
 	const vertical = isVertical();
 </script>
 
-<div class={['empty', vertical && 'upright', className]}>
-	<span class="mark"><Icon name={icon} size={24} /></span>
-	<p class="title"><Text of={title} /></p>
-	{#if text}<p class="text"><Text of={text} /></p>{/if}
-	{#if action}<div class="action">{@render action()}</div>{/if}
-</div>
+{#if quiet}
+	<p class={['quiet', vertical && 'quiet-v', className]}>
+		<Icon name={icon} size={16} />
+		<Text of={title} />
+		{#if text}<Text of={text} class="more" />{/if}
+	</p>
+{:else}
+	<div class={['empty', vertical && 'upright', className]}>
+		<span class="mark"><Icon name={icon} size={24} /></span>
+		<p class="title"><Text of={title} /></p>
+		{#if text}<p class="text"><Text of={text} /></p>{/if}
+		{#if action}<div class="action">{@render action()}</div>{/if}
+	</div>
+{/if}
 
 <style>
 	.empty {
@@ -100,6 +112,33 @@
 
 	.upright :global(.mongol) {
 		--leading: 1.6;
+		max-height: 100%;
+	}
+
+	.quiet {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.375rem 0.5rem;
+		margin: 0;
+		color: var(--color-dim);
+		font-size: 0.9375rem;
+	}
+
+	.quiet :global(.more) {
+		flex-basis: 100%;
+	}
+
+	.quiet-v {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		align-self: flex-start;
+		max-height: 100%;
+		font-size: 1rem;
+	}
+
+	.quiet-v :global(.mongol) {
+		--leading: 1.4;
 		max-height: 100%;
 	}
 

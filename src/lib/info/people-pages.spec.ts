@@ -103,7 +103,7 @@ describe('/u/[n]', () => {
 		expect(body).toContain('Batmend Ganbaatar</span></span></h1>');
 		expect(body).toContain('Батмэнд Ганбаатар');
 		expect(body).toContain('Owner');
-		expect(body).toMatch(/Joined \d{1,2} [A-Z][a-z]+ \d{4}/);
+		expect(body).toMatch(/Joined [A-Z][a-z]{2} \d{1,2}, \d{4}/);
 		// The entries reviewed, linked.
 		for (const id of [45279, 45709, 46144]) expect(body).toContain(`href="/en/w/${id}"`);
 		// What was done: two accepts, a role given to 3, an edit.
@@ -192,7 +192,8 @@ describe('/u/[n]', () => {
 	it('shows the days someone reviewed on, counted', async () => {
 		const { data, body } = await profile('en', '1');
 		expect(data.days.reduce((n, d) => n + d.count, 0)).toBe(3);
-		expect(body).toMatch(/Entries reviewed: \d/);
+		expect(body).toMatch(/Reviewed \d+ entr(y|ies)/);
+		expect(body).not.toMatch(/Reviewed 1 entries/);
 		const mn = (await profile('mn-MN', '1')).body;
 		expect(mn).toMatch(/\d үг хянасан/);
 	});
