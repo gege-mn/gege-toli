@@ -14,6 +14,7 @@ import FieldChanges from './FieldChanges.svelte';
 import { clock, day, moment, numeral } from './format.ts';
 import Hash from './Hash.svelte';
 import { escapePage, escapeScripts, pieces, scriptHtml } from './html.ts';
+import Byline from './Byline.svelte';
 import PersonName from './PersonName.svelte';
 import Segments from './Segments.svelte';
 import When from './When.svelte';
@@ -124,6 +125,21 @@ describe('PersonName, linked', () => {
 		expect(renderIn('en', PersonName, { person: { id: 42, name: null } }).body).not.toContain(
 			'href'
 		);
+	});
+});
+
+describe('Byline', () => {
+	it('says "name · date" in every language, the date alone without a person', () => {
+		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
+			const { body } = renderIn(locale, Byline, { person: NAMED, at: '2026-11-27' });
+			expect(body, locale).toContain(locale === 'mn-Mong' ? 'class="byline v' : 'class="byline h');
+			expect(body, locale).toMatch(/class="person who[^"]*"[\s\S]*>·<\/span>\s*<time/);
+			expect(body, locale).not.toMatch(RAW_INVISIBLE);
+		}
+		const alone = renderIn('mn-MN', Byline, { at: '2026-11-27' }).body;
+		expect(alone).not.toContain('·');
+		expect(alone).not.toContain('href');
+		expect(alone).toContain('2026.11.27');
 	});
 });
 

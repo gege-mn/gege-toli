@@ -154,3 +154,28 @@ export async function duplicatesOf(
 	}
 	return [...found.values()].sort((a, b) => a.id - b.id).slice(0, 20);
 }
+
+/**
+ * How many suggestions on one entry wait for a decision, and the tab of
+ * `/suggestions` that lists the first of them (open before proposed before
+ * pending), for an editor reading the entry.
+ */
+export async function waitingOn(
+	db: D1Database,
+	wordId: number
+): Promise<{ count: number; tab: ListTab } | null> {
+	const row = await first<{ open: number; proposed: number; pending: number }>(
+		db,
+		`SELECT
+			COALESCE(SUM(state = 'open'), 0) AS open,
+			COALESCE(SUM(state = 'proposed'), 0) AS proposed,
+			COALESCE(SUM(state = 'pending'), 0) AS pending
+		FROM suggestions WHERE word_id = ?`,
+		wordId
+	);
+	if (!row) return null;
+	const count = row.open + row.proposed + row.pending;
+	if (count === 0) return null;
+	const tab: ListTab = row.open > 0 ? 'open' : row.proposed > 0 ? 'proposed' : 'pending';
+	return { count, tab };
+}

@@ -481,6 +481,10 @@ const ROMAN = {
 	word_kindForm: 'nöküčel, daγaburi ǰalγaγsan qelberi', // Нөхцөл, дагавар залгасан хэлбэр
 
 	// The history of an entry: /w/[id]/history
+	word_fix: 'ǰasaqu', // Засах
+	word_split: 'salγaqu', // Салгах
+	word_goRight: 'ǰöb üge-dür očiqu', // Зөв үг рүү очих
+	word_openSuggestions: 'küliyegdeǰü bui sanal', // Хүлээгдэж буй санал
 	history_title: 'ögerečilelte-yin teüke', // Өөрчлөлтийн түүх
 	history_lead: 'ene üge-yin bükü ögerečilelte, sin-e-eče ni.', // Энэ үгийн бүх өөрчлөлт, шинээс нь.
 	history_back: 'üge-dü bučaqu', // Үг рүү буцах
@@ -516,6 +520,7 @@ const ROMAN = {
 	history_misspellingsRemoved: 'buruγu bičilge qasuγsan', // Буруу бичлэг хассан
 	history_reviewed: 'silγaγsan', // Шалгасан
 	history_reviewRemoved: 'silγalta-yi qasuγsan', // Шалгалтыг хассан
+	history_checked: 'silγaγsan', // Шалгасан
 	history_inLog: 'büridkel-eče üǰekü', // Бүртгэлээс үзэх
 
 	// Recent changes: /changes

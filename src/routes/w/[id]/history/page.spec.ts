@@ -102,6 +102,21 @@ describe('the history of an entry', () => {
 		expect(show('mn-MN', data).body).toContain('Гэгэ толинд оруулсан');
 	});
 
+	it('says who did it and when one way, and names a checker who brought the word in once', async () => {
+		const { data } = await open('3230');
+		const { body } = show('en', data);
+		// "name · date", as on /changes and /log.
+		expect(body).toMatch(
+			/class="byline[^"]*"[\s\S]*?Batmend Ganbaatar[\s\S]*?class="dot[^"]*"[^>]*>·<\/span>\s*<time/
+		);
+		// The importer checked it: "Checked · date", the name not said again.
+		const snapshot = body.slice(body.indexOf('class="snapshot'));
+		expect(snapshot).toContain('Checked');
+		expect(snapshot).not.toContain('Checked by');
+		expect(snapshot).not.toContain('Batmend Ganbaatar');
+		expect(show('mn-MN', data).body).toContain('Бүртгэлээс үзэх');
+	});
+
 	it('is in bichig on the bichig site, with its twins, its numbers in Latin digits', async () => {
 		await edit();
 		const { data } = await open('3230');

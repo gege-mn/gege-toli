@@ -1,10 +1,13 @@
 <script lang="ts">
-	// An entry, as titem shows a name: the word in bichig is the hero, drawn
-	// in ink on the dotted canvas, its Cyrillic a caption under it and its
-	// toolbar beside it. Under it, in plain words, how far it can be trusted.
-	// Then what else is known: the spellings people get wrong, the entries it
-	// replaced or shares its spelling with, and, folded away for those who
-	// look, the word letter by letter and how to cite it.
+	// An entry, as titem shows a name: the search field on top, so the next
+	// word is one keystroke away; then the word in bichig, the hero, drawn in
+	// ink on the dotted canvas, its Cyrillic the page's heading centred under
+	// it and its toolbar beside it. A rejected entry stands beside the right
+	// one, the same size, and the way to the right one is the main action.
+	// Beside the canvas (under it on a narrow screen), in plain words, how far
+	// the word can be trusted and the spellings people get wrong; then the
+	// entries it replaced or shares its spelling with, and, folded away for
+	// those who look, the word letter by letter and how to cite it.
 	import { STATUS_TERMS } from '#lib/content/glossary.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { numbered } from '#lib/people.ts';
@@ -12,7 +15,12 @@
 	import { getLocale, isBichig, isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
 	import { DATA_LICENCE, siteOrigin } from '#lib/shell/site.ts';
 	import type { Status } from '#lib/words.ts';
+	import { PLACEHOLDER, SHORT_PLACEHOLDER } from '#lib/search/examples.ts';
+	import { formatCount } from '#lib/shell/numbers.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
+	import Button from '#lib/ui/Button.svelte';
+	import Byline from '#lib/ui/Byline.svelte';
+	import { differs } from '#lib/ui/differ.ts';
 	import CopyButton from '#lib/ui/CopyButton.svelte';
 	import EntryActions from '#lib/ui/EntryActions.svelte';
 	import { posLabel, termMeaning } from '#lib/ui/format.ts';
@@ -21,7 +29,7 @@
 	import Letters from '#lib/ui/Letters.svelte';
 	import Misspellings from '#lib/ui/Misspellings.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
-	import PersonName from '#lib/ui/PersonName.svelte';
+	import SearchBox from '#lib/ui/SearchBox.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import When from '#lib/ui/When.svelte';
@@ -74,6 +82,9 @@
 			: SAID[word.status]
 	);
 
+	// The spelling a rejected entry was replaced by, at the end of the chain.
+	const right = $derived(rejected ? (data.onward ?? data.replacement) : null);
+
 	const links = $derived([
 		...(rejected
 			? []
@@ -81,26 +92,49 @@
 					{
 						href: localize(`/w/${word.id}/suggest`),
 						label: m.word_suggest,
+						short: m.word_fix,
 						icon: 'suggest' as const
 					}
 				]),
 		{ href: localize(`/w/${word.id}/history`), label: m.word_history, icon: 'changes' as const },
 		...(splittable
-			? [{ href: localize(`/w/${word.id}/split`), label: m.ed_splitTitle, icon: 'edit' as const }]
+			? [
+					{
+						href: localize(`/w/${word.id}/split`),
+						label: m.ed_splitTitle,
+						short: m.word_split,
+						icon: 'edit' as const
+					}
+				]
 			: [])
 	]);
+	// Where the rejected romanization parts from the right one, marked.
+	const wrongRoman = $derived.by(() => {
+		if (!right) return null;
+		const parts = differs(word.roman, right.roman);
+		return parts[1] ? parts : null;
+	});
+	const waiting = $derived(
+		data.waiting &&
+			localize(
+				`/suggestions?entry=${word.id}${data.waiting.tab === 'open' ? '' : `&tab=${data.waiting.tab}`}`
+			)
+	);
 
 	// The word is set as large as its column allows: its length in em, guessed
-	// from its letters until the face has measured it.
+	// from its letters until the face has measured it. A rejected word and
+	// the right one are set by the longer of the two, so they stand the same
+	// size.
+	const shown = $derived(right ? [word.bichig, right.bichig] : [word.bichig]);
 	let measured = $state.raw<{ text: string; length: number }>();
 	const length = $derived(
-		measured?.text === word.bichig ? measured.length : estimateLength(word.bichig)
+		measured?.text === shown.join(' ') ? measured.length : Math.max(...shown.map(estimateLength))
 	);
 	$effect(() => {
-		const text = word.bichig;
+		const texts = shown;
 		let live = true;
-		void measureLength(text).then((l) => {
-			if (live) measured = { text, length: l };
+		void Promise.all(texts.map(measureLength)).then((lengths) => {
+			if (live) measured = { text: texts.join(' '), length: Math.max(...lengths) };
 		});
 		return () => (live = false);
 	});
@@ -139,21 +173,24 @@
 	<div class="trust">
 		<p class={['said', word.status]}>
 			<span class="icon"><Icon name={word.status} size={18} /></span>
-			<span class="text">
-				<span class="words"><Text of={said} /></span>
-				{#if reviewer && word.review}
-					<span class="by">
-						<PersonName person={reviewer} link />
-						<When at={word.review.date} />
-					</span>
-				{/if}
-			</span>
+			<span class="words"><Text of={said} /></span>
 		</p>
+		{#if reviewer && word.review}
+			<p class="by"><Byline person={reviewer} at={word.review.date} /></p>
+		{/if}
 		{#if word.unstableN}
 			<p class="said note">
 				<span class="icon"><Icon name="info" size={18} /></span>
-				<span class="text"><span class="words"><Text of={m.word_unstableText} /></span></span>
+				<span class="words"><Text of={m.word_unstableText} /></span>
 			</p>
+		{/if}
+		{#if data.waiting && waiting}
+			<a class="waiting" href={waiting}>
+				<span class="icon"><Icon name="suggest" size={18} /></span>
+				<span class="words"><Text of={m.word_openSuggestions} /></span>
+				<span class="count figure">{formatCount(data.waiting.count)}</span>
+				<span class="go-on" aria-hidden="true"><Icon name="chevron-right" size={16} /></span>
+			</a>
 		{/if}
 	</div>
 {/snippet}
@@ -180,143 +217,174 @@
 	</li>
 {/snippet}
 
-<article class={['entry', vertical ? 'v' : 'h', word.status]} style:--length={length}>
-	<section class="panel dotted" aria-labelledby="headword">
-		<div class="panel-head">
-			<span class="layer"><Text of={m.scriptName} /></span>
-			{#if vertical}<span class="dot" aria-hidden="true"></span>{/if}
-		</div>
-
-		<div class="objects">
-			<figure class="word">
-				{#if rejected}
-					<p class="tag bad">
-						<Icon name="close" size={14} />
-						<Text of={m.word_wrongTitle} />
-					</p>
-				{/if}
-				<p class="script">
-					<Bichig text={word.bichig} twin={word.roman} twinLang="mn-Latn" size="1em" />
-				</p>
-				<div class="tools">
-					<EntryActions text={word.bichig} {links} label={m.word_actions} />
-				</div>
-				{#if vertical && others.length > 0}{@render also()}{/if}
-				<figcaption class="caption">
-					<h1 id="headword" class="cyrillic" lang="mn-Cyrl">{headword}</h1>
-					{#if !vertical && others.length > 0}{@render also()}{/if}
-				</figcaption>
-			</figure>
-
-			{#if data.replacement}
-				<span class="towards" aria-hidden="true"><Icon name="arrow-right" size={24} /></span>
-				<div class="rights">
-					{#each [data.replacement, data.onward].filter((e) => e !== null) as right, i (right.id)}
-						<a
-							class={['right', i > 0 && 'onward']}
-							href={localize(`/w/${right.id}`)}
-							style:--length={estimateLength(right.bichig)}
-						>
-							<span class="tag good">
-								<Icon name="done" size={14} />
-								<Text of={i === 0 ? m.word_rightOne : m.word_onward} />
-							</span>
-							<span class="script">
-								<Bichig text={right.bichig} twin={right.cyrillic[0]} size="1em" />
-							</span>
-							<span class="cyrillic" lang="mn-Cyrl" aria-hidden="true">
-								{right.cyrillic.join(', ')}
-							</span>
-						</a>
-					{/each}
-				</div>
-			{/if}
-		</div>
-
-		{#if !vertical}{@render trust()}{/if}
+<div class={['entry', vertical ? 'v' : 'h', word.status]} style:--length={length}>
+	<!-- The next word one keystroke away, as titem's name page has it. On the
+	     page of one word the word is the heading; these words are only what
+	     the field is for. -->
+	<section class="ask" aria-label={spoken(m.search_title)}>
+		<p class="heading"><Text of={m.search_title} /></p>
+		<SearchBox placeholder={PLACEHOLDER} short={SHORT_PLACEHOLDER} class="field" />
 	</section>
 
-	{#if vertical}{@render trust()}{/if}
-
-	{#if splittable && data.needsSplit}
-		<Notice tone="info" title={m.word_splitTitle} text={m.word_splitText} class="split-note" />
-	{/if}
-
-	<div class="about">
-		{#if word.misspellings}
-			<section class="part" aria-labelledby="misspellings">
-				<h2 id="misspellings"><Text of={m.word_misspellings} /></h2>
-				<Misspellings wrong={word.misspellings} right={word} labelledby="misspellings" />
-			</section>
-		{/if}
-
-		{#if data.replaces.length > 0}
-			<section class="part" aria-labelledby="replaces">
-				<h2 id="replaces"><Text of={m.word_replaces} /></h2>
-				<p class="hint"><Text of={m.word_replacesHint} /></p>
-				<ul class="others">
-					{#each data.replaces as other (other.id)}{@render related(other, true)}{/each}
-				</ul>
-			</section>
-		{/if}
-
-		{#if data.homographs.length > 0}
-			<section class="part" aria-labelledby="homographs">
-				<h2 id="homographs"><Text of={m.word_homographs} /></h2>
-				<ul class="others">
-					{#each data.homographs as other (other.id)}{@render related(
-							other,
-							other.status === 'rejected'
-						)}{/each}
-				</ul>
-			</section>
-		{/if}
-
-		<details class="part more">
-			<summary>
-				<Icon name="chevron-right" size={16} />
-				<span id="letters" class="summary"><Text of={m.word_letters} /></span>
-			</summary>
-			<div class="inside">
-				<dl class="facts">
-					<div>
-						<dt><Text of={m.word_latin} /></dt>
-						<dd>
-							<span class="latin figure" lang="mn-Latn">{word.roman}</span>
-							<CopyButton text={word.roman} label={m.word_copy} />
-						</dd>
-					</div>
-				</dl>
-				<p class="hint">
-					<Text of={word.kind === 'stem' ? m.word_kindStem : m.word_kindForm} />{#if word.pos}<span
-							class="pos"
-						>
-							· <Text of={posLabel(word.pos)} />
-						</span>{/if}
-				</p>
-				<p class="hint"><Text of={m.word_codePointsHint} /></p>
-				<Letters spelling={word.bichig} labelledby="letters" />
+	<div class="stage">
+		<section class={['panel', 'dotted', right && 'pair']} aria-labelledby="headword">
+			<div class="panel-head">
+				<span class="layer"><Text of={m.scriptName} /></span>
 			</div>
-		</details>
 
-		<details class="part more">
-			<summary>
-				<Icon name="chevron-right" size={16} />
-				<span class="summary"><Text of={m.word_cite} /></span>
-			</summary>
-			<div class="inside">
-				<p class="citation" lang={citeIn === 'en' ? 'en' : 'mn-Cyrl'}>{citation}</p>
-				<div class="cite-foot">
-					<CopyButton text={citation} label={m.word_copy} />
-					<p class="updated">
-						<Text of={m.word_updated} />
-						<a href={localize(`/w/${word.id}/history`)}><When at={data.updatedAt} /></a>
+			<div class="objects">
+				<figure class="word">
+					{#if rejected}
+						<p class="tag bad">
+							<Icon name="close" size={14} />
+							<Text of={m.word_wrongTitle} class="tag-words" />
+						</p>
+					{/if}
+					<p class="script">
+						<Bichig text={word.bichig} twin={word.roman} twinLang="mn-Latn" size="1em" />
 					</p>
-				</div>
+					{#if !right}
+						<div class="tools">
+							<EntryActions
+								text={rejected ? undefined : word.bichig}
+								{links}
+								label={m.word_actions}
+							/>
+						</div>
+					{/if}
+					{#if vertical && others.length > 0}{@render also()}{/if}
+					<figcaption class="caption">
+						<h1 id="headword" class="cyrillic" lang="mn-Cyrl">{headword}</h1>
+						{#if !vertical}
+							<p class="roman" lang="mn-Latn">
+								{#if wrongRoman}{wrongRoman[0]}<mark>
+										{wrongRoman[1]}
+									</mark>{wrongRoman[2]}{:else}{word.roman}{/if}
+							</p>
+							{#if others.length > 0}{@render also()}{/if}
+						{/if}
+					</figcaption>
+				</figure>
+
+				{#if right}
+					<span class="towards" aria-hidden="true"><Icon name="arrow-right" size={24} /></span>
+					<figure class="word right">
+						<p class="tag good">
+							<Icon name="done" size={14} />
+							<Text of={m.word_rightOne} class="tag-words" />
+						</p>
+						<a class="script" href={localize(`/w/${right.id}`)}>
+							<Bichig text={right.bichig} twin={right.cyrillic[0]} size="1em" />
+						</a>
+						<div class="tools">
+							<EntryActions text={right.bichig} {links} label={m.word_actions} />
+						</div>
+						<figcaption class="caption">
+							<p class="cyrillic" lang="mn-Cyrl" aria-hidden="true">{right.cyrillic.join(', ')}</p>
+							{#if !vertical}<p class="roman" lang="mn-Latn">{right.roman}</p>{/if}
+						</figcaption>
+					</figure>
+				{/if}
 			</div>
-		</details>
+
+			{#if right}
+				<div class="lead-on">
+					<Button
+						href={localize(`/w/${right.id}`)}
+						label={m.word_goRight}
+						icon="arrow-right"
+						variant="primary"
+					/>
+				</div>
+			{/if}
+		</section>
+
+		<aside class="side">
+			{@render trust()}
+
+			{#if splittable && data.needsSplit}
+				<Notice tone="info" title={m.word_splitTitle} text={m.word_splitText} class="split-note" />
+			{/if}
+
+			{#if word.misspellings}
+				<section class="part" aria-labelledby="misspellings">
+					<h2 id="misspellings"><Text of={m.word_misspellings} /></h2>
+					<Misspellings wrong={word.misspellings} right={word} labelledby="misspellings" />
+				</section>
+			{/if}
+		</aside>
+
+		<div class="about">
+			{#if data.replaces.length > 0}
+				<section class="part" aria-labelledby="replaces">
+					<h2 id="replaces"><Text of={m.word_replaces} /></h2>
+					<p class="hint"><Text of={m.word_replacesHint} /></p>
+					<ul class="others">
+						{#each data.replaces as other (other.id)}{@render related(other, true)}{/each}
+					</ul>
+				</section>
+			{/if}
+
+			{#if data.homographs.length > 0}
+				<section class="part" aria-labelledby="homographs">
+					<h2 id="homographs"><Text of={m.word_homographs} /></h2>
+					<ul class="others">
+						{#each data.homographs as other (other.id)}{@render related(
+								other,
+								other.status === 'rejected'
+							)}{/each}
+					</ul>
+				</section>
+			{/if}
+
+			<div class="more-row">
+				<details class="part more">
+					<summary>
+						<Icon name="chevron-right" size={16} />
+						<span id="letters" class="summary"><Text of={m.word_letters} /></span>
+					</summary>
+					<div class="inside">
+						<dl class="facts">
+							<div>
+								<dt><Text of={m.word_latin} /></dt>
+								<dd>
+									<span class="latin figure" lang="mn-Latn">{word.roman}</span>
+									<CopyButton text={word.roman} label={m.word_copy} />
+								</dd>
+							</div>
+						</dl>
+						<p class="hint">
+							<Text
+								of={word.kind === 'stem' ? m.word_kindStem : m.word_kindForm}
+							/>{#if word.pos}<span class="pos">
+									· <Text of={posLabel(word.pos)} />
+								</span>{/if}
+						</p>
+						<p class="hint"><Text of={m.word_codePointsHint} /></p>
+						<Letters spelling={word.bichig} labelledby="letters" />
+					</div>
+				</details>
+
+				<details class="part more">
+					<summary>
+						<Icon name="chevron-right" size={16} />
+						<span class="summary"><Text of={m.word_cite} /></span>
+					</summary>
+					<div class="inside">
+						<p class="citation" lang={citeIn === 'en' ? 'en' : 'mn-Cyrl'}>{citation}</p>
+						<div class="cite-foot">
+							<CopyButton text={citation} label={m.word_copy} />
+							<p class="updated">
+								<Text of={m.word_updated} />
+								<a href={localize(`/w/${word.id}/history`)}><When at={data.updatedAt} /></a>
+							</p>
+						</div>
+					</div>
+				</details>
+			</div>
+		</div>
 	</div>
-</article>
+</div>
 
 <style>
 	h1,
@@ -334,6 +402,13 @@
 		list-style: none;
 	}
 
+	.heading {
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
+		white-space: nowrap;
+	}
+
 	/* ---------- the canvas ---------- */
 
 	.panel {
@@ -345,7 +420,6 @@
 		display: flex;
 		flex: none;
 		align-items: center;
-		justify-content: space-between;
 		gap: 1rem;
 		color: var(--color-dim);
 		font-size: 0.8125rem;
@@ -356,28 +430,24 @@
 		flex: 1;
 		align-items: center;
 		justify-content: center;
-		gap: 1.5rem 2.5rem;
+		gap: 1.5rem;
 		min-width: 0;
 	}
 
-	/* The word, its toolbar level with its top, its Cyrillic under it. */
+	/* The word in the middle column, its toolbar to its right, and as much
+	   room to its left, so that the word, its tag and the Cyrillic under it
+	   share one centre. */
 	.word {
 		display: grid;
 		flex: none;
 		grid-template-areas:
-			'script tools'
-			'caption caption';
-		grid-template-columns: auto auto;
+			'. tag .'
+			'. script tools'
+			'caption caption caption';
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 		align-items: start;
-		justify-items: start;
-		gap: 0.625rem 1rem;
-	}
-
-	.rejected .word {
-		grid-template-areas:
-			'tag tag'
-			'script tools'
-			'caption caption';
+		justify-items: center;
+		gap: 0.75rem 1rem;
 	}
 
 	.tag {
@@ -390,14 +460,18 @@
 
 	.tools {
 		grid-area: tools;
+		justify-self: start;
 	}
 
 	.caption {
 		grid-area: caption;
 	}
 
-	/* Leading enough that the ink of the tails stays in its own box. */
+	/* Leading enough that the ink of the tails stays in its own box. The
+	   column moved so the face's spine, not the middle of its line, stands
+	   on the centre the tag and the caption share. */
 	.script {
+		translate: calc(-1 * var(--vui-spine)) 0;
 		--leading: 1.5;
 		--hyphen: var(--color-acc);
 		display: flex;
@@ -407,35 +481,63 @@
 			min(calc(var(--room) / var(--length)), calc(var(--across) / 1.6)),
 			var(--max)
 		);
+		text-decoration: none;
 		white-space: nowrap;
 	}
 
-	.rejected .word .script {
+	.rejected .word:not(.right) .script {
 		color: var(--color-danger);
+	}
+
+	a.script {
+		border-radius: 1rem;
+		transition: background-color 0.15s;
+	}
+
+	a.script:hover {
+		background: color-mix(in srgb, var(--color-acc) 8%, transparent);
 	}
 
 	.caption {
 		display: flex;
 		flex-direction: column;
-		gap: 0.125rem;
+		align-items: center;
+		gap: 0.25rem;
 		max-width: 100%;
+		text-align: center;
 	}
 
 	.cyrillic {
 		color: var(--color-ink);
-		font-size: 1.375rem;
 		font-weight: 600;
-		letter-spacing: -0.01em;
-		line-height: 1.3;
+		letter-spacing: -0.015em;
+		line-height: 1.15;
 		overflow-wrap: anywhere;
+	}
+
+	/* Romanization stands upright: in italic γ reads as y. */
+	.roman {
+		color: var(--color-dim);
+		font-size: 1rem;
+		line-height: 1.4;
+		overflow-wrap: anywhere;
+	}
+
+	.roman mark {
+		background: none;
+		color: var(--color-danger);
+		font-weight: 600;
+		text-decoration: underline dotted;
+		text-underline-offset: 0.2em;
 	}
 
 	.also {
 		display: flex;
 		flex-wrap: wrap;
+		justify-content: center;
 		gap: 0.125rem 0.375rem;
 		color: var(--color-dim);
-		font-size: 0.9375rem;
+		font-size: 1rem;
 		line-height: 1.4;
 	}
 
@@ -467,41 +569,14 @@
 
 	.towards {
 		display: inline-flex;
+		flex: none;
 		color: var(--color-dim);
 	}
 
-	.rights {
+	.lead-on {
 		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-
-	.right {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.5rem;
-		padding: 0.75rem;
-		border-radius: 1rem;
-		color: var(--color-ink);
-		text-decoration: none;
-		transition: background-color 0.15s;
-	}
-
-	.right:hover {
-		background: color-mix(in srgb, var(--color-acc) 8%, transparent);
-	}
-
-	.right .script {
-		font-size: clamp(1.5rem, calc(var(--room) * 0.7 / var(--length)), 5rem);
-	}
-
-	.right .cyrillic {
-		font-size: 1.125rem;
-	}
-
-	.onward .script {
-		font-size: clamp(1.25rem, calc(var(--room) * 0.4 / var(--length)), 3rem);
+		flex: none;
+		justify-content: center;
 	}
 
 	/* ---------- trust ---------- */
@@ -509,10 +584,11 @@
 	.trust {
 		display: flex;
 		flex-direction: column;
-		gap: 0.375rem;
+		gap: 0.5rem;
 	}
 
-	.said {
+	.said,
+	.waiting {
 		display: flex;
 		align-items: flex-start;
 		gap: 0.5rem;
@@ -521,7 +597,7 @@
 		line-height: 1.45;
 	}
 
-	.said .icon {
+	.icon {
 		display: inline-flex;
 		flex: none;
 		padding-top: 0.0625rem;
@@ -540,21 +616,41 @@
 		color: var(--color-danger);
 	}
 
-	.by {
-		display: inline-flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0 0.5rem;
-		margin-inline-start: 0.5rem;
-		color: var(--color-dim);
-	}
-
-	.by::before {
-		content: '·';
-	}
-
 	.said.note {
 		color: var(--color-dim);
+	}
+
+	/* The byline under the sentence, level with its words. */
+	.by {
+		padding-inline-start: 1.625rem;
+		font-size: 0.9375rem;
+	}
+
+	.waiting {
+		align-items: center;
+		width: fit-content;
+		margin-top: 0.25rem;
+		padding: 0.375rem 0.625rem 0.375rem 0.5rem;
+		border-radius: 0.75rem;
+		background: color-mix(in srgb, var(--color-acc) 9%, var(--color-paper));
+		color: var(--color-acc);
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.waiting .icon,
+	.waiting .go-on {
+		display: inline-flex;
+		padding: 0;
+		color: inherit;
+	}
+
+	.waiting:hover {
+		background: color-mix(in srgb, var(--color-acc) 15%, var(--color-paper));
+	}
+
+	.count {
+		font-weight: 600;
 	}
 
 	/* ---------- what else is known ---------- */
@@ -684,7 +780,6 @@
 
 	.latin {
 		font-size: 1.0625rem;
-		font-style: italic;
 	}
 
 	.citation {
@@ -719,52 +814,101 @@
 
 	/* ---------- across ---------- */
 
-	/* The canvas as tall as the window leaves it, the word in its middle and
-	   what it is worth under it; then one sheet of what else is known. */
+	/* As titem's name page: the heading and the field in one row; under them
+	   the canvas, as tall as the window leaves it, and at desktop width a
+	   column beside it with how far the word can be trusted and how it is
+	   mistyped; the rest under the canvas. */
 	.h {
 		display: flex;
 		flex-direction: column;
 		gap: 1.25rem;
 	}
 
+	.h .ask {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		gap: 0.75rem 2rem;
+	}
+
+	.h .heading {
+		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+	}
+
+	.h .ask :global(.field) {
+		max-width: none;
+	}
+
+	.h .stage {
+		/* The canvas's share of the page: the page, less its edges and the
+		   canvas's own. */
+		--wide: calc(min(100vw, var(--page)) - 2 * var(--space) - 2.5rem);
+		/* Room the toolbar takes beside a word, and as much again on its other
+		   side, so the word stays centred. */
+		--tools: 12.5rem;
+		display: grid;
+		grid-template-areas: 'panel' 'side' 'about';
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		gap: 1.25rem;
+	}
+
 	.h .panel {
-		/* Room along the column: the window, less the bar, the canvas's own
-		   head and edges, the caption, the trust line and the tool bar. */
-		--room: clamp(7rem, 100dvh - var(--bar) - var(--tray) - 16rem, 24rem);
-		/* Room across: the page, less the canvas's edges and the toolbar. */
-		--across: calc(min(100vw, var(--page)) - 2 * var(--space) - 16rem);
-		--max: 9rem;
+		grid-area: panel;
+		/* Room along the column: the window, less the bar, the field, the
+		   canvas's head and edges, the caption and the tool bar. */
+		--room: clamp(7rem, 100dvh - var(--bar) - var(--tray) - 19.5rem, 34rem);
+		--across: calc(var(--wide) - var(--tools));
+		--max: 12rem;
 		flex-direction: column;
-		min-height: min(32rem, calc(100dvh - var(--bar) - var(--tray) - 2rem));
 		padding: 1rem 1.25rem 1.5rem;
 	}
 
+	/* A rejected word and the right one side by side, each half the room. */
+	.h .panel.pair {
+		--across: calc((var(--wide) - var(--tools) - 4.5rem) / 2);
+	}
+
+	/* As tall as the longest word it could hold, so the canvas keeps its size
+	   while the face loads and measures the word. */
 	.h .objects {
-		flex-wrap: wrap;
-		padding-block: 0.5rem;
+		min-height: calc(var(--room) + 5.5rem);
+		padding-block: 0.25rem 0.5rem;
 	}
 
-	.h .trust {
-		align-items: center;
-		text-align: center;
+	.h .pair .objects {
+		align-items: flex-start;
 	}
 
-	.h .said {
-		text-align: start;
+	.h .pair .towards {
+		align-self: center;
 	}
 
-	@media (width < 40rem) {
-		.h .by {
-			display: flex;
-			margin: 0;
-		}
+	.h .cyrillic {
+		font-size: clamp(1.75rem, 3vw, 2.5rem);
+	}
 
-		.h .by::before {
-			content: none;
-		}
+	.h .side {
+		grid-area: side;
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		padding: 1.25rem clamp(1rem, 3vw, 1.5rem);
+		border: 1px solid var(--color-hairline);
+		border-radius: var(--radius-xl);
+		background: var(--color-sheet);
+	}
+
+	.h .side .part {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--color-hairline);
 	}
 
 	.h .about {
+		grid-area: about;
 		display: flex;
 		flex-direction: column;
 		border: 1px solid var(--color-hairline);
@@ -772,81 +916,226 @@
 		background: var(--color-sheet);
 	}
 
-	.h .part {
+	.h .about .part {
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
 		padding: 1.25rem clamp(1rem, 3vw, 1.75rem);
+		border-bottom: 1px solid var(--color-hairline);
 	}
 
-	.h .part + .part {
-		border-top: 1px solid var(--color-hairline);
+	/* Letter by letter and the citation: one quiet row of two, the one
+	   opened taking the row. */
+	.h .more-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.5rem;
+		padding: 0.5rem clamp(0.5rem, 2vw, 1.125rem);
 	}
 
-	.h .part.more {
-		padding-block: 0.625rem;
-	}
-
-	.h .part.more summary {
-		margin-inline-start: -0.625rem;
+	.h .about .part.more {
+		flex: none;
+		padding: 0;
+		border: 0;
 	}
 
 	.h .part.more[open] {
-		padding-bottom: 1.25rem;
+		flex-basis: 100%;
+		order: -1;
+		padding: 0 0 1rem 0.625rem;
+	}
+
+	.h .part.more[open] summary {
+		margin-inline-start: -0.625rem;
 	}
 
 	.h .part.more .inside {
 		padding-top: 0.5rem;
 	}
 
+	/* A desktop: the trust and the misspellings in a column beside the
+	   canvas, from its top. */
+	@media (width >= 64rem) {
+		.h .stage {
+			--wide: calc(min(100vw, var(--page)) - 2 * var(--space) - 22rem - 1.25rem - 2.5rem);
+			grid-template-areas: 'panel side' 'about side';
+			grid-template-columns: minmax(0, 1fr) 22rem;
+			/* The column beside may run longer than the canvas: what is under
+			   the canvas still follows it closely. */
+			grid-template-rows: auto 1fr;
+		}
+
+		.h .side .part {
+			gap: 0.625rem;
+		}
+	}
+
+	/* A phone: the heading over the field, the toolbar as icons. */
+	@media (width < 48rem) {
+		.h {
+			gap: 1rem;
+		}
+
+		.h .ask {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.75rem;
+		}
+	}
+
 	@media (width < 40rem) {
+		.h .stage {
+			--wide: calc(100vw - 2 * var(--space) - 2rem);
+			--tools: 7.5rem;
+			gap: 1rem;
+		}
+
 		.h .panel {
-			--room: clamp(7rem, 100dvh - var(--bar) - var(--tray) - 19rem, 20rem);
-			--across: calc(100vw - 2 * var(--space) - 15rem);
-			--max: 6rem;
-			min-height: 0;
+			--room: clamp(7rem, 100dvh - var(--bar) - var(--tray) - 21rem, 22rem);
+			--max: 7.5rem;
 			padding: 0.75rem 1rem 1rem;
 		}
 
-		.h.rejected .objects {
-			flex-direction: column;
-			align-items: flex-start;
+		.h .panel.pair {
+			--across: calc((var(--wide) - var(--tools) - 3.5rem) / 2);
 		}
 
-		.h.rejected .towards {
-			rotate: 90deg;
-			margin-inline-start: 1rem;
+		.h .objects {
+			gap: 0.75rem;
 		}
 
-		.h .trust {
-			align-items: flex-start;
-			text-align: start;
+		.h .word {
+			column-gap: 0.75rem;
+		}
+	}
+
+	/* Little room: a tag over a word is its mark alone, its words read out. */
+	@media (width < 40rem), (height < 34rem) {
+		.h .tag {
+			padding: 0.25rem;
+		}
+
+		.h .tag :global(.tag-words) {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+	}
+
+	/* A phone on its side: the heading and the field to the left of the
+	   canvas, which has the window's height to itself; the toolbar a row of
+	   icons beside the word. */
+	@media (height < 34rem) and (width >= 40rem) {
+		.h {
+			display: grid;
+			grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
+			align-items: start;
+		}
+
+		.h .ask {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.625rem;
+		}
+
+		.h .heading {
+			font-size: 1.5rem;
+		}
+
+		.h .stage {
+			--wide: calc(100vw - 2 * var(--space) - 16rem - 1.25rem - 2rem);
+			--tools: 15rem;
+			grid-template-areas: 'panel' 'side' 'about';
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.h .panel {
+			--room: max(4rem, 100dvh - var(--bar) - var(--tray) - 9rem);
+			--max: 6rem;
+			gap: 0.5rem;
+			padding: 0.625rem 1rem 0.75rem;
+		}
+
+		.h .objects {
+			padding: 0;
+		}
+
+		.h .word {
+			gap: 0.375rem 0.75rem;
+		}
+
+		.h .cyrillic {
+			font-size: 1.375rem;
+		}
+
+		.h .roman,
+		.h .also {
+			font-size: 0.875rem;
 		}
 	}
 
 	/* ---------- in columns ---------- */
 
-	/* Read left to right: the canvas, as tall as the page, the word filling
-	   it; what it is worth; then each thing known a group of columns behind a
-	   hairline, pinned to the top. */
+	/* Read left to right: what the page is; the field lying flat at the top
+	   and under it the canvas, the word filling it; how far the word can be
+	   trusted and how it is mistyped; then each thing known a group of
+	   columns behind a hairline. */
 	.v {
-		display: flex;
-		flex: 1 0 auto;
-		align-items: stretch;
-		gap: clamp(1.25rem, 3vw, 2.5rem);
+		--field: clamp(15rem, 24vw, 20rem);
+		display: grid;
+		grid-template-rows: auto minmax(0, 1fr);
+		grid-auto-columns: max-content;
+		grid-auto-flow: column;
+		gap: 1rem clamp(1.25rem, 3vw, 2.5rem);
 		height: 100%;
 	}
 
+	.v .ask,
+	.v .stage {
+		display: contents;
+	}
+
+	.v .heading {
+		grid-row: 1 / -1;
+		grid-column: 1;
+		padding-top: 0.25rem;
+		font-size: clamp(1.875rem, min(3.4vw, 6vh), 2.75rem);
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	.v .heading :global(.mongol) {
+		--leading: 1.2;
+		max-height: var(--room);
+	}
+
+	.v :global(.field) {
+		grid-row: 1;
+		grid-column: 2;
+	}
+
 	.v .panel {
-		/* Room down the column: the page's, less the canvas's edges and the
-		   caption under the word. */
-		--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 7.5rem);
+		grid-row: 2;
+		grid-column: 2;
+		/* Room down the column: the page's, less the field above, the
+		   canvas's edges and the caption under the word. */
+		--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 12rem);
 		--across: 30rem;
-		--max: 10rem;
-		flex: none;
+		--max: 12rem;
 		gap: 1.5rem;
-		height: 100%;
+		min-width: var(--field);
+		min-height: 0;
 		padding: 1.5rem;
+	}
+
+	.v .side,
+	.v .about {
+		grid-row: 1 / -1;
+		display: flex;
+		gap: var(--space);
+		max-height: 100%;
+		min-height: 0;
 	}
 
 	.v .panel-head {
@@ -860,13 +1149,6 @@
 		--leading: 1.4;
 	}
 
-	.dot {
-		width: 0.3125rem;
-		aspect-ratio: 1;
-		border-radius: 50%;
-		background: var(--color-acc);
-	}
-
 	.v .objects {
 		align-items: flex-start;
 		align-self: center;
@@ -876,18 +1158,16 @@
 	   the word, the Cyrillic headword under the word alone. */
 	.v .word {
 		grid-template-areas:
-			'script tools also'
-			'caption tools also';
-		grid-template-columns: auto auto auto;
-		grid-template-rows: auto 1fr;
-	}
-
-	.v.rejected .word {
-		grid-template-areas:
 			'tag tools also'
 			'script tools also'
 			'caption tools also';
+		grid-template-columns: auto auto auto;
 		grid-template-rows: auto auto 1fr;
+		justify-items: center;
+	}
+
+	.v .cyrillic {
+		font-size: 1.5rem;
 	}
 
 	.v .also {
@@ -917,6 +1197,10 @@
 		align-self: center;
 	}
 
+	.v .lead-on {
+		align-self: center;
+	}
+
 	.v .trust {
 		flex: none;
 		flex-direction: row;
@@ -924,51 +1208,37 @@
 		max-height: 100%;
 	}
 
-	.v .said {
+	.v .said,
+	.v .waiting {
 		flex-direction: column;
 		align-items: center;
 		max-height: 100%;
 		font-size: 1.0625rem;
 	}
 
-	.v .said .text {
-		display: flex;
-		gap: 0.5rem;
-		max-height: 100%;
-	}
-
-	.v .said .words :global(.mongol) {
+	.v .said .words :global(.mongol),
+	.v .waiting .words :global(.mongol) {
 		--leading: 1.5;
 		max-height: calc(var(--room) - 3rem);
 	}
 
 	.v .by {
-		flex-direction: column;
-		flex-wrap: nowrap;
-		align-items: center;
-		margin: 0;
+		padding: 1.75rem 0 0;
 		font-size: 0.9375rem;
 	}
 
-	.v .by::before {
-		content: none;
+	.v .waiting {
+		align-self: flex-start;
+		margin: 0;
+		padding: 0.625rem 0.375rem;
 	}
 
-	.v .by :global(a),
-	.v .by :global([lang='mn-Cyrl']),
-	.v .by :global([lang='mn-Latn']) {
-		writing-mode: vertical-lr;
+	.v .waiting .go-on {
+		rotate: 90deg;
 	}
 
 	.v :global(.split-note) {
 		flex: none;
-	}
-
-	.v .about {
-		display: flex;
-		flex: none;
-		gap: var(--space);
-		max-height: 100%;
 	}
 
 	.v .part {
@@ -1014,20 +1284,18 @@
 		font-size: 0.9375rem;
 	}
 
+	.v .more-row {
+		display: flex;
+		gap: var(--space);
+		max-height: 100%;
+	}
+
 	.v summary {
 		flex-direction: column;
 		width: auto;
 		padding: 0.75rem 0.5rem;
 		font-size: 1.0625rem;
 		font-weight: 400;
-	}
-
-	.v details[open] > summary :global(svg) {
-		rotate: 90deg;
-	}
-
-	.v .part.more {
-		display: flex;
 	}
 
 	.v .inside {
@@ -1073,10 +1341,54 @@
 		align-items: center;
 	}
 
+	/* A phone, as titem's: the heading and the field across the top, the
+	   field at the foot of the heading; under them the canvas, as wide as the
+	   window, the word filling it. */
 	@media (width < 40rem) {
+		.v {
+			--window: calc(100vw - var(--rail) - 2 * var(--space));
+			--field: calc(var(--window) - 3.25rem - 1rem);
+			column-gap: 1rem;
+		}
+
+		.v {
+			/* A word written beside the right one may widen the canvas, and the page. */
+			grid-template-columns: 3.25rem minmax(var(--field), max-content);
+		}
+
+		.v .heading {
+			grid-row: 1;
+			max-height: 8rem;
+			font-size: 1.75rem;
+		}
+
+		.v :global(.field) {
+			align-self: end;
+		}
+
+		/* Too narrow for two words side by side: the wrong one over the right
+		   one, each half the room down, the arrow turned to point down. */
+		.v .panel.pair {
+			--room: calc((100dvh - var(--bar) - var(--tray) - 0.25rem - 16rem - 9rem) / 2);
+			--across: calc(var(--window) - 2rem - 10.5rem);
+		}
+
+		.v .pair .objects {
+			flex-direction: column;
+			align-items: center;
+			gap: 0.5rem;
+		}
+
+		.v .pair .towards {
+			rotate: 90deg;
+		}
+
 		.v .panel {
-			--across: calc(100vw - var(--rail) - 2 * var(--space) - 10rem);
+			grid-column: 1 / span 2;
+			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 16rem);
+			--across: calc(var(--window) - 2rem - 6rem);
 			gap: 0.875rem;
+			min-width: var(--window);
 			padding: 1rem 0.875rem;
 		}
 
@@ -1086,9 +1398,24 @@
 		}
 	}
 
+	/* A phone on its side, as titem's: the heading, the field at the top of
+	   its own column, then the canvas the window's height, the word in what
+	   the tool bar leaves in sight. */
 	@media (height < 34rem) {
+		.v :global(.field) {
+			grid-row: 1 / -1;
+			align-self: start;
+		}
+
 		.v .panel {
-			--room: calc(26rem - 0.25rem - 7.5rem);
+			grid-row: 1 / -1;
+			grid-column: 3;
+			--room: calc(100dvh - var(--bar) - var(--tray) - 6.5rem);
+			min-width: 0;
+		}
+
+		.v .objects {
+			align-self: flex-start;
 		}
 	}
 </style>

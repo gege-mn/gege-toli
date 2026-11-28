@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { insertSuggestion } from '#lib/server/editorial/suggestions.ts';
 import { changeEntry, getEntry } from '#lib/server/entries.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import { pageEvent } from '#lib/server/test/page.ts';
@@ -56,6 +57,41 @@ describe('load /w/[id]', () => {
 		expect(headers['cache-control']).toBe('private, no-cache');
 	});
 
+	it('tells an editor alone how many suggestions on the entry wait, linking them', async () => {
+		await db.prepare('DELETE FROM suggestions').run();
+		const as = (role: 'reviewer' | 'editor') =>
+			({ id: 2, role, name: null, display: 'named', ready: true, passkeyFresh: false }) as const;
+		const at = '2026-11-28T00:00:00.000Z';
+		const proposal = JSON.stringify({});
+		await db.batch([
+			insertSuggestion(db, { id: 1, kind: 'edit', actor: 2, word_id: 3230, proposal }, at),
+			insertSuggestion(
+				db,
+				{ id: 2, kind: 'edit', actor: 2, word_id: 3230, proposal, state: 'proposed' },
+				at
+			),
+			insertSuggestion(
+				db,
+				{ id: 3, kind: 'edit', actor: 2, word_id: 3230, proposal, state: 'rejected' },
+				at
+			)
+		]);
+		const see = async (user: ReturnType<typeof as> | null) => {
+			const { event } = pageEvent('/w/3230', { db, params: { id: '3230' }, user });
+			return load(event);
+		};
+		expect((await see(as('editor'))).waiting).toEqual({ count: 2, tab: 'open' });
+		expect((await see(as('reviewer'))).waiting).toBeNull();
+		expect((await see(null)).waiting).toBeNull();
+		const data = await see(as('editor'));
+		const { body } = show('en', { ...data, user: as('editor') } as Data);
+		expect(body).toMatch(/href="\/en\/suggestions\?entry=3230"[\s\S]*?Open suggestions[\s\S]*?>2</);
+		await db.prepare("UPDATE suggestions SET state = 'pending' WHERE id = 1").run();
+		expect((await see(as('editor'))).waiting).toEqual({ count: 2, tab: 'proposed' });
+		await db.prepare('DELETE FROM suggestions').run();
+		expect((await see(as('editor'))).waiting).toBeNull();
+	});
+
 	it('is not found for a number with no entry, or no number', async () => {
 		for (const id of ['99999', '0', '-1', '01', 'abc', '3230x', '1e3']) {
 			expect(await answer(() => open(id)), id).toEqual({ kind: 'error', status: 404 });
@@ -79,20 +115,28 @@ describe('the page of an entry', () => {
 		// Its standing said in words, not as a label.
 		expect(body).toContain('An editor checked it and confirmed it.');
 		expect(body).not.toMatch(/>\s*Ruled\s*</);
-		// Misspellings, each marked wrong, with the right spelling beside it.
+		// The field for the next word, above the canvas.
+		expect(body).toMatch(/role="search"/);
+		expect(body.indexOf('role="search"')).toBeLessThan(body.indexOf('<h1'));
+		// Its romanization under it, upright.
+		expect(body).toMatch(/<p class="roman[^"]*" lang="mn-Latn">eimü<\/p>/);
+		// Misspellings, each marked wrong, the letters that differ marked in the
+		// script and in its romanization.
 		expect(body).toContain('Often mistyped as');
-		expect(body).toMatch(
-			/<li class="pair[\s\S]*?class="side bad[\s\S]*?ᠡᠶᠢᠮᠦ[\s\S]*?class="side good[\s\S]*?ᠡᠢᠮᠦ/
-		);
-		expect(body).toContain('<span class="vh">Wrong:</span>');
-		expect(body).toContain('<span class="vh">Right:</span>');
-		expect(body).toContain('eyimü');
-		expect(body).toContain('iimü');
+		expect(body).toMatch(/<li class="card[\s\S]*?ᠡ&#x200D;<span class="differs">&#x200D;ᠶ/);
+		expect(body).toContain('<span class="vh">Wrong: eyimü</span>');
+		expect(body).toMatch(/e<mark[^>]*>y<\/mark>imü/);
+		expect(body).toMatch(/<mark[^>]*>i<\/mark>imü/);
 		// The review, by name, linked.
 		expect(body).toMatch(/href="\/en\/u\/1"[^>]*>[\s\S]*Batmend Ganbaatar/);
 		expect(body).toContain('Nov 27, 2026');
-		// What to do, in one toolbar, and the citation with the permanent address.
-		expect(body).toMatch(/role="toolbar"[\s\S]*href="\/en\/w\/3230\/suggest"/);
+		// What to do, in one toolbar of short words, each named in full, and the
+		// citation with the permanent address.
+		expect(body).toMatch(
+			/role="toolbar"[\s\S]*href="\/en\/w\/3230\/suggest" aria-label="Suggest a change"[\s\S]*>Fix</
+		);
+		expect(body).toMatch(/role="toolbar"[\s\S]*aria-label="Copy"/);
+		expect(body).not.toMatch(/class="solid/);
 		expect(body).toContain('href="/en/w/3230/history"');
 		expect(body).toContain(
 			'Gege Toli contributors. “ийм” (eimü). Gege Toli, № 3230. CC BY 4.0. https://toli.gege.mn/w/3230'
@@ -114,7 +158,7 @@ describe('the page of an entry', () => {
 		const { head, body } = show('mn-Mong', data);
 		expect(head).toContain('<title>ийм (eimü) монгол бичгээр · Гэгэ толь</title>');
 		expect(head).toContain('<link rel="canonical" href="https://toli.gege.mn/w/3230"/>');
-		expect(body).toMatch(/<article class="entry v[ "]/);
+		expect(body).toMatch(/<div class="entry v[ "]/);
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">ийм</span>');
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Батмэнд Ганбаатар</span>');
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Ингэж андуурч бичих нь элбэг</span>');
@@ -136,8 +180,9 @@ describe('the page of an entry', () => {
 		const { head, body } = show('mn-MN', data);
 		expect(head).toContain('<link rel="canonical" href="https://toli.gege.mn/mn/w/3230"/>');
 		expect(body).toContain('Редактор шалгаж баталсан.');
-		expect(body).toContain('Зөв');
+		expect(body).toContain('Буруу: eyimü');
 		expect(body).toContain('Батмэнд Ганбаатар');
+		expect(body).toContain('Засах');
 		expect(body).toContain('href="/mn/w/3230/suggest"');
 		expect(body).toContain('Засвар санал болгох');
 	});
@@ -158,6 +203,16 @@ describe('the page of an entry', () => {
 		expect(body).toContain('The right spelling');
 		expect(body).toContain('This spelling was ruled wrong.');
 		expect(body.indexOf('This spelling is wrong')).toBeLessThan(body.indexOf('The right spelling'));
+		// The way to the right spelling is the main action; the toolbar stands
+		// beside the right word and copies it, never the wrong one.
+		expect(body).toMatch(
+			/<a class="[^"]*primary[^"]*" href="\/en\/w\/3230"[^>]*>[\s\S]*?Go to the right spelling/
+		);
+		const right = body.slice(body.indexOf('class="word right'));
+		expect(body.indexOf('role="toolbar"')).toBeGreaterThan(body.indexOf('class="word right'));
+		expect(right).toContain('aria-label="Copy"');
+		// Where the wrong romanization parts from the right one, marked.
+		expect(body).toMatch(/<mark[^>]*>i<\/mark>imü/);
 	});
 
 	it('names the rejected entries it replaced, so a spelling sent to it is not lost', async () => {

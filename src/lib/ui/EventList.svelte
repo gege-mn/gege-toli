@@ -36,10 +36,10 @@
 	import { EVENT_ICON, EVENT_LABEL, shortHash } from './events.ts';
 	import { roleLabel } from './format.ts';
 	import Icon from './Icon.svelte';
+	import Byline from './Byline.svelte';
 	import { letterLength } from './length.ts';
 	import PersonName from './PersonName.svelte';
 	import Text from './Text.svelte';
-	import When from './When.svelte';
 	import { spoken, type Label } from './words.ts';
 
 	type Props = {
@@ -100,8 +100,7 @@
 				{/if}
 			</span>
 			<span class="meta">
-				{#if event.actor}<PersonName person={event.actor} link class="who" />{/if}
-				<When at={event.at} time class="when" />
+				<Byline person={event.actor} at={event.at} time />
 			</span>
 			<span class="chain">
 				<a class="n figure" href={localize(`/log/${event.id}`)}>
@@ -177,11 +176,6 @@
 
 	.meta {
 		color: var(--color-dim);
-	}
-
-	.meta :global(.who) {
-		color: var(--color-ink);
-		font-weight: 400;
 	}
 
 	.h .meta > :global(*) {
@@ -326,11 +320,6 @@
 		.h .chain {
 			align-self: center;
 			margin: 0;
-		}
-
-		.h .meta:has(:global(.who)) :global(.when)::before {
-			content: '·';
-			margin-right: 0.625rem;
 		}
 	}
 

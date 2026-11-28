@@ -15,9 +15,9 @@
 	import { roleLabel, sayNumbered, termLabel } from './format.ts';
 	import Hash from './Hash.svelte';
 	import Icon from './Icon.svelte';
+	import Byline from './Byline.svelte';
 	import PersonName from './PersonName.svelte';
 	import Text from './Text.svelte';
-	import When from './When.svelte';
 
 	type People = Readonly<Record<number, { id: number; name: Contributor['name'] | null }>>;
 
@@ -70,8 +70,7 @@
 			<Text of={EVENT_LABEL[event.type]} />
 		</svelte:element>
 		<p class="meta">
-			<PersonName person={who(event.actor)} link class="who" />
-			<When at={event.at} time class="when" />
+			<Byline person={who(event.actor)} at={event.at} time />
 		</p>
 	</header>
 
@@ -186,16 +185,6 @@
 		margin-left: auto;
 		color: var(--color-dim);
 		font-size: 0.875rem;
-	}
-
-	.meta :global(.who) {
-		color: var(--color-ink);
-		font-weight: 400;
-	}
-
-	:global(.event.h) .meta :global(.when)::before {
-		content: '·';
-		margin-right: 0.625rem;
 	}
 
 	.label {
