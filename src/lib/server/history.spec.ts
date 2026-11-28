@@ -4,7 +4,14 @@ import { GENESIS } from '../events/hash.ts';
 import { run } from './db.ts';
 import { changeEntry, getEntry } from './entries.ts';
 import { appendEvents } from './events.ts';
-import { entryContext, entryHistory, logEvent, logPage, recentChanges } from './history.ts';
+import {
+	entryContext,
+	entryHistory,
+	foundation,
+	logEvent,
+	logPage,
+	recentChanges
+} from './history.ts';
 import { publicEvent } from './export/events.ts';
 import { people } from './people.ts';
 import { freshDb } from './test/db.ts';
@@ -215,6 +222,27 @@ describe('the log', () => {
 		expect(page.events.map((e) => e.id)).toEqual([6, 5, 4, 3]);
 		expect(page.next).toBe(3);
 		expect((await logPage(db, 3, 4)).events.map((e) => e.id)).toEqual([2, 1]);
+	});
+
+	it('names who made each event and the entry it is about', async () => {
+		const page = await logPage(db, null, 2);
+		expect(Object.keys(page.people)).toEqual(['1']);
+		for (const e of page.events) expect(page.entries[e.wordId!]?.id).toBe(e.wordId);
+	});
+});
+
+describe('the import the dictionary began with', () => {
+	it('is read as one: how many entries, when and by whom, from its first and last events', async () => {
+		await edit3230();
+		const start = await foundation(db);
+		expect(start).toMatchObject({ count: IDS.length, first: 1, last: IDS.length });
+		expect(start!.actor.id).toBe(1);
+		expect(start!.at).toBe('2026-11-27T00:00:00.000Z');
+	});
+
+	it('is nothing in an empty log', async () => {
+		await clear(db);
+		expect(await foundation(db)).toBeNull();
 	});
 
 	it('shows an event as its file line, with the text its hash covers, checked', async () => {

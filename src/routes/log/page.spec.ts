@@ -94,12 +94,20 @@ describe('load /log/[n]', () => {
 });
 
 describe('the log', () => {
-	it('lists the events with their hashes, and how to check them', async () => {
+	it('lists the events in plain words, their hashes small, and how to check them folded', async () => {
 		const { data } = await list();
 		const { head, body } = showList('en', data);
 		expect(head).toContain('<title>Event log · Gege Toli</title>');
-		expect(body).toContain('<table');
-		expect(body).toContain('Previous hash');
+		expect(body).toMatch(/<ol class="events h[ "]/);
+		expect(body).toContain('3 events');
+		expect(body).toContain('Newest first');
+		expect(body).toContain('Imported');
+		expect(body).toContain('href="/en/w/3230"');
+		expect(body).toContain('href="/en/u/1"');
+		expect(body.replace(/<[^>]*>/g, ''), 'no machine times in what is read').not.toMatch(
+			/\d{4}-\d{2}-\d{2}T/
+		);
+		expect(body).toContain('<details class="check');
 		expect(body).toContain(data.events[0].hash.slice(0, 12));
 		expect(body).toContain(`href="/en/log/${data.events[0].id}"`);
 		expect(body).toContain('action="/en/log"');
@@ -115,8 +123,8 @@ describe('the log', () => {
 		expect(bichig.body).toMatch(/class="log v[ "]/);
 		expect(bichig.body).toContain('class="chain');
 		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Өөрчлөлтийн бүртгэл</span>');
-		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Гэгэ толинд оруулсан</span>');
-		expect(bichig.body).toMatch(/class="n figure[^>]*>\s*<span class="figure[^>]*>\d+</);
+		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Анх оруулсан</span>');
+		expect(bichig.body).toMatch(/class="n figure[^"]*"[^>]*>[\s\S]*?<\/span>\s*\d+\s*<\/a>/);
 		expect(bichig.body).not.toMatch(/[\u1810-\u1819]/);
 		expect(showList('mn-MN', data).body).toContain('Гинжийг өөрөө шалгах');
 		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
@@ -139,7 +147,9 @@ describe('one event of the log', () => {
 		const { data } = await one(String(n));
 		const { head, body } = showOne('en', data);
 		expect(head).toContain(`<title>Event ${n} · Gege Toli</title>`);
-		expect(body).toContain('The hash matches');
+		expect(body).toContain(data.prevId === null ? 'The first event' : 'Matches the log');
+		expect(body).toContain('<details class="raw');
+		expect(body).toContain('href="/en/u/1"');
 		expect(data.linkMatches).toBe(true);
 		expect(body).toMatch(/<mark[^>]*>\\u180E<\/mark>/);
 		expect(body).toContain(data.event.hash);
@@ -153,7 +163,9 @@ describe('one event of the log', () => {
 			expect(page.head, locale).not.toMatch(RAW_INVISIBLE);
 		}
 		const bichig = showOne('mn-Mong', data).body;
-		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Хэш таарч байна</span>');
+		expect(bichig).toContain(
+			`<span class="vh" lang="mn-Cyrl">${data.prevId === null ? 'Эхний өөрчлөлт' : 'Бүртгэлтэйгээ таарч байна'}</span>`
+		);
 		expect(showOne('mn-MN', data).body).toContain('Хэшлэсэн текст');
 	});
 
@@ -171,7 +183,7 @@ describe('one event of the log', () => {
 		expect(showOne('en', after).body).toContain('Not linked to the event before');
 		const before = (await one(String(all.events[1].id))).data;
 		expect(before.linkMatches).toBe(true);
-		expect(showOne('en', before).body).toContain('Linked to the event before');
+		expect(showOne('en', before).body).toContain('Matches the log');
 	});
 
 	it('marks the first event as the first', async () => {

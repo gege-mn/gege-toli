@@ -192,6 +192,29 @@ The texts, the downloads and the contributors:
   still public: each is a `role.change` event with the person as `subject`,
   shown in `/log` and written to the export's event files, and the chain
   cannot hide one of its events. The terms and the privacy page say so.
+  A profile shows only the counts that are not zero, the days the person
+  reviewed on (`reviewDays`, from `words_review_by`: how many entries each
+  day, and how many of them are ruled or rejected now) and, for the person
+  who made it, the import the dictionary began with; someone who has done
+  nothing gets one empty line.
+- The seed's import is read as one thing, not as 53,643 changes:
+  `foundation()` (`src/lib/server/history.ts`) takes the first and last
+  `word.import` events from `events_type` (only the seed writes them, as
+  contiguous ids) and gives their count, the day and who made it.
+  `Beginning.svelte` draws it as one line, "the dictionary began with N
+  words", linking to those events in the log. `/changes` ends its list with
+  it on its last page (all or entries); `/contributors` and `/u/[n]` count
+  it as the person's imported entries.
+- `/log` is a list for people to read (`EventList.svelte`): what happened,
+  to which word or person, who did it and when, in the page's script and
+  numbers; each line's number leads to `/log/[n]`, and its short hash shows
+  only on wide screens. The chain's head, the jump to an event and the
+  sample that checks the chain are folded in a `details` at the end.
+  `/log/[n]` says in words whether the event matches the log (its hash and
+  its link to the one before), and folds the file line, the hashed text and
+  the download in a `details`. `EventCard` (the entry's history and
+  `/changes`) shows its hash only with `showHash`, on by default for
+  `detail="full"`.
 - Public pages that are the same for everyone set `Cache-Control` through
   `publicPage(event, seconds)` (`src/lib/server/cache.ts`): `public` with
   `stale-while-revalidate`, `private, no-cache` when signed in, `Vary:

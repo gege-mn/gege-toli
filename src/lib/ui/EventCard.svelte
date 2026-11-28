@@ -29,10 +29,20 @@
 		detail?: 'full' | 'summary';
 		/** The level of its heading: 2 under a page's h1, 3 inside a section. */
 		level?: 2 | 3;
+		/** Shows the event's hash beside its number; by default only with `full`. */
+		showHash?: boolean;
 		class?: string;
 	};
 
-	let { event, people, entries, detail = 'full', level = 2, class: className }: Props = $props();
+	let {
+		event,
+		people,
+		entries,
+		detail = 'full',
+		level = 2,
+		showHash,
+		class: className
+	}: Props = $props();
 
 	const vertical = isVertical();
 	const who = (id: number) => people[id] ?? { id, name: null };
@@ -60,8 +70,8 @@
 			<Text of={EVENT_LABEL[event.type]} />
 		</svelte:element>
 		<p class="meta">
-			<When at={event.at} time />
-			<PersonName person={who(event.actor)} link />
+			<PersonName person={who(event.actor)} link class="who" />
+			<When at={event.at} time class="when" />
 		</p>
 	</header>
 
@@ -120,12 +130,12 @@
 
 	<footer class="foot">
 		<a class="link" href={localize(`/log/${event.id}`)}>
-			<Text of={m.history_event} />
+			<span class="vh"><Text of={m.history_event} /></span>
 			<span class="number figure">
 				<Figure of={sayNumbered(event.id)} />
 			</span>
 		</a>
-		<Hash hash={event.hash} label={m.history_hash} />
+		{#if showHash ?? detail === 'full'}<Hash hash={event.hash} label={m.history_hash} />{/if}
 	</footer>
 </Card>
 
@@ -172,10 +182,20 @@
 	.meta {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.25rem 0.75rem;
+		gap: 0.25rem 0.625rem;
 		margin-left: auto;
 		color: var(--color-dim);
 		font-size: 0.875rem;
+	}
+
+	.meta :global(.who) {
+		color: var(--color-ink);
+		font-weight: 400;
+	}
+
+	:global(.event.h) .meta :global(.when)::before {
+		content: '·';
+		margin-right: 0.625rem;
 	}
 
 	.label {
@@ -202,15 +222,33 @@
 		font-weight: 600;
 	}
 
-	.suggestion a,
-	.link {
+	.suggestion a {
 		color: var(--color-acc);
 		text-decoration: none;
 	}
 
-	.suggestion a:hover,
-	.link:hover {
+	.suggestion a:hover {
 		text-decoration: underline;
+	}
+
+	/* The event's place in the log, quiet: for those who check the chain. */
+	.link {
+		position: relative;
+		color: var(--color-dim);
+		text-decoration: none;
+	}
+
+	.link:hover {
+		color: var(--color-acc);
+	}
+
+	.link::after {
+		content: '';
+		position: absolute;
+		inset: 50% auto auto 50%;
+		width: 2.75rem;
+		height: 2.75rem;
+		translate: -50% -50%;
 	}
 
 	.reason {
@@ -243,16 +281,16 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
+		justify-content: flex-end;
 		gap: 0.5rem 0.875rem;
-		padding-top: 0.75rem;
-		border-top: 1px solid var(--color-hairline);
-		font-size: 0.875rem;
+		font-size: 0.8125rem;
 	}
 
 	/* In columns: the event's parts stand side by side, the icon on top of the
 	   first. Text from people (a reason) is Cyrillic or Latin, lying sideways. */
 	:global(.event.v) {
-		height: 100%;
+		align-self: flex-start;
+		max-height: 100%;
 	}
 
 	:global(.event.v) .head,
@@ -292,10 +330,7 @@
 	}
 
 	:global(.event.v) .foot {
-		padding: 0 0 0 0.75rem;
-		border-top: 0;
-		border-left: 1px solid var(--color-hairline);
-		align-self: stretch;
+		justify-content: flex-start;
 	}
 
 	:global(.event.v) :global(.mongol) {

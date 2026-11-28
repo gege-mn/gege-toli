@@ -1,6 +1,11 @@
 import { publicPage } from '#lib/server/cache.ts';
 import { positive } from '#lib/server/params.ts';
-import { CHANGE_FILTERS, recentChanges, type ChangeFilter } from '#lib/server/history.ts';
+import {
+	CHANGE_FILTERS,
+	foundation,
+	recentChanges,
+	type ChangeFilter
+} from '#lib/server/history.ts';
 import { bindings } from '#lib/server/platform.ts';
 import type { PageServerLoad } from './$types';
 
@@ -13,10 +18,16 @@ export const load = (async (event) => {
 	const asked = event.url.searchParams.get('type');
 	const filter: ChangeFilter = isFilter(asked) ? asked : 'all';
 	const before = positive(event.url.searchParams.get('before'));
+	const db = bindings(event).DB;
 	publicPage(event, 30);
+	const changes = await recentChanges(db, { filter, before, limit: PAGE_SIZE });
+	// The import the dictionary began with closes the list of all changes, or of the entries',
+	// on its last page.
+	const closing = !changes.next && (filter === 'all' || filter === 'entries');
 	return {
 		filter,
 		before,
-		...(await recentChanges(bindings(event).DB, { filter, before, limit: PAGE_SIZE }))
+		...changes,
+		foundation: closing ? await foundation(db) : null
 	};
 }) satisfies PageServerLoad;

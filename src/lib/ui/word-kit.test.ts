@@ -7,7 +7,9 @@ import { RAW_INVISIBLE } from '#lib/testing/render.ts';
 import { renderIn } from '#lib/testing/render.ts';
 import CopyButton from './CopyButton.svelte';
 import EntryCard from './EntryCard.svelte';
+import Beginning from './Beginning.svelte';
 import EventCard from './EventCard.svelte';
+import EventList from './EventList.svelte';
 import FieldChanges from './FieldChanges.svelte';
 import { clock, day, moment, numeral } from './format.ts';
 import Hash from './Hash.svelte';
@@ -242,6 +244,19 @@ describe('EventCard', () => {
 		expect(en).toContain('href="/en/log/12"');
 		expect(en).toContain('Pronoun');
 		expect(en).not.toContain('href="/en/w/3230"');
+		expect(en).toContain(HASH.slice(0, 12));
+	});
+
+	it('keeps its hash out of a summary unless asked for it', () => {
+		expect(renderIn('en', EventCard, { ...props, detail: 'summary' }).body).not.toContain(
+			HASH.slice(0, 12)
+		);
+		expect(
+			renderIn('en', EventCard, { ...props, detail: 'summary', showHash: true }).body
+		).toContain(HASH.slice(0, 12));
+		expect(renderIn('en', EventCard, { ...props, showHash: false }).body).not.toContain(
+			HASH.slice(0, 12)
+		);
 	});
 
 	it('names the entry and the fields in a summary', () => {
@@ -271,6 +286,69 @@ describe('EventCard', () => {
 		expect(bichig).toMatch(/class="[^"]*event v/);
 		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Эрх өөрчилсөн</span>');
 		expect(bichig).not.toContain('upright-number');
+		expect(bichig).not.toMatch(RAW_INVISIBLE);
+	});
+});
+
+describe('EventList', () => {
+	const events = [
+		{
+			id: 53643,
+			at: '2026-11-27T00:00:00.000Z',
+			type: 'word.import' as const,
+			actor: NAMED,
+			entry: { id: 3230, bichig: eimu.bichig, cyrillic: 'ийм' },
+			hash: HASH
+		},
+		{
+			id: 53644,
+			at: '2026-11-28T09:05:00.000Z',
+			type: 'role.change' as const,
+			actor: NAMED,
+			person: { id: 2, name: null },
+			role: { from: 'contributor' as const, to: 'reviewer' as const }
+		}
+	];
+
+	it('says in plain words what happened to which word, who did it and when', () => {
+		const en = renderIn('en', EventList, { events, label: m.log_title }).body;
+		expect(en).toMatch(/<ol class="events h[ "]/);
+		expect(en).toContain('href="/en/w/3230"');
+		expect(en).toContain('ийм');
+		expect(en).toContain('Imported');
+		expect(en).toContain('Batmend Ganbaatar');
+		expect(en).toContain('27 November 2026, 08:00');
+		expect(en).toContain('href="/en/log/53643"');
+		expect(en).toContain(HASH.slice(0, 12));
+		expect(en).not.toContain(HASH);
+		expect(en).toContain('Role changed');
+		expect(en).toContain('Reviewer');
+	});
+
+	it('stands in columns on the bichig site, the word in bichig, the numbers in Latin digits', () => {
+		const bichig = renderIn('mn-Mong', EventList, { events, label: m.log_title }).body;
+		expect(bichig).toMatch(/<ol class="events v[ "]/);
+		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Анх оруулсан</span>');
+		expect(bichig).toContain('lang="mn-Mong"');
+		expect(bichig).toContain('2026.11.27 08:00');
+		expect(bichig).not.toMatch(/[\u1810-\u1819]/);
+		expect(bichig).not.toMatch(RAW_INVISIBLE);
+	});
+});
+
+describe('Beginning', () => {
+	const of = { count: 53643, at: '2026-11-27T00:00:00.000Z', actor: NAMED, first: 1, last: 53643 };
+
+	it('reads the import as one line: how many words, when, by whom, and where to see them', () => {
+		const en = renderIn('en', Beginning, { of }).body;
+		expect(en).toContain('The dictionary began with 53,643 words');
+		expect(en).toContain('27 November 2026');
+		expect(en).toContain('href="/en/u/1"');
+		expect(en).toContain('href="/en/log?before=53644"');
+		expect(renderIn('mn-MN', Beginning, { of }).body).toContain('Толь 53,643 үгтэй эхэлсэн');
+		const bichig = renderIn('mn-Mong', Beginning, { of, as: 'li' }).body;
+		expect(bichig).toMatch(/<li class="beginning v[ "]/);
+		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Толь 53,643 үгтэй эхэлсэн</span>');
 		expect(bichig).not.toMatch(RAW_INVISIBLE);
 	});
 });

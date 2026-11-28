@@ -425,6 +425,10 @@ const ROMAN = {
 	info_noReviews: 'qinaγsan üge alaγ-a', // Хянасан үг алга
 	info_noWork: 'ögerečilelte qaraqan alaγ-a', // Өөрчлөлт хараахан алга
 	info_suggestion: 'sanal', // Санал
+	info_work: 'kigsen aǰil', // Хийсэн ажил
+	info_reviewedCount: '{count} üge qinaγsan', // {count} үг хянасан
+	info_importedCount: '{count} üge oruγuluγsan', // {count} үг оруулсан
+	info_imported: 'oruγuluγsan üge', // Оруулсан үг
 	// An entry: /w/[id]
 	word_romanization: 'γaliγ', // Галиг
 	word_spellings: 'khirill bičilge', // Кирилл бичлэг
@@ -495,9 +499,12 @@ const ROMAN = {
 	changes_emptyText: 'ken nige toli-yi ögerečilekü-dür ende γarun-a.', // Хэн нэгэн толийг өөрчлөхөд энд гарна.
 	changes_older: 'emüneki ögerečilelte', // Өмнөх өөрчлөлт
 	changes_newest: 'qamuγ-un sin-e', // Хамгийн шинэ
-	changes_feed: 'Atom suwaγ', // Atom суваг
-	changes_log: 'büridkel-i qesi-tei ni üǰekü', // Бүртгэлийг хэштэй нь үзэх
+	changes_feed: 'RSS suwaγ-iyar daγaqu', // RSS сувгаар дагах
+	changes_log: 'bügüde büridkel', // Бүх бүртгэл
 	changes_changed: 'ögerečilegsen', // Өөрчилсөн
+	changes_began: 'toli {count} üge-tei ekilegsen', // Толь {count} үгтэй эхэлсэн
+	changes_beganSee: 'büridkel-eče üǰekü', // Бүртгэлээс үзэх
+	changes_since: 'tegün-eče qoyisi kigsen ögerečilelte ende γarun-a.', // Түүнээс хойш хийсэн өөрчлөлт энд гарна.
 
 	// The event log: /log, /log/[n]
 	log_typeImport: 'gege toli-dur oruγuluγsan', // Гэгэ толинд оруулсан
@@ -513,7 +520,7 @@ const ROMAN = {
 	log_typeRollback: 'ögerečilelte-yi bučaγaγsan', // Өөрчлөлтийг буцаасан
 	log_title: 'ögerečilelte-yin büridkel', // Өөрчлөлтийн бүртгэл
 	log_lead:
-		'toli-yin ögerečilelte büri büridkel-dü daraγalal-iyar-iyan orun-a. ögerečilelte büri-dü emüneki-yin ni qesi bui, tegün-ü tula nige-yi ni ögerečilebel tegün-eče qoyisiki bükü qesi taγaraqu-ban bolin-a.', // Толийн өөрчлөлт бүр бүртгэлд дарааллаараа орно. Өөрчлөлт бүрт өмнөхийнх нь хэш бий, тиймээс нэгийг нь өөрчилбөл түүнээс хойших бүх хэш таарахаа болино.
+		'toli-dur oruγsan ögerečilelte büri ende daraγalal-iyar-iyan üleden-e. ken-ču öber-iyen silγaǰu bolun-a.', // Толинд орсон өөрчлөлт бүр энд дарааллаараа үлдэнэ. Хэн ч өөрөө шалгаж болно.
 	log_number: 'd1uγar', // Дугаар
 	log_time: 'čaγ', // Цаг
 	log_type: 'törül', // Төрөл
@@ -540,6 +547,12 @@ const ROMAN = {
 	log_download: 'yaγ ene bičig-i tataqu', // Яг энэ текстийг татах
 	log_subject: 'ken-ü tuqai', // Хэний тухай
 	log_entry: 'üge', // Үг
+	log_count: '{count} ögerečilelte', // {count} өөрчлөлт
+	log_newestFirst: 'sin-e ni eke-dü-ben', // Шинэ нь эхэндээ
+	log_check: 'büridkel-i silγaqu', // Бүртгэлийг шалгах
+	log_intact: 'büridkel-tei-ben taγaraǰu bain-a', // Бүртгэлтэйгээ таарч байна
+	log_raw: 'tüqei öggügdel, qesi', // Түүхий өгөгдөл, хэш
+	log_imported: 'angq-a oruγuluγsan', // Анх оруулсан
 	// Search, on the home page and its own
 	search_title: 'üge qaiqu', // Үг хайх
 	search_label: 'qaiqu üge', // Хайх үг

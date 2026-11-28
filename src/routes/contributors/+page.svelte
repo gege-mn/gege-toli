@@ -9,6 +9,7 @@
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { roleLabel, sayNumber } from '#lib/ui/format.ts';
+	import type { Message } from '#lib/ui/words.ts';
 	import Pagination from '#lib/ui/Pagination.svelte';
 	import PersonName from '#lib/ui/PersonName.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -19,6 +20,16 @@
 
 	const vertical = isVertical();
 	const id = $props.id();
+	/** What a person has done, counted, leaving out what they have not. */
+	const counts = (person: (typeof data.items)[number]) =>
+		(
+			[
+				{ label: m.info_imported, n: data.imported?.by === person.id ? data.imported.count : 0 },
+				{ label: m.info_reviews, n: person.reviews },
+				{ label: m.info_accepted, n: person.accepted },
+				{ label: m.info_changes, n: person.changes }
+			] satisfies { label: Message; n: number }[]
+		).filter((c) => c.n > 0);
 	const at = (page: number) =>
 		localize(page === 1 ? '/contributors' : `/contributors?page=${page}`);
 </script>
@@ -33,7 +44,6 @@
 	<header class="intro">
 		<h1 id="{id}-title"><Text of={m.info_peopleTitle} /></h1>
 		<p class="lead"><Text of={m.info_peopleLead} /></p>
-		{#if data.total > 0}<p class="order"><Text of={m.info_peopleOrder} /></p>{/if}
 	</header>
 
 	{#if data.items.length === 0}
@@ -43,20 +53,21 @@
 			{/snippet}
 		</EmptyState>
 	{:else}
+		<p class="order"><Text of={m.info_peopleOrder} /></p>
 		<ol class="list">
 			{#each data.items as person (person.id)}
 				<li class="person">
-					<p class="name"><PersonName {person} link /></p>
-					{#if person.role}<Badge label={roleLabel(person.role)} tone="accent" />{/if}
+					<p class="who">
+						<span class="name"><PersonName {person} link /></span>
+						{#if person.role}<Badge label={roleLabel(person.role)} tone="accent" />{/if}
+					</p>
 					<dl class="tally">
-						<div>
-							<dt><Text of={m.info_accepted} /></dt>
-							<dd><Figure of={sayNumber(person.accepted)} class="number" /></dd>
-						</div>
-						<div>
-							<dt><Text of={m.info_reviews} /></dt>
-							<dd><Figure of={sayNumber(person.reviews)} class="number" /></dd>
-						</div>
+						{#each counts(person) as count (count.label)}
+							<div>
+								<dt><Text of={count.label} /></dt>
+								<dd><Figure of={sayNumber(count.n)} class="number" /></dd>
+							</div>
+						{/each}
 					</dl>
 				</li>
 			{/each}
@@ -81,7 +92,7 @@
 
 	.name :global(a) {
 		color: var(--color-ink);
-		font-weight: 500;
+		font-weight: 600;
 		text-decoration: none;
 	}
 
@@ -89,69 +100,77 @@
 		color: var(--color-acc);
 	}
 
-	dt {
+	dt,
+	.order {
 		color: var(--color-dim);
 	}
 
-	/* Across: a row each, the name and role, and the counts at the right. */
+	/* Across: the heading, then a row each: the name and role, the counts at
+	   the right, as titem ranks its names. */
 	.h {
 		display: flex;
 		flex-direction: column;
-		gap: 2rem;
+		gap: 1.5rem;
 		padding-top: clamp(0.5rem, 3vh, 2rem);
 	}
 
 	.h .intro {
 		display: flex;
 		flex-direction: column;
-		gap: 0.75rem;
-		max-width: 40rem;
+		gap: 0.5rem;
 	}
 
 	.h h1 {
-		font-size: clamp(2rem, 4.5vw, 2.75rem);
-		font-weight: 400;
-		letter-spacing: -0.025em;
-		line-height: 1.15;
+		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
 	}
 
 	.h .lead {
-		color: var(--color-dim);
-		font-size: var(--text-lg);
+		max-width: 46rem;
+		font-size: 1.0625rem;
+		line-height: 1.5;
 	}
 
 	.h .order {
-		color: var(--color-dim);
 		font-size: 0.875rem;
 	}
 
 	.h .list {
+		margin-top: -0.75rem;
 		border-top: 1px solid var(--color-hairline);
 	}
 
 	.h .person {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto auto;
+		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.5rem 1.25rem;
+		justify-content: space-between;
+		gap: 0.75rem 2rem;
+		min-height: 4rem;
 		padding: 0.875rem 0.25rem;
 		border-bottom: 1px solid var(--color-hairline);
 	}
 
-	.h .name {
-		font-size: 1.0625rem;
+	.h .who {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.375rem 0.75rem;
+		font-size: 1.125rem;
 	}
 
 	.h .tally {
 		display: flex;
-		gap: 1.5rem;
+		flex-wrap: wrap;
+		gap: 0.5rem 2rem;
 	}
 
 	.h .tally div {
 		display: flex;
 		flex-direction: column-reverse;
 		align-items: flex-end;
-		min-width: 6.5rem;
 	}
 
 	.h dt {
@@ -159,24 +178,14 @@
 	}
 
 	.h dd {
-		font-size: var(--text-lg);
+		font-size: 1.25rem;
 		font-variant-numeric: tabular-nums;
-		font-weight: 500;
+		font-weight: 600;
 	}
 
 	@media (width < 36rem) {
-		.h .person {
-			grid-template-columns: minmax(0, 1fr) auto;
-		}
-
-		.h .tally {
-			grid-column: 1 / -1;
-			justify-content: flex-start;
-		}
-
 		.h .tally div {
 			align-items: flex-start;
-			min-width: 0;
 		}
 	}
 
@@ -187,64 +196,73 @@
 		align-items: flex-start;
 		gap: clamp(1.5rem, 3vw, 2.5rem);
 		height: 100%;
-		padding-top: clamp(0.5rem, 3vh, 2rem);
 	}
 
 	.v .intro,
 	.v .list,
 	.v .person,
+	.v .who,
 	.v .tally,
 	.v .tally div {
 		display: flex;
 		align-items: flex-start;
-		height: 100%;
-	}
-
-	.v .intro {
-		gap: 1rem;
-	}
-
-	.v :global(.mongol) {
-		--leading: 1.5;
 		max-height: 100%;
 	}
 
+	.v .intro {
+		flex: none;
+		gap: 0.875rem;
+		padding-top: 0.25rem;
+	}
+
+	.v :global(.mongol) {
+		--leading: 1.45;
+		max-height: var(--room);
+	}
+
 	.v h1 {
-		font-size: clamp(2rem, min(4.5vw, 6.5vh), 3.25rem);
+		--leading: 1.2;
+		font-size: clamp(1.875rem, 3.4vw, 2.75rem);
 		font-weight: 400;
 	}
 
-	.v h1 :global(.mongol) {
-		--leading: 1.2;
+	.v .lead {
+		font-size: 1.0625rem;
 	}
 
-	.v .lead,
 	.v .order {
-		color: var(--color-dim);
-		font-size: 1.125rem;
-	}
-
-	.v .list {
-		gap: 0;
+		flex: none;
+		font-size: 0.9375rem;
 	}
 
 	.v .person {
-		gap: 0.625rem;
+		gap: 0.75rem;
 		padding: 0 1rem;
 		border-left: 1px solid var(--color-hairline);
+	}
+
+	.v .person:last-child {
+		border-right: 1px solid var(--color-hairline);
+	}
+
+	.v .who {
+		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
 	}
 
 	.v .name {
 		font-size: 1.5rem;
 	}
 
-	.v .tally,
-	.v .tally div {
-		gap: 0.375rem;
+	.v .tally {
+		gap: 0.5rem;
 	}
 
 	.v .tally div {
 		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
 	}
 
 	.v dt {
