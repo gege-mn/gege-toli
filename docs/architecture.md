@@ -173,13 +173,20 @@ The texts, the downloads and the contributors:
   (all entries but the rejected). Across, they are long-form reading with a
   "last updated" date, and `/policy` and `/terms` list their sections
   (`renderWithOutline` gives the h2 and h3 ids). On the bichig canvas the
-  title stands in bichig and the Cyrillic text lies across in reading panels
-  that fill a column and then the next (`Prose.svelte`), since the texts have
-  no bichig; `/about` first shows its bichig summary (`aboutBichig`) in
-  columns.
+  whole text is bichig, set in the script's own columns (`Prose` with
+  `columns`), its Cyrillic kept beside it for screen readers. The bichig is a
+  draft for the owner, made from the Cyrillic by `pnpm run draft:texts`
+  (`scripts/draft-texts.ts`, the house converter and linter) into
+  `src/lib/content/bichig.ts`; each page records a hash of the Cyrillic it
+  came from (`source.ts`), and `content.spec.ts` fails once that Cyrillic
+  changes, so the draft is made again. Every page that shows the word count
+  uses `liveWords` (all entries but the rejected).
 - `/download` reads `snapshots/manifest.json` and `export/head.json` from R2
-  (`src/lib/server/downloads.ts`); with no manifest it says the first snapshot
-  comes on the 1st. A snapshot file is served at `/dl/<month>/<name>`, which
+  (`src/lib/server/downloads.ts`). For an ordinary visitor it offers one
+  button per format of the newest snapshot, or, before the first, the
+  repository's data as a ZIP and on GitHub; the formats in plain words; and
+  the credit line. Sums, checksum commands, older snapshots, the nightly
+  export and `git clone` stay in a smaller developers' section, across only. A snapshot file is served at `/dl/<month>/<name>`, which
   is `snapshots/<month>/<name>` in R2, and `/dl/<month>/SHA256SUMS` beside it.
 - `/contributors` and `/u/[n]` read `src/lib/server/people.ts`. Its counts are
   kept simple: accepted suggestions are the `suggestion.accept` events on
@@ -1112,8 +1119,9 @@ the history.
   The bichig shell's rail down the left edge holds only the mark and the
   site's name; the page is on a canvas that scrolls sideways (`canvas.ts`
   mapping the wheel and keys onto it), its footer at the canvas's far right
-  end. Across, the page is held to `--page` (76rem) and its footer is three
-  small lines. The legal pages are listed once, in `src/lib/shell/legal.ts`.
+  end. Across, the page is held to `--page` (76rem). Both footers carry
+  titem's lines: what the site is, that anyone may use it with credit, the
+  legal texts and the source, and the year, the authors and both licences. The legal pages are listed once, in `src/lib/shell/legal.ts`.
 - **The offer of another language** (`LanguageOffer`) is made only on the
   bichig site, only to a browser that prefers Cyrillic or English and has
   not chosen, and it stands in the bichig top bar's own row, so it never
@@ -1233,7 +1241,7 @@ they test; `*.full.spec.ts` run over all of `data/` (`test:seed`,
 | `src/lib/testing/render.ts`              | `renderIn(locale, Component, props, page)`, `RAW_INVISIBLE`, heading and invisible checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `src/routes/`                            | pages, thin: they load through `src/lib/server` and render; `layout.css` the tokens; every route is in the tables above                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `worker/`                                | the Worker entry: SvelteKit's fetch plus `scheduled`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `scripts/`                               | `check-data.ts`, `check-sync.ts`, `seed.ts`, `owner.ts`, `owner-recover.ts`, `export-local.ts`, `bichig-messages.ts`, `draft-bichig.ts`, `og-card.ts`, `paraglide.js`                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `scripts/`                               | `check-data.ts`, `check-sync.ts`, `seed.ts`, `owner.ts`, `owner-recover.ts`, `export-local.ts`, `bichig-messages.ts`, `draft-bichig.ts`, `draft-texts.ts`, `og-card.ts`, `paraglide.js`                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `migrations/`                            | D1 migrations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `schema/`                                | JSON Schemas of a `data/words` line and a `data/contributors.jsonl` line                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `messages/`                              | interface text: `en.json`, `mn-MN.json`, and `mn-Mong.json` written from `text.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |

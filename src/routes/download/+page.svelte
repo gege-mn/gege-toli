@@ -505,9 +505,16 @@
 		word-break: break-all;
 	}
 
+	/* A command scrolls in its own box rather than widen the page. */
 	.commands {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 0.25rem;
+	}
+
+	.commands dd {
+		min-width: 0;
+		margin: 0;
 	}
 
 	.commands dt {

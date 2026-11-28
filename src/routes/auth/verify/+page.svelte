@@ -97,4 +97,14 @@
 	.v > :global(*) {
 		max-height: 100%;
 	}
+
+	/* Each column ends above the tool bar. */
+	.v :global(.mongol) {
+		max-height: var(--room);
+	}
+
+	/* Its headings are sentences: they wrap into a second column, not past the tool bar. */
+	.verify.v :global(h1) {
+		white-space: normal;
+	}
 </style>

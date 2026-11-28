@@ -141,4 +141,9 @@
 		align-items: flex-start;
 		max-height: 100%;
 	}
+
+	/* Each column ends above the tool bar. */
+	.v :global(.mongol) {
+		max-height: var(--room);
+	}
 </style>
