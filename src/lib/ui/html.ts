@@ -66,15 +66,3 @@ export function pieces(text: string): Piece[] {
 /** The language tag of a piece of text by the script it is in: bichig, Cyrillic, or Latin. */
 export const langOf = (text: string) =>
 	/[\u1800-\u18AF]/.test(text) ? 'mn-Mong' : /[\u0400-\u04FF]/.test(text) ? 'mn-Cyrl' : 'und-Latn';
-
-/**
- * Runs of up to three Mongolian digits in a column, wrapped to stand upright, as a short number
- * is read; a longer one stays on its side, which upright would make too long, and so does every
- * part of a dotted date, which reads as one. Digits join nothing, so wrapping them leaves the
- * words around them shaped as they were.
- */
-export const uprightDigits = (html: string) =>
-	html.replace(
-		/(?<![\u1810-\u1819\u00B7])[\u1810-\u1819]{1,3}(?![\u1810-\u1819\u00B7])/g,
-		'<span class="up">$&</span>'
-	);

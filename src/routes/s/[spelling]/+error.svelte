@@ -21,7 +21,7 @@
 />
 
 <section class={['none', vertical ? 'v' : 'h']}>
-	<span class="status upright-number" aria-hidden="true">{page.status}</span>
+	<span class="status figure" aria-hidden="true">{page.status}</span>
 	<div class="words">
 		<h1><Text of={missing ? m.spelling_noneTitle : m.pageError} /></h1>
 		<p class="hint"><Text of={missing ? m.spelling_noneHint : m.errorHint} /></p>

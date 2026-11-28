@@ -86,7 +86,7 @@
 		<div class="who">
 			<h1>
 				{#if vertical && !name}
-					<span class="upright-number"><Figure of={sayNumbered(person.id)} /></span>
+					<span class="figure"><Figure of={sayNumbered(person.id)} /></span>
 				{:else}
 					<PersonName {person} />
 				{/if}
@@ -103,7 +103,7 @@
 						{/each}
 					</dl>
 				{/if}
-				{#if isBichig()}<p class="number upright-number">
+				{#if isBichig()}<p class="number figure">
 						<Figure of={sayNumbered(person.id)} />
 					</p>{/if}
 				<p class="facts">
@@ -201,7 +201,7 @@
 						{#if work.suggestion !== null}
 							<a class="suggestion" href={localize(`/suggestions/${work.suggestion}`)}>
 								<Text of={m.info_suggestion} />
-								<span class="upright-number"><Figure of={sayNumbered(work.suggestion)} /></span>
+								<span class="figure"><Figure of={sayNumbered(work.suggestion)} /></span>
 							</a>
 						{/if}
 						<time datetime={work.at}><Figure of={sayDate(work.at)} /></time>

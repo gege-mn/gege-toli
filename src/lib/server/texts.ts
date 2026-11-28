@@ -21,6 +21,6 @@ export function loadText(
 	const locale = localeOfPath(pathname);
 	const text = textLocale(locale);
 	const filled: Record<string, string> = {};
-	if (values.words !== undefined) filled.words = formatNumber(values.words, text);
+	if (values.words !== undefined) filled.words = formatNumber(values.words);
 	return renderPage(name, text, filled, { href: (url) => localize(url, locale) });
 }

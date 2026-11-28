@@ -140,8 +140,8 @@ describe('the home page', () => {
 		const counted = { ...data, counts: { ...data.counts, total: 53643, unreviewed: 12021 } };
 		expect(render('en', counted).body).toContain('>53,643<');
 		expect(render('en', counted).body).toContain('>12,021<');
-		expect(render('mn-MN', counted).body).toContain(`>${formatNumber(53643, 'mn-MN')}<`);
-		expect(render('mn-Mong', counted).body).toContain(`>${formatNumber(53643, 'mn-Mong')}<`);
+		expect(render('mn-MN', counted).body).toContain(`>${formatNumber(53643)}<`);
+		expect(render('mn-Mong', counted).body).toContain(`>${formatNumber(53643)}<`);
 		expect(render('en', counted).body).toContain('Ruled');
 	});
 
@@ -162,23 +162,20 @@ describe('the home page', () => {
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Толинд</span>');
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Сүүлийн өөрчлөлт</span>');
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Нийт үг</span>');
-		expect(body).toContain('upright-number');
+		expect(body).not.toContain('upright-number');
 		const words = [...body.matchAll(/<span class="mongol text[^"]*"([^>]*)>/g)];
 		expect(words.length).toBeGreaterThan(8);
 		for (const [span, rest] of words) expect(rest, span).toContain('aria-hidden="true"');
 	});
 
-	it('reads every number and day in Cyrillic on the bichig site, and keeps its headings in order', async () => {
+	it('writes every number and day in Latin digits on the bichig site, and keeps its headings in order', async () => {
 		await edit();
 		const { data } = await call();
 		const counted = { ...data, counts: { ...data.counts, total: 53643 } };
 		const { body } = render('mn-Mong', counted);
-		expect(body).toContain(
-			`aria-hidden="true">${formatNumber(53643, 'mn-Mong')}</span><span class="vh" lang="mn-Cyrl">${formatNumber(53643, 'mn-MN')}</span>`
-		);
-		expect(body).toMatch(
-			/<time[^>]*><span[^>]*aria-hidden="true">[᠐-᠙·]+<\/span><span class="vh" lang="mn-Cyrl">\d{4}\.\d\d\.\d\d<\/span><\/time>/u
-		);
+		expect(body).toContain(`>${formatNumber(53643)}</span>`);
+		expect(body).toMatch(/<time[^>]*>\s*<span class="figure[^"]*">\d{4}\.\d\d\.\d\d<\/span>/);
+		expect(body).not.toMatch(/[\u1810-\u1819]/);
 		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
 			expect(skippedHeading(render(locale, counted).body), locale).toBeNull();
 		}

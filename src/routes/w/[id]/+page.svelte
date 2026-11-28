@@ -109,7 +109,7 @@
 
 	<header class="hero">
 		<p class="number">
-			<span class={vertical ? 'upright-number' : undefined}>
+			<span class="figure">
 				<Figure of={sayNumbered(word.id)} />
 			</span>
 		</p>

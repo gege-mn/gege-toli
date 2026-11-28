@@ -63,19 +63,19 @@
 		<div class="badges">
 			<StatusBadge status={w.status} />
 			<Badge label={m.admin_version} count={e.version} />
-			<span class="upright-number number"><Figure of={sayNumbered(w.id)} /></span>
+			<span class="figure number"><Figure of={sayNumbered(w.id)} /></span>
 		</div>
 		{#if w.review}
 			<p class="line">
 				<Text of={m.admin_reviewedBy} />
 				<PersonName id={w.review.by} name={e.names[w.review.by]} />
-				<span class="upright-number"><Figure of={sayDate(w.review.date)} /></span>
+				<span class="figure"><Figure of={sayDate(w.review.date)} /></span>
 			</p>
 		{/if}
 		{#if w.replacedBy !== undefined}
 			<p class="line">
 				<Text of={m.admin_replacedBy} />
-				<a class="upright-number" href={localize(`/w/${w.replacedBy}`)}>
+				<a class="figure" href={localize(`/w/${w.replacedBy}`)}>
 					<Figure of={sayNumbered(w.replacedBy)} />
 				</a>
 			</p>
@@ -123,7 +123,7 @@
 			<ul class="list">
 				{#each e.waiting as s (s.id)}
 					<li class="row">
-						<a class="upright-number" href={localize(`/suggestions/${s.id}`)}>
+						<a class="figure" href={localize(`/suggestions/${s.id}`)}>
 							<Figure of={sayNumbered(s.id)} />
 						</a>
 						{#if s.by !== null}
@@ -131,7 +131,7 @@
 								<Text of={m.admin_acceptedBy} /><PersonName id={s.by} name={e.names[s.by]} />
 							</span>
 						{/if}
-						<span class="upright-number dim"><Figure of={sayDate(s.at)} /></span>
+						<span class="figure dim"><Figure of={sayDate(s.at)} /></span>
 						<Button label={m.admin_open} href={localize(`/suggestions/${s.id}`)} size="sm" />
 					</li>
 				{/each}

@@ -28,7 +28,7 @@
 <span class={['badge', tone, look, vertical && 'upright', className]}>
 	{#if icon}<Icon name={icon} size={14} />{/if}
 	<Text of={label} centre />
-	{#if count !== undefined}<span class="count upright-number">
+	{#if count !== undefined}<span class="count figure">
 			<Figure of={sayNumber(count)} />
 		</span>{/if}
 </span>

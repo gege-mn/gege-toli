@@ -3,7 +3,7 @@
 	// page's script (bichig on the bichig site; Cyrillic or Latin across, and
 	// the bichig, standing, when that is all they gave), or their number.
 	import { numbered, shownName, spokenName, type FullName } from '#lib/people.ts';
-	import { getLocale, isBichig, localize } from '#lib/shell/locale.ts';
+	import { getLocale, localize } from '#lib/shell/locale.ts';
 	import Bichig from './Bichig.svelte';
 
 	type Props = {
@@ -23,7 +23,7 @@
 
 {#snippet name()}
 	{#if !shown}
-		<span class={['number', isBichig() && 'upright-number']}>{numbered(person.id)}</span>
+		<span class="number figure">{numbered(person.id)}</span>
 	{:else if shown.script === 'bichig'}
 		<Bichig text={shown.text} {twin} size="1em" />
 	{:else}

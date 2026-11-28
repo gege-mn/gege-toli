@@ -19,7 +19,7 @@
 	{href}
 	class={['stat', tone, vertical && 'v', href && 'link']}
 >
-	<span class="value upright-number"><Figure of={sayNumber(value)} /></span>
+	<span class="value figure"><Figure of={sayNumber(value)} /></span>
 	<span class="label"><Text of={label} /></span>
 </svelte:element>
 

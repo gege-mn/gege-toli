@@ -7,106 +7,63 @@ import Bichig from './Bichig.svelte';
 import Button from './Button.svelte';
 import Checkbox from './Checkbox.svelte';
 import Figure from './Figure.svelte';
-import {
-	formatDate,
-	formatNumber,
-	sayDate,
-	sayFigures,
-	sayNumber,
-	sayNumbered,
-	sayNumeral
-} from './format.ts';
-import { mongolianDigits } from '#lib/shell/text.ts';
+import { formatNumber, sayDate, sayFigures, sayNumber, sayNumbered, sayNumeral } from './format.ts';
 import Gloss from './Gloss.svelte';
-import { langOf, uprightDigits } from './html.ts';
+import { langOf } from './html.ts';
 import Pagination from './Pagination.svelte';
 import TabLinks from './TabLinks.svelte';
 import Text from './Text.svelte';
 
 const vh = (twin: string) => `<span class="vh" lang="mn-Cyrl">${twin}</span>`;
 
+const MONGOLIAN_DIGIT = /[\u1810-\u1819]/;
+
 describe('numbers, for screen readers', () => {
-	it('are Mongolian digits hidden from screen readers on the bichig site, the Cyrillic form read beside them', () => {
-		inLocale('mn-Mong');
+	it('are Latin digits on the bichig site, read as they are, with no twin and no upright box', () => {
 		const { body } = renderIn('mn-Mong', Figure, { of: sayNumber(53643) });
-		expect(body).toContain(`aria-hidden="true">${formatNumber(53643, 'mn-Mong')}</span>`);
-		expect(body).toContain(vh(formatNumber(53643, 'mn-MN')));
-		expect(body).toContain('upright-number');
+		expect(body).toMatch(/^<span class="figure[^"]*">53,643<\/span>$/);
+		expect(body).not.toContain('aria-hidden');
+		expect(body).not.toContain('upright');
 	});
 
 	it('are plain text across, with nothing hidden', () => {
 		for (const locale of ['mn-MN', 'en'] as const) {
-			inLocale(locale);
 			const { body } = renderIn(locale, Figure, { of: sayNumber(53643) });
-			expect(body).toMatch(
-				new RegExp(`^<span class="figure[^"]*">${formatNumber(53643, locale)}</span>$`)
-			);
+			expect(body).toMatch(new RegExp(`^<span class="figure[^"]*">${formatNumber(53643)}</span>$`));
 			expect(body).not.toContain('aria-hidden');
 		}
 	});
 
-	it('give names, days and figures put together a twin too', () => {
+	it('give names, days and figures put together no twin either', () => {
+		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
+			inLocale(locale);
+			expect(sayNumeral(26027)).toBe('26027');
+			expect(sayNumbered(7)).toBe('№ 7');
+			expect(sayFigures(() => `${formatNumber(40)}% / ${formatNumber(60)}%`)).toBe('40% / 60%');
+		}
 		inLocale('mn-Mong');
-		expect(sayNumeral(26027)).toEqual({ text: mongolianDigits('26027'), twin: '26027' });
-		expect(sayNumbered(7)).toEqual({ text: `№ ${mongolianDigits('7')}`, twin: '№ 7' });
-		expect(sayDate('2026-11-28')).toEqual({
-			text: formatDate('2026-11-28', 'mn-Mong'),
-			twin: '2026.11.28'
-		});
-		expect(sayFigures((l) => `${formatNumber(40, l)}% / ${formatNumber(60, l)}%`)).toEqual({
-			text: `${mongolianDigits('40')}% / ${mongolianDigits('60')}%`,
-			twin: '40% / 60%'
-		});
-		inLocale('en');
-		expect(sayNumbered(7)).toBe('№ 7');
-		expect(sayNumeral(26027)).toBe('26027');
+		expect(sayDate('2026-11-28')).toBe('2026.11.28');
 	});
 
-	it('in a badge, a tab and the pages of a list, are read in Cyrillic on the bichig site', () => {
+	it('in a badge, a tab and the pages of a list, lie in the column on the bichig site', () => {
 		const badge = renderIn('mn-Mong', Badge, { label: m.admin_version, count: 12 }).body;
-		expect(badge).toContain(vh('12'));
+		expect(badge).toMatch(/>12</);
 		const tabs = renderIn('mn-Mong', TabLinks, {
 			label: m.ed_tabs,
 			tabs: [{ href: '/review', label: m.ed_stateOpen, count: 1200 }]
 		}).body;
-		expect(tabs).toContain(vh(formatNumber(1200, 'mn-MN')));
+		expect(tabs).toContain('1,200');
 		const pages = renderIn('mn-Mong', Pagination, {
 			page: 2,
 			pages: 3,
 			href: (p: number) => `/?p=${p}`
 		}).body;
-		expect(pages).toContain(`>${mongolianDigits('3')}</a>`);
+		expect(pages).toMatch(/>\s*3\s*<\/a>/);
 		expect(pages).toMatch(/aria-label="[^"]*3[^"]*"/);
-	});
-});
-
-describe('short numbers in a column', () => {
-	it('stand upright up to three digits; a longer one and a dotted date stay on their side', () => {
-		const [d1, d2, d4] = [mongolianDigits('5'), mongolianDigits('28'), mongolianDigits('2026')];
-		expect(uprightDigits(`${d4} a ${d1} b ${d2}`)).toBe(
-			`${d4} a <span class="up">${d1}</span> b <span class="up">${d2}</span>`
-		);
-		const dotted = formatDate('2026-11-28', 'mn-Mong');
-		expect(uprightDigits(dotted)).toBe(dotted);
-	});
-
-	it('are stood upright inside the words of a day on the bichig site', () => {
-		const { body } = renderIn('mn-Mong', Text, {
-			of: {
-				text: m.log_date(
-					{
-						year: mongolianDigits('2026'),
-						month: mongolianDigits('11'),
-						day: mongolianDigits('5')
-					},
-					{ locale: 'mn-Mong' }
-				),
-				twin: '2026.11.05'
-			}
-		});
-		expect(body).toContain(`<span class="up">${mongolianDigits('11')}</span>`);
-		expect(body).toContain(`<span class="up">${mongolianDigits('5')}</span>`);
-		expect(body).not.toContain(`<span class="up">${mongolianDigits('2026')}</span>`);
+		for (const html of [badge, tabs, pages]) {
+			expect(html).not.toMatch(MONGOLIAN_DIGIT);
+			expect(html).not.toContain('upright-number');
+		}
 	});
 });
 

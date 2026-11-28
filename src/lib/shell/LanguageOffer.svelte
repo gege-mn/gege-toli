@@ -3,7 +3,8 @@
 	// that language, and never taken there unasked. Asked in the browser, after
 	// the page is in place, so the page itself is the same for every visitor,
 	// crawlers included. Either answer is remembered, and then nothing is
-	// offered again. Shown on bichig pages only.
+	// offered again. The bichig site's bar holds it, beside the language
+	// button it is about, so it covers nothing of the page.
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
@@ -43,23 +44,23 @@
 </script>
 
 {#if offered && href}
-	<!-- A chip, not a card: over the page, it covers as little as it can. -->
+	<!-- A chip, not a card. Its button says what the sentence would; the
+	     sentence is its name. -->
 	<aside class="offer" lang={offered} aria-label={m.offerText({}, { locale: offered })}>
 		<a
-			class="take"
+			class="pill pill-solid"
 			{href}
 			hreflang={offered}
 			data-sveltekit-reload
 			onclick={() => remember(offered!)}
 		>
-			<Icon name="language" size={18} />
+			<Icon name="language" size={18} class="globe" />
 			{m.offerSwitch({}, { locale: offered })}
 		</a>
 		<button
 			class="close"
 			type="button"
 			aria-label={m.offerDismiss({}, { locale: offered })}
-			title={m.offerDismiss({}, { locale: offered })}
 			onclick={dismiss}
 		>
 			<Icon name="close" size={18} />
@@ -69,14 +70,11 @@
 
 <style>
 	.offer {
-		position: fixed;
-		top: max(0.75rem, env(safe-area-inset-top, 0px));
-		right: max(0.75rem, env(safe-area-inset-right, 0px));
-		z-index: 40;
 		display: flex;
+		flex: none;
 		align-items: center;
 		gap: 0.25rem;
-		max-width: calc(100vw - var(--rail) - 1.5rem);
+		min-width: 0;
 		padding: 0.3125rem;
 		border-radius: 1rem;
 		background: var(--color-bar);
@@ -94,24 +92,21 @@
 		}
 	}
 
-	.take {
-		display: inline-flex;
-		align-items: center;
+	.pill {
 		gap: 0.5rem;
-		min-height: 2.75rem;
+		min-height: 2.5rem;
 		padding: 0.5rem 0.875rem;
 		border-radius: 0.75rem;
-		background: var(--color-acc-fill);
-		color: var(--color-on-acc);
+		font-size: 0.9375rem;
 		font-weight: 500;
-		text-decoration: none;
 	}
 
-	.take:hover {
+	.pill-solid:hover:not(:disabled) {
 		background: color-mix(in srgb, var(--color-acc-fill) 82%, var(--color-paper));
+		color: var(--color-on-acc);
 	}
 
-	.take:focus-visible {
+	.pill:focus-visible {
 		outline-color: var(--color-on-bar);
 		border-radius: 0.75rem;
 	}
@@ -119,8 +114,8 @@
 	.close {
 		display: grid;
 		place-items: center;
-		width: 2.75rem;
-		height: 2.75rem;
+		width: 2.5rem;
+		height: 2.5rem;
 		border-radius: 0.75rem;
 		color: color-mix(in srgb, var(--color-on-bar) 65%, transparent);
 		cursor: pointer;
@@ -134,5 +129,16 @@
 	.close:focus-visible {
 		outline-color: var(--color-on-bar);
 		border-radius: 0.75rem;
+	}
+
+	/* A phone: the words are what count. */
+	@media (width < 30rem) {
+		.pill {
+			padding-inline: 0.75rem;
+		}
+
+		.pill :global(.globe) {
+			display: none;
+		}
 	}
 </style>

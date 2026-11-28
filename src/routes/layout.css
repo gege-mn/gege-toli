@@ -127,12 +127,16 @@
 
 		/* Space around a page and between its parts. */
 		--space: clamp(1rem, 3vw, 2rem);
-		/* The bar at the head of the horizontal site. */
-		--bar: calc(4rem + env(safe-area-inset-top, 0px));
-		/* The column down the left edge of the vertical site; none across. */
+		/* The bar at the head of every page. */
+		--bar: calc(3.75rem + env(safe-area-inset-top, 0px));
+		/* The tool bar floats over the foot of every page: the room a page
+		   leaves at its foot so that nothing ends under it. */
+		--tray: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+		/* The column down the left edge that the vertical site's mark and name
+		   stand in; none across. */
 		--rail: 0px;
-		/* The widest a horizontal page's text runs. */
-		--page: 72rem;
+		/* The widest a horizontal page runs. */
+		--page: 76rem;
 		/* Noto Sans Mongolian 3.103 hangs its spine 0.181em left of the middle
 		   of a column (`@gege-mn/vertical-ui`). Seeded for the first paint;
 		   applySpine() in +layout.svelte measures it once the face loads. */
@@ -164,16 +168,19 @@
 	}
 
 	html[data-mode='vertical'] {
+		--tray: calc(5rem + env(safe-area-inset-bottom, 0px));
 		--rail: calc(4.5rem + env(safe-area-inset-left, 0px));
 	}
 
 	@media (width < 40rem) {
 		:root {
-			--bar: calc(3.5rem + env(safe-area-inset-top, 0px));
+			--tray: calc(5rem + env(safe-area-inset-bottom, 0px));
 		}
 
 		html[data-mode='vertical'] {
-			--rail: calc(3.75rem + env(safe-area-inset-left, 0px));
+			--bar: calc(3.5rem + env(safe-area-inset-top, 0px));
+			--tray: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+			--rail: calc(3.5rem + env(safe-area-inset-left, 0px));
 		}
 	}
 
@@ -241,12 +248,117 @@
 	border: 0;
 }
 
-/* A number that stands upright in a column, read across as it is written. */
-@utility upright-number {
-	display: inline-block;
-	writing-mode: horizontal-tb;
-	font-family: var(--font-sans);
-	font-variant-numeric: tabular-nums;
+@layer components {
+	/* A number from data, in Latin digits in every language. In a column it
+	   lies on its side and runs with the words, as any Latin run does, so it is
+	   as wide as the column. */
+	.figure {
+		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	[data-mode='vertical'] .figure {
+		writing-mode: vertical-lr;
+		text-orientation: mixed;
+	}
+
+	/* A button holds one column of script, so it stands upright: a tall
+	   rounded tab, a thumb wide. Written across in the horizontal site. */
+	.pill {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		padding: 1rem 0.625rem;
+		border: 1px solid var(--color-hairline);
+		border-radius: 0.875rem;
+		color: var(--color-ink);
+		font-size: 1.0625rem;
+		line-height: 1.4;
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+		transition:
+			background-color 0.18s,
+			border-color 0.18s,
+			color 0.18s,
+			opacity 0.18s;
+	}
+
+	.pill:hover:not(:disabled) {
+		border-color: var(--color-acc);
+		color: var(--color-acc);
+	}
+
+	.pill-solid {
+		border-color: transparent;
+		background: var(--color-acc-fill);
+		color: var(--color-on-acc);
+	}
+
+	.pill-solid:hover:not(:disabled) {
+		border-color: transparent;
+		background: var(--color-bar);
+		color: var(--color-on-bar);
+	}
+
+	.pill:disabled {
+		opacity: 0.45;
+		cursor: default;
+	}
+
+	.pill:focus-visible {
+		border-radius: 0.875rem;
+	}
+
+	/* In the horizontal site a button holds a line of text. */
+	[data-mode='horizontal'] .pill {
+		gap: 0.5rem;
+		padding: 0.5rem 1.125rem;
+		font-size: 1rem;
+		font-weight: 500;
+	}
+
+	/* A small square button with an icon, in a card. */
+	.tool-button {
+		display: inline-grid;
+		flex: none;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 0.75rem;
+		color: var(--color-ink);
+		cursor: pointer;
+		transition: background-color 0.15s;
+	}
+
+	.tool-button:hover:not(:disabled) {
+		background: var(--color-wash);
+	}
+
+	.tool-button:disabled {
+		opacity: 0.35;
+		cursor: default;
+	}
+
+	.tool-button:focus-visible {
+		border-radius: 0.75rem;
+	}
+
+	/* The dotted canvas a spelling is drawn on, as a design tool draws its
+	   page. */
+	.dotted {
+		border-radius: 1.75rem;
+		background-color: color-mix(in srgb, var(--color-ink) 4%, var(--color-paper));
+		background-image: radial-gradient(
+			circle at 1px 1px,
+			color-mix(in srgb, var(--color-ink) 16%, transparent) 1px,
+			transparent 0
+		);
+		background-size: 18px 18px;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

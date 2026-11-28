@@ -31,7 +31,7 @@
 	<span class="meta">
 		<Text of={m.admin_askedBy} />
 		<PersonName id={request.firstBy} name={names[request.firstBy]} />
-		<span class="upright-number date"><Figure of={sayDate(request.createdAt)} /></span>
+		<span class="figure date"><Figure of={sayDate(request.createdAt)} /></span>
 	</span>
 	{#if request.reason}<FreeText text={request.reason} />{/if}
 </div>

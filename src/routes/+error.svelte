@@ -20,7 +20,7 @@
 <Seo title={text.seo()} path={delocalize(page.url.pathname)} index={false} />
 
 <section class={['error', vertical ? 'v' : 'h']}>
-	<span class="status upright-number" aria-hidden="true">{page.status}</span>
+	<span class="status figure" aria-hidden="true">{page.status}</span>
 	<h1><Text of={text.title} /></h1>
 	<p class="hint"><Text of={text.hint} /></p>
 	{#if vertical}

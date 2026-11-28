@@ -25,7 +25,7 @@
 </script>
 
 <div class={['item', vertical && 'v']}>
-	<a class="upright-number date" href={localize(`/log/${change.event}`)}>
+	<a class="figure date" href={localize(`/log/${change.event}`)}>
 		<Figure of={sayDate(change.at)} />
 	</a>
 	{#if subject}<PersonName id={change.subject} name={names[change.subject]} />{/if}

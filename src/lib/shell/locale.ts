@@ -81,7 +81,8 @@ export function localeOfPath(pathname: string): Locale {
 /** The address without its language: the route it is. */
 export function delocalize(pathname: string): string {
 	const prefix = PREFIX[localeOfPath(pathname)];
-	return pathname.slice(prefix.length) || '/';
+	// `/en//evil.com` would leave `//evil.com`, which a link reads as another host.
+	return '/' + pathname.slice(prefix.length).replace(/^\/+/, '');
 }
 
 /**

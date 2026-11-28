@@ -29,7 +29,7 @@
 	<div class={['head', vertical && 'v']}>
 		<h2 id="{id}-title" class={[vertical && 'v']}>
 			<Text of={title} />
-			{#if count !== undefined}<span class="count upright-number">
+			{#if count !== undefined}<span class="count figure">
 					<Figure of={sayNumber(count)} />
 				</span>{/if}
 		</h2>

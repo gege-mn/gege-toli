@@ -127,7 +127,7 @@
 		</svelte:element>
 		{#if display === 'numbered'}
 			<p class="number">
-				<span class="upright-number"><Figure of={sayNumbered(number)} /></span>
+				<span class="figure"><Figure of={sayNumbered(number)} /></span>
 			</p>
 		{:else if shownBichig === ''}
 			<p class="empty"><Text of={m.account_previewEmpty} /></p>

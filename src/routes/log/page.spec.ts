@@ -116,7 +116,8 @@ describe('the log', () => {
 		expect(bichig.body).toContain('class="chain');
 		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Өөрчлөлтийн бүртгэл</span>');
 		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Гэгэ толинд оруулсан</span>');
-		expect(bichig.body).toMatch(/upright-number[^>]*>[᠐-᠙]+</u);
+		expect(bichig.body).toMatch(/class="n figure[^>]*>\s*<span class="figure[^>]*>\d+</);
+		expect(bichig.body).not.toMatch(/[\u1810-\u1819]/);
 		expect(showList('mn-MN', data).body).toContain('Гинжийг өөрөө шалгах');
 		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
 			const { head, body } = showList(locale, data);

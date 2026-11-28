@@ -18,7 +18,8 @@
  * - `,` is U+1802 and `.` is U+1803; `?` is the fullwidth U+FF1F, since
  *   Noto Sans Mongolian has no ASCII question mark. Whole sentences end in
  *   `.`, labels and buttons do not.
- * - A word made only of digits becomes Mongolian digits (U+1810–U+1819).
+ * - Numbers stay in Latin digits (`12`, `1000`), as every number on the site
+ *   is: in a column they lie on their side with the words.
  * - Latin names are kept as written: those that start with a capital
  *   (`GitHub`, `SQLite`, `JSONL`, `MVS`, `CC`) and the few in `LATIN`
  *   (`gzip`). They take no suffix: write `GitHub deger-e`, not `GitHub-dur`.
@@ -30,7 +31,7 @@ import { toScript } from '@gege-mn/mongol-bichig';
 const ROMAN = {
 	// The site
 	siteName: 'gege toli', // Гэгэ толь
-	siteDescription: 'mongγul bičig-ün neγeγeltetei toli', // Монгол бичгийн нээлттэй толь
+	siteDescription: 'mongγul bičig-ün neγeγelte-tei toli', // Монгол бичгийн нээлттэй толь
 	skipToContent: 'aγulγ-a', // Агуулга (the skip link)
 	language: 'kele', // Хэл (the language menu, read out)
 	languageName: 'mongγul bičig', // Монгол бичиг (how the menu names this language)
@@ -95,7 +96,7 @@ const ROMAN = {
 	admin_peopleTitle: 'qümüs', // Хүмүүс
 	admin_statPeople: 'qümün', // Хүн
 	admin_statBlocked: 'qoriγlaγsan', // Хориглосон
-	admin_statRequests: 'neγeγeltetei qüselte', // Нээлттэй хүсэлт
+	admin_statRequests: 'neγeγelte-tei qüselte', // Нээлттэй хүсэлт
 	admin_awaitingTitle: 'tan-i qüliyeǰü bain-a', // Таныг хүлээж байна
 	admin_awaitingHint:
 		'öγer-e rēdakht1ur qüseγsen. qoyar-daqi rēdakht1ur ǰöbsiyereqü qürtel-e yaγu-ču öγerečileγdeqü üγei.', // Өөр редактор хүссэн. Хоёр дахь редактор зөвшөөрөх хүртэл юу ч өөрчлөгдөхгүй.
@@ -130,7 +131,7 @@ const ROMAN = {
 	admin_errorState: 'odu eγün-i qiǰü bolqu üγei.', // Одоо үүнийг хийж болохгүй.
 	admin_errorStale: 'tan-i qaraǰu baiqu-du öγerečileγdeγsen. daqin qaraγad siidün-e üü.', // Таныг харж байхад өөрчлөгдсөн. Дахин хараад шийднэ үү.
 	admin_errorUnchanged: 'yaγu-ču öγerečileγdeqü üγei.', // Юу ч өөрчлөгдөхгүй.
-	admin_errorDuplicate: 'eimü qüselte ali qedü-yin neγeγeltetei bain-a.', // Ийм хүсэлт аль хэдийн нээлттэй байна.
+	admin_errorDuplicate: 'eimü qüselte ali qedü-yin neγeγelte-tei bain-a.', // Ийм хүсэлт аль хэдийн нээлттэй байна.
 	admin_errorSameEditor: 'qoyar-daqi rēdakht1ur öγer-e qümün bain-a.', // Хоёр дахь редактор өөр хүн байна.
 	admin_errorTooLarge: 'qetü yeqe bain-a.', // Хэт их байна.
 	admin_errorLimited: 'qetü olan udaγ-a ilegebe. tür qüliyeged daqin oruldun-a uu.', // Хэт олон удаа илгээлээ. Түр хүлээгээд дахин оролдоно уу.
@@ -183,7 +184,7 @@ const ROMAN = {
 		'rēdakht1ur sanal siideǰü, üγe-yi ǰasaǰu, siideǰü, küčün ügei bolγaǰu, qümüs-ün erqe-yi uduridun-a.', // Редактор санал шийдэж, үгийг засаж, шийдэж, хүчингүй болгож, хүмүүсийн эрхийг удирдана.
 	admin_pointRequest: 'qoyar-daqi rēdakht1ur ǰöbsiyerebel l öγerečileγden-e.', // Хоёр дахь редактор зөвшөөрвөл л өөрчлөгдөнө.
 	admin_pointPublic:
-		'erqe-yin öγerečilelte neite-dü qaraγdan-a. siltaγantai tani qamtu büridqel-dü orun-a.', // Эрхийн өөрчлөлт нийтэд харагдана. Шалтгаантай тань хамт бүртгэлд орно.
+		'erqe-yin öγerečilelte neite-dü qaraγdan-a. siltaγan-tai tani qamtu büridqel-dü orun-a.', // Эрхийн өөрчлөлт нийтэд харагдана. Шалтгаантай тань хамт бүртгэлд орно.
 	admin_pointNotEligible:
 		'šaγardalγ-a-yi bürin qangγaγ-a üγei tula erqe-yi ni aqiγulǰu bolqu üγei.', // Шаардлагыг бүрэн хангаагүй тул эрхийг нь ахиулж болохгүй.
 	admin_promote: 'erqe aqiγulqu', // Эрх ахиулах
@@ -206,7 +207,7 @@ const ROMAN = {
 	admin_setRoleTo: 'erqe', // Эрх
 	admin_setRole: 'erqe toγtaγaqu', // Эрх тогтоох
 	admin_agreeTitle: 'qoyar-daqi rēdakht1ur-iyar ǰöbsiyereqü', // Хоёр дахь редактороор зөвшөөрөх
-	admin_pointAgree: 'qüseγsen siltaγantai ni siγud beyelen-e.', // Хүссэн шалтгаантай нь шууд биелнэ.
+	admin_pointAgree: 'qüseγsen siltaγan-tai ni siγud beyelen-e.', // Хүссэн шалтгаантай нь шууд биелнэ.
 	admin_agree: 'ǰöbsiyereqü', // Зөвшөөрөх
 	admin_withdrawTitle: 'qüselte-ben bučaγaǰu abqu', // Хүсэлтээ буцааж авах
 	admin_declineTitle: 'qüselte-eče tataγalǰaqu', // Хүсэлтээс татгалзах
@@ -217,7 +218,7 @@ const ROMAN = {
 	admin_pointClear: 'büqü tülqiγür-i ni usadqaǰu, büqü töqüγeremǰi-eče γarγan-a.', // Бүх түлхүүрийг нь устгаж, бүх төхөөрөмжөөс гаргана.
 	admin_pointClearAfter: 'imeil-iyer daqin nebterüǰü, sin-e tülqiγür nemen-e.', // И-мэйлээр дахин нэвтэрч, шинэ түлхүүр нэмнэ.
 	admin_pointClearWho:
-		'qüselte-yi yaγ tere qümün γarγaγsan γedeγ-tü iteγeltei bol l usadqan-a uu. imeil-i ni ungsidaγ qen-čü daraγ-a ni sin-e tülqiγür nemeǰü čadna.', // Хүсэлтийг яг тэр хүн гаргасан гэдэгт итгэлтэй бол л устгана уу. И-мэйлийг нь уншдаг хэн ч дараа нь шинэ түлхүүр нэмж чадна.
+		'qüselte-yi yaγ tere qümün γarγaγsan γedeγ-tü iteγel-tei bol l usadqan-a uu. imeil-i ni ungsidaγ qen-čü daraγ-a ni sin-e tülqiγür nemeǰü čadna.', // Хүсэлтийг яг тэр хүн гаргасан гэдэгт итгэлтэй бол л устгана уу. И-мэйлийг нь уншдаг хэн ч дараа нь шинэ түлхүүр нэмж чадна.
 	admin_clearReasonHint: 'yaγaqiǰu qüseγsen, tere qümün mön γedeγ-i yaγaqiǰu medeγsen. niγuča.', // Яаж хүссэн, тэр хүн мөн гэдгийг яаж мэдсэн. Нууц.
 	admin_clear: 'tülqiγür usadqaqu', // Түлхүүр устгах
 	admin_verifyTitle: 'qauli yosun-u ner-e-yi silγaγsan γeǰü temdeγleqü', // Хууль ёсны нэрийг шалгасан гэж тэмдэглэх
@@ -539,7 +540,6 @@ const ROMAN = {
 	log_download: 'yaγ ene bičig-i tataqu', // Яг энэ текстийг татах
 	log_subject: 'ken-ü tuqai', // Хэний тухай
 	log_entry: 'üge', // Үг
-	log_date: '{year} on-u {month} sar-a-yin {day}', // 2026 оны 11 сарын 27
 	// Search, on the home page and its own
 	search_title: 'üge qaiqu', // Үг хайх
 	search_label: 'qaiqu üge', // Хайх үг
@@ -738,7 +738,7 @@ const ROMAN = {
 	ed_suggestLead:
 		'buruγu ǰüil-i ǰasaγad qamiγ-a bičigsen-i qaraγsan-iyan kelegerei. sanal büri-yi qinaγči, rēdakht1ur ungsin-a.', // Буруу зүйлийг засаад хаана бичсэнийг харснаа хэлээрэй. Санал бүрийг хянагч, редактор уншина.
 	ed_suggestDescription:
-		'mongγul bičig-ün neγeγeltetei toli gege toli-yin üγen-dü ǰasaburi sanal bolγaqu.', // Монгол бичгийн нээлттэй толь Гэгэ толийн үгэнд засвар санал болгох.
+		'mongγul bičig-ün neγeγelte-tei toli gege toli-yin üγen-dü ǰasaburi sanal bolγaqu.', // Монгол бичгийн нээлттэй толь Гэгэ толийн үгэнд засвар санал болгох.
 	ed_entryNow: 'odu-yin baidal', // Одоогийн байдал
 	ed_yourOpen: 'ene üγen-dü tan-u siidügdegsen ügei sanal bain-a.', // Энэ үгэнд таны шийдэгдээгүй санал байна.
 	ed_openIt: 'negegekü', // Нээх
@@ -748,7 +748,7 @@ const ROMAN = {
 	ed_newTitle: 'sin-e üγe sanal bolγaqu', // Шинэ үг санал болгох
 	ed_newLead:
 		'tolin-du qaraqan baiqu ügei üγe-yi nemen-e. eqileged qaiǰu üǰegerei, öger-e bičilge-ber baiǰu maγad ügei.', // Толинд хараахан байхгүй үгийг нэмнэ. Эхлээд хайж үзээрэй, өөр бичлэгээр байж магадгүй.
-	ed_newDescription: 'mongγul bičig-ün neγeγeltetei toli gege tolin-du sin-e üγe sanal bolγaqu.', // Монгол бичгийн нээлттэй толь Гэгэ толинд шинэ үг санал болгох.
+	ed_newDescription: 'mongγul bičig-ün neγeγelte-tei toli gege tolin-du sin-e üγe sanal bolγaqu.', // Монгол бичгийн нээлттэй толь Гэгэ толинд шинэ үг санал болгох.
 	ed_draftNotice:
 		'khirill-eče γarγaγsan noγuraγ bol qörbüleγči-yin taγamaγ, olanki ni aldatai. üsüg büri-yi silγaǰu ǰasaγad batulaγaǰiγularai. mašin1-u bičilge-yi öber-ün dügnelte metü ilegekü-yi ǰirum qoriγlan-a.', // Кириллээс гаргасан ноорог бол хөрвүүлэгчийн таамаг, ихэнхдээ алдаатай. Үсэг бүрийг шалгаж засаад баталгаажуулаарай. Машины бичлэгийг өөрийн дүгнэлт мэт илгээхийг журам хориглоно.
 	ed_dupTitle: 'tolin-du ali qedü-yin bain-a', // Толинд аль хэдийн байна
@@ -763,7 +763,7 @@ const ROMAN = {
 	ed_listLead:
 		'nebtersen qümün büri üγe, ǰasaburi sanal bolγaǰu bolun-a. qinaγči notalaγ-a-yi silγaǰu, rēdakht1ur siidün-e.', // Нэвтэрсэн хүн бүр үг, засвар санал болгож болно. Хянагч нотолгоог шалгаж, редактор шийднэ.
 	ed_tabs: 'yamar sanal', // Ямар санал
-	ed_stateOpen: 'neγeγeltetei', // Нээлттэй
+	ed_stateOpen: 'neγeγelte-tei', // Нээлттэй
 	ed_stateProposed: 'debsiγülüγsen', // Дэвшүүлсэн
 	ed_statePending: 'qoyar-daqi rēdakht1ur-i qüliyeǰü bui', // Хоёр дахь редакторыг хүлээж буй
 	ed_stateAccepted: 'küliyen abuγsan', // Хүлээн авсан
@@ -844,7 +844,7 @@ const ROMAN = {
 	ed_reviewDescription:
 		'gege toli-yin qinaqu daraγalal, qinaγči, rēdakht1ur-i qüliyeǰü bui sanal, üγe.', // Гэгэ толийн хянах дараалал: хянагч, редакторыг хүлээж буй санал, үг.
 	ed_reviewLead:
-		'qinaγči, rēdakht1ur-i küliyeǰü bui ǰüil. neγeγeltetei sanal-i eqileged qinaǰu, debsigülügsen-i rēdakht1ur siidün-e.', // Хянагч, редакторыг хүлээж буй зүйл. Нээлттэй саналыг эхлээд хянаж, дэвшүүлснийг редактор шийднэ.
+		'qinaγči, rēdakht1ur-i küliyeǰü bui ǰüil. neγeγelte-tei sanal-i eqileged qinaǰu, debsigülügsen-i rēdakht1ur siidün-e.', // Хянагч, редакторыг хүлээж буй зүйл. Нээлттэй саналыг эхлээд хянаж, дэвшүүлснийг редактор шийднэ.
 	ed_tabSplit: 'qedüi qedün üγe baiǰu maγad ügei', // Хэд хэдэн үг байж магадгүй
 	ed_splitHint:
 		'edeger üγe qedüi qedün khirill toluγai üγetei. öger-e öger-e üγe bol salγaǰu, niγen üγe bol siidügerei.', // Эдгээр үг хэд хэдэн кирилл толгой үгтэй. Өөр өөр үг бол салгаж, нэг үг бол шийдээрэй.
@@ -897,12 +897,6 @@ const ROMAN = {
 
 export type TextKey = keyof typeof ROMAN;
 
-const DIGIT_ZERO = 0x1810;
-
-/** Latin digits as Mongolian digits (U+1810–U+1819). */
-export const mongolianDigits = (text: string) =>
-	text.replace(/\d/g, (d) => String.fromCodePoint(DIGIT_ZERO + Number(d)));
-
 const MARKS: Record<string, string> = {
 	',': '\u1802',
 	'.': '\u1803',
@@ -922,7 +916,7 @@ const LATIN = new Set(['gzip']);
 const KEPT = /^(?:[A-Z][A-Za-z0-9]*|\{\w+\}%?|\d+\.\d+)$/;
 
 function word(token: string): string {
-	if (/^\d+$/.test(token)) return mongolianDigits(token);
+	if (/^\d+$/.test(token)) return token;
 	if (KEPT.test(token) || LATIN.has(token)) return token;
 	return token
 		.split(/([.,?《》])/)

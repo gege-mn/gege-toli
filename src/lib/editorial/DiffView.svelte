@@ -48,7 +48,7 @@
 	{:else if field === 'pos'}<Text of={posLabel(v as Pos)} />
 	{:else if field === 'unstableN'}<Text of={v ? m.ed_yes : m.ed_no} />
 	{:else if field === 'lang'}<Text of={m.ed_langMn} />
-	{:else if field === 'replacedBy'}<a class="upright-number" href={localize(`/w/${v}`)}>
+	{:else if field === 'replacedBy'}<a class="figure" href={localize(`/w/${v}`)}>
 			<Figure of={sayNumbered(Number(v))} />
 		</a>
 	{:else}<span class="side">{v}</span>{/if}

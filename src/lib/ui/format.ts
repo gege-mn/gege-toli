@@ -1,8 +1,7 @@
-// Numbers, dates, sizes and glossary terms as each language writes them. The
-// bichig site writes Mongolian digits, as its interface text does, and gives
-// screen readers the Cyrillic site's form as the twin.
+// Numbers, dates, sizes and glossary terms as each language writes them.
+// Every language writes Latin digits (`src/lib/shell/numbers.ts`), so a number
+// needs no twin: a screen reader reads it as it is, the bichig site's too.
 
-import { m } from '#lib/paraglide/messages.js';
 import {
 	KIND_TERMS,
 	POS_TERMS,
@@ -13,45 +12,24 @@ import {
 import type { Role } from '#lib/session.ts';
 import { numbered } from '#lib/people.ts';
 import { getLocale, isBichig, SPOKEN, type Locale } from '#lib/shell/locale.ts';
-import { mongolianDigits, phrase } from '#lib/shell/text.ts';
+import { formatClock, formatCount, formatDay, formatMoment } from '#lib/shell/numbers.ts';
+import { phrase } from '#lib/shell/text.ts';
 import type { Kind, Pos, Status } from '#lib/words.ts';
 import type { Words } from './words.ts';
 
-// A no-break space between thousands, as Mongolian typesetting has it.
-const grouped = (n: number, separator: string) =>
-	Math.trunc(n)
-		.toString()
-		.replace(/\B(?=(\d{3})+(?!\d))/g, separator);
+/** A count, `53,643`, the same in every language. */
+export const formatNumber = (n: number): string => formatCount(n);
 
-export function formatNumber(n: number, locale: Locale = getLocale()): string {
-	// Noto Sans Mongolian has no comma but draws the no-break space.
-	if (isBichig(locale)) return mongolianDigits(grouped(n, '\u00A0'));
-	return grouped(n, locale === 'en' ? ',' : '\u00A0');
-}
-
-const ENGLISH_DATE = new Intl.DateTimeFormat('en-GB', {
-	day: 'numeric',
-	month: 'long',
-	year: 'numeric',
-	timeZone: 'UTC'
-});
-
-/** A day (`YYYY-MM-DD`, or the start of an ISO time) as the language writes it. */
-export function formatDate(iso: string, locale: Locale = getLocale()): string {
-	const day = iso.slice(0, 10);
-	if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return iso;
-	if (locale === 'en') return ENGLISH_DATE.format(new Date(`${day}T00:00:00Z`));
-	const dotted = day.replaceAll('-', '.');
-	// Noto Sans Mongolian has no full stop of the Latin kind; it has the middle dot.
-	return isBichig(locale) ? mongolianDigits(day.replaceAll('-', '\u00B7')) : dotted;
-}
+/** A day (`YYYY-MM-DD`, or the start of an ISO time): `2026.11.28` in Mongolian. */
+export const formatDate = (iso: string, locale: Locale = getLocale()): string =>
+	formatDay(iso, locale);
 
 const UNITS: Record<'en' | 'mn', readonly string[]> = {
 	en: ['B', 'KB', 'MB', 'GB'],
 	mn: ['Б', 'КБ', 'МБ', 'ГБ']
 };
 
-/** A file's size, in the units of a download list. Always across, so in Latin digits. */
+/** A file's size, in the units of a download list. */
 export function formatBytes(bytes: number, locale: Locale = getLocale()): string {
 	const units = UNITS[locale === 'mn-MN' ? 'mn' : 'en'];
 	let value = bytes;
@@ -64,19 +42,17 @@ export function formatBytes(bytes: number, locale: Locale = getLocale()): string
 	return `${shown} ${units[unit]}`;
 }
 
-/** A number to show, with its Cyrillic twin on the bichig site. */
-export const sayNumber = (n: number): Words =>
-	isBichig() ? { text: formatNumber(n), twin: formatNumber(n, SPOKEN) } : formatNumber(n);
+/** A count to show. */
+export const sayNumber = (n: number): Words => formatNumber(n);
 
-/** A day to show, with its Cyrillic twin on the bichig site. */
-export const sayDate = (iso: string): Words =>
-	isBichig() ? { text: formatDate(iso), twin: formatDate(iso, SPOKEN) } : formatDate(iso);
+/** A day to show. */
+export const sayDate = (iso: string): Words => formatDate(iso);
 
 type Options = { locale?: Locale };
 
 /**
- * A message with values that are numbers or days, each written as the
- * language writes it, in the page's language and in its twin's.
+ * A message with values that are numbers or days. On the bichig site its words are bichig, so
+ * it carries the Cyrillic message as its twin; the numbers are the same in both.
  */
 export function sayFormatted<K extends string>(
 	message: (inputs: Record<K, string>, options?: Options) => string,
@@ -86,55 +62,34 @@ export function sayFormatted<K extends string>(
 		Object.fromEntries(
 			Object.entries<{ number: number } | { date: string }>(values).map(([key, v]) => [
 				key,
-				'number' in v ? formatNumber(v.number, locale) : formatDate(v.date, locale)
+				'number' in v ? formatNumber(v.number) : formatDate(v.date, locale)
 			])
 		) as Record<K, string>;
 	const text = message(inputs(getLocale()));
 	return isBichig() ? { text, twin: message(inputs(SPOKEN), { locale: SPOKEN }) } : text;
 }
 
-/** A number that names something (an entry, an event): no grouping, Mongolian digits in bichig. */
-export const numeral = (n: number, locale: Locale = getLocale()) =>
-	isBichig(locale) ? mongolianDigits(String(n)) : String(n);
+/** A number that names something (an entry, an event): no grouping. */
+export const numeral = (n: number) => String(n);
 
-/** Figures put together (`40% / 60%`), written for a language, with their twin on the bichig site. */
-export const sayFigures = (write: (locale: Locale) => string): Words =>
-	isBichig() ? { text: write(getLocale()), twin: write(SPOKEN) } : write(getLocale());
+/** Figures put together (`40% / 60%`), written for the page's language. */
+export const sayFigures = (write: (locale: Locale) => string): Words => write(getLocale());
 
-/** A number that names something, with its Cyrillic twin on the bichig site. */
-export const sayNumeral = (n: number): Words =>
-	isBichig() ? { text: numeral(n), twin: String(n) } : String(n);
+/** A number that names something. */
+export const sayNumeral = (n: number): Words => String(n);
 
-/** An entry's, an event's or a person's number, `№ 12`, with its twin on the bichig site. */
-export const sayNumbered = (n: number): Words =>
-	isBichig() ? { text: `№ ${numeral(n)}`, twin: numbered(n) } : numbered(n);
+/** An entry's, an event's or a person's number: `№ 12`. */
+export const sayNumbered = (n: number): Words => numbered(n);
 
-const across = (iso: string, locale: Locale) =>
-	new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'mn', {
-		dateStyle: 'medium',
-		timeZone: 'UTC'
-	}).format(new Date(iso));
+/** A day, from an ISO time or a `YYYY-MM-DD` date, in UTC: the same for every reader. */
+export const day = (iso: string, locale: Locale = getLocale()): string => formatDate(iso, locale);
 
-/**
- * A day, from an ISO time or a `YYYY-MM-DD` date, in UTC: the same for every reader, as the
- * page is. In bichig the digits are Mongolian and screen readers are given the Cyrillic.
- */
-export function day(iso: string, locale: Locale = getLocale()): Words {
-	if (!isBichig(locale)) return across(iso, locale);
-	const d = new Date(iso);
-	const text = m.log_date(
-		{
-			year: mongolianDigits(String(d.getUTCFullYear())),
-			month: mongolianDigits(String(d.getUTCMonth() + 1)),
-			day: mongolianDigits(String(d.getUTCDate()))
-		},
-		{ locale }
-	);
-	return { text, twin: across(iso, SPOKEN) };
-}
+/** The time of day, `17:05`, in Ulaanbaatar. */
+export const clock = (iso: string) => formatClock(iso);
 
-/** The time of day in UTC, `09:05 UTC`, written across in every language. */
-export const clock = (iso: string) => `${iso.slice(11, 16)} UTC`;
+/** A moment: its day and its time in Ulaanbaatar, `2026.11.28 17:05`. */
+export const moment = (iso: string, locale: Locale = getLocale()): string =>
+	formatMoment(iso, locale);
 
 /** A glossary term's or a reason's name: its bichig on the bichig site, read out in Cyrillic. */
 export function termLabel(

@@ -61,7 +61,7 @@
 		<a class="back" href={localize('/log')}><Text of={m.log_title} /></a>
 		<h1>
 			<Text of={m.history_event} />
-			<span class={['n', vertical && 'upright-number']}><Figure of={sayNumbered(event.id)} /></span>
+			<span class={['n', 'figure']}><Figure of={sayNumbered(event.id)} /></span>
 		</h1>
 		<p class="what"><Text of={EVENT_LABEL[event.type]} /></p>
 		<p class="meta">

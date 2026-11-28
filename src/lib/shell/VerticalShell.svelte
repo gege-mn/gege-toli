@@ -1,38 +1,40 @@
 <script lang="ts">
-	// The bichig site: the rail down the left edge, and every page one canvas
-	// that scrolls sideways, the way the script advances, with what closes the
-	// page at its far right end. The document itself never scrolls.
+	// The bichig site: the mark and the name in a column down the left edge,
+	// where a Mongolian text begins; the bar across the top with the account
+	// and the language; every page one canvas that scrolls sideways, the way
+	// the script advances, with what closes the page at its far right end; and
+	// the places in the tool bar floating at the foot. The document itself
+	// never scrolls.
 	import { onMount, type Snippet } from 'svelte';
 	import { afterNavigate, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { SessionUser } from '#lib/session.ts';
+	import Mark from '#lib/ui/Mark.svelte';
 	import Text from '#lib/ui/Text.svelte';
+	import { shown, spoken } from '#lib/ui/words.ts';
 	import { kineticScroll, type CanvasHandle } from './canvas.ts';
-	import Footer from './Footer.svelte';
-	import LanguageOffer from './LanguageOffer.svelte';
-	import Rail from './Rail.svelte';
+	import { localize } from './locale.ts';
+	import { CODE_LICENCE, DATA_LICENCE, REPOSITORY } from './site.ts';
+	import { LEGAL } from './legal.ts';
+	import ToolTray from './ToolTray.svelte';
+	import TopBar from './TopBar.svelte';
 
 	type Props = { user: SessionUser | null; children: Snippet };
 
 	let { user, children }: Props = $props();
 
 	let canvas = $state<HTMLElement>();
-	let bar = $state<HTMLElement>();
 	// Once the page has moved, it slides under the rail, which turns to glass.
-	let moved = $state(false);
+	let scrolled = $state(false);
 	let scroll: CanvasHandle | undefined;
+
+	const home = $derived(page.route.id === '/');
 
 	onMount(() => {
 		if (!canvas) return;
 		const box = canvas;
-		scroll = kineticScroll(box, {
-			// Read by CSS alone, so written straight to the element, not to state.
-			onProgress: (progress) => {
-				bar?.style.setProperty('scale', `${progress} 1`);
-				moved = box.scrollLeft > 2;
-			}
-		});
+		scroll = kineticScroll(box, { onProgress: () => (scrolled = Math.abs(box.scrollLeft) > 2) });
 		return scroll;
 	});
 
@@ -78,23 +80,52 @@
 
 <svelte:window onclickcapture={onclick} />
 
-<a class="skip" href="#main"><Text of={m.skipToContent} centre /></a>
-<!-- Right after the skip link, so it is reached in the order it is seen: at
-     the top right, over the page, before what it covers. -->
-<LanguageOffer />
+<a class="skip pill pill-solid" href="#main"><Text of={m.skipToContent} centre /></a>
 
 <div class="shell">
-	<Rail {user} glass={moved} />
-
-	<div bind:this={canvas} class="canvas">
-		<main id="main" tabindex="-1">
-			{@render children()}
-		</main>
-		<Footer />
+	<div class={['rail', scrolled && 'glass']}>
+		<a
+			class="brand"
+			href={localize('/')}
+			aria-label={spoken(m.goHome)}
+			aria-current={home ? 'page' : undefined}
+		>
+			<Mark size={28} />
+			<span class="mongol" aria-hidden="true">{shown(m.siteName)}</span>
+		</a>
 	</div>
 
-	<div class="progress" aria-hidden="true"><span bind:this={bar}></span></div>
+	<div class="body">
+		<TopBar {user} brand={false} />
+
+		<div bind:this={canvas} class="canvas">
+			<main id="main" tabindex="-1">
+				{@render children()}
+			</main>
+
+			<!-- What closes the page: what the site is, its licences, and the pages
+			     about its rules. Links are never underlined in a column, where a
+			     rule would read as a stray stroke. -->
+			<footer class="end">
+				<p><Text of={m.siteDescription} /></p>
+				<p class="mongol">
+					<Text of={m.footerData} />
+					<a href={DATA_LICENCE.href} rel="license" lang="en">{DATA_LICENCE.name}</a>
+				</p>
+				<p class="mongol">
+					<Text of={m.footerCode} />
+					<a href={CODE_LICENCE.href} rel="license" lang="en">{CODE_LICENCE.name}</a>
+				</p>
+				<p><a href={REPOSITORY}><Text of={m.footerSource} /></a></p>
+				{#each LEGAL as item (item.path)}
+					<p><a href={localize(item.path)}><Text of={item.label} /></a></p>
+				{/each}
+			</footer>
+		</div>
+	</div>
 </div>
+
+<ToolTray />
 
 <style>
 	/* The first tab stop on every page; seen only while focused. */
@@ -103,13 +134,6 @@
 		top: 0.5rem;
 		left: 0.5rem;
 		z-index: 100;
-		display: inline-flex;
-		padding: 1rem 0.625rem;
-		border-radius: var(--radius-md);
-		background: var(--color-acc-fill);
-		color: var(--color-on-acc);
-		font-size: 1.0625rem;
-		text-decoration: none;
 		translate: -300% 0;
 		transition: translate 0.18s;
 	}
@@ -120,16 +144,107 @@
 
 	.shell {
 		position: relative;
+		display: flex;
 		height: 100dvh;
+	}
+
+	/* Over the edge the page begins at, which slides under it. */
+	.rail {
+		position: absolute;
+		inset-block: 0;
+		left: 0;
+		z-index: 20;
+		width: var(--rail);
+		padding: max(1.25rem, env(safe-area-inset-top, 0px)) 0 0 env(safe-area-inset-left, 0px);
+	}
+
+	/* Frosted glass once the page has moved: a blur that fades toward the
+	   page and widens past the column, so there is no edge to draw. CSS has
+	   no variable blur, so two masked layers stack, both at the far left and
+	   only the light one further in. */
+	.rail::before,
+	.rail::after {
+		content: '';
+		position: absolute;
+		inset-block: 0;
+		left: 0;
+		z-index: -1;
+		width: 100%;
+		opacity: 0;
+		pointer-events: none;
+		transition:
+			opacity 0.2s,
+			width 0.3s ease-out;
+	}
+
+	.glass::before,
+	.glass::after {
+		width: calc(100% + 4rem);
+		opacity: 1;
+	}
+
+	.rail::before {
+		background: color-mix(in srgb, var(--color-paper) 15%, transparent);
+		-webkit-backdrop-filter: blur(3px) saturate(1.2);
+		backdrop-filter: blur(3px) saturate(1.2);
+		mask-image: linear-gradient(to right, #000 35%, transparent);
+	}
+
+	.rail::after {
+		-webkit-backdrop-filter: blur(9px);
+		backdrop-filter: blur(9px);
+		mask-image: linear-gradient(to right, #000 15%, transparent 60%);
+	}
+
+	@media (prefers-reduced-transparency: reduce) {
+		.glass {
+			background: var(--color-paper);
+		}
+
+		.glass::before,
+		.glass::after {
+			display: none;
+		}
+	}
+
+	.brand {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.9375rem;
+		color: var(--color-ink);
+		font-size: 1.125rem;
+		text-decoration: none;
+		transition: color 0.18s;
+	}
+
+	.brand:hover {
+		color: var(--color-acc);
+	}
+
+	.brand:focus-visible {
+		border-radius: 0.75rem;
+	}
+
+	.brand .mongol {
+		--leading: 1.5;
+		white-space: nowrap;
+	}
+
+	.body {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-width: 0;
 	}
 
 	.canvas {
 		display: flex;
+		flex: 1;
 		align-items: stretch;
 		gap: var(--space);
-		height: 100%;
-		padding-block: max(1.25rem, env(safe-area-inset-top, 0px))
-			max(1.25rem, env(safe-area-inset-bottom, 0px));
+		min-height: 0;
+		padding-block: 0.25rem var(--tray);
 		padding-inline: calc(var(--rail) + var(--space))
 			max(var(--space), env(safe-area-inset-right, 0px));
 		overflow: auto hidden;
@@ -149,40 +264,67 @@
 	main {
 		display: flex;
 		flex: 1 0 auto;
-		gap: var(--space);
 		min-height: 0;
 		outline: none;
 	}
 
-	/* The scrollbar is hidden, so this is where the page is. */
-	.progress {
-		position: absolute;
-		right: 0;
-		bottom: 0;
-		left: var(--rail);
-		height: 2px;
-		pointer-events: none;
+	.end {
+		display: flex;
+		flex: none;
+		align-items: flex-start;
+		gap: 1rem;
+		padding-inline-start: var(--space);
+		border-inline-start: 1px solid var(--color-hairline);
+		color: var(--color-dim);
+		font-size: 0.875rem;
+		white-space: nowrap;
 	}
 
-	.progress span {
-		display: block;
-		height: 100%;
-		background: var(--color-acc);
-		transform-origin: left;
-		scale: 0 1;
-		opacity: 0.7;
+	.end p {
+		margin: 0;
+	}
+
+	.end :global(.mongol) {
+		--leading: 1.5;
+		max-height: 100%;
+	}
+
+	.end a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.end a:hover {
+		color: var(--color-ink);
 	}
 
 	/* A window too short to stand a page in: let it scroll down as well.
 	   `canvas.ts` reads this, and gives the wheel back while it applies. */
-	@media (height < 30rem) {
+	@media (height < 34rem) {
 		.canvas {
 			overflow-y: auto;
 			touch-action: auto;
 		}
 
-		main {
+		main,
+		.end {
 			min-height: 26rem;
+		}
+	}
+
+	@media (width < 40rem) {
+		.rail {
+			padding-top: max(1rem, env(safe-area-inset-top, 0px));
+		}
+
+		.brand {
+			gap: 0.75rem;
+			font-size: 1rem;
+		}
+
+		.brand :global(svg) {
+			width: 1.5rem !important;
+			height: 1.5rem !important;
 		}
 	}
 </style>

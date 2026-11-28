@@ -3,7 +3,7 @@ import type { IconName } from '#lib/ui/icons.ts';
 import type { Message } from '#lib/ui/words.ts';
 
 export interface Place {
-	id: 'search' | 'suggestions' | 'changes' | 'download' | 'about';
+	id: 'search' | 'changes' | 'contributors' | 'download' | 'about';
 	/** The route's address, as bichig has it (`localize` puts the language in front). */
 	path: string;
 	icon: IconName;
@@ -12,7 +12,11 @@ export interface Place {
 	routes: RegExp;
 }
 
-/** The navigation of every page, in order. Search is the home page. */
+/**
+ * The places of the site, in order: the tool bar at the foot of every page.
+ * Search is the home page. Suggestions and the review queue are the work on
+ * the changes, so they count as that place.
+ */
 export const PLACES: readonly Place[] = [
 	{
 		id: 'search',
@@ -22,18 +26,18 @@ export const PLACES: readonly Place[] = [
 		routes: /^\/(search|s|w|new)?(\/|$)/
 	},
 	{
-		id: 'suggestions',
-		path: '/suggestions',
-		icon: 'suggest',
-		label: m.navSuggestions,
-		routes: /^\/(suggestions|review)(\/|$)/
-	},
-	{
 		id: 'changes',
 		path: '/changes',
 		icon: 'changes',
 		label: m.navChanges,
-		routes: /^\/(changes|log|contributors|u)(\/|$)/
+		routes: /^\/(changes|log|suggestions|review)(\/|$)/
+	},
+	{
+		id: 'contributors',
+		path: '/contributors',
+		icon: 'people',
+		label: m.info_peopleTitle,
+		routes: /^\/(contributors|u)(\/|$)/
 	},
 	{
 		id: 'download',

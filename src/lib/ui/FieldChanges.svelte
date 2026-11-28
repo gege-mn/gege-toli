@@ -50,7 +50,7 @@
 		<span class="term"><Text of={m.history_yes} /></span>
 	{:else if field === 'replacedBy'}
 		<a class="ref" href={localize(`/w/${value}`)}>
-			<span class={['number', vertical && 'upright-number']}>
+			<span class="number figure">
 				<Figure of={sayNumbered(Number(value))} />
 			</span>
 		</a>

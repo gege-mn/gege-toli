@@ -47,7 +47,6 @@ const PARAMS: Record<string, string[]> = {
 	info_dlExported: ['date'],
 	info_joined: ['date'],
 	seoInfoPersonNumbered: ['n'],
-	log_date: ['year', 'month', 'day'],
 	seo_wordTitle: ['cyrillic', 'roman'],
 	seo_wordDescription: ['cyrillic', 'roman'],
 	seo_historyTitle: ['cyrillic', 'roman'],
@@ -110,10 +109,11 @@ describe('the bichig messages (mn-Mong)', () => {
 		for (const value of Object.values(bichig)) expect(value).not.toContain('\u202F');
 	});
 
-	it('end whole sentences with the Mongolian full stop, and turn digits into its digits', () => {
+	it('end whole sentences with the Mongolian full stop, and keep numbers in Latin digits', () => {
 		expect(bichigMessages.notFoundHint.endsWith('\u1803')).toBe(true);
 		expect(phrase('ner-e,').endsWith('\u1802')).toBe(true);
-		expect(phrase('12')).toBe('\u1811\u1812');
+		expect(phrase('12 čaγ')).toMatch(/^12 /);
+		for (const value of Object.values(bichigMessages)) expect(value).not.toMatch(/[\u1810-\u1819]/);
 		expect(phrase('{page} CC')).toBe('{page} CC');
 	});
 

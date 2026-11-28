@@ -80,7 +80,7 @@
 		</div>
 		<p class="joined">
 			<Text of={m.admin_joined} />
-			<span class="upright-number"><Figure of={sayDate(p.createdAt)} /></span>
+			<span class="figure"><Figure of={sayDate(p.createdAt)} /></span>
 		</p>
 		<div class="links">
 			<Button
@@ -322,7 +322,7 @@
 		<Section id="block" title={m.admin_blockedTitle} tone="wash">
 			<p class="line">
 				<Text of={m.admin_blockedSince} />
-				<span class="upright-number"><Figure of={sayDate(p.blockedAt)} /></span>
+				<span class="figure"><Figure of={sayDate(p.blockedAt)} /></span>
 			</p>
 			{#if p.blockedReason}<FreeText text={p.blockedReason} />{/if}
 			<p class="private"><Icon name="info" size={16} /><Text of={m.admin_reasonPrivate} /></p>
@@ -343,11 +343,10 @@
 						<Text of={THRESHOLD[t]} />
 						{#if prog && t !== 'verified'}
 							{@const unit = t === 'share' ? '%' : ''}
-							<span class="upright-number figure">
+							<span class="figure">
 								<Figure
 									of={sayFigures(
-										(l) =>
-											`${formatNumber(prog.value, l)}${unit} / ${formatNumber(prog.target, l)}${unit}`
+										() => `${formatNumber(prog.value)}${unit} / ${formatNumber(prog.target)}${unit}`
 									)}
 								/>
 							</span>
@@ -398,7 +397,7 @@
 			<ul class="list">
 				{#each d.blocks as b (`b${b.id}`)}
 					<li class="row">
-						<span class="upright-number date"><Figure of={sayDate(b.at)} /></span>
+						<span class="figure date"><Figure of={sayDate(b.at)} /></span>
 						<Badge
 							label={b.action === 'block' ? m.admin_blocked : m.admin_unblocked}
 							tone={b.action === 'block' ? 'danger' : 'ok'}
@@ -417,7 +416,7 @@
 				{/each}
 				{#each d.resets as r (`r${r.id}`)}
 					<li class="row">
-						<span class="upright-number date"><Figure of={sayDate(r.at)} /></span>
+						<span class="figure date"><Figure of={sayDate(r.at)} /></span>
 						<Badge label={m.admin_passkeysCleared} tone="warn" icon="key" />
 						<span class="meta">
 							<Text of={m.admin_by} />

@@ -37,7 +37,7 @@
 		<Bichig text={word.bichig} twin={word.cyrillic[0]} size="xl" class="word" />
 		<div class="meta">
 			{#if id !== null}
-				<a class="number upright-number" href={localize(`/w/${id}`)}>
+				<a class="number figure" href={localize(`/w/${id}`)}>
 					<Figure of={sayNumbered(id)} />
 				</a>
 			{/if}

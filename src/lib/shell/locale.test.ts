@@ -48,6 +48,12 @@ describe('the address of each language', () => {
 		expect(delocalize('/english')).toBe('/english');
 	});
 
+	it('never leaves an address that a link reads as another host', () => {
+		expect(delocalize('/en//evil.com')).toBe('/evil.com');
+		expect(delocalize('//evil.com')).toBe('/evil.com');
+		expect(localize(delocalize('/mn//evil.com'), 'en')).toBe('/en/evil.com');
+	});
+
 	it('leaves the files that are the same in every language as they are', () => {
 		for (const path of [
 			'/data/head.json',

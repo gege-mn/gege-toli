@@ -25,7 +25,7 @@
 		<a href={tab.href} aria-current={tab.current ? 'page' : undefined}>
 			<Text of={tab.label} centre />
 			{#if tab.count !== undefined}
-				<span class="count upright-number"><Figure of={sayNumber(tab.count)} /></span>
+				<span class="count figure"><Figure of={sayNumber(tab.count)} /></span>
 			{/if}
 		</a>
 	{/each}

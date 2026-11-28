@@ -214,7 +214,6 @@
 	"log_download": "Download this exact text",
 	"log_subject": "About",
 	"log_entry": "Entry",
-	"log_date": "{day} {month} {year}",
 	"seo_wordTitle": "{cyrillic} ({roman}) in Mongol bichig",
 	"seo_wordDescription": "How to write {cyrillic} in Mongol bichig: {roman}, with its review status, common misspellings and history.",
 	"seo_historyTitle": "History of {cyrillic} ({roman})",

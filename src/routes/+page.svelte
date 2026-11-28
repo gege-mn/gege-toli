@@ -104,14 +104,14 @@
 	<section class="counts" aria-labelledby="home-counts">
 		<h2 id="home-counts"><Text of={m.search_counts} /></h2>
 		<div class="total">
-			<span class="number upright-number"><Figure of={sayNumber(data.counts.total)} /></span>
+			<span class="number figure"><Figure of={sayNumber(data.counts.total)} /></span>
 			<span class="label"><Text of={m.search_countTotal} /></span>
 		</div>
 		<ul class="statuses">
 			{#each STATUSES as status (status)}
 				<li>
 					<StatusBadge {status} />
-					<span class="number upright-number"><Figure of={sayNumber(data.counts[status])} /></span>
+					<span class="number figure"><Figure of={sayNumber(data.counts[status])} /></span>
 				</li>
 			{/each}
 		</ul>
@@ -129,7 +129,7 @@
 							{#snippet note()}
 								<span class="change">
 									<Text of={EVENT_LABEL[change.type]} />
-									<time class="upright-number" datetime={change.at}>
+									<time class="figure" datetime={change.at}>
 										<Figure of={sayDate(change.at)} />
 									</time>
 								</span>

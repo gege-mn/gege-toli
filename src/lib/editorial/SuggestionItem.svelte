@@ -47,7 +47,7 @@
 		<span class="cyrillic" lang="mn-Cyrl">{word.cyrillic.join(', ')}</span>
 	</a>
 	<span class="tags">
-		<span class="upright-number number"><Figure of={sayNumbered(item.id)} /></span>
+		<span class="figure number"><Figure of={sayNumbered(item.id)} /></span>
 		<Badge label={KIND_LABEL[item.kind]} tone="accent" look="outline" />
 		<Badge label={STATE_LABEL[item.state]} tone={TONE[item.state]} />
 	</span>
@@ -60,17 +60,17 @@
 		<span class="count">
 			<Icon name="chevron-up" size={16} />
 			<span class="vh">{spoken(m.ed_votesFor)}:</span>
-			<span class="upright-number"><Figure of={sayNumber(item.up)} /></span>
+			<span class="figure"><Figure of={sayNumber(item.up)} /></span>
 		</span>
 		<span class="count">
 			<Icon name="chevron-down" size={16} />
 			<span class="vh">{spoken(m.ed_votesAgainst)}:</span>
-			<span class="upright-number"><Figure of={sayNumber(item.down)} /></span>
+			<span class="figure"><Figure of={sayNumber(item.down)} /></span>
 		</span>
 		<span class="count">
 			<Icon name="suggest" size={16} />
 			<span class="vh">{spoken(m.ed_comments)}:</span>
-			<span class="upright-number"><Figure of={sayNumber(item.comments)} /></span>
+			<span class="figure"><Figure of={sayNumber(item.comments)} /></span>
 		</span>
 	</span>
 	{#if action}

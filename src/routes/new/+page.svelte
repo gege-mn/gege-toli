@@ -100,7 +100,7 @@
 								<a class="dup" href={localize(`/w/${d.id}`)}>
 									<Bichig text={d.bichig} twin={d.cyrillic[0]} size="lg" />
 									<span class="words" lang="mn-Cyrl">{d.cyrillic.join(', ')}</span>
-									<span class="upright-number number"><Figure of={sayNumbered(d.id)} /></span>
+									<span class="figure number"><Figure of={sayNumbered(d.id)} /></span>
 								</a>
 								<span class="tags">
 									<StatusBadge status={d.status} />

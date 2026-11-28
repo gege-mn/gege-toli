@@ -7,24 +7,20 @@ import PersonName from './PersonName.svelte';
 import Prose from './Prose.svelte';
 
 describe('numbers, days and sizes', () => {
-	it('are written as each language writes them, in Mongolian digits on the bichig site', () => {
-		expect(formatNumber(53599, 'en')).toBe('53,599');
-		expect(formatNumber(53599, 'mn-MN')).toBe('53\u00A0599');
-		expect(formatNumber(53599, 'mn-Mong')).toBe('\u1815\u1813\u00A0\u1815\u1819\u1819');
-		expect(formatNumber(7, 'en')).toBe('7');
+	it('are written as each language writes them, in Latin digits on the bichig site too', () => {
+		expect(formatNumber(53599)).toBe('53,599');
+		expect(formatNumber(7)).toBe('7');
 		expect(formatDate('2026-11-28', 'en')).toBe('28 November 2026');
 		expect(formatDate('2026-11-28T10:00:00.000Z', 'mn-MN')).toBe('2026.11.28');
-		expect(formatDate('2026-11-28', 'mn-Mong')).toBe(
-			'\u1812\u1810\u1812\u1816\u00B7\u1811\u1811\u00B7\u1812\u1818'
-		);
+		expect(formatDate('2026-11-28', 'mn-Mong')).toBe('2026.11.28');
 		expect(formatBytes(512, 'en')).toBe('512 B');
 		expect(formatBytes(1_234_567, 'en')).toBe('1.2 MB');
 		expect(formatBytes(123_456_789, 'mn-MN')).toBe('123 МБ');
 	});
 
-	it('give the bichig site a Cyrillic twin to read out', () => {
+	it('need no twin, but a message with them does on the bichig site, for its words', () => {
 		inLocale('mn-Mong');
-		expect(sayNumber(1200)).toEqual({ text: '\u1811\u00A0\u1812\u1810\u1810', twin: '1\u00A0200' });
+		expect(sayNumber(1200)).toBe('1,200');
 		expect(sayFormatted(m.info_joined, { date: { date: '2026-11-28' } })).toEqual({
 			text: m.info_joined({ date: formatDate('2026-11-28', 'mn-Mong') }, { locale: 'mn-Mong' }),
 			twin: 'Бүртгүүлсэн: 2026.11.28'

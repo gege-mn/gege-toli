@@ -99,7 +99,7 @@ describe('the history of an entry', () => {
 		expect(show('mn-MN', data).body).toContain('Гэгэ толинд оруулсан');
 	});
 
-	it('is in bichig on the bichig site, with its twins and Mongolian digits', async () => {
+	it('is in bichig on the bichig site, with its twins, its numbers in Latin digits', async () => {
 		await edit();
 		const { data } = await open('3230');
 		const { head, body } = show('mn-Mong', data);
@@ -108,7 +108,8 @@ describe('the history of an entry', () => {
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Өөрчлөлтийн түүх</span>');
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Гэгэ толинд оруулсан</span>');
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Батмэнд Ганбаатар</span>');
-		expect(body).toMatch(/№ [᠐-᠙]+/u);
+		expect(body).toMatch(/№ \d+/);
+		expect(body).not.toMatch(/[\u1810-\u1819]/);
 		expect(body).toContain('href="/w/3230"');
 		expect(body).not.toMatch(RAW_INVISIBLE);
 	});
@@ -132,12 +133,11 @@ describe('the history of an entry', () => {
 		}
 	});
 
-	it('reads each number in Cyrillic on the bichig site', async () => {
+	it('gives a number no twin on the bichig site: Latin digits read as they are', async () => {
 		await edit();
 		const { data } = await open('3230');
 		const { body } = show('mn-Mong', data);
-		expect(body).toMatch(
-			/aria-hidden="true">№ [᠐-᠙]+<\/span><span class="vh" lang="mn-Cyrl">№ \d+<\/span>/u
-		);
+		expect(body).toMatch(/<span class="figure[^"]*">№ \d+<\/span>/);
+		expect(body).not.toMatch(/<span class="vh" lang="mn-Cyrl">№ \d+<\/span>/);
 	});
 });

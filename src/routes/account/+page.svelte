@@ -76,7 +76,7 @@
 		<dl class="who">
 			<div>
 				<dt><Text of={m.account_number} /></dt>
-				<dd><span class="number upright-number"><Figure of={sayNumeral(data.number)} /></span></dd>
+				<dd><span class="number figure"><Figure of={sayNumeral(data.number)} /></span></dd>
 			</div>
 			<div>
 				<dt><Text of={m.account_role} /></dt>
@@ -157,12 +157,12 @@
 						<dl class="dates">
 							<div>
 								<dt><Text of={m.account_passkeyCreated} /></dt>
-								<dd class="upright-number"><Figure of={sayDate(passkey.createdAt)} /></dd>
+								<dd class="figure"><Figure of={sayDate(passkey.createdAt)} /></dd>
 							</div>
 							<div>
 								<dt><Text of={m.account_passkeyUsed} /></dt>
 								<dd>
-									{#if passkey.usedAt}<span class="upright-number">
+									{#if passkey.usedAt}<span class="figure">
 											<Figure of={sayDate(passkey.usedAt)} />
 										</span>{:else}<Text of={m.account_passkeyNeverUsed} />{/if}
 								</dd>

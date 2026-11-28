@@ -18,12 +18,12 @@ describe('TabLinks', () => {
 		expect(body).toContain('1,200');
 	});
 
-	it('stands upright in the bichig site, with Mongolian digits and a Cyrillic name to read out', () => {
+	it('stands upright in the bichig site, its count in Latin digits, a Cyrillic name to read out', () => {
 		const { body } = renderIn('mn-Mong', TabLinks, { label: m.ed_tabs, tabs });
 		expect(body).toContain('class="tabs upright');
 		expect(body).toContain('aria-label="Ямар санал"');
-		expect(body).toContain(formatNumber(1200, 'mn-Mong'));
-		expect(formatNumber(1200, 'mn-Mong')).toBe('\u1811\u00A0\u1812\u1810\u1810');
+		expect(body).toContain(formatNumber(1200));
+		expect(formatNumber(1200)).toBe('1,200');
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Нээлттэй</span>');
 	});
 });

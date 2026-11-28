@@ -96,7 +96,7 @@
 						</span>
 						<span class="joined">
 							<Text of={m.admin_joined} />
-							<span class="upright-number"><Figure of={sayDate(p.createdAt)} /></span>
+							<span class="figure"><Figure of={sayDate(p.createdAt)} /></span>
 						</span>
 					</li>
 				{/each}

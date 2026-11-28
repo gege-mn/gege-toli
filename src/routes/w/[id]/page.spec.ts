@@ -87,7 +87,7 @@ describe('the page of an entry', () => {
 		expect(body).toContain('iimü');
 		// The review, by name, linked.
 		expect(body).toMatch(/href="\/en\/u\/1"[^>]*>[\s\S]*Batmend Ganbaatar/);
-		expect(body).toContain('27 Nov 2026');
+		expect(body).toContain('27 November 2026');
 		expect(body).toContain('A person checked this word on its own.');
 		// What to do, and the citation with the permanent address.
 		expect(body).toContain('href="/en/w/3230/suggest"');
@@ -114,12 +114,14 @@ describe('the page of an entry', () => {
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Батмэнд Ганбаатар</span>');
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Ингэж андуурч бичих нь элбэг</span>');
 		expect(body).toContain('Редактор шийдсэн.');
-		// The entry's number and dates in Mongolian digits.
-		expect(body).toContain('№ ᠓᠒᠓᠐');
-		expect(body).toContain('<span class="vh" lang="mn-Cyrl">2026 оны 11-р сарын 27</span>');
+		// The entry's number and dates in Latin digits, lying in their columns.
+		expect(body).toContain('№ 3230');
+		expect(body).toMatch(/lang="und-Latn">\s*2026\.11\.27/);
+		expect(body).not.toMatch(/[\u1810-\u1819]/);
 		expect(body).toContain('Гэгэ толийн оролцогчид. «ийм» (eimü). Гэгэ толь, № 3230.');
+		// Every word of bichig is hidden behind its twin; Latin digits are read as they are.
 		for (const [span, rest] of body.matchAll(/<span class="[^"]*\bmongol\b[^"]*"([^>]*)>/g)) {
-			expect(rest, span).toContain('aria-hidden="true"');
+			if (!rest.includes('lang="und-Latn"')) expect(rest, span).toContain('aria-hidden="true"');
 		}
 		expect(body).not.toMatch(RAW_INVISIBLE);
 	});

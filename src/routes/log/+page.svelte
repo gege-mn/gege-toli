@@ -11,6 +11,7 @@
 	import Hash from '#lib/ui/Hash.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
+	import When from '#lib/ui/When.svelte';
 	import { spoken } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 	import Verify from './Verify.svelte';
@@ -36,7 +37,7 @@
 			<p class="head">
 				<span class="label"><Text of={m.log_head} /></span>
 				<a href={localize(`/log/${data.head.id}`)}>
-					<span class={vertical ? 'upright-number' : undefined}>
+					<span class="figure">
 						<Figure of={sayNumbered(data.head.id)} />
 					</span>
 				</a>
@@ -65,11 +66,11 @@
 		<ol class="chain" aria-label={spoken(m.log_title)}>
 			{#each data.events as event (event.id)}
 				<li>
-					<a class="n upright-number" href={localize(`/log/${event.id}`)}>
+					<a class="n figure" href={localize(`/log/${event.id}`)}>
 						<Figure of={sayNumeral(event.id)} />
 					</a>
 					<span class="type"><Text of={EVENT_LABEL[event.type]} /></span>
-					<span class="side mono" lang="en">{event.at.slice(0, 16).replace('T', ' ')}</span>
+					<span class="side"><When at={event.at} time /></span>
 					<span class="side mono" translate="no">{shortHash(event.hash)}</span>
 					<span class="side mono dim" translate="no">{shortHash(event.prevHash)}</span>
 				</li>
@@ -95,7 +96,7 @@
 					{#each data.events as event (event.id)}
 						<tr>
 							<td class="n"><a href={localize(`/log/${event.id}`)}>{event.id}</a></td>
-							<td class="mono">{event.at}</td>
+							<td class="when"><When at={event.at} time /></td>
 							<td class="type"><Text of={EVENT_LABEL[event.type]} /></td>
 							<td class="n"><a href={localize(`/u/${event.actor}`)}>{event.actor}</a></td>
 							<td class="n">

@@ -5,9 +5,10 @@ import { aboutBichig } from '#lib/content/index.ts';
 import { m } from '#lib/paraglide/messages.js';
 import { freshDb } from '#lib/server/test/db.ts';
 import { seedPeople } from '#lib/server/test/people.ts';
-import Footer from '#lib/shell/Footer.svelte';
+import HorizontalShell from '#lib/shell/HorizontalShell.svelte';
+import VerticalShell from '#lib/shell/VerticalShell.svelte';
 import { phrase } from '#lib/shell/text.ts';
-import { renderIn } from '#lib/testing/render.ts';
+import { renderIn, snippet } from '#lib/testing/render.ts';
 import { formatDate } from '#lib/ui/format.ts';
 import { scriptHtml } from '#lib/ui/html.ts';
 import { load as aboutLoad } from '../../routes/about/+page.server.ts';
@@ -80,9 +81,9 @@ describe('/about', () => {
 		}
 		expect(body).toContain(scriptHtml(m.info_aboutTitle({}, { locale: 'mn-Mong' })));
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Гэгэ толийн тухай</span>');
-		// The count in Mongolian digits, its twin in Latin ones.
-		expect(body).toContain('\u1815</span>');
-		expect(body).toContain('<span class="vh" lang="mn-Cyrl">5</span>');
+		// The count in Latin digits, read as it is.
+		expect(body).toMatch(/>5<\/span>/);
+		expect(body).not.toMatch(/[\u1810-\u1819]/);
 		expect(body).toContain(scriptHtml(formatDate('2026-11-28', 'mn-Mong')));
 		expect(body).toMatch(/class="prose[^"]* upright[^"]*" lang="mn-Cyrl"/);
 		expect(body).toContain('Одоогоор 5 үгтэй');
@@ -137,7 +138,8 @@ describe('the footer', () => {
 	it('links each text to a page that exists, in every language', () => {
 		const PREFIX = { 'mn-Mong': '', 'mn-MN': '/mn', en: '/en' } as const;
 		for (const locale of LOCALES) {
-			const { body } = renderIn(locale, Footer, {});
+			const shell = locale === 'mn-Mong' ? VerticalShell : HorizontalShell;
+			const { body } = renderIn(locale, shell, { user: null, children: snippet('<p></p>') });
 			const prefix = PREFIX[locale];
 			const links = [...body.matchAll(/href="(\/[^"]*)"/g)].map((match) => match[1]);
 			for (const path of ['/about', '/policy', '/terms', '/privacy']) {

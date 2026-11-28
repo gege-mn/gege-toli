@@ -9,8 +9,7 @@ import CopyButton from './CopyButton.svelte';
 import EntryCard from './EntryCard.svelte';
 import EventCard from './EventCard.svelte';
 import FieldChanges from './FieldChanges.svelte';
-import { mongolianDigits } from '#lib/shell/text.ts';
-import { clock, day, numeral } from './format.ts';
+import { clock, day, moment, numeral } from './format.ts';
 import Hash from './Hash.svelte';
 import { escapePage, escapeScripts, pieces, scriptHtml } from './html.ts';
 import PersonName from './PersonName.svelte';
@@ -76,25 +75,28 @@ describe('scriptHtml and pieces', () => {
 });
 
 describe('numbers and dates', () => {
-	it('are in Mongolian digits on the bichig site, as each language writes them elsewhere', () => {
-		expect(mongolianDigits('2026')).toBe('᠒᠐᠒᠖');
-		expect(numeral(3230, 'mn-Mong')).toBe('᠓᠒᠓᠐');
-		expect(numeral(3230, 'en')).toBe('3230');
-		expect(day('2026-11-27', 'en')).toBe('27 Nov 2026');
-		expect(day('2026-11-27T23:30:00.000Z', 'mn-MN')).toBe('2026 оны 11-р сарын 27');
-		const bichig = day('2026-11-27', 'mn-Mong');
-		expect(bichig).toMatchObject({ twin: '2026 оны 11-р сарын 27' });
-		expect(typeof bichig === 'object' && bichig.text).toContain('᠒᠐᠒᠖');
-		expect(clock('2026-11-27T09:05:00.000Z')).toBe('09:05 UTC');
+	it('are Latin digits on the bichig site too, one date style in Mongolian', () => {
+		expect(numeral(3230)).toBe('3230');
+		expect(day('2026-11-27', 'en')).toBe('27 November 2026');
+		expect(day('2026-11-27T23:30:00.000Z', 'mn-MN')).toBe('2026.11.27');
+		expect(day('2026-11-27', 'mn-Mong')).toBe('2026.11.27');
+		// A moment is in Ulaanbaatar's time, eight hours ahead of UTC.
+		expect(moment('2026-11-27T09:05:00.000Z', 'mn-MN')).toBe('2026.11.27 17:05');
+		expect(moment('2026-11-27T20:30:00.000Z', 'mn-Mong')).toBe('2026.11.28 04:30');
+		expect(moment('2026-11-27T09:05:00.000Z', 'en')).toBe('27 November 2026, 17:05');
+		expect(clock('2026-11-27T09:05:00.000Z')).toBe('17:05');
 	});
 
 	it('stand in a <time> with the machine date', () => {
 		const en = renderIn('en', When, { at: '2026-11-27T09:05:00.000Z', time: true }).body;
 		expect(en).toContain('datetime="2026-11-27T09:05:00.000Z"');
-		expect(en).toContain('27 Nov 2026');
-		expect(en).toContain('09:05 UTC');
+		expect(en).toContain('27 November 2026, 17:05');
 		const bichig = renderIn('mn-Mong', When, { at: '2026-11-27' }).body;
-		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">2026 оны 11-р сарын 27</span>');
+		// Latin digits lie in the column as they are: no twin.
+		expect(bichig).toMatch(
+			/<span class="mongol text[^"]*" lang="und-Latn">\s*2026\.11\.27\s*<\/span>/
+		);
+		expect(bichig).not.toContain('class="vh"');
 		expect(bichig).not.toMatch(RAW_INVISIBLE);
 	});
 });
@@ -209,7 +211,7 @@ describe('FieldChanges', () => {
 		expect(en).toContain('Bichig');
 		expect(en).toContain('ᠡᠢᠮᠦ');
 		expect(en).toContain('Batmend Ganbaatar');
-		expect(en).toContain('27 Nov 2026');
+		expect(en).toContain('27 November 2026');
 	});
 });
 
@@ -233,7 +235,7 @@ describe('EventCard', () => {
 		const en = renderIn('en', EventCard, props).body;
 		expect(en).toContain('<li');
 		expect(en).toContain('Edited');
-		expect(en).toContain('09:05 UTC');
+		expect(en).toContain('27 November 2026, 17:05');
 		expect(en).toContain('Batmend Ganbaatar');
 		expect(en).toContain('Төлөөний үг');
 		expect(en).toContain('href="/en/suggestions/7"');
@@ -268,7 +270,7 @@ describe('EventCard', () => {
 		const bichig = renderIn('mn-Mong', EventCard, { ...props, event: role }).body;
 		expect(bichig).toMatch(/class="[^"]*event v/);
 		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Эрх өөрчилсөн</span>');
-		expect(bichig).toContain('upright-number');
+		expect(bichig).not.toContain('upright-number');
 		expect(bichig).not.toMatch(RAW_INVISIBLE);
 	});
 });

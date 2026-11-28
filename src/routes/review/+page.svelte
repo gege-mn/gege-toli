@@ -76,7 +76,7 @@
 						<Bichig text={e.bichig} twin={e.cyrillic[0]} size="lg" />
 						<span class="cyrillic" lang="mn-Cyrl">{e.cyrillic.join(', ')}</span>
 					</a>
-					<span class="upright-number number"><Figure of={sayNumbered(e.id)} /></span>
+					<span class="figure number"><Figure of={sayNumbered(e.id)} /></span>
 					<StatusBadge status={e.status} />
 					{#if data.editor}
 						<Button

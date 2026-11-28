@@ -214,7 +214,6 @@
 	"log_download": "Яг энэ текстийг татах",
 	"log_subject": "Хэний тухай",
 	"log_entry": "Үг",
-	"log_date": "{year} оны {month} сарын {day}",
 	"seo_wordTitle": "{cyrillic} ({roman}) монгол бичгээр",
 	"seo_wordDescription": "«{cyrillic}» монгол бичгээр: {roman}. Хянасан эсэх, түгээмэл буруу бичлэг, өөрчлөлтийн түүхтэй.",
 	"seo_historyTitle": "{cyrillic} ({roman}): өөрчлөлтийн түүх",

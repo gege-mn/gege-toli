@@ -175,9 +175,9 @@ describe.each(locales)('the account pages in %s', (locale) => {
 			{ path: '/account', routeId: '/account' }
 		);
 		looksRight(locale, body);
-		expect(body).toContain(vertical ? '᠑' : '>1<');
+		expect(body).toMatch(/>\s*1\s*</);
 		expect(body).toContain('Laptop');
-		expect(body).toContain(locale === 'en' ? '27 November 2026' : vertical ? '᠒᠐᠒᠖' : '2026.11.27');
+		expect(body).toContain(locale === 'en' ? '27 November 2026' : '2026.11.27');
 		expect(body).toMatch(/action="[^"]*\/signout"/);
 		expect(body).toContain('action="?/everywhere"');
 		expect(body).toContain('id="editor-title"');
@@ -220,6 +220,6 @@ describe.each(locales)('the account pages in %s', (locale) => {
 		// The preview is not a live region: it would be read out at every key typed.
 		expect(setup).not.toContain('aria-live="polite"><h');
 		expect(setup).toMatch(/<section class="preview[^"]*" aria-labelledby="[^"]*">/);
-		if (vertical) expect(setup).toContain('<span class="vh" lang="mn-Cyrl">№ 12</span>');
+		expect(setup).toContain('№ 12');
 	});
 });

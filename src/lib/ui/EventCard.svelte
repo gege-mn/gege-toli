@@ -89,7 +89,7 @@
 		<p class="suggestion">
 			<a href={localize(`/suggestions/${event.suggestionId}`)}>
 				<Text of={m.history_suggestion} />
-				<span class={['number', vertical && 'upright-number']}>
+				<span class="number figure">
 					<Figure of={sayNumbered(event.suggestionId)} />
 				</span>
 			</a>
@@ -121,7 +121,7 @@
 	<footer class="foot">
 		<a class="link" href={localize(`/log/${event.id}`)}>
 			<Text of={m.history_event} />
-			<span class={['number', vertical && 'upright-number']}>
+			<span class="number figure">
 				<Figure of={sayNumbered(event.id)} />
 			</span>
 		</a>

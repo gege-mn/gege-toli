@@ -212,7 +212,7 @@ describe('the status of an entry', () => {
 			tone: 'accent',
 			count: 12
 		});
-		expect(body).toContain('<span class="count upright-number');
+		expect(body).toContain('<span class="count figure');
 		expect(body).toContain('>12</span>');
 	});
 });

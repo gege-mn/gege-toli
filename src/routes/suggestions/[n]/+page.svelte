@@ -93,14 +93,14 @@
 	<header class="head">
 		<h1>
 			<Text of={KIND_LABEL[s.kind]} />
-			<span class="upright-number number"><Figure of={sayNumbered(s.id)} /></span>
+			<span class="figure number"><Figure of={sayNumbered(s.id)} /></span>
 		</h1>
 		<div class="tags">
 			<Badge label={STATE_LABEL[s.state]} tone={TONE[s.state]} />
 			{#if s.wordId !== null}
 				<a class="entry" href={localize(`/w/${s.wordId}`)}>
 					<Bichig text={word.bichig} twin={word.cyrillic[0]} size="lg" />
-					<span class="upright-number"><Figure of={sayNumbered(s.wordId)} /></span>
+					<span class="figure"><Figure of={sayNumbered(s.wordId)} /></span>
 				</a>
 			{:else}
 				<Bichig text={word.bichig} twin={word.cyrillic[0]} size="lg" />
@@ -322,7 +322,7 @@
 						aria-label="{spoken(pressed ? m.ed_voteTakeBack : b.label)}: {b.n}"
 					>
 						<Text of={b.label} centre />
-						<span class="upright-number"><Figure of={sayNumber(b.n)} /></span>
+						<span class="figure"><Figure of={sayNumber(b.n)} /></span>
 					</button>
 				{:else}
 					<span
@@ -330,7 +330,7 @@
 						aria-label="{spoken(b.v === 1 ? m.ed_votesFor : m.ed_votesAgainst)}: {b.n}"
 					>
 						<Text of={b.v === 1 ? m.ed_votesFor : m.ed_votesAgainst} centre />
-						<span class="upright-number"><Figure of={sayNumber(b.n)} /></span>
+						<span class="figure"><Figure of={sayNumber(b.n)} /></span>
 					</span>
 				{/if}
 			{/each}
@@ -413,7 +413,7 @@
 			{#each view.events as e (e.id)}
 				<li>
 					<a href={localize(`/log/${e.id}`)}>
-						<span class="upright-number">#{e.id}</span>
+						<span class="figure">#{e.id}</span>
 						<Text of={eventLabel(e.type)} />
 					</a>
 					<Person id={e.actor} people={data.people} />
