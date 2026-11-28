@@ -1,11 +1,14 @@
 import { expect, test, type Page } from '@playwright/test';
 
 // The entry page and its history, measured in all three languages at titem's
-// sizes: the word in bichig is the figure on its canvas, whole and in the
-// first screen, with its Cyrillic under it and its toolbar beside it, none
-// over another; the letter-by-letter detail stays folded; a rejected word
-// shows its wrong mark and the right word; the history's events stand clear
-// of each other. The shell's own checks are in `shell.e2e.ts`.
+// sizes: the search field above the canvas; the word in bichig the figure on
+// its canvas, whole and in the first screen, with its Cyrillic centred under
+// it and its narrow toolbar beside it, none over another; at desktop width
+// the trust and misspellings beside the canvas; the misspelling cards hold
+// their words; the letter-by-letter detail stays folded; a rejected word
+// stands beside the right one, the toolbar by the right one; the byline's
+// name and date stand apart; the history's events stand clear of each other.
+// The shell's own checks are in `shell.e2e.ts`.
 
 const SIZES = [
 	{ width: 390, height: 844 },
@@ -38,6 +41,11 @@ const inside = (a: Box, b: Box) =>
 const show = (b: Box) =>
 	`${b.what} [${[b.left, b.top, b.right, b.bottom].map(Math.round).join(', ')}]`;
 
+// The glyph's column is moved so its spine, not its middle, stands on the
+// centre (`--vui-spine`, 0.181em at the face's size): its box's middle sits
+// that far to the right of the spine.
+const spineShift = (script: Box) => -((script.right - script.left) / 1.5) * 0.181;
+
 async function settle(page: Page) {
 	await page.evaluate(() => document.fonts.ready);
 	await page.waitForTimeout(200);
@@ -68,7 +76,12 @@ async function measureEntry(page: Page) {
 			}
 			return false;
 		};
-		const rights = [...document.querySelectorAll('.rights .right')];
+		const rights = [...document.querySelectorAll('.word.right .script')];
+		const words = (e: Element) =>
+			[...e.querySelectorAll('.words')].some((w) => w.checkVisibility());
+		const toolbar = document.querySelector('[role="toolbar"]')!;
+		const spine = script?.closest('.script')?.querySelector('.mongol');
+		const by = document.querySelector('.trust .byline');
 		return {
 			window: { width: innerWidth, height: innerHeight },
 			wider: document.documentElement.scrollWidth - innerWidth,
@@ -78,7 +91,34 @@ async function measureEntry(page: Page) {
 			// A column of script cut by its own box loses the end of the word.
 			clipped: script ? script.scrollHeight - script.clientHeight : 0,
 			caption: box('caption', document.querySelector('#headword'))!,
-			tools: box('toolbar', document.querySelector('[role="toolbar"]'))!,
+			tools: box('toolbar', toolbar)!,
+			toolWords: words(toolbar),
+			field: box('search field', document.querySelector('main form[role="search"]')),
+			side: box('trust', document.querySelector('.side')),
+			lead: box('go to the right spelling', document.querySelector('.lead-on a')),
+			// Where the glyph's column and the caption have their middles.
+			middles: spine
+				? {
+						glyph: (() => {
+							const r = spine.getBoundingClientRect();
+							return (r.left + r.right) / 2;
+						})(),
+						caption: (() => {
+							const r = document.querySelector('#headword')!.getBoundingClientRect();
+							return (r.left + r.right) / 2;
+						})()
+					}
+				: null,
+			cards: [...document.querySelectorAll('.cards .card')].map((card, i) => ({
+				card: box(`card ${i}`, card)!,
+				word: box(`card ${i} word`, card.querySelector('.spelling'))!
+			})),
+			byline: by
+				? {
+						who: box('name', by.querySelector('.who')),
+						when: box('date', by.querySelector('.when'))
+					}
+				: null,
 			also: box('other spellings', document.querySelector('.word .also')),
 			tag: box('wrong mark', document.querySelector('.tag.bad')),
 			rights: rights.map((r, i) => box(`right ${i}`, r)!),
@@ -134,18 +174,63 @@ for (const language of LANGUAGES) {
 						}
 					}
 
+					// The field for the next word above the canvas, in the first screen.
+					expect(m.field, 'the search field').not.toBeNull();
+					if (size.height >= 544) {
+						expect(m.field!.bottom, 'the field above the canvas').toBeLessThanOrEqual(
+							m.panel.top + SLACK
+						);
+					}
+					expect(inside(m.field!, seen), `${show(m.field!)} out of the first screen`).toBe(true);
+
+					// A narrow toolbar, its words short; icons alone where room is short.
+					if (!language.vertical) {
+						const short = size.width < 640 || size.height < 544;
+						expect(m.toolWords, 'words on the toolbar').toBe(!short);
+						if (!short)
+							expect(m.tools.right - m.tools.left, 'a narrow toolbar').toBeLessThanOrEqual(112);
+						// The Cyrillic stands centred under the glyph's spine.
+						if (m.middles)
+							expect(
+								Math.abs(m.middles.glyph + spineShift(m.script) - m.middles.caption),
+								'the caption under the word'
+							).toBeLessThanOrEqual(24);
+						// At desktop width the trust stands beside the canvas.
+						if (size.width >= 1024)
+							expect(m.side!.left, 'the trust beside the canvas').toBeGreaterThanOrEqual(
+								m.panel.right
+							);
+					}
+
+					// Each misspelling's word inside its card.
+					for (const c of m.cards)
+						expect(inside(c.word, c.card), `${show(c.word)} outside ${show(c.card)}`).toBe(true);
+
+					// The name and the date of the byline never touch.
+					if (m.byline?.who && m.byline.when)
+						expect(meet(m.byline.who, m.byline.when), 'the name on the date').toBe(false);
+
 					// The letters and their codes wait, folded, for those who look.
 					expect(m.letters, 'the letters are folded away').toBe(false);
 					expect(m.code, 'a code point in sight').toBe(false);
 
 					if (id === 4786) {
 						expect(m.tag, 'the wrong mark').not.toBeNull();
-						expect(m.rights.length, 'the right word').toBeGreaterThan(0);
-						for (const r of m.rights) {
-							expect(inside(r, m.panel), `${show(r)} outside ${show(m.panel)}`).toBe(true);
-							expect(meet(r, m.script), `${show(r)} over ${show(m.script)}`).toBe(false);
-							expect(meet(r, m.tools), `${show(r)} over ${show(m.tools)}`).toBe(false);
-						}
+						expect(m.rights.length, 'the right word').toBe(1);
+						const [r] = m.rights;
+						expect(inside(r, m.panel), `${show(r)} outside ${show(m.panel)}`).toBe(true);
+						expect(meet(r, m.script), `${show(r)} over ${show(m.script)}`).toBe(false);
+						expect(meet(r, m.tools), `${show(r)} over ${show(m.tools)}`).toBe(false);
+						// The wrong and the right side by side, the same size, the
+						// toolbar beside the right one.
+						expect(r.left, 'the right word after the wrong one').toBeGreaterThan(m.script.right);
+						expect(
+							Math.abs(r.bottom - r.top - (m.script.bottom - m.script.top)),
+							'the same size'
+						).toBeLessThanOrEqual(Math.max(8, (m.script.bottom - m.script.top) * 0.25));
+						expect(m.tools.left, 'the toolbar by the right word').toBeGreaterThan(r.left);
+						expect(m.lead, 'the way to the right spelling').not.toBeNull();
+						expect(inside(m.lead!, m.panel), `${show(m.lead!)} outside the canvas`).toBe(true);
 					}
 				});
 			}

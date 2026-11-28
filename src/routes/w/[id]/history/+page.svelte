@@ -10,18 +10,17 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
+	import Byline from '#lib/ui/Byline.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import { EVENT_ICON, EVENT_LABEL } from '#lib/ui/events.ts';
 	import FieldChanges from '#lib/ui/FieldChanges.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { sayNumbered, termLabel } from '#lib/ui/format.ts';
 	import Icon from '#lib/ui/Icon.svelte';
-	import PersonName from '#lib/ui/PersonName.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import ToolHead from '#lib/ui/ToolHead.svelte';
-	import When from '#lib/ui/When.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -50,12 +49,14 @@
 	path="/w/{word.id}/history"
 />
 
-{#snippet snapshot(changes: FieldChange[])}
+{#snippet snapshot(changes: FieldChange[], actor: number)}
 	{@const bichig = pick(changes, 'bichig')}
 	{@const cyrillic = pick(changes, 'cyrillic')}
 	{@const status = pick(changes, 'status')}
 	{@const wrong = pick(changes, 'misspellings')}
 	{@const review = pick(changes, 'review')}
+	<!-- The word as it was: its spelling and standing on the first line, how
+	     it is mistyped and who checked it on the second. -->
 	<div class="snapshot">
 		{#if bichig}
 			<span class="spelling">
@@ -68,24 +69,33 @@
 				<StatusBadge status={status.to as Status} />
 			{/if}
 		</span>
-		{#if wrong && wrong.added.length > 0}
-			<span class="wrongs">
-				<span class="label"><Text of={m.history_fieldMisspellings} /></span>
-				{#each wrong.added as w (w.bichig)}
-					<span class="wrong">
-						<span class="mark" aria-hidden="true"><Icon name="close" size={12} /></span>
-						<span class="spelling small">
-							<Bichig text={w.bichig} twin={w.roman} twinLang="mn-Latn" size="1em" />
-						</span>
+		{#if (wrong && wrong.added.length > 0) || review?.to}
+			<span class="second">
+				{#if wrong && wrong.added.length > 0}
+					<span class="wrongs">
+						<span class="label"><Text of={m.history_fieldMisspellings} /></span>
+						{#each wrong.added as w (w.bichig)}
+							<span class="wrong">
+								<span class="mark" aria-hidden="true"><Icon name="close" size={12} /></span>
+								<span class="spelling small">
+									<Bichig text={w.bichig} twin={w.roman} twinLang="mn-Latn" size="1em" />
+								</span>
+							</span>
+						{/each}
 					</span>
-				{/each}
-			</span>
-		{/if}
-		{#if review?.to}
-			<span class="checked">
-				<span class="label"><Text of={m.history_reviewed} /></span>
-				<PersonName person={who(review.to.by)} link />
-				<When at={review.to.date} />
+				{/if}
+				{#if review?.to}
+					<!-- Checked by the one who brought it in: their name is said once, above. -->
+					<span class="checked">
+						{#if review.to.by === actor}
+							<span class="label"><Text of={m.history_checked} /></span>
+							<Byline at={review.to.date} />
+						{:else}
+							<span class="label"><Text of={m.history_reviewed} /></span>
+							<Byline person={who(review.to.by)} at={review.to.date} />
+						{/if}
+					</span>
+				{/if}
 			</span>
 		{/if}
 	</div>
@@ -117,8 +127,7 @@
 					<div class="body">
 						<h2 class="what"><Text of={EVENT_LABEL[event.type]} /></h2>
 						<p class="meta">
-							<PersonName person={who(event.actor)} link />
-							<When at={event.at} time />
+							<Byline person={who(event.actor)} at={event.at} time />
 						</p>
 
 						{#if event.reason}
@@ -131,7 +140,7 @@
 
 						{#if event.changes && event.changes.length > 0}
 							{#if firstState(event)}
-								{@render snapshot(event.changes)}
+								{@render snapshot(event.changes, event.actor)}
 							{:else}
 								<FieldChanges changes={event.changes} people={data.people} />
 							{/if}
@@ -162,8 +171,9 @@
 									<Figure of={sayNumbered(event.suggestionId)} />
 								</a>
 							{/if}
-							<a class="quiet" href={localize(`/log/${event.id}`)}>
+							<a href={localize(`/log/${event.id}`)}>
 								<Text of={m.history_inLog} />
+								<Icon name="arrow-right" size={16} />
 							</a>
 						</p>
 					</div>
@@ -307,6 +317,7 @@
 	}
 
 	.facts,
+	.second,
 	.wrongs,
 	.checked,
 	.related,
@@ -370,6 +381,7 @@
 
 	.links a {
 		display: inline-flex;
+		align-items: center;
 		gap: 0.375rem;
 		color: var(--color-acc);
 		text-decoration: none;
@@ -379,10 +391,6 @@
 		text-decoration: underline;
 	}
 
-	.links .quiet {
-		color: var(--color-dim);
-	}
-
 	/* ---------- across ---------- */
 
 	/* The heading, then the events down a line, each hanging from its dot. */
@@ -390,7 +398,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: 2rem;
-		max-width: 52rem;
+	}
+
+	.h .reason {
+		max-width: 46rem;
 	}
 
 	.h .timeline {
@@ -418,9 +429,33 @@
 		padding-top: 0.25rem;
 	}
 
+	/* One card at every width: the spelling to the left, the line of its
+	   Cyrillic and standing, and under it the line of its misspellings and
+	   who checked it. */
 	.h .snapshot {
+		display: grid;
+		grid-template-areas: 'spelling facts' 'spelling second';
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		gap: 0.5rem 1.25rem;
+		width: 100%;
 		background: var(--color-sheet);
 		box-shadow: inset 0 0 0 1px var(--color-hairline);
+	}
+
+	.h .snapshot > .spelling {
+		grid-area: spelling;
+	}
+
+	.h .snapshot .facts {
+		grid-area: facts;
+		flex-direction: row;
+		align-items: center;
+	}
+
+	.h .snapshot .second {
+		grid-area: second;
+		gap: 0.375rem 1.25rem;
 	}
 
 	/* ---------- in columns ---------- */
@@ -474,6 +509,7 @@
 	.v .body,
 	.v .meta,
 	.v .snapshot,
+	.v .second,
 	.v .facts,
 	.v .wrongs,
 	.v .checked,
