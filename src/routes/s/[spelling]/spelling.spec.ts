@@ -88,10 +88,10 @@ describe('/s/[spelling]', () => {
 
 	it('lists the entries of a spelling in every language', async () => {
 		const { data } = await call('сая');
-		for (const [locale, prefix, title] of [
-			['mn-Mong', '', 'Аль үг вэ?'],
-			['mn-MN', '/mn', 'Аль үг вэ?'],
-			['en', '/en', 'Which one?']
+		for (const [locale, prefix, count] of [
+			['mn-Mong', '', 'Ингэж бичдэг 3 үг байна.'],
+			['mn-MN', '/mn', 'Ингэж бичдэг 3 үг байна.'],
+			['en', '/en', '3 words are spelled this way.']
 		] as const) {
 			const { head, body } = renderIn(
 				locale,
@@ -99,14 +99,23 @@ describe('/s/[spelling]', () => {
 				{ data: { ...data, user: null }, params: { spelling: 'сая' }, form: null } as never,
 				{ path: '/s/сая', routeId: '/s/[spelling]' }
 			);
-			expect(body, locale).toContain(title);
+			// The spelling is the title, and how many words it names is said under it.
+			expect(body, locale).toMatch(/<h1[^>]*>[^]*сая[^]*<\/h1>/);
+			expect(body, locale).toContain(count);
+			expect(body, locale).not.toMatch(/Аль үг вэ|Which one/);
 			for (const id of [31913, 31916, 31911])
 				expect(body, locale).toContain(`href="${prefix}/w/${id}"`);
 			expect(head, locale).toContain('<meta name="robots" content="noindex"');
 			expect(head, locale).toContain('<title>сая · ');
 			expect(strayInvisibles(body), locale).toEqual([]);
 			if (locale === 'mn-Mong') {
-				expect(body).toContain('<span class="vh" lang="mn-Cyrl">Аль үг вэ?</span>');
+				// On the bichig site the title is the script, read out as what was typed.
+				expect(body).toMatch(
+					/<h1[^>]*><span class="forms[^]*<span class="vh" lang="mn-Cyrl">сая<\/span><\/h1>/
+				);
+				// The ways its words are written, not the one rejected.
+				const forms = body.match(/<span class="forms[^]*?<\/span><\/span>/)?.[0] ?? '';
+				expect(forms.match(/class="mongol bichig/g)?.length).toBe(2);
 			}
 		}
 	});

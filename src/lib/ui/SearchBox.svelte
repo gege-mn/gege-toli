@@ -29,6 +29,7 @@
 	import { debounce, Latest, onKey, withOptions, type ListState } from './combobox.ts';
 	import Dialog from './Dialog.svelte';
 	import Icon from './Icon.svelte';
+	import { letterLength } from './length.ts';
 	import { lintLocale, scriptInputLabels } from './script-labels.ts';
 	import { say, spoken } from './words.ts';
 
@@ -38,11 +39,20 @@
 		size?: 'md' | 'lg';
 		/** What the field shows while empty. */
 		placeholder?: string;
+		/** What it shows instead where the field is too narrow for all of that. */
+		short?: string;
 		autofocus?: boolean;
 		class?: string;
 	};
 
-	let { q = '', size = 'md', placeholder, autofocus = false, class: className }: Props = $props();
+	let {
+		q = '',
+		size = 'md',
+		placeholder,
+		short,
+		autofocus = false,
+		class: className
+	}: Props = $props();
 
 	const id = $props.id();
 	const listId = `${id}-list`;
@@ -137,6 +147,10 @@
 		form?.requestSubmit();
 	}
 
+	// Measured once the script runs; the page as served carries the whole hint.
+	let width = $state(0);
+	const hint = $derived(enhanced && short && width > 0 && width < 320 ? short : placeholder);
+
 	const active = $derived(list.open && list.active >= 0 ? optionId(list.active) : undefined);
 </script>
 
@@ -148,6 +162,7 @@
 	method="get"
 	data-sveltekit-keepfocus
 	onsubmit={clear}
+	bind:clientWidth={width}
 >
 	<label class="vh" for={id}>{spoken(m.search_label)}</label>
 	<div class="bar">
@@ -160,7 +175,7 @@
 			name="q"
 			type="search"
 			{value}
-			{placeholder}
+			placeholder={hint}
 			{autofocus}
 			autocomplete="off"
 			autocapitalize="off"
@@ -242,7 +257,9 @@
 					}}
 					onclick={() => choose(item)}
 				>
-					<span class="glyph" aria-hidden="true"><Bichig text={item.bichig} size="md" /></span>
+					<span class="glyph" aria-hidden="true" style:--length={letterLength(item.bichig)}>
+						<Bichig text={item.bichig} size="var(--glyph)" />
+					</span>
 					<span class="what">
 						<span class="cyrillic" lang="mn-Cyrl">{item.cyrillic}</span>
 						<span class="roman" lang="mn-Latn">{item.roman}</span>
@@ -396,12 +413,14 @@
 		display: none;
 	}
 
+	/* Rows of one height, as the results are, whatever the word's length: the
+	   script is sized to stand inside its row. */
 	.option {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
-		min-height: 2.75rem;
-		padding: 0.375rem 0.75rem;
+		height: 3.25rem;
+		padding: 0.25rem 0.75rem;
 		border-radius: var(--radius-sm);
 		cursor: pointer;
 	}
@@ -412,21 +431,37 @@
 	}
 
 	.glyph {
+		--glyph: clamp(0.75rem, calc(2.75rem / var(--length)), 1.375rem);
 		display: flex;
 		flex: none;
 		justify-content: center;
-		min-width: 1.75rem;
-		max-height: 6rem;
-		color: var(--color-acc);
+		width: 1.75rem;
+		max-height: 2.75rem;
+		color: var(--color-ink);
+	}
+
+	.glyph :global(.bichig) {
+		line-height: 1.15;
 	}
 
 	.what {
 		display: flex;
 		flex: 1;
-		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0.125rem 0.625rem;
+		gap: 0.625rem;
 		min-width: 0;
+	}
+
+	.what .cyrillic,
+	.what .roman {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	/* A long romanization gives way before the word does. */
+	.what .roman {
+		flex: 0 1000 auto;
 	}
 
 	.cyrillic {
@@ -437,10 +472,6 @@
 	.matched {
 		color: var(--color-dim);
 		font-size: 0.875rem;
-	}
-
-	.roman {
-		font-style: italic;
 	}
 
 	.matched {

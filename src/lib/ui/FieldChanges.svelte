@@ -263,10 +263,6 @@
 		font-weight: 600;
 	}
 
-	.latin {
-		font-style: italic;
-	}
-
 	.review {
 		display: inline-flex;
 		flex-wrap: wrap;

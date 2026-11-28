@@ -314,6 +314,11 @@
 		.end {
 			min-height: 26rem;
 		}
+
+		/* The tool bar stands in the rail under the mark, in the name's place. */
+		.brand .mongol {
+			display: none;
+		}
 	}
 
 	@media (width < 40rem) {

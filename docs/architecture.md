@@ -1151,8 +1151,10 @@ the history.
   places from `src/lib/shell/nav.ts` (search, changes, contributors, download,
   about) in a dark bar that floats over the page, icons named for screen
   readers on the bichig site, icon and label across, full width on a phone.
-  The bichig shell's rail down the left edge holds only the mark and the
-  site's name; the page is on a canvas that scrolls sideways (`canvas.ts`
+  It steps aside while a search is typed. The bichig shell's rail down the
+  left edge holds only the mark and the site's name; in a window under 34rem
+  tall the tool bar stands up in the rail under the mark instead, in the
+  name's place, so the foot of every column stays clear. The page is on a canvas that scrolls sideways (`canvas.ts`
   mapping the wheel and keys onto it), its footer at the canvas's far right
   end. Across, the page is held to `--page` (76rem). Both footers carry
   titem's lines: what the site is, that anyone may use it with credit, the

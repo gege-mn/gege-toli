@@ -30,3 +30,20 @@ export async function measureLength(spelling: string): Promise<number> {
 		return estimateLength(spelling);
 	}
 }
+
+/**
+ * How tall a word stands in a list, in em, from its letters (U+1820–U+18AA,
+ * not the invisible selectors after them): about half an em a letter in Noto
+ * Sans Mongolian, measured, and a little for its ends. Enough to size a row's
+ * script before the face has loaded, without measuring each word.
+ */
+export const letterLength = (spelling: string) =>
+	Math.max(
+		1,
+		[...spelling].filter((c) => {
+			const n = c.codePointAt(0) ?? 0;
+			return n >= 0x1820 && n <= 0x18aa;
+		}).length
+	) *
+		0.48 +
+	0.3;

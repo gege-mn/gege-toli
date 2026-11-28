@@ -87,8 +87,9 @@
 		color: var(--color-dim);
 	}
 
+	/* As many tracks as there are cards: three never leave a fourth one empty. */
 	.h {
-		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 	}
 
 	.h .card {
