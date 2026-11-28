@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { DEFAULT_LABELS } from '#lib/bichig/labels.ts';
-import { renderIn, strayInvisibles } from '#lib/testing/render.ts';
+import { renderIn, snippet, strayInvisibles } from '#lib/testing/render.ts';
 import EntryItem from './EntryItem.svelte';
+import EntryList from './EntryList.svelte';
 import Examples from './Examples.svelte';
 import { lintLocale, scriptInputLabels } from './script-labels.ts';
 import SearchBox from './SearchBox.svelte';
@@ -56,7 +57,11 @@ describe('EntryItem', () => {
 			expect(body, locale).toContain(`href="${prefix}/w/26027"`);
 			expect(body, locale).toContain('lang="mn-Mong"');
 			expect(body, locale).toMatch(/<span class="cyrillic[^"]*" lang="mn-Cyrl">сая<\/span>/);
-			expect(body, locale).toMatch(/<span class="roman[^"]*" lang="mn-Latn">say1i<\/span>/);
+			// On the bichig site the romanization is read out, not shown.
+			const roman = locale === 'mn-Mong' ? 'vh' : 'roman[^"]*';
+			expect(body, locale).toMatch(
+				new RegExp(`<span class="${roman}" lang="mn-Latn">say1i</span>`)
+			);
 			expect(body, locale).toContain(status);
 			expect(body, locale).toMatch(/<span class="script[^"]*" aria-hidden="true">/);
 			expect(strayInvisibles(body), locale).toEqual([]);
@@ -73,6 +78,25 @@ describe('EntryItem', () => {
 		expect(body).toContain('Replaced by');
 		const v = renderIn('mn-Mong', EntryItem, { entry }).body;
 		expect(v).toContain('<span class="vh" lang="mn-Cyrl">Оронд нь орсон үг</span>');
+	});
+});
+
+describe('EntryList', () => {
+	it('names its list, puts its line on top, and lays out across or in columns', () => {
+		const props = {
+			label: 'Matches',
+			head: snippet('<span>3 found</span>'),
+			children: snippet('<li>сая</li>')
+		};
+		const en = renderIn('en', EntryList, props).body;
+		expect(en).toMatch(/class="entry-list h plain/);
+		expect(en).toContain('<ul aria-label="Matches"');
+		expect(en.indexOf('3 found')).toBeLessThan(en.indexOf('<li>сая</li>'));
+		const v = renderIn('mn-Mong', EntryList, { ...props, tone: 'accent' as const }).body;
+		expect(v).toMatch(/class="entry-list v accent/);
+		expect(renderIn('en', EntryList, { ...props, head: undefined }).body).not.toContain(
+			'class="head'
+		);
 	});
 });
 

@@ -56,6 +56,7 @@
 	let list = $state<ListState>({ open: false, active: -1, count: 0 });
 	let announcement = $state('');
 	let form = $state<HTMLFormElement>();
+	let input = $state<HTMLInputElement>();
 
 	let scriptOpen = $state(false);
 	let script = $state('');
@@ -154,6 +155,7 @@
 		<!-- An empty search page is there to be typed into: only it asks for autofocus. -->
 		<!-- svelte-ignore a11y_autofocus -->
 		<input
+			bind:this={input}
 			{id}
 			name="q"
 			type="search"
@@ -178,6 +180,21 @@
 				list = { ...list, open: false, active: -1 };
 			}}
 		/>
+		{#if enhanced && value !== ''}
+			<Button
+				label={m.search_clear}
+				icon="close"
+				iconOnly
+				variant="quiet"
+				size="sm"
+				class="clear"
+				onclick={() => {
+					value = '';
+					clear();
+					input?.focus();
+				}}
+			/>
+		{/if}
 		{#if enhanced}
 			<Button
 				label={m.search_bichigKeyboard}
@@ -269,6 +286,7 @@
 		position: relative;
 		width: 100%;
 		max-width: 40rem;
+		container-type: inline-size;
 	}
 
 	.bar {
@@ -314,9 +332,9 @@
 		opacity: 1;
 	}
 
-	/* The browser's own clear button; Escape does the same. */
+	/* The browser's own clear button, blue in some, gives way to the field's own. */
 	input::-webkit-search-cancel-button {
-		cursor: pointer;
+		display: none;
 	}
 
 	.lg .bar {
@@ -327,6 +345,34 @@
 	.lg input {
 		min-height: 3.25rem;
 		font-size: 1.3125rem;
+	}
+
+	/* A narrow field gives its hint the lens's room, so the hint is read whole. */
+	@container (width < 26rem) {
+		.lg .bar {
+			padding-left: 1rem;
+		}
+
+		.lg .lens {
+			display: none;
+		}
+
+		.lg input {
+			font-size: 1.125rem;
+		}
+	}
+
+	/* Narrower still (a phone's bichig page, beside its columns): only the
+	   field, the clearing cross and the button. */
+	@container (width < 17rem) {
+		.lens,
+		.bar :global(.keys) {
+			display: none;
+		}
+
+		.bar {
+			padding-left: 0.75rem;
+		}
 	}
 
 	.options {
@@ -406,9 +452,10 @@
 	}
 
 	/* On the bichig site the field lies flat on the canvas, as wide as a
-	   phone allows; the list under it stays inside the window's height. */
+	   phone allows (a page with columns before it says how wide in
+	   `--field`); the list under it stays inside the window's height. */
 	.v {
-		width: min(30rem, calc(100vw - var(--rail) - 2 * var(--space)));
+		width: var(--field, min(30rem, calc(100vw - var(--rail) - 2 * var(--space))));
 	}
 
 	.v .options {

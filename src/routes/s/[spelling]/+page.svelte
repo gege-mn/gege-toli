@@ -1,19 +1,23 @@
 <script lang="ts">
 	// A spelling that names several entries: words that are written alike, each
-	// its own entry. The visitor picks the one they meant.
+	// its own entry. The question, the spelling as it was asked, how many words
+	// it names, and the words on a panel, as the search lists them.
 	import { m } from '#lib/paraglide/messages.js';
 	import { classify } from '#lib/search/fold.ts';
+	import { formatCount } from '#lib/shell/numbers.ts';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import EntryItem from '#lib/ui/EntryItem.svelte';
+	import EntryList from '#lib/ui/EntryList.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
+	import { say } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
 	const vertical = isVertical();
-	const bichig = $derived(classify(data.spelling) === 'bichig');
+	const script = $derived(classify(data.spelling));
 </script>
 
 <Seo
@@ -26,21 +30,23 @@
 	<header class="head">
 		<h1><Text of={m.spelling_which} /></h1>
 		<p class="spelling">
-			{#if bichig}
+			{#if script === 'bichig'}
 				<Bichig text={data.spelling} size="xl" />
 			{:else}
-				<span lang={classify(data.spelling) === 'cyrillic' ? 'mn-Cyrl' : 'mn-Latn'}>
+				<span class="typed" lang={script === 'cyrillic' ? 'mn-Cyrl' : 'mn-Latn'}>
 					{data.spelling}
 				</span>
 			{/if}
 		</p>
-		<p class="hint"><Text of={m.spelling_whichHint} /></p>
+		<p class="hint">
+			<Text of={say(m.spelling_whichHint, { count: formatCount(data.hits.length) })} />
+		</p>
 	</header>
-	<ul class="entries">
+	<EntryList label={m.spelling_which}>
 		{#each data.hits as hit (hit.id)}
-			<li><EntryItem entry={hit} size="lg" /></li>
+			<EntryItem entry={hit} />
 		{/each}
-	</ul>
+	</EntryList>
 </div>
 
 <style>
@@ -49,14 +55,12 @@
 		margin: 0;
 	}
 
-	ul {
-		margin: 0;
-		padding: 0;
-		list-style: none;
+	.spelling {
+		color: var(--color-ink);
 	}
 
-	.spelling {
-		color: var(--color-acc);
+	.typed {
+		font-weight: 600;
 	}
 
 	.hint {
@@ -66,38 +70,35 @@
 	.h {
 		display: flex;
 		flex-direction: column;
-		gap: 1.75rem;
-		max-width: 52rem;
+		gap: 1.5rem;
 	}
 
 	.h .head {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+		gap: 0.625rem;
 	}
 
 	.h h1 {
-		font-size: var(--text-2xl);
-		font-weight: 400;
+		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+		font-weight: 600;
 		letter-spacing: -0.02em;
+		line-height: 1.1;
 	}
 
 	.h .spelling {
-		font-size: var(--text-xl);
-		font-weight: 600;
+		font-size: var(--text-2xl);
 	}
 
-	.h .entries {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-		gap: 0.75rem;
+	.h .hint {
+		font-size: 1.0625rem;
 	}
 
-	/* In columns: the question, the spelling, then the entries side by side. */
+	/* In columns: the question, the spelling, how many, then the words. */
 	.v {
 		display: flex;
 		align-items: stretch;
-		gap: clamp(2rem, 5vw, 3.5rem);
+		gap: clamp(1.25rem, 3vw, 2rem);
 		height: 100%;
 	}
 
@@ -105,17 +106,18 @@
 		display: flex;
 		flex: none;
 		align-items: flex-start;
-		gap: 1.25rem;
+		gap: 1rem;
 		max-height: 100%;
+		padding-top: 0.25rem;
 	}
 
 	.v h1 {
-		font-size: clamp(1.875rem, min(4vw, 6vh), 2.75rem);
+		font-size: clamp(1.875rem, min(3.4vw, 6vh), 2.75rem);
 		font-weight: 400;
 	}
 
 	.v .hint {
-		font-size: 1.125rem;
+		font-size: 1.0625rem;
 	}
 
 	.v h1 :global(.mongol),
@@ -124,22 +126,10 @@
 		max-height: var(--room);
 	}
 
-	.v .spelling span[lang] {
-		writing-mode: vertical-lr;
+	/* The spelling as typed is data: Cyrillic or Latin lies in its own column. */
+	.v .typed {
 		font-size: 1.5rem;
-	}
-
-	.v .entries {
-		display: flex;
-		flex-wrap: wrap;
-		align-content: flex-start;
-		gap: 0.75rem;
-		height: 100%;
+		white-space: nowrap;
 		writing-mode: vertical-lr;
-	}
-
-	.v .entries li {
-		width: 18rem;
-		writing-mode: horizontal-tb;
 	}
 </style>

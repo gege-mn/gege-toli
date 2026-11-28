@@ -16,6 +16,7 @@ import {
 } from '../search/keys.ts';
 import {
 	decodeScore,
+	MAX_COUNT,
 	MAX_LIMIT,
 	MAX_OFFSET,
 	page,
@@ -60,6 +61,8 @@ export interface Results {
 	hasMore: boolean;
 	/** The offset of the next page, or null when there is none that can be asked for. */
 	nextOffset: number | null;
+	/** How many entries match in all; `MAX_COUNT` or more means at least that many. */
+	total: number;
 }
 
 const RANK_INDEX = Object.fromEntries(RANKS.map((r, i) => [r, i])) as Record<Rank, number>;
@@ -126,14 +129,20 @@ function toHit(row: SearchRow, plan: QueryPlan): Hit {
 	return hit;
 }
 
-async function run(db: D1Database, q: string, options: SearchOptions) {
+async function run(db: D1Database, q: string, options: SearchOptions, count = false) {
 	const query = searchQuery(q, options);
 	if (query === null) return null;
-	const { results } = await db
-		.prepare(query.sql)
-		.bind(...query.params)
-		.all<SearchRow>();
-	return { query, ...page(results, query.limit) };
+	const rows = db.prepare(query.sql).bind(...query.params);
+	if (!count) {
+		const { results } = await rows.all<SearchRow>();
+		return { query, total: null, ...page(results, query.limit) };
+	}
+	const [found, counted] = await db.batch<SearchRow & { n: number }>([
+		rows,
+		db.prepare(query.countSql).bind(...query.params)
+	]);
+	const total = Math.min(counted.results[0]?.n ?? 0, MAX_COUNT);
+	return { query, total, ...page(found.results, query.limit) };
 }
 
 /**
@@ -145,9 +154,18 @@ export async function search(
 	q: string,
 	options: SearchOptions = {}
 ): Promise<Results> {
-	const found = await run(db, q, options);
+	const found = await run(db, q, options, true);
 	if (found === null) {
-		return { q, script: null, hits: [], offset: 0, limit: 0, hasMore: false, nextOffset: null };
+		return {
+			q,
+			script: null,
+			hits: [],
+			offset: 0,
+			limit: 0,
+			hasMore: false,
+			nextOffset: null,
+			total: 0
+		};
 	}
 	const { query, rows, more } = found;
 	const next = query.offset + query.limit;
@@ -158,7 +176,9 @@ export async function search(
 		offset: query.offset,
 		limit: query.limit,
 		hasMore: more,
-		nextOffset: more && next <= MAX_OFFSET ? next : null
+		nextOffset: more && next <= MAX_OFFSET ? next : null,
+		// Never fewer than the pages shown so far.
+		total: Math.max(found.total ?? 0, query.offset + rows.length + (more ? 1 : 0))
 	};
 }
 

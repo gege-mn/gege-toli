@@ -28,8 +28,9 @@ beforeEach(async () => {
 
 type Event = Parameters<typeof load>[0];
 type Data = {
-	counts: Record<'total' | 'ruled' | 'proposed' | 'unreviewed' | 'rejected', number>;
+	counts: Record<'words' | 'ruled' | 'proposed' | 'unreviewed', number>;
 	recent: { event: number; at: string; type: string; entry: EntrySummary }[];
+	ruled: { entry: EntrySummary; date: string }[];
 };
 
 async function call(signedIn = false) {
@@ -63,9 +64,21 @@ const render = (locale: Locale, data: Data) =>
 	});
 
 describe('the home page load', () => {
-	it('counts the entries by status', async () => {
+	it('counts the words, rejected entries left out, and how far they are reviewed', async () => {
 		const { data } = await call();
-		expect(data.counts).toEqual({ total: 7, ruled: 3, proposed: 2, unreviewed: 0, rejected: 2 });
+		expect(data.counts).toEqual({ words: 5, ruled: 3, proposed: 2, unreviewed: 0 });
+		expect(data.counts.words).toBe(
+			data.counts.ruled + data.counts.proposed + data.counts.unreviewed
+		);
+	});
+
+	it('lists the words ruled last, newest ruling first, with the day of each', async () => {
+		const { data } = await call();
+		expect(data.ruled.length).toBe(3);
+		expect(data.ruled.every((r) => r.entry.status === 'ruled')).toBe(true);
+		const days = data.ruled.map((r) => r.date);
+		expect(days.every((d) => /^\d{4}-\d\d-\d\d$/.test(d))).toBe(true);
+		expect([...days].sort().reverse()).toEqual(days);
 	});
 
 	it('lists the latest changes to entries, newest first, and no imports', async () => {
@@ -104,7 +117,7 @@ describe('the home page', () => {
 			['en', '/en']
 		] as const) {
 			const { body } = render(locale, data);
-			expect(body, locale).toContain(`<form class="search lg`);
+			expect(body, locale).toContain(`<form class="search`);
 			expect(body, locale).toContain(`action="${prefix}/search"`);
 			expect(body, locale).toContain('role="search"');
 			expect(body, locale).toContain('name="q"');
@@ -135,18 +148,29 @@ describe('the home page', () => {
 		expect(v.head).toContain('<link rel="canonical" href="https://toli.gege.mn/"');
 	});
 
-	it('shows the counts in each language’s digits', async () => {
+	it('shows the counts in Latin digits grouped by commas, in every language', async () => {
 		const { data } = await call();
-		const counted = { ...data, counts: { ...data.counts, total: 53643, unreviewed: 12021 } };
-		expect(render('en', counted).body).toContain('>53,643<');
+		const counted = { ...data, counts: { ...data.counts, words: 53599, unreviewed: 12021 } };
+		expect(render('en', counted).body).toContain('53,599 words');
 		expect(render('en', counted).body).toContain('>12,021<');
-		expect(render('mn-MN', counted).body).toContain(`>${formatNumber(53643)}<`);
-		expect(render('mn-Mong', counted).body).toContain(`>${formatNumber(53643)}<`);
+		expect(render('mn-MN', counted).body).toContain(`${formatNumber(53599)} үг`);
+		expect(render('mn-Mong', counted).body).toContain(formatNumber(53599));
 		expect(render('en', counted).body).toContain('Ruled');
+		expect(render('en', counted).body).not.toContain('Rejected');
 	});
 
-	it('lists the latest changes, with what was done and when, or says there are none', async () => {
-		expect(render('en', (await call()).data).body).toContain('No changes yet.');
+	it('shows the words ruled last, each with its day, never an empty list', async () => {
+		const { data } = await call();
+		const en = render('en', data).body;
+		expect(en).toContain('Recently ruled');
+		for (const r of data.ruled) expect(en).toContain(`href="/en/w/${r.entry.id}"`);
+		expect(en).toMatch(/<time[^>]*datetime="\d{4}-\d\d-\d\d"/);
+		expect(en).not.toContain('No changes yet');
+		expect(render('mn-MN', data).body).toContain('Сүүлд шийдсэн үг');
+	});
+
+	it('lists the latest changes once there are any, with what was done and when', async () => {
+		expect(render('en', (await call()).data).body).not.toContain('Recent changes');
 		await edit();
 		const { data } = await call();
 		const en = render('en', data).body;
@@ -159,9 +183,10 @@ describe('the home page', () => {
 	it('stands in columns on the bichig site, every interface word with its Cyrillic twin', async () => {
 		const { body } = render('mn-Mong', (await call()).data);
 		expect(body).toContain('class="home v');
-		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Толинд</span>');
-		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Сүүлийн өөрчлөлт</span>');
-		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Нийт үг</span>');
+		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Сүүлд шийдсэн үг</span>');
+		expect(body).toContain('<span class="vh" lang="mn-Cyrl">5 үг</span>');
+		// The bichig site is bichig: no Cyrillic sentence stands beside it.
+		expect(body).not.toContain('class="gloss');
 		expect(body).not.toContain('upright-number');
 		const words = [...body.matchAll(/<span class="mongol text[^"]*"([^>]*)>/g)];
 		expect(words.length).toBeGreaterThan(8);
@@ -171,7 +196,7 @@ describe('the home page', () => {
 	it('writes every number and day in Latin digits on the bichig site, and keeps its headings in order', async () => {
 		await edit();
 		const { data } = await call();
-		const counted = { ...data, counts: { ...data.counts, total: 53643 } };
+		const counted = { ...data, counts: { ...data.counts, unreviewed: 53643 } };
 		const { body } = render('mn-Mong', counted);
 		expect(body).toContain(`>${formatNumber(53643)}</span>`);
 		expect(body).toMatch(/<time[^>]*>\s*<span class="figure[^"]*">\d{4}\.\d\d\.\d\d<\/span>/);

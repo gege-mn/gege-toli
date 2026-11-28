@@ -1,10 +1,13 @@
 <script lang="ts">
-	// A spelling no entry has: search for it instead, or suggest it.
+	// A spelling no entry has: what was asked, that the dictionary has no such
+	// word, and a search for it or a way to suggest it, as the search page says
+	// when it finds nothing.
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
 	import { PLACEHOLDER } from '#lib/search/examples.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import SearchBox from '#lib/ui/SearchBox.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -21,15 +24,16 @@
 />
 
 <section class={['none', vertical ? 'v' : 'h']}>
-	<span class="status figure" aria-hidden="true">{page.status}</span>
-	<div class="words">
-		<h1><Text of={missing ? m.spelling_noneTitle : m.pageError} /></h1>
+	<span class="mark"><Icon name="search" size={22} /></span>
+	{#if missing && spelling}<p class="typed" lang="mn">«{spelling}»</p>{/if}
+	<h1><Text of={missing ? m.spelling_noneTitle : m.pageError} /></h1>
+	<div class="rest">
 		<p class="hint"><Text of={missing ? m.spelling_noneHint : m.errorHint} /></p>
-	</div>
-	<div class="next">
-		<SearchBox q={spelling} placeholder={PLACEHOLDER} />
+		<div class="field"><SearchBox q={spelling} placeholder={PLACEHOLDER} /></div>
 		{#if missing}
-			<Button label={m.search_noneNew} href={localize('/new')} icon="plus" variant="primary" />
+			<span class="new">
+				<Button label={m.search_noneNew} href={localize('/new')} icon="plus" variant="primary" />
+			</span>
 		{/if}
 	</div>
 </section>
@@ -40,12 +44,20 @@
 		margin: 0;
 	}
 
-	.status {
-		color: var(--color-acc);
-		font-size: clamp(3rem, 10vw, 6rem);
-		font-weight: 250;
-		letter-spacing: -0.04em;
-		line-height: 1;
+	.mark {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 1rem;
+		background: var(--color-wash);
+		color: var(--color-dim);
+	}
+
+	.typed {
+		font-weight: 600;
+		overflow-wrap: anywhere;
 	}
 
 	.hint {
@@ -56,29 +68,29 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 1.25rem;
-		max-width: 40rem;
-		padding-top: clamp(1rem, 6vh, 4rem);
+		gap: 0.75rem;
+		max-width: 42rem;
+		padding-top: clamp(0.5rem, 4vh, 2.5rem);
 	}
 
-	.h .words {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
+	.h .typed {
+		margin-top: 0.5rem;
+		font-size: var(--text-xl);
 	}
 
 	.h h1 {
-		font-size: var(--text-2xl);
-		font-weight: 400;
+		font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+		font-weight: 600;
 		letter-spacing: -0.02em;
-		line-height: var(--text-2xl--line-height);
+		line-height: 1.15;
 	}
 
 	.h .hint {
-		font-size: var(--text-lg);
+		font-size: 1.0625rem;
+		line-height: 1.5;
 	}
 
-	.next {
+	.rest {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -86,40 +98,111 @@
 		width: 100%;
 	}
 
-	/* In columns, from the left: the number, what happened, what to do. */
+	.field {
+		width: 100%;
+		padding-top: 0.25rem;
+	}
+
+	/* In columns, from the left: what was asked and what happened, then the
+	   field lying flat on top, as titem lays its search, and under it why and
+	   what to do. */
 	.v {
 		display: flex;
 		align-items: flex-start;
-		gap: clamp(1.25rem, 3vw, 2rem);
+		gap: 1.25rem;
+		/* As wide as the window, so the field can take what the columns leave. */
+		width: min(48rem, calc(100vw - var(--rail) - 2 * var(--space)));
 		height: 100%;
-		padding-top: clamp(0.5rem, 3vh, 2rem);
+		padding-top: 0.25rem;
 	}
 
-	.v .words {
-		display: flex;
-		gap: 1.25rem;
-		max-height: 100%;
+	.v .mark {
+		display: none;
+	}
+
+	.v .typed {
+		font-size: 1.5rem;
+		white-space: nowrap;
+		writing-mode: vertical-lr;
 	}
 
 	.v h1 {
-		font-size: clamp(1.875rem, min(4vw, 6vh), 2.75rem);
+		font-size: clamp(1.875rem, min(3.4vw, 6vh), 2.75rem);
 		font-weight: 400;
 	}
 
 	.v .hint {
-		font-size: 1.25rem;
+		font-size: 1.125rem;
 	}
 
-	.v h1 :global(.mongol),
-	.v .hint :global(.mongol) {
+	.v h1 :global(.mongol) {
 		--leading: 1.4;
 		max-height: var(--room);
 	}
 
-	.v .next {
-		flex-direction: row;
-		align-items: center;
-		align-self: center;
+	.v .rest {
+		--field: 100%;
+		display: grid;
+		flex: 1 1 auto;
+		grid-template-areas: 'field field' 'hint new';
+		grid-template-rows: auto minmax(0, 1fr);
+		grid-template-columns: auto 1fr;
+		gap: 1rem 1.25rem;
+		align-self: stretch;
 		width: auto;
+		min-width: 0;
+		max-width: 30rem;
+	}
+
+	.v .field {
+		grid-area: field;
+		padding-top: 0;
+	}
+
+	.v .hint {
+		grid-area: hint;
+		min-height: 0;
+	}
+
+	.v .hint :global(.mongol) {
+		--leading: 1.4;
+		max-height: 100%;
+	}
+
+	.v .new {
+		grid-area: new;
+	}
+
+	/* A phone on its side: the question and the field on the first screen. */
+	@media (height < 34rem) {
+		.h {
+			gap: 0.5rem;
+			padding-top: 0;
+		}
+
+		.h .mark {
+			display: none;
+		}
+
+		.h .typed {
+			margin-top: 0;
+		}
+
+		.h .rest {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.75rem;
+		}
+
+		.h .hint {
+			flex: 1 0 100%;
+		}
+
+		.h .field {
+			flex: 1 1 20rem;
+			width: auto;
+			padding-top: 0;
+		}
 	}
 </style>

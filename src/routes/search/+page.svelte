@@ -1,23 +1,29 @@
 <script lang="ts">
-	// Results for a query in any script, grouped by how each entry matched: a
-	// misspelling first, as "did you mean", then headwords, other spellings,
-	// bichig, romanization, similar spellings and words that hold the query,
-	// with entries of one spelling side by side, and rejected entries last.
-	// With no query it is the home page's prompt. Never indexed: every query
-	// would be a page.
+	// Results for a query in any script, as titem's name finder lists names: the
+	// heading and the field in one row, what was asked and how many were found,
+	// then the entries on a panel. A misspelling the query was comes first, as
+	// "did you mean"; then the entries by how they matched (labelled only when
+	// there is more than one way), rejected entries last; then the pages. A
+	// query that finds nothing says so in its own words and offers the words
+	// that start as it does. With no query it is the home page's prompt. Never
+	// indexed: every query would be a page.
 	import { m } from '#lib/paraglide/messages.js';
 	import { groupHits, type Group } from '#lib/search/results.ts';
 	import { PLACEHOLDER } from '#lib/search/examples.ts';
+	import { MAX_COUNT, MAX_OFFSET } from '#lib/search/sql.ts';
+	import { formatCount } from '#lib/shell/numbers.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
-	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import EntryItem from '#lib/ui/EntryItem.svelte';
+	import EntryList from '#lib/ui/EntryList.svelte';
 	import Examples from '#lib/ui/Examples.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import Pagination from '#lib/ui/Pagination.svelte';
 	import SearchBox from '#lib/ui/SearchBox.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import { spoken, type Message } from '#lib/ui/words.ts';
+	import { say, type Message } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -35,11 +41,31 @@
 
 	const results = $derived(data.results);
 	const grouped = $derived(results ? groupHits(results.hits) : null);
+	// Labels say how the entries matched, which is worth saying only when they differ.
+	const labelled = $derived(
+		grouped
+			? grouped.groups.length + (grouped.rejected.length > 0 ? 1 : 0) > 1 ||
+					grouped.didYouMean.length > 0
+			: false
+	);
+	const found = $derived(
+		results
+			? results.total >= MAX_COUNT
+				? `${formatCount(MAX_COUNT)}+`
+				: formatCount(results.total)
+			: ''
+	);
+	const page = $derived(results && results.limit > 0 ? results.offset / results.limit + 1 : 1);
+	const pages = $derived(
+		results && results.limit > 0
+			? Math.min(
+					Math.ceil(results.total / results.limit),
+					Math.floor(MAX_OFFSET / results.limit) + 1
+				)
+			: 1
+	);
 	const address = (q: string, offset: number) =>
 		localize(`/search?q=${encodeURIComponent(q)}${offset > 0 ? `&offset=${offset}` : ''}`);
-	const previous = $derived(
-		results && results.offset > 0 ? Math.max(0, results.offset - results.limit) : null
-	);
 </script>
 
 <Seo
@@ -49,98 +75,106 @@
 />
 
 <div class={['search-page', vertical ? 'v' : 'h']}>
-	<header class="head">
-		<h1><Text of={m.search_title} /></h1>
+	<h1><Text of={m.search_title} /></h1>
+	<div class="main">
 		<div class="field">
 			<SearchBox q={data.q} placeholder={PLACEHOLDER} autofocus={!data.q} />
 			{#if !results}
-				<p class="prompt"><Text of={m.search_prompt} /></p>
+				<p class="prompt"><Text of={m.search_scripts} /></p>
 				<Examples />
 			{/if}
 		</div>
-	</header>
 
-	{#if results && grouped}
-		{#if results.hits.length === 0}
-			<EmptyState title={m.search_noneTitle} text={m.search_noneHint} icon="search" class="none">
-				{#snippet action()}
-					<Button label={m.search_noneNew} href={localize('/new')} icon="plus" variant="primary" />
-				{/snippet}
-			</EmptyState>
-		{/if}
+		{#if results && grouped}
+			<div class="body">
+				{#if results.hits.length === 0}
+					<section class="none" aria-labelledby="none-title">
+						<span class="mark"><Icon name="search" size={22} /></span>
+						<h2 id="none-title"><Text of={say(m.search_none, { q: data.q })} /></h2>
+						<p class="hint"><Text of={m.search_noneHint} /></p>
+						<div class="action">
+							<Button
+								label={m.search_noneNew}
+								href={localize('/new')}
+								icon="plus"
+								variant="primary"
+							/>
+						</div>
+					</section>
 
-		{#if grouped.didYouMean.length > 0}
-			<section class="group mean" aria-labelledby="group-mean">
-				<h2 id="group-mean"><Text of={m.search_didYouMean} /></h2>
-				<ul class="entries">
-					{#each grouped.didYouMean as hit (hit.id)}
-						<li>
-							<EntryItem entry={hit} size="lg">
-								{#snippet note()}
-									{#if hit.match.misspelling}
-										<span class="typed">
-											<Text of={m.search_misspelling} class="what" />
-											<span class="wrong" aria-hidden="true">
-												<Bichig text={hit.match.misspelling.bichig} size="sm" />
-											</span>
-											<s lang="mn-Latn">{hit.match.misspelling.roman}</s>
-										</span>
-									{/if}
-								{/snippet}
-							</EntryItem>
-						</li>
-					{/each}
-				</ul>
-			</section>
-		{/if}
-
-		{#each grouped.groups as group (group.kind)}
-			<section class="group" aria-labelledby="group-{group.kind}">
-				<h2 id="group-{group.kind}"><Text of={TITLE[group.kind]} /></h2>
-				<ul class="entries">
-					{#each group.rows as row (row[0].id)}
-						<li class={['row', row.length > 1 && 'homographs']}>
-							{#each row as hit (hit.id)}
+					{#if data.near}
+						<EntryList label={m.search_near} class="list">
+							{#snippet head()}
+								<span class="label"><Text of={m.search_near} /></span>
+								<span class="quiet">
+									<Text of={say(m.search_nearHint, { q: data.near?.q ?? '' })} />
+								</span>
+							{/snippet}
+							{#each data.near.hits as hit (hit.id)}
 								<EntryItem entry={hit} />
 							{/each}
-						</li>
-					{/each}
-				</ul>
-			</section>
-		{/each}
-
-		{#if grouped.rejected.length > 0}
-			<section class="group rejected" aria-labelledby="group-rejected">
-				<h2 id="group-rejected"><Text of={m.search_groupRejected} /></h2>
-				<ul class="entries">
-					{#each grouped.rejected as hit (hit.id)}
-						<li class="row"><EntryItem entry={hit} size="sm" /></li>
-					{/each}
-				</ul>
-			</section>
-		{/if}
-
-		{#if previous !== null || results.nextOffset !== null}
-			<nav class="paging" aria-label={spoken(m.pages)}>
-				{#if previous !== null}
-					<Button
-						label={m.previous}
-						href={address(data.q, previous)}
-						icon={vertical ? 'chevron-up' : 'chevron-left'}
-						rel="prev"
-					/>
+						</EntryList>
+					{:else}
+						<Examples class="tries" />
+					{/if}
+				{:else}
+					<p class="found">
+						<span class="query" lang={vertical ? undefined : 'mn'}>«{data.q}»</span>
+						<span class="count"><Text of={say(m.search_found, { count: found })} /></span>
+					</p>
 				{/if}
-				{#if results.nextOffset !== null}
-					<Button
-						label={m.next}
-						href={address(data.q, results.nextOffset)}
-						icon={vertical ? 'chevron-down' : 'chevron-right'}
-						rel="next"
-					/>
+
+				{#if grouped.didYouMean.length > 0}
+					<EntryList label={m.search_didYouMean} tone="accent" class="list">
+						{#snippet head()}<span class="label"><Text of={m.search_didYouMean} /></span>{/snippet}
+						{#each grouped.didYouMean as hit (hit.id)}
+							{#snippet misspelt()}
+								{#if hit.match.misspelling}
+									<span class="typed">
+										<Text of={m.search_misspelling} />
+										<span class="wrong" aria-hidden="true">
+											<Bichig text={hit.match.misspelling.bichig} size="1rem" />
+										</span>
+										<s lang="mn-Latn">{hit.match.misspelling.roman}</s>
+									</span>
+								{/if}
+							{/snippet}
+							<!-- In columns the panel's question says it: the misspelling, typed just
+							     now, is not shown again. -->
+							<EntryItem entry={hit} note={vertical ? undefined : misspelt} />
+						{/each}
+					</EntryList>
 				{/if}
-			</nav>
+
+				{#each grouped.groups as group (group.kind)}
+					{#snippet title()}<span class="label"><Text of={TITLE[group.kind]} /></span>{/snippet}
+					<EntryList label={TITLE[group.kind]} head={labelled ? title : undefined} class="list">
+						{#each group.rows.flat() as hit (hit.id)}
+							<EntryItem entry={hit} />
+						{/each}
+					</EntryList>
+				{/each}
+
+				{#if grouped.rejected.length > 0}
+					<EntryList label={m.search_groupRejected} class="list">
+						{#snippet head()}<span class="label">
+								<Text of={m.search_groupRejected} />
+							</span>{/snippet}
+						{#each grouped.rejected as hit (hit.id)}
+							<EntryItem entry={hit} />
+						{/each}
+					</EntryList>
+				{/if}
+
+				<Pagination
+					{page}
+					{pages}
+					href={(n) => address(data.q, (n - 1) * results.limit)}
+					class="paging"
+				/>
+			</div>
 		{/if}
-	{/if}
+	</div>
 </div>
 
 <style>
@@ -150,13 +184,22 @@
 		margin: 0;
 	}
 
-	ul {
-		margin: 0;
-		padding: 0;
-		list-style: none;
+	.prompt,
+	.hint,
+	.quiet {
+		color: var(--color-dim);
 	}
 
-	.prompt {
+	.label {
+		color: var(--color-ink);
+		font-weight: 600;
+	}
+
+	.query {
+		font-weight: 600;
+	}
+
+	.count {
 		color: var(--color-dim);
 	}
 
@@ -167,33 +210,44 @@
 		gap: 0.5rem;
 	}
 
-	.wrong {
+	.wrong,
+	s {
 		display: inline-flex;
 		color: var(--color-danger);
 	}
 
-	s {
-		color: var(--color-danger);
+	.mark {
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		border-radius: 1rem;
+		background: var(--color-wash);
+		color: var(--color-dim);
 	}
 
-	/* Across: the field, then each group down the page. */
+	/* ---------- across ---------- */
+
+	/* As titem's name finder: the heading and the field in one row, then the
+	   lists under them, as wide as the page. */
 	.h {
-		display: flex;
-		flex-direction: column;
-		gap: clamp(1.75rem, 4vw, 2.5rem);
-		max-width: 52rem;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: start;
+		gap: 1.25rem 2rem;
 	}
 
-	.h .head {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
+	.h .main {
+		display: contents;
 	}
 
 	.h h1 {
-		font-size: var(--text-2xl);
-		font-weight: 400;
+		padding-top: 0.375rem;
+		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+		font-weight: 600;
 		letter-spacing: -0.02em;
+		line-height: 1.1;
+		white-space: nowrap;
 	}
 
 	.h .field {
@@ -202,134 +256,192 @@
 		gap: 0.875rem;
 	}
 
-	.h h2 {
-		margin-bottom: 0.75rem;
-		color: var(--color-dim);
-		font-size: var(--text-sm);
-		font-weight: 600;
-		letter-spacing: 0.02em;
+	.h .field :global(.search) {
+		max-width: none;
 	}
 
-	.h .entries {
-		display: grid;
-		gap: 0.625rem;
+	.h .prompt {
+		font-size: 0.9375rem;
 	}
 
-	/* Entries of one spelling stand side by side. */
-	.h .row {
-		display: grid;
-		gap: 0.625rem;
-	}
-
-	.h .homographs {
-		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-	}
-
-	.h .mean {
-		padding: 1rem;
-		border-radius: var(--radius-lg);
-		background: color-mix(in srgb, var(--color-acc) 7%, transparent);
-	}
-
-	.h .mean h2 {
-		color: var(--color-acc);
-		font-size: var(--text-base);
-	}
-
-	.h .paging {
+	.h .body {
+		grid-column: 1 / -1;
 		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
+		flex-direction: column;
+		gap: 1.25rem;
 	}
 
-	.h .paging :global([rel='next']) {
-		margin-left: auto;
+	.h .found {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 0.625rem;
+		font-size: 1.0625rem;
 	}
 
-	/* In columns, from the left: the field, then each group, its title a
-	   column and its entries rows that flow down and on into the next column. */
+	.h .none {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: start;
+		gap: 0.375rem 1rem;
+		max-width: 46rem;
+		padding: 0.5rem 0;
+	}
+
+	.h .none .mark {
+		grid-row: span 3;
+	}
+
+	.h .none h2 {
+		padding-top: 0.25rem;
+		font-size: var(--text-xl);
+		font-weight: 600;
+		overflow-wrap: anywhere;
+	}
+
+	.h .none .hint {
+		font-size: 1rem;
+		line-height: 1.5;
+	}
+
+	.h .none .action {
+		padding-top: 0.5rem;
+	}
+
+	.h :global(.paging) {
+		padding-top: 0.5rem;
+	}
+
+	@media (width < 48rem) {
+		.h {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1rem;
+		}
+
+		.h h1 {
+			padding-top: 0;
+		}
+	}
+
+	/* ---------- in columns ---------- */
+
+	/* From the left: the heading; then the field lying flat at the top, level
+	   with it, and under the field what was found, the lists and the pages,
+	   so that even a phone shows results on its first screen, as titem's name
+	   page shows its spelling under the field. */
 	.v {
+		--field: min(30rem, calc(100vw - var(--rail) - 2 * var(--space) - 5.25rem));
+		--above: 4.75rem;
 		display: flex;
 		align-items: stretch;
-		gap: clamp(2rem, 5vw, 3.5rem);
+		gap: clamp(1.25rem, 3vw, 2rem);
 		height: 100%;
-	}
-
-	.v .head,
-	.v .group,
-	.v .paging {
-		display: flex;
-		flex: none;
-		align-items: flex-start;
-		gap: 1.25rem;
-		max-height: 100%;
 	}
 
 	.v h1 {
-		font-size: clamp(1.875rem, min(4vw, 6vh), 2.75rem);
+		flex: none;
+		padding-top: 0.25rem;
+		font-size: clamp(1.875rem, min(3.4vw, 6vh), 2.75rem);
 		font-weight: 400;
 	}
 
-	.v h2 {
-		font-size: 1.375rem;
-		font-weight: 400;
-	}
-
-	.v h1 :global(.mongol),
-	.v h2 :global(.mongol),
-	.v .prompt :global(.mongol) {
-		--leading: 1.3;
+	.v h1 :global(.mongol) {
+		--leading: 1.2;
 		max-height: var(--room);
 	}
 
-	/* At the top of the page, level with the heading, as titem's fields are. */
-	.v .field {
+	.v .main {
 		display: flex;
+		flex: none;
 		flex-direction: column;
 		gap: 1rem;
+		height: 100%;
+	}
+
+	.v .field {
+		display: flex;
+		flex: none;
+		flex-direction: column;
+		gap: 1rem;
+		width: var(--field);
 	}
 
 	.v .prompt {
-		font-size: 1.125rem;
+		font-size: 1.0625rem;
 	}
 
-	.v .entries {
+	.v .prompt :global(.mongol) {
+		--leading: 1.4;
+	}
+
+	/* The canvas's height less the field's above it. */
+	.v .body {
+		--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--above));
 		display: flex;
-		flex-wrap: wrap;
-		align-content: flex-start;
-		gap: 0.75rem;
-		height: 100%;
+		flex: 1;
+		align-items: stretch;
+		gap: 1.25rem;
+		min-height: 0;
+	}
+
+	/* A short window lets the page run down to 26rem and scroll (the shell). */
+	@media (height < 34rem) {
+		.v .body {
+			--room: calc(26rem - var(--above));
+		}
+	}
+
+	.v .found,
+	.v .none {
+		display: flex;
+		flex: none;
+		align-items: flex-start;
+		gap: 0.375rem;
+		max-height: 100%;
+	}
+
+	.v .count :global(.mongol),
+	.v .none :global(.mongol),
+	.v :global(.list .head .mongol) {
+		--leading: 1.4;
+		max-height: var(--room);
+	}
+
+	/* What was asked lies in its own column, as data does; how many beside it. */
+	.v .found {
+		padding-top: 0.25rem;
+		font-size: 1.0625rem;
+	}
+
+	.v .query {
 		writing-mode: vertical-lr;
+		white-space: nowrap;
 	}
 
-	.v .row {
-		display: flex;
-		gap: 0.75rem;
-		writing-mode: horizontal-tb;
+	.v .none {
+		gap: 0.875rem;
+		padding-top: 0.25rem;
 	}
 
-	.v .row > :global(*) {
-		width: 17rem;
+	.v .none .mark {
+		display: none;
 	}
 
-	.v .mean {
-		padding: 1rem;
-		border-radius: var(--radius-lg);
-		background: color-mix(in srgb, var(--color-acc) 7%, transparent);
+	.v .none h2 {
+		font-size: 1.5rem;
+		font-weight: 400;
 	}
 
-	.v .mean .entries > li {
-		width: 19rem;
-		writing-mode: horizontal-tb;
+	.v .none .hint {
+		font-size: 1.0625rem;
 	}
 
-	.v .paging {
-		flex-direction: column;
-		justify-content: center;
-		align-self: center;
+	.v :global(.paging) {
+		flex: none;
+		align-self: flex-start;
 	}
 
-	.v :global(.none) {
-		align-self: center;
+	.v :global(.tries) {
+		flex: none;
 	}
 </style>

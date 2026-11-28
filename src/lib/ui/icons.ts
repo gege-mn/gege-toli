@@ -45,6 +45,7 @@ export const ICONS = {
 	'chevron-right': ['m9 6 6 6-6 6'],
 	'arrow-left': ['M20 12H4m6-6-6 6 6 6'],
 	'arrow-right': ['M4 12h16m-6-6 6 6-6 6'],
+	'arrow-down': ['M12 4v16m-6-6 6 6 6-6'],
 	close: ['M6 6l12 12M18 6 6 18'],
 	done: ['m5 12 4 4L19 6'],
 	plus: ['M12 5v14M5 12h14'],

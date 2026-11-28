@@ -11,8 +11,7 @@ import { counts } from './entries.ts';
 
 /** The words the dictionary holds: every entry but those rejected. The count every page shows. */
 export async function liveWords(db: D1Database): Promise<number> {
-	const c = await counts(db);
-	return c.total - c.rejected;
+	return (await counts(db)).words;
 }
 
 export interface LoadedText extends RenderedPage {

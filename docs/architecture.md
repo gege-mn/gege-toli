@@ -800,7 +800,19 @@ the rest.
   live misspellings first as "did you mean", then headword, other spelling,
   bichig, romanization, loose and substring, entries matched by one form side
   by side, every rejected entry last. Pages go by `offset`, from
-  `nextOffset`; there is no total. It is `noindex`.
+  `nextOffset`, numbered by `Pagination`. The same D1 batch counts the
+  entries matched (`countSql`, at most `MAX_COUNT`, 1,000, shown as
+  "1,000+"), and the page says the query back with that count. A query that
+  finds nothing gets `near`: the words that start with it once one to four
+  letters are cut off its end (never under two letters, rejected left out).
+  Hits are `EntryItem`s on an `EntryList` panel: rows across, two or three
+  side by side, and on the bichig site tiles running down columns, each word
+  sized to fill its tile and its Cyrillic a caption column. It is `noindex`.
+- `/` shows `counts.words` (`counts()` in `entries.ts`: every entry but the
+  rejected ones, the one count every page shows, the about page's too), how
+  far they are reviewed, the latest site changes when there are any, and the
+  words ruled last (`recentlyRuled`, by the ruling's day), so it is never
+  empty beside the imported dictionary.
 - `/s/[spelling]` answers one entry with a 307 to `/w/[id]` in the language
   asked, several with a "which one?" list, none with a 404 from its own
   `+error.svelte`, which offers the search and a new word.
