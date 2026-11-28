@@ -4,8 +4,11 @@ import { defineConfig } from '@playwright/test';
 // the one `playwright install` downloads.
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM || undefined;
 
-/** A port of its own, clear of `pnpm run dev` (5173) and `pnpm run preview` (4173). */
-const PORT = 4183;
+/**
+ * A port of its own, clear of `pnpm run dev` (5173) and `pnpm run preview` (4173);
+ * `E2E_PORT` moves it when two checkouts test at once.
+ */
+const PORT = Number(process.env.E2E_PORT) || 4183;
 
 export default defineConfig({
 	// The built site on the local Worker, reading the local database
@@ -14,7 +17,8 @@ export default defineConfig({
 		command: `pnpm run build && pnpm wrangler dev --port ${PORT} --var ORIGIN:http://localhost:${PORT}`,
 		port: PORT,
 		timeout: 300_000,
-		reuseExistingServer: !process.env.CI
+		// Never another checkout's server: it would serve another build.
+		reuseExistingServer: false
 	},
 	testDir: 'src',
 	testMatch: '**/*.e2e.{ts,js}',
