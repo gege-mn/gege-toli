@@ -1,82 +1,30 @@
 <script lang="ts">
-	// The head of an editorial page: its title and what it is for. On the bichig site the title's
-	// Cyrillic stands beside it too, small, since this is where a visitor decides what to do.
+	// The head of an editorial page: its title, what it is for, and what follows it (a button),
+	// at titem's sizes through ToolHead. The bichig site has no Cyrillic gloss here: every word
+	// on it is bichig.
 	import type { Snippet } from 'svelte';
-	import { isVertical } from '#lib/shell/locale.ts';
-	import Gloss from '#lib/ui/Gloss.svelte';
-	import Text from '#lib/ui/Text.svelte';
+	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import type { Message } from '#lib/ui/words.ts';
 
 	type Props = { title: Message; lead?: Message; after?: Snippet };
 
 	let { title, lead, after }: Props = $props();
-
-	const vertical = isVertical();
 </script>
 
-<header class={['head', vertical ? 'v' : 'h']}>
-	<h1><Text of={title} /></h1>
-	{#if vertical}
-		<Gloss of={title} />
-	{/if}
-	{#if lead}<p class="lead"><Text of={lead} /></p>{/if}
-	{@render after?.()}
-</header>
+<ToolHead heading={title} about={lead}>
+	{#if after}<div class="after">{@render after()}</div>{/if}
+</ToolHead>
 
 <style>
-	.head {
+	.after {
 		display: flex;
-		gap: 0.75rem;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		padding-top: 0.5rem;
 	}
 
-	h1,
-	p {
-		margin: 0;
-	}
-
-	.lead {
-		color: var(--color-dim);
-	}
-
-	.h {
+	:global([data-mode='vertical']) .after {
 		flex-direction: column;
-		max-width: 46rem;
-	}
-
-	.h h1 {
-		font-size: var(--text-2xl);
-		font-weight: 400;
-		letter-spacing: -0.02em;
-		line-height: var(--text-2xl--line-height);
-	}
-
-	.h .lead {
-		font-size: var(--text-lg);
-	}
-
-	.v {
-		flex-direction: row;
-		align-items: flex-start;
-		gap: 1rem;
-		max-height: 100%;
-	}
-
-	.v h1 {
-		font-size: clamp(1.75rem, min(3.5vw, 5vh), 2.5rem);
-		font-weight: 400;
-	}
-
-	.v h1 :global(.mongol) {
-		--leading: 1.25;
-		max-height: var(--room);
-	}
-
-	.v .lead {
-		font-size: 1.125rem;
-	}
-
-	.v .lead :global(.mongol) {
-		--leading: 1.6;
-		max-height: var(--room);
+		padding: 0 0 0 0.5rem;
 	}
 </style>

@@ -90,21 +90,23 @@
 	.upright {
 		flex-direction: column;
 		align-self: flex-start;
-		max-height: 100%;
+		max-height: var(--room, 100%);
 		overflow: hidden auto;
 	}
 
 	.upright a {
 		flex: none;
 		flex-direction: column;
+		white-space: normal;
 		min-width: 2.75rem;
 		padding: 0.875rem 0.5rem;
 		font-size: 1rem;
 		font-weight: 400;
 	}
 
+	/* Four tabs share the room: a long name wraps into a second column. */
 	.upright :global(.mongol) {
 		--leading: 1.4;
-		max-height: 12rem;
+		max-height: min(12rem, calc(var(--room, 48rem) / 4 - 4.5rem));
 	}
 </style>

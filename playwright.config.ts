@@ -4,8 +4,11 @@ import { defineConfig } from '@playwright/test';
 // the one `playwright install` downloads.
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM || undefined;
 
-/** A port of its own, clear of `pnpm run dev` (5173) and `pnpm run preview` (4173). */
-const PORT = 4183;
+/**
+ * A port of its own, clear of `pnpm run dev` (5173) and `pnpm run preview`
+ * (4173); E2E_PORT moves it, for two checkouts testing at once.
+ */
+const PORT = Number(process.env.E2E_PORT) || 4183;
 
 export default defineConfig({
 	// The built site on the local Worker, reading the local database

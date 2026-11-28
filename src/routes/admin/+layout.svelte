@@ -1,13 +1,14 @@
 <script lang="ts">
-	// The admin pages: their own places, and what an editor must do before any
-	// action here: finish the account, and confirm a passkey within 12 hours.
+	// The admin pages: their own places, as a strip of tabs like titem's, with
+	// the review queue beside them since it is where an editor's work starts;
+	// and what an editor must do before any action here: finish the account,
+	// and confirm a passkey within 12 hours.
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
 	import { delocalize, isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import type { IconName } from '#lib/ui/icons.ts';
-	import Notice from '#lib/ui/Notice.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Message } from '#lib/ui/words.ts';
 	import type { LayoutProps } from './$types';
@@ -17,12 +18,30 @@
 	const vertical = isVertical();
 	const PLACES: { path: string; icon: IconName; label: Message }[] = [
 		{ path: '/admin', icon: 'admin', label: m.admin_navOverview },
-		{ path: '/admin/people', icon: 'user', label: m.admin_navPeople },
-		{ path: '/admin/rollback', icon: 'changes', label: m.admin_navRollback }
+		{ path: '/admin/people', icon: 'people', label: m.admin_navPeople },
+		{ path: '/admin/rollback', icon: 'changes', label: m.admin_navRollback },
+		{ path: '/review', icon: 'review', label: m.review }
 	];
 	const here = $derived(delocalize(page.url.pathname));
 	const current = (path: string) =>
 		path === '/admin' ? here === '/admin' : here === path || here.startsWith(path + '/');
+	const gate = $derived(
+		!data.viewer.ready
+			? {
+					title: m.admin_setupTitle,
+					text: m.admin_setupText,
+					action: m.admin_setupAction,
+					href: data.viewer.setupLink
+				}
+			: !data.viewer.passkeyFresh
+				? {
+						title: m.admin_passkeyTitle,
+						text: m.admin_passkeyText,
+						action: m.admin_passkeyAction,
+						href: data.viewer.passkeyLink
+					}
+				: null
+	);
 </script>
 
 <div class={['admin', vertical ? 'v' : 'h']}>
@@ -31,7 +50,7 @@
 			<a
 				href={localize(place.path)}
 				aria-current={current(place.path) ? 'page' : undefined}
-				class={['place', vertical && 'upright']}
+				class="place"
 			>
 				<Icon name={place.icon} size={18} />
 				<Text of={place.label} centre />
@@ -39,25 +58,24 @@
 		{/each}
 	</nav>
 
-	{#if !data.viewer.ready}
-		<Notice tone="warning" title={m.admin_setupTitle} class="gate">
-			<p class="gate-text"><Text of={m.admin_setupText} /></p>
-			<Button label={m.admin_setupAction} href={data.viewer.setupLink} size="sm" />
-		</Notice>
-	{:else if !data.viewer.passkeyFresh}
-		<Notice tone="warning" title={m.admin_passkeyTitle} class="gate">
-			<p class="gate-text"><Text of={m.admin_passkeyText} /></p>
+	{#if gate}
+		<aside class="gate" aria-labelledby="gate-title">
+			<span class="mark"><Icon name={data.viewer.ready ? 'key' : 'user'} size={20} /></span>
+			<div class="words">
+				<p id="gate-title" class="title"><Text of={gate.title} /></p>
+				<p class="text"><Text of={gate.text} /></p>
+			</div>
 			<Button
-				label={m.admin_passkeyAction}
-				href={data.viewer.passkeyLink}
-				icon="key"
+				label={gate.action}
+				href={gate.href}
+				icon={data.viewer.ready ? 'key' : undefined}
 				size="sm"
 				variant="primary"
 			/>
-		</Notice>
+		</aside>
 	{/if}
 
-	{@render children()}
+	<div class="inside">{@render children()}</div>
 </div>
 
 <style>
@@ -66,21 +84,31 @@
 		gap: clamp(1.25rem, 3vw, 2rem);
 	}
 
+	/* The places: a track of tabs, the current one lifted onto paper. */
 	.places {
 		display: flex;
+		flex: none;
 		gap: 0.25rem;
+		align-self: flex-start;
+		padding: 0.25rem;
+		border-radius: 0.875rem;
+		background: var(--color-wash);
 	}
 
 	.place {
 		display: inline-flex;
 		align-items: center;
+		justify-content: center;
 		gap: 0.5rem;
+		min-width: 2.75rem;
 		min-height: 2.75rem;
 		padding: 0.5rem 0.875rem;
-		border-radius: var(--radius-md);
+		border-radius: 0.625rem;
 		color: var(--color-dim);
+		font-size: 0.9375rem;
 		font-weight: 500;
 		text-decoration: none;
+		white-space: nowrap;
 		transition:
 			background-color 0.15s,
 			color 0.15s;
@@ -88,30 +116,100 @@
 
 	.place:hover {
 		color: var(--color-ink);
-		background: var(--color-wash);
 	}
 
 	.place[aria-current='page'] {
+		background: var(--color-paper);
+		box-shadow: inset 0 0 0 1px var(--color-hairline);
+		color: var(--color-ink);
+	}
+
+	.place[aria-current='page'] :global(svg) {
 		color: var(--color-acc);
-		background: color-mix(in srgb, var(--color-acc) 9%, transparent);
 	}
 
-	.gate-text {
-		margin: 0 0 0.5rem;
+	/* What stands between the editor and acting here, and the way through. */
+	.gate {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem 1rem;
+		padding: 0.875rem 1rem;
+		border-radius: 1rem;
+		background: color-mix(in srgb, var(--color-warn) 10%, transparent);
 	}
 
-	/* Across: the places in a row over the page. */
+	.mark {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 0.75rem;
+		background: color-mix(in srgb, var(--color-warn) 16%, transparent);
+		color: var(--color-warn);
+	}
+
+	.words {
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		gap: 0.125rem;
+		min-width: 0;
+	}
+
+	.title,
+	.text {
+		margin: 0;
+	}
+
+	.title {
+		font-weight: 600;
+	}
+
+	.text {
+		color: var(--color-dim);
+		font-size: 0.9375rem;
+		line-height: 1.45;
+	}
+
+	.inside {
+		display: flex;
+		min-width: 0;
+	}
+
+	/* Across: the places over the page; on a phone they scroll sideways in
+	   their track rather than wrap. */
 	.h {
 		flex-direction: column;
+		padding-top: clamp(0.5rem, 2vw, 1.5rem);
 	}
 
 	.h .places {
-		flex-wrap: wrap;
-		padding-bottom: 0.75rem;
-		border-bottom: 1px solid var(--color-hairline);
+		max-width: 100%;
+		overflow-x: auto;
+		scrollbar-width: none;
 	}
 
-	/* In columns: the places down the left, then the page. */
+	.h .inside {
+		flex-direction: column;
+	}
+
+	@media (width < 40rem) {
+		.h .place {
+			padding: 0.5rem 0.625rem;
+		}
+
+		.h .gate {
+			flex-wrap: wrap;
+		}
+
+		.h .gate :global(.button) {
+			margin-left: 3.5rem;
+		}
+	}
+
+	/* In columns: the tabs standing in their track at the left, then the gate
+	   and the page along the canvas. */
 	.v {
 		flex-direction: row;
 		align-items: flex-start;
@@ -119,24 +217,40 @@
 	}
 
 	.v .places {
-		padding-right: 0.75rem;
-		border-right: 1px solid var(--color-hairline);
-		align-self: stretch;
+		flex-direction: row;
+		max-height: var(--room);
 	}
 
-	.upright {
+	.v .place {
 		flex-direction: column;
 		gap: 0.5rem;
-		padding: 0.875rem 0.5rem;
-		font-weight: 400;
+		padding: 0.875rem 0.375rem;
 		font-size: 1.0625rem;
+		font-weight: 400;
 	}
 
-	.upright :global(.mongol) {
-		--leading: 1.4;
+	.v .place :global(.mongol) {
+		--leading: 1.3;
 	}
 
-	.v .gate-text {
-		margin: 0 0.5rem 0 0;
+	.v .gate {
+		flex-direction: column;
+		align-items: center;
+		max-height: var(--room);
+	}
+
+	.v .words {
+		flex-direction: row;
+		gap: 0.5rem;
+		max-height: 100%;
+	}
+
+	.v .words :global(.mongol) {
+		--leading: 1.45;
+		max-height: calc(var(--room) - 7rem);
+	}
+
+	.v .inside {
+		height: 100%;
 	}
 </style>

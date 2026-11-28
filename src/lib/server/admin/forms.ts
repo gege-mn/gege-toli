@@ -62,17 +62,3 @@ export function fields(data: FormData): Record<string, string> {
 	for (const [key, value] of data) if (typeof value === 'string') out[key] = value;
 	return out;
 }
-
-/**
- * A time typed in a form, as UTC: `2026-11-28T10:00` from a datetime field, a
- * space instead of the T, seconds or not, or a full ISO time with its zone.
- */
-export function utcTime(value: unknown): string | null {
-	if (typeof value !== 'string') return null;
-	const t = value.trim().replace(' ', 'T');
-	const local = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d{1,3})?)?)?$/.test(t);
-	const zoned = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(t);
-	if (!local && !zoned) return null;
-	const ms = Date.parse(local ? (t.length === 10 ? `${t}T00:00Z` : `${t}Z`) : t);
-	return Number.isNaN(ms) ? null : new Date(ms).toISOString();
-}

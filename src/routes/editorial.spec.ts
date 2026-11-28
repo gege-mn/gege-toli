@@ -426,15 +426,20 @@ describe('/suggestions', () => {
 		expect(older.items.map((s) => s.id)).toEqual(first.items.slice(2).map((s) => s.id));
 	});
 
-	it('renders in every language, with tabs, filters and an empty state', async () => {
+	it('renders in every language, with tabs, a named filter and an empty state', async () => {
 		const data = dataOf(await load(listPage, { db, path: '/suggestions' }));
 		const bichig = show('mn-Mong', ListPage, data, '/suggestions', '/suggestions');
 		expect(bichig.body).toContain('aria-current="page"');
-		expect(bichig.body).toContain('аа');
+		expect(bichig.body).toMatch(/class="headword[^>]*>а</);
 		expect(show('mn-MN', ListPage, data, '/suggestions', '/suggestions').body).toContain('Санал');
 		const en = show('en', ListPage, data, '/suggestions', '/suggestions');
-		expect(en.body).toContain('name="entry"');
+		expect(en.body).not.toContain('name="entry"');
 		expect(en.body).toContain('href="/en/suggestions?tab=decided"');
+		const byEntry = dataOf(await load(listPage, { db, path: `/suggestions?entry=${A}` }));
+		const narrowed = show('en', ListPage, byEntry, '/suggestions', '/suggestions').body;
+		expect(narrowed).toContain('Suggestions on this word');
+		expect(narrowed).toContain(`href="/en/w/${A}"`);
+		expect(narrowed).toContain('href="/en/suggestions"');
 		const none = dataOf(await load(listPage, { db, path: '/suggestions?tab=decided' }));
 		expect(show('en', ListPage, none, '/suggestions', '/suggestions').body).toContain(
 			'No suggestions here'
@@ -599,6 +604,17 @@ describe('/suggestions/[n]', () => {
 		const { body } = show('en', OnePage, data, `/suggestions/${s.id}`, '/suggestions/[n]');
 		expect(body).toContain('href="/en/account?passkey=1&amp;redirectTo=');
 		expect(body).not.toContain('action="?/accept"');
+	});
+
+	it('gives an editor one decision form, turning it down from the same form', async () => {
+		const s = await onTsaas();
+		const data = dataOf<Datas['one']>(await load(onePage, { db, ...at(s.id), user: as(ED) }));
+		const { body } = show('en', OnePage, data, `/suggestions/${s.id}`, '/suggestions/[n]');
+		expect(body.match(/name="confirm"/g)).toHaveLength(1);
+		expect(body).toContain('action="?/accept"');
+		expect(body).toContain('formaction="?/reject"');
+		expect(body).toContain('A reviewer checks the evidence');
+		expect(body).not.toMatch(/#\d+/);
 	});
 
 	it('changes an unreviewed entry when one editor accepts', async () => {

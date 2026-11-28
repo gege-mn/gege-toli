@@ -6,13 +6,13 @@
 	import { roleLabel, sayDate } from '#lib/ui/format.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import RoleBadge from '#lib/admin/RoleBadge.svelte';
+	import None from '#lib/admin/None.svelte';
 	import Section from '#lib/admin/Section.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { ROLES } from '#lib/session.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
-	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -65,6 +65,7 @@
 			value={data.filter.q}
 			lang="mn-Cyrl"
 			autocomplete="off"
+			class="q"
 		/>
 		<Select label={m.admin_filterRole} name="role" options={roles} value={data.filter.role} />
 		<Select
@@ -78,16 +79,16 @@
 
 	<Section id="results" title={m.admin_resultsTitle} count={data.people.length}>
 		{#if data.people.length === 0}
-			<EmptyState
-				title={filtered ? m.admin_peopleNone : m.admin_peopleEmpty}
-				text={filtered ? m.admin_peopleNoneHint : undefined}
+			<None
+				text={filtered ? m.admin_peopleNone : m.admin_peopleEmpty}
+				more={filtered ? m.admin_peopleNoneHint : undefined}
 				icon="user"
 			/>
 		{:else}
 			<ul class="list">
 				{#each data.people as p (p.id)}
 					<li class="row">
-						<PersonName id={p.id} name={p.name} />
+						<PersonName id={p.id} name={p.name} class="name" />
 						<span class="badges">
 							<RoleBadge role={p.role} />
 							{#if p.blockedAt}<Badge label={m.admin_blocked} tone="danger" look="outline" />{/if}
@@ -134,8 +135,13 @@
 	.search {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: flex-end;
-		gap: 1rem;
+		align-items: flex-start;
+		gap: 0.75rem 1rem;
+	}
+
+	/* The button stands level with the fields, under their labels. */
+	.search > :global(.button) {
+		margin-top: 1.8125rem;
 	}
 
 	.list {
@@ -168,7 +174,6 @@
 	}
 
 	.joined {
-		margin-left: auto;
 		color: var(--color-dim);
 		font-size: 0.875rem;
 	}
@@ -180,6 +185,42 @@
 
 	.h {
 		flex-direction: column;
+		width: 100%;
+	}
+
+	.h .search :global(.q) {
+		flex: 1 1 18rem;
+	}
+
+	.h .list {
+		width: 100%;
+	}
+
+	/* A row: the name, its badges, the day they joined at the far end. */
+	.h .row {
+		display: grid;
+		grid-template-columns: minmax(10rem, 1.2fr) minmax(0, 2fr) auto;
+		gap: 0.5rem 1rem;
+	}
+
+	.h .row :global(.name) {
+		font-size: 1.0625rem;
+		font-weight: 500;
+	}
+
+	@media (width < 40rem) {
+		.h .row {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+
+		.h .badges {
+			grid-row: 2;
+			grid-column: 1 / -1;
+		}
+
+		.search > :global(.button) {
+			margin-top: 0;
+		}
 	}
 
 	.h h1 {
@@ -211,13 +252,27 @@
 		max-height: 100%;
 	}
 
-	.v .list,
+	/* A field's label and help only cap themselves at the field's height. */
+	.v .search :global(.mongol) {
+		max-height: calc(var(--room) - 3rem);
+	}
+
 	.v .more {
 		flex-direction: row;
 		max-height: 100%;
 	}
 
-	.v .row,
+	/* The people stack down a column until the room is full, then go on in
+	   the next, as titem's lists do, so a page of them fills the screen. */
+	.v .list {
+		display: grid;
+		grid-auto-columns: max-content;
+		grid-auto-flow: column;
+		grid-template-rows: repeat(auto-fill, minmax(11rem, 1fr));
+		gap: 0 1.75rem;
+		height: calc(var(--room) - 1rem);
+	}
+
 	.v .badges,
 	.v .joined {
 		flex-direction: column;
@@ -225,20 +280,22 @@
 		max-height: 100%;
 	}
 
+	/* Two badges go on in a column of their own rather than run past the row. */
+	.v .badges {
+		flex-wrap: wrap;
+		align-content: flex-start;
+		max-height: 10rem;
+	}
+
+	/* A person: their name, badges and day in columns side by side. */
 	.v .row {
-		padding: 0 0.875rem;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		gap: 0.5rem;
+		padding: 0.75rem 0;
 		border-top: 0;
-		border-left: 1px solid var(--color-hairline);
-	}
-
-	.v .row:first-child {
-		border-left: 0;
-		padding-left: 0;
-	}
-
-	.v .joined {
-		margin: 0;
-		margin-top: auto;
+		border-bottom: 1px solid var(--color-hairline);
 	}
 
 	.v .joined :global(.mongol) {

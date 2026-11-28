@@ -1,4 +1,7 @@
 <script lang="ts">
+	// One suggestion: the word it is about, what state it is in and what happens next, the
+	// change, its evidence, the decision, then what the viewer may do (one decision form with
+	// a button for each way it can go), the votes, the comments and its trail in the log.
 	import { enhance } from '$app/forms';
 	import { REASONS } from '#lib/content/reasons.ts';
 	import type { Proposal } from '#lib/editorial/diff.ts';
@@ -11,7 +14,9 @@
 		reasonMeaning,
 		reasonWords,
 		seoText,
-		STATE_LABEL
+		STATE_LABEL,
+		STATE_NEXT,
+		STATE_TONE
 	} from '#lib/editorial/words.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { numbered } from '#lib/people.ts';
@@ -19,11 +24,12 @@
 	import Badge from '#lib/ui/Badge.svelte';
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
-	import Card from '#lib/ui/Card.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { sayDate, sayNumber, sayNumbered, statusLabel, termLabel } from '#lib/ui/format.ts';
+	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
+	import RadioGroup from '#lib/ui/RadioGroup.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
@@ -40,29 +46,40 @@
 	const word = $derived(
 		s.kind === 'split' ? (s.proposal as { keep: Proposal }).keep : (s.proposal as Proposal)
 	);
-	const title = $derived(`${seoText(KIND_LABEL[s.kind])} ${numbered(s.id)}`);
+	const headword = $derived(word.cyrillic[0] ?? '');
+	const others = $derived(word.cyrillic.slice(1));
+	const title = $derived(`${seoText(KIND_LABEL[s.kind])}: ${headword} ${numbered(s.id)}`);
 	const failed = $derived(form as { action?: string; errors?: FieldErrors } | null);
-	const errorsOf = (action: string): FieldErrors =>
-		failed?.action === action ? (failed.errors ?? {}) : {};
-	const err = (action: string, field: FieldName) => errorText(errorsOf(action)[field]);
+	const errorsOf = (...actions: string[]): FieldErrors =>
+		failed?.action && actions.includes(failed.action) ? (failed.errors ?? {}) : {};
+	const err = (errors: FieldErrors, field: FieldName) => errorText(errors[field]);
 	const done = $derived(data.done ? DONE[data.done] : undefined);
-	const TONE = {
-		open: 'neutral',
-		proposed: 'info',
-		pending: 'warn',
-		accepted: 'ok',
-		rejected: 'danger',
-		withdrawn: 'neutral'
-	} as const;
 	const decided = $derived(s.decidedBy !== null || s.state === 'withdrawn');
 	const reason = $derived(s.reasonCode ? reasonWords(s.reasonCode) : null);
-	const reasons = $derived(
-		REASONS.filter((r) => data.editor || r.reviewer).map((r) => ({
+	const reasons = $derived([
+		{ value: '', label: '—' },
+		...REASONS.filter((r) => data.editor || r.reviewer).map((r) => ({
 			value: r.code,
 			label: termLabel(r)
 		}))
-	);
+	]);
 	const editorBlocked = $derived(data.editor && !data.passkeyFresh);
+
+	// One decision form: the way forward the viewer may take (accept, agree or pass to an
+	// editor) is its own action, and turning it down is the other button's.
+	const acceptOk = $derived(data.may.accept && !editorBlocked);
+	const agreeOk = $derived(data.may.agree && !editorBlocked);
+	const rejectOk = $derived(data.may.reject && !(editorBlocked && data.editor));
+	const forward = $derived(
+		acceptOk ? 'accept' : agreeOk ? 'agree' : data.may.propose ? 'propose' : null
+	);
+	const FORWARD = {
+		accept: { label: m.ed_accept, icon: 'done' },
+		agree: { label: m.ed_agree, icon: 'done' },
+		propose: { label: m.ed_markProposed, icon: 'review' }
+	} as const;
+	const decideErrors = $derived(errorsOf('accept', 'agree', 'propose', 'reject'));
+	const stale = $derived(view.stale && (acceptOk || agreeOk));
 
 	const EVENT: Record<string, Message> = {
 		'suggestion.open': m.ed_evOpen,
@@ -81,36 +98,49 @@
 	index={s.state !== 'rejected' && s.state !== 'withdrawn'}
 />
 
-{#snippet confirm(action: string, label: Message = m.ed_confirm)}
-	<Checkbox {label} name="confirm" value="1" required error={err(action, 'confirm')} />
-{/snippet}
-
-{#snippet formError(action: string)}
-	{#if errorsOf(action).form}<Notice tone="error" text={err(action, 'form')} />{/if}
+{#snippet formError(errors: FieldErrors)}
+	{#if errors.form}<Notice tone="error" text={errorText(errors.form)} />{/if}
 {/snippet}
 
 <article class={['page', vertical ? 'v' : 'h']}>
 	<header class="head">
-		<h1>
-			<Text of={KIND_LABEL[s.kind]} />
-			<span class="figure number"><Figure of={sayNumbered(s.id)} /></span>
-		</h1>
-		<div class="tags">
-			<Badge label={STATE_LABEL[s.state]} tone={TONE[s.state]} />
+		{#if vertical}
+			<h1 class="word-v">
+				<Bichig text={word.bichig} twin={headword} size="clamp(2.25rem, min(5vw, 7vh), 3.5rem)" />
+			</h1>
+			<p class="caption" lang="mn-Cyrl" aria-hidden="true">{word.cyrillic.join(', ')}</p>
+		{:else}
+			<div class="tile dotted" aria-hidden="true">
+				<Bichig text={word.bichig} size="clamp(1.75rem, 4vw, 2.75rem)" />
+			</div>
+		{/if}
+		<div class="facts-head">
+			<p class="kicker">
+				<Text of={KIND_LABEL[s.kind]} />
+				<span class="figure number"><Figure of={sayNumbered(s.id)} /></span>
+			</p>
+			{#if !vertical}
+				<h1>
+					<span lang="mn-Cyrl">{headword}</span>
+					{#if others.length > 0}<span class="others" lang="mn-Cyrl">{others.join(', ')}</span>{/if}
+				</h1>
+			{/if}
+			<p class="state">
+				<Badge label={STATE_LABEL[s.state]} tone={STATE_TONE[s.state]} />
+				<span class="next"><Text of={STATE_NEXT[s.state]} /></span>
+			</p>
+			<p class="by">
+				<span class="label"><Text of={m.ed_author} /></span>
+				<Person id={s.actor} people={data.people} />
+				<time class="figure" datetime={s.createdAt}><Figure of={sayDate(s.createdAt)} /></time>
+			</p>
 			{#if s.wordId !== null}
-				<a class="entry" href={localize(`/w/${s.wordId}`)}>
-					<Bichig text={word.bichig} twin={word.cyrillic[0]} size="lg" />
-					<span class="figure"><Figure of={sayNumbered(s.wordId)} /></span>
+				<a class="see" href={localize(`/w/${s.wordId}`)}>
+					<Text of={m.ed_seeWord} />
+					<Icon name={vertical ? 'chevron-down' : 'arrow-right'} size={16} />
 				</a>
-			{:else}
-				<Bichig text={word.bichig} twin={word.cyrillic[0]} size="lg" />
 			{/if}
 		</div>
-		<p class="by">
-			<span class="label"><Text of={m.ed_author} /></span>
-			<Person id={s.actor} people={data.people} />
-			<time datetime={s.createdAt}><Figure of={sayDate(s.createdAt)} /></time>
-		</p>
 	</header>
 
 	{#if done}<Notice tone="success" text={done} live />{/if}
@@ -122,14 +152,18 @@
 		{/if}
 		{#if view.split}
 			<DiffView diff={view.split.keep} title={m.ed_splitKeep} />
-			<DiffView diff={view.split.into} title={m.ed_splitInto} />
+			<DiffView diff={view.split.into} title={m.ed_splitInto} fresh />
 		{:else}
-			<DiffView diff={view.diff} title={view.stale ? m.ed_againstThen : undefined} />
+			<DiffView
+				diff={view.diff}
+				title={view.stale ? m.ed_againstThen : undefined}
+				fresh={s.kind === 'new'}
+			/>
 			{#if view.current}<DiffView diff={view.current} title={m.ed_againstNow} />{/if}
 		{/if}
 	</section>
 
-	<section class="part" aria-labelledby="evidence-title">
+	<section class="part evidence" aria-labelledby="evidence-title">
 		<h2 id="evidence-title"><Text of={m.ed_evidence} /></h2>
 		{#if s.evidence}<p class="said">{s.evidence}</p>{:else}<p class="none">
 				<Text of={m.ed_noEvidence} />
@@ -143,14 +177,13 @@
 	{#if decided || s.state === 'pending'}
 		<section class="part" aria-labelledby="decision-title">
 			<h2 id="decision-title"><Text of={m.ed_decision} /></h2>
-			{#if s.state === 'pending'}<Notice tone="info" text={m.ed_pendingNote} />{/if}
 			<dl class="facts">
 				{#if s.decidedBy !== null}
 					<div>
 						<dt><Text of={m.ed_decidedBy} /></dt>
 						<dd>
 							<Person id={s.decidedBy} people={data.people} />
-							{#if s.decidedAt}<time datetime={s.decidedAt}>
+							{#if s.decidedAt}<time class="figure" datetime={s.decidedAt}>
 									<Figure of={sayDate(s.decidedAt)} />
 								</time>{/if}
 						</dd>
@@ -173,7 +206,7 @@
 						<dt><Text of={m.ed_reason} /></dt>
 						<dd>
 							<Badge label={reason} tone="danger" look="outline" />
-							<span class="meaning">{reasonMeaning(s.reasonCode)}</span>
+							{#if !vertical}<span class="meaning">{reasonMeaning(s.reasonCode)}</span>{/if}
 						</dd>
 					</div>
 				{/if}
@@ -187,9 +220,9 @@
 		</section>
 	{/if}
 
-	{#if data.may.withdraw || data.may.propose || data.may.reject || data.may.accept || data.may.agree || data.firstEditor || (data.mine && data.editor === false)}
-		<section class="part actions" aria-labelledby="actions-title">
-			<h2 id="actions-title"><Text of={m.ed_actions} /></h2>
+	{#if forward || rejectOk || data.firstEditor || (editorBlocked && (data.may.accept || data.may.agree))}
+		<section class="part decide" aria-labelledby="decide-title">
+			<h2 id="decide-title"><Text of={m.ed_decideTitle} /></h2>
 			{#if data.firstEditor}<Notice text={m.ed_firstEditorNote} />{/if}
 			{#if editorBlocked && (data.may.accept || data.may.agree)}
 				<Notice tone="warning" text={m.ed_passkeyNeeded}>
@@ -203,112 +236,107 @@
 				</Notice>
 			{/if}
 
-			{#if data.may.accept && !editorBlocked}
-				<Card as="section" class="action">
-					<form method="POST" action="?/accept" use:enhance class="form">
-						{@render formError('accept')}
-						<Select
-							label={m.ed_fieldStatus}
+			{#if forward || rejectOk}
+				<form
+					method="POST"
+					action={forward ? `?/${forward}` : '?/reject'}
+					use:enhance={() =>
+						async ({ update }) =>
+							update({ reset: false })}
+					class="form panel"
+				>
+					{@render formError(decideErrors)}
+					{#if forward === 'propose'}
+						<p class="hint"><Text of={m.ed_markProposedHint} /></p>
+					{/if}
+					{#if acceptOk}
+						<RadioGroup
+							label={m.ed_acceptAs}
 							name="status"
 							value="ruled"
 							options={[
 								{ value: 'ruled', label: statusLabel('ruled') },
 								{ value: 'proposed', label: statusLabel('proposed') }
 							]}
-							error={err('accept', 'status')}
+							error={err(decideErrors, 'status')}
+							class="statuses"
 						/>
-						<TextArea
-							label={m.ed_words}
-							name="words"
-							hint={m.ed_wordsHint}
-							optional
-							rows={2}
-							maxlength={1000}
-							error={err('accept', 'words')}
-						/>
-						{#if view.stale && view.entry}
-							<input type="hidden" name="version" value={view.entry.version} />
-							{@render confirm('accept', m.ed_confirmStale)}
-						{:else}
-							{@render confirm('accept')}
-						{/if}
-						<Button label={m.ed_accept} type="submit" variant="primary" icon="done" />
-					</form>
-				</Card>
-			{/if}
-
-			{#if data.may.agree && !editorBlocked}
-				<Card as="section" class="action">
-					<form method="POST" action="?/agree" use:enhance class="form">
-						{@render formError('agree')}
-						<TextArea
-							label={m.ed_words}
-							name="words"
-							optional
-							rows={2}
-							maxlength={1000}
-							error={err('agree', 'words')}
-						/>
-						{@render confirm('agree', view.stale ? m.ed_confirmStale : m.ed_confirm)}
-						<Button label={m.ed_agree} type="submit" variant="primary" icon="done" />
-					</form>
-				</Card>
-			{/if}
-
-			{#if data.may.propose}
-				<Card as="section" class="action">
-					<form method="POST" action="?/propose" use:enhance class="form">
-						{@render formError('propose')}
-						<p class="hint"><Text of={m.ed_markProposedHint} /></p>
-						<TextArea label={m.ed_words} name="words" optional rows={2} maxlength={1000} />
-						{@render confirm('propose')}
-						<Button label={m.ed_markProposed} type="submit" icon="review" />
-					</form>
-				</Card>
-			{/if}
-
-			{#if data.may.reject && !(editorBlocked && data.editor)}
-				<Card as="section" class="action">
-					<form method="POST" action="?/reject" use:enhance class="form">
-						{@render formError('reject')}
+					{/if}
+					{#if rejectOk}
 						<Select
-							label={m.ed_reason}
+							label={forward ? m.ed_rejectReason : m.ed_reason}
 							name="code"
+							value=""
 							options={reasons}
-							required
-							error={err('reject', 'code')}
+							error={err(decideErrors, 'code')}
 						/>
-						<TextArea
-							label={m.ed_words}
-							name="words"
-							hint={m.ed_wordsHint}
-							optional
-							rows={2}
-							maxlength={1000}
-							error={err('reject', 'words')}
-						/>
-						{@render confirm('reject')}
-						<Button label={m.ed_reject} type="submit" variant="danger" icon="close" />
-					</form>
-				</Card>
+					{/if}
+					<TextArea
+						label={m.ed_words}
+						name="words"
+						hint={rejectOk ? m.ed_wordsHint : undefined}
+						optional
+						rows={2}
+						maxlength={1000}
+						error={err(decideErrors, 'words')}
+					/>
+					{#if stale && view.entry}
+						<input type="hidden" name="version" value={view.entry.version} />
+					{/if}
+					<Checkbox
+						label={stale ? m.ed_confirmStale : m.ed_confirm}
+						name="confirm"
+						value="1"
+						required
+						error={err(decideErrors, 'confirm')}
+					/>
+					<div class="buttons">
+						{#if forward}
+							<Button
+								label={FORWARD[forward].label}
+								type="submit"
+								variant="primary"
+								icon={FORWARD[forward].icon}
+							/>
+						{/if}
+						{#if rejectOk}
+							<Button
+								label={m.ed_reject}
+								type="submit"
+								variant="danger"
+								icon="close"
+								formaction={forward ? '?/reject' : undefined}
+							/>
+						{/if}
+					</div>
+				</form>
 			{/if}
+		</section>
+	{/if}
 
-			{#if data.may.withdraw}
-				<Card as="section" class="action">
-					<form method="POST" action="?/withdraw" use:enhance class="form">
-						{@render formError('withdraw')}
-						<p class="hint"><Text of={m.ed_withdrawHint} /></p>
-						{@render confirm('withdraw', m.ed_withdraw)}
-						<Button label={m.ed_withdraw} type="submit" variant="danger" icon="arrow-left" />
-					</form>
-				</Card>
-			{/if}
+	{#if data.may.withdraw}
+		<section class="part withdraw" aria-labelledby="withdraw-title">
+			<h2 id="withdraw-title" class="vh"><Text of={m.ed_withdraw} /></h2>
+			<form method="POST" action="?/withdraw" use:enhance class="form">
+				{@render formError(errorsOf('withdraw'))}
+				<p class="hint"><Text of={m.ed_withdrawHint} /></p>
+				<Checkbox
+					label={m.ed_withdraw}
+					name="confirm"
+					value="1"
+					required
+					error={err(errorsOf('withdraw'), 'confirm')}
+				/>
+				<div class="buttons">
+					<Button label={m.ed_withdraw} type="submit" variant="danger" icon="arrow-left" />
+				</div>
+			</form>
 		</section>
 	{/if}
 
 	<section class="part votes" aria-labelledby="votes-title">
 		<h2 id="votes-title"><Text of={m.ed_votes} /></h2>
-		{@render formError('vote')}
+		{@render formError(errorsOf('vote'))}
 		<form method="POST" action="?/vote" use:enhance class="vote">
 			{#each [{ v: 1, label: m.ed_voteFor, n: view.votes.up, icon: 'chevron-up' as const }, { v: -1, label: m.ed_voteAgainst, n: view.votes.down, icon: 'chevron-down' as const }] as b (b.v)}
 				{@const pressed = view.votes.mine === b.v}
@@ -321,16 +349,18 @@
 						aria-pressed={pressed}
 						aria-label="{spoken(pressed ? m.ed_voteTakeBack : b.label)}: {b.n}"
 					>
+						<Icon name={b.icon} size={18} />
 						<Text of={b.label} centre />
-						<span class="figure"><Figure of={sayNumber(b.n)} /></span>
+						<span class="figure count"><Figure of={sayNumber(b.n)} /></span>
 					</button>
 				{:else}
 					<span
 						class="vote-count"
 						aria-label="{spoken(b.v === 1 ? m.ed_votesFor : m.ed_votesAgainst)}: {b.n}"
 					>
+						<Icon name={b.icon} size={18} />
 						<Text of={b.v === 1 ? m.ed_votesFor : m.ed_votesAgainst} centre />
-						<span class="figure"><Figure of={sayNumber(b.n)} /></span>
+						<span class="figure count"><Figure of={sayNumber(b.n)} /></span>
 					</span>
 				{/if}
 			{/each}
@@ -347,8 +377,13 @@
 	</section>
 
 	<section class="part comments" aria-labelledby="comments-title">
-		<h2 id="comments-title"><Text of={m.ed_comments} /></h2>
-		{@render formError('hide')}
+		<h2 id="comments-title">
+			<Text of={m.ed_comments} />
+			{#if view.comments.length > 0}<span class="figure count">
+					<Figure of={sayNumber(view.comments.length)} />
+				</span>{/if}
+		</h2>
+		{@render formError(errorsOf('hide'))}
 		{#if view.comments.length === 0}
 			<p class="none"><Text of={m.ed_commentsEmpty} /></p>
 		{:else}
@@ -357,7 +392,9 @@
 					<li class={['comment', c.hidden && 'hidden']}>
 						<p class="meta">
 							<Person id={c.actor} people={data.people} />
-							<time datetime={c.createdAt}><Figure of={sayDate(c.createdAt)} /></time>
+							<time class="figure" datetime={c.createdAt}>
+								<Figure of={sayDate(c.createdAt)} />
+							</time>
 						</p>
 						{#if c.hidden}
 							<p class="none"><Text of={m.ed_hidden} /></p>
@@ -368,17 +405,19 @@
 							<form method="POST" action="?/hide" use:enhance class="hide">
 								<input type="hidden" name="comment" value={c.id} />
 								<input type="hidden" name="hidden" value={c.hidden ? '0' : '1'} />
-								<label class="reason-field">
-									<span class="vh"><Text of={m.ed_reason} /></span>
-									<input
-										name="reason"
-										class="reason-input"
-										required={!c.hidden}
-										maxlength={1000}
-										placeholder={spoken(m.ed_reason)}
-										aria-label={spoken(m.ed_reason)}
-									/>
-								</label>
+								{#if !c.hidden}
+									<label class="reason-field">
+										<span class="vh"><Text of={m.ed_reason} /></span>
+										<input
+											name="reason"
+											class="reason-input"
+											lang="mn-Cyrl"
+											required
+											maxlength={1000}
+											placeholder={spoken(m.ed_reason)}
+										/>
+									</label>
+								{/if}
 								<Button
 									label={c.hidden ? m.ed_show : m.ed_hide}
 									type="submit"
@@ -393,16 +432,18 @@
 		{/if}
 		{#if data.may.comment}
 			<form method="POST" action="?/comment" use:enhance class="form">
-				{@render formError('comment')}
+				{@render formError(errorsOf('comment'))}
 				<TextArea
 					label={m.ed_commentAdd}
 					name="body"
 					required
 					rows={3}
 					maxlength={2000}
-					error={err('comment', 'comment')}
+					error={err(errorsOf('comment'), 'comment')}
 				/>
-				<Button label={m.ed_commentSend} type="submit" icon="suggest" />
+				<div class="buttons">
+					<Button label={m.ed_commentSend} type="submit" icon="suggest" />
+				</div>
 			</form>
 		{/if}
 	</section>
@@ -412,12 +453,9 @@
 		<ol class="log">
 			{#each view.events as e (e.id)}
 				<li>
-					<a href={localize(`/log/${e.id}`)}>
-						<span class="figure">#{e.id}</span>
-						<Text of={eventLabel(e.type)} />
-					</a>
+					<a href={localize(`/log/${e.id}`)}><Text of={eventLabel(e.type)} /></a>
 					<Person id={e.actor} people={data.people} />
-					<time datetime={e.at}><Figure of={sayDate(e.at)} /></time>
+					<time class="figure" datetime={e.at}><Figure of={sayDate(e.at)} /></time>
 				</li>
 			{/each}
 		</ol>
@@ -427,7 +465,7 @@
 <style>
 	.page {
 		display: flex;
-		gap: 1.75rem;
+		gap: 2rem;
 	}
 
 	h1,
@@ -438,13 +476,15 @@
 	}
 
 	h1 {
-		display: flex;
-		align-items: baseline;
-		gap: 0.75rem;
-		font-weight: 400;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		line-height: 1.1;
 	}
 
 	h2 {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
 		font-size: 1.125rem;
 		font-weight: 600;
 	}
@@ -454,36 +494,87 @@
 		font-weight: 600;
 	}
 
-	.number {
+	h2 .count {
 		color: var(--color-dim);
-		font-size: 0.75em;
+		font-size: 0.875rem;
+		font-weight: 400;
 	}
 
 	.head,
+	.facts-head,
 	.part,
-	.tags,
-	.by,
 	.facts,
 	.form,
 	.thread,
 	.log,
-	.vote {
+	.vote,
+	.buttons {
 		display: flex;
 		gap: 0.75rem;
 	}
 
-	.tags,
-	.by {
-		flex-wrap: wrap;
-		align-items: center;
+	.tile {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 7.5rem;
+		min-height: 9rem;
+		padding: 1rem;
+		color: var(--color-acc);
 	}
 
-	.entry {
+	.tile :global(.mongol) {
+		--leading: 1.15;
+		max-height: none;
+	}
+
+	.kicker {
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+		color: var(--color-dim);
+		font-size: 0.9375rem;
+		font-weight: 500;
+	}
+
+	.number {
+		font-size: 0.875rem;
+		font-weight: 400;
+	}
+
+	.others {
+		margin-left: 0.5rem;
+		color: var(--color-dim);
+		font-size: 0.55em;
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	.state,
+	.by {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 0.75rem;
+	}
+
+	.next {
+		color: var(--color-ink);
+	}
+
+	.see {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
-		color: inherit;
+		align-self: flex-start;
+		gap: 0.375rem;
+		color: var(--color-acc);
+		font-weight: 500;
 		text-decoration: none;
+	}
+
+	.see:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
 	.label,
@@ -518,6 +609,18 @@
 		align-items: center;
 		gap: 0.5rem;
 		margin: 0;
+	}
+
+	.panel {
+		padding: 1.25rem;
+		border: 1px solid var(--color-hairline);
+		border-radius: var(--radius-lg);
+		background: var(--color-sheet);
+	}
+
+	.buttons {
+		flex-wrap: wrap;
+		align-items: flex-start;
 	}
 
 	.thread,
@@ -556,7 +659,7 @@
 	.reason-input {
 		min-height: 2.25rem;
 		padding: 0.375rem 0.625rem;
-		border: 1px solid var(--color-hairline);
+		border: 1px solid var(--color-edge);
 		border-radius: var(--radius-sm);
 		background: var(--color-sheet);
 		color: var(--color-ink);
@@ -567,14 +670,13 @@
 	.log li {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		align-items: baseline;
 		gap: 0.5rem;
 	}
 
 	.log a {
-		display: inline-flex;
-		gap: 0.375rem;
 		color: inherit;
+		font-weight: 500;
 	}
 
 	.vote-button,
@@ -585,7 +687,7 @@
 		min-height: 2.75rem;
 		padding: 0.5rem 1rem;
 		border: 1px solid var(--color-hairline);
-		border-radius: var(--radius-md);
+		border-radius: 0.875rem;
 		background: transparent;
 		color: var(--color-ink);
 		font: inherit;
@@ -593,6 +695,9 @@
 
 	.vote-button {
 		cursor: pointer;
+		transition:
+			border-color 0.18s,
+			background-color 0.18s;
 	}
 
 	.vote-button:hover {
@@ -605,82 +710,160 @@
 		color: var(--color-on-acc);
 	}
 
-	/* Across: down the page. */
+	.vote .count {
+		font-weight: 600;
+	}
+
+	/* Across: down the page, held to a reading width. */
 	.h {
 		flex-direction: column;
 		max-width: 52rem;
-		padding-block: clamp(1rem, 4vh, 2.5rem);
+		padding-block: clamp(1rem, 4vh, 2.5rem) 2rem;
 	}
 
-	.h .head,
+	.h .head {
+		align-items: flex-start;
+		gap: 1.5rem;
+	}
+
+	.h .facts-head,
 	.h .part,
 	.h .form,
 	.h .thread,
-	.h .log {
-		flex-direction: column;
-	}
-
-	.h h1 {
-		font-size: var(--text-2xl);
-		letter-spacing: -0.02em;
-	}
-
+	.h .log,
 	.h .facts {
 		flex-direction: column;
 	}
 
-	/* In columns: each part after the other, left to right. */
+	.h .facts-head {
+		gap: 0.625rem;
+		min-width: 0;
+	}
+
+	.h h1 {
+		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+		overflow-wrap: anywhere;
+	}
+
+	.h .vote {
+		flex-wrap: wrap;
+	}
+
+	.h :global(.statuses .choices) {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+
+	.h :global(.statuses .choice) {
+		flex: 1 1 12rem;
+	}
+
+	@media (width < 30rem) {
+		.h .head {
+			gap: 1rem;
+		}
+
+		.h .tile {
+			width: 5rem;
+			min-height: 7rem;
+			padding: 0.75rem;
+			border-radius: 1.25rem;
+		}
+	}
+
+	/* In columns: the parts one after the other, left to right, each its columns. */
 	.v {
 		flex-direction: row;
 		align-items: flex-start;
-		gap: 2.25rem;
+		gap: 2.5rem;
 		height: 100%;
 	}
 
 	.v .head,
+	.v .facts-head,
 	.v .part,
 	.v .form,
 	.v .thread,
 	.v .log,
 	.v .facts,
 	.v .vote,
-	.v .tags,
-	.v .by {
+	.v .state,
+	.v .by,
+	.v .buttons,
+	.v .kicker {
 		flex-direction: row;
+		flex-wrap: nowrap;
 		align-items: flex-start;
 		max-height: 100%;
 	}
 
-	.v h1 {
+	.v .head {
+		gap: 1rem;
+	}
+
+	.v .word-v {
+		color: var(--color-acc);
+		font-weight: 400;
+	}
+
+	.v .word-v :global(.mongol) {
+		--leading: 1.15;
+		max-height: var(--room);
+	}
+
+	.v .caption {
+		max-height: var(--room);
+		color: var(--color-dim);
+		font-size: 0.9375rem;
+		writing-mode: vertical-lr;
+		white-space: nowrap;
+	}
+
+	.v .facts-head {
+		gap: 0.875rem;
+	}
+
+	.v h2 {
 		flex-direction: column;
 		align-items: center;
-		font-size: clamp(1.75rem, min(3.5vw, 5vh), 2.5rem);
+		font-size: 1.25rem;
+		font-weight: 400;
 	}
 
 	.v :global(.mongol) {
 		--leading: 1.5;
-		max-height: calc(var(--room) - 1rem);
+		max-height: var(--room);
 	}
 
 	.v .said,
 	.v .reason,
-	.v .meaning,
 	.v time {
+		max-height: var(--room);
 		writing-mode: vertical-lr;
-		max-height: calc(var(--room) - 1rem);
 	}
 
 	.v .said {
-		max-width: 20rem;
+		max-width: 16rem;
 		overflow-x: auto;
 	}
 
 	.v .comment,
 	.v .log li,
 	.v .facts div,
-	.v dd {
+	.v dd,
+	.v .meta,
+	.v .hide {
 		flex-direction: row;
+		flex-wrap: nowrap;
 		align-items: flex-start;
+	}
+
+	.v .comment {
+		max-height: 100%;
+	}
+
+	.v .see {
+		flex-direction: column;
 	}
 
 	.v .vote-button,
@@ -689,7 +872,12 @@
 		padding: 1rem 0.5rem;
 	}
 
-	.v :global(.action) {
+	.v .reason-input {
+		width: 10rem;
+	}
+
+	.v .panel {
 		height: 100%;
+		max-height: 100%;
 	}
 </style>

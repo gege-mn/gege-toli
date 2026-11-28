@@ -1,13 +1,12 @@
 <script lang="ts">
-	// An entry's words, as a form or a diff starts from: the bichig, its romanization, the
-	// Cyrillic spellings (the headword first), kind, part of speech, misspellings and unstable н,
-	// with its number and status when it has them. Across, a list down the card; in the bichig
-	// site, label and value side by side, column after column.
+	// An entry's words, as a form or a diff starts from: the bichig, the Cyrillic spellings (the
+	// headword first), kind, part of speech, misspellings and unstable н, with its status when it
+	// has one; the bichig leads to the entry when it has a number. Across, a list down the card;
+	// in the bichig site, label and value side by side, column after column.
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
-	import Figure from '#lib/ui/Figure.svelte';
-	import { kindLabel, posLabel, sayNumbered } from '#lib/ui/format.ts';
+	import { kindLabel, posLabel } from '#lib/ui/format.ts';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import type { Label } from '#lib/ui/words.ts';
@@ -34,21 +33,16 @@
 >
 	{#if title}<h2 id={headingId} class="title"><Text of={title} /></h2>{/if}
 	<div class="head">
-		<Bichig text={word.bichig} twin={word.cyrillic[0]} size="xl" class="word" />
-		<div class="meta">
-			{#if id !== null}
-				<a class="number figure" href={localize(`/w/${id}`)}>
-					<Figure of={sayNumbered(id)} />
-				</a>
-			{/if}
-			{#if status}<StatusBadge {status} />{/if}
-		</div>
+		{#if id !== null}
+			<a class="word-link" href={localize(`/w/${id}`)}>
+				<Bichig text={word.bichig} twin={word.cyrillic[0]} size="xl" class="word" />
+			</a>
+		{:else}
+			<Bichig text={word.bichig} twin={word.cyrillic[0]} size="xl" class="word" />
+		{/if}
+		{#if status}<div class="meta"><StatusBadge {status} /></div>{/if}
 	</div>
 	<dl>
-		<div class="item">
-			<dt><Text of={m.ed_fieldRoman} /></dt>
-			<dd class="side"><code lang="mn-Latn">{word.roman}</code></dd>
-		</div>
 		<div class="item">
 			<dt><Text of={m.ed_fieldCyrillic} /></dt>
 			<dd class="side">
@@ -73,10 +67,7 @@
 				<dd>
 					<ul class="misspellings">
 						{#each word.misspellings as s (s.bichig)}
-							<li>
-								<Bichig text={s.bichig} size="md" />
-								<code class="side" lang="mn-Latn">{s.roman}</code>
-							</li>
+							<li><Bichig text={s.bichig} twin={s.roman} twinLang="mn-Latn" size="md" /></li>
 						{/each}
 					</ul>
 				</dd>
@@ -119,17 +110,12 @@
 		gap: 0.5rem;
 	}
 
-	.number {
-		color: var(--color-dim);
-		font-size: 0.875rem;
+	.word-link {
+		color: var(--color-acc);
 		text-decoration: none;
 	}
 
-	.number:hover {
-		color: var(--color-acc);
-	}
-
-	:global(.word) {
+	.word-link:hover {
 		color: var(--color-ink);
 	}
 
@@ -171,10 +157,6 @@
 		display: flex;
 		align-items: flex-start;
 		gap: 0.375rem;
-	}
-
-	code {
-		font-size: 0.9375rem;
 	}
 
 	/* Across: the word and its number, then the list. */

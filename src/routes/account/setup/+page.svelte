@@ -1,7 +1,8 @@
 <script lang="ts">
 	// A new contributor's first page: their name (bichig required), how they
 	// are shown, and the terms, accepted in so many words. Nothing they do on
-	// the site counts before this is done.
+	// the site counts before this is done. Someone who will not accept them
+	// can delete the sign-in instead, from a part kept closed at the end.
 	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import NameFields from '#lib/account/NameFields.svelte';
@@ -10,7 +11,6 @@
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
-	import Gloss from '#lib/ui/Gloss.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
@@ -33,116 +33,101 @@
 
 <Seo title={m.seoAccountSetupTitle()} path="/account/setup" index={false} />
 
-<form
-	method="POST"
-	class={['setup', vertical ? 'v' : 'h']}
-	use:enhance={({ formElement }) => {
-		saving = true;
-		return async ({ result, update }) => {
-			await update({ reset: false });
-			saving = false;
-			if (result.type === 'failure') await focusProblem(formElement);
-		};
-	}}
->
-	<header class="head">
-		<h1><Text of={m.account_setupTitle} /></h1>
-		<p class="lead"><Text of={m.account_setupLead} /></p>
-		{#if vertical}
-			<Gloss of={m.account_setupTitle} />
+<div class={['page', vertical ? 'v' : 'h']}>
+	<form
+		method="POST"
+		class="setup"
+		use:enhance={({ formElement }) => {
+			saving = true;
+			return async ({ result, update }) => {
+				await update({ reset: false });
+				saving = false;
+				if (result.type === 'failure') await focusProblem(formElement);
+			};
+		}}
+	>
+		<header class="head">
+			<h1><Text of={m.account_setupTitle} /></h1>
+			<p class="lead"><Text of={m.account_setupLead} /></p>
+		</header>
+
+		{#if refused}
+			<Notice tone="error" text={whole ?? m.account_errorForm} />
 		{/if}
-	</header>
 
-	{#if refused}
-		<Notice tone="error" text={whole ?? m.account_errorForm} />
-	{/if}
-
-	<NameFields
-		values={form?.values ?? data.values}
-		{errors}
-		{display}
-		number={data.number}
-		level={2}
-	/>
-
-	<RadioGroup
-		label={m.account_display}
-		name="display"
-		bind:value={display}
-		hint={m.account_displaySwitch}
-		options={DISPLAY_OPTIONS}
-	/>
-
-	<section class="terms" aria-labelledby="terms-title">
-		<h2 id="terms-title"><Text of={m.account_termsShort} /></h2>
-		<ul>
-			<li><Text of={m.account_termsLicence} /></li>
-			<li><Text of={m.account_termsHistory} /></li>
-			<li><Text of={m.account_termsShown} /></li>
-		</ul>
-		<a class="more" href={localize('/terms')} target="_blank">
-			<Text of={m.account_termsRead} />
-			<Icon name="external" size={16} />
-		</a>
-		<Checkbox
-			label={m.account_termsAccept}
-			name="terms"
-			value="yes"
-			checked={form?.terms ?? false}
-			error={form?.termsMissing ? m.account_termsRequired : undefined}
-			required
+		<NameFields
+			values={form?.values ?? data.values}
+			{errors}
+			{display}
+			number={data.number}
+			level={2}
 		/>
-	</section>
 
-	{#if data.redirectTo}<input type="hidden" name="redirectTo" value={data.redirectTo} />{/if}
-	<Button type="submit" variant="primary" icon="done" label={m.account_setupSave} busy={saving} />
-</form>
+		<RadioGroup
+			label={m.account_display}
+			name="display"
+			bind:value={display}
+			hint={m.account_displaySwitch}
+			options={DISPLAY_OPTIONS}
+		/>
 
-<form
-	method="POST"
-	action={`${localize('/account')}?/delete`}
-	class={['leave', vertical ? 'v' : 'h']}
->
-	<h2><Text of={m.account_delete} /></h2>
-	<p class="dim"><Text of={m.account_deleteGoes} /></p>
-	<Checkbox label={m.account_deleteSure} name="sure" value="yes" required />
-	<Button type="submit" variant="danger" label={m.account_delete} />
-</form>
+		<section class="terms" aria-labelledby="terms-title">
+			<h2 id="terms-title"><Text of={m.account_termsShort} /></h2>
+			<ul>
+				<li><Text of={m.account_termsLicence} /></li>
+				<li><Text of={m.account_termsHistory} /></li>
+				<li><Text of={m.account_termsShown} /></li>
+			</ul>
+			<a class="more" href={localize('/terms')} target="_blank">
+				<Text of={m.account_termsRead} />
+				<Icon name="external" size={16} />
+			</a>
+			<Checkbox
+				label={m.account_termsAccept}
+				name="terms"
+				value="yes"
+				checked={form?.terms ?? false}
+				error={form?.termsMissing ? m.account_termsRequired : undefined}
+				required
+			/>
+		</section>
+
+		{#if data.redirectTo}<input type="hidden" name="redirectTo" value={data.redirectTo} />{/if}
+		<div class="send">
+			<Button
+				type="submit"
+				variant="primary"
+				icon="done"
+				label={m.account_setupSave}
+				busy={saving}
+			/>
+		</div>
+	</form>
+
+	<details class="leave">
+		<summary><Text of={m.account_setupDecline} /></summary>
+		<form method="POST" action={`${localize('/account')}?/delete`} class="leave-form">
+			<p class="dim"><Text of={m.account_deleteGoes} /></p>
+			<Checkbox label={m.account_deleteSure} name="sure" value="yes" required />
+			<Button type="submit" variant="danger" label={m.account_delete} />
+		</form>
+	</details>
+</div>
 
 <style>
-	.setup {
-		display: flex;
-	}
-
 	h1,
 	h2,
 	p {
 		margin: 0;
 	}
 
-	/* Turning the terms down: the sign-in, and the address with it, can go. */
-	.leave {
+	.page,
+	.setup {
 		display: flex;
-		gap: 0.875rem;
-	}
-
-	.leave h2 {
-		font-size: 1.125rem;
-		font-weight: 600;
 	}
 
 	.dim {
 		color: var(--color-dim);
-	}
-
-	.h.leave {
-		gap: 0.875rem;
-		padding-top: 0;
-		margin-top: 3rem;
-	}
-
-	.h.leave > :global(.button) {
-		align-self: flex-start;
 	}
 
 	.terms {
@@ -150,7 +135,7 @@
 		gap: 0.875rem;
 		padding: 1.25rem;
 		border: 1px solid var(--color-hairline);
-		border-radius: var(--radius-lg);
+		border-radius: 1.25rem;
 		background: var(--color-sheet);
 	}
 
@@ -175,65 +160,115 @@
 		font-weight: 500;
 	}
 
-	/* Across: one column down the page. */
+	.leave summary {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+		color: var(--color-dim);
+		font-size: 0.9375rem;
+		text-decoration: underline;
+		text-decoration-color: var(--color-hairline);
+		text-underline-offset: 0.25em;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.leave summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.leave summary:hover {
+		color: var(--color-danger);
+	}
+
+	.leave-form {
+		display: flex;
+		gap: 0.875rem;
+	}
+
+	/* ---------- across: one column down the page ---------- */
+
 	.h {
 		flex-direction: column;
-		gap: 2rem;
+		gap: 2.5rem;
 		max-width: 44rem;
 		margin: 0 auto;
-		padding-top: clamp(1rem, 4vh, 3rem);
+		padding: clamp(1rem, 4vh, 3rem) var(--space) 2rem;
+	}
+
+	.h .setup {
+		flex-direction: column;
+		gap: 2rem;
 	}
 
 	.h .head {
 		display: flex;
 		flex-direction: column;
-		gap: 0.75rem;
+		gap: 0.625rem;
 	}
 
 	.h h1 {
-		font-size: var(--text-2xl);
-		font-weight: 400;
+		font-size: clamp(1.75rem, 4vw, 2.25rem);
+		font-weight: 600;
 		letter-spacing: -0.02em;
-		line-height: var(--text-2xl--line-height);
+		line-height: 1.15;
 	}
 
 	.h .lead {
 		color: var(--color-dim);
-		font-size: var(--text-lg);
-		line-height: var(--text-lg--line-height);
+		font-size: 1.0625rem;
+		line-height: 1.5;
 	}
 
 	.h .terms,
-	.h .terms ul {
+	.h .terms ul,
+	.h .leave-form {
 		flex-direction: column;
 	}
 
-	.h > :global(.button) {
+	.h .send,
+	.h .leave-form > :global(.button) {
 		align-self: flex-start;
 	}
 
-	/* In columns, from the left: the welcome, the parts of the name, how it is
-	   shown, the terms and the button, along the canvas. */
+	.h .leave-form {
+		padding: 1rem 0 0;
+	}
+
+	/* ---------- in columns, from the left: the welcome, the parts of the name,
+	   how it is shown, the terms and the button, along the canvas ---------- */
+
 	.v {
 		align-items: stretch;
 		gap: clamp(1.5rem, 3vw, 2.5rem);
 		height: 100%;
 	}
 
+	.v .setup {
+		align-items: stretch;
+		gap: clamp(1.5rem, 3vw, 2.5rem);
+		height: 100%;
+	}
+
+	.v > *,
+	.v .setup > *,
+	.v .head > * {
+		flex-shrink: 0;
+	}
+
 	.v .head {
 		display: flex;
-		gap: 1.25rem;
-		padding-top: clamp(0.5rem, 3vh, 2rem);
+		gap: 1rem;
 	}
 
 	.v h1 {
-		font-size: clamp(1.875rem, min(4vw, 6vh), 2.75rem);
+		font-size: clamp(1.875rem, min(4vw, 6vh), 2.5rem);
 		font-weight: 400;
 	}
 
 	.v .lead {
 		color: var(--color-dim);
-		font-size: 1.25rem;
+		font-size: 1.125rem;
 	}
 
 	.v :global(.mongol) {
@@ -270,8 +305,29 @@
 		flex-direction: column;
 	}
 
-	.v > :global(.notice),
-	.v > :global(.button) {
+	.v .send,
+	.v .setup > :global(.notice) {
 		align-self: flex-start;
+	}
+
+	.v .leave {
+		display: flex;
+		align-items: flex-start;
+		gap: 1rem;
+		padding-left: 1.5rem;
+		border-left: 1px solid var(--color-hairline);
+	}
+
+	.v .leave summary {
+		flex-direction: column;
+		writing-mode: vertical-lr;
+		min-height: 0;
+		min-width: 2.75rem;
+	}
+
+	.v .leave-form {
+		flex-direction: row;
+		align-items: flex-start;
+		height: 100%;
 	}
 </style>

@@ -1,7 +1,8 @@
 <script lang="ts">
-	// A person on the admin pages: their name as the site shows names, and
-	// always their number, linked to their admin page unless `link` is false.
-	// Editors see the name even of someone shown by number elsewhere.
+	// A person on the admin pages: their name as the site shows names, linked
+	// to their admin page unless `link` is false. Editors see the name even of
+	// someone shown by number elsewhere; the number stands in only for someone
+	// with no name yet, or beside the name where `number` asks for it.
 	import type { FullName } from '#lib/people.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Figure from '#lib/ui/Figure.svelte';
@@ -12,17 +13,19 @@
 		id: number;
 		name: FullName | null | undefined;
 		link?: boolean;
+		/** The number beside the name too. */
+		number?: boolean;
 		class?: string;
 	};
 
-	let { id, name, link = true, class: className }: Props = $props();
+	let { id, name, link = true, number = false, class: className }: Props = $props();
 
 	const vertical = isVertical();
 </script>
 
 {#snippet inside()}
 	{#if name}<Name person={{ id, name }} class="script" />{/if}
-	<span class="number"><Figure of={sayNumbered(id)} /></span>
+	{#if !name || number}<span class="number"><Figure of={sayNumbered(id)} /></span>{/if}
 {/snippet}
 
 {#if link}

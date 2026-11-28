@@ -21,7 +21,7 @@ import {
 import { freshDb } from '../test/db.ts';
 import { abilities, NONE, type Subject } from './abilities.ts';
 import { proposalFromForm } from './entry.ts';
-import { utcTime } from './forms.ts';
+import { ulaanbaatarField, ulaanbaatarTime } from '#lib/admin/time.ts';
 import { asNumber, overview, personDetail, searchPeople } from './people.ts';
 import { ownerRecoverySql, resetPasskeys, setVerified } from './recovery.ts';
 import { openSeal, SEAL_MINUTES, sealPlan } from './seal.ts';
@@ -136,14 +136,23 @@ describe('the rollback seal', () => {
 });
 
 describe('form fields', () => {
-	it('reads times as UTC, from a datetime field or with a zone', () => {
-		expect(utcTime('2026-11-28T10:00')).toBe('2026-11-28T10:00:00.000Z');
-		expect(utcTime('2026-11-28 10:00:30')).toBe('2026-11-28T10:00:30.000Z');
-		expect(utcTime('2026-11-28')).toBe('2026-11-28T00:00:00.000Z');
-		expect(utcTime('2026-11-28T10:00+08:00')).toBe('2026-11-28T02:00:00.000Z');
+	it('reads a typed time as Ulaanbaatar’s and keeps a time with a zone in its own', () => {
+		expect(ulaanbaatarTime('2026-11-28T10:00')).toBe('2026-11-28T02:00:00.000Z');
+		expect(ulaanbaatarTime('2026-11-28 10:00:30')).toBe('2026-11-28T02:00:30.000Z');
+		expect(ulaanbaatarTime('2026-11-28')).toBe('2026-11-27T16:00:00.000Z');
+		expect(ulaanbaatarTime('2026-11-28T10:00Z')).toBe('2026-11-28T10:00:00.000Z');
+		expect(ulaanbaatarTime('2026-11-28T10:00+09:00')).toBe('2026-11-28T01:00:00.000Z');
 		for (const bad of ['', 'yesterday', '2026-13-40T10:00', 10, null, "2026-11-28T10:00'"]) {
-			expect(utcTime(bad)).toBeNull();
+			expect(ulaanbaatarTime(bad)).toBeNull();
 		}
+	});
+
+	it('shows a moment in a datetime field as Ulaanbaatar’s', () => {
+		expect(ulaanbaatarField('2026-11-28T02:00:00.000Z')).toBe('2026-11-28T10:00');
+		expect(ulaanbaatarField('2026-11-27T20:30:00.000Z')).toBe('2026-11-28T04:30');
+		expect(ulaanbaatarTime(ulaanbaatarField('2026-11-28T02:00:00.000Z'))).toBe(
+			'2026-11-28T02:00:00.000Z'
+		);
 	});
 
 	it('reads a contributor number however it is typed', () => {

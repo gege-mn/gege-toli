@@ -6,7 +6,7 @@
 	import { onMount } from 'svelte';
 	import type { ScriptInputLabels } from '#lib/bichig/labels.ts';
 	import { m } from '#lib/paraglide/messages.js';
-	import { getLocale } from '#lib/shell/locale.ts';
+	import { getLocale, isVertical } from '#lib/shell/locale.ts';
 	import ScriptInput from '#lib/ui/ScriptInput.svelte';
 	import { lintLocale, scriptInputLabels } from '#lib/ui/script-labels.ts';
 	import TextField from '#lib/ui/TextField.svelte';
@@ -51,9 +51,11 @@
 	let js = $state(false);
 	onMount(() => (js = true));
 
+	// The legend is spoken Cyrillic; the bichig site keeps ScriptInput's own bichig legend.
+	const vertical = isVertical();
 	const labels = $derived<Partial<ScriptInputLabels>>({
 		...scriptInputLabels(),
-		...(legend ? { label: legend } : {})
+		...(legend && !vertical ? { label: legend } : {})
 	});
 </script>
 

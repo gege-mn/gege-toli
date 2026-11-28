@@ -7,15 +7,17 @@
 	import { enhance, type SubmitFunction } from '$app/forms';
 	import { refreshAll } from '$app/navigation';
 	import NameFields from '#lib/account/NameFields.svelte';
-	import { nameError } from '#lib/account/name.ts';
+	import { fullIn, nameError } from '#lib/account/name.ts';
 	import PasskeyAction from '#lib/account/PasskeyAction.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Badge from '#lib/ui/Badge.svelte';
+	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Card from '#lib/ui/Card.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import { roleLabel, sayDate, sayNumeral } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
@@ -48,6 +50,13 @@
 
 	const nameForm = $derived(form?.form === 'name' ? form : null);
 	const nameErrors = $derived((nameForm && 'errors' in nameForm && nameForm.errors) || []);
+	const shown = $derived({
+		bichig: fullIn(data.values, 'bichig'),
+		cyrillic: fullIn(data.values, 'cyrillic'),
+		latin: fullIn(data.values, 'latin')
+	});
+	/** The name form stays open while it has something to say. */
+	const editing = $derived(nameErrors.length > 0 || shown.bichig === '');
 	const hasPasskeys = $derived(data.passkeys.length > 0);
 	// Adding or removing a passkey on an account that has one needs one confirmed first.
 	const mayChange = $derived(!hasPasskeys || data.passkeyRecent);
@@ -73,6 +82,17 @@
 <div class={['account', vertical ? 'v' : 'h']}>
 	<header class="head">
 		<h1><Text of={m.account} /></h1>
+		{#if shown.bichig}
+			<div class="me">
+				<Bichig text={shown.bichig} twin={shown.cyrillic || undefined} size="xl" class="me-art" />
+				{#if shown.cyrillic || shown.latin}
+					<div class="me-captions" aria-hidden={shown.cyrillic ? 'true' : undefined}>
+						{#if shown.cyrillic}<p lang="mn-Cyrl">{shown.cyrillic}</p>{/if}
+						{#if shown.latin}<p class="dim" lang="mn-Latn">{shown.latin}</p>{/if}
+					</div>
+				{/if}
+			</div>
+		{/if}
 		<dl class="who">
 			<div>
 				<dt><Text of={m.account_number} /></dt>
@@ -103,20 +123,26 @@
 
 	<Card as="section" class="part" aria-labelledby="name-title">
 		<h2 id="name-title"><Text of={m.account_nameTitle} /></h2>
-		<form method="POST" action="?/name" class="stack" use:enhance={keep('name')}>
-			{#if nameForm && 'saved' in nameForm}
-				<Notice tone="success" live text={m.account_saved} />
-			{:else if nameErrors.length > 0}
-				<Notice tone="error" text={nameError(nameErrors) ?? m.account_errorForm} />
-			{/if}
-			<NameFields
-				values={(nameForm && 'values' in nameForm && nameForm.values) || data.values}
-				errors={nameErrors}
-				display={data.display}
-				number={data.number}
-			/>
-			<Button type="submit" variant="primary" label={m.account_save} busy={busy === 'name'} />
-		</form>
+		{#if nameForm && 'saved' in nameForm}
+			<Notice tone="success" live text={m.account_saved} />
+		{/if}
+		<details class="edit" open={editing}>
+			<summary class="edit-open">
+				<Icon name="edit" size={16} /><Text of={m.account_nameEdit} />
+			</summary>
+			<form method="POST" action="?/name" class="stack" use:enhance={keep('name')}>
+				{#if nameErrors.length > 0}
+					<Notice tone="error" text={nameError(nameErrors) ?? m.account_errorForm} />
+				{/if}
+				<NameFields
+					values={(nameForm && 'values' in nameForm && nameForm.values) || data.values}
+					errors={nameErrors}
+					display={data.display}
+					number={data.number}
+				/>
+				<Button type="submit" variant="primary" label={m.account_save} busy={busy === 'name'} />
+			</form>
+		</details>
 	</Card>
 
 	<Card as="section" class="part" aria-labelledby="display-title">
@@ -223,42 +249,45 @@
 		<p class="dim"><Text of={m.account_signOutAllHint} /></p>
 	</Card>
 
-	<Card as="section" class="part danger-zone" aria-labelledby="delete-title">
-		<h2 id="delete-title"><Text of={m.account_delete} /></h2>
+	<section class="part danger-zone" aria-labelledby="delete-title">
 		{#if data.role === 'owner'}
+			<h2 id="delete-title"><Text of={m.account_delete} /></h2>
 			<p class="dim"><Text of={m.account_deleteOwner} /></p>
 		{:else}
-			<ul class="facts">
-				<li><Text of={m.account_deleteGoes} /></li>
-				<li><Text of={m.account_deleteStays} /></li>
-				<li><Text of={m.account_deleteAgain} /></li>
-			</ul>
-			<form method="POST" action="?/delete" class="stack" use:enhance={keep('delete')}>
-				<Checkbox
-					label={m.account_deleteSure}
-					name="sure"
-					value="yes"
-					error={form?.form === 'delete' && 'code' in form && form.code === 'unsure'
-						? m.account_deleteSureRequired
-						: undefined}
-					required
-				/>
-				{#if deleteProblem && !(form?.form === 'delete' && 'code' in form && form.code === 'unsure')}
-					<Notice tone="error" text={deleteProblem} />
-				{/if}
-				{#if hasPasskeys && !data.passkeyRecent}
-					<p class="dim"><Text of={m.account_deletePasskeyFirst} /></p>
-				{/if}
-				<Button
-					type="submit"
-					variant="danger"
-					label={m.account_delete}
-					busy={busy === 'delete'}
-					disabled={hasPasskeys && !data.passkeyRecent}
-				/>
-			</form>
+			<details class="leave" open={form?.form === 'delete'}>
+				<summary><h2 id="delete-title"><Text of={m.account_delete} /></h2></summary>
+				<ul class="facts">
+					<li><Text of={m.account_deleteGoes} /></li>
+					<li><Text of={m.account_deleteStays} /></li>
+					<li><Text of={m.account_deleteAgain} /></li>
+				</ul>
+				<form method="POST" action="?/delete" class="stack" use:enhance={keep('delete')}>
+					<Checkbox
+						label={m.account_deleteSure}
+						name="sure"
+						value="yes"
+						error={form?.form === 'delete' && 'code' in form && form.code === 'unsure'
+							? m.account_deleteSureRequired
+							: undefined}
+						required
+					/>
+					{#if deleteProblem && !(form?.form === 'delete' && 'code' in form && form.code === 'unsure')}
+						<Notice tone="error" text={deleteProblem} />
+					{/if}
+					{#if hasPasskeys && !data.passkeyRecent}
+						<p class="dim"><Text of={m.account_deletePasskeyFirst} /></p>
+					{/if}
+					<Button
+						type="submit"
+						variant="danger"
+						label={m.account_delete}
+						busy={busy === 'delete'}
+						disabled={hasPasskeys && !data.passkeyRecent}
+					/>
+				</form>
+			</details>
 		{/if}
-	</Card>
+	</section>
 </div>
 
 <style>
@@ -340,9 +369,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.5rem;
-		padding: 0.875rem 1rem;
-		border-radius: var(--radius-md);
-		background: var(--color-wash);
+		padding: 0.875rem 0 0;
+		border-top: 1px solid var(--color-hairline);
 	}
 
 	.passkey-name {
@@ -384,6 +412,86 @@
 		line-height: 1.5;
 	}
 
+	.me {
+		display: flex;
+		align-items: flex-start;
+		gap: 1rem;
+	}
+
+	.me :global(.me-art) {
+		max-height: 12rem;
+		color: var(--color-acc);
+	}
+
+	.me-captions {
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+		font-size: 1.125rem;
+	}
+
+	.edit-open,
+	.leave summary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 2.75rem;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.edit-open {
+		padding: 0 1rem;
+		border: 1px solid var(--color-edge);
+		border-radius: 0.875rem;
+		color: var(--color-ink);
+		font-weight: 500;
+	}
+
+	.edit-open:hover {
+		border-color: var(--color-acc);
+		color: var(--color-acc);
+	}
+
+	.edit[open] > .edit-open {
+		display: none;
+	}
+
+	.edit-open::-webkit-details-marker,
+	.leave summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.leave summary h2 {
+		color: var(--color-danger);
+		font-size: 1rem;
+		font-weight: 500;
+	}
+
+	.leave summary::after {
+		content: '';
+		width: 0.5rem;
+		height: 0.5rem;
+		border-right: 1.5px solid var(--color-danger);
+		border-bottom: 1.5px solid var(--color-danger);
+		transform: rotate(45deg) translateY(-2px);
+	}
+
+	.leave[open] summary {
+		margin-bottom: 0.75rem;
+	}
+
+	.danger-zone {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		padding: 0 0.25rem;
+	}
+
+	.leave > :not(summary) + :not(summary) {
+		margin-top: 0.75rem;
+	}
+
 	.account :global(.bare > .label) {
 		position: absolute;
 		width: 1px;
@@ -403,17 +511,33 @@
 
 	.h .head {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-end;
-		justify-content: space-between;
-		gap: 1rem;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	/* The passkey's two actions side by side; one opened takes the whole row. */
+	.h .passkey {
+		flex-flow: row wrap;
+		column-gap: 1.25rem;
+	}
+
+	.h .passkey > :not(.more),
+	.h .more[open] {
+		flex-basis: 100%;
+	}
+
+	.h .me {
+		padding: 1.25rem 1.5rem;
+		border: 1px solid var(--color-hairline);
+		border-radius: 1.25rem;
+		background: color-mix(in srgb, var(--color-paper) 96%, var(--color-acc));
 	}
 
 	.h h1 {
-		font-size: var(--text-2xl);
-		font-weight: 400;
+		font-size: clamp(1.75rem, 4vw, 2.25rem);
+		font-weight: 600;
 		letter-spacing: -0.02em;
-		line-height: var(--text-2xl--line-height);
+		line-height: 1.15;
 	}
 
 	/* In columns: each part a box along the canvas, read from its title. */
@@ -446,6 +570,39 @@
 
 	.v .who {
 		flex-direction: column;
+	}
+
+	.v .me,
+	.v .me-captions,
+	.v .edit[open],
+	.v .leave[open] {
+		display: flex;
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 1rem;
+		max-height: 100%;
+	}
+
+	.v .me-captions p {
+		writing-mode: vertical-lr;
+		white-space: nowrap;
+	}
+
+	.v .edit-open,
+	.v .leave summary {
+		flex-direction: column;
+		padding: 1rem 0;
+		width: 2.75rem;
+	}
+
+	.v .danger-zone {
+		flex-direction: row;
+	}
+
+	.v .passkey {
+		padding: 0 0 0 0.875rem;
+		border-top: 0;
+		border-left: 1px solid var(--color-hairline);
 	}
 
 	.v .who > div,

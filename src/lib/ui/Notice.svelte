@@ -112,9 +112,11 @@
 		color: var(--tone);
 	}
 
+	/* Under its icon and padding, and often under a field's label too, where
+	   a percentage has no height to resolve against. */
 	.upright :global(.mongol) {
 		--leading: 1.6;
-		max-height: 100%;
+		max-height: calc(var(--room, 100vh) - 7rem);
 	}
 
 	.upright > :global(svg) {
