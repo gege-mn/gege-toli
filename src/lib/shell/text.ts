@@ -447,7 +447,6 @@ const ROMAN = {
 	word_onward: 'tere ni basa solibai', // Тэр нь бас солигдсон
 	word_replaces: 'ene üge-ber soliγsan bičilge', // Энэ үгээр сольсон бичлэг
 	word_replacesHint: 'küčün ügei boluγsan, orun-a ni ene üge oruγsan.', // Хүчингүй болсон, оронд нь энэ үг орсон.
-	word_unstableTitle: 'toγtaburi ügei n', // Тогтворгүй н
 	word_unstableText: 'üge-yin ečüs-ün n ǰarim nökür-ün emün-e l γarun-a.', // Үгийн эцсийн н зарим нөхцөлийн өмнө л гарна.
 	word_cite: 'isi tataqu', // Иш татах
 	word_citeAuthors: 'gege toli-yin orulčaγčid', // Гэгэ толийн оролцогчид
@@ -500,7 +499,6 @@ const ROMAN = {
 	history_fieldUnstableN: 'toγtaburi ügei n', // Тогтворгүй н
 	history_fieldReview: 'qinalta', // Хяналт
 	history_fieldReplacedBy: 'orun-a ni oruγsan üge', // Оронд нь орсон үг
-	history_first: 'angq-a eyin nemegsen', // Анх ингэж нэмсэн
 	history_bichigChanged: 'bičilge-yi ögerečilegsen', // Бичлэгийг өөрчилсөн
 	history_romanChanged: 'latin bičilge-yi ögerečilegsen', // Латин бичлэгийг өөрчилсөн
 	history_cyrillicChanged: 'khirill üge-yi ögerečilegsen', // Кирилл үгийг өөрчилсөн
