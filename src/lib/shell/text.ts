@@ -42,6 +42,7 @@ const ROMAN = {
 	navSearch: 'qaiqu', // Хайх
 	navSuggestions: 'sanal', // Санал
 	navChanges: 'ögerečilelte', // Өөрчлөлт
+	navPeople: 'orulčaγčid', // Оролцогчид
 	navDownload: 'tataqu', // Татах
 	navAbout: 'tuqai', // Тухай
 	goHome: 'niγur qaγudasu', // Нүүр хуудас
@@ -376,7 +377,8 @@ const ROMAN = {
 	info_dlZipHint:
 		'GitHub deger-e-ki toli-yin qabtasu-yi bütün-iyer ni niγen ZIP fayil-iyar tatan-a.', // GitHub дээрх толийн хавтсыг бүтнээр нь нэг ZIP файлаар татна.
 	info_dlBrowse: 'GitHub deger-e üǰekü', // GitHub дээр үзэх
-	info_dlFirst: 'sar-a büri-yin qaγulbur ende γarču ekilekü edür {date}', // Сар бүрийн хуулбар энд гарч эхлэх өдөр: {date}
+	info_dlFirst:
+		'edür büri ulaγanbaγatur-un čaγ-iyar 11 čaγ-tu šinečileǰü, sar-a büri-yin qaγulbur-i {date} edür-eče ende γarγan-a.', // Өдөр бүр Улаанбаатарын цагаар 11:00-д шинэчилж, сар бүрийн хуулбарыг {date} өдрөөс энд гаргана.
 	info_dlSnapshotFiles: 'sar-a-yin qaγulbur {date}', // Сарын хуулбар, {date}
 	info_dlFormats: 'ali kelberi-yi songγuqu bui?', // Аль хэлбэрийг сонгох вэ?
 	info_dlCsvTitle: 'qüsnegt', // Хүснэгт
@@ -398,15 +400,14 @@ const ROMAN = {
 	info_dlCheckLead:
 		'fayil-iyan SHA256SUMS fayil-tai nigen qabtasu-du kigeged ene tusiyal-i aǰillaγulun-a.', // Файлаа SHA256SUMS файлтай нэг хавтсанд хийгээд энэ тушаалыг ажиллуулна:
 	info_dlCheckOk: 'OK γarbal fayil bürin bütün.', // OK гарвал файл бүрэн бүтэн.
-	info_dlToday: 'önüdür-ün öggügdel', // Өнөөдрийн өгөгдөл
+	info_dlToday: 'edür büri-yin γarγalta', // Өдөр бүрийн гаргалт
 	info_dlTodayLead:
 		'edür büri ulaγanbaγatur-un čaγ-iyar 11 čaγ-tu sin-e-ber γarγadaγ. šaqaγ-a ügei, GitHub deger-e-ki öggügdel-ün qabtasu-tai yaγ adali fayil.', // Өдөр бүр Улаанбаатарын цагаар 11:00-д шинээр гаргадаг. Шахаагүй, GitHub дээрх data хавтсан дахь файлтай яг ижил.
 	info_dlHead: 'segül-ün ögerečilelte, toγ-a, fayil büri-yin kemǰiy-e, SHA 256', // Сүүлийн өөрчлөлт, тоо, файл бүрийн хэмжээ, SHA-256
 	info_dlEvents: 'ögerečilelte-yin büridkel', // Өөрчлөлтийн бүртгэл
 	info_dlExported: 'γarγaγsan {date}', // Гаргасан: {date}
-	info_dlNoExport: 'önüdür-ün öggügdel qaraqan γaraγ-a ügei', // Өнөөдрийн өгөгдөл хараахан гараагүй
-	info_dlNoExportHint:
-		'ulaγanbaγatur-un čaγ-iyar 11 čaγ-tu γarun-a. tere kürtel-e GitHub deger-e-eče tataγarai.', // Улаанбаатарын цагаар 11:00-д гарна. Тэр хүртэл GitHub-аас татаарай.
+	info_dlNoExport: 'önüdür-ün γarγalta qaraqan γaraγ-a ügei', // Өнөөдрийн гаргалт хараахан гараагүй
+	info_dlNoExportHint: 'tere kürtel-e GitHub deger-e-eče tataγarai.', // Тэр хүртэл GitHub-аас татаарай.
 	info_dlZip: 'ZIP fayil tataqu', // ZIP файл татах
 	info_dlReadme: 'README ungsiqu', // README унших
 	info_peopleTitle: 'orulčaγčid', // Оролцогчид
@@ -428,7 +429,8 @@ const ROMAN = {
 	info_suggestion: 'sanal', // Санал
 	info_work: 'kigsen aǰil', // Хийсэн ажил
 	info_reviewedCount: '{count} üge qinaγsan', // {count} үг хянасан
-	info_importedCount: '{count} üge oruγuluγsan', // {count} үг оруулсан
+	info_reviewedOne: '{count} üge qinaγsan', // {count} үг хянасан
+	info_importedCount: '{count} mör oruγuluγsan', // {count} мөр оруулсан
 	info_imported: 'oruγuluγsan üge', // Оруулсан үг
 	// An entry: /w/[id]
 	word_romanization: 'γaliγ', // Галиг
@@ -536,10 +538,12 @@ const ROMAN = {
 	changes_feed: 'RSS suwaγ-iyar daγaqu', // RSS сувгаар дагах
 	changes_log: 'bügüde büridkel', // Бүх бүртгэл
 	changes_changed: 'ögerečilegsen', // Өөрчилсөн
-	changes_began: 'toli {count} üge-tei ekilegsen', // Толь {count} үгтэй эхэлсэн
+	changes_began: 'toli {count} mör-tei ekilegsen', // Толь {count} мөртэй эхэлсэн
+	changes_beganSplit: 'egün-ü {words} ni üge, {rejected} ni buruγu γeǰü qasuγsan kelberi.', // Үүний {words} нь үг, {rejected} нь буруу гэж хассан хэлбэр.
 	changes_beganSee: 'büridkel-eče üǰekü', // Бүртгэлээс үзэх
 	changes_since:
 		'emün-e ni qinaǰu siidügsen üges kebeber-iyen oruγsan. tegün-eče qoyisi kigsen ögerečilelte ende γarun-a.', // Өмнө нь хянаж шийдсэн үгс хэвээрээ орсон. Түүнээс хойш хийсэн өөрчлөлт энд гарна.
+	changes_reviewsTitle: 'ekilekü-eče emün-e qinaγsan', // Эхлэхээс өмнө хянасан
 
 	// The event log: /log, /log/[n]
 	log_typeImport: 'gege toli-dur oruγuluγsan', // Гэгэ толинд оруулсан
@@ -653,6 +657,7 @@ const ROMAN = {
 	scriptInput_draft: 'kirill-eče qörbegülkü', // Кириллээс хөрвүүлэх
 	scriptInput_draftInput: 'kirill üge', // Кирилл үг
 	scriptInput_draftButton: 'qörbegülkü', // Хөрвүүлэх
+	scriptInput_draftWaiting: 'eqileγed kirill-iyer bičin-e üü.', // Эхлээд кириллээр бичнэ үү.
 	scriptInput_drafting: 'qörbegülǰü bain-a', // Хөрвүүлж байна…
 	scriptInput_draftNone: 'ene üge-yi qörbegülǰü čidaγsan ügei. γaliγ-iyar bičin-e üü.', // Энэ үгийг хөрвүүлж чадсангүй. Галигаар бичнэ үү.
 	scriptInput_draftFailed: 'qörbegülǰü čidaγsan ügei. daqin oruldun-a uu.', // Хөрвүүлж чадсангүй. Дахин оролдоно уу.

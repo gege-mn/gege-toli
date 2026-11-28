@@ -259,50 +259,52 @@
 			optional
 			group
 		>
-			<ol class="rows">
-				{#each misspellings as row, i (row.key)}
-					<li class="row misspelling">
-						<SpellingInput
-							bind:value={row.bichig}
-							bind:roman={row.roman}
-							bind:valid={row.valid}
-							name="misspelling"
-							romanName="misspellingRoman"
-							label={m.ed_fieldMisspellings}
-							legend={spoken(m.ed_fieldMisspellings)}
-							optional
-						/>
-						{#if js}
-							<Button
-								label={m.ed_remove}
-								icon="close"
-								iconOnly
-								size="sm"
-								variant="quiet"
-								onclick={() => misspellings.splice(i, 1)}
-							/>
+			<div class="list-field">
+				{#if misspellings.length > 0 || !js}<ol class="rows">
+						{#each misspellings as row, i (row.key)}
+							<li class="row misspelling">
+								<SpellingInput
+									bind:value={row.bichig}
+									bind:roman={row.roman}
+									bind:valid={row.valid}
+									name="misspelling"
+									romanName="misspellingRoman"
+									label={m.ed_fieldMisspellings}
+									legend={spoken(m.ed_fieldMisspellings)}
+									optional
+								/>
+								{#if js}
+									<Button
+										label={m.ed_remove}
+										icon="close"
+										iconOnly
+										size="sm"
+										variant="quiet"
+										onclick={() => misspellings.splice(i, 1)}
+									/>
+								{/if}
+							</li>
+						{/each}
+						{#if !js}
+							<li class="row misspelling">
+								<SpellingInput
+									name="misspelling"
+									romanName="misspellingRoman"
+									label={m.ed_fieldMisspellings}
+									optional
+								/>
+							</li>
 						{/if}
-					</li>
-				{/each}
-				{#if !js}
-					<li class="row misspelling">
-						<SpellingInput
-							name="misspelling"
-							romanName="misspellingRoman"
-							label={m.ed_fieldMisspellings}
-							optional
-						/>
-					</li>
+					</ol>{/if}
+				{#if js}
+					<Button
+						label={m.ed_addMisspelling}
+						icon="plus"
+						size="sm"
+						onclick={() => misspellings.push({ key: key(), bichig: '', roman: '', valid: false })}
+					/>
 				{/if}
-			</ol>
-			{#if js}
-				<Button
-					label={m.ed_addMisspelling}
-					icon="plus"
-					size="sm"
-					onclick={() => misspellings.push({ key: key(), bichig: '', roman: '', valid: false })}
-				/>
-			{/if}
+			</div>
 		</Field>
 	</div>
 
@@ -360,11 +362,15 @@
 		list-style: none;
 	}
 
+	/* The whole width of the field, so a row's input is as wide as it may be
+	   and the add button starts under the rows, not after them. */
 	.list-field {
 		display: flex;
+		flex: 1;
 		flex-direction: column;
 		align-items: flex-start;
 		gap: 0.25rem;
+		min-width: 0;
 	}
 
 	.row {

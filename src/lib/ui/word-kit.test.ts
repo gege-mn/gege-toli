@@ -80,20 +80,20 @@ describe('scriptHtml and pieces', () => {
 describe('numbers and dates', () => {
 	it('are Latin digits on the bichig site too, one date style in Mongolian', () => {
 		expect(numeral(3230)).toBe('3230');
-		expect(day('2026-11-27', 'en')).toBe('27 November 2026');
+		expect(day('2026-11-27', 'en')).toBe('Nov 27, 2026');
 		expect(day('2026-11-27T23:30:00.000Z', 'mn-MN')).toBe('2026.11.27');
 		expect(day('2026-11-27', 'mn-Mong')).toBe('2026.11.27');
 		// A moment is in Ulaanbaatar's time, eight hours ahead of UTC.
 		expect(moment('2026-11-27T09:05:00.000Z', 'mn-MN')).toBe('2026.11.27 17:05');
 		expect(moment('2026-11-27T20:30:00.000Z', 'mn-Mong')).toBe('2026.11.28 04:30');
-		expect(moment('2026-11-27T09:05:00.000Z', 'en')).toBe('27 November 2026, 17:05');
+		expect(moment('2026-11-27T09:05:00.000Z', 'en')).toBe('Nov 27, 2026, 17:05');
 		expect(clock('2026-11-27T09:05:00.000Z')).toBe('17:05');
 	});
 
 	it('stand in a <time> with the machine date', () => {
 		const en = renderIn('en', When, { at: '2026-11-27T09:05:00.000Z', time: true }).body;
 		expect(en).toContain('datetime="2026-11-27T09:05:00.000Z"');
-		expect(en).toContain('27 November 2026, 17:05');
+		expect(en).toContain('Nov 27, 2026, 17:05');
 		const bichig = renderIn('mn-Mong', When, { at: '2026-11-27' }).body;
 		// Latin digits lie in the column as they are: no twin.
 		expect(bichig).toMatch(
@@ -234,7 +234,7 @@ describe('FieldChanges', () => {
 		expect(en).toContain('Checked by');
 		expect(en).not.toContain('Language');
 		expect(en).toContain('Batmend Ganbaatar');
-		expect(en).toContain('27 November 2026');
+		expect(en).toContain('Nov 27, 2026');
 	});
 });
 
@@ -258,7 +258,7 @@ describe('EventCard', () => {
 		const en = renderIn('en', EventCard, props).body;
 		expect(en).toContain('<li');
 		expect(en).toContain('Edited');
-		expect(en).toContain('27 November 2026, 17:05');
+		expect(en).toContain('Nov 27, 2026, 17:05');
 		expect(en).toContain('Batmend Ganbaatar');
 		expect(en).toContain('Төлөөний үг');
 		expect(en).toContain('href="/en/suggestions/7"');
@@ -338,7 +338,7 @@ describe('EventList', () => {
 		expect(en).toContain('ийм');
 		expect(en).toContain('Imported');
 		expect(en).toContain('Batmend Ganbaatar');
-		expect(en).toContain('27 November 2026, 08:00');
+		expect(en).toContain('Nov 27, 2026, 08:00');
 		expect(en).toContain('href="/en/log/53643"');
 		expect(en).toContain(HASH.slice(0, 12));
 		expect(en).not.toContain(HASH);
@@ -362,14 +362,28 @@ describe('Beginning', () => {
 
 	it('reads the import as one line: how many words, when, by whom, and where to see them', () => {
 		const en = renderIn('en', Beginning, { of }).body;
-		expect(en).toContain('The dictionary began with 53,643 words');
-		expect(en).toContain('27 November 2026');
+		expect(en).toContain('The dictionary began with 53,643 entries');
+		expect(en).toContain('Nov 27, 2026');
 		expect(en).toContain('href="/en/u/1"');
 		expect(en).toContain('href="/en/log?before=53644"');
-		expect(renderIn('mn-MN', Beginning, { of }).body).toContain('Толь 53,643 үгтэй эхэлсэн');
+		expect(renderIn('mn-MN', Beginning, { of }).body).toContain('Толь 53,643 мөртэй эхэлсэн');
 		const bichig = renderIn('mn-Mong', Beginning, { of, as: 'li' }).body;
 		expect(bichig).toMatch(/<li class="beginning v[ "]/);
-		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Толь 53,643 үгтэй эхэлсэн</span>');
+		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Толь 53,643 мөртэй эхэлсэн</span>');
 		expect(bichig).not.toMatch(RAW_INVISIBLE);
+		expect(en).not.toContain('class="split');
+	});
+
+	it('says how many of the entries are words when some are rejected spellings', () => {
+		const split = { ...of, words: 53599, rejected: 44 };
+		expect(renderIn('en', Beginning, { of: split }).body).toContain(
+			'Of these, 53,599 are words and 44 are spellings marked wrong.'
+		);
+		expect(renderIn('mn-MN', Beginning, { of: split }).body).toContain(
+			'Үүний 53,599 нь үг, 44 нь буруу гэж хассан хэлбэр.'
+		);
+		expect(renderIn('mn-Mong', Beginning, { of: split }).body).toContain(
+			'<span class="vh" lang="mn-Cyrl">Үүний 53,599 нь үг, 44 нь буруу гэж хассан хэлбэр.</span>'
+		);
 	});
 });

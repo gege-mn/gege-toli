@@ -12,16 +12,15 @@ export function countFormat(): (n: number) => string {
 	return formatCount;
 }
 
-const ENGLISH_DATE = new Intl.DateTimeFormat('en-GB', {
-	day: 'numeric',
-	month: 'long',
-	year: 'numeric',
+// titem writes English days the same way, short and in American order.
+const ENGLISH_DATE = new Intl.DateTimeFormat('en-US', {
+	dateStyle: 'medium',
 	timeZone: 'UTC'
 });
 
 /**
  * A day, from an ISO time or a `YYYY-MM-DD` date, in UTC, so the same for every reader:
- * Mongolian as 2026.11.28, English as 28 November 2026.
+ * Mongolian as 2026.11.28, English as Nov 28, 2026.
  */
 export function formatDay(iso: string, locale: Locale = getLocale()): string {
 	const day = iso.slice(0, 10);

@@ -100,14 +100,36 @@ describe('the recent changes', () => {
 		expect(data.events).toEqual([]);
 		expect(data.foundation).toMatchObject({ count: 3, actor: { id: 1 } });
 		const en = show('en', data).body;
-		expect(en).toContain('The dictionary began with 3 words');
+		expect(en).toContain('The dictionary began with 3 entries');
 		expect(en).toContain('Changes made since will show here.');
 		expect(en).toContain(`href="/en/log?before=${data.foundation!.last + 1}"`);
 		expect(en).not.toContain('No changes yet');
-		expect(show('mn-MN', data).body).toContain('Толь 3 үгтэй эхэлсэн');
+		expect(show('mn-MN', data).body).toContain('Толь 3 мөртэй эхэлсэн');
 		expect(show('mn-Mong', data).body).toContain(
-			'<span class="vh" lang="mn-Cyrl">Толь 3 үгтэй эхэлсэн</span>'
+			'<span class="vh" lang="mn-Cyrl">Толь 3 мөртэй эхэлсэн</span>'
 		);
+	});
+
+	it('says how many of the entries it began with are words, and lists the reviews they came with', async () => {
+		await clear(db);
+		await seedReal(db, [3230, 46526, 46541, 4786]);
+		const { data } = await open();
+		expect(data.foundation).toMatchObject({ count: 4, words: 2, rejected: 2 });
+		expect(data.reviews.length).toBeGreaterThan(0);
+		expect(data.reviews.every((r) => r.date <= data.foundation!.at.slice(0, 10))).toBe(true);
+		expect(data.reviews.reduce((n, r) => n + r.count, 0)).toBeGreaterThanOrEqual(2);
+		const en = show('en', data).body;
+		expect(en).toContain('Of these, 2 are words and 2 are spellings marked wrong.');
+		expect(en).toContain('Reviewed before the start');
+		expect(en).toMatch(/Reviewed \d+ entr(y|ies)/);
+		expect(en).toContain('href="/en/u/1"');
+		const mn = show('mn-MN', data).body;
+		expect(mn).toContain('Үүний 2 нь үг, 2 нь буруу гэж хассан хэлбэр.');
+		expect(mn).toContain('Эхлэхээс өмнө хянасан');
+		const bichig = show('mn-Mong', data).body;
+		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Эхлэхээс өмнө хянасан</span>');
+		expect(bichig).not.toMatch(RAW_INVISIBLE);
+		expect(skippedHeading(bichig)).toBeNull();
 	});
 
 	it('says so when a kind has no changes yet, without the import', async () => {

@@ -1,7 +1,8 @@
 <script lang="ts">
 	// What changed in the dictionary lately, newest first: entries, suggestions
 	// and roles, a page at a time, each linking what it is about. The import the
-	// dictionary began with closes the list, as one line.
+	// dictionary began with closes the list, as one line, and after it the
+	// reviews its entries came with, by day, which home lists as ruled lately.
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import { siteOrigin } from '#lib/shell/site.ts';
@@ -12,6 +13,9 @@
 	import Segments from '#lib/ui/Segments.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import { sayFormatted } from '#lib/ui/format.ts';
+	import PersonName from '#lib/ui/PersonName.svelte';
+	import When from '#lib/ui/When.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import { spoken } from '#lib/ui/words.ts';
@@ -22,6 +26,7 @@
 	let { data }: PageProps = $props();
 
 	const vertical = isVertical();
+	const id = $props.id();
 
 	type Filter = typeof data.filter;
 	/** The address of a view, as bichig has it. */
@@ -92,6 +97,28 @@
 		{/if}
 	{/if}
 
+	{#if data.reviews.length > 0}
+		<section class="reviews" aria-labelledby="{id}-reviews">
+			<h2 id="{id}-reviews"><Text of={m.changes_reviewsTitle} /></h2>
+			<ol class="days">
+				{#each data.reviews as day (`${day.date}-${day.by.id}`)}
+					<li>
+						<span class="icon" aria-hidden="true"><Icon name="review" size={16} /></span>
+						<span class="text">
+							<Text
+								of={sayFormatted(day.count === 1 ? m.info_reviewedOne : m.info_reviewedCount, {
+									count: { number: day.count }
+								})}
+							/>
+						</span>
+						<PersonName person={day.by} link class="who" />
+						<When at={day.date} class="date" />
+					</li>
+				{/each}
+			</ol>
+		</section>
+	{/if}
+
 	{#if data.before || data.next}
 		<nav class="pager" aria-label={spoken(m.pages)}>
 			{#if data.before}
@@ -157,6 +184,42 @@
 		font-size: 0.9375rem;
 	}
 
+	.reviews h2 {
+		margin: 0;
+		font-size: var(--text-lg);
+		font-weight: 600;
+	}
+
+	.days {
+		display: flex;
+	}
+
+	.days li {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem 0.875rem;
+	}
+
+	.icon {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--color-acc) 12%, transparent);
+		color: var(--color-acc);
+	}
+
+	.days :global(.who) {
+		color: var(--color-ink);
+	}
+
+	.days :global(.date) {
+		color: var(--color-dim);
+		font-size: 0.875rem;
+	}
+
 	.pager {
 		display: flex;
 		flex-wrap: wrap;
@@ -179,6 +242,36 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.875rem;
+	}
+
+	.h .reviews {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.h .days {
+		flex-direction: column;
+	}
+
+	/* A day: what was reviewed, then who, then the day at the far end. */
+	.h .days li {
+		flex-wrap: wrap;
+		min-height: 3.25rem;
+		padding: 0.5rem 0.25rem;
+		border-bottom: 1px solid var(--color-hairline);
+	}
+
+	.h .days li:first-child {
+		border-top: 1px solid var(--color-hairline);
+	}
+
+	.h .days .text {
+		flex: 1 1 12rem;
+	}
+
+	.h .days :global(.date) {
+		font-variant-numeric: tabular-nums;
 	}
 
 	/* In columns: the heading and the choice, then each change a card. */
@@ -221,6 +314,42 @@
 		align-items: flex-start;
 		gap: 1rem;
 		height: 100%;
+	}
+
+	/* In columns: the heading, then a day a column, each after a hairline. */
+	.v .reviews,
+	.v .days {
+		display: flex;
+		flex: none;
+		align-items: flex-start;
+		gap: 0.75rem;
+		height: 100%;
+	}
+
+	.v .reviews {
+		padding-left: clamp(1rem, 2vw, 1.75rem);
+		border-left: 1px solid var(--color-hairline);
+	}
+
+	.v .reviews h2 {
+		font-size: 1.375rem;
+		font-weight: 400;
+	}
+
+	.v .days {
+		gap: 0;
+	}
+
+	.v .days li {
+		flex-direction: column;
+		align-items: center;
+		gap: 0.625rem;
+		max-height: 100%;
+		padding: 0 0.75rem;
+	}
+
+	.v .days li + li {
+		border-left: 1px solid var(--color-hairline);
 	}
 
 	.v .pager {

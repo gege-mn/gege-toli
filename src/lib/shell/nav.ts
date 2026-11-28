@@ -36,7 +36,8 @@ export const PLACES: readonly Place[] = [
 		id: 'contributors',
 		path: '/contributors',
 		icon: 'people',
-		label: m.info_peopleTitle,
+		// Short enough for the tool bar on a phone; the page's own title says more.
+		label: m.navPeople,
 		routes: /^\/(contributors|u)(\/|$)/
 	},
 	{

@@ -70,8 +70,10 @@
 	const acceptOk = $derived(data.may.accept && !editorBlocked);
 	const agreeOk = $derived(data.may.agree && !editorBlocked);
 	const rejectOk = $derived(data.may.reject && !(editorBlocked && data.editor));
+	// An editor whose passkey check has run out is asked to check it again, not
+	// offered a reviewer's step in place of their own.
 	const forward = $derived(
-		acceptOk ? 'accept' : agreeOk ? 'agree' : data.may.propose ? 'propose' : null
+		acceptOk ? 'accept' : agreeOk ? 'agree' : data.may.propose && !data.editor ? 'propose' : null
 	);
 	const FORWARD = {
 		accept: { label: m.ed_accept, icon: 'done' },

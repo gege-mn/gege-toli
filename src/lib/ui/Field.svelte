@@ -142,8 +142,10 @@
 	}
 
 	/* The field's own height is not fixed, so a percentage caps nothing: the
-	   canvas's room does, less the most a field starts below the bar. */
-	.upright :global(.mongol) {
+	   canvas's room does, less the most a field starts below the bar. It
+	   outranks a page's cap for all its columns, which knows nothing of where
+	   a field starts. */
+	.field.upright :global(.mongol) {
 		--leading: 1.5;
 		max-height: calc(var(--room, 100vh) - 3.5rem);
 	}

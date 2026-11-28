@@ -95,6 +95,17 @@ describe('ScriptInput', () => {
 		expect(html({ value })).toMatch(/<input[^>]+lang="mn-Cyrl"/);
 	});
 
+	it('says to write the Cyrillic first while there is none to draft from', () => {
+		const empty = html({ cyrillic: '' });
+		expect(empty).toMatch(
+			/<button type="button" class="act draw" disabled="" aria-describedby="([^"]+)-draft-waiting"/
+		);
+		expect(empty).toContain('Write the Cyrillic first.');
+		const ready = html({ cyrillic: 'гэр' });
+		expect(ready).not.toContain('Write the Cyrillic first.');
+		expect(ready).not.toContain('draft-waiting');
+	});
+
 	it('leaves the draft out on request', () => {
 		expect(html({ draft: false })).not.toContain('Write from Cyrillic');
 		expect(html()).toContain('Write from Cyrillic');

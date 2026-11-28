@@ -219,3 +219,39 @@ for (const language of LANGUAGES) {
 		});
 	}
 }
+
+for (const language of LANGUAGES.filter((l) => !l.vertical)) {
+	test.describe(`${language.id} new word on a phone`, () => {
+		test.use({ viewport: PHONE });
+
+		test('its Cyrillic field takes the width, and the add buttons start under the fields', async ({
+			page
+		}) => {
+			await page.goto(`${language.prefix}/new`);
+			// The add buttons come with the page's script.
+			await page.waitForFunction(() =>
+				document
+					.getElementById('misspellings-hint')
+					?.closest('fieldset')
+					?.querySelector('.control button')
+			);
+			const m = await page.evaluate(() => {
+				const rect = (el: Element | null) => el!.getBoundingClientRect();
+				const cyrillic = document.getElementById('cyrillic-hint')!.closest('fieldset')!;
+				const misspellings = document.getElementById('misspellings-hint')!.closest('fieldset')!;
+				return {
+					form: rect(document.querySelector('form.word-form')),
+					input: rect(cyrillic.querySelector('input.text')),
+					field: rect(misspellings),
+					add: rect(misspellings.querySelector('.control button'))
+				};
+			});
+			expect(m.input.width, 'the Cyrillic field is as wide as the form').toBeGreaterThan(
+				m.form.width * 0.85
+			);
+			expect(Math.abs(m.add.left - m.field.left), 'the add button sits at the start').toBeLessThan(
+				SLACK + 1
+			);
+		});
+	});
+}

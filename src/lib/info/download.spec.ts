@@ -76,7 +76,7 @@ describe('/download', () => {
 		expect(data.snapshots[0].sums).toBe('/dl/2026-11/SHA256SUMS');
 		expect(headers['cache-control']).toMatch(/^public, max-age=300/);
 
-		expect(body).toContain('Taken on 1 November 2026');
+		expect(body).toContain('Taken on Nov 1, 2026');
 		expect(body).toContain('href="/dl/2026-11/gege-toli-2026-11-01.sqlite.gz"');
 		expect(body).toContain('SQLite · 9.8 MB');
 		expect(body).not.toContain('archive/refs/heads/main.zip');
@@ -131,6 +131,27 @@ describe('/download', () => {
 		expect(en).toContain('ZIP');
 		expect(en).toContain(formatDate(next, 'en'));
 		expect((await open('mn-MN')).body).toContain(formatDate(next, 'mn-MN'));
+	});
+
+	it('gives the credit line in the page’s language, in the script on the bichig site', async () => {
+		const line = 'Гэгэ толийн оролцогчид, CC BY 4.0, https://github.com/gege-mn/gege-toli';
+		const mn = (await open('mn-MN', full)).body;
+		expect(mn).toContain(line);
+		expect(mn).not.toContain('Gege Toli contributors');
+		const bichig = (await open('mn-Mong', full)).body;
+		expect(bichig).toMatch(new RegExp(`<p class="vh[^"]*" lang="mn-Cyrl">${line}</p>`));
+		expect(bichig).toContain(scriptHtml(m.word_citeAuthors({}, { locale: 'mn-Mong' })));
+		expect(bichig).not.toMatch(RAW_INVISIBLE);
+	});
+
+	it('says the daily and the monthly schedule in one sentence', async () => {
+		const next = nextSnapshotDay(new Date());
+		const { body } = await open('mn-MN');
+		expect(body).toContain(
+			`Өдөр бүр Улаанбаатарын цагаар 11:00-д шинэчилж, сар бүрийн хуулбарыг ${formatDate(next, 'mn-MN')} өдрөөс энд гаргана.`
+		);
+		expect(body).not.toContain('энд гарч эхлэх өдөр');
+		expect(body.match(/11:00/g)).toHaveLength(2);
 	});
 
 	it('takes an unreadable manifest for none', async () => {

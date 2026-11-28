@@ -47,6 +47,8 @@ export type ScriptInputLabels = {
 	draft: string;
 	draftInput: string;
 	draftButton: string;
+	/** Under the draft button while there is no Cyrillic to draft from. */
+	draftWaiting: string;
 	drafting: string;
 	draftNone: string;
 	draftFailed: string;
@@ -108,6 +110,7 @@ export const DEFAULT_LABELS: ScriptInputLabels = {
 	draft: 'Write from Cyrillic',
 	draftInput: 'Cyrillic word',
 	draftButton: 'Draft',
+	draftWaiting: 'Write the Cyrillic first.',
 	drafting: 'Drafting…',
 	draftNone: 'No draft for this word.',
 	draftFailed: 'The draft could not be made. Try again.',

@@ -48,7 +48,7 @@
 		<Button
 			label={m.goHome}
 			href={localize('/')}
-			icon="search"
+			icon="home"
 			variant={page.status === 404 || page.status === 403 ? 'secondary' : 'quiet'}
 		/>
 	</div>
