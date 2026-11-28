@@ -49,11 +49,11 @@
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
-		min-height: 2.75rem;
+		min-height: 2.5rem;
 		padding: 0.375rem 0.875rem;
 		border-radius: var(--radius-sm);
 		color: var(--color-dim);
-		font-size: 0.9375rem;
+		font-size: 0.875rem;
 		font-weight: 500;
 		text-decoration: none;
 		white-space: nowrap;
@@ -76,9 +76,10 @@
 		border-radius: var(--radius-sm);
 	}
 
+	/* Logical sides: in a column the chip runs down it, as wide as the label. */
 	.count {
-		min-width: 1.5rem;
-		padding: 0 0.375rem;
+		min-inline-size: 1.5rem;
+		padding-inline: 0.375rem;
 		border-radius: 999px;
 		background: color-mix(in srgb, var(--color-ink) 8%, transparent);
 		font-size: 0.8125rem;
@@ -98,7 +99,7 @@
 		flex-direction: column;
 		min-width: 2.75rem;
 		padding: 0.875rem 0.5rem;
-		font-size: 1.0625rem;
+		font-size: 1rem;
 		font-weight: 400;
 	}
 

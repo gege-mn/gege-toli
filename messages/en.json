@@ -316,6 +316,8 @@
 	"account_errorTurnstile": "The check that you are a person did not pass. Try it again.",
 	"account_errorUnavailable": "The email could not be sent. Try again in a few minutes.",
 	"account_check": "Check that you are a person",
+	"turnstile_failed": "The check did not load. Reload the page, or open it in your phone’s own browser.",
+	"turnstile_retry": "Try again",
 	"account_needsScript": "This needs JavaScript. Turn it on in your browser and reload the page.",
 	"account_signedIn": "You are signed in. Signing in with another address signs you out of this one.",
 	"account_deleted": "Your account is deleted. What you added stays, shown by your number.",

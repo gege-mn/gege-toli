@@ -48,6 +48,7 @@
 		"@gege-mn/typepad": "^0.3.8",
 		"@gege-mn/vertical-ui": "^0.1.1",
 		"@inlang/paraglide-js": "^2.29.3",
+		"@playwright/test": "1.63.0",
 		"@resvg/resvg-js": "^2.6.2",
 		"@sveltejs/adapter-cloudflare": "^8.0.2",
 		"@sveltejs/kit": "^3.2.0",

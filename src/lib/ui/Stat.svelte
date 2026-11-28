@@ -1,11 +1,12 @@
 <script lang="ts">
-	// A count and what it counts. The number stands upright in either mode; in
-	// the bichig site the words stand in a column under it.
+	// A count and what it counts. Across the number stands over its words; in
+	// the bichig site the number lies in its own column, the words in theirs
+	// beside it.
 	import { isVertical } from '#lib/shell/locale.ts';
-	import Text from '#lib/ui/Text.svelte';
-	import type { Label } from '#lib/ui/words.ts';
-	import Figure from '#lib/ui/Figure.svelte';
-	import { sayNumber } from '#lib/ui/format.ts';
+	import Figure from './Figure.svelte';
+	import { sayNumber } from './format.ts';
+	import Text from './Text.svelte';
+	import type { Label } from './words.ts';
 
 	type Props = { value: number; label: Label; href?: string; tone?: 'plain' | 'warn' };
 
@@ -57,10 +58,17 @@
 	}
 
 	.v {
-		align-items: center;
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 0.5rem;
 		min-width: 0;
 		max-height: 100%;
-		padding: 0.875rem 0.625rem;
+		padding: 1rem 0.75rem;
+	}
+
+	.v .value {
+		--leading: 1.1;
+		line-height: 1.1;
 	}
 
 	.v .label {

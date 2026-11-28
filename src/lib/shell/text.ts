@@ -588,6 +588,9 @@ const ROMAN = {
 	account_errorUnavailable:
 		'imeil ilegeǰü čidaγsan ügei. kedün minut-un daraγ-a daqin oruldun-a uu.', // И-мэйл илгээж чадсангүй. Хэдэн минутын дараа дахин оролдоно уу.
 	account_check: 'kümün esekü-yi silγaqu', // Хүн эсэхийг шалгах
+	turnstile_failed:
+		'silγalta ačiyalaγdaγsan ügei. qaγudasu-ban daqin ačiyalan-a uu, esebel utasun-u-ban kötüči-ber neγeγen-e üü.', // Шалгалт ачаалагдсангүй. Хуудсаа дахин ачаална уу, эсвэл утасныхаа хөтчөөр нээнэ үү.
+	turnstile_retry: 'daqin orulduqu', // Дахин оролдох
 	account_needsScript:
 		'egün-dü JavaScript kereg-tei. kötüči-eče-ben asaγaγad qaγudasu-ban daqin ačiyalan-a uu.', // Үүнд JavaScript хэрэгтэй. Хөтчөөсөө асаагаад хуудсаа дахин ачаална уу.
 	account_signedIn:

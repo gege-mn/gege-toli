@@ -3,12 +3,14 @@ import type { Handle } from '@sveltejs/kit/hooks';
 import { paraglideMiddleware } from '#lib/paraglide/server.js';
 import { getTextDirection } from '#lib/paraglide/runtime.js';
 import { loadUser } from '#lib/server/auth/hook.ts';
+import { isPrivatePath } from '#lib/server/cache.ts';
 import { isDevelopment, isLocalHost, isSiteHost } from '#lib/server/auth/origin.ts';
 import { securityHeaders, withHeaders } from '#lib/server/headers.ts';
 import { bindings } from '#lib/server/platform.ts';
 import { escapePage } from '#lib/ui/html.ts';
 import {
 	baseLocale,
+	delocalize,
 	isUnlocalized,
 	isVertical,
 	LOCALE_COOKIE,
@@ -42,6 +44,8 @@ const answer: Handle = async ({ event, resolve }) => {
 					.replace('%toli.mode%', isVertical(locale) ? 'vertical' : 'horizontal')
 		});
 		if (!isUnlocalized(event.url.pathname)) response.headers.set('content-language', locale);
+		if (isPrivatePath(delocalize(event.url.pathname)))
+			response.headers.set('x-robots-tag', 'noindex, nofollow');
 		return response;
 	});
 };

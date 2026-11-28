@@ -27,9 +27,9 @@
 		max-height: calc(100dvh - 6rem);
 		margin: 0;
 		color: var(--color-dim);
-		font-size: 0.8125rem;
+		font-size: 0.75rem;
 		font-weight: 500;
-		line-height: 1.3;
+		line-height: 1.25;
 		writing-mode: vertical-lr;
 	}
 </style>

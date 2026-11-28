@@ -12,11 +12,13 @@
 	}
 
 	const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+	/** How long one try may take, in milliseconds, before it counts as failed. */
+	const WAIT = 15_000;
 
 	let loading: Promise<TurnstileApi> | undefined;
 
 	// One script for the page however many widgets, loaded only where a widget is.
-	function api(): Promise<TurnstileApi> {
+	function load(): Promise<TurnstileApi> {
 		if (window.turnstile) return Promise.resolve(window.turnstile);
 		loading ??= new Promise((resolve, reject) => {
 			const script = document.createElement('script');
@@ -25,13 +27,34 @@
 			script.onload = () =>
 				window.turnstile ? resolve(window.turnstile) : reject(new Error('no turnstile'));
 			script.onerror = () => {
-				loading = undefined;
 				script.remove();
 				reject(new Error('turnstile did not load'));
 			};
 			document.head.appendChild(script);
 		});
+		loading.catch(() => (loading = undefined));
 		return loading;
+	}
+
+	// A blocked or stalled script calls neither back, and the form would wait
+	// for good; the built-in browsers of apps and slow mobile networks do this
+	// most (titem's experience). So each try has a time limit, and a failed
+	// try is made once more before the visitor is told.
+	function within(wait: number): Promise<TurnstileApi> {
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		const late = new Promise<never>((_, reject) => {
+			timer = setTimeout(() => reject(new Error('timeout')), wait);
+		});
+		return Promise.race([load(), late]).finally(() => clearTimeout(timer));
+	}
+
+	async function api(): Promise<TurnstileApi> {
+		try {
+			return await within(WAIT);
+		} catch {
+			loading = undefined;
+			return await within(WAIT);
+		}
 	}
 </script>
 
@@ -42,7 +65,9 @@
 	// bichig site, where it stands among columns. Without JavaScript it cannot
 	// run, and says so.
 	import type { Attachment } from 'svelte/attachments';
+	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
+	import Button from './Button.svelte';
 	import Text from './Text.svelte';
 	import { spoken, type Label } from './words.ts';
 
@@ -61,9 +86,12 @@
 
 	const vertical = isVertical();
 	let widget: string | undefined;
+	let failed = $state(false);
+	let tries = $state(0);
 
 	const mount: Attachment<HTMLElement> = (el) => {
 		let gone = false;
+		void tries;
 		void api()
 			.then((turnstile) => {
 				if (gone) return;
@@ -72,10 +100,16 @@
 					language,
 					size: vertical ? 'compact' : 'normal',
 					theme: 'auto',
-					'refresh-expired': 'auto'
+					'refresh-expired': 'auto',
+					'error-callback': () => {
+						failed = true;
+						return true;
+					}
 				});
 			})
-			.catch(() => {});
+			.catch(() => {
+				if (!gone) failed = true;
+			});
 		return () => {
 			gone = true;
 			if (widget !== undefined) window.turnstile?.remove(widget);
@@ -94,7 +128,21 @@
 	role="group"
 	aria-label={spoken(label)}
 >
-	<div class="box" {@attach mount}></div>
+	{#key tries}<div class="box" {@attach mount}></div>{/key}
+	{#if failed}
+		<div class="failed" role="alert">
+			<p class="off"><Text of={m.turnstile_failed} /></p>
+			<Button
+				label={m.turnstile_retry}
+				variant="quiet"
+				size="sm"
+				onclick={() => {
+					failed = false;
+					tries += 1;
+				}}
+			/>
+		</div>
+	{/if}
 	<noscript>
 		<p class="off"><Text of={noScript} /></p>
 	</noscript>
@@ -116,6 +164,20 @@
 	.upright .box {
 		min-width: 150px;
 		min-height: 140px;
+	}
+
+	.failed {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
+		max-width: 300px;
+	}
+
+	.upright .failed {
+		flex-direction: row;
+		max-width: none;
+		max-height: 100%;
 	}
 
 	.off {

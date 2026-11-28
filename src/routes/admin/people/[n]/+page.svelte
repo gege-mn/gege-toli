@@ -14,7 +14,7 @@
 	import RoleBadge from '#lib/admin/RoleBadge.svelte';
 	import RoleChangeItem from '#lib/admin/RoleChangeItem.svelte';
 	import Section from '#lib/admin/Section.svelte';
-	import Stat from '#lib/admin/Stat.svelte';
+	import Stat from '#lib/ui/Stat.svelte';
 	import type { Outcome, Step } from '#lib/admin/steps.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';

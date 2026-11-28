@@ -9,7 +9,7 @@
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import Refusal from '#lib/admin/Refusal.svelte';
 	import Section from '#lib/admin/Section.svelte';
-	import Stat from '#lib/admin/Stat.svelte';
+	import Stat from '#lib/ui/Stat.svelte';
 	import { REASONS } from '#lib/content/reasons.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { EntryLook } from '#lib/server/admin/rollback.ts';

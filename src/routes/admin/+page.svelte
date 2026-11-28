@@ -7,7 +7,7 @@
 	import RoleBadge from '#lib/admin/RoleBadge.svelte';
 	import RoleChangeItem from '#lib/admin/RoleChangeItem.svelte';
 	import Section from '#lib/admin/Section.svelte';
-	import Stat from '#lib/admin/Stat.svelte';
+	import Stat from '#lib/ui/Stat.svelte';
 	import { THRESHOLD } from '#lib/admin/labels.ts';
 	import type { Eligibility } from '#lib/server/policy.ts';
 	import { m } from '#lib/paraglide/messages.js';

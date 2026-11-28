@@ -13,7 +13,16 @@ export function publicPage(event: Pick<RequestEvent, 'setHeaders' | 'locals'>, s
 	});
 }
 
-/** Pages that are one person's, or carry a token or an address: never kept anywhere. */
+/** Pages that are one person's, or carry a token or an address: never kept anywhere, never indexed. */
 export function privatePage(event: Pick<RequestEvent, 'setHeaders'>): void {
-	event.setHeaders({ 'cache-control': 'private, no-store' });
+	event.setHeaders({ 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow' });
 }
+
+const PRIVATE = /^\/(account|admin|review|signin|signout)(\/|$)/;
+
+/**
+ * A page behind a sign-in, or the sign-in itself, without its language prefix. The
+ * header says `noindex` even where a crawler follows a link from elsewhere, and on
+ * an error page or a redirect that never reaches the page's own `privatePage`.
+ */
+export const isPrivatePath = (path: string): boolean => PRIVATE.test(path);

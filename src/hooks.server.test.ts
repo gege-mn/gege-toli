@@ -72,6 +72,16 @@ describe('the head of every page', () => {
 		expect((await answer('/data/head.json')).response.headers.get('content-language')).toBeNull();
 	});
 
+	it('keeps the pages behind a sign-in, and the sign-in, out of search engines', async () => {
+		for (const path of ['/account', '/mn/signin', '/en/admin/people', '/review']) {
+			expect((await answer(path)).response.headers.get('x-robots-tag'), path).toBe(
+				'noindex, nofollow'
+			);
+		}
+		for (const path of ['/', '/en/about', '/w/1', '/accounts-of-old'])
+			expect((await answer(path)).response.headers.get('x-robots-tag'), path).toBeNull();
+	});
+
 	it('knows who is signed in, from the session (nobody, until auth is in)', async () => {
 		expect((await answer('/')).locals).toEqual({ user: null });
 	});
