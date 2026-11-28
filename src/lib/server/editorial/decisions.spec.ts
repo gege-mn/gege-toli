@@ -301,7 +301,7 @@ describe('a change to a ruled entry', () => {
 
 describe('reject', () => {
 	it('takes any reason from an editor, words for "other", and records the decision', async () => {
-		const s = await openSuggestion(db, as(CARA), { proposal: proposal('aγula') });
+		const s = await openSuggestion(db, as(CARA), { proposal: proposal('aγula') }, DAY);
 		expect(await fails(reject(db, as(ED), s.id, { code: 'other' }))).toEqual({
 			code: 'invalid',
 			problems: ['the reason "other" needs words']

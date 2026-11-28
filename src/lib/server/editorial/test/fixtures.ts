@@ -26,6 +26,11 @@ const ROLES: Record<number, Role> = {
 	[NEW]: 'contributor'
 };
 
+/** When the fixture's people joined. */
+const JOINED = '2026-11-01T00:00:00.000Z';
+
+export const at = (iso: string) => ({ now: () => iso });
+
 const TABLES = [
 	'events',
 	'words',
@@ -54,8 +59,8 @@ export async function reset(db: D1Database) {
 					`person${id}@example.test`,
 					role,
 					Number(id) === NEW ? null : name,
-					Number(id) === NEW ? null : '2026-11-01T00:00:00.000Z',
-					'2026-11-01T00:00:00.000Z'
+					Number(id) === NEW ? null : JOINED,
+					JOINED
 				)
 		)
 	);
@@ -90,9 +95,13 @@ export const word = (roman: string, over: Partial<Word> = {}): WordInput => ({
 export const review = (by = OWNER, date = '2026-11-28') =>
 	({ by, date, basis: 'reviewed' }) as const;
 
-/** An entry made by the owner, outside any suggestion. */
-export const seed = async (db: D1Database, doc: WordInput) =>
-	(await changeEntry(db, { type: 'word.create', actor: OWNER, doc })).id;
+/**
+ * An entry made by the owner, outside any suggestion, when the fixture's people joined unless
+ * told otherwise. Never at the wall clock's time: event times never go back, so a seed made now
+ * would carry every later change a test dates before now forward to now.
+ */
+export const seed = async (db: D1Database, doc: WordInput, when = at(JOINED)) =>
+	(await changeEntry(db, { type: 'word.create', actor: OWNER, doc }, when)).id;
 
 /** The EditorialError a promise rejects with. */
 export async function fails(p: Promise<unknown>): Promise<{ code: string; problems: string[] }> {
@@ -104,8 +113,6 @@ export async function fails(p: Promise<unknown>): Promise<{ code: string; proble
 	}
 	throw new Error('it did not fail');
 }
-
-export const at = (iso: string) => ({ now: () => iso });
 
 /** Uses up person `id`'s hourly allowance of `action` for the hour of `iso`. */
 export const exhaust = (db: D1Database, action: string, id: number, iso: string, max: number) =>

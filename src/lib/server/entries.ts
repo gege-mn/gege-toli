@@ -1,7 +1,13 @@
 import { searchKeys, searchText } from '../search/keys.ts';
 import { canonicalWord, STATUSES, wordProblems, type Status, type Word } from '../words.ts';
 import { all, first, insertRows, prepare, type Value } from './db.ts';
-import { allEventsOfWord, transact, type EventDraft, type StoredEvent } from './events.ts';
+import {
+	allEventsOfWord,
+	transact,
+	type EventDraft,
+	type StoredEvent,
+	type TransactOptions
+} from './events.ts';
 
 export interface Entry {
 	word: Word;
@@ -405,11 +411,19 @@ export async function planEntryChanges(
  * search_keys and search_text with its event in one batch. A stale `expectedVersion` is a
  * conflict, and so is an entry that changed while this one was being written.
  */
-export async function changeEntry(db: D1Database, change: Change): Promise<Changed> {
-	const { events, result } = await transact(db, async () => {
-		const plan = await planEntryChanges(db, [change]);
-		return { events: plan.events, statements: plan.statements, result: plan.changed[0] };
-	});
+export async function changeEntry(
+	db: D1Database,
+	change: Change,
+	options: TransactOptions = {}
+): Promise<Changed> {
+	const { events, result } = await transact(
+		db,
+		async () => {
+			const plan = await planEntryChanges(db, [change]);
+			return { events: plan.events, statements: plan.statements, result: plan.changed[0] };
+		},
+		options
+	);
 	const out: Changed = { id: result.id, version: result.version, event: events[0] };
 	if (result.intoId !== undefined) out.into = { id: result.intoId, event: events[1] };
 	return out;
