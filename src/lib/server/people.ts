@@ -346,3 +346,32 @@ export async function roleHistory(db: D1Database, id: number): Promise<RoleChang
 			: [];
 	});
 }
+
+/** A day's reviews by one person, counted by where the entries stand now. */
+export interface ReviewDay {
+	/** YYYY-MM-DD. */
+	date: string;
+	count: number;
+	ruled: number;
+	rejected: number;
+}
+
+/** The days this person reviewed entries on, the latest first, each counted. */
+export async function reviewDays(db: D1Database, id: number): Promise<ReviewDay[]> {
+	const rows = await all<{ date: string | null; status: string; n: number }>(
+		db,
+		`SELECT json_extract(doc, '$.review.date') AS date, status, COUNT(*) AS n FROM words
+		 WHERE ${REVIEW_BY} = ? GROUP BY date, status`,
+		id
+	);
+	const days = new Map<string, ReviewDay>();
+	for (const r of rows) {
+		if (!r.date) continue;
+		let day = days.get(r.date);
+		if (!day) days.set(r.date, (day = { date: r.date, count: 0, ruled: 0, rejected: 0 }));
+		day.count += r.n;
+		if (r.status === 'ruled') day.ruled += r.n;
+		if (r.status === 'rejected') day.rejected += r.n;
+	}
+	return [...days.values()].sort((a, b) => b.date.localeCompare(a.date));
+}

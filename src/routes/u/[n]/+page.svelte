@@ -1,25 +1,33 @@
 <script lang="ts">
-	// One contributor: their name in every script they gave, their role and
-	// how it changed, the day they joined, and their work: the entries they
-	// reviewed and what they did, each linking to the entry. Someone shown by
-	// number is shown by their number and their work alone.
+	// One contributor: their name, their role and the day they joined, what
+	// they have done counted, then their work day by day (the entries they
+	// reviewed, the import the dictionary began with when it was theirs), their
+	// changes on the site, and the entries they reviewed, each linking to it.
+	// Someone shown by number is shown by their number and their work alone.
 	import { m } from '#lib/paraglide/messages.js';
-	import { numbered, spokenName } from '#lib/people.ts';
 	import { fullName } from '#lib/contributors.ts';
-	import { getLocale, isBichig, isVertical, localize } from '#lib/shell/locale.ts';
+	import { spokenName } from '#lib/people.ts';
+	import { getLocale, isVertical, localize } from '#lib/shell/locale.ts';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
-	import Icon from '#lib/ui/Icon.svelte';
-	import { EVENT_LABEL } from '#lib/ui/events.ts';
+	import EventList, { type ListedEvent } from '#lib/ui/EventList.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
-	import { roleLabel, sayDate, sayFormatted, sayNumber, sayNumbered } from '#lib/ui/format.ts';
+	import {
+		roleLabel,
+		sayDate,
+		sayFormatted,
+		sayNumber,
+		sayNumbered,
+		statusLabel
+	} from '#lib/ui/format.ts';
+	import Icon from '#lib/ui/Icon.svelte';
+	import type { IconName } from '#lib/ui/icons.ts';
 	import Pagination from '#lib/ui/Pagination.svelte';
 	import PersonName from '#lib/ui/PersonName.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
-	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import type { Label } from '#lib/ui/words.ts';
+	import { spoken, type Label, type Words } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -39,22 +47,63 @@
 		return first ? fullName(first) : spokenName(name, person.id);
 	});
 
-	/** The names they gave in the scripts the heading does not show. */
-	const others = $derived.by(() => {
-		if (!name) return [];
-		const out: { label: Label; text: string; lang: string }[] = [];
-		if (name.cyrillic)
-			out.push({ label: m.info_scriptCyrillic, text: fullName(name.cyrillic), lang: 'mn-Cyrl' });
-		if (name.latin)
-			out.push({ label: m.info_scriptLatin, text: fullName(name.latin), lang: 'mn-Latn' });
-		return out;
+	/** Their name in the other script read across, under the heading: data, as they gave it. */
+	const caption = $derived.by(() => {
+		if (!name) return null;
+		if (locale === 'mn-Mong')
+			return name.cyrillic ? { text: fullName(name.cyrillic), lang: 'mn-Cyrl' } : null;
+		const other = locale === 'en' ? name.cyrillic : name.latin;
+		return other ? { text: fullName(other), lang: locale === 'en' ? 'mn-Cyrl' : 'mn-Latn' } : null;
 	});
 
-	const tally = $derived([
-		{ label: m.info_accepted, n: data.tally.accepted },
-		{ label: m.info_reviews, n: data.tally.reviews },
-		{ label: m.info_changes, n: data.tally.changes }
-	]);
+	const ruled = $derived(data.days.reduce((n, d) => n + d.ruled, 0));
+	const rejected = $derived(data.days.reduce((n, d) => n + d.rejected, 0));
+
+	/** What they have done, counted, leaving out what they have not. */
+	const tally = $derived(
+		(
+			[
+				{ label: m.info_imported, n: data.imported?.count ?? 0 },
+				{ label: m.info_reviews, n: data.tally.reviews },
+				{ label: statusLabel('ruled'), n: ruled },
+				{ label: statusLabel('rejected'), n: rejected },
+				{ label: m.info_accepted, n: data.tally.accepted },
+				{ label: m.info_changes, n: data.tally.changes }
+			] satisfies { label: Label; n: number }[]
+		).filter((t) => t.n > 0)
+	);
+
+	type Day = { key: string; date: string; icon: IconName; text: Words };
+	/** Their work by day, the latest first: the days they reviewed on, and the import. */
+	const timeline = $derived.by(() => {
+		const out: Day[] = data.days.map((d) => ({
+			key: `review-${d.date}`,
+			date: d.date,
+			icon: 'review',
+			text: sayFormatted(m.info_reviewedCount, { count: { number: d.count } })
+		}));
+		if (data.imported)
+			out.push({
+				key: 'import',
+				date: data.imported.at.slice(0, 10),
+				icon: 'book',
+				text: sayFormatted(m.info_importedCount, { count: { number: data.imported.count } })
+			});
+		// The import is the oldest of a day: reviewed entries were imported first.
+		return out.sort((a, b) => b.date.localeCompare(a.date) || (a.key === 'import' ? 1 : -1));
+	});
+
+	const work = $derived(
+		data.work.items.map((w): ListedEvent => ({
+			id: w.id,
+			at: w.at,
+			type: w.type,
+			entry: w.entry,
+			person: w.person,
+			role: w.role,
+			suggestion: w.suggestion
+		}))
+	);
 
 	/** `?reviewed=…&page=…`, leaving out a list at its first page. */
 	const query = (pages: { page: number; reviewed: number }) => {
@@ -74,38 +123,25 @@
 
 <Seo {title} description={m.seoInfoPersonDescription()} path={canonical} type="profile" />
 
-{#snippet entry(e: { id: number; bichig: string; cyrillic: string })}
-	<a class="entry" href={localize(`/w/${e.id}`)}>
-		<Bichig text={e.bichig} twin={e.cyrillic} size={vertical ? '1.5rem' : '1.375rem'} />
-		{#if !vertical}<span class="cyrillic" lang="mn-Cyrl" aria-hidden="true">{e.cyrillic}</span>{/if}
-	</a>
-{/snippet}
-
 <div class={['profile', vertical ? 'v' : 'h']}>
 	<header class="hero">
+		{#if name && !vertical}
+			<span class="art" aria-hidden="true">
+				<Bichig text={fullName(name.bichig)} size="clamp(1.5rem, 3vw, 2rem)" />
+			</span>
+		{/if}
 		<div class="who">
 			<h1>
 				{#if vertical && !name}
-					<span class="figure"><Figure of={sayNumbered(person.id)} /></span>
+					<Figure of={sayNumbered(person.id)} />
 				{:else}
 					<PersonName {person} />
 				{/if}
 			</h1>
+			{#if caption}
+				<p class="caption" lang={caption.lang} aria-hidden="true">{caption.text}</p>
+			{/if}
 			{#if name}
-				{#if !isBichig()}<p class="number">{numbered(person.id)}</p>{/if}
-				{#if others.length > 0}
-					<dl class="scripts">
-						{#each others as other (other.lang)}
-							<div>
-								<dt><Text of={other.label} /></dt>
-								<dd lang={other.lang}>{other.text}</dd>
-							</div>
-						{/each}
-					</dl>
-				{/if}
-				{#if isBichig()}<p class="number figure">
-						<Figure of={sayNumbered(person.id)} />
-					</p>{/if}
 				<p class="facts">
 					{#if person.role}<Badge label={roleLabel(person.role)} tone="accent" />{/if}
 					{#if person.joined}
@@ -118,21 +154,37 @@
 				<p class="note"><Text of={m.info_numberedNote} /></p>
 			{/if}
 		</div>
-		{#if name && !vertical && (name.cyrillic || name.latin)}
-			<span class="art" aria-hidden="true">
-				<Bichig text={fullName(name.bichig)} size="display" />
-			</span>
-		{/if}
 	</header>
 
-	<dl class="tally">
-		{#each tally as t, i (i)}
-			<div>
-				<dt><Text of={t.label} /></dt>
-				<dd><Figure of={sayNumber(t.n)} /></dd>
-			</div>
-		{/each}
-	</dl>
+	{#if tally.length > 0}
+		<dl class="tally">
+			{#each tally as t (t.label)}
+				<div>
+					<dt><Text of={t.label} /></dt>
+					<dd><Figure of={sayNumber(t.n)} /></dd>
+				</div>
+			{/each}
+		</dl>
+	{/if}
+
+	{#if tally.length === 0}
+		<EmptyState icon="changes" title={m.info_noWork} />
+	{/if}
+
+	{#if timeline.length > 0}
+		<section class="block" aria-labelledby="{id}-work">
+			<h2 id="{id}-work"><Text of={m.info_work} /></h2>
+			<ol class="days">
+				{#each timeline as day (day.key)}
+					<li class={day.key === 'import' ? 'import' : 'review'}>
+						<span class="icon" aria-hidden="true"><Icon name={day.icon} size={16} /></span>
+						<span class="text"><Text of={day.text} /></span>
+						<time datetime={day.date}><Figure of={sayDate(day.date)} /></time>
+					</li>
+				{/each}
+			</ol>
+		</section>
+	{/if}
 
 	{#if data.roles.length > 0}
 		<section class="block" aria-labelledby="{id}-roles">
@@ -156,17 +208,34 @@
 		</section>
 	{/if}
 
-	<section id="reviewed" class="block" aria-labelledby="{id}-reviewed">
-		<h2 id="{id}-reviewed"><Text of={m.info_reviews} /></h2>
-		{#if data.reviewed.items.length === 0}
-			<EmptyState icon="review" title={m.info_noReviews} />
-		{:else}
-			<ol class="items">
+	{#if data.work.items.length > 0}
+		<section id="changes" class="block" aria-labelledby="{id}-changes">
+			<h2 id="{id}-changes"><Text of={m.info_changes} /></h2>
+			<EventList events={work} label={m.info_changes} />
+			<Pagination
+				page={data.work.page}
+				pages={data.work.pages}
+				href={(p: number) => at('page', p)}
+			/>
+		</section>
+	{/if}
+
+	{#if data.reviewed.items.length > 0}
+		<section id="reviewed" class="block" aria-labelledby="{id}-reviewed">
+			<h2 id="{id}-reviewed"><Text of={m.info_reviews} /></h2>
+			<ol class="entries">
 				{#each data.reviewed.items as item (item.id)}
 					<li>
-						{@render entry(item)}
-						<StatusBadge status={item.status} />
-						<time datetime={item.date}><Figure of={sayDate(item.date)} /></time>
+						<a class="entry" href={localize(`/w/${item.id}`)}>
+							<Bichig text={item.bichig} twin={item.cyrillic} size="1.375rem" />
+							{#if !vertical}
+								<span class="cyrillic" lang="mn-Cyrl" aria-hidden="true">{item.cyrillic}</span>
+							{/if}
+							<span class={['state', item.status]}>
+								<Icon name={item.status} size={14} />
+								<span class="vh">{spoken(statusLabel(item.status))}</span>
+							</span>
+						</a>
 					</li>
 				{/each}
 			</ol>
@@ -175,46 +244,8 @@
 				pages={data.reviewed.pages}
 				href={(p: number) => at('reviewed', p)}
 			/>
-		{/if}
-	</section>
-
-	<section id="changes" class="block" aria-labelledby="{id}-changes">
-		<h2 id="{id}-changes"><Text of={m.info_changes} /></h2>
-		{#if data.work.items.length === 0}
-			<EmptyState icon="changes" title={m.info_noWork} />
-		{:else}
-			<ol class="items">
-				{#each data.work.items as work (work.id)}
-					<li>
-						<span class="what">
-							{#if work.type !== 'word.import'}<Text of={EVENT_LABEL[work.type]} />{/if}
-						</span>
-						{#if work.entry}{@render entry(work.entry)}{/if}
-						{#if work.role}
-							<span class="change">
-								<Badge label={roleLabel(work.role.from)} />
-								<Icon name="arrow-right" size={16} class="arrow" />
-								<Badge label={roleLabel(work.role.to)} tone="accent" />
-							</span>
-						{/if}
-						{#if work.person}<PersonName person={work.person} link class="whom" />{/if}
-						{#if work.suggestion !== null}
-							<a class="suggestion" href={localize(`/suggestions/${work.suggestion}`)}>
-								<Text of={m.info_suggestion} />
-								<span class="figure"><Figure of={sayNumbered(work.suggestion)} /></span>
-							</a>
-						{/if}
-						<time datetime={work.at}><Figure of={sayDate(work.at)} /></time>
-					</li>
-				{/each}
-			</ol>
-			<Pagination
-				page={data.work.page}
-				pages={data.work.pages}
-				href={(p: number) => at('page', p)}
-			/>
-		{/if}
-	</section>
+		</section>
+	{/if}
 </div>
 
 <style>
@@ -234,8 +265,8 @@
 
 	dt,
 	time,
-	.number,
-	.note {
+	.note,
+	.caption {
 		color: var(--color-dim);
 	}
 
@@ -248,242 +279,319 @@
 		color: var(--color-acc);
 	}
 
+	.art {
+		color: var(--color-acc);
+	}
+
 	.facts,
 	.change,
-	.by,
-	.suggestion {
+	.by {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0.625rem;
 	}
 
 	.change :global(.arrow) {
 		color: var(--color-dim);
 	}
 
-	/* Across: the name and the facts, the bichig name beside them, then the
-	   counts and the lists, down the page. */
+	h2 {
+		font-size: var(--text-lg);
+		font-weight: 600;
+	}
+
+	.icon {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--color-acc) 12%, transparent);
+		color: var(--color-acc);
+	}
+
+	.import .icon {
+		background: var(--color-acc-fill);
+		color: var(--color-on-acc);
+	}
+
+	.entry {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		height: 100%;
+		padding: 0.625rem 0.75rem;
+		border-radius: var(--radius-md);
+		box-shadow: inset 0 0 0 1px var(--color-hairline);
+	}
+
+	.entry:hover {
+		box-shadow: inset 0 0 0 1px var(--color-acc);
+	}
+
+	.cyrillic {
+		flex: 1;
+		min-width: 0;
+		font-weight: 500;
+		overflow-wrap: anywhere;
+	}
+
+	.state {
+		display: inline-flex;
+		flex: none;
+	}
+
+	.state.ruled {
+		color: var(--color-ok);
+	}
+
+	.state.proposed {
+		color: var(--color-info);
+	}
+
+	.state.rejected {
+		color: var(--color-danger);
+	}
+
+	.state.unreviewed {
+		color: var(--color-dim);
+	}
+
+	/* Across: the name beside its bichig, the counts, then the work and the
+	   reviewed entries down the page. */
 	.h {
 		display: flex;
 		flex-direction: column;
-		gap: clamp(2rem, 4vw, 3rem);
-		max-width: 52rem;
+		gap: 2.25rem;
+		max-width: 56rem;
 		padding-top: clamp(0.5rem, 3vh, 2rem);
 	}
 
 	.h .hero {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
-		gap: 2rem;
+		gap: 1.25rem;
+	}
+
+	.h .art {
+		display: flex;
+		max-height: 9rem;
+	}
+
+	.h .art :global(.bichig) {
+		display: inline-block;
+		max-height: 8.5rem;
 	}
 
 	.h .who {
 		display: flex;
 		flex-direction: column;
-		gap: 0.625rem;
+		gap: 0.375rem;
 	}
 
 	.h h1 {
-		font-size: clamp(2rem, 4.5vw, 2.75rem);
-		font-weight: 400;
+		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+		font-weight: 600;
 		letter-spacing: -0.02em;
 		line-height: 1.15;
 	}
 
-	.h .scripts {
-		display: flex;
+	.h .caption {
+		font-size: 1.0625rem;
+	}
+
+	.h .facts {
 		flex-wrap: wrap;
-		gap: 0.25rem 1.5rem;
-	}
-
-	.h .scripts div {
-		display: flex;
-		gap: 0.5rem;
-	}
-
-	.h .art {
-		color: var(--color-acc);
+		margin-top: 0.25rem;
+		font-size: 0.9375rem;
 	}
 
 	.h .tally {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1rem 2.5rem;
-		padding: 1.25rem 0;
-		border-block: 1px solid var(--color-hairline);
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+		gap: 0.75rem;
 	}
 
 	.h .tally div {
 		display: flex;
 		flex-direction: column-reverse;
+		gap: 0.125rem;
+		padding: 0.875rem 1rem;
+		border-radius: var(--radius-md);
+		box-shadow: inset 0 0 0 1px var(--color-hairline);
 	}
 
 	.h .tally dt {
 		font-size: 0.875rem;
 	}
 
-	.h .tally :global(.figure) {
-		font-size: var(--text-2xl);
+	.h .tally dd {
+		font-size: 1.75rem;
+		font-weight: 300;
 		font-variant-numeric: tabular-nums;
+		line-height: 1.15;
 	}
 
 	.h .block {
 		display: flex;
 		flex-direction: column;
-		gap: 1rem;
+		gap: 0.875rem;
 		scroll-margin-top: calc(var(--bar) + 1rem);
 	}
 
-	.h h2 {
-		font-size: var(--text-xl);
-		font-weight: 600;
-	}
-
-	.h .roles,
-	.h .items {
-		display: flex;
-		flex-direction: column;
-	}
-
-	.h .roles li,
-	.h .items li {
+	.h .days li,
+	.h .roles li {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.5rem 1rem;
-		padding: 0.75rem 0;
+		gap: 0.5rem 0.875rem;
+		min-height: 3.25rem;
+		padding: 0.5rem 0.25rem;
 		border-bottom: 1px solid var(--color-hairline);
 	}
 
-	.h .items time {
-		margin-left: auto;
+	.h .days li:first-child,
+	.h .roles li:first-child {
+		border-top: 1px solid var(--color-hairline);
+	}
+
+	.h .days .text {
+		flex: 1;
+	}
+
+	.h .days time {
 		font-size: 0.875rem;
 		font-variant-numeric: tabular-nums;
 	}
 
-	.h .entry {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.75rem;
+	.h .entries {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+		gap: 0.5rem;
 	}
 
-	.h .cyrillic {
-		font-weight: 500;
-	}
-
-	.h .what {
-		min-width: 11rem;
-	}
-
-	@media (width < 34rem) {
-		.h .hero {
-			flex-direction: column-reverse;
-			align-items: flex-start;
-		}
-
-		.h .art :global(.bichig) {
-			font-size: 3rem !important;
-		}
+	.h .entry :global(.bichig) {
+		max-height: 4.5rem;
 	}
 
 	/* On the canvas, from the left: the name and the facts in columns, the
-	   counts, the role's history, then the entries and the changes, a strip
-	   each. */
+	   counts, then the work, the changes and the reviewed entries, each after
+	   a hairline. */
 	.v {
 		display: flex;
 		align-items: flex-start;
 		gap: clamp(1.5rem, 3vw, 2.5rem);
 		height: 100%;
-		padding-top: clamp(0.5rem, 3vh, 2rem);
 	}
 
 	.v .hero,
 	.v .who,
-	.v .scripts,
-	.v .scripts div,
 	.v .facts,
 	.v .tally,
 	.v .tally div,
 	.v .block,
+	.v .days,
+	.v .days li,
 	.v .roles,
 	.v .roles li,
-	.v .items,
-	.v .items li,
 	.v .change,
-	.v .by,
-	.v .suggestion {
+	.v .by {
 		display: flex;
+		flex: none;
 		align-items: flex-start;
 		gap: 0.75rem;
-		height: 100%;
-	}
-
-	.v :global(.mongol) {
-		--leading: 1.5;
 		max-height: 100%;
 	}
 
+	.v :global(.mongol) {
+		--leading: 1.45;
+		max-height: var(--room);
+	}
+
 	.v h1 {
-		font-size: clamp(2.25rem, min(5vw, 7vh), 3.5rem);
+		--leading: 1.2;
+		font-size: clamp(1.875rem, 3.4vw, 2.75rem);
 		font-weight: 400;
 	}
 
-	.v h1 :global(.mongol) {
-		--leading: 1.15;
-	}
-
-	/* The other scripts' names, Cyrillic and Latin, lie on their side in a column. */
-	.v .scripts dd {
+	.v .caption {
 		font-size: 0.9375rem;
 		white-space: nowrap;
 		writing-mode: vertical-lr;
 	}
 
-	.v .number,
-	.v .facts,
-	.v .change,
-	.v .suggestion {
-		height: auto;
-	}
-
 	.v .facts,
 	.v .change,
 	.v .by,
-	.v .suggestion,
 	.v .tally div {
 		flex-direction: column;
 		align-items: center;
 	}
 
-	.v .tally :global(.figure) {
+	.v .tally {
+		gap: 0;
+	}
+
+	.v .tally div {
+		padding: 0 0.75rem;
+		border-left: 1px solid var(--color-hairline);
+	}
+
+	.v .tally dd {
 		color: var(--color-acc);
-		font-size: 1.5rem;
+		font-size: 1.375rem;
 	}
 
 	.v .block {
+		height: 100%;
 		padding-left: clamp(1rem, 2vw, 1.75rem);
 		border-left: 1px solid var(--color-hairline);
 	}
 
 	.v h2 {
-		color: var(--color-acc);
-		font-size: 1.5rem;
+		font-size: 1.375rem;
 		font-weight: 400;
 	}
 
-	.v .roles li,
-	.v .items li {
-		gap: 0.5rem;
+	.v .days {
+		gap: 0;
+	}
+
+	.v .days li,
+	.v .roles li {
+		flex-direction: column;
+		align-items: center;
+		gap: 0.625rem;
 		padding: 0 0.75rem;
 	}
 
-	.v .items li + li,
+	.v .days li + li,
 	.v .roles li + li {
 		border-left: 1px solid var(--color-hairline);
 	}
 
 	.v .change :global(.arrow) {
 		rotate: 90deg;
+	}
+
+	.v .entries {
+		display: grid;
+		flex: none;
+		grid-template-rows: repeat(auto-fill, minmax(min(8rem, 100%), 1fr));
+		grid-auto-columns: max-content;
+		grid-auto-flow: column;
+		gap: 0.5rem;
+		height: 100%;
+		max-height: var(--room);
+	}
+
+	.v .entry {
+		flex-direction: column;
+		padding: 0.75rem 0.5rem;
+	}
+
+	.v .entry :global(.mongol) {
+		max-height: 100%;
 	}
 </style>

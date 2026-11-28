@@ -95,9 +95,24 @@ describe('the recent changes', () => {
 		expect(body).not.toContain('Imported into Gege Toli');
 	});
 
-	it('says so when nothing has changed', async () => {
+	it('shows the import the dictionary began with as one line, and says nothing changed since', async () => {
 		const { data } = await open();
 		expect(data.events).toEqual([]);
+		expect(data.foundation).toMatchObject({ count: 3, actor: { id: 1 } });
+		const en = show('en', data).body;
+		expect(en).toContain('The dictionary began with 3 words');
+		expect(en).toContain('Changes made since then will show here.');
+		expect(en).toContain(`href="/en/log?before=${data.foundation!.last + 1}"`);
+		expect(en).not.toContain('No changes yet');
+		expect(show('mn-MN', data).body).toContain('Толь 3 үгтэй эхэлсэн');
+		expect(show('mn-Mong', data).body).toContain(
+			'<span class="vh" lang="mn-Cyrl">Толь 3 үгтэй эхэлсэн</span>'
+		);
+	});
+
+	it('says so when a kind has no changes yet, without the import', async () => {
+		const { data } = await open('?type=suggestions');
+		expect(data.foundation).toBeNull();
 		expect(show('en', data).body).toContain('No changes yet');
 		expect(show('mn-MN', data).body).toContain('Өөрчлөлт хараахан алга');
 	});
@@ -129,7 +144,7 @@ describe('the recent changes', () => {
 		expect(bichig.head).toContain('<title>Сүүлийн өөрчлөлт · Гэгэ толь</title>');
 		expect(bichig.body).toMatch(/class="changes v[ "]/);
 		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Сүүлийн өөрчлөлт</span>');
-		expect(bichig.body).toContain('href="/changes?type=roles"');
+		expect(bichig.body).toContain('href="/changes?type=suggestions"');
 		expect(bichig.body).toContain('href="/w/46526"');
 		const cyrillic = show('mn-MN', data).body;
 		expect(cyrillic).toContain('Сүүлийн өөрчлөлт');

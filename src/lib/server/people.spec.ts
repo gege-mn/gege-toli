@@ -4,6 +4,7 @@ import {
 	getProfile,
 	listContributors,
 	people,
+	reviewDays,
 	reviewedBy,
 	roleHistory,
 	tallyOf,
@@ -52,6 +53,17 @@ describe("one contributor's work", () => {
 	it('counts it', async () => {
 		expect(await tallyOf(db, 3)).toEqual({ accepted: 1, reviews: 1, changes: 3 });
 		expect(await tallyOf(db, 4)).toEqual({ accepted: 0, reviews: 0, changes: 0 });
+	});
+
+	it('counts the entries they reviewed by day, latest first, by where each stands now', async () => {
+		const days = await reviewDays(db, 1);
+		expect(days.reduce((n, d) => n + d.count, 0)).toBe(3);
+		expect(days.map((d) => d.date)).toEqual([...days.map((d) => d.date)].sort().reverse());
+		for (const d of days) expect(d.ruled + d.rejected).toBeLessThanOrEqual(d.count);
+		expect(await reviewDays(db, 3)).toEqual([
+			{ date: '2026-11-28', count: 1, ruled: 0, rejected: 0 }
+		]);
+		expect(await reviewDays(db, 4)).toEqual([]);
 	});
 
 	it('lists the entries they reviewed, latest first', async () => {

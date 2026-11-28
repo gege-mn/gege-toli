@@ -189,11 +189,54 @@ export async function recentChanges(
 	};
 }
 
-/** The log itself, newest first: every event, imports too. */
+/** The log itself, newest first: every event, imports too, with who made each and its entry. */
 export async function logPage(db: D1Database, before: number | null, limit = 50) {
 	const page = await recentEvents(db, { before, limit });
 	const views = page.items.map((e) => view(e, undefined));
-	return { events: views, next: page.next };
+	return {
+		events: views,
+		next: page.next,
+		people: await people(db, actorsOf(views)),
+		entries: await links(
+			db,
+			views.map((v) => v.wordId)
+		)
+	};
+}
+
+/** The import the dictionary began with: one event per entry, shown as one. */
+export interface Foundation {
+	/** How many entries it brought in. */
+	count: number;
+	/** When, and who did it. */
+	at: string;
+	actor: Person;
+	/** Its first and last events. */
+	first: number;
+	last: number;
+}
+
+/**
+ * The import, read from its first and last events alone. Only the seed writes `word.import`, as
+ * events 1 to n in file order, so the ids between them are all imports and no count need scan
+ * them.
+ */
+export async function foundation(db: D1Database): Promise<Foundation | null> {
+	const edge = (order: 'ASC' | 'DESC') =>
+		first<{ id: number; at: string; actor: number }>(
+			db,
+			`SELECT id, at, actor FROM events WHERE type = 'word.import' ORDER BY id ${order} LIMIT 1`
+		);
+	const [start, end] = await Promise.all([edge('ASC'), edge('DESC')]);
+	if (!start || !end) return null;
+	const by = await people(db, [start.actor]);
+	return {
+		count: end.id - start.id + 1,
+		at: start.at,
+		actor: by[start.actor] ?? { id: start.actor, name: null },
+		first: start.id,
+		last: end.id
+	};
 }
 
 /** One event as it stands in the export, with the exact text its hash covers, checked. */

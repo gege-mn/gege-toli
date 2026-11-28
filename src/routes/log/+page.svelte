@@ -1,17 +1,20 @@
 <script lang="ts">
-	// The event log itself, for whoever wants to check it: every event, imports
-	// too, newest first, with the hash before it and its own.
+	// The event log, for anyone to read: every event, imports too, newest
+	// first, each a line saying what happened to which word, who did it and
+	// when. Its number leads to the event itself; the hashes and how to check
+	// the chain wait, folded, at the end.
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
-	import { EVENT_LABEL, shortHash } from '#lib/ui/events.ts';
+	import EventList, { type ListedEvent } from '#lib/ui/EventList.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
-	import { sayNumbered, sayNumeral } from '#lib/ui/format.ts';
+	import { sayFormatted, sayNumbered } from '#lib/ui/format.ts';
 	import Hash from '#lib/ui/Hash.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import When from '#lib/ui/When.svelte';
+	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import { spoken } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 	import Verify from './Verify.svelte';
@@ -20,6 +23,26 @@
 
 	const vertical = isVertical();
 	const page = (before?: number | null) => (before ? `/log?before=${before}` : '/log');
+	const who = (id: number) => data.people[id] ?? { id, name: null };
+
+	const rows = $derived(
+		data.events.map((e): ListedEvent => {
+			const entry = e.wordId !== null ? data.entries[e.wordId] : undefined;
+			return {
+				id: e.id,
+				at: e.at,
+				type: e.type,
+				actor: who(e.actor),
+				entry: entry
+					? { id: entry.id, bichig: entry.bichig, cyrillic: entry.cyrillic[0] ?? '' }
+					: null,
+				person: e.subject !== null ? who(e.subject) : null,
+				role: e.role ?? null,
+				suggestion: e.suggestionId,
+				hash: e.hash
+			};
+		})
+	);
 </script>
 
 <Seo
@@ -30,122 +53,124 @@
 />
 
 <div class={['log', vertical ? 'v' : 'h']}>
-	<header class="top">
-		<h1><Text of={m.log_title} /></h1>
-		<p class="lead"><Text of={m.log_lead} /></p>
+	<ToolHead heading={m.log_title} about={m.log_lead} />
+
+	<section class="list" aria-label={spoken(m.log_title)}>
 		{#if data.head.id > 0}
-			<p class="head">
-				<span class="label"><Text of={m.log_head} /></span>
-				<a href={localize(`/log/${data.head.id}`)}>
-					<span class="figure">
-						<Figure of={sayNumbered(data.head.id)} />
-					</span>
-				</a>
-				<Hash hash={data.head.hash} label={m.history_hash} />
+			<p class="count">
+				<span class="total">
+					<Text of={sayFormatted(m.log_count, { count: { number: data.head.id } })} />
+				</span>
+				<span class="order"><Text of={m.log_newestFirst} /></span>
 			</p>
 		{/if}
-		<form class="jump" method="GET" action={localize('/log')}>
-			<label for="log-event"><Text of={m.log_jump} /></label>
-			<input
-				id="log-event"
-				name="event"
-				type="number"
-				inputmode="numeric"
-				min="1"
-				max={data.head.id || undefined}
-				required
-				lang="en"
-			/>
-			<Button label={m.log_go} type="submit" size="sm" />
-		</form>
-	</header>
 
-	{#if data.events.length === 0}
-		<EmptyState title={m.changes_emptyTitle} icon="changes" />
-	{:else if vertical}
-		<ol class="chain" aria-label={spoken(m.log_title)}>
-			{#each data.events as event (event.id)}
-				<li>
-					<a class="n figure" href={localize(`/log/${event.id}`)}>
-						<Figure of={sayNumeral(event.id)} />
+		{#if data.events.length === 0}
+			<EmptyState title={m.changes_emptyTitle} icon="changes" />
+		{:else}
+			<EventList events={rows} label={m.log_title} />
+		{/if}
+
+		{#if data.before || data.next}
+			<nav class="pager" aria-label={spoken(m.pages)}>
+				{#if data.before}
+					<Button
+						href={localize('/log')}
+						label={m.log_newest}
+						icon={vertical ? 'chevron-up' : 'chevron-left'}
+						variant="quiet"
+					/>
+				{/if}
+				{#if data.next}
+					<Button
+						href={localize(page(data.next))}
+						label={m.log_older}
+						icon={vertical ? 'chevron-down' : 'chevron-right'}
+						rel="next"
+					/>
+				{/if}
+			</nav>
+		{/if}
+	</section>
+
+	<details class="check">
+		<summary>
+			<Icon name="review" size={18} />
+			<Text of={m.log_check} />
+		</summary>
+		<div class="inside">
+			{#if data.head.id > 0}
+				<p class="head">
+					<span class="label"><Text of={m.log_head} /></span>
+					<a href={localize(`/log/${data.head.id}`)}>
+						<Figure of={sayNumbered(data.head.id)} />
 					</a>
-					<span class="type"><Text of={EVENT_LABEL[event.type]} /></span>
-					<span class="side"><When at={event.at} time /></span>
-					<span class="side mono" translate="no">{shortHash(event.hash)}</span>
-					<span class="side mono dim" translate="no">{shortHash(event.prevHash)}</span>
-				</li>
-			{/each}
-		</ol>
-	{:else}
-		<!-- A table wider than the window scrolls, and keys must reach it. -->
-		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-		<div class="rows" role="region" aria-label={spoken(m.log_title)} tabindex="0">
-			<table>
-				<thead>
-					<tr>
-						<th scope="col"><Text of={m.log_number} /></th>
-						<th scope="col"><Text of={m.log_time} /></th>
-						<th scope="col"><Text of={m.log_type} /></th>
-						<th scope="col"><Text of={m.log_actor} /></th>
-						<th scope="col"><Text of={m.log_entry} /></th>
-						<th scope="col"><Text of={m.history_prevHash} /></th>
-						<th scope="col"><Text of={m.history_hash} /></th>
-					</tr>
-				</thead>
-				<tbody>
-					{#each data.events as event (event.id)}
-						<tr>
-							<td class="n"><a href={localize(`/log/${event.id}`)}>{event.id}</a></td>
-							<td class="when"><When at={event.at} time /></td>
-							<td class="type"><Text of={EVENT_LABEL[event.type]} /></td>
-							<td class="n"><a href={localize(`/u/${event.actor}`)}>{event.actor}</a></td>
-							<td class="n">
-								{#if event.wordId !== null}<a href={localize(`/w/${event.wordId}`)}>
-										{event.wordId}
-									</a>{/if}
-							</td>
-							<td class="mono dim">{shortHash(event.prevHash)}</td>
-							<td class="mono">{shortHash(event.hash)}</td>
-						</tr>
-					{/each}
-				</tbody>
-			</table>
+					<Hash hash={data.head.hash} label={m.history_hash} />
+				</p>
+			{/if}
+			<form class="jump" method="GET" action={localize('/log')}>
+				<label for="log-event"><Text of={m.log_jump} /></label>
+				<span class="field">
+					<input
+						id="log-event"
+						name="event"
+						type="number"
+						inputmode="numeric"
+						min="1"
+						max={data.head.id || undefined}
+						placeholder={data.head.id ? String(data.head.id) : undefined}
+						required
+						lang="en"
+					/>
+					<Button label={m.log_go} type="submit" size="sm" />
+				</span>
+			</form>
+			<Verify />
 		</div>
-	{/if}
-
-	{#if data.before || data.next}
-		<nav class="pager" aria-label={spoken(m.pages)}>
-			{#if data.before}
-				<Button
-					href={localize('/log')}
-					label={m.log_newest}
-					icon={vertical ? 'chevron-up' : 'chevron-left'}
-					variant="quiet"
-				/>
-			{/if}
-			{#if data.next}
-				<Button
-					href={localize(page(data.next))}
-					label={m.log_older}
-					icon={vertical ? 'chevron-down' : 'chevron-right'}
-					rel="next"
-				/>
-			{/if}
-		</nav>
-	{/if}
-
-	<Verify />
+	</details>
 </div>
 
 <style>
-	h1,
 	p {
 		margin: 0;
 	}
 
-	.lead {
-		max-width: 42rem;
+	.count {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
 		color: var(--color-dim);
+		font-size: 0.875rem;
+	}
+
+	.total {
+		color: var(--color-ink);
+	}
+
+	.pager {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	summary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		min-height: 2.75rem;
+		color: var(--color-acc);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.inside {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
 	}
 
 	.label {
@@ -160,16 +185,9 @@
 		gap: 0.5rem 0.75rem;
 	}
 
-	.head a,
-	td a {
+	.head a {
 		color: var(--color-acc);
-		font-variant-numeric: tabular-nums;
 		text-decoration: none;
-	}
-
-	.head a:hover,
-	td a:hover {
-		text-decoration: underline;
 	}
 
 	.jump {
@@ -183,11 +201,17 @@
 		font-size: 0.9375rem;
 	}
 
+	.field {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
 	.jump input {
 		width: 8rem;
-		min-height: 2.25rem;
-		padding: 0.25rem 0.625rem;
-		border: 1px solid var(--color-hairline);
+		min-height: 2.5rem;
+		padding: 0.25rem 0.75rem;
+		border: 1px solid var(--color-edge);
 		border-radius: var(--radius-sm);
 		background: var(--color-sheet);
 		color: var(--color-ink);
@@ -197,188 +221,89 @@
 		writing-mode: horizontal-tb;
 	}
 
-	.rows {
-		max-width: 100%;
-		overflow-x: auto;
-		border: 1px solid var(--color-hairline);
-		border-radius: var(--radius-lg);
-		background: var(--color-sheet);
-	}
-
-	table {
-		width: 100%;
-		border-collapse: collapse;
-		font-size: 0.875rem;
-	}
-
-	th,
-	td {
-		padding: 0.5rem 0.875rem;
-		text-align: left;
-		white-space: nowrap;
-	}
-
-	th {
-		border-bottom: 1px solid var(--color-hairline);
-		color: var(--color-dim);
-		font-weight: 500;
-	}
-
-	tbody tr + tr td {
-		border-top: 1px solid var(--color-wash);
-	}
-
-	.n {
-		font-variant-numeric: tabular-nums;
-		text-align: right;
-	}
-
-	/* A finger's size to the touch, though the number is small. */
-	a.n {
-		position: relative;
-	}
-
-	a.n::after {
-		content: '';
-		position: absolute;
-		inset: 50% auto auto 50%;
-		width: 2.75rem;
-		height: 2.75rem;
-		translate: -50% -50%;
-	}
-
-	.mono {
-		font-family: var(--font-mono);
-		font-size: 0.8125rem;
-	}
-
-	.dim {
-		color: var(--color-dim);
-	}
-
-	.pager {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-	}
-
 	/* Across: down the page. */
 	.h {
 		display: flex;
 		flex-direction: column;
-		gap: 1.75rem;
+		gap: 2rem;
+		padding-top: clamp(0.5rem, 3vh, 2rem);
 	}
 
-	.h .top {
+	.h .list {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.875rem;
+		gap: 0.75rem;
 	}
 
-	.h h1 {
-		font-size: var(--text-2xl);
-		font-weight: 400;
-		letter-spacing: -0.02em;
-		line-height: var(--text-2xl--line-height);
+	.h .pager {
+		margin-top: 0.75rem;
 	}
 
-	/* In columns: the title and how to read the log stand as columns; the
-	   table is data and lies across, in a frame as tall as the page that
-	   scrolls down by itself. */
+	.h .check {
+		padding-top: 1rem;
+		border-top: 1px solid var(--color-hairline);
+	}
+
+	.h .inside {
+		padding-top: 1rem;
+	}
+
+	/* On the canvas: the heading's columns, the list's strips, and the check
+	   folded into one column at the end. */
 	.v {
 		display: flex;
+		align-items: flex-start;
 		gap: clamp(1.25rem, 3vw, 2.5rem);
 		height: 100%;
 	}
 
-	.v .top,
-	.v .head,
-	.v .jump,
-	.v .pager {
+	.v .list {
 		display: flex;
 		flex: none;
-		flex-direction: row;
-		flex-wrap: nowrap;
-		align-items: flex-start;
-		gap: 1rem;
+		gap: 0.75rem;
 		height: 100%;
 	}
 
+	.v .count,
+	.v .pager,
 	.v .head,
 	.v .jump,
-	.v .pager {
+	.v .field {
 		flex-direction: column;
+		flex-wrap: nowrap;
 		align-items: center;
-		height: auto;
+		justify-content: flex-start;
 		max-height: 100%;
 	}
 
-	.v h1 {
-		font-size: clamp(1.875rem, min(4vw, 6vh), 2.75rem);
-		font-weight: 400;
+	.v .count {
+		font-size: 0.9375rem;
 	}
 
-	.v .lead {
-		max-width: none;
-		max-height: var(--room);
-		font-size: 1.125rem;
+	.v .check {
+		display: flex;
+		flex: none;
+		gap: 1.25rem;
+		height: 100%;
+	}
+
+	.v summary {
+		flex-direction: column;
+		align-self: flex-start;
+		padding: 0.75rem 0.5rem;
+		border: 1px solid var(--color-hairline);
+		border-radius: 0.875rem;
+		font-size: 1.0625rem;
+	}
+
+	.v .inside {
+		flex-direction: row;
+		align-items: flex-start;
+		height: 100%;
 	}
 
 	.v :global(.mongol) {
 		--leading: 1.45;
 		max-height: var(--room);
-	}
-
-	.chain {
-		display: flex;
-		gap: 0.375rem;
-		height: 100%;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	/* Each event a column, the chain running left to right. */
-	.chain li {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		flex-wrap: wrap;
-		align-content: flex-start;
-		align-items: center;
-		gap: 0.625rem;
-		max-height: 100%;
-		padding: 0.75rem 0.5rem;
-		border: 1px solid var(--color-hairline);
-		border-radius: var(--radius-md);
-		background: var(--color-sheet);
-	}
-
-	.chain li + li::before {
-		position: absolute;
-		top: 1.6rem;
-		left: calc(-0.375rem - 1px);
-		width: 0.375rem;
-		height: 1px;
-		background: var(--color-hairline);
-		content: '';
-	}
-
-	.chain .n {
-		color: var(--color-acc);
-		font-size: 0.875rem;
-		font-weight: 600;
-		text-decoration: none;
-	}
-
-	.chain .type {
-		max-height: 12rem;
-		font-size: 1rem;
-	}
-
-	.side {
-		writing-mode: vertical-lr;
-		white-space: nowrap;
 	}
 </style>

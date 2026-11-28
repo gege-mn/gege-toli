@@ -1,15 +1,19 @@
 <script lang="ts">
 	// What changed in the dictionary lately, newest first: entries, suggestions
-	// and roles, a page at a time, each linking what it is about.
+	// and roles, a page at a time, each linking what it is about. The import the
+	// dictionary began with closes the list, as one line.
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import { siteOrigin } from '#lib/shell/site.ts';
+	import Beginning from '#lib/ui/Beginning.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import EventCard from '#lib/ui/EventCard.svelte';
 	import Segments from '#lib/ui/Segments.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import Text from '#lib/ui/Text.svelte';
+	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import { spoken } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 
@@ -32,8 +36,7 @@
 	const FILTERS = [
 		{ value: 'all', label: m.changes_all },
 		{ value: 'entries', label: m.changes_entries },
-		{ value: 'suggestions', label: m.changes_suggestions },
-		{ value: 'roles', label: m.changes_roles }
+		{ value: 'suggestions', label: m.changes_suggestions }
 	] as const;
 	const items = $derived(FILTERS.map((f) => ({ ...f, href: address(f.value) })));
 	// Only the first page of all changes is one to find; the others are views of it.
@@ -57,24 +60,36 @@
 </svelte:head>
 
 <div class={['changes', vertical ? 'v' : 'h']}>
-	<header class="top">
-		<h1><Text of={m.changes_title} /></h1>
-		<p class="lead"><Text of={m.changes_lead} /></p>
-		<Segments label={m.changes_filter} {items} value={data.filter} />
-		<p class="links">
-			<a href={localize('/log')}><Text of={m.changes_log} /></a>
-			<a href="/changes.atom" type="application/atom+xml"><Text of={m.changes_feed} /></a>
-		</p>
-	</header>
+	<ToolHead heading={m.changes_title} about={m.changes_lead}>
+		<div class="tools">
+			<Segments label={m.changes_filter} {items} value={data.filter} />
+			<p class="links">
+				<a href={localize('/log')}>
+					<Icon name="changes" size={16} />
+					<Text of={m.changes_log} />
+				</a>
+				<a href="/changes.atom" type="application/atom+xml">
+					<Icon name="external" size={16} />
+					<Text of={m.changes_feed} />
+				</a>
+			</p>
+		</div>
+	</ToolHead>
 
-	{#if data.events.length === 0}
+	{#if data.events.length === 0 && !data.foundation}
 		<EmptyState title={m.changes_emptyTitle} text={m.changes_emptyText} icon="changes" />
 	{:else}
 		<ol class="events">
 			{#each data.events as event (event.id)}
 				<EventCard {event} people={data.people} entries={data.entries} detail="summary" />
 			{/each}
+			{#if data.foundation}
+				<Beginning of={data.foundation} as="li" />
+			{/if}
 		</ol>
+		{#if data.events.length === 0}
+			<p class="since"><Text of={m.changes_since} /></p>
+		{/if}
 	{/if}
 
 	{#if data.before || data.next}
@@ -100,7 +115,6 @@
 </div>
 
 <style>
-	h1,
 	p,
 	ol {
 		margin: 0;
@@ -111,18 +125,25 @@
 		list-style: none;
 	}
 
-	.lead {
-		color: var(--color-dim);
+	.tools {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.5rem;
 	}
 
 	.links {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem 1.25rem;
+		gap: 0.25rem 1.25rem;
 		font-size: 0.9375rem;
 	}
 
 	.links a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.375rem;
+		min-height: 2.75rem;
 		color: var(--color-acc);
 		text-decoration: none;
 	}
@@ -131,32 +152,28 @@
 		text-decoration: underline;
 	}
 
+	.since {
+		color: var(--color-dim);
+		font-size: 0.9375rem;
+	}
+
 	.pager {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.75rem;
 	}
 
-	/* Across: the title and the choice, then the changes down the page. */
+	/* Across: the heading and the choice, then the changes down the page. */
 	.h {
 		display: flex;
 		flex-direction: column;
 		gap: 1.75rem;
 		max-width: 52rem;
+		padding-top: clamp(0.5rem, 3vh, 2rem);
 	}
 
-	.h .top {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.875rem;
-	}
-
-	.h h1 {
-		font-size: var(--text-2xl);
-		font-weight: 400;
-		letter-spacing: -0.02em;
-		line-height: var(--text-2xl--line-height);
+	.h .tools {
+		margin-top: 0.75rem;
 	}
 
 	.h .events {
@@ -165,48 +182,50 @@
 		gap: 0.875rem;
 	}
 
-	/* In columns: the title and the choice, then each change a card. */
+	/* In columns: the heading and the choice, then each change a card. */
 	.v {
 		display: flex;
+		align-items: flex-start;
 		gap: clamp(1.25rem, 3vw, 2.5rem);
 		height: 100%;
 	}
 
-	.v .top,
-	.v .links,
-	.v .pager {
-		display: flex;
-		flex: none;
+	.v .tools,
+	.v .links {
 		flex-direction: row;
 		flex-wrap: nowrap;
+		align-items: flex-start;
+		gap: 0.75rem;
+		max-height: 100%;
+	}
+
+	.v .links a {
+		flex-direction: column;
+		min-width: 2.75rem;
+		font-size: 1.0625rem;
+	}
+
+	.v .since {
+		flex: none;
+		max-height: 100%;
+		font-size: 1.0625rem;
+	}
+
+	.v :global(.mongol) {
+		--leading: 1.4;
+		max-height: var(--room);
+	}
+
+	.v .events {
+		display: flex;
+		flex: none;
 		align-items: flex-start;
 		gap: 1rem;
 		height: 100%;
 	}
 
-	.v h1 {
-		font-size: clamp(1.875rem, min(4vw, 6vh), 2.75rem);
-		font-weight: 400;
-	}
-
-	.v .lead,
-	.v .links a {
-		max-height: 100%;
-		font-size: 1.125rem;
-	}
-
-	.v :global(.mongol) {
-		--leading: 1.4;
-		max-height: 100%;
-	}
-
-	.v .events {
-		display: flex;
-		gap: 1rem;
-		height: 100%;
-	}
-
 	.v .pager {
+		flex: none;
 		flex-direction: column;
 	}
 </style>
