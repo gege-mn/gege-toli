@@ -36,7 +36,7 @@
 	popovertarget="{id}-menu"
 	aria-label="{spoken(m.language)}: {named(current)}"
 >
-	<Icon name="language" size={18} />
+	<Icon name="language" size={18} class="globe" />
 	<span class={[isBichig(current) && 'mongol']} aria-hidden="true">{SHORT[current]}</span>
 </button>
 
@@ -161,5 +161,12 @@
 		max-height: 6rem;
 		font-size: 1rem;
 		font-weight: 400;
+	}
+
+	/* Room for the offer beside it on the narrowest phones; the code says it. */
+	@media (width < 26rem) {
+		:global(header:has(.offer)) .open :global(.globe) {
+			display: none;
+		}
 	}
 </style>

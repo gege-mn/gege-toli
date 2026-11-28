@@ -55,7 +55,7 @@
 			onclick={() => remember(offered!)}
 		>
 			<Icon name="language" size={18} class="globe" />
-			{m.offerSwitch({}, { locale: offered })}
+			<span class="words">{m.offerSwitch({}, { locale: offered })}</span>
 		</a>
 		<button
 			class="close"
@@ -69,9 +69,11 @@
 {/if}
 
 <style>
+	/* It gives way before the bar's own controls: on the narrowest phones its
+	   words end in an ellipsis rather than push them out of the window. */
 	.offer {
 		display: flex;
-		flex: none;
+		flex: 0 1 auto;
 		align-items: center;
 		gap: 0.25rem;
 		min-width: 0;
@@ -93,6 +95,8 @@
 	}
 
 	.pill {
+		flex: 0 1 auto;
+		min-width: 0;
 		gap: 0.5rem;
 		min-height: 2.5rem;
 		padding: 0.5rem 0.875rem;
@@ -111,8 +115,14 @@
 		border-radius: 0.75rem;
 	}
 
+	.words {
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
 	.close {
 		display: grid;
+		flex: none;
 		place-items: center;
 		width: 2.5rem;
 		height: 2.5rem;
@@ -139,6 +149,24 @@
 
 		.pill :global(.globe) {
 			display: none;
+		}
+	}
+
+	/* The narrowest phones: its two words in two short lines, whole. */
+	@media (width < 26rem) {
+		.pill {
+			padding: 0.25rem 0.625rem;
+			font-size: 0.8125rem;
+			line-height: 1.15;
+			white-space: normal;
+		}
+
+		.words {
+			overflow: visible;
+		}
+
+		.close {
+			width: 2.25rem;
 		}
 	}
 </style>
