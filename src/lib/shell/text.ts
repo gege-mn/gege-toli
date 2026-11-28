@@ -452,7 +452,6 @@ const ROMAN = {
 	word_onward: 'tere ni basa solibai', // Тэр нь бас солигдсон
 	word_replaces: 'ene üge-ber soliγsan bičilge', // Энэ үгээр сольсон бичлэг
 	word_replacesHint: 'küčün ügei boluγsan, orun-a ni ene üge oruγsan.', // Хүчингүй болсон, оронд нь энэ үг орсон.
-	word_unstableTitle: 'toγtaburi ügei n', // Тогтворгүй н
 	word_unstableText: 'üge-yin ečüs-ün n ǰarim nökür-ün emün-e l γarun-a.', // Үгийн эцсийн н зарим нөхцөлийн өмнө л гарна.
 	word_cite: 'isi tataqu', // Иш татах
 	word_citeAuthors: 'gege toli-yin orulčaγčid', // Гэгэ толийн оролцогчид
@@ -460,6 +459,24 @@ const ROMAN = {
 	word_codePoints: 'temdeg-ün khod1', // Тэмдэгтийн код
 	word_codePointsHint: 'ene bičilge yamar temdeg-üd-eče bürildügsen ni.', // Энэ бичлэг ямар тэмдэгтүүдээс бүрдсэн нь.
 	word_updated: 'següle-dü ögerečilegsen', // Сүүлд өөрчилсөн
+	word_copy: 'qaγulqu', // Хуулах
+	word_also: 'mön', // Мөн
+	word_saidRuled: 'rēdakht1ur silγaǰu batulaγsan.', // Редактор шалгаж баталсан.
+	word_saidRuledByRule: 'rēdakht1ur neyitelig dürim-iyer batulaγsan.', // Редактор нийтлэг дүрмээр баталсан.
+	word_saidProposed: 'kümün silγaγsan, rēdakht1ur qaraqan batulaγ-a ügei.', // Хүн шалгасан, редактор хараахан батлаагүй.
+	word_saidUnreviewed: 'qaraqan ken-čü silγaγ-a ügei. yekengki-dü-ben ǰöb-čü batalγ-a ügei.', // Хараахан хэн ч шалгаагүй. Ихэнхдээ зөв ч баталгаагүй.
+	word_saidRejected: 'buruγu γeǰü qasuγsan bičilge.', // Буруу гэж хассан бичлэг.
+	word_wrongTitle: 'ene bičilge buruγu', // Энэ бичлэг буруу
+	word_rightOne: 'ǰöb ni', // Зөв нь
+	word_wrong: 'buruγu', // Буруу
+	word_right: 'ǰöb', // Зөв
+	word_letters: 'üsüg üsüg-iyer ni', // Үсэг үсгээр нь
+	word_latin: 'latin üsüg-iyer', // Латин үсгээр
+	word_cpMvs: 'egesig tusγaγarlaγči', // эгшиг тусгаарлагч
+	word_cpFvs: 'qelberi songγuγči {n}', // хэлбэр сонгогч {n}
+	word_cpNnbsp: 'narin ǰai', // нарийн зай
+	word_kindStem: 'nöküčel, daγaburi ǰalγaγ-a ügei üge', // Нөхцөл, дагавар залгаагүй үг
+	word_kindForm: 'nöküčel, daγaburi ǰalγaγsan qelberi', // Нөхцөл, дагавар залгасан хэлбэр
 
 	// The history of an entry: /w/[id]/history
 	history_title: 'ögerečilelte-yin teüke', // Өөрчлөлтийн түүх
@@ -487,6 +504,17 @@ const ROMAN = {
 	history_fieldUnstableN: 'toγtaburi ügei n', // Тогтворгүй н
 	history_fieldReview: 'qinalta', // Хяналт
 	history_fieldReplacedBy: 'orun-a ni oruγsan üge', // Оронд нь орсон үг
+	history_bichigChanged: 'bičilge-yi ögerečilegsen', // Бичлэгийг өөрчилсөн
+	history_romanChanged: 'latin bičilge-yi ögerečilegsen', // Латин бичлэгийг өөрчилсөн
+	history_cyrillicChanged: 'khirill üge-yi ögerečilegsen', // Кирилл үгийг өөрчилсөн
+	history_cyrillicAdded: 'khirill üge nemegsen', // Кирилл үг нэмсэн
+	history_cyrillicRemoved: 'khirill üge qasuγsan', // Кирилл үг хассан
+	history_statusChanged: 'tölüb-i ögerečilegsen', // Төлөвийг өөрчилсөн
+	history_misspellingsAdded: 'buruγu bičilge nemegsen', // Буруу бичлэг нэмсэн
+	history_misspellingsRemoved: 'buruγu bičilge qasuγsan', // Буруу бичлэг хассан
+	history_reviewed: 'silγaγsan', // Шалгасан
+	history_reviewRemoved: 'silγalta-yi qasuγsan', // Шалгалтыг хассан
+	history_inLog: 'büridkel-eče qaraqu', // Бүртгэлээс харах
 
 	// Recent changes: /changes
 	changes_title: 'següle-yin ögerečilelte', // Сүүлийн өөрчлөлт

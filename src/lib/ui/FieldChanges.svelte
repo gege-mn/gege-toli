@@ -1,8 +1,10 @@
 <script lang="ts">
-	// What changed in an entry, field by field: the old value, an arrow, the new
-	// one; for lists, what was added and what was taken away. A field with no
-	// old value (an entry's first state) shows only what it became. In the
-	// bichig site each field stands as a column, its name first.
+	// What changed in an entry, one line each, said as a person would say it:
+	// "changed the spelling" with the old one faded and the new one beside it,
+	// "added misspellings" with them, "checked by" with who and when. A field
+	// with no old value (an entry's first state) shows only what it became.
+	// The language field, which is the same for every entry, is not shown. In
+	// the bichig site each line stands as a group of columns, its words first.
 	import { BASIS_TERMS } from '#lib/content/glossary.ts';
 	import type { Contributor } from '#lib/contributors.ts';
 	import type { FieldChange } from '#lib/diff.ts';
@@ -18,6 +20,7 @@
 	import PersonName from './PersonName.svelte';
 	import Text from './Text.svelte';
 	import When from './When.svelte';
+	import type { Label } from './words.ts';
 
 	type Props = {
 		changes: readonly FieldChange[];
@@ -29,17 +32,86 @@
 
 	const vertical = isVertical();
 	const who = (id: number) => people[id] ?? { id, name: null };
+	const shown = $derived(changes.filter((c) => c.field !== 'lang'));
+
+	type Line = { key: string; label: Label; change: FieldChange; part?: 'added' | 'removed' };
+	const lines = $derived(
+		shown.flatMap((c): Line[] => {
+			const first =
+				'from' in c && (c.from === undefined || (Array.isArray(c.from) && !c.from.length));
+			switch (c.field) {
+				case 'bichig':
+					return [
+						{ key: c.field, label: first ? FIELD_LABEL.bichig : m.history_bichigChanged, change: c }
+					];
+				case 'roman':
+					return [
+						{ key: c.field, label: first ? FIELD_LABEL.roman : m.history_romanChanged, change: c }
+					];
+				case 'cyrillic':
+					if (first) return [{ key: c.field, label: FIELD_LABEL.cyrillic, change: c }];
+					if (c.added.length === 0 && c.removed.length === 0)
+						return [{ key: c.field, label: m.history_cyrillicChanged, change: c }];
+					return [
+						...(c.added.length
+							? [{ key: 'cyr+', label: m.history_cyrillicAdded, change: c, part: 'added' as const }]
+							: []),
+						...(c.removed.length
+							? [
+									{
+										key: 'cyr-',
+										label: m.history_cyrillicRemoved,
+										change: c,
+										part: 'removed' as const
+									}
+								]
+							: [])
+					];
+				case 'misspellings':
+					return [
+						...(c.added.length
+							? [
+									{
+										key: 'mis+',
+										label: m.history_misspellingsAdded,
+										change: c,
+										part: 'added' as const
+									}
+								]
+							: []),
+						...(c.removed.length
+							? [
+									{
+										key: 'mis-',
+										label: m.history_misspellingsRemoved,
+										change: c,
+										part: 'removed' as const
+									}
+								]
+							: [])
+					];
+				case 'status':
+					return [
+						{ key: c.field, label: first ? FIELD_LABEL.status : m.history_statusChanged, change: c }
+					];
+				case 'review':
+					return [
+						{ key: c.field, label: c.to ? m.history_reviewed : m.history_reviewRemoved, change: c }
+					];
+				default:
+					return [{ key: c.field, label: FIELD_LABEL[c.field], change: c }];
+			}
+		})
+	);
 </script>
 
 {#snippet arrow()}<span class="arrow" aria-hidden="true">
 		<Icon name="arrow-right" size={16} />
 	</span>{/snippet}
 
-{#snippet none()}<span class="none"><Text of={m.history_none} /></span>{/snippet}
-
 {#snippet plain(value: string | number | boolean | undefined, field: string)}
 	{#if value === undefined}
-		{@render none()}
+		<span class="none"><Text of={m.history_none} /></span>
 	{:else if field === 'status'}
 		<StatusBadge status={value as Status} />
 	{:else if field === 'kind'}
@@ -50,144 +122,98 @@
 		<span class="term"><Text of={m.history_yes} /></span>
 	{:else if field === 'replacedBy'}
 		<a class="ref" href={localize(`/w/${value}`)}>
-			<span class="number figure">
-				<Figure of={sayNumbered(Number(value))} />
-			</span>
+			<Figure of={sayNumbered(Number(value))} />
 		</a>
 	{:else}
 		<span class="latin" lang="en">{value}</span>
 	{/if}
 {/snippet}
 
-{#snippet review(value: FieldChange & { field: 'review' }, side: 'from' | 'to')}
-	{@const r = value[side]}
-	{#if r}
-		<span class="review">
-			<PersonName person={who(r.by)} link />
-			<When at={r.date} />
-			<span class="term"><Text of={termLabel(BASIS_TERMS[r.basis])} /></span>
-		</span>
-	{:else}
-		{@render none()}
-	{/if}
+{#snippet spelling(s: { bichig: string; roman: string }, old = false)}
+	<span class={['spelling', old && 'old']}>
+		<Bichig text={s.bichig} twin={s.roman} twinLang="mn-Latn" size="1em" />
+	</span>
 {/snippet}
 
-<dl class={['changes', vertical ? 'v' : 'h', className]}>
-	{#each changes as change (change.field)}
-		<div class="change">
-			<dt><Text of={FIELD_LABEL[change.field]} /></dt>
-			<dd>
-				{#if change.field === 'bichig'}
-					{#if change.from}
-						<span class="spelling old">
-							<Bichig
-								text={change.from.bichig}
-								twin={change.from.roman}
-								twinLang="mn-Latn"
-								size="lg"
-							/>
-							<span class="roman" lang="mn-Latn" aria-hidden="true">{change.from.roman}</span>
-						</span>
-						{@render arrow()}
-					{/if}
-					<span class="spelling">
-						<Bichig text={change.to.bichig} twin={change.to.roman} twinLang="mn-Latn" size="lg" />
-						<span class="roman" lang="mn-Latn" aria-hidden="true">{change.to.roman}</span>
-					</span>
-				{:else if change.field === 'roman'}
-					{#if change.from}<span class="roman old" lang="mn-Latn">
-							{change.from}
-						</span>{@render arrow()}{/if}
-					<span class="roman" lang="mn-Latn">{change.to}</span>
-				{:else if change.field === 'cyrillic'}
-					{#if change.from.length > 0 && change.added.length === 0 && change.removed.length === 0}
-						<span class="cyr old" lang="mn-Cyrl">{change.from.join(', ')}</span>
-						{@render arrow()}
-						<span class="cyr" lang="mn-Cyrl">{change.to.join(', ')}</span>
+<ul class={['changes', vertical ? 'v' : 'h', className]}>
+	{#each lines as line (line.key)}
+		{@const c = line.change}
+		<li class={['line', line.part]}>
+			<span class="what"><Text of={line.label} /></span>
+			<span class="values">
+				{#if c.field === 'bichig'}
+					{#if c.from}{@render spelling(c.from, true)}{@render arrow()}{/if}
+					{@render spelling(c.to)}
+				{:else if c.field === 'roman'}
+					{#if c.from}<span class="latin old" lang="mn-Latn">{c.from}</span>{@render arrow()}{/if}
+					<span class="latin" lang="mn-Latn">{c.to}</span>
+				{:else if c.field === 'cyrillic'}
+					{#if line.part === 'added'}
+						<span class="cyr" lang="mn-Cyrl">{c.added.join(', ')}</span>
+					{:else if line.part === 'removed'}
+						<span class="cyr old" lang="mn-Cyrl">{c.removed.join(', ')}</span>
 					{:else}
-						<ul class="items">
-							{#each change.added as c (c)}
-								<li class="added">
-									<span class="sign" aria-hidden="true">+</span><span class="vh">
-										<Text of={m.history_added} />
-									</span>
-									<span class="cyr" lang="mn-Cyrl">{c}</span>
-								</li>
-							{/each}
-							{#each change.removed as c (c)}
-								<li class="removed">
-									<span class="sign" aria-hidden="true">−</span><span class="vh">
-										<Text of={m.history_removed} />
-									</span>
-									<span class="cyr" lang="mn-Cyrl">{c}</span>
-								</li>
-							{/each}
-						</ul>
+						{#if c.from.length > 0}<span class="cyr old" lang="mn-Cyrl">
+								{c.from.join(', ')}
+							</span>{@render arrow()}{/if}
+						<span class="cyr" lang="mn-Cyrl">{c.to.join(', ')}</span>
 					{/if}
-				{:else if change.field === 'misspellings'}
-					<ul class="items">
-						{#each change.added as w (w.bichig)}
-							<li class="added">
-								<span class="sign" aria-hidden="true">+</span><span class="vh">
-									<Text of={m.history_added} />
-								</span>
-								<Bichig text={w.bichig} twin={w.roman} twinLang="mn-Latn" size="md" />
-								<span class="roman" lang="mn-Latn" aria-hidden="true">{w.roman}</span>
-							</li>
-						{/each}
-						{#each change.removed as w (w.bichig)}
-							<li class="removed">
-								<span class="sign" aria-hidden="true">−</span><span class="vh">
-									<Text of={m.history_removed} />
-								</span>
-								<Bichig text={w.bichig} twin={w.roman} twinLang="mn-Latn" size="md" />
-								<span class="roman" lang="mn-Latn" aria-hidden="true">{w.roman}</span>
-							</li>
-						{/each}
-					</ul>
-				{:else if change.field === 'review'}
-					{#if change.from}<span class="old">
-							{@render review(change, 'from')}
-						</span>{@render arrow()}{/if}
-					{@render review(change, 'to')}
+				{:else if c.field === 'misspellings'}
+					{#each line.part === 'added' ? c.added : c.removed as w (w.bichig)}
+						<span class="wrong">
+							<span class="mark" aria-hidden="true"><Icon name="close" size={12} /></span>
+							{@render spelling(w, line.part === 'removed')}
+						</span>
+					{/each}
+				{:else if c.field === 'review'}
+					{#if c.to}
+						<span class="review">
+							<PersonName person={who(c.to.by)} link />
+							<When at={c.to.date} />
+							{#if c.to.basis === 'rule'}<span class="term">
+									<Text of={termLabel(BASIS_TERMS.rule)} />
+								</span>{/if}
+						</span>
+					{/if}
 				{:else}
-					{#if change.from !== undefined}<span class="old">
-							{@render plain(change.from, change.field)}
+					{#if c.from !== undefined}<span class="old">
+							{@render plain(c.from, c.field)}
 						</span>{@render arrow()}{/if}
-					{@render plain(change.to, change.field)}
+					{@render plain(c.to, c.field)}
 				{/if}
-			</dd>
-		</div>
+			</span>
+		</li>
 	{/each}
-</dl>
+</ul>
 
 <style>
 	.changes {
 		display: flex;
 		flex-direction: column;
-		gap: 0.625rem;
+		gap: 0.5rem;
 		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 
-	.change {
-		display: grid;
-		grid-template-columns: minmax(7.5rem, 10rem) minmax(0, 1fr);
-		align-items: baseline;
-		gap: 0.75rem;
-	}
-
-	dt {
-		color: var(--color-dim);
-		font-size: 0.875rem;
-	}
-
-	dd {
+	.line {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.5rem;
+		gap: 0.25rem 0.75rem;
+	}
+
+	.what {
+		color: var(--color-dim);
+		font-size: 0.9375rem;
+	}
+
+	.values {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.375rem 0.625rem;
 		min-width: 0;
-		margin: 0;
 	}
 
 	.arrow {
@@ -195,58 +221,50 @@
 		color: var(--color-dim);
 	}
 
+	/* What it was, faded with a solid colour: a see-through ink would show
+	   darker where the strokes of a letter overlap. */
 	.old {
-		opacity: 0.6;
+		color: color-mix(in srgb, var(--color-ink) 45%, var(--color-paper));
+	}
+
+	.removed .cyr,
+	.removed .spelling {
+		text-decoration: line-through;
 	}
 
 	.spelling {
+		--leading: 1.4;
+		--hyphen: currentColor;
 		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
+		font-size: 1.75rem;
 	}
 
-	.roman {
-		font-style: italic;
-	}
-
-	.items {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.375rem 0.75rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.items li {
+	.wrong {
 		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
-	}
-
-	.sign {
-		display: inline-grid;
-		place-items: center;
-		width: 1.25rem;
-		height: 1.25rem;
-		border-radius: 999px;
-		font-size: 0.875rem;
-		font-weight: 700;
-		line-height: 1;
-	}
-
-	.added .sign {
-		background: color-mix(in srgb, var(--color-ok) 14%, transparent);
-		color: var(--color-ok);
-	}
-
-	.removed .sign {
-		background: color-mix(in srgb, var(--color-danger) 12%, transparent);
+		align-items: flex-start;
+		gap: 0.25rem;
 		color: var(--color-danger);
 	}
 
-	.removed > :not(.sign) {
-		opacity: 0.6;
+	.removed .wrong {
+		color: color-mix(in srgb, var(--color-danger) 45%, var(--color-paper));
+	}
+
+	.mark {
+		display: grid;
+		place-items: center;
+		width: 1rem;
+		height: 1rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--color-danger) 14%, var(--color-paper));
+	}
+
+	.cyr {
+		font-weight: 600;
+	}
+
+	.latin {
+		font-style: italic;
 	}
 
 	.review {
@@ -256,8 +274,9 @@
 		gap: 0.25rem 0.625rem;
 	}
 
-	.none {
-		color: var(--color-dim);
+	.none,
+	.term {
+		color: var(--color-ink);
 	}
 
 	.ref {
@@ -265,18 +284,7 @@
 		text-decoration: none;
 	}
 
-	.number {
-		font-variant-numeric: tabular-nums;
-	}
-
-	@media (width < 34rem) {
-		.h .change {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 0.25rem;
-		}
-	}
-
-	/* In columns: each field a group of columns, its name first, then what it
+	/* In columns: each line a group of columns, its words first, then what it
 	   was and what it became, left to right. */
 	.v {
 		flex-direction: row;
@@ -285,44 +293,40 @@
 		max-height: 100%;
 	}
 
-	.v .change {
-		display: flex;
+	.v .line,
+	.v .values,
+	.v .review,
+	.v .wrong {
 		flex-direction: row;
+		flex-wrap: nowrap;
 		align-items: flex-start;
-		gap: 0.5rem;
 		max-height: 100%;
 	}
 
-	.v dt {
+	.v .wrong {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.v .what {
 		font-size: 1rem;
 	}
 
-	.v dd,
-	.v .items,
-	.v .items li,
-	.v .spelling,
-	.v .review {
-		flex-direction: column;
-		flex-wrap: nowrap;
-		align-items: center;
-		max-height: 100%;
+	.v .arrow {
+		padding-top: 0.25rem;
 	}
 
-	.v dd {
-		flex-direction: row;
-		align-items: flex-start;
-	}
-
-	.v .items {
-		flex-direction: row;
-	}
-
-	.v .roman,
 	.v .cyr,
-	.v .latin {
+	.v .latin,
+	.v .review :global(a),
+	.v .review :global(time) {
 		writing-mode: vertical-lr;
 		white-space: nowrap;
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
+	}
+
+	.v .spelling {
+		font-size: 1.625rem;
 	}
 
 	.v :global(.mongol) {

@@ -73,35 +73,40 @@ describe('the page of an entry', () => {
 		expect(head).toContain('"name":"ийм"');
 		expect(head).toContain('"inDefinedTermSet":{"@type":"DefinedTermSet","name":"Гэгэ толь"');
 		expect(head).toContain('"termCode":"3230"');
-		expect(body).toMatch(
-			/<h1[^>]*>[\s\S]*lang="mn-Mong"[\s\S]*<span class="vh" lang="mn-Cyrl">ийм<\/span>/
-		);
-		expect(body.indexOf('ᠡᠢᠮᠦ')).toBeLessThan(body.indexOf('eimü'));
-		expect(body).toContain('Ruled');
-		expect(body).toContain('Decided by an editor.');
-		expect(body).toContain('Stem');
-		// Misspellings, each in bichig with its romanization.
+		// The word in bichig is the figure, its Cyrillic the heading under it.
+		expect(body).toMatch(/<h1 id="headword"[^>]*lang="mn-Cyrl"[^>]*>ийм<\/h1>/);
+		expect(body.indexOf('ᠡᠢᠮᠦ')).toBeLessThan(body.indexOf('<h1'));
+		// Its standing said in words, not as a label.
+		expect(body).toContain('An editor checked it and confirmed it.');
+		expect(body).not.toMatch(/>\s*Ruled\s*</);
+		// Misspellings, each marked wrong, with the right spelling beside it.
 		expect(body).toContain('Often mistyped as');
-		expect(body).toContain('ᠡᠶᠢᠮᠦ');
+		expect(body).toMatch(
+			/<li class="pair[\s\S]*?class="side bad[\s\S]*?ᠡᠶᠢᠮᠦ[\s\S]*?class="side good[\s\S]*?ᠡᠢᠮᠦ/
+		);
+		expect(body).toContain('<span class="vh">Wrong:</span>');
+		expect(body).toContain('<span class="vh">Right:</span>');
 		expect(body).toContain('eyimü');
 		expect(body).toContain('iimü');
 		// The review, by name, linked.
 		expect(body).toMatch(/href="\/en\/u\/1"[^>]*>[\s\S]*Batmend Ganbaatar/);
 		expect(body).toContain('27 November 2026');
-		expect(body).toContain('A person checked this word on its own.');
-		// What to do, and the citation with the permanent address.
-		expect(body).toContain('href="/en/w/3230/suggest"');
+		// What to do, in one toolbar, and the citation with the permanent address.
+		expect(body).toMatch(/role="toolbar"[\s\S]*href="\/en\/w\/3230\/suggest"/);
 		expect(body).toContain('href="/en/w/3230/history"');
 		expect(body).toContain(
 			'Gege Toli contributors. “ийм” (eimü). Gege Toli, № 3230. CC BY 4.0. https://toli.gege.mn/w/3230'
 		);
-		// The code points, the invisible ones named.
-		expect(body).toContain('U+1821');
-		expect(body).toContain('U+1826');
-		// Copying is the browser's to offer once the page runs; until then the text is there.
-		expect(body).not.toContain('Copy the bichig');
-		expect(body).not.toContain('may hold several words');
-		expect(body).not.toContain('Unstable н');
+		// The romanization, the kind of word and the code points wait, folded, for those who look.
+		const folded = body.slice(body.indexOf('<details'));
+		expect(body).not.toMatch(/<details[^>]*\sopen/);
+		expect(folded).toContain('Letter by letter');
+		expect(folded).toContain('The word itself, with no ending');
+		expect(folded).toContain('U+1821');
+		expect(folded).toContain('U+1826');
+		expect(body.slice(0, body.indexOf('<details'))).not.toMatch(/U\+18|№ 3230/);
+		expect(body).not.toContain('May hold several words');
+		expect(body).not.toContain('appears only before some endings');
 	});
 
 	it('is in bichig on the bichig site, with Cyrillic for screen readers and search engines', async () => {
@@ -113,7 +118,7 @@ describe('the page of an entry', () => {
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">ийм</span>');
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Батмэнд Ганбаатар</span>');
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Ингэж андуурч бичих нь элбэг</span>');
-		expect(body).toContain('Редактор шийдсэн.');
+		expect(body).toContain('Редактор шалгаж баталсан.');
 		// The entry's number and dates in Latin digits, lying in their columns.
 		expect(body).toContain('№ 3230');
 		expect(body).toMatch(/lang="und-Latn">\s*2026\.11\.27/);
@@ -130,7 +135,8 @@ describe('the page of an entry', () => {
 		const { data } = await open('3230');
 		const { head, body } = show('mn-MN', data);
 		expect(head).toContain('<link rel="canonical" href="https://toli.gege.mn/mn/w/3230"/>');
-		expect(body).toContain('Хяналт');
+		expect(body).toContain('Редактор шалгаж баталсан.');
+		expect(body).toContain('Зөв');
 		expect(body).toContain('Батмэнд Ганбаатар');
 		expect(body).toContain('href="/mn/w/3230/suggest"');
 		expect(body).toContain('Засвар санал болгох');
@@ -140,15 +146,18 @@ describe('the page of an entry', () => {
 		const { data } = await open('4786');
 		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
 			const { body } = show(locale, data);
-			expect(body, locale).toMatch(/class="notice warning[^"]*rejected/);
+			expect(body, locale).toMatch(/class="tag bad/);
+			expect(body, locale).toMatch(/class="tag good/);
+			expect(body, locale).not.toContain('/w/4786/suggest"');
 			expect(body, locale).toContain(
 				`href="${locale === 'en' ? '/en' : locale === 'mn-MN' ? '/mn' : ''}/w/3230"`
 			);
 		}
 		const { body } = show('en', data);
-		expect(body).toContain('This spelling was rejected');
-		expect(body).toContain('Replaced by');
-		expect(body).toContain('Rejected');
+		expect(body).toContain('This spelling is wrong');
+		expect(body).toContain('The right spelling');
+		expect(body).toContain('This spelling was ruled wrong.');
+		expect(body.indexOf('This spelling is wrong')).toBeLessThan(body.indexOf('The right spelling'));
 	});
 
 	it('names the rejected entries it replaced, so a spelling sent to it is not lost', async () => {
@@ -202,20 +211,44 @@ describe('the page of an entry', () => {
 			expect(body, locale).not.toMatch(RAW_INVISIBLE);
 			expect(head, locale).not.toMatch(RAW_INVISIBLE);
 			expect(body, locale).toContain('&#x180E;');
-			expect(body, locale).toContain('MVS');
+			expect(body, locale).not.toContain('MVS');
 		}
+		// The separator is named in plain words, inside the folded detail.
+		expect(show('en', data).body).toContain('vowel separator');
+		expect(show('mn-MN', data).body).toContain('эгшиг тусгаарлагч');
 	});
 
-	it('says when an entry may hold several words, and when its н is unstable', async () => {
-		const split = show('en', (await open('1')).data).body;
-		expect(split).toContain('May hold several words');
-		expect(split).toContain('а, аа');
+	it('tells editors alone that an entry may hold several words, and everyone when its н is unstable', async () => {
+		const several = (await open('1')).data;
+		const editor = {
+			id: 2,
+			role: 'editor',
+			name: null,
+			display: 'named',
+			ready: true,
+			passkeyFresh: false
+		};
+		expect(show('en', several).body).not.toContain('May hold several words');
+		expect(show('en', several).body).toContain('аа');
+		expect(show('en', { ...several, user: editor } as Data).body).toContain(
+			'May hold several words'
+		);
 		const n = show('en', (await open('45355')).data).body;
-		expect(n).toContain('Unstable н');
 		expect(n).toContain('Its final н appears only before some endings.');
 		const ruled = show('en', (await open('709')).data).body;
-		expect(ruled).toContain('By rule');
+		expect(ruled).toContain('An editor confirmed it by a general rule.');
 		expect(ruled).not.toContain('May hold several words');
+	});
+
+	it('shows the other Cyrillic spellings of the word beside its headword', async () => {
+		const { data } = await open('1');
+		const [first, ...rest] = data.word.cyrillic;
+		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
+			const { body } = show(locale, data);
+			expect(body, locale).toMatch(new RegExp(`<h1[^>]*>${first}</h1>`));
+			const forms = body.match(/<span class="forms[^"]*" lang="mn-Cyrl">([^<]*)<\/span>/);
+			expect(forms?.[1], locale).toBe(rest.join(' · '));
+		}
 	});
 
 	it('links the other entries with the same spelling, as other words', async () => {

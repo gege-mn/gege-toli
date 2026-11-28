@@ -1,13 +1,27 @@
 <script lang="ts">
-	// Every event of an entry, newest first, each with what it changed from the
-	// state before it, who did it and why, and its place in the hash chain.
+	// The story of an entry, newest first, as a timeline: what happened, who
+	// did it and when, why when they said, and what changed, in plain words.
+	// The first state is shown as the word was then, not as a list of fields.
+	// The log's own record of each event (with its hashes) is a link away.
+	import { REASONS } from '#lib/content/reasons.ts';
+	import type { FieldChange } from '#lib/diff.ts';
+	import type { EventView } from '#lib/history.ts';
+	import type { Status } from '#lib/words.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
+	import Bichig from '#lib/ui/Bichig.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
-	import EntryCard from '#lib/ui/EntryCard.svelte';
-	import EventCard from '#lib/ui/EventCard.svelte';
+	import { EVENT_ICON, EVENT_LABEL } from '#lib/ui/events.ts';
+	import FieldChanges from '#lib/ui/FieldChanges.svelte';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayNumbered, termLabel } from '#lib/ui/format.ts';
+	import Icon from '#lib/ui/Icon.svelte';
+	import PersonName from '#lib/ui/PersonName.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
+	import ToolHead from '#lib/ui/ToolHead.svelte';
+	import When from '#lib/ui/When.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -15,6 +29,19 @@
 	const vertical = isVertical();
 	const word = $derived(data.word);
 	const headword = $derived(word.cyrillic[0]);
+	const who = (id: number) => data.people[id] ?? { id, name: null };
+
+	/** An entry's first state: the word as it was then. */
+	const firstState = (e: EventView) => e.type === 'word.import' || e.type === 'word.create';
+	const pick = <F extends FieldChange['field']>(changes: FieldChange[], field: F) =>
+		changes.find((c) => c.field === field) as (FieldChange & { field: F }) | undefined;
+	const reasonOf = (e: EventView) => (e.code ? REASONS.find((r) => r.code === e.code) : undefined);
+	const relatedOf = (e: EventView) =>
+		e.into !== undefined
+			? { label: m.history_splitInto, entry: data.entries[e.into] }
+			: e.from !== undefined
+				? { label: m.history_splitFrom, entry: data.entries[e.from] }
+				: undefined;
 </script>
 
 <Seo
@@ -23,37 +50,134 @@
 	path="/w/{word.id}/history"
 />
 
+{#snippet snapshot(changes: FieldChange[])}
+	{@const bichig = pick(changes, 'bichig')}
+	{@const cyrillic = pick(changes, 'cyrillic')}
+	{@const status = pick(changes, 'status')}
+	{@const wrong = pick(changes, 'misspellings')}
+	{@const review = pick(changes, 'review')}
+	<div class="snapshot">
+		{#if bichig}
+			<span class="spelling">
+				<Bichig text={bichig.to.bichig} twin={bichig.to.roman} twinLang="mn-Latn" size="1em" />
+			</span>
+		{/if}
+		<span class="facts">
+			{#if cyrillic}<span class="cyr" lang="mn-Cyrl">{cyrillic.to.join(', ')}</span>{/if}
+			{#if status && typeof status.to === 'string'}
+				<StatusBadge status={status.to as Status} />
+			{/if}
+		</span>
+		{#if wrong && wrong.added.length > 0}
+			<span class="wrongs">
+				<span class="label"><Text of={m.history_fieldMisspellings} /></span>
+				{#each wrong.added as w (w.bichig)}
+					<span class="wrong">
+						<span class="mark" aria-hidden="true"><Icon name="close" size={12} /></span>
+						<span class="spelling small">
+							<Bichig text={w.bichig} twin={w.roman} twinLang="mn-Latn" size="1em" />
+						</span>
+					</span>
+				{/each}
+			</span>
+		{/if}
+		{#if review?.to}
+			<span class="checked">
+				<span class="label"><Text of={m.history_reviewed} /></span>
+				<PersonName person={who(review.to.by)} link />
+				<When at={review.to.date} />
+			</span>
+		{/if}
+	</div>
+{/snippet}
+
 <div class={['history', vertical ? 'v' : 'h']}>
-	<header class="top">
-		<a class="back" href={localize(`/w/${word.id}`)}><Text of={m.history_back} /></a>
-		<h1><Text of={m.history_title} /></h1>
-		<p class="lead"><Text of={m.history_lead} /></p>
-		<EntryCard
-			entry={{
-				id: word.id,
-				bichig: word.bichig,
-				roman: word.roman,
-				cyrillic: word.cyrillic,
-				status: word.status
-			}}
-		/>
-	</header>
+	<ToolHead heading={m.history_title} about={m.history_lead}>
+		<a class="back" href={localize(`/w/${word.id}`)}>
+			<Icon name="arrow-left" size={18} />
+			<span class="spelling">
+				<Bichig text={word.bichig} twin={headword} size="1em" />
+			</span>
+			<span class="cyr" lang="mn-Cyrl" aria-hidden="true">{headword}</span>
+			<span class="vh"><Text of={m.history_back} /></span>
+		</a>
+	</ToolHead>
 
 	{#if data.events.length === 0}
 		<EmptyState title={m.changes_emptyTitle} />
 	{:else}
-		<ol class="events">
+		<ol class="timeline">
 			{#each data.events as event (event.id)}
-				<EventCard {event} people={data.people} entries={data.entries} />
+				{@const reason = reasonOf(event)}
+				{@const related = relatedOf(event)}
+				<li class="event">
+					<span class={['node', event.type.split('.')[0]]} aria-hidden="true">
+						<Icon name={EVENT_ICON[event.type]} size={16} />
+					</span>
+					<div class="body">
+						<h2 class="what"><Text of={EVENT_LABEL[event.type]} /></h2>
+						<p class="meta">
+							<PersonName person={who(event.actor)} link />
+							<When at={event.at} time />
+						</p>
+
+						{#if event.reason}
+							<blockquote class="reason">
+								<span class="vh"><Text of={m.history_reason} /></span>
+								<p lang="mn-Cyrl">{event.reason}</p>
+							</blockquote>
+						{/if}
+						{#if reason}<p class="term"><Text of={termLabel(reason)} /></p>{/if}
+
+						{#if event.changes && event.changes.length > 0}
+							{#if firstState(event)}
+								{@render snapshot(event.changes)}
+							{:else}
+								<FieldChanges changes={event.changes} people={data.people} />
+							{/if}
+						{/if}
+
+						{#if related?.entry}
+							<p class="related">
+								<span class="label"><Text of={related.label} /></span>
+								<a href={localize(`/w/${related.entry.id}`)}>
+									<span class="spelling small">
+										<Bichig
+											text={related.entry.bichig}
+											twin={related.entry.cyrillic[0]}
+											size="1em"
+										/>
+									</span>
+									<span class="cyr" lang="mn-Cyrl" aria-hidden="true">
+										{related.entry.cyrillic.join(', ')}
+									</span>
+								</a>
+							</p>
+						{/if}
+
+						<p class="links">
+							{#if event.suggestionId !== null}
+								<a href={localize(`/suggestions/${event.suggestionId}`)}>
+									<Text of={m.history_suggestion} />
+									<Figure of={sayNumbered(event.suggestionId)} />
+								</a>
+							{/if}
+							<a class="quiet" href={localize(`/log/${event.id}`)}>
+								<Text of={m.history_inLog} />
+							</a>
+						</p>
+					</div>
+				</li>
 			{/each}
 		</ol>
 	{/if}
 </div>
 
 <style>
-	h1,
 	p,
-	ol {
+	h2,
+	ol,
+	blockquote {
 		margin: 0;
 	}
 
@@ -63,20 +187,205 @@
 	}
 
 	.back {
-		color: var(--color-acc);
-		font-size: 0.9375rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.625rem;
+		width: fit-content;
+		padding: 0.375rem 1rem 0.375rem 0.75rem;
+		border: 1px solid var(--color-hairline);
+		border-radius: 999px;
+		color: var(--color-ink);
 		text-decoration: none;
+		transition: border-color 0.15s;
 	}
 
 	.back:hover {
-		text-decoration: underline;
+		border-color: var(--color-acc);
 	}
 
-	.lead {
+	.back :global(svg) {
+		flex: none;
 		color: var(--color-dim);
 	}
 
-	/* Across: the title and the entry, then the events down the page. */
+	.spelling {
+		--leading: 1.4;
+		--hyphen: currentColor;
+		display: inline-flex;
+		color: var(--color-ink);
+		font-size: 2.25rem;
+	}
+
+	.back .spelling {
+		font-size: 1.375rem;
+	}
+
+	.spelling.small {
+		font-size: 1.5rem;
+	}
+
+	.cyr {
+		font-weight: 600;
+	}
+
+	.event {
+		position: relative;
+		display: flex;
+		gap: 1rem;
+	}
+
+	.node {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 2rem;
+		height: 2rem;
+		border-radius: 999px;
+		background: var(--color-paper);
+		box-shadow: inset 0 0 0 1px var(--color-hairline);
+		color: var(--color-dim);
+	}
+
+	.node.word {
+		background: color-mix(in srgb, var(--color-acc) 12%, var(--color-paper));
+		box-shadow: none;
+		color: var(--color-acc);
+	}
+
+	.node.suggestion {
+		background: color-mix(in srgb, var(--color-info) 12%, var(--color-paper));
+		box-shadow: none;
+		color: var(--color-info);
+	}
+
+	.body {
+		display: flex;
+		flex-direction: column;
+		gap: 0.625rem;
+		min-width: 0;
+	}
+
+	.what {
+		font-size: 1.0625rem;
+		font-weight: 600;
+		line-height: 1.35;
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 0.75rem;
+		color: var(--color-dim);
+		font-size: 0.9375rem;
+	}
+
+	.reason {
+		padding: 0.5rem 0.875rem;
+		border-left: 3px solid var(--color-hairline);
+		color: var(--color-ink);
+		white-space: pre-line;
+		overflow-wrap: anywhere;
+	}
+
+	.term {
+		color: var(--color-ink);
+	}
+
+	.snapshot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.25rem;
+		width: fit-content;
+		max-width: 100%;
+		padding: 0.875rem 1.125rem;
+		border-radius: 1.25rem;
+	}
+
+	.snapshot.dotted {
+		background-size: 14px 14px;
+	}
+
+	.facts,
+	.wrongs,
+	.checked,
+	.related,
+	.related a {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.375rem 0.625rem;
+	}
+
+	.facts {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.facts .cyr {
+		font-size: 1.125rem;
+	}
+
+	.label {
+		color: var(--color-dim);
+		font-size: 0.875rem;
+	}
+
+	.checked {
+		color: var(--color-dim);
+		font-size: 0.9375rem;
+	}
+
+	.wrong {
+		display: inline-flex;
+		align-items: flex-start;
+		gap: 0.25rem;
+	}
+
+	.wrong .spelling {
+		color: var(--color-danger);
+	}
+
+	.mark {
+		display: grid;
+		place-items: center;
+		width: 1rem;
+		height: 1rem;
+		border-radius: 999px;
+		background: color-mix(in srgb, var(--color-danger) 14%, var(--color-paper));
+		color: var(--color-danger);
+	}
+
+	.related a {
+		color: var(--color-ink);
+		text-decoration: none;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1rem;
+		font-size: 0.875rem;
+	}
+
+	.links a {
+		display: inline-flex;
+		gap: 0.375rem;
+		color: var(--color-acc);
+		text-decoration: none;
+	}
+
+	.links a:hover {
+		text-decoration: underline;
+	}
+
+	.links .quiet {
+		color: var(--color-dim);
+	}
+
+	/* ---------- across ---------- */
+
+	/* The heading, then the events down a line, each hanging from its dot. */
 	.h {
 		display: flex;
 		flex-direction: column;
@@ -84,61 +393,149 @@
 		max-width: 52rem;
 	}
 
-	.h .top {
+	.h .timeline {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.75rem;
 	}
 
-	.h h1 {
-		font-size: var(--text-2xl);
-		font-weight: 400;
-		letter-spacing: -0.02em;
-		line-height: var(--text-2xl--line-height);
+	.h .event {
+		padding-bottom: 1.75rem;
 	}
 
-	.h .events {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
+	/* The line from one dot to the next. */
+	.h .event:not(:last-child)::before {
+		content: '';
+		position: absolute;
+		top: 2.25rem;
+		bottom: 0.25rem;
+		left: calc(1rem - 0.5px);
+		width: 1px;
+		background: var(--color-hairline);
 	}
 
-	/* In columns: the title, the entry, then each event a card, left to right,
-	   the newest first. */
+	.h .body {
+		flex: 1;
+		padding-top: 0.25rem;
+	}
+
+	.h .snapshot {
+		background: var(--color-sheet);
+		box-shadow: inset 0 0 0 1px var(--color-hairline);
+	}
+
+	/* ---------- in columns ---------- */
+
+	/* The heading, then the events left to right along a line at the top,
+	   each a group of columns hanging from its dot. */
 	.v {
 		display: flex;
-		gap: clamp(1.25rem, 3vw, 2.5rem);
+		flex: 1 0 auto;
+		gap: clamp(1.5rem, 3vw, 2.75rem);
 		height: 100%;
 	}
 
-	.v .top {
+	.v :global(.head) {
+		flex-direction: row;
+	}
+
+	.v .back {
+		flex-direction: column;
+		width: auto;
+		padding: 0.75rem 0.375rem;
+	}
+
+	.v .cyr {
+		writing-mode: vertical-lr;
+		white-space: nowrap;
+	}
+
+	.v .timeline {
 		display: flex;
 		flex: none;
-		align-items: flex-start;
-		gap: 1rem;
 		height: 100%;
 	}
 
-	.v h1 {
-		font-size: clamp(1.875rem, min(4vw, 6vh), 2.75rem);
+	.v .event {
+		flex-direction: column;
+		height: 100%;
+		padding-right: 2.25rem;
+	}
+
+	.v .event:not(:last-child)::before {
+		content: '';
+		position: absolute;
+		top: calc(1rem - 0.5px);
+		left: 2.25rem;
+		right: 0.25rem;
+		height: 1px;
+		background: var(--color-hairline);
+	}
+
+	.v .body,
+	.v .meta,
+	.v .snapshot,
+	.v .facts,
+	.v .wrongs,
+	.v .checked,
+	.v .related,
+	.v .related a,
+	.v .links {
+		flex-direction: row;
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		max-height: 100%;
+	}
+
+	.v .facts,
+	.v .wrongs,
+	.v .checked {
+		align-items: center;
+	}
+
+	.v .wrong {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.v .facts {
+		flex-direction: column;
+	}
+
+	.v .what {
+		font-size: 1.25rem;
 		font-weight: 400;
 	}
 
-	.v .back,
-	.v .lead {
-		max-height: 100%;
-		font-size: 1.125rem;
+	.v .meta :global(a),
+	.v .checked :global(a) {
+		writing-mode: vertical-lr;
+	}
+
+	.v .reason {
+		max-height: min(100%, 20rem);
+		border-left: 0;
+		border-top: 3px solid var(--color-hairline);
+		padding: 0.75rem 0.5rem;
+		writing-mode: vertical-rl;
+	}
+
+	.v .snapshot {
+		width: auto;
+		padding: 0.75rem;
+	}
+
+	.v .snapshot {
+		background: var(--color-sheet);
+		box-shadow: inset 0 0 0 1px var(--color-hairline);
 	}
 
 	.v :global(.mongol) {
 		--leading: 1.4;
-		max-height: 100%;
+		max-height: var(--room);
 	}
 
-	.v .events {
-		display: flex;
-		gap: 1rem;
-		height: 100%;
+	.v .links a {
+		flex-direction: column;
+		align-items: center;
 	}
 </style>

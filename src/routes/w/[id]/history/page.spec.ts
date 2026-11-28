@@ -67,7 +67,7 @@ describe('load /w/[id]/history', () => {
 });
 
 describe('the history of an entry', () => {
-	it('shows each change field by field, with who, when, why and its place in the chain', async () => {
+	it('tells each change in plain words, with who, when and why, and links its record in the log', async () => {
 		await edit();
 		const { data } = await open('3230');
 		const { head, body } = show('en', data);
@@ -82,13 +82,16 @@ describe('the history of an entry', () => {
 		expect(body).toContain('Part of speech');
 		expect(body).toContain('Pronoun');
 		expect(body).toContain('Төлөөний үг');
-		expect(body).toContain('Removed');
+		expect(body).toContain('Removed misspellings');
 		expect(body).toContain('iimü');
-		const [newest] = data.events;
-		expect(body).toContain(`href="/en/log/${newest.id}"`);
-		expect(body).toContain(newest.hash.slice(0, 12));
-		expect(body).toContain(newest.hash);
+		expect(body).toContain('See it in the log');
+		for (const e of data.events) expect(body).toContain(`href="/en/log/${e.id}"`);
+		// Hashes are the log's to show; here they are noise.
+		expect(body).not.toContain(data.events[0].hash.slice(0, 12));
 		expect(body.indexOf('Suggestion made')).toBeLessThan(body.indexOf('Edited'));
+		// The first state is the word as it was, not a list of fields.
+		expect(body).toMatch(/class="snapshot[\s\S]*ᠡᠢᠮᠦ[\s\S]*ийм/);
+		expect(body).not.toContain('>Bichig<');
 	});
 
 	it('says an import is an import into Gege Toli, and names no source', async () => {
