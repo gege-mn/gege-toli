@@ -53,6 +53,7 @@ const PARAMS: Record<string, string[]> = {
 	seo_historyDescription: ['cyrillic'],
 	seo_logEventTitle: ['n'],
 	seo_logEventDescription: ['n'],
+	word_cpFvs: ['n'],
 	search_suggestCount: ['count'],
 	scriptInput_romanError: ['char', 'position'],
 	scriptInput_helperKey: ['key'],

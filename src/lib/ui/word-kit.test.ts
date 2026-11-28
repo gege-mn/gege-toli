@@ -189,15 +189,18 @@ describe('FieldChanges', () => {
 		};
 		const changes = diffWords(eimu, after);
 		const en = renderIn('en', FieldChanges, { changes, people: { 1: NAMED } }).body;
-		expect(en).toContain('<dl');
+		expect(en).toContain('<ul class="changes');
 		expect(en).toContain('Part of speech');
 		expect(en).toContain('Pronoun');
-		expect(en).toContain('Added');
+		expect(en).toContain('Added Cyrillic forms');
 		expect(en).toContain('иймэрхүү');
-		expect(en).toContain('Removed');
+		expect(en).toContain('Removed misspellings');
 		expect(en).toContain('iimü');
+		expect(en).toContain('Changed the status');
 		expect(en).toContain('Rejected');
 		expect(en).toContain('href="/en/w/4786"');
+		// What it was comes before what it became.
+		expect(en.indexOf('Ruled')).toBeLessThan(en.indexOf('Rejected'));
 		const bichig = renderIn('mn-Mong', FieldChanges, { changes }).body;
 		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Үгсийн аймаг</span>');
 		expect(bichig).not.toMatch(RAW_INVISIBLE);
@@ -210,6 +213,8 @@ describe('FieldChanges', () => {
 		}).body;
 		expect(en).toContain('Bichig');
 		expect(en).toContain('ᠡᠢᠮᠦ');
+		expect(en).toContain('Checked by');
+		expect(en).not.toContain('Language');
 		expect(en).toContain('Batmend Ganbaatar');
 		expect(en).toContain('27 November 2026');
 	});

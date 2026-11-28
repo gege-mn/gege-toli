@@ -110,8 +110,8 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 | `/`                       | everyone  | search, counts, recent changes                                                        |
 | `/search?q=`              | everyone  | results for Cyrillic, romanization, Latin-typed Cyrillic or bichig                    |
 | `/s/[spelling]`           | everyone  | one entry → redirect to it; several → "which one?" list                               |
-| `/w/[id]`                 | everyone  | an entry; a `rejected` one links its replacement, a live one the rejected it replaced |
-| `/w/[id]/history`         | everyone  | every event of the entry, newest first, with hashes                                   |
+| `/w/[id]`                 | everyone  | an entry, its bichig the figure; a `rejected` one points to its replacement           |
+| `/w/[id]/history`         | everyone  | every event of the entry, newest first, in plain words; hashes are in `/log/[n]`      |
 | `/w/[id]/suggest`         | signed in | suggest a change to the entry                                                         |
 | `/w/[id]/split`           | editor    | split an entry that holds several words; `/w/[id]` links it for editors and the owner |
 | `/new`                    | signed in | suggest a new entry                                                                   |
@@ -1128,6 +1128,15 @@ the history.
   in bichig) and `Turnstile` are in the kit; numbers and dates from data go
   through `sayNumber`, `sayNumeral`, `sayNumbered` (`№ n`), `sayDate` or
   `sayFigures` (`src/lib/ui/format.ts`) into `Figure.svelte`.
+- **The entry page** follows titem's name page: the bichig on the dotted
+  canvas as large as its room allows (`length.ts` measures the drawn word),
+  `EntryActions` (titem's dark toolbar) beside it, the Cyrillic under it as
+  the `h1`. Its standing is a sentence, not a label; misspellings are wrong →
+  right pairs (`Misspellings`); the romanization, the kind of word and the
+  code points (`Letters`, the invisible ones named in words) wait in a folded
+  "letter by letter" detail; the split notice is for editors only. The
+  history is a timeline: `FieldChanges` says each change as a line, the first
+  state shows the word as it was, and the hashes stay in `/log/[n]`.
 - **Numbers.** Every number is in Latin digits, in every language: counts
   grouped by commas (`53,643`), a Mongolian day as `2026.11.28` and an English
   one as `28 November 2026`, a moment with its time in Ulaanbaatar
