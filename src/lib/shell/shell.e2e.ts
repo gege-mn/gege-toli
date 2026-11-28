@@ -273,11 +273,24 @@ for (const { id, prefix, vertical, sizes } of LANGUAGES) {
 							size.width + SLACK
 						);
 						const tray = await page.locator('nav.tray').boundingBox();
-						expect(
-							end!.y + end!.height,
-							'the closing block ends above the tool bar'
-						).toBeLessThanOrEqual(tray!.y + SLACK);
+						const clear =
+							end!.y + end!.height <= tray!.y + SLACK || end!.x >= tray!.x + tray!.width - SLACK;
+						expect(clear, 'the closing block is clear of the tool bar').toBe(true);
 					}
+				});
+			}
+
+			if (vertical && size.height < 544) {
+				test('the tool bar stands in the rail, under the mark', async ({ page }) => {
+					await page.goto(prefix || '/');
+					const m = await measure(page);
+					expect(m.tray.right, 'the tool bar is inside the rail').toBeLessThanOrEqual(
+						m.rail!.right + SLACK
+					);
+					const brand = (await page.locator('.rail .brand').boundingBox())!;
+					expect(m.tray.top, 'the tool bar is under the mark').toBeGreaterThan(
+						brand.y + brand.height
+					);
 				});
 			}
 

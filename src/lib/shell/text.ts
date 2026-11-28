@@ -533,7 +533,8 @@ const ROMAN = {
 	changes_changed: 'ögerečilegsen', // Өөрчилсөн
 	changes_began: 'toli {count} üge-tei ekilegsen', // Толь {count} үгтэй эхэлсэн
 	changes_beganSee: 'büridkel-eče üǰekü', // Бүртгэлээс үзэх
-	changes_since: 'tegün-eče qoyisi kigsen ögerečilelte ende γarun-a.', // Түүнээс хойш хийсэн өөрчлөлт энд гарна.
+	changes_since:
+		'emün-e ni qinaǰu siidügsen üges kebeber-iyen oruγsan. tegün-eče qoyisi kigsen ögerečilelte ende γarun-a.', // Өмнө нь хянаж шийдсэн үгс хэвээрээ орсон. Түүнээс хойш хийсэн өөрчлөлт энд гарна.
 
 	// The event log: /log, /log/[n]
 	log_typeImport: 'gege toli-dur oruγuluγsan', // Гэгэ толинд оруулсан
@@ -619,7 +620,7 @@ const ROMAN = {
 	search_none: '{q} gegsen üge oldaγsan ügei', // «{q}» гэсэн үг олдсонгүй
 	search_found: '{count} üge oldaba', // {count} үг олдлоо
 	spelling_which: 'ali üge we?', // Аль үг вэ?
-	spelling_whichHint: 'ene bičilge-tei {count} üge bain-a.', // Энэ бичлэгтэй {count} үг байна.
+	spelling_whichHint: 'ingǰü bičideg {count} üge bain-a.', // Ингэж бичдэг {count} үг байна.
 	spelling_noneTitle: 'eimü bičilge-tei üge alaγ-a', // Ийм бичлэгтэй үг алга
 	spelling_noneHint: 'qaiγad üǰegerei, esebel sin-e üge sanal bolγaγarai.', // Хайгаад үзээрэй, эсвэл шинэ үг санал болгоорой.
 	// The bichig field (scriptInput_…): what it shows; what it only says aloud is Cyrillic

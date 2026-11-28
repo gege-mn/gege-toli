@@ -9,7 +9,7 @@
 	// indexed: every query would be a page.
 	import { m } from '#lib/paraglide/messages.js';
 	import { groupHits, type Group } from '#lib/search/results.ts';
-	import { PLACEHOLDER } from '#lib/search/examples.ts';
+	import { PLACEHOLDER, SHORT_PLACEHOLDER } from '#lib/search/examples.ts';
 	import { MAX_COUNT, MAX_OFFSET } from '#lib/search/sql.ts';
 	import { formatCount } from '#lib/shell/numbers.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
@@ -78,7 +78,12 @@
 	<h1><Text of={m.search_title} /></h1>
 	<div class="main">
 		<div class="field">
-			<SearchBox q={data.q} placeholder={PLACEHOLDER} autofocus={!data.q} />
+			<SearchBox
+				q={data.q}
+				placeholder={PLACEHOLDER}
+				short={SHORT_PLACEHOLDER}
+				autofocus={!data.q}
+			/>
 			{#if !results}
 				<p class="prompt"><Text of={m.search_scripts} /></p>
 				<Examples />
@@ -306,6 +311,10 @@
 
 	.h .none .action {
 		padding-top: 0.5rem;
+	}
+
+	.h :global(.tries) {
+		margin-top: 0.75rem;
 	}
 
 	.h :global(.paging) {

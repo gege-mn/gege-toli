@@ -3,7 +3,9 @@
 	// its names: a quiet line on top (how many, what was asked), then rows
 	// parted by hairlines, two or three side by side on a wide screen. On the
 	// bichig site the line on top is a column at the left, and the tiles run
-	// down a column, then on into the next, every column the canvas's height.
+	// down a column as tall as the page has room for, then on into the next;
+	// the panel is as wide as its columns, and a short list only as tall as
+	// its tiles.
 	import type { Snippet } from 'svelte';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import { spoken, type Label } from './words.ts';
@@ -23,26 +25,46 @@
 
 	const vertical = isVertical();
 
-	// On the bichig site, once the column's height is known, the tiles share it
-	// out evenly: as many of the usual height as fit, each a little taller, so
-	// every column ends level and the hairlines run straight across. Before the
-	// script runs they grow to fill each column instead (`flex-grow`).
+	// On the bichig site the tiles fill a column as tall as the page has room
+	// for, then run on into the next, and the list is as wide as its columns,
+	// as a grid that sizes its own tracks is. Before the script runs, the room
+	// is the page's estimate (`--room`); once it runs, it is the room the panel
+	// actually has, and the tiles share it out evenly: as many of the usual
+	// height as fit, each a little taller, so every column ends level and the
+	// hairlines run straight across. A list shorter than one column is only as
+	// tall as its tiles.
 	function fit(list: HTMLUListElement) {
 		if (!vertical) return;
-		const cell = () => {
-			const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-			const value = getComputedStyle(list).getPropertyValue('--cell-base').trim();
-			return (parseFloat(value) || 11) * (value.endsWith('px') ? 1 : rem);
-		};
-		const observer = new ResizeObserver(() => {
-			const height = list.clientHeight;
-			if (height <= 0) return;
-			const count = Math.max(1, Math.round(height / cell()));
-			list.style.setProperty('--cell', `${Math.floor(height / count)}px`);
+		const panel = list.parentElement!;
+		const px = (value: string) => parseFloat(value) || 0;
+		const share = () => {
+			panel.style.removeProperty('--fit-room');
+			const style = getComputedStyle(list);
+			let room = px(style.maxHeight);
+			const holder = panel.parentElement;
+			if (holder) {
+				const own = getComputedStyle(panel);
+				const around = getComputedStyle(holder);
+				const inner =
+					holder.clientHeight -
+					px(around.paddingTop) -
+					px(around.paddingBottom) -
+					px(own.paddingTop) -
+					px(own.paddingBottom);
+				if (inner > 0) room = room > 0 ? Math.min(room, inner) : inner;
+			}
+			if (!(room > 0)) return;
+			const value = style.getPropertyValue('--cell-base').trim();
+			const rem = px(getComputedStyle(document.documentElement).fontSize) || 16;
+			const base = (px(value) || 11) * (value.endsWith('px') ? 1 : rem);
+			const count = Math.max(1, Math.round(room / base));
+			panel.style.setProperty('--fit-room', `${Math.floor(room)}px`);
+			panel.style.setProperty('--cell', `${Math.floor(room / count)}px`);
 			list.dataset.fit = '';
-		});
-		observer.observe(list);
-		return () => observer.disconnect();
+		};
+		share();
+		addEventListener('resize', share);
+		return () => removeEventListener('resize', share);
 	}
 </script>
 
@@ -100,29 +122,29 @@
 		column-gap: 1rem;
 	}
 
-	/* The last row says the list ends; no hairline under it. */
-	.h ul > :global(li:last-child) {
-		border-bottom-color: transparent;
+	/* The last row says the list ends: no hairline under it, in any column. */
+	.h ul {
+		clip-path: inset(0 0 1px 0);
 	}
 
-	/* In columns: the line on top at the left, then the tiles, each column as
-	   tall as the canvas. Every tile has the same height to start with and the
-	   column shares out what is left (the last, shorter column only up to a
-	   point), so the columns line up. */
+	/* In columns: the line on top at the left, then the tiles, a column of them
+	   as tall as the page has room for, then the next column beside it. The
+	   list is a grid that sizes its own columns, so it is exactly as wide as
+	   they are, and a column holds only as many rows as there are tiles. */
 	.v {
 		--cell-base: 11rem;
 		--cell: var(--cell-base);
 		display: flex;
 		flex: none;
+		align-self: flex-start;
 		gap: 0.75rem;
-		height: 100%;
-		max-height: 100%;
 		padding: 0.75rem 0.5rem;
 	}
 
 	.v .head {
 		flex-direction: column;
 		align-items: flex-start;
+		max-height: var(--fit-room, calc(var(--room) - 1.5rem));
 		padding: 0.25rem 0.5rem 0.25rem 0.375rem;
 		border-right: 1px solid var(--color-hairline);
 		writing-mode: vertical-lr;
@@ -130,26 +152,20 @@
 
 	.v .head :global(.mongol) {
 		--leading: 1.4;
-		max-height: 100%;
+		max-height: calc(var(--fit-room, calc(var(--room) - 1.5rem)) - 0.5rem);
 	}
 
 	.v ul {
-		display: flex;
-		flex-wrap: wrap;
-		align-content: flex-start;
-		gap: 0 1rem;
-		height: 100%;
-		writing-mode: vertical-lr;
+		display: grid;
+		grid-auto-columns: max-content;
+		grid-auto-flow: column;
+		grid-template-rows: repeat(auto-fit, var(--cell));
+		column-gap: 1rem;
+		max-height: var(--fit-room, calc(var(--room) - 1.5rem));
 	}
 
 	.v ul > :global(li) {
-		flex: 1 0 var(--cell);
-		max-height: calc(var(--cell) * 1.45);
-	}
-
-	.v ul:global([data-fit]) > :global(li) {
-		flex: 0 0 var(--cell);
-		max-height: none;
+		min-height: 0;
 	}
 
 	@media (height < 34rem) {

@@ -70,7 +70,6 @@
 	.roman {
 		color: var(--color-dim);
 		font-size: 0.875rem;
-		font-style: italic;
 	}
 
 	.state {

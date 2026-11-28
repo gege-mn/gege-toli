@@ -24,16 +24,19 @@
 
 <script lang="ts">
 	// Events as a readable list, as titem lists its names: a line each with the
-	// word it changed, what happened in plain words, who did it and when, and
-	// its number in the log, small, at the end. Across, rows that stack on a
-	// phone; on the bichig canvas, a strip of columns each, two strips high
-	// where the page has the height.
+	// word it changed, in bichig and Cyrillic, what happened in plain words,
+	// who did it and when, and its number in the log, small, at the end.
+	// Across, rows that stack on a phone; on the bichig canvas, a strip of
+	// columns each, read from the left: the word, large, then what happened,
+	// who and when, dim, and the number and hash last and smallest; strips
+	// stand two or three high where the page has the height.
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from './Bichig.svelte';
 	import { EVENT_ICON, EVENT_LABEL, shortHash } from './events.ts';
 	import { roleLabel } from './format.ts';
 	import Icon from './Icon.svelte';
+	import { letterLength } from './length.ts';
 	import PersonName from './PersonName.svelte';
 	import Text from './Text.svelte';
 	import When from './When.svelte';
@@ -53,7 +56,7 @@
 
 <ol class={['events', vertical ? 'v' : 'h']} aria-label={spoken(label)}>
 	{#each events as event (event.id)}
-		<li class="event">
+		<li class="event" style:--length={event.entry ? letterLength(event.entry.bichig) : undefined}>
 			<span class={['icon', tone(event.type)]} aria-hidden="true">
 				<Icon name={EVENT_ICON[event.type]} size={16} />
 			</span>
@@ -61,8 +64,11 @@
 				{#if event.entry}
 					<a class="word" href={localize(`/w/${event.entry.id}`)}>
 						{#if vertical}
-							<Bichig text={event.entry.bichig} twin={event.entry.cyrillic} size="1.375rem" />
+							<Bichig text={event.entry.bichig} twin={event.entry.cyrillic} size="var(--glyph)" />
 						{:else}
+							<span class="script" aria-hidden="true">
+								<Bichig text={event.entry.bichig} size="var(--glyph)" />
+							</span>
 							<span lang="mn-Cyrl">{event.entry.cyrillic}</span>
 						{/if}
 					</a>
@@ -239,7 +245,28 @@
 
 	.h .subject {
 		grid-area: subject;
+		min-width: 0;
 		font-size: 1.0625rem;
+	}
+
+	.h .word {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+
+	/* The word's script in a slot of its own, sized to stand in the row. */
+	.h .script {
+		--glyph: clamp(1rem, calc(2.75rem / var(--length, 3)), 1.5rem);
+		display: flex;
+		flex: none;
+		justify-content: center;
+		width: 2rem;
+		max-height: 3rem;
+	}
+
+	.h .script :global(.bichig) {
+		line-height: 1.15;
 	}
 
 	.h .what {
@@ -280,8 +307,10 @@
 	@media (width >= 60rem) {
 		.h .event {
 			grid-template-areas: 'icon subject what meta chain';
-			grid-template-columns: auto minmax(7rem, 1fr) minmax(9rem, 1.1fr) minmax(12rem, 1.3fr) 7.5rem;
-			min-height: 3.5rem;
+			grid-template-columns:
+				auto minmax(10rem, 1fr) minmax(10rem, 15rem) minmax(13rem, 19rem)
+				7.5rem;
+			min-height: 4rem;
 			padding-block: 0.5rem;
 		}
 
@@ -312,7 +341,9 @@
 	}
 
 	/* On the canvas: a strip each, its parts in columns side by side, the strips
-	   running on sideways two high where the page has the height for them. */
+	   running on sideways two or three high where the page has the height. The
+	   word leads, large; what happened follows with its mark at its head, then
+	   who and when, dim; the number and hash close the strip, smallest. */
 	.v {
 		display: grid;
 		flex: none;
@@ -324,13 +355,28 @@
 	}
 
 	.v .event {
+		--glyph: clamp(1.375rem, calc(11.5rem / var(--length, 4)), 2.125rem);
 		display: flex;
 		align-items: flex-start;
-		gap: 0.5rem;
+		gap: 0.625rem;
 		min-height: 0;
-		padding: 0.75rem 0.875rem;
+		padding: 0.875rem 1rem 0.875rem 0.875rem;
 		border-left: 1px solid var(--color-hairline);
 		overflow: hidden;
+	}
+
+	.v .subject {
+		order: -1;
+		margin-right: 0.25rem;
+	}
+
+	.v .subject :global(.bichig) {
+		line-height: 1.1;
+	}
+
+	.v .icon {
+		width: 1.75rem;
+		height: 1.75rem;
 	}
 
 	.v .subject,
@@ -344,7 +390,7 @@
 	}
 
 	.v .what {
-		font-size: 1.0625rem;
+		font-size: 1rem;
 	}
 
 	.v .suggestion {
@@ -356,16 +402,27 @@
 
 	.v .meta {
 		display: flex;
-		gap: 0.5rem;
+		gap: 0.375rem;
 		max-height: 100%;
-		font-size: 0.9375rem;
+		font-size: 0.875rem;
+	}
+
+	.v .meta :global(.who) {
+		color: var(--color-dim);
 	}
 
 	.v .chain {
-		padding-left: 0.25rem;
+		gap: 0.375rem;
+		padding-left: 0.125rem;
+	}
+
+	.v .n {
+		font-size: 0.75rem;
 	}
 
 	.v .hash {
+		font-size: 0.6875rem;
+		opacity: 0.7;
 		writing-mode: vertical-lr;
 	}
 

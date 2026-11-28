@@ -188,6 +188,14 @@
 		}
 	}
 
+	/* A window too short to stand a page in: the tool bar stands in the rail
+	   (`ToolTray`), so the foot of the page keeps only a margin. */
+	@media (height < 34rem) {
+		html[data-mode='vertical'] {
+			--tray: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+		}
+	}
+
 	/* The vertical site: the canvas scrolls, not the document. The horizontal
 	   one is an ordinary page that scrolls down. */
 	html[data-mode='vertical'],

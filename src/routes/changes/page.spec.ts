@@ -101,7 +101,7 @@ describe('the recent changes', () => {
 		expect(data.foundation).toMatchObject({ count: 3, actor: { id: 1 } });
 		const en = show('en', data).body;
 		expect(en).toContain('The dictionary began with 3 words');
-		expect(en).toContain('Changes made since then will show here.');
+		expect(en).toContain('Changes made since will show here.');
 		expect(en).toContain(`href="/en/log?before=${data.foundation!.last + 1}"`);
 		expect(en).not.toContain('No changes yet');
 		expect(show('mn-MN', data).body).toContain('Толь 3 үгтэй эхэлсэн');
