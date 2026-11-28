@@ -4,13 +4,13 @@
 	// exactly what would happen, and only its own signed plan can be run, with
 	// a reason. A plan that moved since it was shown is refused and shown again.
 	import Confirm from '#lib/admin/Confirm.svelte';
+	import Stats from '#lib/ui/Stats.svelte';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { moment, sayFigures, sayNumbered, termLabel } from '#lib/ui/format.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import Refusal from '#lib/admin/Refusal.svelte';
 	import Section from '#lib/admin/Section.svelte';
-	import Counts from '#lib/admin/Counts.svelte';
-	import None from '#lib/admin/None.svelte';
 	import { ulaanbaatarField } from '#lib/admin/time.ts';
 	import { REASONS } from '#lib/content/reasons.ts';
 	import { m } from '#lib/paraglide/messages.js';
@@ -85,7 +85,7 @@
 				</span>
 			</p>
 			<Button label={m.admin_rollbackEvent} href={localize(`/log/${done.event}`)} icon="changes" />
-			<Counts
+			<Stats
 				items={[
 					{ value: done.entries.length, label: m.admin_rollbackEntriesChanged },
 					{ value: done.suggestions.length, label: m.admin_rollbackSuggestionsRejected },
@@ -172,7 +172,7 @@
 						<Figure of={span(plan.from, plan.to)} />
 					</span>
 				</p>
-				<Counts
+				<Stats
 					items={[
 						{ value: view.restore.length, label: m.admin_rollbackRestore },
 						{
@@ -198,7 +198,7 @@
 				count={view.restore.length}
 			>
 				{#if view.restore.length === 0}
-					<None text={m.admin_rollbackNoRestore} />
+					<EmptyState quiet title={m.admin_rollbackNoRestore} icon="done" />
 				{:else}
 					<ul class="list">
 						{#each view.restore as r (r.now.id)}
@@ -307,7 +307,7 @@
 			{/if}
 
 			{#if nothing}
-				<None text={m.admin_rollbackNothing} />
+				<EmptyState quiet title={m.admin_rollbackNothing} icon="done" />
 			{:else if view.problems.length === 0}
 				<Confirm
 					id="run"
@@ -541,11 +541,6 @@
 		flex-wrap: wrap;
 		align-content: flex-start;
 		max-height: calc(var(--room) - 4rem);
-	}
-
-	/* A field's label and help only cap themselves at the field's height. */
-	.v .ask :global(.mongol) {
-		max-height: calc(var(--room) - 3rem);
 	}
 
 	.v .cyrillic {

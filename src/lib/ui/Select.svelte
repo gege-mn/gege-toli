@@ -2,6 +2,8 @@
 	// One choice from a few. Across it is the browser's own select; in the
 	// bichig site, whose words cannot stand in a select's list, the choices are
 	// radios standing side by side as columns, which arrow keys move between.
+	// `quiet` sets those columns on the page itself, not on a grey well, for a
+	// row of filters beside other fields.
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Field from './Field.svelte';
 	import Icon from './Icon.svelte';
@@ -19,6 +21,8 @@
 		required?: boolean;
 		disabled?: boolean;
 		onchange?: (value: T) => void;
+		/** In the bichig site, the choices with no ground behind them. */
+		quiet?: boolean;
 		id?: string;
 		class?: string;
 	};
@@ -34,6 +38,7 @@
 		required = false,
 		disabled = false,
 		onchange,
+		quiet = false,
 		id: given,
 		class: className
 	}: Props = $props();
@@ -56,7 +61,7 @@
 {#if vertical}
 	<Field {id} {label} {hint} {error} {optional} group class={className}>
 		{#snippet children({ invalid })}
-			<div class={['choices', invalid && 'invalid']} {id}>
+			<div class={['choices', invalid && 'invalid', quiet && 'quiet']} {id}>
 				{#each options as option (option.value)}
 					<label class="choice">
 						<input
@@ -200,6 +205,16 @@
 	.choice:has(input:disabled) {
 		opacity: 0.45;
 		cursor: default;
+	}
+
+	.quiet {
+		padding: 0;
+		background: none;
+	}
+
+	.quiet .choice:has(input:checked) {
+		background: color-mix(in srgb, var(--color-acc) 8%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-acc) 45%, transparent);
 	}
 
 	/* The radio itself is the whole tab; its dot is not drawn. */

@@ -1,16 +1,24 @@
 <script lang="ts">
 	// A count and what it counts. Across the number stands over its words; in
 	// the bichig site the number lies in its own column, the words in theirs
-	// beside it.
+	// beside it. `quiet` drops the box, for counts set in a row with hairlines
+	// between (Stats).
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Figure from './Figure.svelte';
 	import { sayNumber } from './format.ts';
 	import Text from './Text.svelte';
 	import type { Label } from './words.ts';
 
-	type Props = { value: number; label: Label; href?: string; tone?: 'plain' | 'warn' };
+	type Props = {
+		value: number;
+		label: Label;
+		href?: string;
+		tone?: 'plain' | 'warn';
+		/** No box: the number over its words, and nothing round them. */
+		quiet?: boolean;
+	};
 
-	let { value, label, href, tone = 'plain' }: Props = $props();
+	let { value, label, href, tone = 'plain', quiet = false }: Props = $props();
 
 	const vertical = isVertical();
 </script>
@@ -18,7 +26,7 @@
 <svelte:element
 	this={href ? 'a' : 'div'}
 	{href}
-	class={['stat', tone, vertical && 'v', href && 'link']}
+	class={['stat', tone, vertical && 'v', href && 'link', quiet && 'quiet']}
 >
 	<span class="value figure"><Figure of={sayNumber(value)} /></span>
 	<span class="label"><Text of={label} /></span>
@@ -40,6 +48,18 @@
 
 	.link:hover {
 		border-color: var(--color-acc);
+	}
+
+	.quiet {
+		min-width: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+
+	.quiet.link:hover .label {
+		color: var(--color-acc);
 	}
 
 	.value {
@@ -64,6 +84,12 @@
 		min-width: 0;
 		max-height: 100%;
 		padding: 1rem 0.75rem;
+	}
+
+	.v.quiet {
+		gap: 0.375rem;
+		height: 100%;
+		padding: 0;
 	}
 
 	.v .value {

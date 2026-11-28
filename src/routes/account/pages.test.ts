@@ -178,7 +178,7 @@ describe.each(locales)('the account pages in %s', (locale) => {
 		looksRight(locale, body);
 		expect(body).toMatch(/>\s*1\s*</);
 		expect(body).toContain('Laptop');
-		expect(body).toContain(locale === 'en' ? '27 November 2026' : '2026.11.27');
+		expect(body).toContain(locale === 'en' ? 'Nov 27, 2026' : '2026.11.27');
 		expect(body).toMatch(/action="[^"]*\/signout"/);
 		expect(body).toContain('action="?/everywhere"');
 		expect(body).toContain('id="editor-title"');

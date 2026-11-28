@@ -604,6 +604,8 @@ describe('/suggestions/[n]', () => {
 		const { body } = show('en', OnePage, data, `/suggestions/${s.id}`, '/suggestions/[n]');
 		expect(body).toContain('href="/en/account?passkey=1&amp;redirectTo=');
 		expect(body).not.toContain('action="?/accept"');
+		expect(body).not.toContain('action="?/propose"');
+		expect(body).not.toContain('Pass to the editors');
 	});
 
 	it('gives an editor one decision form, turning it down from the same form', async () => {

@@ -5,6 +5,7 @@ import LinkCards from './LinkCards.svelte';
 import Menu from './Menu.svelte';
 import Selected from './Selected.svelte';
 import Stat from './Stat.svelte';
+import Stats from './Stats.svelte';
 import ToolHead from './ToolHead.svelte';
 
 const LOCALES = ['mn-Mong', 'mn-MN', 'en'] as const;
@@ -69,6 +70,25 @@ describe('Stat', () => {
 			expect(body, locale).toContain('53,643');
 			expect(body, locale).not.toMatch(/[᠐-᠙]/);
 		}
+	});
+
+	it('drops its box when quiet, and sets quiet counts in a row', () => {
+		expect(renderIn('en', Stat, { value: 3, label: m.navChanges, quiet: true }).body).toMatch(
+			/class="stat [^"]*quiet/
+		);
+		expect(renderIn('en', Stat, { value: 3, label: m.navChanges }).body).not.toContain('quiet');
+		const items = [
+			{ value: 1200, label: m.navChanges, href: '/en/changes' },
+			{ value: 2, label: m.navDownload, tone: 'warn' as const }
+		];
+		for (const locale of LOCALES) {
+			const { body } = renderIn(locale, Stats, { items });
+			expect(body.match(/<li/g), locale).toHaveLength(2);
+			expect(body.match(/quiet/g), locale).toHaveLength(2);
+			expect(body, locale).toContain('1,200');
+			expect(body, locale).toContain(locale === 'mn-Mong' ? 'class="stats v' : 'class="stats h');
+		}
+		expect(renderIn('en', Stats, { items }).body).toContain('href="/en/changes"');
 	});
 });
 

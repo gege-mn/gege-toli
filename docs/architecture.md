@@ -1184,7 +1184,7 @@ the history.
   state shows the word as it was, and the hashes stay in `/log/[n]`.
 - **Numbers.** Every number is in Latin digits, in every language: counts
   grouped by commas (`53,643`), a Mongolian day as `2026.11.28` and an English
-  one as `28 November 2026`, a moment with its time in Ulaanbaatar
+  one as `Nov 28, 2026` (as titem writes it), a moment with its time in Ulaanbaatar
   (`2026.11.28 17:05`), all from `src/lib/shell/numbers.ts`. On the bichig
   site a number lies on its side in the column, as any Latin run does: the
   `.figure` class (`layout.css`) turns it into the column's direction where
@@ -1230,9 +1230,13 @@ draft 'Кирилл'` drafts the romanization from the converter and the
 - **titem's kit.** `ToolHead` heads a page (bichig headings are columns of
   1.875–2.75rem, never display words), `Selected` frames a spelling as a
   design tool frames what it has selected, on a `.dotted` canvas (home's
-  name across), `LinkCards` lists places as titem's home lists its tools,
-  `Stat` is a count and its words, `Menu` is a popover list beside its
-  button, and `.pill`, `.tool-button` and `.dotted` are in `layout.css`.
+  name across), `LinkCards` lists
+  places as titem's home lists its tools (cards stretch to fill their row),
+  `Stat` is a count and its words (`quiet`: no box), `Stats` a row of quiet
+  counts with hairlines between, `EmptyState` says a list is empty (`quiet`:
+  one dim line, for a part one reads past; the admin pages use both quiet
+  pieces), `Select` turns into radios in the bichig site (`quiet`: on no
+  grey well), `Menu` is a popover list beside its button, and `.pill`, `.tool-button` and `.dotted` are in `layout.css`.
   Menus and popovers are paper with a 1rem radius. On the bichig site a
   page's parts are pinned to the top of the canvas: a field stands level
   with the heading.

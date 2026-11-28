@@ -14,6 +14,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import type { IconName } from '#lib/ui/icons.ts';
 	import { formatBytes, sayFormatted } from '#lib/ui/format.ts';
+	import { scriptHtml } from '#lib/ui/html.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import ToolHead from '#lib/ui/ToolHead.svelte';
@@ -26,7 +27,10 @@
 	const vertical = isVertical();
 	const id = $props.id();
 
-	const CREDIT = `Gege Toli contributors, ${DATA_LICENCE.name}, ${REPOSITORY}`;
+	// In the page's language: the bichig site's line is in the script, standing in its column.
+	const CREDIT = `${m.word_citeAuthors()}, ${DATA_LICENCE.name}, ${REPOSITORY}`;
+	const CREDIT_LANG = { 'mn-Mong': 'mn-Mong', 'mn-MN': 'mn-Cyrl', en: 'en' }[getLocale()];
+	const CREDIT_SAID = `${m.word_citeAuthors({}, { locale: SPOKEN })}, ${DATA_LICENCE.name}, ${REPOSITORY}`;
 	const README = `${REPOSITORY}#the-data`;
 	const ZIP = `${REPOSITORY}/archive/refs/heads/main.zip`;
 	const DATA = `${REPOSITORY}/tree/main/data`;
@@ -163,7 +167,11 @@
 	<section class="credit" aria-labelledby="{id}-credit">
 		<h2 id="{id}-credit" class="label"><Text of={m.info_dlCredit} /></h2>
 		<p class="line"><Text of={m.info_dlCreditLead} /></p>
-		<blockquote lang="en"><p>{CREDIT}</p></blockquote>
+		<blockquote lang={CREDIT_LANG} class={{ mongol: vertical }}>
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- escaped by scriptHtml -->
+			<p aria-hidden={vertical || undefined}>{@html scriptHtml(CREDIT)}</p>
+			{#if vertical}<p class="vh" lang="mn-Cyrl">{CREDIT_SAID}</p>{/if}
+		</blockquote>
 		<div class="copy">
 			<CopyButton text={CREDIT} label={m.info_dlCopyCredit} size="md" />
 		</div>
@@ -392,7 +400,7 @@
 
 	.h .formats ul {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
 		gap: 0.75rem;
 	}
 
@@ -641,7 +649,8 @@
 		font-size: 1.0625rem;
 	}
 
-	/* The credit is Latin data: in a column it lies on its side, as any Latin run does. */
+	/* The credit stands in its column; its licence and address lie on their side, as any
+	   Latin run does. */
 	.v blockquote {
 		max-height: 100%;
 		padding: 1rem 0.625rem;

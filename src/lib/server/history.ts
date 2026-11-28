@@ -4,7 +4,7 @@ import { formatEvent, type EventType } from '../events/event.ts';
 import { eventHash, GENESIS, hashInput } from '../events/hash.ts';
 import type { Role } from '../session.ts';
 import type { Word } from '../words.ts';
-import { first } from './db.ts';
+import { all, first } from './db.ts';
 import {
 	entriesByBichig,
 	entriesReplacedBy,
@@ -237,6 +237,49 @@ export async function foundation(db: D1Database): Promise<Foundation | null> {
 		first: start.id,
 		last: end.id
 	};
+}
+
+/** How the import splits: its entries that are now rejected spellings, and the words the rest are. */
+export async function foundingSplit(
+	db: D1Database,
+	start: Foundation
+): Promise<{ words: number; rejected: number }> {
+	const row = await first<{ n: number }>(
+		db,
+		`SELECT COUNT(*) AS n FROM words w WHERE w.status = 'rejected' AND EXISTS
+		 (SELECT 1 FROM events e WHERE e.word_id = w.id AND e.type = 'word.import')`
+	);
+	const rejected = row?.n ?? 0;
+	return { words: start.count - rejected, rejected };
+}
+
+/** A day's reviews by one person, as the data the dictionary began with holds them. */
+export interface FoundingReview {
+	date: string;
+	by: Person;
+	count: number;
+}
+
+/**
+ * The reviews the dictionary began with, by day and reviewer, the latest first: those its
+ * entries carry from before the import, which no event of the site made.
+ */
+export async function reviewsBefore(db: D1Database, start: Foundation): Promise<FoundingReview[]> {
+	const rows = await all<{ date: string; by: number; n: number }>(
+		db,
+		`SELECT json_extract(doc, '$.review.date') AS date, json_extract(doc, '$.review.by') AS by,
+		        COUNT(*) AS n
+		 FROM words WHERE json_extract(doc, '$.review.by') IS NOT NULL
+		   AND json_extract(doc, '$.review.date') <= ?
+		 GROUP BY date, by ORDER BY date DESC, by`,
+		start.at.slice(0, 10)
+	);
+	const named = await people(db, [...new Set(rows.map((r) => r.by))]);
+	return rows.map((r) => ({
+		date: r.date,
+		by: named[r.by] ?? { id: r.by, name: null },
+		count: r.n
+	}));
 }
 
 /** One event as it stands in the export, with the exact text its hash covers, checked. */

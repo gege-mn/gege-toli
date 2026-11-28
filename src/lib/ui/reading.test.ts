@@ -10,7 +10,7 @@ describe('numbers, days and sizes', () => {
 	it('are written as each language writes them, in Latin digits on the bichig site too', () => {
 		expect(formatNumber(53599)).toBe('53,599');
 		expect(formatNumber(7)).toBe('7');
-		expect(formatDate('2026-11-28', 'en')).toBe('28 November 2026');
+		expect(formatDate('2026-11-28', 'en')).toBe('Nov 28, 2026');
 		expect(formatDate('2026-11-28T10:00:00.000Z', 'mn-MN')).toBe('2026.11.28');
 		expect(formatDate('2026-11-28', 'mn-Mong')).toBe('2026.11.28');
 		expect(formatBytes(512, 'en')).toBe('512 B');
@@ -28,7 +28,7 @@ describe('numbers, days and sizes', () => {
 		inLocale('en');
 		expect(sayNumber(1200)).toBe('1,200');
 		expect(sayFormatted(m.info_joined, { date: { date: '2026-11-28' } })).toBe(
-			'Joined 28 November 2026'
+			'Joined Nov 28, 2026'
 		);
 	});
 });

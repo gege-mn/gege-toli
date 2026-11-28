@@ -4,6 +4,8 @@
 	// may do about them. Each action opens its confirmation here (`?do=`),
 	// which says what will happen and asks why, and works without JavaScript.
 	import Confirm from '#lib/admin/Confirm.svelte';
+	import Stats from '#lib/ui/Stats.svelte';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { formatNumber, roleLabel, sayDate, sayFigures } from '#lib/ui/format.ts';
 	import FreeText from '#lib/admin/FreeText.svelte';
@@ -14,8 +16,6 @@
 	import RoleBadge from '#lib/admin/RoleBadge.svelte';
 	import RoleChangeItem from '#lib/admin/RoleChangeItem.svelte';
 	import Section from '#lib/admin/Section.svelte';
-	import Counts from '#lib/admin/Counts.svelte';
-	import None from '#lib/admin/None.svelte';
 	import type { Outcome, Step } from '#lib/admin/steps.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
@@ -330,9 +330,10 @@
 				{/if}
 			</div>
 		{:else if !can.agree && !can.cancel}
-			<None
-				text={m.admin_noActions}
-				more={p.id === data.viewer.id
+			<EmptyState
+				quiet
+				title={m.admin_noActions}
+				text={p.id === data.viewer.id
 					? m.admin_noActionsSelf
 					: p.role === 'owner'
 						? m.admin_noActionsOwner
@@ -386,7 +387,7 @@
 	{/if}
 
 	<Section id="stats" title={m.admin_statsTitle}>
-		<Counts
+		<Stats
 			class="work"
 			items={[
 				{ value: d.stats.suggested, label: m.admin_statSuggested },
@@ -404,7 +405,7 @@
 
 	<Section id="roles" title={m.admin_roleHistory} count={d.roles.length}>
 		{#if d.roles.length === 0}
-			<None text={m.admin_roleHistoryEmpty} icon="changes" />
+			<EmptyState quiet title={m.admin_roleHistoryEmpty} icon="changes" />
 		{:else}
 			<ul class="list">
 				{#each d.roles as change (change.event)}

@@ -74,7 +74,7 @@ describe('numbers and dates', () => {
 		expect(formatNumber(12)).toBe('12');
 		expect(formatNumber(1290)).toBe('1,290');
 		const at = '2026-11-28T23:30:00.000Z';
-		expect(formatDate(at, 'en')).toBe('28 November 2026');
+		expect(formatDate(at, 'en')).toBe('Nov 28, 2026');
 		expect(formatDate(at, 'mn-MN')).toBe('2026.11.28');
 		expect(formatDate(at, 'mn-Mong')).toBe('2026.11.28');
 		expect(formatDate('not a date', 'en')).toBe('not a date');

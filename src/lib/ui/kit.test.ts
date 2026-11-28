@@ -258,6 +258,16 @@ describe('the surfaces', () => {
 		expect(body).toContain('Suggest the first word');
 		expect(body).toContain('href="/en/new"');
 	});
+
+	it('are one quiet line when asked, with no frame', () => {
+		const props = { title: m.close, text: m.footerData, icon: 'done' as const, quiet: true };
+		const en = renderIn('en', EmptyState, props).body;
+		expect(en).toMatch(/^<p class="quiet/);
+		expect(en).not.toContain('class="empty');
+		expect(en).toContain('Close');
+		expect(en).toContain('Data');
+		expect(renderIn('mn-Mong', EmptyState, props).body).toContain('quiet-v');
+	});
 });
 
 describe('the pagination', () => {
@@ -298,5 +308,28 @@ describe('the icons', () => {
 			expect(body, name).toContain('aria-hidden="true"');
 			expect(body, name).toMatch(/<path d="[Mm]/);
 		}
+	});
+});
+
+describe('the quiet select', () => {
+	const options = [
+		{ value: 'a', label: m.close },
+		{ value: 'b', label: m.footerData }
+	] as const;
+
+	it('sets its choices on no ground in the bichig site, and is the plain select across', () => {
+		const v = renderIn('mn-Mong', Select, {
+			label: m.close,
+			options,
+			value: 'a',
+			quiet: true
+		}).body;
+		expect(v).toMatch(/class="choices[^"]* quiet/);
+		expect(renderIn('mn-Mong', Select, { label: m.close, options, value: 'a' }).body).not.toMatch(
+			/class="choices[^"]* quiet/
+		);
+		expect(
+			renderIn('en', Select, { label: m.close, options, value: 'a', quiet: true }).body
+		).toContain('<select');
 	});
 });
