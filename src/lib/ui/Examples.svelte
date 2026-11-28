@@ -22,7 +22,7 @@
 			<li>
 				<a class={['chip', example.script]} href={href(example.q)}>
 					{#if example.script === 'bichig'}
-						<Bichig text={example.q} twin="монгол" size="sm" />
+						<Bichig text={example.q} twin="монгол" size="0.875rem" />
 					{:else}
 						<span lang={example.script === 'cyrillic' ? 'mn-Cyrl' : 'mn-Latn'}>{example.q}</span>
 					{/if}
@@ -78,13 +78,14 @@
 		color: var(--color-acc);
 	}
 
-	.chip.latin {
-		font-style: italic;
+	/* One height for every chip, the bichig one's: a word of the script
+	   stands taller than a line of Latin. */
+	.chip {
+		min-height: 3.25rem;
 	}
 
 	.chip.bichig {
-		padding-block: 0.5rem;
-		border-radius: var(--radius-md);
+		padding-block: 0.25rem;
 	}
 
 	/* On the bichig site the label stands in a column before the chips. */

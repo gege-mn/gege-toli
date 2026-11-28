@@ -109,6 +109,7 @@ describe('seed', () => {
 			unreviewed: 2,
 			rejected: 1,
 			total: 4,
+			words: 3,
 			needsSplit: 1
 		});
 		expect(await all(db, 'SELECT id, role, name, display FROM users ORDER BY id')).toEqual([

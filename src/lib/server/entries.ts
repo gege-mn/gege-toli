@@ -135,10 +135,24 @@ const REPLACED_BY = "json_extract(doc, '$.replacedBy')";
 export const entriesReplacedBy = async (db: D1Database, id: number) =>
 	(await all<WordRow>(db, `${SELECT} WHERE ${REPLACED_BY} = ? ORDER BY id`, id)).map(fromRow);
 
+/** The entries ruled last, newest ruling first (`words_status` narrows them to the ruled). */
+export const recentlyRuled = async (db: D1Database, limit: number) =>
+	(
+		await all<WordRow>(
+			db,
+			`${SELECT} WHERE status = 'ruled' ORDER BY json_extract(doc, '$.review.date') DESC, id DESC LIMIT ?`,
+			limit
+		)
+	).map(fromRow);
+
 /** Every event of the entry, newest first. */
 export const history = (db: D1Database, id: number) => allEventsOfWord(db, id);
 
-export type Counts = Record<Status, number> & { total: number; needsSplit: number };
+/**
+ * How many entries there are, by status. `words` is the number of words the dictionary
+ * holds, every entry but the rejected ones: the one count every page shows.
+ */
+export type Counts = Record<Status, number> & { total: number; words: number; needsSplit: number };
 
 export async function counts(db: D1Database): Promise<Counts> {
 	const [byStatus, split] = await db.batch<Record<string, number | string>>([
@@ -151,6 +165,7 @@ export async function counts(db: D1Database): Promise<Counts> {
 		out[r.status as Status] = r.n as number;
 		out.total += r.n as number;
 	}
+	out.words = out.total - out.rejected;
 	out.needsSplit = (split.results[0]?.n as number) ?? 0;
 	return out;
 }

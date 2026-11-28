@@ -207,6 +207,7 @@ describe('changeEntry: edit', () => {
 			unreviewed: 0,
 			rejected: 0,
 			total: 1,
+			words: 1,
 			needsSplit: 0
 		});
 	});

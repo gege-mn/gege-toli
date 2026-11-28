@@ -22,7 +22,11 @@ beforeAll(async () => {
 afterAll(() => dispose());
 
 type Event = Parameters<typeof load>[0];
-type Data = { q: string; results: Results | null };
+type Data = {
+	q: string;
+	results: Results | null;
+	near: { q: string; hits: Results['hits'] } | null;
+};
 
 async function call(query: string, signedIn = false) {
 	const headers: Record<string, string> = {};
@@ -44,7 +48,7 @@ describe('the search page load', () => {
 	it('gives no results for no query, as the home page does', async () => {
 		for (const query of ['', '?q=', '?q=%20%20']) {
 			const { data } = await call(query);
-			expect(data).toEqual({ q: '', results: null });
+			expect(data).toEqual({ q: '', results: null, near: null });
 		}
 	});
 
@@ -124,12 +128,12 @@ describe('the search page', () => {
 		}
 	});
 
-	it('groups results, stands homographs side by side and puts rejected ones last', async () => {
+	it('says how many it found for what, and puts rejected ones last', async () => {
 		const { body } = await page('en', q('сая'));
-		expect(body).toContain('Headwords');
-		expect(body).toMatch(/class="row homographs[^"]*"/);
+		expect(body).toMatch(/«сая»<\/span>\s*<span class="count[^"]*">3 found<\/span>/);
+		expect(body).toContain('Matches');
 		const rejected = body.indexOf('Rejected entries');
-		expect(rejected).toBeGreaterThan(body.indexOf('Headwords'));
+		expect(rejected).toBeGreaterThan(body.indexOf('Matches'));
 		expect(body.indexOf('href="/en/w/31911"')).toBeGreaterThan(rejected);
 		expect(body).toContain('href="/en/w/31916"');
 		expect(body).toContain('Replaced by');
@@ -144,19 +148,38 @@ describe('the search page', () => {
 		expect(body).toContain('Буруу бичлэг');
 	});
 
-	it('says when nothing is found, and offers a new word and another script', async () => {
+	it('says what found nothing, and offers a new word and words to try', async () => {
 		const { body } = await page('en', q('щщщщщ'));
-		expect(body).toContain('Nothing found');
-		expect(body).toContain('Try typing it in another script.');
+		expect(body).toContain('Nothing found for “щщщщщ”');
+		expect(body).toContain('Check the spelling and try again.');
 		expect(body).toContain('href="/en/new"');
+		expect(body).toContain(`href="/en/search?q=${encodeURIComponent('гэр')}"`);
 		const mn = (await page('mn-MN', q('щщщщщ'))).body;
-		expect(mn).toContain('Олдсонгүй');
+		expect(mn).toContain('«щщщщщ» гэсэн үг олдсонгүй');
 		expect(mn).toContain('href="/mn/new"');
+	});
+
+	it('offers words that start like a query that found nothing', async () => {
+		const { data } = await call(q('саяхчщ'));
+		expect(data.results?.hits).toEqual([]);
+		expect(data.near?.q).toBe('сая');
+		expect(data.near?.hits.map((h) => h.id)).toContain(31913);
+		expect(data.near?.hits.every((h) => h.status !== 'rejected')).toBe(true);
+		const { body } = await page('en', q('саяхчщ'));
+		expect(body).toContain('Close matches');
+		expect(body).toContain('Words that start with “сая”');
+		expect((await call(q('щщщщщ'))).data.near).toBeNull();
+	});
+
+	it('counts what it found, past the page it shows', async () => {
+		const { data } = await call(q('сая'));
+		expect(data.results?.total).toBe(3);
+		expect((await call(q('щщщщщ'))).data.results?.total).toBe(0);
 	});
 
 	it('prompts for a query with examples when there is none', async () => {
 		const { body } = await page('en', '');
-		expect(body).toContain('Type a word to look up.');
+		expect(body).toContain('Search in Cyrillic, Latin or bichig.');
 		expect(body).toContain(`href="/en/search?q=${encodeURIComponent('гэр')}"`);
 		expect(body).toContain('autofocus');
 	});
@@ -164,7 +187,8 @@ describe('the search page', () => {
 	it('lays the bichig site out in columns, every word with its Cyrillic twin', async () => {
 		const { body } = await page('mn-Mong', q('сая'));
 		expect(body).toMatch(/class="search-page v/);
-		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Толгой үг</span>');
+		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Таарсан үг</span>');
+		expect(body).toContain('<span class="vh" lang="mn-Cyrl">3 үг олдлоо</span>');
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Хүчингүй үг</span>');
 		expect(body).toContain('href="/w/31913"');
 		const columns = [...body.matchAll(/<span class="[^"]*\bmongol\b[^"]*"([^>]*)>/g)];

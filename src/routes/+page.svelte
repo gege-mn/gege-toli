@@ -1,10 +1,14 @@
 <script lang="ts">
-	// The home page is the search: the field, words to try, how many words the
-	// dictionary holds and how far each is reviewed, the latest changes, and the
-	// ways to the rest of the site. On the bichig site the same parts stand as
-	// columns on the canvas, read from the left.
+	// The home page is the search, as titem's home leads with its tools: the
+	// name, what it is, the field and words to try, with the name selected on
+	// titem's dotted canvas beside them; then how many words the dictionary
+	// holds and how far they are reviewed, the words ruled last (and the latest
+	// changes, once there are any), and the ways to the rest of the site. On the
+	// bichig site the same parts stand as columns on the canvas, read from the
+	// left, the field level with the heading and the rest under it.
 	import { m } from '#lib/paraglide/messages.js';
 	import { PLACEHOLDER } from '#lib/search/examples.ts';
+	import { formatCount } from '#lib/shell/numbers.ts';
 	import {
 		baseLocale,
 		getLocale,
@@ -17,11 +21,11 @@
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import EntryItem from '#lib/ui/EntryItem.svelte';
+	import EntryList from '#lib/ui/EntryList.svelte';
 	import { EVENT_LABEL } from '#lib/ui/events.ts';
 	import Examples from '#lib/ui/Examples.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { sayDate, sayNumber } from '#lib/ui/format.ts';
-	import Gloss from '#lib/ui/Gloss.svelte';
 	import type { IconName } from '#lib/ui/icons.ts';
 	import LinkCards from '#lib/ui/LinkCards.svelte';
 	import SearchBox from '#lib/ui/SearchBox.svelte';
@@ -29,8 +33,7 @@
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import type { Message } from '#lib/ui/words.ts';
-	import { STATUSES } from '#lib/words.ts';
+	import { say, type Message } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 
 	const ORIGIN = $derived(siteOrigin());
@@ -41,8 +44,10 @@
 	const vertical = isVertical(locale);
 	const name = m.siteName({}, { locale: baseLocale });
 
-	// The name's tab, across, says it in the page's own language.
+	// The name's tab says it in the page's own language; the bichig site's is the Cyrillic.
 	const tagLocale = locale === 'en' ? 'en' : 'mn-MN';
+
+	const REVIEW = ['ruled', 'proposed', 'unreviewed'] as const;
 
 	const PATHS: { path: string; icon: IconName; title: Message; text: Message }[] = [
 		{
@@ -76,88 +81,76 @@
 	}}
 />
 
-<div class={['home', vertical ? 'v' : 'h']}>
-	<section class="hero" aria-labelledby="home-title">
-		<div class="titles">
-			{#if vertical}
-				<h1 id="home-title"><Text of={m.siteName} /></h1>
-				<p class="lead"><Text of={m.siteDescription} /></p>
-				<!-- Most readers of the bichig site read Cyrillic faster: here, where a
-				     first visitor decides, the words stand beside the script too. -->
-				<Gloss of={m.siteDescription} />
-			{:else}
-				<div class="words">
-					<h1 id="home-title">{m.siteName()}</h1>
-					<p class="lead">{m.siteDescription()}</p>
-				</div>
-				<!-- The name selected on titem's dotted canvas, the family's look. -->
-				<div class="stage dotted">
-					<Selected>
-						{#snippet tag()}<span lang={tagLocale}>
-								{m.siteName({}, { locale: tagLocale })}
-							</span>{/snippet}
-						<Bichig text={name} size="display" class="art" />
-					</Selected>
-				</div>
-			{/if}
-		</div>
-		<div class="find">
-			{#if vertical}
-				<p class="ask"><Text of={m.search_scripts} /></p>
-			{/if}
-			<div class="field">
-				<SearchBox size="lg" placeholder={PLACEHOLDER} />
-				{#if !vertical}<p class="ask">{m.search_scripts()}</p>{/if}
-				<Examples />
-			</div>
-		</div>
-	</section>
+{#snippet stage()}
+	<!-- The name selected on titem's dotted canvas, the family's look. -->
+	<div class="stage dotted" aria-hidden="true">
+		<Selected>
+			{#snippet tag()}<span lang={tagLocale}>
+					{m.siteName({}, { locale: tagLocale })}
+				</span>{/snippet}
+			<Bichig text={name} size="var(--art)" class="art" />
+		</Selected>
+	</div>
+{/snippet}
 
+{#snippet counts()}
 	<section class="counts" aria-labelledby="home-counts">
-		<h2 id="home-counts"><Text of={m.search_counts} /></h2>
-		<div class="total">
-			<span class="number figure"><Figure of={sayNumber(data.counts.total)} /></span>
-			<span class="label"><Text of={m.search_countTotal} /></span>
-		</div>
+		<h2 id="home-counts">
+			<Text of={say(m.search_wordCount, { count: formatCount(data.counts.words) })} />
+		</h2>
 		<ul class="statuses">
-			{#each STATUSES as status (status)}
+			{#each REVIEW as status (status)}
 				<li>
 					<StatusBadge {status} />
-					<span class="number figure"><Figure of={sayNumber(data.counts[status])} /></span>
+					<span class="number"><Figure of={sayNumber(data.counts[status])} /></span>
 				</li>
 			{/each}
 		</ul>
 	</section>
+{/snippet}
 
-	<section class="recent" aria-labelledby="home-recent">
-		<h2 id="home-recent"><Text of={m.search_recent} /></h2>
-		{#if data.recent.length === 0}
-			<p class="empty"><Text of={m.search_recentEmpty} /></p>
-		{:else}
-			<ol class="changes">
-				{#each data.recent as change (change.event)}
-					<li>
-						<EntryItem entry={change.entry} size="sm">
-							{#snippet note()}
-								<span class="change">
-									<Text of={EVENT_LABEL[change.type]} />
-									<time class="figure" datetime={change.at}>
-										<Figure of={sayDate(change.at)} />
-									</time>
-								</span>
-							{/snippet}
-						</EntryItem>
-					</li>
+{#snippet lists()}
+	{#if data.recent.length > 0}
+		<EntryList label={m.search_recent} class="recent">
+			{#snippet head()}<span class="label"><Text of={m.search_recent} /></span>{/snippet}
+			{#each data.recent as change (change.event)}
+				<EntryItem entry={change.entry} status={false}>
+					{#snippet aside()}
+						<span class="when">
+							<Text of={EVENT_LABEL[change.type]} />
+							<time datetime={change.at}><Figure of={sayDate(change.at)} /></time>
+						</span>
+					{/snippet}
+				</EntryItem>
+			{/each}
+		</EntryList>
+	{/if}
+	{#if data.ruled.length > 0}
+		<section class="ruled" aria-labelledby="home-ruled">
+			<EntryList label={m.search_ruled}>
+				{#snippet head()}
+					<h2 id="home-ruled" class="label"><Text of={m.search_ruled} /></h2>
+					<a class="all" href={localize('/changes')}><Text of={m.search_recentAll} /></a>
+				{/snippet}
+				{#each data.ruled as row (row.entry.id)}
+					<EntryItem entry={row.entry} status={false}>
+						{#snippet aside()}
+							<time datetime={row.date}><Figure of={sayDate(row.date)} /></time>
+						{/snippet}
+					</EntryItem>
 				{/each}
-			</ol>
-		{/if}
+			</EntryList>
+		</section>
+	{:else}
 		<Button label={m.search_recentAll} href={localize('/changes')} icon="changes" variant="quiet" />
-	</section>
+	{/if}
+{/snippet}
 
+{#snippet paths()}
 	<nav class="paths">
 		<LinkCards
 			label={m.search_paths}
-			rows={1}
+			rows={vertical ? 2 : 1}
 			items={PATHS.map((p) => ({
 				href: localize(p.path),
 				icon: p.icon,
@@ -166,7 +159,49 @@
 			}))}
 		/>
 	</nav>
-</div>
+{/snippet}
+
+{#if vertical}
+	<div class="home v">
+		<section class="intro" aria-labelledby="home-title">
+			<h1 id="home-title"><Text of={m.siteName} /></h1>
+			<p class="lead"><Text of={m.siteDescription} /></p>
+			<p class="ask"><Text of={m.search_scripts} /></p>
+		</section>
+		<div class="main">
+			<div class="find">
+				<SearchBox placeholder={PLACEHOLDER} />
+				<Examples />
+			</div>
+			<div class="body">
+				{@render stage()}
+				{@render counts()}
+				{@render lists()}
+				{@render paths()}
+			</div>
+		</div>
+	</div>
+{:else}
+	<div class="home h">
+		<section class="hero" aria-labelledby="home-title">
+			<div class="words">
+				<h1 id="home-title">{m.siteName()}</h1>
+				<p class="lead">{m.siteDescription()}</p>
+			</div>
+			<div class="find">
+				<SearchBox size="lg" placeholder={PLACEHOLDER} />
+				<p class="ask">{m.search_scripts()}</p>
+				<Examples />
+			</div>
+			{@render stage()}
+		</section>
+		<div class="band">
+			{@render counts()}
+			<div class="lists">{@render lists()}</div>
+		</div>
+		{@render paths()}
+	</div>
+{/if}
 
 <style>
 	h1,
@@ -175,134 +210,136 @@
 		margin: 0;
 	}
 
-	ul,
-	ol {
+	ul {
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.number {
-		font-variant-numeric: tabular-nums;
-		font-weight: 300;
-		letter-spacing: -0.02em;
-	}
-
-	.ask,
-	.empty {
+	.ask {
 		color: var(--color-dim);
 	}
 
-	.change {
+	.number {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.label {
+		color: var(--color-ink);
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+
+	.all {
+		color: var(--color-acc);
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.all:hover {
+		text-decoration: underline;
+	}
+
+	.when {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
 	}
 
-	/* Across: the name and the field first, then the numbers and the latest
-	   changes side by side, then the ways on. */
-	.h {
+	.stage {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-		gap: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem);
+		place-items: center;
 	}
 
+	.stage :global(.art) {
+		color: var(--color-ink);
+		line-height: 1;
+	}
+
+	/* ---------- across ---------- */
+
+	.h {
+		display: flex;
+		flex-direction: column;
+		gap: clamp(2.5rem, 5vw, 3.5rem);
+		padding-top: clamp(0.5rem, 2vw, 1.5rem);
+	}
+
+	/* As titem's home: the words and the field on the left, the name selected
+	   on its canvas beside them. */
 	.h .hero {
-		grid-column: 1 / -1;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem);
 		grid-template-areas: 'words stage' 'find stage';
 		align-items: end;
-		gap: 2rem clamp(1.5rem, 4vw, 3rem);
+		gap: 1.75rem clamp(2rem, 5vw, 4rem);
 	}
 
 	.h .words {
 		grid-area: words;
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.h h1 {
+		font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+		font-weight: 300;
+		letter-spacing: -0.035em;
+		line-height: 1.02;
+	}
+
+	.h .lead {
+		color: var(--color-dim);
+		font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+		line-height: 1.35;
 	}
 
 	.h .find {
 		grid-area: find;
 		align-self: start;
-	}
-
-	/* As titem's home: the words and the field on the left, the name selected
-	   on its canvas beside them. */
-	.h .titles {
-		display: contents;
-	}
-
-	.h .words {
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-		max-width: 36rem;
-	}
-
-	.h h1 {
-		font-size: var(--text-display);
-		font-weight: 300;
-		letter-spacing: -0.035em;
-		line-height: var(--text-display--line-height);
-	}
-
-	.h .lead {
-		color: var(--color-dim);
-		font-size: var(--text-xl);
-		line-height: var(--text-xl--line-height);
-	}
-
-	.h .stage {
-		display: grid;
-		grid-area: stage;
-		place-items: center;
-		align-self: stretch;
-		min-width: min(22rem, 36vw);
-		min-height: 18rem;
-		padding: 2rem;
-	}
-
-	.h :global(.art) {
-		color: var(--color-ink);
-		font-size: clamp(3.5rem, 9vw, 6rem) !important;
-		line-height: 1;
-	}
-
-	.h .field {
 		display: flex;
 		flex-direction: column;
 		gap: 0.875rem;
-		max-width: 40rem;
+		max-width: 42rem;
+	}
+
+	.h .find :global(.search) {
+		max-width: none;
 	}
 
 	.h .ask {
 		font-size: 0.9375rem;
 	}
 
-	.h h2 {
-		margin-bottom: 1rem;
-		font-size: var(--text-lg);
-		font-weight: 600;
+	.h .stage {
+		--art: clamp(3rem, 5.5vw, 4.5rem);
+		grid-area: stage;
+		align-self: stretch;
+		min-height: 16rem;
+		padding: 1.5rem;
 	}
 
-	.h .total {
-		display: flex;
-		align-items: baseline;
-		gap: 0.75rem;
-		margin-bottom: 1.25rem;
-	}
-
-	.h .total .number {
-		font-size: clamp(2.5rem, 6vw, 3.5rem);
-		line-height: 1;
-	}
-
-	.h .total .label {
-		color: var(--color-dim);
-	}
-
-	.h .statuses {
+	/* The numbers beside the words ruled last. */
+	.h .band {
 		display: grid;
-		gap: 0.625rem;
+		grid-template-columns: minmax(14rem, 1fr) minmax(0, 2.4fr);
+		align-items: start;
+		gap: 2rem clamp(2rem, 5vw, 3.5rem);
+	}
+
+	.h .counts {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		padding-top: 0.5rem;
+	}
+
+	.h .counts h2 {
+		font-size: clamp(2rem, 4vw, 2.75rem);
+		font-weight: 300;
+		letter-spacing: -0.03em;
+		line-height: 1.05;
 	}
 
 	.h .statuses li {
@@ -310,89 +347,88 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		max-width: 18rem;
-		padding-bottom: 0.625rem;
+		padding: 0.625rem 0;
 		border-bottom: 1px solid var(--color-hairline);
 	}
 
+	.h .statuses li:first-child {
+		border-top: 1px solid var(--color-hairline);
+	}
+
 	.h .statuses .number {
-		font-size: var(--text-lg);
+		font-size: 1.0625rem;
 		font-weight: 500;
 	}
 
-	.h .recent {
+	.h .lists {
 		display: flex;
 		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.75rem;
+		gap: 1.25rem;
 	}
 
-	.h .recent h2 {
-		margin-bottom: 0.25rem;
+	.h .lists :global(.head) {
+		align-items: center;
 	}
 
-	.h .changes {
-		display: grid;
-		gap: 0.625rem;
-		width: 100%;
-	}
-
-	.h .paths {
-		grid-column: 1 / -1;
-	}
-
-	@media (width < 48rem) {
-		.h {
+	@media (width < 56rem) {
+		.h .band {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
-	@media (width < 48rem) {
+	/* A phone, or a window too short for the canvas: the field comes first,
+	   and the name's canvas, which only shows the family's look, goes. */
+	@media (width < 48rem), (height < 34rem) {
 		.h .hero {
 			grid-template-columns: minmax(0, 1fr);
-			grid-template-areas: 'words' 'find' 'stage';
-			gap: 1.5rem;
+			grid-template-areas: 'words' 'find';
+			gap: 1.25rem;
 		}
 
 		.h .stage {
-			min-height: 12rem;
+			display: none;
 		}
 	}
 
-	@media (width < 34rem) {
-		.h :global(.art) {
-			font-size: 3.5rem !important;
+	@media (height < 34rem) {
+		.h {
+			padding-top: 0;
+		}
+
+		.h h1 {
+			font-size: 2.25rem;
+		}
+
+		.h .words {
+			gap: 0.25rem;
 		}
 	}
 
-	/* In columns, from the left: the name and what it is, the field, the
-	   numbers, the latest changes, the ways on. Every block is as tall as the
-	   canvas lets it be, and no taller. */
+	/* ---------- in columns ---------- */
+
+	/* From the left: the name, what it is and how to search; then the field
+	   lying flat at the top, level with the name, and under it the rest: the
+	   name's canvas, the numbers, the words ruled last, the ways on. */
 	.v {
+		--field: min(30rem, calc(100vw - var(--rail) - 2 * var(--space) - 8.5rem));
+		--above: 8.75rem;
 		display: flex;
 		align-items: stretch;
-		gap: clamp(2.5rem, 6vw, 5rem);
+		gap: clamp(1.25rem, 3vw, 2rem);
 		height: 100%;
 	}
 
-	.v section,
-	.v nav,
-	.v .titles,
-	.v .find {
+	.v .intro {
 		display: flex;
 		flex: none;
 		align-items: flex-start;
-		gap: clamp(1rem, 2.5vw, 1.75rem);
-		max-height: 100%;
+		gap: 0.75rem;
+		padding-top: 0.25rem;
 	}
 
-	.v .hero {
-		gap: clamp(2rem, 5vw, 4rem);
-	}
-
-	/* titem's page heading in columns (ToolHead): a column, not a display word. */
 	.v h1 {
-		font-size: clamp(1.875rem, 3.4vw, 2.75rem);
+		margin-right: 0.25rem;
+		font-size: clamp(1.875rem, min(3.4vw, 6vh), 2.75rem);
 		font-weight: 400;
 	}
 
@@ -405,58 +441,84 @@
 		font-size: 1.125rem;
 	}
 
-	.v .lead :global(.mongol),
-	.v .ask :global(.mongol),
-	.v .empty :global(.mongol) {
-		--leading: 1.6;
-		max-height: var(--room);
-	}
-
-	/* The field lies flat at the top of the page, level with the heading. */
-	.v .find .ask {
+	.v .ask {
 		font-size: 1rem;
 	}
 
-	.v .field {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-
-	.v h2 {
-		font-size: 1.375rem;
-		font-weight: 400;
-	}
-
-	.v h2 :global(.mongol) {
-		--leading: 1.3;
+	.v .lead :global(.mongol),
+	.v .ask :global(.mongol) {
+		--leading: 1.5;
 		max-height: var(--room);
 	}
 
-	/* The numbers stand upright: the total large, each status under its badge. */
-	.v .total {
+	.v .main {
 		display: flex;
+		flex: none;
 		flex-direction: column;
-		align-items: center;
-		gap: 0.75rem;
+		gap: 1.25rem;
+		height: 100%;
 	}
 
-	.v .total .number {
-		font-size: clamp(2rem, min(5vw, 7vh), 3.25rem);
-		line-height: 1;
+	.v .find {
+		display: flex;
+		flex: none;
+		flex-direction: column;
+		gap: 0.875rem;
+		width: var(--field);
 	}
 
-	.v .total .label {
-		font-size: 1.125rem;
+	/* The canvas's height less the field's above it. */
+	.v .body {
+		--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--above));
+		display: flex;
+		flex: 1;
+		align-items: stretch;
+		gap: clamp(1.25rem, 3vw, 2rem);
+		min-height: 0;
 	}
 
-	.v .total .label :global(.mongol) {
+	@media (height < 34rem) {
+		.v .body {
+			--room: calc(26rem - var(--above));
+		}
+
+		.v .stage {
+			display: none;
+		}
+	}
+
+	.v .stage {
+		/* The name stands about four of its sizes tall, under the frame's tag. */
+		--art: clamp(2.5rem, calc((var(--room) - 6.5rem) / 4), 5.5rem);
+		flex: none;
+		width: 13rem;
+		height: 100%;
+		padding: 1rem;
+	}
+
+	.v .counts {
+		display: flex;
+		flex: none;
+		align-items: flex-start;
+		gap: 1rem;
+		max-height: 100%;
+		padding-top: 0.25rem;
+	}
+
+	/* The count lies on its side in its column, as every number does. */
+	.v .counts h2 {
+		font-size: 1.75rem;
+		font-weight: 400;
+	}
+
+	.v .counts h2 :global(.mongol) {
 		--leading: 1.3;
+		max-height: var(--room);
 	}
 
 	.v .statuses {
 		display: flex;
-		gap: 0.75rem;
+		gap: 0.625rem;
 	}
 
 	.v .statuses li {
@@ -466,30 +528,56 @@
 		gap: 0.625rem;
 	}
 
+	/* Each status is its badge with its number under it, all above the tool bar. */
+	.v .statuses li :global(.mongol) {
+		max-height: calc(var(--room) - 4rem);
+	}
+
 	.v .statuses .number {
-		font-size: 1.125rem;
+		font-size: 1.0625rem;
 		font-weight: 500;
 	}
 
-	/* The latest changes: rows that flow down a column, then into the next. */
-	.v .changes {
+	.v .label :global(.mongol),
+	.v .all :global(.mongol),
+	.v .when :global(.mongol) {
+		--leading: 1.4;
+		max-height: var(--room);
+	}
+
+	.v .all {
+		margin-top: auto;
+	}
+
+	.v .ruled {
 		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
+		flex: none;
 		height: 100%;
-		writing-mode: vertical-lr;
 	}
 
-	.v .changes li {
-		width: 17rem;
-		writing-mode: horizontal-tb;
-	}
-
-	.v .recent :global(.button) {
-		align-self: flex-end;
+	.v .when {
+		flex-direction: column;
 	}
 
 	.v .paths {
+		flex: none;
 		height: 100%;
+	}
+
+	/* A phone: the field takes what the name and its line leave; the line on
+	   how to search goes, as the field's own hint shows the three scripts. */
+	@media (width < 40rem) {
+		.v {
+			--field: calc(100vw - var(--rail) - 2 * var(--space) - 6rem);
+			--above: 4.75rem;
+		}
+
+		/* The words to try would stack chip under chip beside so narrow a field
+		   and push the rest under the tool bar; the field's hint shows them. */
+		.v .ask,
+		.v .stage,
+		.v .find :global(.examples) {
+			display: none;
+		}
 	}
 </style>

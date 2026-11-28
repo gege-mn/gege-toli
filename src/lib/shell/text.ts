@@ -543,7 +543,7 @@ const ROMAN = {
 	// Search, on the home page and its own
 	search_title: 'üge qaiqu', // Үг хайх
 	search_label: 'qaiqu üge', // Хайх үг
-	search_prompt: 'qaiqu üge-ben bičin-e üü.', // Хайх үгээ бичнэ үү.
+	search_clear: 'arilγaqu', // Арилгах
 	search_scripts: 'khirill, latin, mongγul bičig-iyer qaiǰu bolun-a.', // Кирилл, латин, монгол бичгээр хайж болно.
 	search_bichigKeyboard: 'mongγul bičig-iyer bičikü', // Монгол бичгээр бичих
 	search_bichigDialog: 'mongγul bičig-iyer qaiqu', // Монгол бичгээр хайх
@@ -551,10 +551,7 @@ const ROMAN = {
 	search_suggestCount: 'toqiraqu üge {count}', // Тохирох үг: {count}
 	search_suggestNone: 'toqiraqu üge alaγ-a', // Тохирох үг алга
 	search_examples: 'ǰišiy-e ni', // Жишээ нь
-	search_counts: 'toli-du', // Толинд
-	search_countTotal: 'neite üge', // Нийт үг
 	search_recent: 'segül-ün öγerečilelte', // Сүүлийн өөрчлөлт
-	search_recentEmpty: 'ögerečilelte qaraqan alaγ-a.', // Өөрчлөлт хараахан алга.
 	search_recentAll: 'bügüde öγerečilelte', // Бүх өөрчлөлт
 	search_paths: 'busu', // Бусад
 	search_pathSuggestions: 'sin-e üge, ǰasabur sanal bolγaqu', // Шинэ үг, засвар санал болгох
@@ -562,19 +559,25 @@ const ROMAN = {
 	search_pathAbout: 'toli-yin tuqai', // Толийн тухай
 	search_didYouMean: 'egün-i qaiγsan uu?', // Үүнийг хайсан уу?
 	search_misspelling: 'buruγu bičilge', // Буруу бичлэг
-	search_groupHeadword: 'toluγai üge', // Толгой үг
+	search_groupHeadword: 'taγaraγsan üge', // Таарсан үг
 	search_groupSpelling: 'öger-e bičilge', // Өөр бичлэг
 	search_groupBichig: 'mongγul bičig-iyer', // Монгол бичгээр
-	search_groupRoman: 'γalig-iyar', // Галигаар
+	search_groupRoman: 'latin üsüg-iyer', // Латин үсгээр
 	search_groupLoose: 'töstei üge', // Төстэй үг
 	search_groupSubstring: 'öger-e üge-yin dotur-a', // Өөр үгийн дотор
 	search_groupRejected: 'küčün ügei üge', // Хүчингүй үг
 	search_replacedBy: 'orun-a ni oruγsan üge', // Оронд нь орсон үг
-	search_noneTitle: 'oldaγsan ügei', // Олдсонгүй
-	search_noneHint: 'öger-e bičig-iyer qaiǰu üǰegerei.', // Өөр бичгээр хайж үзээрэй.
+	search_noneHint:
+		'bičilge-ben silγaγad daqin qaiγarai. toli-du ügei üge bol nemekü-yi sanal bolγaǰu bolun-a.', // Бичлэгээ шалгаад дахин хайгаарай. Толинд байхгүй үг бол нэмэхийг санал болгож болно.
 	search_noneNew: 'sin-e üge sanal bolγaqu', // Шинэ үг санал болгох
+	search_wordCount: '{count} üge', // {count} үг
+	search_ruled: 'segül-dü siidügsen üge', // Сүүлд шийдсэн үг
+	search_nearHint: '{q} geǰü ekiledeg üge', // «{q}» гэж эхэлдэг үг
+	search_near: 'oiralčaγ-a üge', // Ойролцоо үг
+	search_none: '{q} gegsen üge oldaγsan ügei', // «{q}» гэсэн үг олдсонгүй
+	search_found: '{count} üge oldaba', // {count} үг олдлоо
 	spelling_which: 'ali üge we?', // Аль үг вэ?
-	spelling_whichHint: 'ene bičilge-tei qedün qedün üge bain-a.', // Энэ бичлэгтэй хэд хэдэн үг байна.
+	spelling_whichHint: 'ene bičilge-tei {count} üge bain-a.', // Энэ бичлэгтэй {count} үг байна.
 	spelling_noneTitle: 'eimü bičilge-tei üge alaγ-a', // Ийм бичлэгтэй үг алга
 	spelling_noneHint: 'qaiγad üǰegerei, esebel sin-e üge sanal bolγaγarai.', // Хайгаад үзээрэй, эсвэл шинэ үг санал болгоорой.
 	// Signing in and the account (account_…)

@@ -3,6 +3,11 @@ import { planQuery, RANKS, type QueryKey, type QueryPlan, type Rank } from './ke
 export const DEFAULT_LIMIT = 20;
 export const MAX_LIMIT = 100;
 export const MAX_OFFSET = 1000;
+/**
+ * The most matches a count is sure of: past it the substring matches are capped
+ * (`SUBSTRING_CAP`), so a count says only "more than this".
+ */
+export const MAX_COUNT = 1000;
 /** Trigram search finds nothing in a shorter text. */
 const MIN_SUBSTRING = 3;
 /** The most substring matches considered, so a common trigram cannot make a query slow. */
@@ -25,6 +30,8 @@ export interface SearchOptions {
 export interface SearchQuery {
 	sql: string;
 	params: string[];
+	/** How many entries match in all, with the same parameters; at most `MAX_COUNT` is exact. */
+	countSql: string;
 	/** The page size asked for. The statement returns one row more when there is a next page. */
 	limit: number;
 	offset: number;
@@ -117,20 +124,31 @@ export function searchQuery(q: string, options: SearchOptions = {}): SearchQuery
 		params.push(match);
 	}
 
+	const keys = `WITH q (key, hi, base, rank, short) AS (VALUES ${rows.join(', ')})`;
+	const live = options.rejected === false ? "WHERE w.status <> 'rejected'" : '';
+	const countSql = [
+		keys,
+		'SELECT COUNT(*) AS n FROM (SELECT word_id FROM (',
+		parts.join('\nUNION ALL\n'),
+		') GROUP BY word_id) AS m',
+		live ? `JOIN words AS w ON w.id = m.word_id ${live}` : ''
+	]
+		.filter((line) => line !== '')
+		.join('\n');
 	const sql = [
-		`WITH q (key, hi, base, rank, short) AS (VALUES ${rows.join(', ')})`,
+		keys,
 		'SELECT w.id AS id, w.doc AS doc, w.status AS status, m.score AS score',
 		'FROM (SELECT word_id, MIN(score) AS score, MIN(len) AS len FROM (',
 		parts.join('\nUNION ALL\n'),
 		') GROUP BY word_id) AS m',
 		'JOIN words AS w ON w.id = m.word_id',
-		options.rejected === false ? "WHERE w.status <> 'rejected'" : '',
+		live,
 		"ORDER BY m.score / 1000, w.status = 'rejected', m.score, CASE w.status WHEN 'ruled' THEN 0 WHEN 'proposed' THEN 1 WHEN 'unreviewed' THEN 2 ELSE 3 END, m.len, w.id",
 		`LIMIT ${limit + 1} OFFSET ${offset}`
 	]
 		.filter((line) => line !== '')
 		.join('\n');
-	return { sql, params, limit, offset, plan };
+	return { sql, params, countSql, limit, offset, plan };
 }
 
 export interface Match {

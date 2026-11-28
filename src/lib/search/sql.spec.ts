@@ -194,6 +194,20 @@ describe('searchQuery against the data', () => {
 	const top = (q: string) => hits(q)[0] as (Match & { id: number }) | undefined;
 	const rankOf = (r: Rank) => RANKS.indexOf(r);
 
+	it('counts every entry it would list, however many pages they fill', () => {
+		const count = (q: string, options?: Parameters<typeof searchQuery>[1]) => {
+			const query = searchQuery(q, options);
+			if (!query) return 0;
+			return (db.db.prepare(query.countSql).get(...query.params) as { n: number }).n;
+		};
+		const all = (q: string, options?: Parameters<typeof searchQuery>[1]) =>
+			new Set(ids(q, { ...options, limit: MAX_LIMIT })).size;
+		expect(count('сая')).toBe(all('сая'));
+		expect(count('сая', { rejected: false })).toBe(all('сая', { rejected: false }));
+		expect(count('гал')).toBeGreaterThan(all('гал', { limit: 10 }));
+		expect(count('щщщщщ')).toBe(0);
+	});
+
 	it('finds a Cyrillic headword first', () => {
 		expect(top('гэр')).toMatchObject({ id: 26027, stage: 'exact', rank: 'headword' });
 		expect(top('ГЭР')).toMatchObject({ id: 26027, stage: 'exact' });

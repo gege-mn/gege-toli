@@ -1,161 +1,187 @@
 <script lang="ts">
-	// One entry in a list (a search, a "which one?", the changes): its bichig
-	// standing small, its Cyrillic and romanization beside it, its review
-	// status, and a way to the entry that replaces a rejected one. It lies
-	// across in both modes; on the bichig site the list around it flows in
-	// columns. The whole card leads to the entry.
+	// One entry in a list (a search, a "which one?", the words ruled last): its
+	// bichig, its Cyrillic, and its review status when that says something (a
+	// word nobody has reviewed yet carries no mark; most do not). Across it is a
+	// row, as titem's names are: the script in a slot of its own, the words
+	// beside it, the romanization quiet under them. On the bichig site it is a
+	// tile in a column of tiles (`EntryList`): the script standing, its Cyrillic
+	// lying beside it as a caption. The script is sized from its length to fit
+	// the row or the tile, so a list keeps one rhythm. The whole item leads to
+	// the entry.
 	import type { Snippet } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from './Bichig.svelte';
+	import { statusLabel } from './format.ts';
 	import Icon from './Icon.svelte';
-	import StatusBadge from './StatusBadge.svelte';
 	import type { EntrySummary } from './entry.ts';
 	import Text from './Text.svelte';
+	import { spoken } from './words.ts';
 
 	type Props = {
 		entry: EntrySummary;
 		/** Where it leads; the entry's page by default. */
 		href?: string;
-		/** A line under the words: the form a search matched, what a change was. */
+		/** A line about it under the words: the misspelling a search matched. */
 		note?: Snippet;
-		size?: 'sm' | 'md' | 'lg';
+		/** What stands at its end, where the status would: the day it was ruled. */
+		aside?: Snippet;
+		/** Show its review status; a list of ruled words needs no mark on each. */
+		status?: boolean;
+		as?: 'div' | 'li';
 		class?: string;
 	};
 
-	let { entry, href, note, size = 'md', class: className }: Props = $props();
+	let { entry, href, note, aside, status = true, as = 'li', class: className }: Props = $props();
 
 	const vertical = isVertical();
 	const to = $derived(href ?? localize(`/w/${entry.id}`));
-	const script = $derived(size === 'sm' ? 'md' : size === 'md' ? 'lg' : 'xl');
+	// Letters of the script (U+1820–U+18AA), not the invisible selectors after them.
+	const letters = $derived(
+		[...entry.bichig].filter((c) => {
+			const n = c.codePointAt(0) ?? 0;
+			return n >= 0x1820 && n <= 0x18aa;
+		}).length
+	);
+	// How tall the word stands, in em: about half an em a letter in Noto Sans
+	// Mongolian, measured, and a little for its ends.
+	const length = $derived(Math.max(1, letters) * 0.48 + 0.3);
+	const marked = $derived(status && entry.status !== 'unreviewed');
 </script>
 
-<div class={['entry', entry.status, `size-${size}`, vertical && 'v', className]}>
+<svelte:element
+	this={as}
+	class={['entry', entry.status, vertical ? 'tile' : 'row', className]}
+	style:--length={length}
+>
 	<a class="main" href={to}>
-		<span class="script" aria-hidden="true"><Bichig text={entry.bichig} size={script} /></span>
+		<span class="script" aria-hidden="true">
+			<Bichig text={entry.bichig} size="var(--glyph)" />
+		</span>
 		<span class="words">
 			<span class="cyrillic" lang="mn-Cyrl">{entry.cyrillic.join(', ')}</span>
-			<span class="roman" lang="mn-Latn">{entry.roman}</span>
+			{#if vertical}
+				<span class="vh" lang="mn-Latn">{entry.roman}</span>
+			{:else}
+				<span class="roman" lang="mn-Latn">{entry.roman}</span>
+			{/if}
 		</span>
 	</a>
-	<div class="side">
-		<StatusBadge status={entry.status} />
-	</div>
+	{#if marked}
+		<span class="mark">
+			<Icon name={entry.status} size={vertical ? 16 : 14} />
+			{#if vertical}
+				<span class="vh">{spoken(statusLabel(entry.status))}</span>
+			{:else}
+				<Text of={statusLabel(entry.status)} />
+			{/if}
+		</span>
+	{/if}
+	{#if aside}<span class="aside">{@render aside()}</span>{/if}
 	{#if note}<div class="note">{@render note()}</div>{/if}
 	{#if entry.replacedBy !== undefined}
 		<a class="replaced" href={localize(`/w/${entry.replacedBy}`)}>
-			<Icon name="arrow-right" size={16} />
+			<Icon name={vertical ? 'arrow-down' : 'arrow-right'} size={16} />
 			<Text of={m.search_replacedBy} />
 		</a>
 	{/if}
-</div>
+</svelte:element>
 
 <style>
 	.entry {
 		position: relative;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: start;
-		gap: 0.5rem 0.75rem;
 		min-width: 0;
-		padding: 0.875rem 1rem;
-		border: 1px solid var(--color-hairline);
-		border-radius: var(--radius-lg);
-		background: var(--color-sheet);
-		transition: border-color 0.18s;
+		transition: background-color 0.15s;
 	}
 
 	.entry:hover {
-		border-color: var(--color-acc);
+		background: var(--color-wash);
 	}
 
 	.entry:has(.main:focus-visible) {
 		outline: 2px solid var(--color-acc);
-		outline-offset: 3px;
+		outline-offset: -2px;
 	}
 
 	.main {
 		display: flex;
-		align-items: flex-start;
-		gap: 0.875rem;
 		min-width: 0;
 		color: inherit;
 		text-decoration: none;
 		outline: none;
 	}
 
-	/* The card is the link: what is not another link inside it leads to the entry. */
+	/* The item is the link: what is not another link inside it leads to the entry. */
 	.main::after {
 		content: '';
 		position: absolute;
 		inset: 0;
-		border-radius: var(--radius-lg);
 	}
 
 	.script {
 		display: flex;
 		flex: none;
-		justify-content: center;
-		min-width: 2.25rem;
-		color: var(--color-acc);
+		color: var(--color-ink);
 	}
 
 	.script :global(.bichig) {
-		line-height: 1.1;
+		line-height: 1.15;
 	}
 
 	.words {
 		display: flex;
-		flex-direction: column;
-		gap: 0.125rem;
 		min-width: 0;
-		padding-top: 0.125rem;
 	}
 
 	.cyrillic {
-		overflow-wrap: anywhere;
-		font-size: 1.125rem;
 		font-weight: 600;
-		line-height: 1.3;
 	}
 
 	.roman {
-		overflow-wrap: anywhere;
 		color: var(--color-dim);
-		font-size: 0.9375rem;
-		font-style: italic;
+		font-size: 0.8125rem;
+		letter-spacing: 0.01em;
 	}
 
-	.size-sm .cyrillic {
-		font-size: 1rem;
+	.mark {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3125rem;
+		color: var(--color-dim);
+		font-size: 0.8125rem;
+		font-weight: 500;
 	}
 
-	.size-lg .cyrillic {
-		font-size: 1.375rem;
+	.ruled .mark {
+		color: var(--color-ok);
 	}
 
-	.side {
-		display: flex;
-		justify-content: flex-end;
+	.proposed .mark {
+		color: var(--color-info);
 	}
 
-	.note {
-		grid-column: 1 / -1;
+	.rejected .mark {
+		color: var(--color-danger);
+	}
+
+	.note,
+	.aside {
 		color: var(--color-dim);
 		font-size: 0.875rem;
+	}
+
+	.aside {
+		white-space: nowrap;
 	}
 
 	.replaced {
 		position: relative;
 		z-index: 1;
-		grid-column: 1 / -1;
 		display: inline-flex;
 		align-items: center;
-		justify-self: start;
 		gap: 0.375rem;
-		min-height: 2.75rem;
 		color: var(--color-acc);
-		font-size: 0.9375rem;
+		font-size: 0.875rem;
 		font-weight: 500;
 		text-decoration: none;
 	}
@@ -164,13 +190,8 @@
 		text-decoration: underline;
 	}
 
-	/* Rejected: still there to be found, but not to be used. */
-	.rejected {
-		border-style: dashed;
-		background: transparent;
-	}
-
-	/* Dimmed with a solid colour, not opacity, so it still reads at 4.5:1. */
+	/* Rejected: still there to be found, not to be used. Dimmed with a solid
+	   colour, not opacity, so joined script paints no seams. */
 	.rejected .script,
 	.rejected .cyrillic {
 		color: var(--color-dim);
@@ -181,16 +202,111 @@
 		text-decoration-thickness: 1px;
 	}
 
-	/* On the bichig site the card keeps its row; a word of the interface in it
-	   stands in its own column. */
-	.v .replaced {
-		align-items: flex-start;
-		padding: 0.25rem 0;
+	/* ---------- a row, across ---------- */
+
+	.row {
+		--glyph: clamp(1rem, calc(3.25rem / var(--length)), 1.625rem);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 0.25rem 0.75rem;
+		min-height: 4.25rem;
+		padding: 0.5rem 0.75rem;
 	}
 
-	.v .replaced :global(.mongol) {
+	.row .main {
+		align-items: center;
+		gap: 0.875rem;
+	}
+
+	.row .script {
+		justify-content: center;
+		width: 2.25rem;
+	}
+
+	.row .words {
+		flex-direction: column;
+		gap: 0.0625rem;
+	}
+
+	.row .cyrillic {
+		overflow-wrap: anywhere;
+		font-size: 1.0625rem;
+		line-height: 1.3;
+	}
+
+	.row .roman {
+		overflow-wrap: anywhere;
+	}
+
+	.row .note,
+	.row .replaced {
+		grid-column: 1 / -1;
+		padding-left: 3.125rem;
+	}
+
+	.row .replaced {
+		justify-self: start;
+		min-height: 2.75rem;
+	}
+
+	/* ---------- a tile, in columns ---------- */
+
+	/* Written in columns itself, so its parts stand side by side from the left:
+	   the script, then its caption, then a mark at the foot. */
+	.tile {
+		--glyph: clamp(1.125rem, calc((var(--cell, 11rem) - 2rem) / var(--length)), 2rem);
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
+		padding: 0.875rem 0.625rem;
+		writing-mode: vertical-lr;
+	}
+
+	.tile .main {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.375rem;
+		max-height: 100%;
+	}
+
+	.tile .script :global(.bichig) {
+		line-height: 1;
+	}
+
+	.tile .script {
+		max-height: 100%;
+	}
+
+	.tile .words {
+		max-height: 100%;
+	}
+
+	.tile .cyrillic {
+		overflow: hidden;
+		max-height: 100%;
+		font-size: 0.9375rem;
+		line-height: 1.25;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	/* At the foot, under the caption, taking no column of its own. */
+	.tile .mark {
+		position: absolute;
+		right: 0.75rem;
+		bottom: 0.75rem;
+	}
+
+	.tile .note {
+		max-height: 100%;
+		font-size: 0.875rem;
+	}
+
+	.tile .note :global(.mongol),
+	.tile .replaced :global(.mongol) {
 		--leading: 1.3;
-		max-height: 8rem;
-		font-size: 1rem;
+		max-height: 100%;
 	}
 </style>
