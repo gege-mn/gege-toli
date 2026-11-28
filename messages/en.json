@@ -219,7 +219,7 @@
 	"changes_changed": "Changed",
 	"changes_began": "The dictionary began with {count} words",
 	"changes_beganSee": "See them in the log",
-	"changes_since": "Changes made since then will show here.",
+	"changes_since": "Words reviewed and ruled before then came in as they were. Changes made since will show here.",
 	"log_typeImport": "Imported into Gege Toli",
 	"log_typeCreate": "Added",
 	"log_typeEdit": "Edited",

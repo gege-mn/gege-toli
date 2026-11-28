@@ -168,7 +168,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: 1.75rem;
-		max-width: 52rem;
 		padding-top: clamp(0.5rem, 3vh, 2rem);
 	}
 

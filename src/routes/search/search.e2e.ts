@@ -141,19 +141,88 @@ for (const language of LANGUAGES) {
 				await expect(list).toBeVisible();
 				const box = await boxOf(page, 'main [role="listbox"]');
 				const field = await boxOf(page, 'main form.search .bar');
-				const tray = await boxOf(page, 'nav.tray');
 				expect(box.top, 'the list starts under the field').toBeGreaterThanOrEqual(
 					field.bottom - SLACK
 				);
 				expect(box.left).toBeGreaterThanOrEqual(-SLACK);
 				expect(box.right).toBeLessThanOrEqual(390 + SLACK);
-				expect(box.bottom, 'the list ends above the tool bar').toBeLessThanOrEqual(
-					tray.top + SLACK
-				);
+				expect(box.bottom, 'the list ends in the window').toBeLessThanOrEqual(844 + SLACK);
+				// The tool bar steps aside while a search is typed, and comes back after.
+				await expect(page.locator('nav.tray')).toBeHidden();
+				await input.blur();
+				await expect(page.locator('nav.tray')).toBeVisible();
 			});
 		});
 	});
 }
+
+/** Every bichig list on a page: its panel, and each tile's box. */
+const listBoxes = (page: Page) =>
+	page.evaluate(() =>
+		[...document.querySelectorAll('main .entry-list.v')].map((panel) => {
+			const box = (r: DOMRect) => ({ left: r.left, top: r.top, right: r.right, bottom: r.bottom });
+			return {
+				panel: box(panel.getBoundingClientRect()),
+				items: [...panel.querySelectorAll('li')].map((li) => box(li.getBoundingClientRect()))
+			};
+		})
+	);
+
+test.describe('bichig lists stay on their panels', () => {
+	const PAGES = [
+		'/',
+		q('гал'),
+		q('ийм'),
+		q('гал') + '&offset=20',
+		q('жмхщ'),
+		'/s/' + encodeURIComponent('аа')
+	];
+	const AT = [
+		{ width: 320, height: 568 },
+		{ width: 390, height: 844 },
+		{ width: 844, height: 390 },
+		{ width: 1024, height: 700 },
+		{ width: 1280, height: 800 },
+		{ width: 1440, height: 900 },
+		{ width: 1920, height: 1080 }
+	];
+	for (const size of AT) {
+		test(`at ${size.width}×${size.height}`, async ({ page }) => {
+			await page.setViewportSize(size);
+			for (const path of PAGES) {
+				await page.goto(path);
+				await settle(page);
+				const lists = await listBoxes(page);
+				const out: string[] = [];
+				for (const [i, { panel, items }] of lists.entries()) {
+					for (const [j, item] of items.entries()) {
+						if (
+							item.left < panel.left - SLACK ||
+							item.right > panel.right + SLACK ||
+							item.top < panel.top - SLACK ||
+							item.bottom > panel.bottom + SLACK
+						)
+							out.push(`${path}: list ${i}, item ${j}`);
+					}
+					// No panel lies over the next.
+					const next = lists[i + 1]?.panel;
+					if (next && next.left < panel.right - SLACK && next.top < panel.bottom - SLACK)
+						out.push(`${path}: list ${i} runs under list ${i + 1}`);
+				}
+				expect(out, 'tiles outside their panel').toEqual([]);
+			}
+		});
+	}
+
+	test('a short list is only as tall as its tiles', async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto('/s/' + encodeURIComponent('аа'));
+		await settle(page);
+		const [list] = await listBoxes(page);
+		const last = list.items.at(-1)!;
+		expect(list.panel.bottom - last.bottom, 'no empty panel under the tiles').toBeLessThan(40);
+	});
+});
 
 test('the home page and the about page count the same words', async ({ page }) => {
 	await page.goto('/en');

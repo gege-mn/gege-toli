@@ -84,8 +84,11 @@
 		min-height: 3.25rem;
 	}
 
+	/* The word of script stands in a round chip as tall as the others, not a
+	   narrow pill. */
 	.chip.bichig {
-		padding-block: 0.25rem;
+		min-width: 3.25rem;
+		padding: 0.25rem;
 	}
 
 	/* On the bichig site the label stands in a column before the chips. */

@@ -14,7 +14,9 @@
 	import Bichig from './Bichig.svelte';
 	import { statusLabel } from './format.ts';
 	import Icon from './Icon.svelte';
+	import { letterLength } from './length.ts';
 	import type { EntrySummary } from './entry.ts';
+	import StatusBadge from './StatusBadge.svelte';
 	import Text from './Text.svelte';
 	import { spoken } from './words.ts';
 
@@ -36,16 +38,7 @@
 
 	const vertical = isVertical();
 	const to = $derived(href ?? localize(`/w/${entry.id}`));
-	// Letters of the script (U+1820–U+18AA), not the invisible selectors after them.
-	const letters = $derived(
-		[...entry.bichig].filter((c) => {
-			const n = c.codePointAt(0) ?? 0;
-			return n >= 0x1820 && n <= 0x18aa;
-		}).length
-	);
-	// How tall the word stands, in em: about half an em a letter in Noto Sans
-	// Mongolian, measured, and a little for its ends.
-	const length = $derived(Math.max(1, letters) * 0.48 + 0.3);
+	const length = $derived(letterLength(entry.bichig));
 	const marked = $derived(status && entry.status !== 'unreviewed');
 </script>
 
@@ -67,15 +60,13 @@
 			{/if}
 		</span>
 	</a>
-	{#if marked}
+	{#if marked && vertical}
 		<span class="mark">
-			<Icon name={entry.status} size={vertical ? 16 : 14} />
-			{#if vertical}
-				<span class="vh">{spoken(statusLabel(entry.status))}</span>
-			{:else}
-				<Text of={statusLabel(entry.status)} />
-			{/if}
+			<Icon name={entry.status} size={16} />
+			<span class="vh">{spoken(statusLabel(entry.status))}</span>
 		</span>
+	{:else if marked}
+		<StatusBadge status={entry.status} />
 	{/if}
 	{#if aside}<span class="aside">{@render aside()}</span>{/if}
 	{#if note}<div class="note">{@render note()}</div>{/if}
@@ -205,7 +196,7 @@
 	/* ---------- a row, across ---------- */
 
 	.row {
-		--glyph: clamp(1rem, calc(3.25rem / var(--length)), 1.625rem);
+		--glyph: clamp(1.125rem, calc(3.375rem / var(--length)), 1.75rem);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		align-items: center;
@@ -221,7 +212,7 @@
 
 	.row .script {
 		justify-content: center;
-		width: 2.25rem;
+		width: 2.5rem;
 	}
 
 	.row .words {
@@ -242,7 +233,7 @@
 	.row .note,
 	.row .replaced {
 		grid-column: 1 / -1;
-		padding-left: 3.125rem;
+		padding-left: 3.375rem;
 	}
 
 	.row .replaced {

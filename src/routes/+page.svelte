@@ -7,7 +7,7 @@
 	// bichig site the same parts stand as columns on the canvas, read from the
 	// left, the field level with the heading and the rest under it.
 	import { m } from '#lib/paraglide/messages.js';
-	import { PLACEHOLDER } from '#lib/search/examples.ts';
+	import { PLACEHOLDER, SHORT_PLACEHOLDER } from '#lib/search/examples.ts';
 	import { formatCount } from '#lib/shell/numbers.ts';
 	import {
 		baseLocale,
@@ -170,7 +170,7 @@
 		</section>
 		<div class="main">
 			<div class="find">
-				<SearchBox placeholder={PLACEHOLDER} />
+				<SearchBox placeholder={PLACEHOLDER} short={SHORT_PLACEHOLDER} />
 				<Examples />
 			</div>
 			<div class="body">
@@ -254,6 +254,16 @@
 	.stage :global(.art) {
 		color: var(--color-ink);
 		line-height: 1;
+	}
+
+	/* Air round the name as titem leaves it: the final e's tail sweeps left of
+	   the column, past the line's own box. The tab stands over the middle. */
+	.stage :global(.frame) {
+		padding-inline: calc(var(--art) * 0.42) calc(var(--art) * 0.28);
+	}
+
+	.stage :global(.caption) {
+		text-align: center;
 	}
 
 	/* ---------- across ---------- */
