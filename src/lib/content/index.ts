@@ -1,12 +1,14 @@
 import { about } from './about.ts';
+import { BICHIG } from './bichig.ts';
 import { renderWithOutline, type Heading, type RenderOptions } from './markdown.ts';
 import { policy } from './policy.ts';
 import { privacy } from './privacy.ts';
 import { reasonsMarkdown } from './reasons.ts';
+import type { BichigPage } from './source.ts';
 import { terms } from './terms.ts';
 import type { Page, TextLocale } from './types.ts';
 
-export { aboutBichig } from './about.ts';
+export { BICHIG_PAGES, type BichigPage } from './source.ts';
 export { linksIn, type Heading } from './markdown.ts';
 export { TEXT_LOCALES, type Page, type TextLocale } from './types.ts';
 
@@ -62,4 +64,28 @@ export function renderPage(
 		updated,
 		...renderWithOutline(pageMarkdown(name, locale, values), options)
 	};
+}
+
+/**
+ * A page in bichig, for the bichig site: the draft of `bichig.ts` (not yet
+ * reviewed), with its Cyrillic beside it for screen readers. Its title and
+ * description stay Cyrillic, as the bichig site's titles are.
+ */
+export function renderBichig(
+	name: BichigPage,
+	values: Record<string, string> = {},
+	options: RenderOptions = {}
+): RenderedPage & { twin: string } {
+	const cyrillic = renderPage(name, 'mn-MN', values, options);
+	const body = BICHIG[name].body.replace(PLACEHOLDER, (_, key: string) => {
+		if (key in values) return escapeMarkdown(values[key]);
+		throw new Error(`${name} (mn-Mong) needs a value for {${key}}`);
+	});
+	const bichig = renderWithOutline(body, options);
+	// The invisible characters as references, as every bichig string on a page is.
+	const html = bichig.html.replace(
+		/[\u180A-\u180F\u200B-\u200D\u202F]/g,
+		(ch) => `&#x${ch.codePointAt(0)!.toString(16).toUpperCase()};`
+	);
+	return { ...cyrillic, ...bichig, html, twin: cyrillic.html };
 }

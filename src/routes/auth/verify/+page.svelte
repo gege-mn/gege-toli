@@ -5,11 +5,10 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
-	import Gloss from '#lib/ui/Gloss.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
-	import Text from '#lib/ui/Text.svelte';
+	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -29,14 +28,10 @@
 <section class={['verify', vertical ? 'v' : 'h']}>
 	{#if form?.code === 'blocked'}
 		<span class="mark bad"><Icon name="error" size={28} /></span>
-		<h1><Text of={m.account_blocked} /></h1>
+		<ToolHead heading={m.account_blocked} />
 	{:else if usable}
 		<span class="mark"><Icon name="key" size={28} /></span>
-		<h1><Text of={m.account_verifyTitle} /></h1>
-		{#if vertical}
-			<Gloss of={m.account_verifyTitle} />
-		{/if}
-		<p class="lead"><Text of={m.account_verifyLead} /></p>
+		<ToolHead heading={m.account_verifyTitle} about={m.account_verifyLead} />
 		<form
 			method="POST"
 			use:enhance={() => {
@@ -53,10 +48,7 @@
 		</form>
 	{:else}
 		<span class="mark bad"><Icon name="warning" size={28} /></span>
-		<h1><Text of={m.account_linkBad} /></h1>
-		{#if vertical}
-			<Gloss of={m.account_linkBad} />
-		{/if}
+		<ToolHead heading={m.account_linkBad} />
 		<Notice tone="warning" text={m.account_linkBadText} />
 		<Button href={again} variant="primary" icon="mail" label={m.account_newLink} />
 	{/if}
@@ -67,11 +59,6 @@
 		display: flex;
 	}
 
-	h1,
-	p {
-		margin: 0;
-	}
-
 	form {
 		display: flex;
 	}
@@ -80,64 +67,34 @@
 		display: grid;
 		flex: none;
 		place-items: center;
-		width: 3.5rem;
-		height: 3.5rem;
-		border-radius: 999px;
-		background: color-mix(in srgb, var(--color-acc) 10%, var(--color-sheet));
-		color: var(--color-acc);
+		width: 3.75rem;
+		height: 3.75rem;
+		border-radius: 1.125rem;
+		background: var(--color-acc-fill);
+		color: var(--color-on-acc);
 	}
 
 	.mark.bad {
-		background: color-mix(in srgb, var(--color-warn) 12%, var(--color-sheet));
+		background: color-mix(in srgb, var(--color-warn) 14%, var(--color-paper));
 		color: var(--color-warn);
-	}
-
-	.lead {
-		color: var(--color-dim);
 	}
 
 	.h {
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 1.25rem;
+		gap: 1.5rem;
 		max-width: 30rem;
-		margin: 0 auto;
-		padding-top: clamp(1rem, 8vh, 5rem);
 	}
 
-	.h h1 {
-		font-size: var(--text-2xl);
-		font-weight: 400;
-		letter-spacing: -0.02em;
-		line-height: var(--text-2xl--line-height);
-	}
-
-	.h .lead {
-		font-size: var(--text-lg);
-	}
-
+	/* In columns, from the left, each part pinned to the top. */
 	.v {
 		align-items: flex-start;
 		gap: clamp(1.25rem, 3vw, 2rem);
 		height: 100%;
-		padding-top: clamp(0.5rem, 3vh, 2rem);
 	}
 
-	.v h1 {
-		font-size: clamp(1.875rem, min(4vw, 6vh), 2.75rem);
-		font-weight: 400;
-	}
-
-	.v .lead {
-		font-size: 1.25rem;
-	}
-
-	.v :global(.mongol) {
-		--leading: 1.5;
-		max-height: var(--room);
-	}
-
-	.v h1 :global(.mongol) {
-		--leading: 1.2;
+	.v form,
+	.v > :global(*) {
+		max-height: 100%;
 	}
 </style>

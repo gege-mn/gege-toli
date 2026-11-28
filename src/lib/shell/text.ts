@@ -57,6 +57,7 @@ const ROMAN = {
 	footerData: 'öggügdel', // Өгөгдөл
 	footerCode: 'khod1', // Код
 	footerSource: 'eke khod1', // Эх код
+	footerFree: 'toli-yi ner-e-yi ni duraduγad ken-čü čilüγe-tei asiγlaǰu bolun-a.', // Толийг нэрийг нь дурдаад хэн ч чөлөөтэй ашиглаж болно.
 	termsTitle: 'nöküčel', // Нөхцөл
 	privacyTitle: 'niγučalal', // Нууцлал
 	policyTitle: 'rēdakhci-yin bodulγ-a', // Редакцийн бодлого
@@ -66,6 +67,8 @@ const ROMAN = {
 	notFoundHint: 'qayaγ-iyan silγaγarai.', // Хаягаа шалгаарай.
 	pageError: 'qaγudasu-yi negegejü čidaγsan ügei', // Хуудсыг нээж чадсангүй
 	errorHint: 'daqin orulduγarai.', // Дахин оролдоорой.
+	errorSearch: 'esebel üge-ben qaiǰu üǰegerei.', // Эсвэл үгээ хайж үзээрэй.
+	errorReload: 'daqin ačiyalaqu', // Дахин ачаалах
 	pageForbidden: 'ene qaγudasun-du erke tani kürkü ügei', // Энэ хуудсанд эрх тань хүрэхгүй
 	forbiddenHint: 'kereg-tei erke-tei büridkel-iyer-iyen nebteren-e üü.', // Хэрэгтэй эрхтэй бүртгэлээрээ нэвтэрнэ үү.
 
@@ -364,23 +367,32 @@ const ROMAN = {
 	info_privacyTitle: 'niγučalal-un bodulγ-a', // Нууцлалын бодлого
 	info_updated: 'sinečilegsen {date}', // Шинэчилсэн: {date}
 	info_contents: 'γarčiγ', // Гарчиг
-	info_inCyrillic: 'ene bičibür-i khirill-iyer bičigsen.', // Энэ бичвэрийг кириллээр бичсэн.
 	info_wordsLabel: 'üge', // үг
-	info_aboutLinks: 'čaγaši ungsiqu', // Цааш унших
 	info_dlTitle: 'tataǰu abqu', // Татаж авах
 	info_dlLead:
 		'toli-yin bügüde öggügdel-i üne ügei tataǰu, ner-e-yi ni durdaγad čilügetei asiγlaγarai.', // Толийн бүх өгөгдлийг үнэгүй татаж, нэрийг нь дурдаад чөлөөтэй ашиглаарай.
-	info_dlWhich: 'ali fayil-i abqu bui?', // Аль файлыг авах вэ?
-	info_dlWhichCsv: 'qüsnegt-iyer negegekü bol sar-a büri-yin CSV.', // Хүснэгтээр нээх бол сар бүрийн CSV.
-	info_dlWhichSqlite: 'SQL kele-ber qaiqu bol sar-a büri-yin SQLite.', // SQL-ээр хайх бол сар бүрийн SQLite.
-	info_dlWhichJsonl:
-		'bügüde talbur-tai ni, edür büri sinečilen abqu bol önüdür-ün JSONL esebel GitHub.', // Бүх талбартай нь, өдөр бүр шинэчилж авах бол өнөөдрийн JSONL эсвэл GitHub.
-	info_dlWhichEvents: 'ögerečilelte büri-yi silγaqu bol ögerečilelte-yin büridkel.', // Өөрчлөлт бүрийг шалгах бол өөрчлөлтийн бүртгэл.
-	info_dlSnapshots: 'sar-a-yin qaγulbur', // Сарын хуулбар
-	info_dlSnapshotsLead:
-		'sar-a büri-yin nigen-dü toli-yi bütün-iyer ni qaγulǰu, gzip qelberi-ber šaqaǰu qadaγaladaγ.', // Сар бүрийн 1-нд толийг бүтнээр нь хуулж, gzip-ээр шахаж хадгалдаг.
-	info_dlNoSnapshot: 'qaγulbur qaraqan alaγ-a', // Хуулбар хараахан алга
-	info_dlNoSnapshotHint: 'angqan-u qaγulbur {date} γarun-a.', // Анхны хуулбар {date} гарна.
+	info_dlAllTitle: 'büqü üge niγen dor-a', // Бүх үг нэг дор
+	info_dlAllCount: '{count} üge. mongγul bičig, khirill bičilγe, γalig, tügemel aldaγ-a.', // {count} үг: монгол бичиг, кирилл бичлэг, галиг, түгээмэл алдаа.
+	info_dlZipHint:
+		'GitHub deger-e-ki toli-yin qabtasu-yi bütün-iyer ni niγen ZIP fayil-iyar tatan-a.', // GitHub дээрх толийн хавтсыг бүтнээр нь нэг ZIP файлаар татна.
+	info_dlBrowse: 'GitHub deger-e üǰekü', // GitHub дээр үзэх
+	info_dlFirst: 'sar-a büri-yin qaγulbur ende γarču ekilekü edür {date}', // Сар бүрийн хуулбар энд гарч эхлэх өдөр: {date}
+	info_dlSnapshotFiles: 'sar-a-yin qaγulbur {date}', // Сарын хуулбар, {date}
+	info_dlFormats: 'ali kelberi-yi songγuqu bui?', // Аль хэлбэрийг сонгох вэ?
+	info_dlCsvTitle: 'qüsnegt', // Хүснэгт
+	info_dlCsvLine: 'Excel, Google Sheets deger-e negegeǰü, üges-i erembeleǰü siγün-e.', // Excel, Google Sheets дээр нээж, үгсийг эрэмбэлж шүүнэ.
+	info_dlSqliteTitle: 'öggügdel-ün sang', // Өгөгдлийн сан
+	info_dlSqliteLine: 'niγen fayil. qaiγulta kiǰü, toγalaqu-du amur.', // Нэг файл. Хайлт хийж, тоолоход амар.
+	info_dlJsonlTitle: 'mör büri niγen üge', // Мөр бүр нэг үг
+	info_dlJsonlLine: 'büqü talbur-tai ni. GitHub deger-e-ki fayil-ud-ču eimü.', // Бүх талбартай нь. GitHub дээрх файлууд ч ийм.
+	info_dlCredit: 'ner-e-yi ni durdaγarai', // Нэрийг нь дурдаарай
+	info_dlCreditLead:
+		'toli-yi qaγulǰu, ögerečileǰü, arilǰiy-a-du-ču asiγlaǰu bolun-a. niγen l nöküčel-tei, ene mör-i qamtu bičin-e üü.', // Толийг хуулж, өөрчилж, арилжаанд ч ашиглаж болно. Нэг л нөхцөлтэй: энэ мөрийг хамт бичнэ үү.
+	info_dlCopyCredit: 'mör-i qaγulqu', // Мөрийг хуулах
+	info_dlDev: 'kögǰigülügčid-tü', // Хөгжүүлэгчдэд
+	info_dlDevLead:
+		'fayil büri-yin SHA 256, edür büri-yin γarγalta, ögerečilelte-yin büridkel, talbur-un tailburi.', // Файл бүрийн SHA-256, өдөр бүрийн гаргалт, өөрчлөлтийн бүртгэл, талбарын тайлбар.
+	info_dlClone: 'Git asiγlan qaγulqu', // Git ашиглан хуулах
 	info_dlTaken: 'abuγsan edür {date}', // Авсан өдөр: {date}
 	info_dlCheck: 'tataγsan fayil-iyan silγaqu', // Татсан файлаа шалгах
 	info_dlCheckLead:
@@ -390,23 +402,12 @@ const ROMAN = {
 	info_dlTodayLead:
 		'edür büri ulaγanbaγatur-un čaγ-iyar 11 čaγ-tu sin-e-ber γarγadaγ. šaqaγ-a ügei, GitHub deger-e-ki öggügdel-ün qabtasu-tai yaγ adali fayil.', // Өдөр бүр Улаанбаатарын цагаар 11:00-д шинээр гаргадаг. Шахаагүй, GitHub дээрх data хавтсан дахь файлтай яг ижил.
 	info_dlHead: 'segül-ün ögerečilelte, toγ-a, fayil büri-yin kemǰiy-e, SHA 256', // Сүүлийн өөрчлөлт, тоо, файл бүрийн хэмжээ, SHA-256
-	info_dlWords: 'üge', // Үг
 	info_dlEvents: 'ögerečilelte-yin büridkel', // Өөрчлөлтийн бүртгэл
 	info_dlExported: 'γarγaγsan {date}', // Гаргасан: {date}
 	info_dlNoExport: 'önüdür-ün öggügdel qaraqan γaraγ-a ügei', // Өнөөдрийн өгөгдөл хараахан гараагүй
 	info_dlNoExportHint:
 		'ulaγanbaγatur-un čaγ-iyar 11 čaγ-tu γarun-a. tere kürtel-e GitHub deger-e-eče tataγarai.', // Улаанбаатарын цагаар 11:00-д гарна. Тэр хүртэл GitHub-аас татаарай.
-	info_dlGithub: 'GitHub deger-e-ki öggügdel', // GitHub дээрх өгөгдөл
-	info_dlGithubLead:
-		'öggügdel-i edür büri GitHub uruγu qaγuldaγ. tende-eče tataǰu, ögerečilelte büri-yi ni qaraǰu bolun-a.', // Өгөгдлийг өдөр бүр GitHub руу хуулдаг. Тэндээс татаж, өөрчлөлт бүрийг нь харж болно.
 	info_dlZip: 'ZIP fayil tataqu', // ZIP файл татах
-	info_dlRepo: 'GitHub deger-e negegekü', // GitHub дээр нээх
-	info_dlLicence: 'lisēnz, ner-e durdaqu', // Лиценз, нэр дурдах
-	info_dlLicenceLead:
-		'ner-e-yi ni durdaγsan l bol qaγulǰu, ögerečilen, arilǰiy-a-yin ǰorilγ-a-bar basa asiγlaǰu bolun-a. eyin durdan-a uu.', // Нэрийг нь дурдсан л бол хуулж, өөрчилж, арилжааны зорилгоор ч ашиглаж болно. Ингэж дурдана уу:
-	info_dlFields: 'talbur-un tailburi', // Талбарын тайлбар
-	info_dlFieldsLead:
-		'üge, orulčaγči, ögerečilelte büri-yin talbur-i README fayil-du tailburilaγsan.', // Үг, оролцогч, өөрчлөлт бүрийн талбарыг README файлд тайлбарласан.
 	info_dlReadme: 'README ungsiqu', // README унших
 	info_peopleTitle: 'orulčaγčid', // Оролцогчид
 	info_peopleLead: 'toli-yi bütügeǰü bui kümüs. kümün büri-yin kigsen aǰil neite-dü ile.', // Толийг бүтээж буй хүмүүс. Хүн бүрийн хийсэн ажил нийтэд ил.
@@ -924,7 +925,9 @@ function word(token: string): string {
 	return token
 		.split(/([.,?《》])/)
 		.map(
-			(part) => MARKS[part] ?? (KEPT.test(part) || LATIN.has(part) ? part : part && toScript(part))
+			(part) =>
+				MARKS[part] ??
+				(/^\d+$/.test(part) || KEPT.test(part) || LATIN.has(part) ? part : part && toScript(part))
 		)
 		.join('');
 }

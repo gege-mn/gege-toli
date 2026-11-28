@@ -1,13 +1,11 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { aboutBichig } from '#lib/content/index.ts';
 import { m } from '#lib/paraglide/messages.js';
 import { freshDb } from '#lib/server/test/db.ts';
 import { seedPeople } from '#lib/server/test/people.ts';
 import HorizontalShell from '#lib/shell/HorizontalShell.svelte';
 import VerticalShell from '#lib/shell/VerticalShell.svelte';
-import { phrase } from '#lib/shell/text.ts';
 import { renderIn, snippet } from '#lib/testing/render.ts';
 import { formatDate } from '#lib/ui/format.ts';
 import { scriptHtml } from '#lib/ui/html.ts';
@@ -60,7 +58,7 @@ describe('/about', () => {
 
 	it('reads across in English and Cyrillic, with the day it changed', async () => {
 		const en = await about('en');
-		expect(en.body).toContain('<h1 id=');
+		expect(en.body).toContain('<h1');
 		expect(en.body).toContain('About Gege Toli</h1>');
 		expect(en.body).toContain('Last updated 28 November 2026');
 		expect(en.body).toContain('<time datetime="2026-11-28">');
@@ -73,23 +71,27 @@ describe('/about', () => {
 		expect(mn.body).toContain('Шинэчилсэн: 2026.11.28');
 	});
 
-	it('shows the bichig site its summary in the script, the count, and the text in Cyrillic', async () => {
+	it('gives the bichig site the whole text in the script, with the live count and its Cyrillic for screen readers', async () => {
 		const { body, head } = await about('mn-Mong');
-		for (const sentence of aboutBichig) {
-			expect(body).toContain(scriptHtml(phrase(sentence.roman)));
-			expect(body).toContain(`<span class="vh" lang="mn-Cyrl">${sentence.cyrillic}</span>`);
-		}
 		expect(body).toContain(scriptHtml(m.info_aboutTitle({}, { locale: 'mn-Mong' })));
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Гэгэ толийн тухай</span>');
-		// The count in Latin digits, read as it is.
-		expect(body).toMatch(/>5<\/span>/);
+		expect(body).toMatch(/class="prose columns mongol[^"]*" aria-hidden="true"/);
+		// The bichig text, its count in Latin digits, and the Cyrillic it was drafted from.
+		expect(body).toContain('\u182D\u1821\u182D\u1821 \u1832\u1823\u182F\u1822');
 		expect(body).not.toMatch(/[\u1810-\u1819]/);
 		expect(body).toContain(scriptHtml(formatDate('2026-11-28', 'mn-Mong')));
-		expect(body).toMatch(/class="prose[^"]* upright[^"]*" lang="mn-Cyrl"/);
-		expect(body).toContain('Одоогоор 5 үгтэй');
+		expect(body).toMatch(/<div class="vh" lang="mn-Cyrl">.*Одоогоор 5 үгтэй/s);
 		expect(body).toContain('href="/download"');
+		expect(body).not.toContain('upright');
 		expect(head).toContain('<title>Гэгэ толийн тухай · Гэгэ толь</title>');
 		expect(body + head).not.toMatch(RAW_INVISIBLE);
+	});
+
+	it('shows the same live count in every language', async () => {
+		for (const locale of LOCALES) {
+			const { body } = await about(locale);
+			expect(body, locale).toMatch(/>5<\/span>/);
+		}
 	});
 });
 
@@ -125,11 +127,12 @@ describe.each(TEXTS)('$path', ({ path, load, Page, toc, en }) => {
 		expect(render('mn-MN').body).toContain('>Гарчиг</h2>');
 	});
 
-	it('stands its title in bichig on the canvas, and lays the Cyrillic text in columns', () => {
-		const { body } = render('mn-Mong');
+	it('stands its title and its whole text in bichig on the canvas, the Cyrillic kept for screen readers', () => {
+		const { data, body } = render('mn-Mong');
 		expect(body).toMatch(/<h1[^>]*><span class="mongol text[^"]*" aria-hidden="true">/);
-		expect(body).toContain(scriptHtml(m.info_inCyrillic({}, { locale: 'mn-Mong' })));
-		expect(body).toContain('lang="mn-Cyrl"');
+		expect(data.text.html).toMatch(/[\u1820-\u18AF]/);
+		expect(data.text.html).not.toMatch(/[\u0400-\u04FF]{3}/);
+		expect(body).toContain('<div class="vh" lang="mn-Cyrl">');
 		expect(body).not.toContain('class="toc');
 	});
 });

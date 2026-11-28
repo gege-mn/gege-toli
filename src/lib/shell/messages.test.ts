@@ -42,8 +42,10 @@ const PARAMS: Record<string, string[]> = {
 	seo_adminPersonTitle: ['name'],
 	seo_adminEntryTitle: ['id'],
 	info_updated: ['date'],
-	info_dlNoSnapshotHint: ['date'],
 	info_dlTaken: ['date'],
+	info_dlAllCount: ['count'],
+	info_dlFirst: ['date'],
+	info_dlSnapshotFiles: ['date'],
 	info_dlExported: ['date'],
 	info_joined: ['date'],
 	seoInfoPersonNumbered: ['n'],
@@ -125,7 +127,7 @@ describe('the bichig messages (mn-Mong)', () => {
 	it('keep Latin names as written', () => {
 		expect(phrase('GitHub deger-e').startsWith('GitHub ')).toBe(true);
 		expect(phrase('SQLite gzip JSONL')).toBe('SQLite gzip JSONL');
-		expect(bichigMessages.info_dlRepo.startsWith('GitHub ')).toBe(true);
+		expect(bichigMessages.info_dlBrowse.startsWith('GitHub ')).toBe(true);
 		for (const value of Object.values(roman)) expect(value).not.toContain('gitqab');
 	});
 

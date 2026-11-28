@@ -3,18 +3,23 @@ import { describe, expect, it } from 'vitest';
 import { ROLES } from '../session';
 import { BASES, KINDS, POS, STATUSES } from '../words';
 import { GLOSSARY } from './glossary';
+import { createHash } from 'node:crypto';
+import { lint } from '@gege-mn/gege-linter';
+import { BICHIG } from './bichig';
 import {
-	aboutBichig,
+	BICHIG_PAGES,
 	linksIn,
 	PAGE_NAMES,
 	PAGES,
 	pageMarkdown,
 	placeholders,
+	renderBichig,
 	renderPage,
 	TEXT_LOCALES,
 	textLocale
 } from './index';
 import { REASON_CODES, REASONS, reasonsMarkdown } from './reasons';
+import { bichigSource } from './source';
 import { SENT_COOKIE } from '../server/account';
 import { CHALLENGE_COOKIE, SESSION_COOKIE } from '../server/auth/cookies';
 import { LOCALE_COOKIE } from '../shell/locale';
@@ -113,7 +118,6 @@ describe('pages', () => {
 		const forbidden =
 			/convert|tool|\bAI\b|import|source|machine|хөрвүүл|хэрэгсэл|хиймэл|эх сурвалж|машин|импорт/i;
 		for (const locale of TEXT_LOCALES) expect(PAGES.about[locale].body).not.toMatch(forbidden);
-		for (const s of aboutBichig) expect(s.cyrillic).not.toMatch(forbidden);
 	});
 
 	it('gives the credit line and the licence in about and terms', () => {
@@ -160,13 +164,52 @@ describe('pages', () => {
 		expect(textLocale('mn-Mong')).toBe('mn-MN');
 	});
 
-	it('keeps the bichig summary short, and every word of it spellable', () => {
-		expect(aboutBichig.length).toBeGreaterThanOrEqual(3);
-		expect(aboutBichig.length).toBeLessThanOrEqual(5);
-		for (const s of aboutBichig) {
-			expect(s.cyrillic).toMatch(CYRILLIC);
-			expect(romanizes(s.roman), s.roman).toBe(true);
+	it('maps the bichig site to its own text', () => {
+		expect(textLocale('mn-Mong')).toBe('mn-MN');
+	});
+});
+
+describe('bichig texts', () => {
+	it('has a draft of every page, made from the Cyrillic the page has now', () => {
+		for (const name of BICHIG_PAGES) {
+			const from = createHash('sha256').update(bichigSource(name)).digest('hex').slice(0, 16);
+			// When this fails, the Cyrillic changed: run `pnpm run draft:texts` again.
+			expect(BICHIG[name].from, name).toBe(from);
 		}
+	});
+
+	it('is bichig, keeping only the Cyrillic that is Cyrillic by nature', () => {
+		for (const name of BICHIG_PAGES) {
+			const body = BICHIG[name].body;
+			expect(body).toMatch(/[\u1820-\u18AF]/);
+			const cyrillic = body.replace(/《баатар》|Ө, ү, й/g, '').match(/[\u0400-\u04FF]+/g);
+			expect(cyrillic, name).toBeNull();
+			expect(body).not.toMatch(/[\u1810-\u1819]/);
+			expect(body).not.toMatch(/\u202F/);
+		}
+	});
+
+	it('passes the linter without errors', () => {
+		for (const name of BICHIG_PAGES) {
+			const errors = lint(BICHIG[name].body.replace(/\{\w+\}/g, '')).filter(
+				(d) => d.severity === 'error'
+			);
+			expect(errors, name).toEqual([]);
+		}
+	});
+
+	it('keeps the structure, links and Latin names of the Cyrillic', () => {
+		for (const name of BICHIG_PAGES) {
+			const cyrillic = renderPage(name, 'mn-MN', values);
+			const bichig = renderBichig(name, values);
+			expect(bichig.headings.length, name).toBe(cyrillic.headings.length);
+			expect(linksIn(BICHIG[name].body).map((l) => l.url)).toEqual(
+				linksIn(bichigSource(name)).map((l) => l.url)
+			);
+			expect(bichig.twin).toBe(cyrillic.html);
+			expect(bichig.title).toBe(cyrillic.title);
+		}
+		expect(renderBichig('about', { words: '53,599' }).html).toContain('53,599');
 	});
 });
 
