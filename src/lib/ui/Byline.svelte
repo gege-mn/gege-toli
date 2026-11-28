@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Who did something and when, said one way on every page: "name · date".
 	// The name in ink, linked to their page; the dot and the date dim. On the
-	// bichig site the two stand as columns a little apart, the dot between.
+	// bichig site the two stand as columns side by side, the gap their dot.
 	// Without a person (an import nobody signed) only the date is said.
 	import type { FullName } from '#lib/people.ts';
 	import { isVertical } from '#lib/shell/locale.ts';
@@ -53,9 +53,8 @@
 	}
 
 	.v {
-		flex-direction: column;
 		flex-wrap: nowrap;
-		align-items: center;
+		align-items: flex-start;
 		gap: 0.5rem;
 	}
 
@@ -66,6 +65,6 @@
 	}
 
 	.v .dot {
-		line-height: 1;
+		display: none;
 	}
 </style>

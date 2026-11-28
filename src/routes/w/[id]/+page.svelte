@@ -15,7 +15,7 @@
 	import { getLocale, isBichig, isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
 	import { DATA_LICENCE, siteOrigin } from '#lib/shell/site.ts';
 	import type { Status } from '#lib/words.ts';
-	import { PLACEHOLDER } from '#lib/search/examples.ts';
+	import { PLACEHOLDER, SHORT_PLACEHOLDER } from '#lib/search/examples.ts';
 	import { formatCount } from '#lib/shell/numbers.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
@@ -223,7 +223,7 @@
 	     the field is for. -->
 	<section class="ask" aria-label={spoken(m.search_title)}>
 		<p class="heading"><Text of={m.search_title} /></p>
-		<SearchBox placeholder={PLACEHOLDER} class="field" />
+		<SearchBox placeholder={PLACEHOLDER} short={SHORT_PLACEHOLDER} class="field" />
 	</section>
 
 	<div class="stage">
@@ -869,7 +869,10 @@
 		--across: calc((var(--wide) - var(--tools) - 4.5rem) / 2);
 	}
 
+	/* As tall as the longest word it could hold, so the canvas keeps its size
+	   while the face loads and measures the word. */
 	.h .objects {
+		min-height: calc(var(--room) + 5.5rem);
 		padding-block: 0.25rem 0.5rem;
 	}
 
@@ -1363,8 +1366,21 @@
 			align-self: end;
 		}
 
+		/* Too narrow for two words side by side: the wrong one over the right
+		   one, each half the room down, the arrow turned to point down. */
 		.v .panel.pair {
-			--across: calc((var(--window) - 9rem) / 2);
+			--room: calc((100dvh - var(--bar) - var(--tray) - 0.25rem - 16rem - 9rem) / 2);
+			--across: calc(var(--window) - 2rem - 10.5rem);
+		}
+
+		.v .pair .objects {
+			flex-direction: column;
+			align-items: center;
+			gap: 0.5rem;
+		}
+
+		.v .pair .towards {
+			rotate: 90deg;
 		}
 
 		.v .panel {

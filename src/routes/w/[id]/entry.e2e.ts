@@ -41,11 +41,6 @@ const inside = (a: Box, b: Box) =>
 const show = (b: Box) =>
 	`${b.what} [${[b.left, b.top, b.right, b.bottom].map(Math.round).join(', ')}]`;
 
-// The glyph's column is moved so its spine, not its middle, stands on the
-// centre (`--vui-spine`, 0.181em at the face's size): its box's middle sits
-// that far to the right of the spine.
-const spineShift = (script: Box) => -((script.right - script.left) / 1.5) * 0.181;
-
 async function settle(page: Page) {
 	await page.evaluate(() => document.fonts.ready);
 	await page.waitForTimeout(200);
@@ -60,6 +55,17 @@ async function measureEntry(page: Page) {
 			return { what, left: r.left, top: r.top, right: r.right, bottom: r.bottom };
 		};
 		const script = document.querySelector('.word .script .mongol');
+		// A column of script is as wide as its leading, its letters far
+		// narrower: they stand about the spine, which is moved onto the middle
+		// (`--vui-spine`, 0.181em left of the box's middle), and reach under
+		// half an em to either side of it.
+		const ink = (what: string, e: Element | null) => {
+			const b = box(what, e);
+			if (!b || !e) return b;
+			const em = parseFloat(getComputedStyle(e).fontSize);
+			const spine = (b.left + b.right) / 2 - 0.181 * em;
+			return { ...b, left: spine - 0.45 * em, right: spine + 0.45 * em };
+		};
 		const seen = (pattern: RegExp) => {
 			const walker = document.createTreeWalker(
 				document.querySelector('main')!,
@@ -87,7 +93,7 @@ async function measureEntry(page: Page) {
 			wider: document.documentElement.scrollWidth - innerWidth,
 			tray: box('tray', document.querySelector('nav.tray'))!,
 			panel: box('panel', document.querySelector('.panel'))!,
-			script: box('word', script)!,
+			script: ink('word', script)!,
 			// A column of script cut by its own box loses the end of the word.
 			clipped: script ? script.scrollHeight - script.clientHeight : 0,
 			caption: box('caption', document.querySelector('#headword'))!,
@@ -101,7 +107,7 @@ async function measureEntry(page: Page) {
 				? {
 						glyph: (() => {
 							const r = spine.getBoundingClientRect();
-							return (r.left + r.right) / 2;
+							return (r.left + r.right) / 2 - 0.181 * parseFloat(getComputedStyle(spine).fontSize);
 						})(),
 						caption: (() => {
 							const r = document.querySelector('#headword')!.getBoundingClientRect();
@@ -121,7 +127,7 @@ async function measureEntry(page: Page) {
 				: null,
 			also: box('other spellings', document.querySelector('.word .also')),
 			tag: box('wrong mark', document.querySelector('.tag.bad')),
-			rights: rights.map((r, i) => box(`right ${i}`, r)!),
+			rights: rights.map((r, i) => ink(`right ${i}`, r.querySelector('.mongol'))!),
 			letters: [...document.querySelectorAll('.letters')].some((e) => e.checkVisibility()),
 			code: seen(/U\+18|MVS|FVS/)
 		};
@@ -152,9 +158,11 @@ for (const language of LANGUAGES) {
 						expect(meet(m.also, m.tools), `${show(m.also)} over ${show(m.tools)}`).toBe(false);
 						expect(meet(m.also, m.script), `${show(m.also)} over ${show(m.script)}`).toBe(false);
 					}
-					// The word itself big: a figure, not a line of text. A column of
-					// script is as wide as its letters are big, however long the word.
-					expect(m.script.right - m.script.left, 'the word is a figure').toBeGreaterThanOrEqual(36);
+					// The word itself big: a figure, not a line of text, its face never
+					// under 1.5rem (its letters' 0.9em at 24px), however long the word.
+					expect(m.script.right - m.script.left, 'the word is a figure').toBeGreaterThanOrEqual(
+						21.5
+					);
 
 					// The word and its toolbar in the first screen, clear of the tool bar.
 					// Under 34rem the bichig canvas scrolls down too, and what is lower
@@ -192,7 +200,7 @@ for (const language of LANGUAGES) {
 						// The Cyrillic stands centred under the glyph's spine.
 						if (m.middles)
 							expect(
-								Math.abs(m.middles.glyph + spineShift(m.script) - m.middles.caption),
+								Math.abs(m.middles.glyph - m.middles.caption),
 								'the caption under the word'
 							).toBeLessThanOrEqual(24);
 						// At desktop width the trust stands beside the canvas.
@@ -221,9 +229,13 @@ for (const language of LANGUAGES) {
 						expect(inside(r, m.panel), `${show(r)} outside ${show(m.panel)}`).toBe(true);
 						expect(meet(r, m.script), `${show(r)} over ${show(m.script)}`).toBe(false);
 						expect(meet(r, m.tools), `${show(r)} over ${show(m.tools)}`).toBe(false);
-						// The wrong and the right side by side, the same size, the
-						// toolbar beside the right one.
-						expect(r.left, 'the right word after the wrong one').toBeGreaterThan(m.script.right);
+						// The wrong and the right side by side (on a bichig phone, the
+						// wrong one over the right one), the same size, the toolbar
+						// beside the right one.
+						expect(
+							r.left > m.script.right || r.top > m.script.bottom,
+							'the right word after the wrong one'
+						).toBe(true);
 						expect(
 							Math.abs(r.bottom - r.top - (m.script.bottom - m.script.top)),
 							'the same size'
