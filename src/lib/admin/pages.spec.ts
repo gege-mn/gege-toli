@@ -422,8 +422,9 @@ describe('/admin/people/[n]', () => {
 });
 
 describe('/admin/rollback', () => {
-	const FROM = '2026-11-27T00:00';
-	const TO = '2026-11-28T00:00';
+	// Typed in Ulaanbaatar's time: midnight to midnight in UTC.
+	const FROM = '2026-11-27T08:00';
+	const TO = '2026-11-28T08:00';
 	const ask = `?of=${EVE}&from=${FROM}&to=${TO}`;
 	const dry = (user: SessionUser, query = ask, session?: string) =>
 		rollbackLoad(ev(`/admin/rollback${query}`, { user, session }).event);
@@ -794,7 +795,7 @@ describe('the pages, in each language', () => {
 		for (const locale of LOCALES) {
 			const data = await pageOf(
 				locale,
-				`/admin/rollback?of=${EVE}&from=2026-11-27T00:00&to=2026-11-28T00:00`,
+				`/admin/rollback?of=${EVE}&from=2026-11-27T08:00&to=2026-11-28T08:00`,
 				rollbackLoad
 			);
 			const { body } = renderIn(locale, Rollback, { data, form: null } as never, {

@@ -20,7 +20,8 @@ const NAME = {
 function looksRight(locale: Locale, body: string) {
 	expect(body.match(/<h1[\s>]/g)).toHaveLength(1);
 	if (locale === 'mn-Mong') {
-		const columns = [...body.matchAll(/<span class="[^"]*\bmongol\b[^"]*"([^>]*)>([^<]*)</g)];
+		// The spans that hold the words; a column made of spans (the bichig field's) holds none itself.
+		const columns = [...body.matchAll(/<span class="[^"]*\bmongol\b[^"]*"([^>]*)>([^<]+)</g)];
 		expect(columns.length).toBeGreaterThan(2);
 		for (const [span, attrs] of columns) expect(attrs, span).toContain('aria-hidden="true"');
 		expect(body).toContain('lang="mn-Cyrl"');

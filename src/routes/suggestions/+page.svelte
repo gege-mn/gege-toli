@@ -1,4 +1,6 @@
 <script lang="ts">
+	// The suggestions, by state, newest first, in one panel as titem lists them. The address may
+	// narrow it to one word's or one person's; the page names which, with a way back to all.
 	import { m } from '#lib/paraglide/messages.js';
 	import PageHead from '#lib/editorial/PageHead.svelte';
 	import { listPath } from '#lib/editorial/paths.ts';
@@ -9,7 +11,10 @@
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import TabLinks from '#lib/ui/TabLinks.svelte';
-	import TextField from '#lib/ui/TextField.svelte';
+	import Bichig from '#lib/ui/Bichig.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import Person from '#lib/editorial/Person.svelte';
+	import Text from '#lib/ui/Text.svelte';
 	import { spoken } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 
@@ -33,7 +38,7 @@
 			[
 				['open', STATE_LABEL.open],
 				['proposed', STATE_LABEL.proposed],
-				['pending', STATE_LABEL.pending],
+				['pending', m.ed_tabPending],
 				['decided', m.ed_tabDecided]
 			] as const
 		).map(([tab, label]) => ({
@@ -61,34 +66,26 @@
 
 	<div class="controls">
 		<TabLinks label={m.ed_tabs} {tabs} />
-		<form method="GET" action={localize('/suggestions')} class="filter">
-			{#if data.tab !== 'open'}<input type="hidden" name="tab" value={data.tab} />{/if}
-			<TextField
-				label={m.ed_filterEntry}
-				name="entry"
-				type="number"
-				min="1"
-				inputmode="numeric"
-				value={data.wordId === null ? '' : String(data.wordId)}
-			/>
-			<TextField
-				label={m.ed_filterPerson}
-				name="person"
-				type="number"
-				min="1"
-				inputmode="numeric"
-				value={data.actor === null ? '' : String(data.actor)}
-			/>
-			<Button label={m.ed_filter} type="submit" icon="search" />
-			{#if filtered}
-				<Button
-					label={m.ed_filterClear}
-					href={localize(path({ tab: data.tab }))}
-					variant="quiet"
-					icon="close"
-				/>
-			{/if}
-		</form>
+		{#if filtered}
+			<p class="filter">
+				<span class="filter-label">
+					<Text of={data.wordId !== null ? m.ed_forWord : m.ed_byPerson} />
+				</span>
+				{#if data.wordId !== null}
+					<a class="filter-word" href={localize(`/w/${data.wordId}`)}>
+						{#if data.filterWord}
+							<Bichig text={data.filterWord.bichig} twin={data.filterWord.cyrillic} size="md" />
+							{#if !vertical}<span lang="mn-Cyrl">{data.filterWord.cyrillic}</span>{/if}
+						{/if}
+					</a>
+				{/if}
+				{#if data.actor !== null}<Person id={data.actor} people={data.people} />{/if}
+				<a class="clear" href={localize(path({ tab: data.tab }))}>
+					<Icon name="close" size={16} />
+					<Text of={m.ed_filterClear} />
+				</a>
+			</p>
+		{/if}
 	</div>
 
 	{#if data.items.length === 0}
@@ -98,7 +95,7 @@
 			{/snippet}
 		</EmptyState>
 	{:else}
-		<ul class="list">
+		<ul class="list panel">
 			{#each data.items as item (item.id)}
 				<SuggestionItem {item} people={data.people} />
 			{/each}
@@ -134,7 +131,6 @@
 	}
 
 	.controls,
-	.filter,
 	.list,
 	.more {
 		display: flex;
@@ -147,6 +143,51 @@
 		list-style: none;
 	}
 
+	.panel {
+		border: 1px solid var(--color-hairline);
+		border-radius: var(--radius-lg);
+		background: var(--color-sheet);
+	}
+
+	.filter {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 0.75rem;
+		margin: 0;
+	}
+
+	.filter-label {
+		color: var(--color-dim);
+		font-size: 0.875rem;
+	}
+
+	.filter-word {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		color: var(--color-acc);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.clear {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.25rem;
+		padding: 0.25rem 0.625rem;
+		border: 1px solid var(--color-hairline);
+		border-radius: 999px;
+		color: var(--color-dim);
+		font-size: 0.875rem;
+		text-decoration: none;
+	}
+
+	.clear:hover {
+		border-color: var(--color-acc);
+		color: var(--color-ink);
+	}
+
 	.h {
 		flex-direction: column;
 		padding-block: clamp(1rem, 4vh, 2.5rem);
@@ -156,17 +197,20 @@
 		flex-direction: column;
 	}
 
-	.h .filter {
-		flex-wrap: wrap;
-		align-items: flex-end;
-	}
-
-	.h .filter :global(.field) {
-		flex: 0 1 12rem;
-	}
-
 	.h .list {
 		flex-direction: column;
+		gap: 0;
+		padding: 0.25rem 1rem;
+	}
+
+	.h .list > :global(li:last-child) {
+		border-bottom: 0;
+	}
+
+	@media (width < 30rem) {
+		.h .list {
+			padding-inline: 0.75rem;
+		}
 	}
 
 	.v {
@@ -177,7 +221,6 @@
 	}
 
 	.v .controls,
-	.v .filter,
 	.v .list,
 	.v .more {
 		flex-direction: row;
@@ -185,9 +228,29 @@
 		height: 100%;
 	}
 
-	.v .filter :global(.input) {
-		min-width: 8rem;
-		width: 8rem;
+	.v .filter {
+		flex-direction: row;
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		max-height: 100%;
+	}
+
+	.v .filter-word,
+	.v .clear {
+		flex-direction: column;
+	}
+
+	.v .clear {
+		padding: 0.625rem 0.25rem;
+	}
+
+	.v .list {
+		gap: 0;
+		padding: 0.75rem 0.25rem;
+	}
+
+	.v .list > :global(li:last-child) {
+		border-right: 0;
 	}
 
 	.v .more {

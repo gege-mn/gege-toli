@@ -1,7 +1,9 @@
 <script lang="ts">
 	// What a suggestion changes in an entry, field by field: what it was and what it becomes,
-	// lists with what is added and removed. Fields it leaves as they are are not shown. Across,
-	// one row a field; in the bichig site, one column a field, read from the left.
+	// lists with what is added and removed. Fields it leaves as they are are not shown, nor the
+	// language and the romanization, which follow from the rest. A new word (`fresh`) has no
+	// before: its fields are listed as they will be. Across, one row a field; in the bichig
+	// site, one column a field, read from the left.
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
@@ -18,14 +20,21 @@
 		title?: Label;
 		/** Shown when nothing changes. */
 		empty?: Label;
+		/** A new word: what it will hold, with no before. */
+		fresh?: boolean;
 		class?: string;
 	};
 
-	let { diff, title, empty = m.ed_previewEmpty, class: className }: Props = $props();
+	let { diff, title, empty = m.ed_previewEmpty, fresh = false, class: className }: Props = $props();
 
 	const vertical = isVertical();
 	const headingId = $props.id();
-	const changed = $derived(diff.filter((d) => d.change !== 'same'));
+	const HIDDEN = new Set(['lang', 'roman']);
+	const filled = (d: FieldDiff) =>
+		Array.isArray(d.after) ? d.after.length > 0 : d.after !== undefined && d.after !== '';
+	const changed = $derived(
+		diff.filter((d) => d.change !== 'same' && !HIDDEN.has(d.field) && (!fresh || filled(d)))
+	);
 
 	const FIELD: Record<FieldDiff['field'], Message> = {
 		lang: m.language,
@@ -70,7 +79,7 @@
 						<ul class="list side" lang="mn-Cyrl">
 							{#each d.after as c, i (c)}
 								<li class={[d.added.includes(c) && 'added', i === 0 && 'headword']}>
-									{#if d.added.includes(c)}<ins>{c}</ins>{:else}{c}{/if}
+									{#if d.added.includes(c) && !fresh}<ins>{c}</ins>{:else}{c}{/if}
 								</li>
 							{/each}
 							{#each d.removed as c (c)}<li class="removed"><del>{c}</del></li>{/each}
@@ -79,20 +88,18 @@
 						<ul class="list">
 							{#each d.after as s (s.bichig)}
 								{@const added = d.added.some((a) => a.bichig === s.bichig)}
-								<li class={[added && 'added']}>
-									<Bichig text={s.bichig} />
-									<code class="side" lang="mn-Latn">
-										{#if added}<ins>{s.roman}</ins>{:else}{s.roman}{/if}
-									</code>
+								<li class={[added && !fresh && 'added']}>
+									<Bichig text={s.bichig} twin={s.roman} twinLang="mn-Latn" />
 								</li>
 							{/each}
 							{#each d.removed as s (s.bichig)}
 								<li class="removed">
-									<Bichig text={s.bichig} />
-									<code class="side" lang="mn-Latn"><del>{s.roman}</del></code>
+									<del><Bichig text={s.bichig} twin={s.roman} twinLang="mn-Latn" /></del>
 								</li>
 							{/each}
 						</ul>
+					{:else if fresh}
+						<span class="now">{@render value(d.field, d.after)}</span>
 					{:else}
 						<span class="was">
 							<span class="tag"><Text of={m.ed_before} /></span>
@@ -185,6 +192,15 @@
 		font-weight: 600;
 	}
 
+	.list li.added :global(.mongol) {
+		color: var(--color-ok);
+	}
+
+	.list li.removed :global(.mongol) {
+		color: var(--color-danger);
+		opacity: 0.75;
+	}
+
 	.list li {
 		display: flex;
 		align-items: flex-start;
@@ -215,6 +231,22 @@
 
 	.h .list {
 		flex-wrap: wrap;
+	}
+
+	/* A phone: the field's name above, then before and after side by side. */
+	@media (width < 36rem) {
+		.h .field,
+		.h .field:has(.list) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		}
+
+		.h .name {
+			grid-column: 1 / -1;
+		}
+
+		.h .field:has(.list) > :not(.name) {
+			grid-column: 1 / -1;
+		}
 	}
 
 	/* In columns: a column a field, read from the left. */

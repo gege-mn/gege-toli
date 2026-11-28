@@ -1,13 +1,13 @@
 <script lang="ts">
 	// The second step of every admin action, which works without JavaScript:
 	// the action's button opens this, which says what will happen, asks why,
-	// and posts. Going back is a link. Across it is a card down the page; in the
-	// bichig site its parts stand in columns, left to right.
+	// and posts. Going back is a link. It sits on a soft ground, red when the
+	// action is dangerous; across its parts go down, in the bichig site they
+	// stand in columns, left to right.
 	import type { Snippet } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
-	import Card from '#lib/ui/Card.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import TextArea from '#lib/ui/TextArea.svelte';
 	import type { Label } from '#lib/ui/words.ts';
@@ -57,7 +57,7 @@
 	const vertical = isVertical();
 </script>
 
-<Card as="section" tone="accent" pad="lg" class="confirm" aria-labelledby="{id}-title">
+<section class={['confirm', tone, vertical ? 'cv' : 'ch']} aria-labelledby="{id}-title">
 	<h2 id="{id}-title" class="title"><Text of={title} /></h2>
 	<ul class={['points', vertical && 'v']}>
 		{#each points as point, i (i)}<li><Text of={point} /></li>{/each}
@@ -85,13 +85,47 @@
 			<Button label={m.admin_cancel} href={cancel} variant="quiet" />
 		</div>
 	</form>
-</Card>
+</section>
 
 <style>
+	.confirm {
+		display: flex;
+		gap: 1rem;
+		border-radius: 1.25rem;
+		background: color-mix(in srgb, var(--color-acc) 7%, transparent);
+	}
+
+	.confirm.danger {
+		background: color-mix(in srgb, var(--color-danger) 7%, transparent);
+	}
+
+	.danger .title {
+		color: var(--color-danger);
+	}
+
+	.ch {
+		flex-direction: column;
+		padding: 1.25rem 1.375rem 1.375rem;
+	}
+
+	.cv {
+		flex: none;
+		flex-direction: row;
+		align-items: flex-start;
+		max-height: var(--room);
+		padding: 1.25rem 1rem;
+	}
+
+	/* The block's height is only a cap, so each column needs its own. */
+	.cv :global(.mongol),
+	.cv .form :global(.mongol) {
+		max-height: calc(var(--room) - 2.5rem);
+	}
+
 	.title {
 		margin: 0;
-		font-size: 1.25rem;
-		font-weight: 500;
+		font-size: 1.1875rem;
+		font-weight: 600;
 	}
 
 	.points {

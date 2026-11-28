@@ -1,26 +1,26 @@
 <script lang="ts">
-	// The fields of a person's name, for the setup and the account page: each
-	// part (given, middle, father's, family) in bichig, typed or drafted in
-	// ScriptInput, then in Cyrillic and Latin, which may be left empty; and
-	// beside them the name as it will be shown. Across the parts stack down;
-	// on the bichig site each part stands as a box of its own along the canvas,
-	// its name a column beside fields that lie flat, as typed text does.
+	// The fields of a person's name, for the setup and the account page. Each
+	// part (given, middle, father's, family) is asked in the order people
+	// know it: in Cyrillic first, which may be left empty, then in bichig,
+	// which is required and can be written from that Cyrillic with one press,
+	// then in Latin letters. Beside them, the name as it will be shown. Across
+	// the parts stack down; on the bichig site each part stands along the
+	// canvas, its name a column and its fields after it.
 	import { NAME_PARTS, type NamePart } from '#lib/contributors.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { sayNumbered } from '#lib/ui/format.ts';
-	import Gloss from '#lib/ui/Gloss.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import ScriptInput from '#lib/ui/ScriptInput.svelte';
 	import { lintLocale as scriptLintLocale } from '#lib/ui/script-labels.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
-	import { spoken } from '#lib/ui/words.ts';
 	import {
 		fieldError,
 		fullIn,
+		missingPart,
 		nameInputLabels,
 		PART_LABEL,
 		SCRIPT_LABEL,
@@ -50,31 +50,53 @@
 		return state;
 	});
 
-	const labels = nameInputLabels(spoken(m.account_inBichig));
+	const labels = nameInputLabels(m.account_inBichig);
 	const lintLocale = scriptLintLocale();
 	const shownBichig = $derived(fullIn(fields, 'bichig'));
 	const shownCyrillic = $derived(fullIn(fields, 'cyrillic'));
 	const shownLatin = $derived(fullIn(fields, 'latin'));
-	const error = (field: keyof NameValues) => fieldError(errors, field);
+	/** What the server refused, or, where it said the parts differ, the part that is missing. */
+	const error = (field: keyof NameValues) =>
+		fieldError(errors, field) ??
+		(errors.some((e) => e.code === 'parts-differ') ? missingPart(fields, field) : undefined);
 	const middleOpen = $derived(
 		(['bichig', 'cyrillic', 'latin'] as const).some(
-			(s) => fields[`${s}.middle`] !== '' || !!error(`${s}.middle`)
+			(s) => values[`${s}.middle`] !== '' || !!fieldError(errors, `${s}.middle`)
 		)
 	);
 </script>
 
+{#snippet text(script: 'cyrillic' | 'latin', name: NamePart)}
+	<TextField
+		label={SCRIPT_LABEL[script]}
+		name="{script}.{name}"
+		bind:value={fields[`${script}.${name}`]}
+		error={error(`${script}.${name}`)}
+		lang={script === 'cyrillic' ? 'mn-Cyrl' : 'mn-Latn'}
+		autocomplete="off"
+		autocapitalize="words"
+		spellcheck="false"
+		maxlength={80}
+		optional
+		class="text-field"
+	/>
+{/snippet}
+
 {#snippet part(name: NamePart)}
 	{@const bichigError = error(`bichig.${name}`)}
 	<div class={['part', vertical && 'upright']} role="group" aria-labelledby="{id}-{name}">
-		<svelte:element this={`h${level}`} id="{id}-{name}" class="part-name">
-			<Text of={PART_LABEL[name]} />
-			{#if name === 'middle'}<Text of={m.optional} class="optional" />{/if}
-		</svelte:element>
-		{#if name === 'father'}
-			<p class="part-hint"><Text of={m.account_fatherOrFamily} /></p>
-		{/if}
-		<div class="flat" data-scrolls>
-			<div class={['bichig-field', bichigError && 'invalid']}>
+		<div class="part-head">
+			<svelte:element this={`h${level}`} id="{id}-{name}" class="part-name">
+				<Text of={PART_LABEL[name]} />
+				{#if name === 'middle'}<Text of={m.optional} class="optional" />{/if}
+			</svelte:element>
+			{#if name === 'father'}
+				<p class="part-hint"><Text of={m.account_fatherOrFamily} /></p>
+			{/if}
+		</div>
+		<div class="fields">
+			{@render text('cyrillic', name)}
+			<div class={['bichig-field', bichigError && 'invalid']} data-scrolls>
 				<ScriptInput
 					bind:value={fields[`bichig.${name}`]}
 					name="bichig.{name}"
@@ -91,28 +113,19 @@
 					</p>
 				{/if}
 			</div>
-			{#each ['cyrillic', 'latin'] as const as script (script)}
-				<TextField
-					label={SCRIPT_LABEL[script]}
-					name="{script}.{name}"
-					bind:value={fields[`${script}.${name}`]}
-					error={error(`${script}.${name}`)}
-					lang={script === 'cyrillic' ? 'mn-Cyrl' : 'mn-Latn'}
-					autocomplete="off"
-					spellcheck="false"
-					maxlength={80}
-					optional
-				/>
-			{/each}
+			{@render text('latin', name)}
 		</div>
 	</div>
 {/snippet}
 
 <div class={['name-fields', vertical ? 'v' : 'h']}>
 	{#each NAME_PARTS as name (name)}
-		{#if name === 'middle' && !vertical}
+		{#if name === 'middle'}
 			<details class="middle" open={middleOpen}>
-				<summary><Icon name="plus" size={16} /><Text of={m.account_addMiddle} /></summary>
+				<summary class="add">
+					<Icon name="plus" size={16} />
+					<Text of={m.account_addMiddle} />
+				</summary>
 				{@render part(name)}
 			</details>
 		{:else}
@@ -134,14 +147,14 @@
 		{:else}
 			<Bichig text={shownBichig} twin={shownCyrillic || undefined} size="lg" class="art" />
 			<!-- The Cyrillic is already the script's twin for screen readers. -->
-			{#if shownCyrillic}<p class="across" lang="mn-Cyrl" aria-hidden="true">
-					{shownCyrillic}
-				</p>{/if}
-			{#if shownLatin}<p class="across" lang="mn-Latn">{shownLatin}</p>{/if}
-		{/if}
-		{#if vertical}
-			<!-- The decision is the person's own: their name, read as most read it. -->
-			<Gloss of={m.account_preview} />
+			{#if shownCyrillic || shownLatin}
+				<div class="captions">
+					{#if shownCyrillic}<p class="across" lang="mn-Cyrl" aria-hidden="true">
+							{shownCyrillic}
+						</p>{/if}
+					{#if shownLatin}<p class="across" lang="mn-Latn">{shownLatin}</p>{/if}
+				</div>
+			{/if}
 		{/if}
 	</section>
 </div>
@@ -155,8 +168,14 @@
 	.part {
 		display: flex;
 		flex-direction: column;
-		gap: 0.75rem;
+		gap: 0.875rem;
 		min-width: 0;
+	}
+
+	.part-head {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
 	}
 
 	.part-name {
@@ -175,12 +194,13 @@
 	}
 
 	.part-hint {
-		margin: -0.5rem 0 0;
+		margin: 0;
 		color: var(--color-dim);
 		font-size: 0.875rem;
+		line-height: 1.45;
 	}
 
-	.flat {
+	.fields {
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
@@ -191,9 +211,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.375rem;
+		min-width: 0;
 	}
 
-	.bichig-field.invalid :global(.script-input) {
+	.bichig-field.invalid :global(.card) {
 		border-color: var(--color-danger);
 	}
 
@@ -206,33 +227,40 @@
 		font-size: 0.875rem;
 	}
 
-	.middle summary {
+	.add {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
 		min-height: 2.75rem;
+		padding: 0 1rem;
+		border: 1px dashed var(--color-edge);
+		border-radius: 0.875rem;
 		color: var(--color-acc);
 		font-weight: 500;
 		cursor: pointer;
 		list-style: none;
 	}
 
-	.middle summary::-webkit-details-marker {
+	.add:hover {
+		border-color: var(--color-acc);
+	}
+
+	.add::-webkit-details-marker {
 		display: none;
 	}
 
-	.middle[open] summary {
-		margin-bottom: 0.75rem;
+	.middle[open] > .add {
+		display: none;
 	}
 
 	.preview {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		gap: 0.5rem;
+		gap: 0.75rem;
 		padding: 1.25rem;
-		border-radius: var(--radius-lg);
-		background: var(--color-wash);
+		border: 1px dashed var(--color-edge);
+		border-radius: 1.25rem;
 	}
 
 	.preview-title {
@@ -247,12 +275,22 @@
 	}
 
 	.preview :global(.art) {
-		max-height: 16rem;
+		max-height: 14rem;
 		color: var(--color-acc);
+	}
+
+	.captions {
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
 	}
 
 	.across {
 		font-size: 1.0625rem;
+	}
+
+	.across[lang='mn-Latn'] {
+		color: var(--color-dim);
 	}
 
 	.number {
@@ -264,22 +302,63 @@
 		color: var(--color-dim);
 	}
 
-	/* Across: down the page. */
+	/* ---------- across: down the page, a line between the parts; the page
+	   may hold them in a card, so they are not cards themselves ---------- */
+
 	.h {
 		flex-direction: column;
 	}
 
-	/* In columns: each part a box along the canvas, its name standing first. */
+	.h .part {
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--color-hairline);
+	}
+
+	/* ---------- in columns: each part along the canvas ---------- */
+
 	.v {
 		flex-direction: row;
 		align-items: stretch;
 		height: 100%;
 	}
 
+	/* Along the canvas nothing gives up its width: the canvas scrolls instead. */
+	.v > *,
+	.upright > *,
+	.upright .fields > *,
+	.upright .bichig-field > * {
+		flex-shrink: 0;
+	}
+
+	.v .middle {
+		display: flex;
+		height: 100%;
+	}
+
+	.v .middle[open] {
+		display: contents;
+	}
+
+	.v .add {
+		flex-direction: column;
+		align-self: flex-start;
+		padding: 1rem 0;
+		width: 2.75rem;
+	}
+
 	.upright {
 		flex-direction: row;
 		align-items: flex-start;
+		gap: 1rem;
 		height: 100%;
+		padding-right: 1.5rem;
+		border-right: 1px solid var(--color-hairline);
+	}
+
+	.upright .part-head {
+		flex-direction: row;
+		gap: 0.5rem;
+		max-height: 100%;
 	}
 
 	.upright .part-name,
@@ -288,7 +367,7 @@
 		align-items: center;
 		max-height: 100%;
 		margin: 0;
-		font-size: 1.25rem;
+		font-size: 1.375rem;
 		font-weight: 400;
 	}
 
@@ -296,17 +375,26 @@
 		font-size: 0.9375rem;
 	}
 
-	.upright :global(.mongol) {
+	.v :global(.mongol) {
 		--leading: 1.5;
 		max-height: 100%;
 	}
 
-	.upright .flat {
-		width: min(24rem, calc(100vw - var(--rail) - 6rem));
+	.upright .fields {
+		flex-direction: row;
+		align-items: flex-start;
+		height: 100%;
+	}
+
+	.upright .bichig-field {
+		flex-direction: row;
+		height: 100%;
+	}
+
+	.upright .error {
+		flex-direction: column;
+		align-items: center;
 		max-height: 100%;
-		padding-right: 0.25rem;
-		overflow-y: auto;
-		overscroll-behavior-y: contain;
 	}
 
 	.v .preview {
@@ -320,6 +408,11 @@
 	}
 
 	.v .preview :global(.art) {
+		max-height: 100%;
+	}
+
+	.v .captions {
+		flex-direction: row;
 		max-height: 100%;
 	}
 

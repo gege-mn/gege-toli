@@ -1,4 +1,6 @@
 <script lang="ts">
+	// What waits for the reviewer: the suggestions by state, each with its next step, and the
+	// entries that hold two words, in one panel as titem lists them.
 	import { m } from '#lib/paraglide/messages.js';
 	import PageHead from '#lib/editorial/PageHead.svelte';
 	import { listPath } from '#lib/editorial/paths.ts';
@@ -8,8 +10,6 @@
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
-	import Figure from '#lib/ui/Figure.svelte';
-	import { sayNumbered } from '#lib/ui/format.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import TabLinks from '#lib/ui/TabLinks.svelte';
@@ -28,7 +28,7 @@
 			[
 				['open', STATE_LABEL.open, data.counts.open],
 				['proposed', STATE_LABEL.proposed, data.counts.proposed],
-				['pending', STATE_LABEL.pending, data.counts.pending],
+				['pending', m.ed_tabPending, data.counts.pending],
 				['split', m.ed_tabSplit, data.counts.split]
 			] as const
 		).map(([tab, label, count]) => ({
@@ -69,14 +69,13 @@
 	{#if empty}
 		<EmptyState title={m.ed_queueEmpty} text={m.ed_queueEmptyHint} />
 	{:else if data.tab === 'split'}
-		<ul class="list">
+		<ul class="list panel">
 			{#each data.entries as e (e.id)}
 				<li class="entry">
 					<a class="word" href={localize(`/w/${e.id}`)}>
 						<Bichig text={e.bichig} twin={e.cyrillic[0]} size="lg" />
 						<span class="cyrillic" lang="mn-Cyrl">{e.cyrillic.join(', ')}</span>
 					</a>
-					<span class="figure number"><Figure of={sayNumbered(e.id)} /></span>
 					<StatusBadge status={e.status} />
 					{#if data.editor}
 						<Button
@@ -84,21 +83,15 @@
 							href={localize(`/w/${e.id}/split`)}
 							size="sm"
 							variant="primary"
-							icon="arrow-right"
 						/>
 					{:else}
-						<Button
-							label={m.ed_suggestTitle}
-							href={localize(`/w/${e.id}/suggest`)}
-							size="sm"
-							icon="edit"
-						/>
+						<Button label={m.ed_suggestTitle} href={localize(`/w/${e.id}/suggest`)} size="sm" />
 					{/if}
 				</li>
 			{/each}
 		</ul>
 	{:else}
-		<ul class="list">
+		<ul class="list panel">
 			{#each data.items as item (item.id)}
 				<SuggestionItem {item} people={data.people} {action} />
 			{/each}
@@ -147,15 +140,17 @@
 		list-style: none;
 	}
 
+	.panel {
+		border: 1px solid var(--color-hairline);
+		border-radius: var(--radius-lg);
+		background: var(--color-sheet);
+	}
+
 	.entry {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.5rem 1rem;
-		padding: 0.875rem 1rem;
-		border: 1px solid var(--color-hairline);
-		border-radius: var(--radius-md);
-		background: var(--color-sheet);
 	}
 
 	.word {
@@ -170,9 +165,8 @@
 		color: var(--color-acc);
 	}
 
-	.number {
-		color: var(--color-dim);
-		font-size: 0.875rem;
+	.cyrillic {
+		font-weight: 600;
 	}
 
 	.h {
@@ -182,10 +176,32 @@
 
 	.h .list {
 		flex-direction: column;
+		gap: 0;
+		padding: 0.25rem 1rem;
+	}
+
+	.h .entry {
+		min-height: 3.75rem;
+		padding: 0.625rem 0.25rem;
+		border-bottom: 1px solid var(--color-hairline);
+	}
+
+	.h .list > :global(li:last-child) {
+		border-bottom: 0;
 	}
 
 	.h .word {
 		flex: 1 1 14rem;
+	}
+
+	.h .word :global(.mongol) {
+		max-height: 3rem;
+	}
+
+	@media (width < 30rem) {
+		.h .list {
+			padding-inline: 0.75rem;
+		}
 	}
 
 	.v {
@@ -202,16 +218,27 @@
 		height: 100%;
 	}
 
+	.v .list {
+		gap: 0;
+		padding: 0.75rem 0.25rem;
+	}
+
+	.v .list > :global(li:last-child) {
+		border-right: 0;
+	}
+
 	.v .more {
 		flex-direction: column;
 	}
 
 	.v .entry {
+		flex: none;
 		flex-direction: column;
 		flex-wrap: nowrap;
-		height: 100%;
-		width: 7.5rem;
-		padding: 1rem 0.5rem;
+		width: 5.5rem;
+		max-height: 100%;
+		padding: 0.25rem 0.5rem;
+		border-right: 1px solid var(--color-hairline);
 	}
 
 	.v .word {
@@ -221,7 +248,7 @@
 	}
 
 	.v .word :global(.mongol) {
-		max-height: 100%;
+		max-height: calc(var(--room) * 0.45);
 	}
 
 	.v .cyrillic {

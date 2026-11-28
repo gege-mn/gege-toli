@@ -114,7 +114,7 @@ describe('Examples', () => {
 });
 
 describe('ScriptInput’s words', () => {
-	it('are the page’s language, and Cyrillic on the bichig site, where the tool lies flat', () => {
+	it('are the page’s language: bichig on the bichig site, its accessible names Cyrillic', () => {
 		const en = scriptInputLabels('en');
 		expect(en.romanHint).toBe(DEFAULT_LABELS.romanHint);
 		expect(en.helperKey?.('γ')).toBe(DEFAULT_LABELS.helperKey('γ'));
@@ -127,9 +127,11 @@ describe('ScriptInput’s words', () => {
 		expect(en.verbForm).toBe(DEFAULT_LABELS.verbForm);
 		expect(scriptInputLabels('mn-MN').provenance?.harvested).toBe('магадлалтай бичлэг');
 		expect(scriptInputLabels('mn-MN').label).toBe('Монгол бичгээр');
-		expect(JSON.stringify(scriptInputLabels('mn-Mong'))).toBe(
-			JSON.stringify(scriptInputLabels('mn-MN'))
-		);
+		const bi = scriptInputLabels('mn-Mong');
+		expect(bi.label).toMatch(/^[\u1800-\u18AF]/u);
+		expect(bi.romanHint).toMatch(/[\u1800-\u18AF]/u);
+		expect(bi.modeGroup).toBe(scriptInputLabels('mn-MN').modeGroup);
+		expect(bi.previewAlt?.('aγula')).toBe(scriptInputLabels('mn-MN').previewAlt?.('aγula'));
 		expect(scriptInputLabels('mn-Mong').helperKey?.('-')).toBe(
 			scriptInputLabels('mn-MN').helperKey?.('-')
 		);

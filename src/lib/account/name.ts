@@ -5,7 +5,7 @@ import type { ScriptInputLabels } from '#lib/bichig/labels.ts';
 import { fullName, NAME_PARTS, type Name, type Script } from '#lib/contributors.ts';
 import { m } from '#lib/paraglide/messages.js';
 import type { NameError, NameField, NameValues } from '#lib/server/auth/names.ts';
-import { getLocale, type Locale } from '#lib/shell/locale.ts';
+import { getLocale, SPOKEN, type Locale } from '#lib/shell/locale.ts';
 import { scriptInputLabels } from '#lib/ui/script-labels.ts';
 import type { Message } from '#lib/ui/words.ts';
 
@@ -61,10 +61,23 @@ export function fullIn(values: NameValues, script: Script): string {
 	return fullName(name);
 }
 
-/** The bichig field's own words, in the page's language; on the bichig site it lies flat, so Cyrillic. */
+/** The bichig field's own words in the page's language, its legend `label`. */
 export function nameInputLabels(
-	label: string,
+	label: Message,
 	locale: Locale = getLocale()
 ): Partial<ScriptInputLabels> {
-	return { ...scriptInputLabels(locale), label };
+	const labels = scriptInputLabels(locale);
+	const twin = labels.twin && { ...labels.twin, label: label({}, { locale: SPOKEN }) };
+	return { ...labels, label: label({}, { locale }), ...(twin ? { twin } : {}) };
+}
+
+/**
+ * Where Cyrillic or Latin is given for some parts and not for one the bichig
+ * has: that part, so the message stands beside the empty field.
+ */
+export function missingPart(values: NameValues, field: NameField): Message | undefined {
+	const [script, part] = field.split('.') as [Script, (typeof NAME_PARTS)[number]];
+	if (script === 'bichig' || values[field].trim() !== '') return undefined;
+	const used = NAME_PARTS.some((p) => values[`${script}.${p}`].trim() !== '');
+	return used && values[`bichig.${part}`].trim() !== '' ? m.account_errorAlsoHere : undefined;
 }

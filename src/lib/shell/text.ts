@@ -263,7 +263,7 @@ const ROMAN = {
 	admin_rollbackWhoInvalid: 'orulčaγči-yin toγ-a bičin-e üü.', // Оролцогчийн дугаар бичнэ үү.
 	admin_rollbackFrom: 'eqileqü', // Эхлэх
 	admin_rollbackTo: 'daγusqu', // Дуусах
-	admin_rollbackUtc: 'čaγ ni UTC. eqileqü čaγ orun-a, daγusqu čaγ oruqu üγei.', // Цаг нь UTC. Эхлэх цаг орно, дуусах цаг орохгүй.
+	admin_rollbackTimeHint: 'ulaγanbaγatur-un čaγ-iyar. eqileqü čaγ orun-a, daγusqu čaγ oruqu üγei.', // Улаанбаатарын цагаар. Эхлэх цаг орно, дуусах цаг орохгүй.
 	admin_rollbackTimeInvalid: 'ongnaγ-a, čaγ bičin-e üü.', // Огноо, цаг бичнэ үү.
 	admin_rollbackDry: 'yaγu bolqu-yi qaraqu', // Юу болохыг харах
 	admin_rollbackLocked:
@@ -332,7 +332,7 @@ const ROMAN = {
 	admin_editHint: 'üγe, tölüb-i qamtu ǰasan-a.', // Үг, төлвийг хамт засна.
 	admin_fieldRoman: 'γaliγ', // Галиг
 	admin_fieldRomanHint:
-		'γaliγ-ača mongγul bičiγ γarun-a. qubilburi songγuγči-yi cifr-iyer, MVS temdeγ-i ǰiruγasu-bar bičin-e.', // Галигаас монгол бичиг гарна. Хувилбар сонгогчийг цифрээр, MVS тэмдгийг зураасаар бичнэ.
+		'mongγul bičiγ γaliγ-ača γarun-a. üsüg-ün öger-e qelberi-yi cifr-iyer, tasurqai a, e-yin emüneqi ǰai-yi ǰiruγasu-bar bičin-e.', // Монгол бичиг галигаас гарна. Үсгийн өөр хэлбэрийг цифрээр, тасархай а, э-гийн өмнөх зайг зураасаар бичнэ.
 	admin_fieldCyrillic: 'khirill', // Кирилл
 	admin_fieldCyrillicHint: 'mör büri-tü niγen bičilγe. eqin-ü ni toluγai üγe.', // Мөр бүрт нэг бичлэг. Эхнийх нь толгой үг.
 	admin_fieldKind: 'törül', // Төрөл
@@ -622,6 +622,42 @@ const ROMAN = {
 	spelling_whichHint: 'ene bičilge-tei {count} üge bain-a.', // Энэ бичлэгтэй {count} үг байна.
 	spelling_noneTitle: 'eimü bičilge-tei üge alaγ-a', // Ийм бичлэгтэй үг алга
 	spelling_noneHint: 'qaiγad üǰegerei, esebel sin-e üge sanal bolγaγarai.', // Хайгаад үзээрэй, эсвэл шинэ үг санал болгоорой.
+	// The bichig field (scriptInput_…): what it shows; what it only says aloud is Cyrillic
+	scriptInput_label: 'mongγul bičig-iyer', // Монгол бичгээр
+	scriptInput_modeRoman: 'γaliγ-iyar', // Галигаар
+	scriptInput_modeKeyboard: 'bičig-ün γar-iyar', // Бичгийн гараар
+	scriptInput_romanInput: 'γaliγ', // Галиг
+	scriptInput_romanHint: 'songγudaγ γaliγ-iyar bičin-e, ǰišiy-e ni aγula.', // Сонгодог галигаар бичнэ, жишээ нь aγula.
+	scriptInput_romanNone:
+		'ene bičilge-yi γaliγ-iyar bičiqü arγ-a ügei bain-a. ǰasaqu tobči-yi darun-a uu, esebel daqin bičin-e üü.', // Энэ бичлэгийг галигаар бичих аргагүй байна. Засах товчийг дарна уу, эсвэл дахин бичнэ үү.
+	scriptInput_romanError: '{char} γedeg üsüg γaliγ-tu ügei. bairilal ni {position}.', // {char} гэдэг үсэг галигт байхгүй. Байрлал нь {position}.
+	scriptInput_keyboardInput: 'mongγul bičig', // Монгол бичиг
+	scriptInput_keyboardHint:
+		'tobči büri γar deger-e-ki orun-iyar-iyan bičin-e. ǰiruγasu daγaburi ǰalγan-a.', // Товч бүр гар дээрх байрлалаараа бичнэ. Зураас дагавар залгана.
+	scriptInput_layout: 'γar-un bairilal', // Гарын байрлал
+	scriptInput_layoutSystem: 'öber-ün γar', // Өөрийн гар
+	scriptInput_preview: 'bičigsen ni', // Бичсэн нь
+	scriptInput_romanization: 'γaliγ', // Галиг
+	scriptInput_codePoints: 'temdeg-tü-yin kod', // Тэмдэгтийн код
+	scriptInput_checks: 'silγalta', // Шалгалт
+	scriptInput_clean: 'aldaγ-a oldaγsan ügei.', // Алдаа олдсонгүй.
+	scriptInput_problem: 'bičilge-dü aldaγ-a bain-a.', // Бичлэгт алдаа байна.
+	scriptInput_fix: 'ǰasaqu', // Засах
+	scriptInput_fixAll: 'bügüde-yi ǰasaqu', // Бүгдийг засах
+	scriptInput_draft: 'kirill-eče qörbegülkü', // Кириллээс хөрвүүлэх
+	scriptInput_draftInput: 'kirill üge', // Кирилл үг
+	scriptInput_draftButton: 'qörbegülkü', // Хөрвүүлэх
+	scriptInput_drafting: 'qörbegülǰü bain-a', // Хөрвүүлж байна…
+	scriptInput_draftNone: 'ene üge-yi qörbegülǰü čidaγsan ügei. γaliγ-iyar bičin-e üü.', // Энэ үгийг хөрвүүлж чадсангүй. Галигаар бичнэ үү.
+	scriptInput_draftFailed: 'qörbegülǰü čidaγsan ügei. daqin oruldun-a uu.', // Хөрвүүлж чадсангүй. Дахин оролдоно уу.
+	scriptInput_draftNotice:
+		'masin-iyar qörbegülügsen tula aldaγ-a-tai baiǰu bolun-a. silγaγad, ǰöb bol batalan-a uu.', // Машинаар хөрвүүлсэн тул алдаатай байж болно. Шалгаад, зөв бол баталгаажуулна уу.
+	scriptInput_draftConfirm: 'ǰöb bain-a', // Зөв байна
+	scriptInput_draftOthers: 'öger-e qubilburi', // Өөр хувилбар
+	scriptInput_details: 'delgerenggüi', // Дэлгэрэнгүй
+	scriptInput_marksHint:
+		'ǰiruγasu daγaburi ǰalγan-a. üsüg-ün aru-ača bičigsen nige-eče dörbe kürtel-e cifr tere üsüg-ün öger-e kelberi-yi songγun-a.', // Зураас дагаврыг залгана. Үсгийн араас бичсэн 1–4 цифр тэр үсгийн өөр хэлбэрийг сонгоно.
+
 	// Signing in and the account (account_…)
 	account_signInLead: 'imeil-iyer tani nebterekü qolbuγasu ilegen-e. niγuča üge kereg ügei.', // И-мэйлээр тань нэвтрэх холбоос илгээнэ. Нууц үг хэрэггүй.
 	account_email: 'imeil qayaγ', // И-мэйл хаяг
@@ -676,6 +712,7 @@ const ROMAN = {
 	account_errorLatin: 'latin-iyar, tomu üsüg-iyer ekileǰü bičin-e üü.', // Латинаар, том үсгээр эхэлж бичнэ үү.
 	account_errorTooLong: 'qamuγ-un yeke-dü-ben 40 temdegte.', // Хамгийн ихдээ 40 тэмдэгт.
 	account_errorFatherOrFamily: 'ečige-yin ner-e esebel uruγ-un obuγ-iyan bičin-e üü.', // Эцгийн нэр эсвэл ургийн овгоо бичнэ үү.
+	account_errorAlsoHere: 'busud kesig-i ene üsüg-iyer bičigsen tula egün-i bas bičin-e üü.', // Бусад хэсгийг энэ үсгээр бичсэн тул үүнийг бас бичнэ үү.
 	account_errorPartsDiffer:
 		'khirill, latin ner-e mongγul bičig-ün ner-e-tei adali kesüg-tei bain-a. ǰisiy-e ni, mongγul bičig-iyer ečige-yin ner-e-ben bičigsen bol khirill-iyer-čü bičin-e.', // Кирилл, латин нэр монгол бичгийн нэртэй ижил хэсэгтэй байна. Жишээ нь, монгол бичгээр эцгийн нэрээ бичсэн бол кириллээр ч бичнэ.
 	account_errorInvalid: 'ner-e-yi ingǰü qadaγalaǰu čidaγsan ügei. kesüg büri-yi silγan-a uu.', // Нэрийг ингэж хадгалж чадсангүй. Хэсэг бүрийг шалгана уу.
@@ -701,8 +738,10 @@ const ROMAN = {
 	account_displayNumberedHint: 'd1uγar tan-u ner-e-yin orun-du qaraγdan-a.', // Дугаар тань нэрийн оронд харагдана.
 	account_displaySwitch:
 		'küsegsen üy-e-dü-ben soliǰu bolun-a. emün-e tataǰu abuγsan qaγulbur-tu qaγučin-iyar-iyan üleden-e.', // Хүссэн үедээ сольж болно. Өмнө татаж авсан хуулбарт хуучнаараа үлдэнэ.
+	account_setupDecline: 'nöküčel-i ǰöbsiyerekü ügei bol büridkel-iyen usadqaǰu bolun-a', // Нөхцөлийг зөвшөөрөхгүй бол бүртгэлээ устгаж болно
 	account_setupSave: 'qadaγalaγad ürgülǰilegülkü', // Хадгалаад үргэлжлүүлэх
 	account_nameTitle: 'ner-e', // Нэр
+	account_nameEdit: 'ner-e ǰasaqu', // Нэр засах
 	account_number: 'orulčaγči-yin toγ-a', // Оролцогчийн дугаар
 	account_role: 'erke', // Эрх
 	account_save: 'qadaγalaqu', // Хадгалах
@@ -750,8 +789,7 @@ const ROMAN = {
 	// The editorial pages (ed_…)
 	ed_fieldBichig: 'mongγul bičiγ', // Монгол бичиг
 	ed_fieldRoman: 'γaliγ', // Галиг
-	ed_romanHint:
-		'JavaScript untaraγaltai tula üγe-ben songγudaγ γaliγ-iyar bičin-e üü. ǰiruγasu daγaburi ǰalγan-a, üsüg-ün aradača bičigsen nige-eče dörben kürtel-e cifr qubilburi qelberi-yi songγun-a.', // JavaScript унтраалттай тул үгээ сонгодог галигаар бичнэ үү, жишээ нь aγula. Зураас дагавар залгана, үсгийн араас бичсэн 1–4 цифр хувилбар хэлбэрийг сонгоно.
+	ed_romanHint: 'üγe-ben songγudaγ γaliγ-iyar bičin-e üü. daγaburi-yi ǰiruγasu-bar ǰalγan-a.', // Үгээ сонгодог галигаар бичнэ үү. Дагаврыг зураасаар залгана.
 	ed_fieldCyrillic: 'khirill bičilγe', // Кирилл бичлэг
 	ed_cyrillicHint: 'eqniiqü ni toluγai üγe. talabur büri-tü niγen üγe.', // Эхнийх нь толгой үг. Талбар бүрт нэг үг.
 	ed_addCyrillic: 'bičilγe nemeqü', // Бичлэг нэмэх
@@ -798,7 +836,7 @@ const ROMAN = {
 		'tolin-du qaraqan baiqu ügei üγe-yi nemen-e. eqileged qaiǰu üǰegerei, öger-e bičilge-ber baiǰu maγad ügei.', // Толинд хараахан байхгүй үгийг нэмнэ. Эхлээд хайж үзээрэй, өөр бичлэгээр байж магадгүй.
 	ed_newDescription: 'mongγul bičig-ün neγeγelte-tei toli gege tolin-du sin-e üγe sanal bolγaqu.', // Монгол бичгийн нээлттэй толь Гэгэ толинд шинэ үг санал болгох.
 	ed_draftNotice:
-		'khirill-eče γarγaγsan noγuraγ bol qörbüleγči-yin taγamaγ, olanki ni aldatai. üsüg büri-yi silγaǰu ǰasaγad batulaγaǰiγularai. mašin1-u bičilge-yi öber-ün dügnelte metü ilegekü-yi ǰirum qoriγlan-a.', // Кириллээс гаргасан ноорог бол хөрвүүлэгчийн таамаг, ихэнхдээ алдаатай. Үсэг бүрийг шалгаж засаад баталгаажуулаарай. Машины бичлэгийг өөрийн дүгнэлт мэт илгээхийг журам хориглоно.
+		'khirill-eče γarγaγsan noγuraγ bol qörbüleγči-yin taγamaγ, olanki ni aldatai. üsüg büri-yi silγaǰu ǰasaγarai.', // Кириллээс гаргасан ноорог бол хөрвүүлэгчийн таамаг, ихэнхдээ алдаатай. Үсэг бүрийг шалгаж засаарай.
 	ed_dupTitle: 'tolin-du ali qedü-yin bain-a', // Толинд аль хэдийн байна
 	ed_dupText:
 		'edeger üγe iǰil bičig esebel khirilltei. tan-u üγe teden-ü niγen bol tegün-dü ǰasaburi sanal bolγaγarai.', // Эдгээр үг ижил бичиг эсвэл кириллтэй. Таны үг тэдний нэг бол түүнд засвар санал болгоорой.
@@ -940,6 +978,23 @@ const ROMAN = {
 	ed_errInvalid: 'qadaγalaǰu čidaγsan ügei. talabur-ud-iyan silγan-a uu.', // Хадгалж чадсангүй. Талбаруудаа шалгана уу.
 	ed_errConfirm: 'čaγtalaǰu batulaγaǰiγulun-a uu.', // Чагталж баталгаажуулна уу.
 	ed_errOther: 'siltaγan-iyan öber-ün üγe-ber bičin-e üü.', // Шалтгаанаа өөрийн үгээр бичнэ үү.
+	ed_nextOpen: 'qinaγči notalaγ-a-yi ni silγaγad rēdakht1ur-tu debsiγülün-e.', // Хянагч нотолгоог нь шалгаад редакторт дэвшүүлнэ.
+	ed_nextProposed: 'qinaγči silγaγsan. odu rēdakht1ur siidün-e.', // Хянагч шалгасан. Одоо редактор шийднэ.
+	ed_nextPending:
+		'rēdakht1ur küliyen abuγsan. öγer-e niγen rēdakht1ur ǰöbsiyerebel üγe öγerečileγden-e.', // Редактор хүлээн авсан. Өөр нэг редактор зөвшөөрвөл үг өөрчлөгдөнө.
+	ed_nextAccepted: 'küliyen abču, tolin-du oruγsan.', // Хүлээн авч, толинд орсон.
+	ed_nextRejected: 'tataγalǰaγsan. siltaγan-i ni doγur-a bičiγsen.', // Татгалзсан. Шалтгааныг доор бичсэн.
+	ed_nextWithdrawn: 'sanal bolγaγsan kümün bučaγaǰu abuγsan.', // Санал болгосон хүн буцааж авсан.
+	ed_seeWord: 'üγe-yi üǰeqü', // Үгийг үзэх
+	ed_tabPending: 'ǰöbsiyerel qüliyeǰü bui', // Зөвшөөрөл хүлээж буй
+	ed_forWord: 'ene üγe-yin sanal', // Энэ үгийн санал
+	ed_byPerson: 'ene kümün-ü sanal', // Энэ хүний санал
+	ed_decideTitle: 'tan-u siidbüri', // Таны шийдвэр
+	ed_rejectReason: 'tataγalǰaqu bol siltaγan', // Татгалзах бол шалтгаан
+	ed_acceptAs: 'küliyen abubal üγe-yin tölüb', // Хүлээн авбал үгийн төлөв
+	ed_willAdd: 'nemeγdeqü üγe', // Нэмэгдэх үг
+	ed_kindStemHint: 'nöküčel, daγaburi ǰalγaγ-a ügei üγe, ǰišiy-e ni usu', // Нөхцөл, дагавар залгаагүй үг, жишээ нь ус
+	ed_kindFormHint: 'nöküčel, daγaburi-tai qelberi, ǰišiy-e ni usun-du', // Нөхцөл, дагавартай хэлбэр, жишээ нь усанд
 	ed_errDraft: 'eqileγed bičilγe-ben silγaǰu batulaγaǰiγulun-a uu.' // Эхлээд бичлэгээ шалгаж баталгаажуулна уу.
 } as const;
 

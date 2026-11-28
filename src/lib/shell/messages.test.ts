@@ -27,14 +27,40 @@ const isSeo = (key: string) => key.startsWith('seo');
 /** Said only in the offered language, over the bichig site, never in bichig. */
 const HORIZONTAL_ONLY = ['offerText', 'offerSwitch', 'offerDismiss'];
 /**
- * ScriptInput's words: it is a tool laid out across in every mode, so the
- * bichig site gives it its Cyrillic, which lies flat, as the tool does. And
- * the words of the sign-in mail and the Atom feed, which mail clients and
- * feed readers cannot set vertically: Cyrillic and English only.
+ * What ScriptInput only says aloud (accessible names, which are Cyrillic on
+ * the bichig site), and what it shows from the linter and the converter under
+ * its Details, whose words are Cyrillic; the rest of its words stand in
+ * bichig. And the words of the sign-in mail and the Atom feed, which mail
+ * clients and feed readers cannot set vertically: Cyrillic and English only.
  */
-const ACROSS_PREFIXES = ['scriptInput_', 'mail_', 'feed_'];
+const SCRIPT_INPUT_ACROSS = [
+	'modeGroup',
+	'helperGroup',
+	'helperKey',
+	'helperMvs',
+	'helperFvs',
+	'marks',
+	'markJoin',
+	'markForm',
+	'previewAlt',
+	'previewEmpty',
+	'error',
+	'warning',
+	'info',
+	'outsideScript',
+	'noRomanization',
+	'fixRemove',
+	'draftUse',
+	'sourceReviewed',
+	'sourceLikely',
+	'sourceGuess',
+	'verbForm'
+].map((key) => `scriptInput_${key}`);
+const ACROSS_PREFIXES = ['mail_', 'feed_'];
 const isAcrossOnly = (key: string) =>
-	HORIZONTAL_ONLY.includes(key) || ACROSS_PREFIXES.some((prefix) => key.startsWith(prefix));
+	HORIZONTAL_ONLY.includes(key) ||
+	SCRIPT_INPUT_ACROSS.includes(key) ||
+	ACROSS_PREFIXES.some((prefix) => key.startsWith(prefix));
 
 /** The words a message is given; every other message is given none. */
 const PARAMS: Record<string, string[]> = {

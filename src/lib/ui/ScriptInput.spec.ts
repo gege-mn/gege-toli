@@ -15,13 +15,15 @@ const html = (props: Props = {}) =>
 describe('ScriptInput', () => {
 	it('renders an empty romanization field with its helper keys', () => {
 		const out = html();
-		expect(out).toContain('<legend>Spelling in bichig</legend>');
-		expect(out).toMatch(/<label for="[^"]+-roman">Romanization<\/label>/);
+		expect(out).toContain('<legend class="legend">Spelling in bichig</legend>');
+		expect(out).toMatch(/<label class="label" for="[^"]+-roman">Romanization<\/label>/);
 		expect(out).toContain('aria-label="Insert γ"');
 		expect(out).toContain('aria-label="Insert 1: variant selector FVS1"');
 		expect(out).toContain('aria-label="Insert a hyphen: suffix connector (MVS)"');
-		expect(out).toContain('Nothing typed yet.');
+		expect(out).toContain('aria-label="Nothing typed yet."');
 		expect(out).not.toContain('type="hidden"');
+		// The connector and the selectors wait behind one key, so the row fits a phone.
+		expect(out).toMatch(/aria-expanded="false" aria-controls="[^"]+-marks"/);
 	});
 
 	it('draws the value vertically with its romanization as the text alternative', () => {
@@ -51,10 +53,27 @@ describe('ScriptInput', () => {
 		const out = html({
 			labels: { label: 'Монгол бичгээр', previewEmpty: 'Хоосон', draft: 'Кириллээс' }
 		});
-		expect(out).toContain('<legend>Монгол бичгээр</legend>');
+		expect(out).toContain('<legend class="legend">Монгол бичгээр</legend>');
 		expect(out).toContain('Хоосон');
 		expect(out).toContain('Кириллээс');
 		expect(out).toContain('Insert γ');
+	});
+
+	it('stands its words in columns when they are bichig, and keeps its accessible names', () => {
+		const out = html({
+			labels: {
+				label: `${toScript('mongγul')} ${toScript('bičig')}`,
+				romanInput: toScript('γaliγ'),
+				twin: { romanInput: 'Галиг' }
+			}
+		});
+		expect(out).toContain('class="script-input up"');
+		expect(out).toMatch(/<legend class="legend vh">[^<]+<\/legend>/);
+		expect(out).toMatch(/<p class="legend mongol" aria-hidden="true">/);
+		expect(out).toMatch(
+			/<label class="label mongol" for="[^"]+"><span lang="mn-Mong" aria-hidden="true">\s*[^<\s]+\s*<\/span>\s*<span class="vh" lang="mn-Cyrl">Галиг<\/span>/
+		);
+		expect(out).toContain('aria-label="Insert γ"');
 	});
 
 	it('renders the keyboard mode with its layouts', () => {
@@ -71,12 +90,14 @@ describe('ScriptInput', () => {
 		const value = toScript('ger');
 		const out = html({ value, name: 'bichig', cyrillic: 'гэр' });
 		expect(out).toContain(`<input type="hidden" name="bichig" value="${value}"`);
-		expect(out).toMatch(/lang="mn-Cyrl"[^>]*value="гэр"/);
+		// The Cyrillic it starts from is on the button; there is no second field for it.
+		expect(out).toMatch(/<span class="from" lang="mn-Cyrl">гэр<\/span>/);
+		expect(html({ value })).toMatch(/<input[^>]+lang="mn-Cyrl"/);
 	});
 
 	it('leaves the draft out on request', () => {
-		expect(html({ draft: false })).not.toContain('Draft from Cyrillic');
-		expect(html()).toContain('Draft from Cyrillic');
+		expect(html({ draft: false })).not.toContain('Write from Cyrillic');
+		expect(html()).toContain('Write from Cyrillic');
 	});
 
 	it('names a stray character it cannot romanize', () => {

@@ -9,14 +9,15 @@
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import Refusal from '#lib/admin/Refusal.svelte';
 	import Section from '#lib/admin/Section.svelte';
-	import Stat from '#lib/ui/Stat.svelte';
+	import Counts from '#lib/admin/Counts.svelte';
+	import None from '#lib/admin/None.svelte';
+	import { ulaanbaatarField } from '#lib/admin/time.ts';
 	import { REASONS } from '#lib/content/reasons.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { EntryLook } from '#lib/server/admin/rollback.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
-	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Select from '#lib/ui/Select.svelte';
@@ -34,7 +35,6 @@
 	const fresh = $derived(data.viewer.passkeyFresh && data.viewer.ready);
 	const plan = $derived(data.plan);
 	const view = $derived(plan?.view);
-	const field = (iso: string) => iso.slice(0, 16);
 	const query = (p: { of: number | string; from: string; to: string }) =>
 		new URLSearchParams({ of: String(p.of), from: p.from, to: p.to }).toString();
 	const runAction = $derived(plan ? `?${query(plan)}&/run` : '?/run');
@@ -55,9 +55,8 @@
 {#snippet entry(e: EntryLook)}
 	<a class="entry" href={localize(`/w/${e.id}`)}>
 		<Bichig text={e.bichig} twin={e.cyrillic.join(', ')} size="md" />
-		<span class="roman" lang="mn-Latn">{e.roman}</span>
-		{#if !vertical}<span class="cyrillic" lang="mn-Cyrl">{e.cyrillic.join(', ')}</span>{/if}
-		<span class="number figure"><Figure of={sayNumbered(e.id)} /></span>
+		<!-- The Cyrillic is already the script's twin for screen readers. -->
+		<span class="cyrillic" lang="mn-Cyrl" aria-hidden="true">{e.cyrillic.join(', ')}</span>
 	</a>
 {/snippet}
 
@@ -86,18 +85,20 @@
 				</span>
 			</p>
 			<Button label={m.admin_rollbackEvent} href={localize(`/log/${done.event}`)} icon="changes" />
-			<div class="stats">
-				<Stat value={done.entries.length} label={m.admin_rollbackEntriesChanged} />
-				<Stat value={done.suggestions.length} label={m.admin_rollbackSuggestionsRejected} />
-				{#if done.comments > 0}
-					<Stat value={done.comments} label={m.admin_rollbackCommentsHidden} />
-				{/if}
-				{#if done.requests > 0}
-					<Stat value={done.requests} label={m.admin_rollbackRequestsCancelled} />
-				{/if}
-				<Stat value={done.undone.length} label={m.admin_rollbackEventsUndone} />
-				<Stat value={done.skipped.length} label={m.admin_rollbackEventsSkipped} />
-			</div>
+			<Counts
+				items={[
+					{ value: done.entries.length, label: m.admin_rollbackEntriesChanged },
+					{ value: done.suggestions.length, label: m.admin_rollbackSuggestionsRejected },
+					...(done.comments > 0
+						? [{ value: done.comments, label: m.admin_rollbackCommentsHidden }]
+						: []),
+					...(done.requests > 0
+						? [{ value: done.requests, label: m.admin_rollbackRequestsCancelled }]
+						: []),
+					{ value: done.undone.length, label: m.admin_rollbackEventsUndone },
+					{ value: done.skipped.length, label: m.admin_rollbackEventsSkipped }
+				]}
+			/>
 			{#if done.entries.length > 0}
 				<ul class="links">
 					{#each done.entries as e (e.id)}
@@ -143,7 +144,7 @@
 				name="from"
 				type="datetime-local"
 				required
-				value={field(data.ask.from)}
+				value={ulaanbaatarField(data.ask.from)}
 				error={data.invalid.includes('from') ? m.admin_rollbackTimeInvalid : undefined}
 			/>
 			<TextField
@@ -151,10 +152,10 @@
 				name="to"
 				type="datetime-local"
 				required
-				value={field(data.ask.to)}
+				value={ulaanbaatarField(data.ask.to)}
 				error={data.invalid.includes('to') ? m.admin_rollbackTimeInvalid : undefined}
 			/>
-			<p class="utc"><Text of={m.admin_rollbackUtc} /></p>
+			<p class="zone"><Icon name="info" size={16} /><Text of={m.admin_rollbackTimeHint} /></p>
 			<Button label={m.admin_rollbackDry} type="submit" variant="primary" icon="search" />
 		</form>
 
@@ -171,18 +172,20 @@
 						<Figure of={span(plan.from, plan.to)} />
 					</span>
 				</p>
-				<div class="stats">
-					<Stat value={view.restore.length} label={m.admin_rollbackRestore} />
-					<Stat
-						value={view.skipped.length}
-						label={m.admin_rollbackSkipped}
-						tone={view.skipped.length > 0 ? 'warn' : 'plain'}
-					/>
-					<Stat value={view.unchanged.length} label={m.admin_rollbackUnchanged} />
-					<Stat value={view.suggestions.length} label={m.admin_rollbackSuggestions} />
-					<Stat value={view.comments} label={m.admin_rollbackComments} />
-					<Stat value={view.requests} label={m.admin_rollbackRequests} />
-				</div>
+				<Counts
+					items={[
+						{ value: view.restore.length, label: m.admin_rollbackRestore },
+						{
+							value: view.skipped.length,
+							label: m.admin_rollbackSkipped,
+							tone: view.skipped.length > 0 ? 'warn' : 'plain'
+						},
+						{ value: view.unchanged.length, label: m.admin_rollbackUnchanged },
+						{ value: view.suggestions.length, label: m.admin_rollbackSuggestions },
+						{ value: view.comments, label: m.admin_rollbackComments },
+						{ value: view.requests, label: m.admin_rollbackRequests }
+					]}
+				/>
 				{#if view.problems.length > 0}
 					<Refusal code="invalid" problems={view.problems} />
 				{/if}
@@ -195,7 +198,7 @@
 				count={view.restore.length}
 			>
 				{#if view.restore.length === 0}
-					<EmptyState title={m.admin_rollbackNoRestore} />
+					<None text={m.admin_rollbackNoRestore} />
 				{:else}
 					<ul class="list">
 						{#each view.restore as r (r.now.id)}
@@ -210,7 +213,9 @@
 										<Text of={m.admin_rollbackCreated} class="dim" />
 									{:else}
 										<Bichig text={r.after.bichig} twin={r.after.cyrillic.join(', ')} size="md" />
-										<span class="roman" lang="mn-Latn">{r.after.roman}</span>
+										<span class="cyrillic" lang="mn-Cyrl" aria-hidden="true">
+											{r.after.cyrillic.join(', ')}
+										</span>
 									{/if}
 									<StatusBadge status={r.after.status} />
 								</span>
@@ -302,7 +307,7 @@
 			{/if}
 
 			{#if nothing}
-				<EmptyState title={m.admin_rollbackNothing} icon="done" />
+				<None text={m.admin_rollbackNothing} />
 			{:else if view.problems.length === 0}
 				<Confirm
 					id="run"
@@ -342,12 +347,12 @@
 <style>
 	.page {
 		display: flex;
-		gap: clamp(1.25rem, 3vw, 2rem);
+		gap: clamp(1.5rem, 3vw, 2.25rem);
+		min-width: 0;
 	}
 
 	.intro {
 		display: flex;
-		flex-direction: column;
 		gap: 0.5rem;
 	}
 
@@ -356,21 +361,26 @@
 		font-weight: 400;
 	}
 
-	.lead,
-	.utc {
+	.lead {
 		margin: 0;
 		color: var(--color-dim);
+		line-height: 1.5;
 	}
 
-	.utc {
+	.zone {
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+		margin: 0;
+		color: var(--color-dim);
 		font-size: 0.875rem;
 	}
 
 	.ask {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: flex-end;
-		gap: 1rem;
+		align-items: flex-start;
+		gap: 0.75rem 1rem;
 	}
 
 	.line {
@@ -381,7 +391,6 @@
 		margin: 0;
 	}
 
-	.stats,
 	.links {
 		display: flex;
 		flex-wrap: wrap;
@@ -393,7 +402,6 @@
 
 	.list {
 		display: flex;
-		flex-direction: column;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -404,12 +412,6 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.5rem 1rem;
-		padding: 0.75rem 0;
-		border-top: 1px solid var(--color-hairline);
-	}
-
-	.row:first-child {
-		border-top: 0;
 	}
 
 	.entry,
@@ -424,23 +426,30 @@
 		text-decoration: none;
 	}
 
-	.entry:hover .roman {
+	.entry:hover .cyrillic {
 		color: var(--color-acc);
 	}
 
-	.roman,
-	.cyrillic,
-	.number,
+	.cyrillic {
+		font-size: 1rem;
+	}
+
 	.undone,
 	.events a,
 	.dim,
 	.pair :global(.dim) {
 		color: var(--color-dim);
-		font-size: 0.9375rem;
+		font-size: 0.875rem;
 	}
 
+	/* Across: down the page, the question in a row of its own. */
 	.h {
 		flex-direction: column;
+	}
+
+	.h .intro {
+		flex-direction: column;
+		max-width: 44rem;
 	}
 
 	.h h1 {
@@ -449,26 +458,65 @@
 		line-height: var(--text-2xl--line-height);
 	}
 
-	/* In columns: the question, then the plan, each part as tall as the canvas. */
+	.h .ask {
+		padding: 1.25rem 1.375rem;
+		border-radius: 1.25rem;
+		background: var(--color-wash);
+	}
+
+	.h .ask > :global(.button) {
+		margin-top: 1.8125rem;
+	}
+
+	.h .zone {
+		flex-basis: 100%;
+		order: 1;
+	}
+
+	.h .list {
+		flex-direction: column;
+	}
+
+	.h .row {
+		padding: 0.75rem 0;
+		border-top: 1px solid var(--color-hairline);
+	}
+
+	.h .row:first-child {
+		padding-top: 0.25rem;
+		border-top: 0;
+	}
+
+	@media (width < 40rem) {
+		.h .ask > :global(.button) {
+			margin-top: 0;
+		}
+	}
+
+	/* In columns: the question, then the plan, each part along the canvas. */
 	.v {
 		flex-direction: row;
-		align-items: stretch;
+		align-items: flex-start;
 		height: 100%;
 	}
 
 	.v .intro,
 	.v .ask,
-	.v .stats,
 	.v .links,
 	.v .list {
+		flex: none;
 		flex-direction: row;
 		flex-wrap: nowrap;
 		align-items: flex-start;
-		max-height: 100%;
+		max-height: var(--room);
 	}
 
 	.v h1 {
 		font-size: clamp(1.875rem, min(4vw, 6vh), 2.75rem);
+	}
+
+	.v .lead {
+		font-size: 1.125rem;
 	}
 
 	.v :global(.mongol) {
@@ -476,6 +524,7 @@
 		max-height: calc(var(--room) - 2rem);
 	}
 
+	.v .zone,
 	.v .line,
 	.v .row,
 	.v .entry,
@@ -494,18 +543,24 @@
 		max-height: calc(var(--room) - 4rem);
 	}
 
-	.v .roman {
+	/* A field's label and help only cap themselves at the field's height. */
+	.v .ask :global(.mongol) {
+		max-height: calc(var(--room) - 3rem);
+	}
+
+	.v .cyrillic {
 		writing-mode: vertical-lr;
+		font-size: 0.875rem;
+		color: var(--color-dim);
 	}
 
 	.v .row {
-		padding: 0 0.875rem;
-		border-top: 0;
+		padding-left: 0.875rem;
 		border-left: 1px solid var(--color-hairline);
 	}
 
 	.v .row:first-child {
-		border-left: 0;
 		padding-left: 0;
+		border-left: 0;
 	}
 </style>

@@ -1,4 +1,6 @@
+import { getEntry } from '#lib/server/entries.ts';
 import { isListTab, peopleOf, suggestionsIn, type ListTab } from '#lib/server/editorial/pages.ts';
+import { people } from '#lib/server/people.ts';
 import { numberQuery } from '#lib/server/params.ts';
 import { publicPage } from '#lib/server/cache.ts';
 import { bindings } from '#lib/server/platform.ts';
@@ -20,14 +22,25 @@ export const load: PageServerLoad = async (event) => {
 		{ ...(wordId !== null ? { wordId } : {}), ...(actor !== null ? { actor } : {}) },
 		{ before, limit: PAGE_SIZE }
 	);
+	// A filter is named by its word or its person, not by the number in the address.
+	const [entry, found] = await Promise.all([
+		wordId !== null ? getEntry(db, wordId) : null,
+		peopleOf(db, list.items)
+	]);
+	const all =
+		actor !== null && !(actor in found) ? { ...found, ...(await people(db, [actor])) } : found;
 	publicPage(event);
 	return {
+		filterWord: entry && {
+			bichig: entry.word.bichig,
+			cyrillic: entry.word.cyrillic[0] ?? ''
+		},
 		tab,
 		wordId,
 		actor,
 		before,
 		items: list.items,
 		next: list.next,
-		people: await peopleOf(db, list.items)
+		people: all
 	};
 };

@@ -26,6 +26,25 @@ export const STATE_LABEL: Record<string, Message> = {
 	withdrawn: m.ed_stateWithdrawn
 };
 
+export const STATE_TONE = {
+	open: 'neutral',
+	proposed: 'info',
+	pending: 'warn',
+	accepted: 'ok',
+	rejected: 'danger',
+	withdrawn: 'neutral'
+} as const satisfies Record<string, 'neutral' | 'info' | 'warn' | 'ok' | 'danger'>;
+
+/** What the state means and what happens next, in a sentence. */
+export const STATE_NEXT: Record<string, Message> = {
+	open: m.ed_nextOpen,
+	proposed: m.ed_nextProposed,
+	pending: m.ed_nextPending,
+	accepted: m.ed_nextAccepted,
+	rejected: m.ed_nextRejected,
+	withdrawn: m.ed_nextWithdrawn
+};
+
 export const KIND_LABEL: Record<string, Message> = {
 	new: m.ed_kindNew,
 	edit: m.ed_kindEdit,

@@ -141,9 +141,11 @@
 		font-weight: 400;
 	}
 
+	/* The field's own height is not fixed, so a percentage caps nothing: the
+	   canvas's room does, less the most a field starts below the bar. */
 	.upright :global(.mongol) {
 		--leading: 1.5;
-		max-height: 100%;
+		max-height: calc(var(--room, 100vh) - 3.5rem);
 	}
 
 	.upright .hint,

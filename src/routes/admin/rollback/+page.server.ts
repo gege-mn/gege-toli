@@ -1,7 +1,8 @@
 import { redirect, type RequestEvent } from '@sveltejs/kit';
 import { isReasonCode } from '#lib/content/reasons.ts';
 import { sessionToken } from '#lib/server/auth/cookies.ts';
-import { attempt, failure, fields, utcTime } from '#lib/server/admin/forms.ts';
+import { ulaanbaatarTime } from '#lib/admin/time.ts';
+import { attempt, failure, fields } from '#lib/server/admin/forms.ts';
 import { positive } from '#lib/server/params.ts';
 import { allowed } from '#lib/server/guard.ts';
 import { getPerson, namesOf, type Name } from '#lib/server/admin/people.ts';
@@ -28,7 +29,7 @@ const minute = (ms: number) => new Date(Math.ceil(ms / 60000) * 60000).toISOStri
 
 interface Shown {
 	done: RollbackDone | null;
-	/** The form, filled with what was asked, or the last day by default. */
+	/** The form, filled with what was asked (as UTC), or the last day by default. */
 	ask: { of: string; from: string; to: string };
 	names: Record<number, Name>;
 	subject: { id: number; role: Role; name: Name } | null;
@@ -46,8 +47,8 @@ export const load: PageServerLoad = async (event): Promise<Shown> => {
 	const q = event.url.searchParams;
 	const now = Date.now();
 	const of = positive(q.get('of')?.trim());
-	const from = utcTime(q.get('from'));
-	const to = utcTime(q.get('to'));
+	const from = ulaanbaatarTime(q.get('from'));
+	const to = ulaanbaatarTime(q.get('to'));
 	const shown: Shown = {
 		done: null,
 		ask: {
@@ -120,8 +121,8 @@ export const actions: Actions = {
 		const db = bindings(event).DB;
 		const f = fields(await event.request.formData());
 		const of = positive(f.of);
-		const from = utcTime(f.from);
-		const to = utcTime(f.to);
+		const from = ulaanbaatarTime(f.from);
+		const to = ulaanbaatarTime(f.to);
 		if (of === null || from === null || to === null) return failure('run', 'tampered', [], f);
 		if ((f.reason ?? '').trim() === '') {
 			return failure('run', 'invalid', ['reason is required'], f);

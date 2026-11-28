@@ -1,7 +1,8 @@
 <script lang="ts">
-	// The form of a suggestion: an entry's words (bichig, Cyrillic spellings with the headword
-	// first, kind, part of speech, misspellings, unstable н), where the spelling was seen, and a
-	// comment, with what it changes drawn as it is typed. It posts without JavaScript too: the
+	// The form of a suggestion, in the order a person thinks of a word: its Cyrillic spellings
+	// (the headword first), its bichig (drafted from the first Cyrillic for a new word), kind,
+	// part of speech and unstable н, misspellings, where the spelling was seen, and a comment,
+	// with what it changes drawn as it is typed. It posts without JavaScript too: the
 	// spellings are then typed as romanization, and the lists have spare rows to fill.
 	import type { Snippet } from 'svelte';
 	import { onMount, untrack } from 'svelte';
@@ -13,6 +14,7 @@
 	import Field from '#lib/ui/Field.svelte';
 	import { kindLabel, posLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
+	import RadioGroup from '#lib/ui/RadioGroup.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import TextArea from '#lib/ui/TextArea.svelte';
 	import { spoken, type Label } from '#lib/ui/words.ts';
@@ -100,7 +102,8 @@
 		[cyrillic[i], cyrillic[j]] = [cyrillic[j], cyrillic[i]];
 	}
 
-	const kinds = KINDS.map((k) => ({ value: k, label: kindLabel(k) }));
+	const KIND_HINT = { stem: m.ed_kindStemHint, form: m.ed_kindFormHint } as const;
+	const kinds = KINDS.map((k) => ({ value: k, label: kindLabel(k), hint: KIND_HINT[k] }));
 	const poses = [
 		{ value: '' as const, label: m.ed_posNone },
 		...POS.map((p) => ({ value: p, label: posLabel(p) }))
@@ -126,6 +129,86 @@
 >
 	{#if errors.form}<Notice tone="error" text={err(errors.form)} />{/if}
 
+	<div class="group">
+		<Field
+			id="cyrillic"
+			label={m.ed_fieldCyrillic}
+			hint={m.ed_cyrillicHint}
+			error={err(errors.cyrillic)}
+			group
+		>
+			{#snippet children({ describedby, invalid })}
+				<div class="list-field">
+					<ol class="rows">
+						{#each cyrillic as row, i (row.key)}
+							<li class="row">
+								<input
+									class="text"
+									name="cyrillic"
+									lang="mn-Cyrl"
+									autocomplete="off"
+									aria-label={spoken(m.ed_fieldCyrillic)}
+									aria-describedby={describedby}
+									aria-invalid={invalid || undefined}
+									bind:value={row.text}
+								/>
+								{#if js && cyrillic.length > 1}
+									<Button
+										label={m.ed_moveUp}
+										icon="chevron-up"
+										iconOnly
+										size="sm"
+										variant="quiet"
+										disabled={i === 0}
+										onclick={() => move(i, -1)}
+									/>
+									<Button
+										label={m.ed_moveDown}
+										icon="chevron-down"
+										iconOnly
+										size="sm"
+										variant="quiet"
+										disabled={i === cyrillic.length - 1}
+										onclick={() => move(i, 1)}
+									/>
+									<Button
+										label={m.ed_remove}
+										icon="close"
+										iconOnly
+										size="sm"
+										variant="quiet"
+										onclick={() => cyrillic.splice(i, 1)}
+									/>
+								{/if}
+							</li>
+						{/each}
+						{#if !js}
+							{#each [0, 1] as spare (spare)}
+								<li class="row">
+									<input
+										class="text"
+										name="cyrillic"
+										lang="mn-Cyrl"
+										autocomplete="off"
+										aria-label={spoken(m.ed_fieldCyrillic)}
+									/>
+								</li>
+							{/each}
+						{/if}
+					</ol>
+					{#if js}
+						<Button
+							label={m.ed_addCyrillic}
+							icon="plus"
+							size="sm"
+							onclick={() => cyrillic.push({ key: key(), text: '' })}
+						/>
+					{/if}
+				</div>
+			{/snippet}
+		</Field>
+	</div>
+
 	<div class="group spelling">
 		<SpellingInput
 			bind:value={bichig}
@@ -142,92 +225,14 @@
 		{#if draft}<Notice tone="warning" text={m.ed_draftNotice} class="draft" />{/if}
 	</div>
 
-	<div class="group">
-		<Field
-			id="cyrillic"
-			label={m.ed_fieldCyrillic}
-			hint={m.ed_cyrillicHint}
-			error={err(errors.cyrillic)}
-			group
-		>
-			{#snippet children({ describedby, invalid })}
-				<ol class="rows">
-					{#each cyrillic as row, i (row.key)}
-						<li class="row">
-							<input
-								class="text"
-								name="cyrillic"
-								lang="mn-Cyrl"
-								autocomplete="off"
-								aria-label={spoken(m.ed_fieldCyrillic)}
-								aria-describedby={describedby}
-								aria-invalid={invalid || undefined}
-								bind:value={row.text}
-							/>
-							{#if js}
-								<Button
-									label={m.ed_moveUp}
-									icon="chevron-up"
-									iconOnly
-									size="sm"
-									variant="quiet"
-									disabled={i === 0}
-									onclick={() => move(i, -1)}
-								/>
-								<Button
-									label={m.ed_moveDown}
-									icon="chevron-down"
-									iconOnly
-									size="sm"
-									variant="quiet"
-									disabled={i === cyrillic.length - 1}
-									onclick={() => move(i, 1)}
-								/>
-								<Button
-									label={m.ed_remove}
-									icon="close"
-									iconOnly
-									size="sm"
-									variant="quiet"
-									disabled={cyrillic.length === 1}
-									onclick={() => cyrillic.splice(i, 1)}
-								/>
-							{/if}
-						</li>
-					{/each}
-					{#if !js}
-						{#each [0, 1] as spare (spare)}
-							<li class="row">
-								<input
-									class="text"
-									name="cyrillic"
-									lang="mn-Cyrl"
-									autocomplete="off"
-									aria-label={spoken(m.ed_fieldCyrillic)}
-								/>
-							</li>
-						{/each}
-					{/if}
-				</ol>
-				{#if js}
-					<Button
-						label={m.ed_addCyrillic}
-						icon="plus"
-						size="sm"
-						onclick={() => cyrillic.push({ key: key(), text: '' })}
-					/>
-				{/if}
-			{/snippet}
-		</Field>
-	</div>
-
 	<div class="group choices">
-		<Select
+		<RadioGroup
 			label={m.ed_fieldKind}
 			name="kind"
 			options={kinds}
 			bind:value={kind}
 			error={err(errors.kind)}
+			class="kinds"
 		/>
 		<Select
 			label={m.ed_fieldPos}
@@ -325,7 +330,7 @@
 	</div>
 
 	<div class="group preview" aria-live="polite">
-		<DiffView {diff} title={m.ed_preview} />
+		<DiffView {diff} title={base === null ? m.ed_willAdd : m.ed_preview} fresh={base === null} />
 	</div>
 
 	<div class="group submit">
@@ -349,15 +354,24 @@
 	.rows {
 		display: flex;
 		gap: 0.5rem;
+		width: 100%;
 		margin: 0 0 0.5rem;
 		padding: 0;
 		list-style: none;
+	}
+
+	.list-field {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.25rem;
 	}
 
 	.row {
 		display: flex;
 		align-items: center;
 		gap: 0.25rem;
+		width: 100%;
 	}
 
 	.misspelling {
@@ -365,7 +379,9 @@
 	}
 
 	.text {
-		width: min(16rem, 100%);
+		flex: 1 1 auto;
+		width: min(22rem, 100%);
+		max-width: 22rem;
 		min-height: 2.875rem;
 		padding: 0.625rem 0.875rem;
 		border: 1px solid var(--color-hairline);

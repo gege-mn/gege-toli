@@ -26,8 +26,10 @@
 </script>
 
 <div class={['item', vertical && 'v']}>
-	<Badge label={REQUEST[request.action]} tone="warn" icon="review" />
-	{#if subject}<PersonName id={request.subject} name={names[request.subject]} />{/if}
+	<span class="what">
+		<Badge label={REQUEST[request.action]} tone="warn" icon="review" />
+		{#if subject}<PersonName id={request.subject} name={names[request.subject]} />{/if}
+	</span>
 	<span class="meta">
 		<Text of={m.admin_askedBy} />
 		<PersonName id={request.firstBy} name={names[request.firstBy]} />
@@ -39,9 +41,24 @@
 <style>
 	.item {
 		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.375rem;
+		min-width: 0;
+	}
+
+	.what {
+		display: inline-flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.5rem 0.875rem;
+		gap: 0.375rem 0.625rem;
+		font-size: 1.0625rem;
+	}
+
+	.item > :global(q) {
+		color: var(--color-ink);
+		font-size: 0.9375rem;
+		line-height: 1.5;
 	}
 
 	.meta {
@@ -57,7 +74,13 @@
 		color: var(--color-dim);
 	}
 
-	.v,
+	.v {
+		flex-direction: row;
+		gap: 0.625rem;
+		max-height: 100%;
+	}
+
+	.v .what,
 	.v .meta {
 		flex-direction: column;
 		flex-wrap: nowrap;
