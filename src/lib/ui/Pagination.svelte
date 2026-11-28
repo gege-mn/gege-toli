@@ -148,7 +148,7 @@
 		flex-direction: column;
 		flex-wrap: wrap;
 		align-content: flex-start;
-		max-height: calc(100dvh - 6rem);
+		max-height: calc(var(--room) - 2rem);
 	}
 
 	.upright .step {

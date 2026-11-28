@@ -373,6 +373,6 @@
 
 	.v :global(.mongol) {
 		--leading: 1.4;
-		max-height: calc(100dvh - 6rem);
+		max-height: calc(var(--room) - 2rem);
 	}
 </style>

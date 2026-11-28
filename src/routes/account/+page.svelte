@@ -441,7 +441,7 @@
 
 	.v :global(.mongol) {
 		--leading: 1.5;
-		max-height: calc(100dvh - 6rem);
+		max-height: calc(var(--room) - 2rem);
 	}
 
 	.v .who {

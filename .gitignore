@@ -38,3 +38,7 @@ worker-configuration.d.ts
 
 # Paraglide's output, compiled from messages/ by the Vite plugin and `pnpm run messages`
 /src/lib/paraglide/
+
+# Playwright
+/test-results
+/playwright-report

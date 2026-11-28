@@ -659,7 +659,7 @@
 
 	.v :global(.mongol) {
 		--leading: 1.5;
-		max-height: calc(100dvh - 5rem);
+		max-height: calc(var(--room) - 1rem);
 	}
 
 	.v .said,
@@ -667,7 +667,7 @@
 	.v .meaning,
 	.v time {
 		writing-mode: vertical-lr;
-		max-height: calc(100dvh - 5rem);
+		max-height: calc(var(--room) - 1rem);
 	}
 
 	.v .said {

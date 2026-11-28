@@ -238,7 +238,7 @@
 
 	.v :global(.mongol) {
 		--leading: 1.5;
-		max-height: calc(100dvh - 4rem);
+		max-height: var(--room);
 	}
 
 	.v h1 :global(.mongol) {
@@ -263,7 +263,7 @@
 	}
 
 	.v .terms :global(.mongol) {
-		max-height: calc(100dvh - 7rem);
+		max-height: calc(var(--room) - 3rem);
 	}
 
 	.v .more {

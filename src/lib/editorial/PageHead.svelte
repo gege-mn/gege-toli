@@ -68,7 +68,7 @@
 
 	.v h1 :global(.mongol) {
 		--leading: 1.25;
-		max-height: calc(100dvh - 4rem);
+		max-height: var(--room);
 	}
 
 	.v .lead {
@@ -77,6 +77,6 @@
 
 	.v .lead :global(.mongol) {
 		--leading: 1.6;
-		max-height: calc(100dvh - 4rem);
+		max-height: var(--room);
 	}
 </style>

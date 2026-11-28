@@ -279,13 +279,13 @@
 	.v h2 :global(.mongol),
 	.v .prompt :global(.mongol) {
 		--leading: 1.3;
-		max-height: calc(100dvh - 4rem);
+		max-height: var(--room);
 	}
 
+	/* At the top of the page, level with the heading, as titem's fields are. */
 	.v .field {
 		display: flex;
 		flex-direction: column;
-		align-self: center;
 		gap: 1rem;
 	}
 

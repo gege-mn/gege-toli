@@ -1,6 +1,7 @@
 # Checks by eye
 
-The tests run no browser, so what only a browser can show is checked by eye
+`pnpm run test:e2e` measures the shell's geometry in headless Chromium
+(`docs/architecture.md`, Testing); what it cannot see is checked by eye
 before a release, here. Bichig pages are at `/`, Cyrillic at `/mn`, English
 at `/en`. Check in Chrome, Firefox and Safari, and on a real Android phone and
 iPhone. Note what you find in `docs/todo.md` or an issue.
@@ -10,11 +11,11 @@ on its side (844×390).
 
 ## Fonts
 
-1. On **Android Chrome**, on the bichig site: the home counts, the entry's
-   `№`, the log's numbers, dates in lists and the search field's placeholder.
-   Are the Mongolian digits and the bichig drawn, or boxes?
+1. On **Android Chrome**, on the bichig site: the bichig in the search
+   field's placeholder and the language pill's ᠮᠣ, drawn or boxes?
 2. Latin and Cyrillic inside bichig columns (the account name, file names on
-   the download page): Commissioner, not a system face.
+   the download page, the home counts and every date, which lie on their
+   side): Commissioner, not a system face, and no number standing upright.
 
 ## Nothing runs off the bottom
 
@@ -29,8 +30,9 @@ At 1024×700 and on a phone on its side, on the bichig site:
 6. The Cyrillic gloss beside the headings (home, sign-in, setup, admin, the
    error page): a long one goes on in a second column.
 7. The four buttons in the entry's actions.
-8. A long name in the account pill on the rail: set smaller and whole, not
-   cut off.
+8. On a phone on its side, the top bar: the account and the language pill
+   both whole at the right, and with the offer showing (a browser set to
+   Cyrillic or English), the offer in the bar's row, covering nothing.
 9. Admin: a rollback with many events, and a person with many badges.
 10. Suggestions under the home search field: inside the window?
 
@@ -46,13 +48,15 @@ At 1024×700 and on a phone on its side, on the bichig site:
     go/prev/next) and the language offer's close hit easily?
 14. Tab along the canvas from the start: the language offer comes right after
     the skip link. Does it ever cover the focused element? Is focus visible on
-    every rail item, menu item and the search field (whose focus is a border
-    colour)?
+    the rail's mark, every tool bar item, menu item and the search field
+    (whose focus is a border colour)? On a phone, the tool bar's labels: whole
+    or cut with an ellipsis, never two lines.
 
 ## Screen readers
 
 15. With VoiceOver (Safari) and NVDA (Firefox), on the bichig site: numbers
-    and dates are read in Cyrillic, not skipped or spelt as Mongolian digits.
+    and dates are read as numbers, not skipped, and every tool bar icon is
+    read by its Cyrillic name.
 16. Submit the sign-in form with a bad address, and setup with a missing
     name: focus moves to the field, and its error is heard. Submit a good
     sign-in: focus stays on the button while it works, and it cannot be

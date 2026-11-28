@@ -321,13 +321,13 @@
 
 	.v .lead {
 		max-width: none;
-		max-height: 100%;
+		max-height: var(--room);
 		font-size: 1.125rem;
 	}
 
 	.v :global(.mongol) {
 		--leading: 1.45;
-		max-height: 100%;
+		max-height: var(--room);
 	}
 
 	.chain {
@@ -344,6 +344,8 @@
 		position: relative;
 		display: flex;
 		flex-direction: column;
+		flex-wrap: wrap;
+		align-content: flex-start;
 		align-items: center;
 		gap: 0.625rem;
 		max-height: 100%;

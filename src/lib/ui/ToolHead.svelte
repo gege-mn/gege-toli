@@ -117,7 +117,7 @@
 	}
 
 	.v :global(.mongol) {
-		max-height: 100%;
+		max-height: var(--room);
 	}
 
 	@media (width < 40rem) {

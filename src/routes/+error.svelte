@@ -62,7 +62,7 @@
 
 	.v h1 :global(.mongol) {
 		--leading: 1.3;
-		max-height: calc(100dvh - 4rem);
+		max-height: var(--room);
 	}
 
 	.v .hint {
@@ -72,7 +72,7 @@
 
 	.v .hint :global(.mongol) {
 		--leading: 1.5;
-		max-height: calc(100dvh - 4rem);
+		max-height: var(--room);
 	}
 
 	/* Across: down the page, left-aligned. */

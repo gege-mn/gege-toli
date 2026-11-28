@@ -24,7 +24,7 @@
 	   the page, held to the window as the bichig beside it is. */
 	.gloss {
 		flex: none;
-		max-height: calc(100dvh - 6rem);
+		max-height: calc(var(--room) - 2rem);
 		margin: 0;
 		color: var(--color-dim);
 		font-size: 0.75rem;

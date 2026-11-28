@@ -113,7 +113,7 @@
 	.v h1 :global(.mongol),
 	.v .hint :global(.mongol) {
 		--leading: 1.4;
-		max-height: calc(100dvh - 4rem);
+		max-height: var(--room);
 	}
 
 	.v .next {

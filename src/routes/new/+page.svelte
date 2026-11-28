@@ -246,6 +246,6 @@
 	}
 
 	.v .none :global(.mongol) {
-		max-height: calc(100dvh - 4rem);
+		max-height: var(--room);
 	}
 </style>

@@ -166,7 +166,7 @@
 			grid-column: 2;
 			grid-row: 2;
 			align-self: start;
-			max-height: calc(100dvh - 6rem);
+			max-height: calc(var(--room) - 2rem);
 			overflow-y: auto;
 		}
 

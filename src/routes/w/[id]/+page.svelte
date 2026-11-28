@@ -620,7 +620,7 @@
 	.v .title :global(.script) {
 		font-size: min(
 			clamp(3.5rem, 14vh, 8rem),
-			calc((100dvh - 7rem) / (var(--letters) * 0.62))
+			calc((var(--room) - 3rem) / (var(--letters) * 0.62))
 		) !important;
 		line-height: 1;
 	}
@@ -662,7 +662,7 @@
 		max-width: none;
 		font-size: 0.875rem;
 		white-space: normal;
-		height: min(22rem, calc(100dvh - 8rem));
+		height: min(22rem, calc(var(--room) - 4rem));
 		max-height: none;
 	}
 
@@ -753,7 +753,7 @@
 	}
 
 	.v .citation {
-		height: min(24rem, calc(100dvh - 8rem));
+		height: min(24rem, calc(var(--room) - 4rem));
 		border-left: 0;
 		border-top: 3px solid var(--color-acc);
 		border-radius: 0 0 var(--radius-sm) var(--radius-sm);

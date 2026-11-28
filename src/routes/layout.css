@@ -170,6 +170,10 @@
 	html[data-mode='vertical'] {
 		--tray: calc(5rem + env(safe-area-inset-bottom, 0px));
 		--rail: calc(4.5rem + env(safe-area-inset-left, 0px));
+		/* The height a column of the page has, between the top bar and the
+		   room left for the tool bar: the longest a column of words may run
+		   where a percentage has nothing definite to resolve against. */
+		--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem);
 	}
 
 	@media (width < 40rem) {

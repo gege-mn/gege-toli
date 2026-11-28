@@ -22,13 +22,14 @@
 	import Figure from '#lib/ui/Figure.svelte';
 	import { sayDate, sayNumber } from '#lib/ui/format.ts';
 	import Gloss from '#lib/ui/Gloss.svelte';
-	import Icon from '#lib/ui/Icon.svelte';
 	import type { IconName } from '#lib/ui/icons.ts';
+	import LinkCards from '#lib/ui/LinkCards.svelte';
 	import SearchBox from '#lib/ui/SearchBox.svelte';
+	import Selected from '#lib/ui/Selected.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import { spoken, type Message } from '#lib/ui/words.ts';
+	import type { Message } from '#lib/ui/words.ts';
 	import { STATUSES } from '#lib/words.ts';
 	import type { PageProps } from './$types';
 
@@ -39,6 +40,9 @@
 	const locale = getLocale();
 	const vertical = isVertical(locale);
 	const name = m.siteName({}, { locale: baseLocale });
+
+	// The name's tab, across, says it in the page's own language.
+	const tagLocale = locale === 'en' ? 'en' : 'mn-MN';
 
 	const PATHS: { path: string; icon: IconName; title: Message; text: Message }[] = [
 		{
@@ -86,7 +90,15 @@
 					<h1 id="home-title">{m.siteName()}</h1>
 					<p class="lead">{m.siteDescription()}</p>
 				</div>
-				<Bichig text={name} size="display" class="art" />
+				<!-- The name selected on titem's dotted canvas, the family's look. -->
+				<div class="stage dotted">
+					<Selected>
+						{#snippet tag()}<span lang={tagLocale}>
+								{m.siteName({}, { locale: tagLocale })}
+							</span>{/snippet}
+						<Bichig text={name} size="display" class="art" />
+					</Selected>
+				</div>
 			{/if}
 		</div>
 		<div class="find">
@@ -142,19 +154,17 @@
 		<Button label={m.search_recentAll} href={localize('/changes')} icon="changes" variant="quiet" />
 	</section>
 
-	<nav class="paths" aria-labelledby="home-paths">
-		<h2 id="home-paths" class="vh">{spoken(m.search_paths)}</h2>
-		<ul>
-			{#each PATHS as p (p.path)}
-				<li>
-					<a class="path" href={localize(p.path)}>
-						<span class="icon"><Icon name={p.icon} size={22} /></span>
-						<span class="title"><Text of={p.title} /></span>
-						<span class="text"><Text of={p.text} /></span>
-					</a>
-				</li>
-			{/each}
-		</ul>
+	<nav class="paths">
+		<LinkCards
+			label={m.search_paths}
+			rows={1}
+			items={PATHS.map((p) => ({
+				href: localize(p.path),
+				icon: p.icon,
+				title: p.title,
+				line: p.text
+			}))}
+		/>
 	</nav>
 </div>
 
@@ -178,26 +188,6 @@
 		letter-spacing: -0.02em;
 	}
 
-	.path {
-		display: flex;
-		color: inherit;
-		text-decoration: none;
-		border: 1px solid var(--color-hairline);
-		border-radius: var(--radius-lg);
-		background: var(--color-sheet);
-		transition: border-color 0.18s;
-	}
-
-	.path:hover {
-		border-color: var(--color-acc);
-	}
-
-	.path .icon {
-		display: flex;
-		color: var(--color-acc);
-	}
-
-	.path .text,
 	.ask,
 	.empty {
 		color: var(--color-dim);
@@ -219,17 +209,26 @@
 
 	.h .hero {
 		grid-column: 1 / -1;
-		display: flex;
-		flex-direction: column;
-		gap: 2rem;
-		padding-top: clamp(0rem, 4vh, 2.5rem);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-areas: 'words stage' 'find stage';
+		align-items: end;
+		gap: 2rem clamp(1.5rem, 4vw, 3rem);
 	}
 
+	.h .words {
+		grid-area: words;
+	}
+
+	.h .find {
+		grid-area: find;
+		align-self: start;
+	}
+
+	/* As titem's home: the words and the field on the left, the name selected
+	   on its canvas beside them. */
 	.h .titles {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 2rem;
+		display: contents;
 	}
 
 	.h .words {
@@ -252,9 +251,19 @@
 		line-height: var(--text-xl--line-height);
 	}
 
+	.h .stage {
+		display: grid;
+		grid-area: stage;
+		place-items: center;
+		align-self: stretch;
+		min-width: min(22rem, 36vw);
+		min-height: 18rem;
+		padding: 2rem;
+	}
+
 	.h :global(.art) {
-		color: var(--color-acc);
-		font-size: clamp(3.5rem, 11vw, 7.5rem) !important;
+		color: var(--color-ink);
+		font-size: clamp(3.5rem, 9vw, 6rem) !important;
 		line-height: 1;
 	}
 
@@ -332,46 +341,27 @@
 		grid-column: 1 / -1;
 	}
 
-	.h .paths ul {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-		gap: 1rem;
-	}
-
-	.h .path {
-		flex-direction: column;
-		gap: 0.375rem;
-		height: 100%;
-		padding: 1.25rem;
-	}
-
-	.h .path .icon {
-		margin-bottom: 0.375rem;
-	}
-
-	.h .path .title {
-		font-weight: 600;
-	}
-
-	.h .path .text {
-		font-size: 0.9375rem;
-	}
-
 	@media (width < 48rem) {
 		.h {
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
-	@media (width < 34rem) {
-		.h .titles {
-			flex-direction: column-reverse;
-			align-items: flex-start;
-			gap: 1rem;
+	@media (width < 48rem) {
+		.h .hero {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'words' 'find' 'stage';
+			gap: 1.5rem;
 		}
 
+		.h .stage {
+			min-height: 12rem;
+		}
+	}
+
+	@media (width < 34rem) {
 		.h :global(.art) {
-			font-size: 4rem !important;
+			font-size: 3.5rem !important;
 		}
 	}
 
@@ -400,34 +390,31 @@
 		gap: clamp(2rem, 5vw, 4rem);
 	}
 
+	/* titem's page heading in columns (ToolHead): a column, not a display word. */
 	.v h1 {
-		font-size: clamp(2.75rem, min(8vw, 10vh), 5.5rem);
+		font-size: clamp(1.875rem, 3.4vw, 2.75rem);
 		font-weight: 400;
 	}
 
 	.v h1 :global(.mongol) {
-		--leading: 1.1;
-		max-height: calc(100dvh - 4rem);
+		--leading: 1.2;
+		max-height: var(--room);
 	}
 
 	.v .lead {
-		font-size: clamp(1.25rem, min(2.4vw, 3.2vh), 1.75rem);
+		font-size: 1.125rem;
 	}
 
 	.v .lead :global(.mongol),
 	.v .ask :global(.mongol),
 	.v .empty :global(.mongol) {
 		--leading: 1.6;
-		max-height: calc(100dvh - 6rem);
+		max-height: var(--room);
 	}
 
-	/* The field lies flat, standing at the height a hand reaches first. */
-	.v .find {
-		align-self: center;
-	}
-
+	/* The field lies flat at the top of the page, level with the heading. */
 	.v .find .ask {
-		font-size: 1.125rem;
+		font-size: 1rem;
 	}
 
 	.v .field {
@@ -443,7 +430,7 @@
 
 	.v h2 :global(.mongol) {
 		--leading: 1.3;
-		max-height: calc(100dvh - 4rem);
+		max-height: var(--room);
 	}
 
 	/* The numbers stand upright: the total large, each status under its badge. */
@@ -502,31 +489,7 @@
 		align-self: flex-end;
 	}
 
-	.v .paths ul {
-		display: flex;
-		gap: 0.75rem;
+	.v .paths {
 		height: 100%;
-	}
-
-	.v .path {
-		flex-direction: row;
-		align-items: flex-start;
-		gap: 0.875rem;
-		height: 100%;
-		max-height: 26rem;
-		padding: 1.25rem 1rem;
-	}
-
-	.v .path .title {
-		font-size: 1.25rem;
-	}
-
-	.v .path .text {
-		font-size: 1rem;
-	}
-
-	.v .path :global(.mongol) {
-		--leading: 1.4;
-		max-height: 100%;
 	}
 </style>

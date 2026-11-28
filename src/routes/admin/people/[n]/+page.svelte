@@ -567,7 +567,7 @@
 	}
 
 	.v h1 :global(.mongol) {
-		max-height: calc(100dvh - 8rem);
+		max-height: calc(var(--room) - 4rem);
 	}
 
 	.v .badges,
@@ -620,6 +620,6 @@
 	.v .meta {
 		flex-wrap: wrap;
 		align-content: flex-start;
-		max-height: calc(100dvh - 8rem);
+		max-height: calc(var(--room) - 4rem);
 	}
 </style>

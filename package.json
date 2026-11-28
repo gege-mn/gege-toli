@@ -26,6 +26,7 @@
 		"lint": "prettier --check . && eslint .",
 		"format": "prettier --write .",
 		"test": "pnpm run messages && vitest --run --exclude '**/*.full.spec.ts'",
+		"test:e2e": "playwright install chromium-headless-shell && playwright test",
 		"gen": "wrangler types",
 		"check:data": "node scripts/check-data.ts",
 		"test:seed": "vitest --run src/lib/server/seed.full.spec.ts src/lib/server/export/run.full.spec.ts",
