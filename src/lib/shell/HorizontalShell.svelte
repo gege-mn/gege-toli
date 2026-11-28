@@ -14,6 +14,8 @@
 	type Props = { user: SessionUser | null; children: Snippet };
 
 	let { user, children }: Props = $props();
+
+	const year = new Date().getUTCFullYear();
 </script>
 
 <a class="skip pill pill-solid" href="#main">{m.skipToContent()}</a>
@@ -24,18 +26,24 @@
 	{@render children()}
 </main>
 
+<!-- What closes every page, in four quiet lines as titem's: what the site
+     is, what anyone may do with it, the pages about its rules, and whose it
+     is under which licence. -->
 <footer class="foot">
 	<p>{m.siteDescription()}</p>
-	<p>
-		{m.footerData()}
-		<a href={DATA_LICENCE.href} rel="license" lang="en">{DATA_LICENCE.name}</a> · {m.footerCode()}
-		<a href={CODE_LICENCE.href} rel="license" lang="en">{CODE_LICENCE.name}</a> ·
-		<a href={REPOSITORY}>{m.footerSource()}</a>
-	</p>
+	<p>{m.footerFree()}</p>
 	<p class="legal">
 		{#each LEGAL as item (item.path)}
 			<a href={localize(item.path)}>{item.label()}</a>
 		{/each}
+		<a href={REPOSITORY}>{m.footerSource()}</a>
+	</p>
+	<p>
+		© {year}
+		{m.word_citeAuthors()} ·
+		<a href={DATA_LICENCE.href} rel="license" lang="en">{DATA_LICENCE.name}</a>
+		<span aria-hidden="true">·</span>
+		<a href={CODE_LICENCE.href}>{m.footerCode()} {CODE_LICENCE.name}</a>
 	</p>
 </footer>
 
@@ -82,11 +90,13 @@
 
 	.foot a {
 		color: inherit;
-		text-underline-offset: 0.2em;
+		text-decoration: none;
 	}
 
 	.foot a:hover {
 		color: var(--color-ink);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 
 	.legal {

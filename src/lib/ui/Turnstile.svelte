@@ -128,7 +128,7 @@
 	role="group"
 	aria-label={spoken(label)}
 >
-	{#key tries}<div class="box" {@attach mount}></div>{/key}
+	{#key tries}<div class={['box', failed && 'gone']} {@attach mount}></div>{/key}
 	{#if failed}
 		<div class="failed" role="alert">
 			<p class="off"><Text of={m.turnstile_failed} /></p>
@@ -164,6 +164,11 @@
 	.upright .box {
 		min-width: 150px;
 		min-height: 140px;
+	}
+
+	/* A box that will not come leaves no empty space above what says so. */
+	.box.gone {
+		display: none;
 	}
 
 	.failed {

@@ -14,15 +14,32 @@
 		lang?: string;
 		/** Blocks put before the text, in the same flow. */
 		children?: Snippet;
+		/**
+		 * The text is itself bichig: it is set in the script's own columns, down
+		 * and on to the right, rather than in blocks laid across.
+		 */
+		columns?: boolean;
 		class?: string;
+		'aria-hidden'?: boolean;
 	};
 
-	let { html, lang, children, class: className }: Props = $props();
+	let {
+		html,
+		lang,
+		children,
+		columns = false,
+		class: className,
+		'aria-hidden': hidden
+	}: Props = $props();
 
 	const vertical = isVertical();
 </script>
 
-<div class={['prose', vertical && 'upright', className]} {lang}>
+<div
+	class={['prose', columns ? 'columns mongol' : vertical && 'upright', className]}
+	{lang}
+	aria-hidden={hidden}
+>
 	{@render children?.()}
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- the site's own Markdown, escaped by its renderer -->
 	{@html html}
@@ -68,6 +85,15 @@
 
 	.prose :global(:is(ul, ol)) {
 		padding-left: 1.4em;
+	}
+
+	/* The reset leaves lists without their marks. */
+	.prose :global(ul) {
+		list-style: disc;
+	}
+
+	.prose :global(ol) {
+		list-style: decimal;
 	}
 
 	.prose :global(li + li) {
@@ -125,6 +151,77 @@
 	.prose :global(hr) {
 		border: 0;
 		border-top: 1px solid var(--color-hairline);
+	}
+
+	/* Bichig in its own columns: blocks follow one another to the right, as
+	   the script advances, each as tall as the page lets it be. Logical
+	   margins keep the spacing of the text across. The face has one weight,
+	   so what is bold across stands apart by its colour; links are never
+	   underlined in a column, where a rule reads as a stray stroke. */
+	.columns {
+		--leading: 1.75;
+		flex: none;
+		max-width: none;
+		height: 100%;
+		font-size: 1.0625rem;
+		line-height: var(--leading);
+	}
+
+	.columns > :global(*),
+	.columns :global(:is(h2, h3, li)) {
+		margin: 0;
+	}
+
+	.columns > :global(* + *) {
+		margin-block-start: 0.9em;
+	}
+
+	.columns :global(h2) {
+		margin-block-start: 1.75em;
+		color: var(--color-acc);
+		font-size: 1.3125rem;
+		font-weight: 400;
+		letter-spacing: 0;
+	}
+
+	.columns :global(h2 + *) {
+		margin-block-start: 0.5em;
+	}
+
+	.columns :global(strong) {
+		color: var(--color-acc);
+		font-weight: 400;
+	}
+
+	.columns :global(em) {
+		font-style: normal;
+	}
+
+	.columns :global(a) {
+		text-decoration: none;
+	}
+
+	.columns :global(:is(ul, ol)) {
+		padding: 0;
+		padding-inline-start: 1.25em;
+	}
+
+	.columns :global(li + li) {
+		margin-block-start: 0.35em;
+		margin-top: 0;
+	}
+
+	.columns :global(blockquote) {
+		padding: 0.75rem 0.5rem;
+		border-left: 0;
+		border-block-start: 2px solid var(--color-acc);
+		border-radius: 0;
+	}
+
+	@media (width < 40rem) {
+		.columns {
+			font-size: 1rem;
+		}
 	}
 
 	/* On the canvas: the box is a vertical one whose lines run down and

@@ -30,6 +30,7 @@
 	let scroll: CanvasHandle | undefined;
 
 	const home = $derived(page.route.id === '/');
+	const year = new Date().getUTCFullYear();
 
 	onMount(() => {
 		if (!canvas) return;
@@ -103,23 +104,26 @@
 				{@render children()}
 			</main>
 
-			<!-- What closes the page: what the site is, its licences, and the pages
-			     about its rules. Links are never underlined in a column, where a
-			     rule would read as a stray stroke. -->
+			<!-- What closes the page, titem's lines as columns: what the site is,
+			     what anyone may do with it, the pages about its rules, and whose it
+			     is under which licence. Links are never underlined in a column,
+			     where a rule would read as a stray stroke. -->
 			<footer class="end">
 				<p><Text of={m.siteDescription} /></p>
-				<p class="mongol">
-					<Text of={m.footerData} />
-					<a href={DATA_LICENCE.href} rel="license" lang="en">{DATA_LICENCE.name}</a>
-				</p>
-				<p class="mongol">
-					<Text of={m.footerCode} />
-					<a href={CODE_LICENCE.href} rel="license" lang="en">{CODE_LICENCE.name}</a>
-				</p>
-				<p><a href={REPOSITORY}><Text of={m.footerSource} /></a></p>
+				<p><Text of={m.footerFree} /></p>
 				{#each LEGAL as item (item.path)}
 					<p><a href={localize(item.path)}><Text of={item.label} /></a></p>
 				{/each}
+				<p><a href={REPOSITORY}><Text of={m.footerSource} /></a></p>
+				<p class="mongol">
+					© {year}
+					<Text of={m.word_citeAuthors} />
+					<a href={DATA_LICENCE.href} rel="license" lang="en">{DATA_LICENCE.name}</a>
+					<span aria-hidden="true">·</span>
+					<a href={CODE_LICENCE.href}>
+						<Text of={m.footerCode} /> <span lang="en">{CODE_LICENCE.name}</span>
+					</a>
+				</p>
 			</footer>
 		</div>
 	</div>

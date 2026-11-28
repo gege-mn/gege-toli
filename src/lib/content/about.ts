@@ -95,32 +95,3 @@ The site's code is open too, under the MIT licence, also on GitHub.
 `
 	}
 };
-
-/**
- * The vertical mode's short "about", sentence by sentence: the Cyrillic it was
- * drafted from, and its romanization, a draft for the owner to review.
- */
-export const aboutBichig: readonly { cyrillic: string; roman: string }[] = [
-	{
-		cyrillic: 'Гэгэ толь бол монгол бичгийн нээлттэй толь.',
-		roman: 'γeγe toli bol mongγul bičiγ-ün neγeγeltetei toli.'
-	},
-	{
-		cyrillic:
-			'Тавин мянга гаруй үгийн монгол бичиг, кирилл бичлэг энд бий, утгын тайлбар хараахан алга.',
-		roman:
-			'tabin mingγan γarui üγe-yin mongγul bičiγ, khirill bičilγe ende bui, udq-a-yin tailburi qaraqan alaγ-a.'
-	},
-	{
-		cyrillic: 'Хэн ч үг хайж, засвар санал болгож болно.',
-		roman: 'qen-čü üγe qaiǰu, ǰasaburi sanal bolγaǰu bolun-a.'
-	},
-	{
-		cyrillic: 'Өөрчлөлт бүрийг хэн хийснийг нь тэмдэглэж, нийтэд ил үлдээнэ.',
-		roman: 'öγerečilelte büri-yi qen qiγsen-i ni temdeγleǰü, neite-dü ile üledeγen-e.'
-	},
-	{
-		cyrillic: 'Толийг хэн ч татаж аваад, нэрийг нь дурдаж чөлөөтэй ашиглаж болно.',
-		roman: 'toli-yi qen-čü tataǰu abuγad, ner-e-yi ni durdaǰi čilüγetei asiγlaǰu bolun-a.'
-	}
-];

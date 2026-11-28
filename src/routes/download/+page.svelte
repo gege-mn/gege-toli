@@ -1,52 +1,72 @@
 <script lang="ts">
-	// What can be downloaded and how to use it: which file to take, the
-	// monthly snapshots with their sums, how to check them, last night's
-	// export, the GitHub mirror, the licence and the credit line, and where
-	// the fields are described. On the bichig canvas the words stand in
-	// columns, and what is Latin (file names, sums, commands) lies across in
-	// panels between them.
+	// What a visitor can take away, in the order they need it: the whole
+	// dictionary in one download (the newest monthly snapshot, or until the
+	// first one the repository on GitHub as a ZIP), which format suits what,
+	// and the credit line to keep with it. What developers look for (sums,
+	// the daily export, commands) follows in a smaller section; the bichig
+	// site leaves the commands to the README and keeps to the files.
 	import { m } from '#lib/paraglide/messages.js';
 	import type { FileLink, SnapshotFile } from '#lib/server/downloads.ts';
-	import { getLocale, isBichig, isVertical, SPOKEN } from '#lib/shell/locale.ts';
+	import { getLocale, isBichig, isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
 	import { DATA_LICENCE, REPOSITORY, siteOrigin } from '#lib/shell/site.ts';
 	import Button from '#lib/ui/Button.svelte';
-	import EmptyState from '#lib/ui/EmptyState.svelte';
-	import Figure from '#lib/ui/Figure.svelte';
-	import { formatBytes, sayFormatted, sayNumber } from '#lib/ui/format.ts';
+	import CopyButton from '#lib/ui/CopyButton.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import type { IconName } from '#lib/ui/icons.ts';
+	import { formatBytes, sayFormatted } from '#lib/ui/format.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
+	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import type { Label } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 
-	const ORIGIN = $derived(siteOrigin());
-
 	let { data }: PageProps = $props();
 
+	const ORIGIN = $derived(siteOrigin());
 	const vertical = isVertical();
 	const id = $props.id();
 
 	const CREDIT = `Gege Toli contributors, ${DATA_LICENCE.name}, ${REPOSITORY}`;
 	const README = `${REPOSITORY}#the-data`;
 	const ZIP = `${REPOSITORY}/archive/refs/heads/main.zip`;
-
-	const WHICH: { label: Label; href: string }[] = [
-		{ label: m.info_dlWhichCsv, href: '#snapshots' },
-		{ label: m.info_dlWhichSqlite, href: '#snapshots' },
-		{ label: m.info_dlWhichJsonl, href: '#today' },
-		{ label: m.info_dlWhichEvents, href: '#today' }
-	];
+	const DATA = `${REPOSITORY}/tree/main/data`;
 
 	const newest = $derived(data.snapshots[0]);
+	const older = $derived(data.snapshots.slice(1));
+	const sizeOf = (format: SnapshotFile['format']) =>
+		newest?.files.find((f) => f.format === format)?.bytes;
+
+	const FORMATS: {
+		format: SnapshotFile['format'];
+		name: string;
+		icon: IconName;
+		title: Label;
+		line: Label;
+	}[] = [
+		{ format: 'csv', name: 'CSV', icon: 'book', title: m.info_dlCsvTitle, line: m.info_dlCsvLine },
+		{
+			format: 'sqlite',
+			name: 'SQLite',
+			icon: 'search',
+			title: m.info_dlSqliteTitle,
+			line: m.info_dlSqliteLine
+		},
+		{
+			format: 'jsonl',
+			name: 'JSONL',
+			icon: 'menu',
+			title: m.info_dlJsonlTitle,
+			line: m.info_dlJsonlLine
+		}
+	];
+
 	const example = $derived(
 		newest?.files.find((f) => f.format === 'csv')?.name ?? 'gege-toli-YYYY-MM-DD.csv.gz'
 	);
 	const COMMANDS = $derived([
 		{ system: 'Linux', command: 'sha256sum -c SHA256SUMS' },
 		{ system: 'macOS', command: 'shasum -a 256 -c SHA256SUMS' },
-		{
-			system: 'Windows (PowerShell)',
-			command: `Get-FileHash .\\${example} -Algorithm SHA256`
-		}
+		{ system: 'Windows (PowerShell)', command: `Get-FileHash .\\${example} -Algorithm SHA256` }
 	]);
 </script>
 
@@ -75,478 +95,570 @@
 />
 
 {#snippet files(list: (FileLink | SnapshotFile)[])}
-	<ul class="files">
+	<ul class="files" lang="en">
 		{#each list as file (file.name)}
 			<li>
-				{#if 'label' in file}<span class="format">{file.label}</span>{/if}
 				<a class="name" href={file.href} download>{file.name.split('/').at(-1)}</a>
 				<span class="size">{formatBytes(file.bytes)}</span>
-				<code class="sum" title="SHA-256"><span class="vh">SHA-256 </span>{file.sha256}</code>
+				<code class="sum"><span class="vh">SHA-256 </span>{file.sha256}</code>
 			</li>
 		{/each}
 	</ul>
 {/snippet}
 
-{#snippet heading(label: Label, anchor: string)}
-	<h2 id="{id}-{anchor}"><Text of={label} /></h2>
-{/snippet}
-
 <div class={['download', vertical ? 'v' : 'h']}>
-	<header class="intro">
-		<h1><Text of={m.info_dlTitle} /></h1>
-		<p class="lead"><Text of={m.info_dlLead} /></p>
-	</header>
+	<ToolHead heading={m.info_dlTitle} about={m.info_dlLead} />
 
-	<section class="block" aria-labelledby="{id}-which">
-		{@render heading(m.info_dlWhich, 'which')}
-		<ul class="which">
-			{#each WHICH as item, i (i)}
-				<li><a href={item.href}><Text of={item.label} /></a></li>
+	<section class="all" aria-labelledby="{id}-all">
+		<span class="tile"><Icon name="download" size={28} /></span>
+		<div class="words">
+			<h2 id="{id}-all"><Text of={m.info_dlAllTitle} /></h2>
+			<p class="line">
+				<Text of={sayFormatted(m.info_dlAllCount, { count: { number: data.words } })} />
+			</p>
+		</div>
+		{#if newest}
+			<div class="get">
+				{#each newest.files as file (file.name)}
+					<Button
+						href={file.href}
+						download
+						icon="download"
+						variant={file.format === 'csv' ? 'primary' : 'secondary'}
+						label={`${file.label} · ${formatBytes(file.bytes)}`}
+					/>
+				{/each}
+			</div>
+			<p class="note">
+				<Text of={sayFormatted(m.info_dlTaken, { date: { date: newest.date } })} />
+			</p>
+		{:else}
+			<div class="get">
+				<Button href={ZIP} icon="download" variant="primary" label={m.info_dlZip} />
+				<Button href={DATA} icon="external" label={m.info_dlBrowse} />
+			</div>
+			<p class="note"><Text of={m.info_dlZipHint} /></p>
+			<p class="note">
+				<Text of={sayFormatted(m.info_dlFirst, { date: { date: data.next } })} />
+			</p>
+		{/if}
+	</section>
+
+	<section class="formats" aria-labelledby="{id}-formats">
+		<h2 id="{id}-formats" class="label"><Text of={m.info_dlFormats} /></h2>
+		<ul>
+			{#each FORMATS as f (f.format)}
+				{@const bytes = sizeOf(f.format)}
+				<li class="format">
+					<span class="tag" lang="en">
+						{f.name}{#if bytes !== undefined}<span class="bytes"> · {formatBytes(bytes)}</span>{/if}
+					</span>
+					<strong><Text of={f.title} /></strong>
+					<span class="line"><Text of={f.line} /></span>
+				</li>
 			{/each}
 		</ul>
 	</section>
 
-	<section id="snapshots" class="block" aria-labelledby="{id}-snapshots">
-		{@render heading(m.info_dlSnapshots, 'snapshots')}
-		<p class="text"><Text of={m.info_dlSnapshotsLead} /></p>
-		{#if data.snapshots.length === 0}
-			<EmptyState
-				icon="download"
-				title={m.info_dlNoSnapshot}
-				text={sayFormatted(m.info_dlNoSnapshotHint, { date: { date: data.next } })}
+	<section class="credit" aria-labelledby="{id}-credit">
+		<h2 id="{id}-credit" class="label"><Text of={m.info_dlCredit} /></h2>
+		<p class="line"><Text of={m.info_dlCreditLead} /></p>
+		<blockquote lang="en"><p>{CREDIT}</p></blockquote>
+		<div class="copy">
+			<CopyButton text={CREDIT} label={m.info_dlCopyCredit} size="md" />
+		</div>
+	</section>
+
+	<section class="dev" aria-labelledby="{id}-dev">
+		<h2 id="{id}-dev" class="label"><Text of={m.info_dlDev} /></h2>
+		<p class="line"><Text of={m.info_dlDevLead} /></p>
+		<div class="links">
+			<Button href={README} icon="book" variant="quiet" size="sm" label={m.info_dlReadme} />
+			<Button
+				href={localize('/log')}
+				icon="changes"
+				variant="quiet"
+				size="sm"
+				label={m.info_dlEvents}
 			/>
-		{:else}
-			<ol class="snapshots">
-				{#each data.snapshots as snapshot (snapshot.month)}
-					<li class="snapshot">
-						<p class="taken">
-							<time datetime={snapshot.date}>
-								<Text of={sayFormatted(m.info_dlTaken, { date: { date: snapshot.date } })} />
-							</time>
-						</p>
-						<div class="panel" lang="en">
-							{@render files(snapshot.files)}
-							<a class="sums" href={snapshot.sums} download>SHA256SUMS</a>
-						</div>
-					</li>
-				{/each}
-			</ol>
-		{/if}
-	</section>
-
-	<section class="block" aria-labelledby="{id}-check">
-		{@render heading(m.info_dlCheck, 'check')}
-		<p class="text"><Text of={m.info_dlCheckLead} /></p>
-		<div class="panel commands" lang="en">
-			{#each COMMANDS as c (c.system)}
-				<p class="system">{c.system}</p>
-				<pre><code>{c.command}</code></pre>
+		</div>
+		{#if !vertical}
+			{#if newest}
+				<div class="part">
+					<h3>
+						<Text of={sayFormatted(m.info_dlSnapshotFiles, { date: { date: newest.date } })} />
+					</h3>
+					{@render files(newest.files)}
+					<a class="plain" href={newest.sums} download lang="en">SHA256SUMS</a>
+				</div>
+			{/if}
+			{#each older as snapshot (snapshot.month)}
+				<div class="part">
+					<h3>
+						<Text of={sayFormatted(m.info_dlSnapshotFiles, { date: { date: snapshot.date } })} />
+					</h3>
+					{@render files(snapshot.files)}
+					<a class="plain" href={snapshot.sums} download lang="en">SHA256SUMS</a>
+				</div>
 			{/each}
-		</div>
-		<p class="text"><Text of={m.info_dlCheckOk} /></p>
-	</section>
-
-	<section id="today" class="block" aria-labelledby="{id}-today">
-		{@render heading(m.info_dlToday, 'today')}
-		<p class="text"><Text of={m.info_dlTodayLead} /></p>
-		{#if data.today}
-			{@const today = data.today}
-			<dl class="counts">
-				{#each [{ label: m.info_dlWords, n: today.words }, { label: m.info_peopleTitle, n: today.contributors }, { label: m.info_dlEvents, n: today.events }] as count, i (i)}
-					<div>
-						<dt><Text of={count.label} /></dt>
-						<dd><Figure of={sayNumber(count.n)} class="number" /></dd>
-					</div>
-				{/each}
-			</dl>
-			<p class="text">
-				<Text of={sayFormatted(m.info_dlExported, { date: { date: today.exported } })} />
-			</p>
-			<div class="panel" lang="en">
-				<p class="group">
-					<a class="name" href={today.head}>head.json</a>
-					<span class="note"><Text of={m.info_dlHead} /></span>
-				</p>
-				{@render files(today.people)}
-				<p class="group"><Text of={m.info_dlWords} /></p>
-				{@render files(today.shards)}
-				<p class="group"><Text of={m.info_dlEvents} /></p>
-				{@render files(today.months)}
+			<div class="part">
+				<h3>{m.info_dlCheck()}</h3>
+				<p>{m.info_dlCheckLead()}</p>
+				<dl class="commands" lang="en">
+					{#each COMMANDS as c (c.system)}
+						<dt>{c.system}</dt>
+						<dd><code>{c.command}</code></dd>
+					{/each}
+				</dl>
+				<p>{m.info_dlCheckOk()}</p>
 			</div>
-		{:else}
-			<EmptyState icon="download" title={m.info_dlNoExport} text={m.info_dlNoExportHint} />
+			<div class="part">
+				<h3>{m.info_dlToday()}</h3>
+				<p>{m.info_dlTodayLead()}</p>
+				{#if data.today}
+					{@const today = data.today}
+					<p><Text of={sayFormatted(m.info_dlExported, { date: { date: today.exported } })} /></p>
+					<p lang="en"><a class="plain" href={today.head}>head.json</a> · {m.info_dlHead()}</p>
+					{@render files([...today.people, ...today.shards, ...today.months])}
+				{:else}
+					<p>{m.info_dlNoExport()}. {m.info_dlNoExportHint()}</p>
+				{/if}
+			</div>
+			<div class="part">
+				<h3>{m.info_dlClone()}</h3>
+				<dl class="commands" lang="en">
+					<dd><code>git clone {REPOSITORY}.git</code></dd>
+				</dl>
+			</div>
+		{:else if newest}
+			<div class="links">
+				<Button
+					href={newest.sums}
+					download
+					icon="download"
+					variant="quiet"
+					size="sm"
+					label="SHA256SUMS"
+				/>
+			</div>
 		{/if}
-	</section>
-
-	<section class="block" aria-labelledby="{id}-github">
-		{@render heading(m.info_dlGithub, 'github')}
-		<p class="text"><Text of={m.info_dlGithubLead} /></p>
-		<div class="panel" lang="en">
-			<pre><code>git clone {REPOSITORY}.git</code></pre>
-		</div>
-		<div class="actions">
-			<Button href={REPOSITORY} label={m.info_dlRepo} icon="external" variant="primary" />
-			<Button href={ZIP} label={m.info_dlZip} icon="download" />
-		</div>
-	</section>
-
-	<section class="block" aria-labelledby="{id}-licence">
-		{@render heading(m.info_dlLicence, 'licence')}
-		<p class="text">
-			<Text of={m.info_dlLicenceLead} />
-		</p>
-		<div class="panel" lang="en">
-			<blockquote class="credit"><p>{CREDIT}</p></blockquote>
-			<a class="licence" href={DATA_LICENCE.href} rel="license">{DATA_LICENCE.name}</a>
-		</div>
-	</section>
-
-	<section class="block" aria-labelledby="{id}-fields">
-		{@render heading(m.info_dlFields, 'fields')}
-		<p class="text"><Text of={m.info_dlFieldsLead} /></p>
-		<div class="actions">
-			<Button href={README} label={m.info_dlReadme} icon="book" />
-		</div>
 	</section>
 </div>
 
 <style>
-	h1,
 	h2,
+	h3,
 	p,
 	ul,
-	ol,
 	dl,
 	dd,
-	pre,
 	blockquote {
 		margin: 0;
 	}
 
-	ul,
-	ol {
+	ul {
 		padding: 0;
 		list-style: none;
 	}
 
-	a {
+	.tile {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 3.75rem;
+		height: 3.75rem;
+		border-radius: 1.125rem;
+		background: var(--color-acc-fill);
+		color: var(--color-on-acc);
+	}
+
+	.all {
+		display: flex;
+		border-radius: 1.75rem;
+		background: color-mix(in srgb, var(--color-ink) 4%, var(--color-paper));
+	}
+
+	.all h2 {
+		font-weight: 600;
+	}
+
+	.line,
+	.note {
+		color: var(--color-dim);
+	}
+
+	.get,
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.label {
+		color: var(--color-ink);
+		font-weight: 600;
+	}
+
+	.format {
+		display: flex;
+		border-radius: 1.25rem;
+		box-shadow: inset 0 0 0 1px var(--color-hairline);
+	}
+
+	.tag {
+		align-self: flex-start;
+		padding: 0.125rem 0.5rem;
+		border-radius: 0.5rem;
+		background: color-mix(in srgb, var(--color-acc) 10%, var(--color-paper));
+		color: var(--color-acc);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.bytes {
+		font-weight: 400;
+	}
+
+	.format strong {
+		font-weight: 600;
+	}
+
+	blockquote {
+		padding: 0.875rem 1rem;
+		border-radius: 1rem;
+		background: color-mix(in srgb, var(--color-ink) 4%, var(--color-paper));
+		font-weight: 500;
+		overflow-wrap: anywhere;
+	}
+
+	.dev {
+		color: var(--color-dim);
+	}
+
+	.plain {
 		color: var(--color-acc);
 	}
 
-	/* What lies across in both modes: file lists, commands, the credit line. */
-	.panel {
+	/* ---------- across ---------- */
+
+	.h {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: clamp(2rem, 4vw, 3rem);
+	}
+
+	.h .all {
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1.25rem 1.5rem;
+		padding: clamp(1.25rem, 3vw, 2rem);
+	}
+
+	.h .all .words {
+		display: flex;
+		flex: 1 1 18rem;
+		flex-direction: column;
+		gap: 0.375rem;
+	}
+
+	.h .all h2 {
+		font-size: 1.375rem;
+		letter-spacing: -0.01em;
+	}
+
+	.h .all .line {
+		font-size: 1rem;
+		line-height: 1.45;
+	}
+
+	.h .all .get {
+		flex: 0 1 auto;
+	}
+
+	.h .all .note {
+		flex-basis: 100%;
+		font-size: 0.875rem;
+	}
+
+	.h .all .note + .note {
+		margin-top: -1rem;
+	}
+
+	.h .label {
+		margin-bottom: 0.875rem;
+		font-size: 1.125rem;
+	}
+
+	.h .formats ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+		gap: 0.75rem;
+	}
+
+	.h .format {
+		flex-direction: column;
+		gap: 0.375rem;
+		padding: 1.25rem;
+	}
+
+	.h .format .tag {
+		margin-bottom: 0.5rem;
+	}
+
+	.h .format strong {
+		font-size: 1.0625rem;
+	}
+
+	.h .format .line {
+		font-size: 0.9375rem;
+		line-height: 1.45;
+	}
+
+	.h .credit {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.75rem;
+		max-width: 46rem;
+	}
+
+	.h .credit .label {
+		margin-bottom: 0;
+	}
+
+	.h .credit .line {
+		line-height: 1.5;
+	}
+
+	.h .copy {
+		margin-left: -0.5rem;
+	}
+
+	@media (width < 40rem) {
+		.h .all .get {
+			flex: 1 1 100%;
+			flex-direction: column;
+		}
+	}
+
+	.h .dev {
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
-		min-width: 0;
-		padding: 1rem 1.25rem;
-		border: 1px solid var(--color-hairline);
-		border-radius: var(--radius-lg);
-		background: var(--color-sheet);
+		padding-top: clamp(1.5rem, 3vw, 2.25rem);
+		border-top: 1px solid var(--color-hairline);
+		font-size: 0.875rem;
+		line-height: 1.5;
+	}
+
+	.h .dev .label {
+		margin-bottom: 0;
+		font-size: 1rem;
+	}
+
+	.h .dev .links {
+		margin-left: -0.5rem;
+	}
+
+	.h .part {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		max-width: 46rem;
+		padding-top: 0.75rem;
+	}
+
+	.h h3 {
+		color: var(--color-ink);
 		font-size: 0.9375rem;
+		font-weight: 600;
 	}
 
 	.files {
 		display: flex;
 		flex-direction: column;
-		gap: 0.625rem;
+		gap: 0.5rem;
 	}
 
 	.files li {
 		display: grid;
-		grid-template-columns: auto minmax(0, 1fr) auto;
-		align-items: baseline;
+		grid-template-columns: minmax(0, 1fr) auto;
 		column-gap: 0.75rem;
 	}
 
-	.format {
-		min-width: 4rem;
-		color: var(--color-dim);
-		font-size: 0.8125rem;
-		font-weight: 600;
-	}
-
 	.files .name {
-		grid-column: 2;
+		color: var(--color-acc);
 		font-weight: 500;
 		overflow-wrap: anywhere;
 	}
 
 	.size {
-		grid-column: 3;
-		color: var(--color-dim);
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
 	}
 
 	.sum {
-		grid-column: 2 / -1;
-		color: var(--color-dim);
+		grid-column: 1 / -1;
 		font-family: var(--font-mono);
 		font-size: 0.75rem;
 		word-break: break-all;
 	}
 
-	.sums,
-	.licence {
-		align-self: flex-start;
-		font-family: var(--font-mono);
-		font-size: 0.875rem;
+	/* A command scrolls in its own box rather than widen the page. */
+	.commands {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.25rem;
 	}
 
-	.group {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem 0.75rem;
-		align-items: baseline;
-		padding-top: 0.25rem;
-		color: var(--color-dim);
+	.commands dd {
+		min-width: 0;
+		margin: 0;
+	}
+
+	.commands dt {
+		margin-top: 0.25rem;
 		font-size: 0.8125rem;
 		font-weight: 600;
 	}
 
-	.group .name {
-		font-family: var(--font-mono);
-		font-size: 0.9375rem;
-	}
-
-	.note {
-		font-weight: 400;
-	}
-
-	.system {
-		color: var(--color-dim);
-		font-size: 0.8125rem;
-		font-weight: 600;
-	}
-
-	pre {
-		padding: 0.625rem 0.875rem;
-		border-radius: var(--radius-sm);
+	.commands code {
+		display: block;
+		padding: 0.5rem 0.75rem;
+		border-radius: 0.625rem;
 		background: var(--color-wash);
-		font-family: var(--font-mono);
-		font-size: 0.875rem;
-		overflow-x: auto;
-	}
-
-	.credit {
-		padding: 0.75rem 1rem;
-		border-left: 2px solid var(--color-acc);
-		background: var(--color-wash);
-		font-weight: 500;
-		overflow-wrap: anywhere;
-	}
-
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-	}
-
-	.counts {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1.5rem;
-	}
-
-	.counts div {
-		display: flex;
-		flex-direction: column-reverse;
-		gap: 0.125rem;
-	}
-
-	.counts dt {
-		color: var(--color-dim);
-		font-size: 0.875rem;
-	}
-
-	.counts dd :global(.number) {
-		font-size: var(--text-2xl);
-		font-variant-numeric: tabular-nums;
-	}
-
-	/* Across: one column of sections down the page. */
-	.h {
-		display: flex;
-		flex-direction: column;
-		gap: clamp(2.5rem, 5vw, 3.5rem);
-		max-width: 46rem;
-		padding-top: clamp(0.5rem, 3vh, 2rem);
-	}
-
-	.h .intro {
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-	}
-
-	.h h1 {
-		font-size: clamp(2rem, 4.5vw, 2.75rem);
-		font-weight: 400;
-		letter-spacing: -0.025em;
-		line-height: 1.15;
-	}
-
-	.h .lead {
-		color: var(--color-dim);
-		font-size: var(--text-lg);
-		line-height: 1.5;
-	}
-
-	.h .block {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		scroll-margin-top: calc(var(--bar) + 1rem);
-	}
-
-	.h h2 {
-		font-size: var(--text-xl);
-		font-weight: 600;
-		line-height: var(--text-xl--line-height);
-	}
-
-	.h .text {
-		line-height: 1.6;
-	}
-
-	.h .which {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-	}
-
-	.h .which a {
 		color: var(--color-ink);
-		text-decoration: underline;
-		text-decoration-color: var(--color-hairline);
-		text-underline-offset: 0.2em;
+		font-family: var(--font-mono);
+		font-size: 0.8125rem;
+		overflow-x: auto;
+		white-space: pre;
 	}
 
-	.h .which a:hover {
-		color: var(--color-acc);
-	}
+	/* ---------- in columns ----------
+	   From the left: the heading, the download itself, the formats as cards,
+	   the credit line, and the developers' note. Every part is as tall as it
+	   needs and no taller, pinned to the top of the canvas. */
 
-	.h .snapshots {
-		display: flex;
-		flex-direction: column;
-		gap: 1.25rem;
-	}
-
-	.h .snapshot {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-	}
-
-	.h .taken {
-		font-weight: 600;
-	}
-
-	/* On the canvas: each section a run of columns, left to right, and the
-	   Latin panels standing between them, as tall as they need. */
 	.v {
 		display: flex;
 		align-items: flex-start;
-		gap: clamp(2rem, 4vw, 3.5rem);
+		gap: clamp(1.5rem, 3vw, 2.5rem);
 		height: 100%;
-		padding-top: clamp(0.5rem, 3vh, 2rem);
 	}
 
-	.v .intro,
-	.v .block,
-	.v .which,
-	.v .snapshots,
-	.v .snapshot,
-	.v .counts,
-	.v .actions {
+	.v section,
+	.v .words,
+	.v .formats ul,
+	.v .format,
+	.v .get,
+	.v .links {
 		display: flex;
 		flex-direction: row;
 		flex-wrap: nowrap;
 		align-items: flex-start;
-		gap: 1rem;
-		height: 100%;
-	}
-
-	.v .block + .block {
-		padding-left: clamp(1.25rem, 2.5vw, 2rem);
-		border-left: 1px solid var(--color-hairline);
-	}
-
-	.v :global(.mongol) {
-		--leading: 1.55;
 		max-height: 100%;
 	}
 
-	.v h1 {
-		font-size: clamp(2rem, min(4.5vw, 6.5vh), 3.25rem);
-		font-weight: 400;
+	.v :global(.mongol) {
+		--leading: 1.5;
+		max-height: var(--room);
 	}
 
-	.v h1 :global(.mongol) {
-		--leading: 1.2;
+	/* Inside a card, the card's padding comes off the room. */
+	.v :is(.all, .format) :global(.mongol) {
+		max-height: calc(var(--room) - 2.5rem);
 	}
 
-	.v .lead,
-	.v .text {
-		color: var(--color-dim);
-		font-size: 1.125rem;
+	.v .all {
+		gap: 1rem;
+		padding: 1.25rem;
 	}
 
-	.v h2 {
-		color: var(--color-acc);
+	.v .all .words {
+		gap: 0.75rem;
+	}
+
+	.v .all h2 {
 		font-size: 1.5rem;
 		font-weight: 400;
 	}
 
-	.v .which {
-		font-size: 1.125rem;
+	.v .all h2 :global(.mongol) {
+		--leading: 1.25;
 	}
 
-	.v .which a {
-		color: var(--color-ink);
-		text-decoration: none;
+	.v .all .line {
+		font-size: 1.0625rem;
 	}
 
-	/* A panel is a vertical box whose lines run down and advance to the
-	   right, so its rows, set across, fill a column and then start the next:
-	   a long list of files never runs off the foot of the canvas. In this box
-	   `column-gap` is between rows, `row-gap` between columns. */
-	.v .panel {
-		--measure: min(22rem, calc(100vw - var(--rail) - 5 * var(--space)));
-		flex: none;
-		flex-flow: row wrap;
-		align-content: flex-start;
-		align-items: flex-start;
-		column-gap: 0.625rem;
-		row-gap: 1.5rem;
-		max-height: 100%;
+	.v .note {
+		font-size: 0.9375rem;
+	}
+
+	.v .get,
+	.v .links {
+		gap: 0.375rem;
+	}
+
+	.v section {
+		gap: 0.875rem;
+	}
+
+	.v .label {
+		font-size: 1.375rem;
+		font-weight: 400;
+	}
+
+	.v .label :global(.mongol) {
+		--leading: 1.25;
+	}
+
+	.v .formats ul {
+		gap: 0.625rem;
+	}
+
+	.v .format {
+		gap: 0.625rem;
+		padding: 1rem 0.875rem;
+	}
+
+	.v .tag {
+		padding: 0.5rem 0.125rem;
 		writing-mode: vertical-lr;
 	}
 
-	.v .panel > :global(*),
-	.v .files li {
-		inline-size: var(--measure);
-		writing-mode: horizontal-tb;
+	.v .format strong {
+		font-size: 1.25rem;
+		font-weight: 400;
 	}
 
-	.v .files {
-		display: contents;
+	.v .format .line {
+		font-size: 1rem;
 	}
 
-	.v .panel > :is(.sums, .licence) {
-		inline-size: auto;
+	.v .credit .line {
+		font-size: 1.0625rem;
 	}
 
-	.v .counts div {
-		flex-direction: row;
-		align-items: flex-start;
-		gap: 0.5rem;
-		height: 100%;
+	/* The credit is Latin data: in a column it lies on its side, as any Latin run does. */
+	.v blockquote {
+		max-height: 100%;
+		padding: 1rem 0.625rem;
+		writing-mode: vertical-lr;
+		overflow-wrap: normal;
 	}
 
-	.v .counts :global(.number) {
-		color: var(--color-acc);
-		font-size: 1.75rem;
+	.v .dev {
+		padding-left: clamp(1.25rem, 2.5vw, 2rem);
+		border-left: 1px solid var(--color-hairline);
+	}
+
+	.v .dev .label {
+		font-size: 1.125rem;
+	}
+
+	.v .dev .line {
+		font-size: 0.9375rem;
 	}
 </style>

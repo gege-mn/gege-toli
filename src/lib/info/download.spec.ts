@@ -1,4 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { freshDb } from '#lib/server/test/db.ts';
+import { seedPeople } from '#lib/server/test/people.ts';
 import { nextSnapshotDay } from '#lib/server/downloads.ts';
 import { renderIn } from '#lib/testing/render.ts';
 import { scriptHtml } from '#lib/ui/html.ts';
@@ -48,8 +50,16 @@ const HEAD = JSON.stringify({
 
 const LOCALES = ['mn-Mong', 'mn-MN', 'en'] as const;
 
+let db: D1Database;
+let dispose: () => Promise<void>;
+beforeAll(async () => {
+	({ db, dispose } = await freshDb());
+	await seedPeople(db);
+});
+afterAll(() => dispose());
+
 async function open(locale: (typeof LOCALES)[number], objects: Record<string, string> = {}) {
-	const { event, headers } = pageEvent('/download', { locale, files: fakeFiles(objects) });
+	const { event, headers } = pageEvent('/download', { db, locale, files: fakeFiles(objects) });
 	const data = await load(event);
 	return { data, headers, ...renderIn(locale, Download, props(data), { path: '/download' }) };
 }
@@ -57,7 +67,7 @@ async function open(locale: (typeof LOCALES)[number], objects: Record<string, st
 const full = { 'snapshots/manifest.json': MANIFEST, 'export/head.json': HEAD };
 
 describe('/download', () => {
-	it('lists the snapshots from the manifest, newest first, each file with its size and sum', async () => {
+	it('offers the newest snapshot first, a button per format with its size', async () => {
 		const { data, body, headers } = await open('en', full);
 		expect(data.snapshots.map((s) => s.month)).toEqual(['2026-11', '2026-10']);
 		// Sorted by format, whatever order the manifest gives.
@@ -68,48 +78,58 @@ describe('/download', () => {
 
 		expect(body).toContain('Taken on 1 November 2026');
 		expect(body).toContain('href="/dl/2026-11/gege-toli-2026-11-01.sqlite.gz"');
-		expect(body).toContain('9.8 MB');
-		expect(body).toContain(sum('c'));
-		expect(body).toContain('href="/dl/2026-11/SHA256SUMS"');
-		expect(body).toContain('sha256sum -c SHA256SUMS');
-		expect(body).toContain('shasum -a 256 -c SHA256SUMS');
-		expect(body).toContain('Get-FileHash .\\gege-toli-2026-11-01.csv.gz -Algorithm SHA256');
+		expect(body).toContain('SQLite · 9.8 MB');
+		expect(body).not.toContain('archive/refs/heads/main.zip');
 	});
 
-	it('links last night’s export, and the mirror, the licence and the fields', async () => {
+	it('keeps sums, commands and last night’s export in the developers’ section', async () => {
 		const { body, head } = await open('en', full);
-		expect(body).toContain('href="/data/head.json"');
-		expect(body).toContain('href="/data/words/a.jsonl"');
-		expect(body).toContain('href="/data/contributors.jsonl"');
-		expect(body.indexOf('events/2026-11.jsonl')).toBeLessThan(body.indexOf('events/2026-10.jsonl'));
-		expect(body).toContain('53,599');
-		expect(body).toContain('git clone https://github.com/gege-mn/gege-toli.git');
-		expect(body).toContain(
-			'href="https://github.com/gege-mn/gege-toli/archive/refs/heads/main.zip"'
-		);
-		expect(body).toContain(
-			'Gege Toli contributors, CC BY 4.0, https://github.com/gege-mn/gege-toli'
-		);
-		expect(body).toContain('rel="license"');
-		expect(body).toContain('href="https://github.com/gege-mn/gege-toli#the-data"');
-		expect(body).toMatch(/<h1[^>]*>/);
+		const dev = body.slice(body.indexOf('class="dev'));
+		expect(dev).toContain(sum('c'));
+		expect(dev).toContain('href="/dl/2026-11/SHA256SUMS"');
+		expect(dev).toContain('href="/dl/2026-10/gege-toli-2026-10-01.csv.gz"');
+		expect(dev).toContain('sha256sum -c SHA256SUMS');
+		expect(dev).toContain('Get-FileHash .\\gege-toli-2026-11-01.csv.gz -Algorithm SHA256');
+		expect(dev).toContain('href="/data/head.json"');
+		expect(dev).toContain('href="/data/words/a.jsonl"');
+		expect(dev).toContain('href="/data/contributors.jsonl"');
+		expect(dev.indexOf('events/2026-11.jsonl')).toBeLessThan(dev.indexOf('events/2026-10.jsonl'));
+		expect(dev).toContain('git clone https://github.com/gege-mn/gege-toli.git');
+		expect(dev).toContain('href="https://github.com/gege-mn/gege-toli#the-data"');
+		expect(body.indexOf('class="dev')).toBeGreaterThan(body.indexOf('class="credit'));
 		expect(head).toContain('"@type":"Dataset"');
 		expect(head).toContain('<link rel="canonical" href="https://toli.gege.mn/en/download"/>');
 	});
 
-	it('says when the first snapshot comes while there is none, in every language', async () => {
+	it('gives the live count, the formats in plain words and the credit line to copy', async () => {
+		const { body } = await open('en', full);
+		expect(body).toMatch(/>5 words: bichig/);
+		expect(body).toContain('Spreadsheet');
+		expect(body).toContain('Database');
+		expect(body).toContain('One word per line');
+		expect(body).toContain(
+			'Gege Toli contributors, CC BY 4.0, https://github.com/gege-mn/gege-toli'
+		);
+		expect(body).toMatch(/<h1[^>]*>/);
+	});
+
+	it('offers the repository on GitHub until the first snapshot, in every language', async () => {
 		const next = nextSnapshotDay(new Date());
 		for (const locale of LOCALES) {
 			const { data, body, head } = await open(locale);
 			expect(data.snapshots).toEqual([]);
 			expect(data.today).toBeNull();
-			expect(body).toContain('class="empty');
+			expect(body).toContain(
+				'href="https://github.com/gege-mn/gege-toli/archive/refs/heads/main.zip"'
+			);
+			expect(body).toContain('href="https://github.com/gege-mn/gege-toli/tree/main/data"');
+			expect(body).not.toContain('/dl/');
+			expect(body).not.toContain('class="empty');
 			expect(body + head).not.toMatch(RAW_INVISIBLE);
 		}
 		const en = (await open('en')).body;
-		expect(en).toContain('No snapshot yet');
+		expect(en).toContain('ZIP');
 		expect(en).toContain(formatDate(next, 'en'));
-		expect(en).not.toContain('/dl/');
 		expect((await open('mn-MN')).body).toContain(formatDate(next, 'mn-MN'));
 	});
 
@@ -118,15 +138,15 @@ describe('/download', () => {
 		expect(data.snapshots).toEqual([]);
 	});
 
-	it('stands its words in bichig on the canvas, with the Latin across in panels', async () => {
+	it('is bichig on the canvas, with no commands or sums for the ordinary reader', async () => {
 		const { body, head } = await open('mn-Mong', full);
 		expect(body).toContain('class="download v');
 		expect(body).toContain(scriptHtml(m.info_dlTitle({}, { locale: 'mn-Mong' })));
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Татаж авах</span>');
-		expect(body).toContain('class="panel');
-		expect(body).toContain('lang="en"');
 		expect(body).toContain('href="/dl/2026-11/gege-toli-2026-11-01.csv.gz"');
-		expect(body).toContain('53,599');
+		expect(body).not.toContain('sha256sum');
+		expect(body).not.toContain('git clone');
+		expect(body).not.toContain(sum('c'));
 		expect(body).not.toMatch(/[\u1810-\u1819]/);
 		expect(body + head).not.toMatch(RAW_INVISIBLE);
 		expect(head).toContain('<link rel="canonical" href="https://toli.gege.mn/download"/>');

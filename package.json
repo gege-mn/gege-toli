@@ -38,6 +38,7 @@
 		"db:owner": "node scripts/owner.ts",
 		"messages": "node scripts/bichig-messages.ts",
 		"draft": "node scripts/draft-bichig.ts",
+		"draft:texts": "node scripts/draft-texts.ts",
 		"owner:recover": "node scripts/owner-recover.ts",
 		"og": "node scripts/og-card.ts"
 	},

@@ -1,9 +1,10 @@
 <script lang="ts">
 	// One of the site's own texts: about, the editorial policy, the terms,
-	// privacy. Across: a title, when it last changed, a table of contents for
-	// the long ones, and the text set for reading. On the bichig canvas: the
-	// title stands as a bichig column, and the text, which is written in
-	// Cyrillic, follows in Cyrillic reading columns, left to right.
+	// privacy. Across: the heading, the day it last changed, the text set for
+	// reading, and beside it on a wide screen what the page puts there (the
+	// contents of a long text, or `aside`). On the bichig canvas the whole text
+	// is bichig, set in the script's own columns after the heading; its
+	// Cyrillic, which it was drafted from, is there for screen readers.
 	import type { Snippet } from 'svelte';
 	import type { RenderedPage } from '#lib/content/index.ts';
 	import { m } from '#lib/paraglide/messages.js';
@@ -12,26 +13,28 @@
 	import Prose from '#lib/ui/Prose.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
+	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import type { Message } from '#lib/ui/words.ts';
 
 	type Props = {
-		text: RenderedPage;
+		text: RenderedPage & { twin?: string };
 		/** The route, as bichig has it. */
 		path: string;
 		/** Its title, as an interface message: the bichig site shows it in the script. */
 		title: Message;
-		/** A table of contents of its sections, across. */
+		/** A table of contents of its sections, beside the text on a wide screen. */
 		toc?: boolean;
-		/** What the bichig site shows before the Cyrillic text. */
-		before?: Snippet;
+		/** What stands beside the text across, or before it on the canvas. */
+		aside?: Snippet;
 	};
 
-	let { text, path, title, toc = false, before }: Props = $props();
+	let { text, path, title, toc = false, aside }: Props = $props();
 
 	const vertical = isVertical();
 	const locale = getLocale();
 	const id = $props.id();
 	const sections = $derived(text.headings.filter((h) => h.level === 2));
+	const contents = $derived(toc && sections.length > 1);
 	const updated = $derived(sayFormatted(m.info_updated, { date: { date: text.updated } }));
 </script>
 
@@ -45,186 +48,168 @@
 		name: text.title,
 		description: text.description,
 		dateModified: text.updated,
-		inLanguage: isBichig(locale) ? 'mn-Cyrl' : locale
+		inLanguage: isBichig(locale) ? ['mn-Mong', 'mn-Cyrl'] : locale
 	}}
 />
 
+{#snippet day()}
+	<p class="updated"><time datetime={text.updated}><Text of={updated} /></time></p>
+{/snippet}
+
 {#if vertical}
 	<article class="v" aria-labelledby="{id}-title">
-		<header class="head">
-			<h1 id="{id}-title"><Text of={title} /></h1>
-			<p class="updated">
-				<time datetime={text.updated}><Text of={updated} /></time>
-			</p>
-		</header>
-		{@render before?.()}
-		<p class="note"><Text of={m.info_inCyrillic} /></p>
-		<Prose html={text.html} lang="mn-Cyrl" class="reading">
-			<p class="cyrillic-title" aria-hidden="true">{text.title}</p>
-		</Prose>
+		<div id="{id}-title" class="title">
+			<ToolHead heading={title}>{@render day()}</ToolHead>
+		</div>
+		{@render aside?.()}
+		<Prose html={text.html} columns aria-hidden class="text" />
+		{#if text.twin}
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -- the site's own Markdown, escaped by its renderer -->
+			<div class="vh" lang="mn-Cyrl">{@html text.twin}</div>
+		{/if}
 	</article>
 {:else}
-	<article class={['h', toc && sections.length > 1 && 'with-toc']} aria-labelledby="{id}-title">
-		<header class="head">
-			<h1 id="{id}-title">{text.title}</h1>
-			<p class="updated"><time datetime={text.updated}><Text of={updated} /></time></p>
-		</header>
-		{#if toc && sections.length > 1}
-			<nav class="toc" aria-labelledby="{id}-toc">
-				<h2 id="{id}-toc">{m.info_contents()}</h2>
-				<ol>
-					{#each sections as section (section.id)}
-						<li><a href="#{section.id}">{section.text}</a></li>
-					{/each}
-				</ol>
-			</nav>
+	<article class={['h', (contents || aside) && 'wide']} aria-labelledby="{id}-title">
+		<div id="{id}-title" class="title">
+			<ToolHead heading={text.title}>{@render day()}</ToolHead>
+		</div>
+		{#if contents || aside}
+			<div class="side">
+				{@render aside?.()}
+				{#if contents}
+					<nav class="toc" aria-labelledby="{id}-toc">
+						<h2 id="{id}-toc">{m.info_contents()}</h2>
+						<ol>
+							{#each sections as section (section.id)}
+								<li><a href="#{section.id}">{section.text}</a></li>
+							{/each}
+						</ol>
+					</nav>
+				{/if}
+			</div>
 		{/if}
-		<Prose html={text.html} class="body" />
+		<Prose html={text.html} class="text" />
 	</article>
 {/if}
 
 <style>
-	h1,
 	p {
 		margin: 0;
 	}
 
-	/* Across: a reading column, and the contents beside it on a wide screen. */
+	.updated {
+		color: var(--color-dim);
+		font-size: 0.875rem;
+	}
+
+	/* Across: a reading column, and beside it on a wide screen what the page
+	   puts there, held while the text scrolls. */
 	.h {
 		display: grid;
 		grid-template-columns: minmax(0, 40rem);
 		gap: 2rem;
-		padding-top: clamp(0.5rem, 3vh, 2rem);
 	}
 
-	.h .head {
+	.side {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
-	}
-
-	.h h1 {
-		font-size: clamp(2rem, 4.5vw, 2.75rem);
-		font-weight: 400;
-		letter-spacing: -0.025em;
-		line-height: 1.15;
-	}
-
-	.updated {
-		color: var(--color-dim);
-		font-size: 0.9375rem;
+		gap: 1rem;
 	}
 
 	.toc {
 		padding: 1rem 1.25rem;
-		border: 1px solid var(--color-hairline);
-		border-radius: var(--radius-lg);
+		border-radius: 1.25rem;
+		box-shadow: inset 0 0 0 1px var(--color-hairline);
 		font-size: 0.9375rem;
 	}
 
 	.toc h2 {
-		margin: 0 0 0.5rem;
+		margin: 0 0 0.625rem;
 		color: var(--color-dim);
-		font-size: 0.8125rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		font-size: 0.875rem;
+		font-weight: 500;
 	}
 
 	.toc ol {
 		display: flex;
 		flex-direction: column;
-		gap: 0.375rem;
+		gap: 0.125rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
 	.toc a {
+		display: block;
+		padding: 0.3125rem 0.625rem;
+		margin-inline: -0.625rem;
+		border-radius: 0.625rem;
 		color: var(--color-ink);
 		text-decoration: none;
 		line-height: 1.4;
 	}
 
 	.toc a:hover {
+		background: var(--color-wash);
 		color: var(--color-acc);
 	}
 
+	/* On a phone the contents would push the text a screen down: the text's
+	   own headings are enough there. */
+	@media (width < 64rem) {
+		.toc {
+			display: none;
+		}
+	}
+
 	@media (width >= 64rem) {
-		.with-toc {
-			grid-template-columns: minmax(0, 40rem) minmax(12rem, 16rem);
-			column-gap: clamp(2.5rem, 5vw, 5rem);
+		.wide {
+			grid-template-columns: minmax(0, 40rem) minmax(15rem, 19rem);
+			column-gap: clamp(2.5rem, 6vw, 6rem);
 		}
 
-		.with-toc .head {
+		.wide .title {
 			grid-column: 1;
 		}
 
-		.with-toc .toc {
+		.side {
 			position: sticky;
-			top: calc(var(--bar) + 1rem);
+			top: 1.5rem;
 			grid-column: 2;
-			grid-row: 2;
+			grid-row: 1 / span 2;
 			align-self: start;
-			max-height: calc(var(--room) - 2rem);
+			max-height: calc(100dvh - var(--tray) - 3rem);
 			overflow-y: auto;
 		}
 
-		.with-toc :global(.body) {
+		.wide :global(.text) {
 			grid-column: 1;
 			grid-row: 2;
 		}
 	}
 
-	/* On the canvas, from the left: the title, the day it changed, what the
-	   page puts before the text, a note that the text is in Cyrillic, and the
-	   text's own columns. */
+	/* On the canvas, from the left: the heading and its day, what the page
+	   puts before the text, then the text's own columns. */
 	.v {
 		display: flex;
 		align-items: flex-start;
-		gap: clamp(1.25rem, 3vw, 2.25rem);
+		gap: clamp(1.5rem, 3vw, 2.5rem);
 		height: 100%;
-		padding-top: clamp(0.5rem, 3vh, 2rem);
 	}
 
-	.v .head {
+	.v .title {
 		display: flex;
-		gap: 1rem;
 		height: 100%;
 	}
 
-	.v h1 {
-		font-size: clamp(2rem, min(4.5vw, 6.5vh), 3.25rem);
-		font-weight: 400;
-	}
-
-	.v h1 :global(.mongol) {
-		--leading: 1.2;
-		max-height: 100%;
-	}
-
-	.v .updated,
-	.v .note {
-		height: 100%;
-		color: var(--color-dim);
-		font-size: 1.0625rem;
-	}
-
-	.v .updated :global(.mongol),
-	.v .note :global(.mongol) {
+	.v .updated :global(.mongol) {
 		--leading: 1.5;
 		max-height: 100%;
 	}
 
-	.v :global(.reading) {
-		flex: none;
-		padding-left: clamp(1rem, 2vw, 1.75rem);
+	/* Physical sides: the text box is itself vertical, where inline-start is its top. */
+	.v :global(.text) {
+		padding-left: clamp(1.25rem, 2.5vw, 2rem);
 		border-left: 1px solid var(--color-hairline);
-	}
-
-	.cyrillic-title {
-		font-size: var(--text-xl);
-		font-weight: 600;
-		line-height: 1.3;
 	}
 </style>

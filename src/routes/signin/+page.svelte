@@ -6,12 +6,12 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, isVertical } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
-	import Gloss from '#lib/ui/Gloss.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import { focusProblem } from '#lib/ui/submit.ts';
 	import Seo from '#lib/ui/Seo.svelte';
-	import Text from '#lib/ui/Text.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
+	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import Turnstile from '#lib/ui/Turnstile.svelte';
 	import type { Message } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
@@ -39,13 +39,8 @@
 />
 
 <section class={['signin', vertical ? 'v' : 'h']}>
-	<header class="head">
-		<h1><Text of={m.signIn} /></h1>
-		<p class="lead"><Text of={m.account_signInLead} /></p>
-		{#if vertical}
-			<Gloss of={m.account_signInLead} />
-		{/if}
-	</header>
+	<span class="tile"><Icon name="mail" size={28} /></span>
+	<ToolHead heading={m.signIn} about={m.account_signInLead} />
 
 	{#if data.deleted}
 		<Notice tone="success" live text={m.account_deleted} />
@@ -99,9 +94,16 @@
 		display: flex;
 	}
 
-	h1,
-	p {
-		margin: 0;
+	/* titem's tile: what the page is for, before its words. */
+	.tile {
+		display: grid;
+		flex: none;
+		place-items: center;
+		width: 3.75rem;
+		height: 3.75rem;
+		border-radius: 1.125rem;
+		background: var(--color-acc-fill);
+		color: var(--color-on-acc);
 	}
 
 	.form {
@@ -112,76 +114,36 @@
 	/* Across: one narrow column, down the page. */
 	.h {
 		flex-direction: column;
+		align-items: flex-start;
 		gap: 1.5rem;
 		max-width: 30rem;
-		margin: 0 auto;
-		padding-top: clamp(1rem, 6vh, 4rem);
-	}
-
-	.h .head {
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-	}
-
-	.h h1 {
-		font-size: var(--text-2xl);
-		font-weight: 400;
-		letter-spacing: -0.02em;
-		line-height: var(--text-2xl--line-height);
-	}
-
-	.h .lead {
-		color: var(--color-dim);
-		font-size: var(--text-lg);
-		line-height: var(--text-lg--line-height);
 	}
 
 	.h .form {
 		flex-direction: column;
 		align-items: stretch;
+		align-self: stretch;
 	}
 
 	.h .form > :global(.button) {
 		align-self: flex-start;
 	}
 
-	/* In columns, from the left: what this is, then the form, each in its
-	   column, the address field lying flat. */
+	/* In columns, from the left: the tile, what this is, then the form, each
+	   part pinned to the top; the address field and the check lie flat. */
 	.v {
 		align-items: flex-start;
 		gap: clamp(1.25rem, 3vw, 2rem);
 		height: 100%;
-		padding-top: clamp(0.5rem, 3vh, 2rem);
-	}
-
-	.v .head {
-		display: flex;
-		gap: 1.25rem;
-		height: 100%;
-	}
-
-	.v h1 {
-		font-size: clamp(1.875rem, min(4vw, 6vh), 2.75rem);
-		font-weight: 400;
-	}
-
-	.v .lead {
-		color: var(--color-dim);
-		font-size: 1.25rem;
-	}
-
-	.v :global(.mongol) {
-		--leading: 1.5;
-		max-height: var(--room);
-	}
-
-	.v h1 :global(.mongol) {
-		--leading: 1.2;
 	}
 
 	.v .form {
 		align-items: flex-start;
-		height: 100%;
+		max-height: 100%;
+	}
+
+	/* Each column ends above the tool bar. */
+	.v :global(.mongol) {
+		max-height: var(--room);
 	}
 </style>
