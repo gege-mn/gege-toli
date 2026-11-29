@@ -427,6 +427,7 @@
 
 	.h .snapshot > .spelling {
 		grid-area: spelling;
+		align-self: start;
 		font-size: clamp(1rem, calc(9rem / var(--length)), 2.25rem);
 	}
 

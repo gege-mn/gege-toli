@@ -187,7 +187,7 @@ test.describe('on the bichig site', () => {
 					const canvas = main.querySelector('.dotted');
 					const room = document.createElement('div');
 					room.style.cssText = 'position:absolute;height:var(--room)';
-					(main.firstElementChild ?? main).append(room);
+					(main.firstElementChild ?? main).appendChild(room);
 					const of = room.getBoundingClientRect().height;
 					room.remove();
 					return (canvas?.getBoundingClientRect().height ?? 0) / of;

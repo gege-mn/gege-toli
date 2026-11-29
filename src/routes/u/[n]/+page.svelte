@@ -424,7 +424,7 @@
 		gap: 0.75rem;
 	}
 
-	@media (width >= 44rem) {
+	@media (width >= 40rem) {
 		.h .tally {
 			display: grid;
 			grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
@@ -435,6 +435,7 @@
 		display: flex;
 		flex: 1 1 8.5rem;
 		flex-direction: column-reverse;
+		justify-content: flex-end;
 		gap: 0.125rem;
 		padding: 0.875rem 1rem;
 		border-radius: var(--radius-md);
