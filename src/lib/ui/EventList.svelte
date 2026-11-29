@@ -29,7 +29,8 @@
 	// Across, rows that stack on a phone; on the bichig canvas, a strip of
 	// columns each, read from the left: the word, large, then what happened,
 	// who and when, dim, and the number and hash last and smallest; strips
-	// stand two or three high where the page has the height.
+	// stand two or three high where the page has the height, their columns
+	// lined up one under another.
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from './Bichig.svelte';
@@ -336,7 +337,7 @@
 	.v {
 		display: grid;
 		flex: none;
-		grid-template-rows: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+		grid-template-rows: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
 		grid-auto-columns: max-content;
 		grid-auto-flow: column;
 		height: 100%;
@@ -345,18 +346,40 @@
 
 	.v .event {
 		--glyph: clamp(1.375rem, calc(11.5rem / var(--length, 4)), 2.125rem);
-		display: flex;
-		align-items: flex-start;
-		gap: 0.625rem;
+		display: grid;
+		grid-template-areas: 'subject icon what meta chain';
+		grid-template-rows: minmax(0, 1fr);
+		grid-template-columns: subgrid;
+		grid-column: span 5;
+		align-items: start;
+		justify-items: start;
+		column-gap: 0.625rem;
 		min-height: 0;
 		padding: 0.875rem 1rem 0.875rem 0.875rem;
 		border-left: 1px solid var(--color-hairline);
 		overflow: hidden;
 	}
 
+	/* The only one has the column to itself. */
+	.v .event:only-child {
+		--glyph: clamp(1.375rem, calc((var(--room) - 4rem) / var(--length, 4)), 2.75rem);
+	}
+
 	.v .subject {
-		order: -1;
+		grid-area: subject;
 		margin-right: 0.25rem;
+	}
+
+	.v .what {
+		grid-area: what;
+	}
+
+	.v .meta {
+		grid-area: meta;
+	}
+
+	.v .chain {
+		grid-area: chain;
 	}
 
 	.v .subject :global(.bichig) {
@@ -364,12 +387,12 @@
 	}
 
 	.v .icon {
+		grid-area: icon;
 		width: 1.75rem;
 		height: 1.75rem;
 	}
 
 	.v .subject,
-	.v .what,
 	.v .chain {
 		display: flex;
 		flex-direction: column;
@@ -378,15 +401,24 @@
 		max-height: 100%;
 	}
 
+	/* A line of what happened is one run down its column: the words and their
+	   number, or one role, the arrow and the other. */
+	.v .what,
+	.v .word,
+	.v .subject :global(a.word) {
+		max-height: 100%;
+		line-height: 1.4;
+		writing-mode: vertical-lr;
+	}
+
 	.v .what {
 		font-size: 1rem;
 	}
 
-	.v .suggestion {
-		display: flex;
-		flex-direction: column;
-		align-items: center;
-		gap: 0.25rem;
+	.v .suggestion,
+	.v .role {
+		display: inline-block;
+		white-space: nowrap;
 	}
 
 	.v .meta {
@@ -417,6 +449,7 @@
 
 	.v .arrow {
 		rotate: 90deg;
+		vertical-align: middle;
 	}
 
 	.v :global(.mongol) {

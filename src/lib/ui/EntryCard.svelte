@@ -107,7 +107,7 @@
 	}
 
 	:global(.entry-card.v) .script {
-		--glyph: clamp(1.125rem, calc(11rem / var(--length)), 1.75rem);
+		--glyph: clamp(1.125rem, calc(13rem / var(--length)), 2.25rem);
 	}
 
 	:global(.entry-card.v) .words {

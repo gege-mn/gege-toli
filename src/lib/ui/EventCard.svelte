@@ -113,7 +113,7 @@
 	{#if event.reason}
 		<blockquote class="reason">
 			<p class="label"><Text of={m.history_reason} /></p>
-			<p class="said" lang={langOf(event.reason)}>{event.reason}</p>
+			<p class="said quoted" lang={langOf(event.reason)}>{event.reason}</p>
 		</blockquote>
 	{/if}
 
@@ -251,11 +251,6 @@
 		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 	}
 
-	.said {
-		white-space: pre-line;
-		overflow-wrap: anywhere;
-	}
-
 	.field {
 		padding: 0.125rem 0.5rem;
 		border-radius: 999px;
@@ -276,14 +271,23 @@
 		font-size: 0.8125rem;
 	}
 
-	/* In columns: the event's parts stand side by side, the icon on top of the
-	   first. Text from people (a reason) is Cyrillic or Latin, lying sideways. */
+	/* In columns: the event's parts stand side by side from one line at the
+	   top, the icon first, then what happened and who did it when, each in the
+	   same place on every card; its number stands at the card's far end. */
 	:global(.event.v) {
-		align-self: flex-start;
+		align-items: flex-start;
+		min-height: 0;
 		max-height: 100%;
 	}
 
-	:global(.event.v) .head,
+	:global(.event.v) .head {
+		display: contents;
+	}
+
+	:global(.event.v) > :global(*) {
+		flex: none;
+	}
+
 	:global(.event.v) .meta,
 	:global(.event.v) .role,
 	:global(.event.v) .fields,
@@ -298,6 +302,28 @@
 
 	:global(.event.v) .meta {
 		margin: 0;
+		margin-right: 0.25rem;
+	}
+
+	:global(.event.v) .suggestion a,
+	:global(.event.v) .role {
+		white-space: nowrap;
+		writing-mode: vertical-lr;
+	}
+
+	:global(.event.v) .suggestion a {
+		display: block;
+		line-height: 1.45;
+	}
+
+	:global(.event.v) .role {
+		display: block;
+		line-height: 1.45;
+	}
+
+	:global(.event.v) .arrow {
+		rotate: 90deg;
+		vertical-align: middle;
 	}
 
 	:global(.event.v) .what {
@@ -314,27 +340,20 @@
 		padding: 0.75rem 0.625rem;
 	}
 
+	/* A length, not a share of the card: turned on its side, a text's width
+	   is worked out from the height it is given before the card's is known. */
 	:global(.event.v) .said {
-		max-height: min(var(--room) - 5rem, 20rem);
-		writing-mode: vertical-lr;
+		max-height: min(var(--room) - 5rem, 15rem);
+	}
+
+	/* The entry as tall as the card, so the cards of a column look alike. */
+	:global(.event.v) :global(.entry-card) {
+		height: 100%;
 	}
 
 	:global(.event.v) .foot {
 		justify-content: flex-start;
-	}
-
-	/* A phone on its side: who and when beside what happened, not under it. */
-	@media (height < 34rem) {
-		:global(.event.v) .head {
-			display: grid;
-			grid-template-rows: auto minmax(0, 1fr);
-			grid-auto-flow: column;
-		}
-
-		:global(.event.v) .meta {
-			grid-row: 1 / -1;
-			align-items: flex-start;
-		}
+		margin-left: auto;
 	}
 
 	:global(.event.v) :global(.mongol) {

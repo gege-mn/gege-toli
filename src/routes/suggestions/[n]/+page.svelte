@@ -29,6 +29,7 @@
 	import Figure from '#lib/ui/Figure.svelte';
 	import { sayNumber, sayNumbered, statusLabel, termLabel } from '#lib/ui/format.ts';
 	import { langOf } from '#lib/ui/html.ts';
+	import { letterLength } from '#lib/ui/length.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
@@ -37,6 +38,7 @@
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import TextArea from '#lib/ui/TextArea.svelte';
+	import WordCanvas from '#lib/ui/WordCanvas.svelte';
 	import { spoken, type Message } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 
@@ -112,13 +114,10 @@
 <article class={['page', vertical ? 'v' : 'h']}>
 	<header class="head">
 		{#if vertical}
-			<h1 class="word-v">
-				<Bichig text={word.bichig} twin={headword} size="clamp(2.25rem, min(5vw, 7vh), 3.5rem)" />
-			</h1>
-			<p class="caption" lang="mn-Cyrl" aria-hidden="true">{word.cyrillic.join(', ')}</p>
+			<WordCanvas {word} as="h1" />
 		{:else}
-			<div class="tile dotted" aria-hidden="true">
-				<Bichig text={word.bichig} size="clamp(1.75rem, 4vw, 2.75rem)" />
+			<div class="tile dotted" style:--length={letterLength(word.bichig)} aria-hidden="true">
+				<Bichig text={word.bichig} size="1em" />
 			</div>
 		{/if}
 		<div class="facts-head">
@@ -171,14 +170,14 @@
 
 	<section class="part evidence" aria-labelledby="evidence-title">
 		<h2 id="evidence-title"><Text of={m.ed_evidence} /></h2>
-		{#if s.evidence}<p class="said" lang={langOf(s.evidence)}>{s.evidence}</p>{:else}<p
+		{#if s.evidence}<p class="said quoted" lang={langOf(s.evidence)}>{s.evidence}</p>{:else}<p
 				class="none"
 			>
 				<Text of={m.ed_noEvidence} />
 			</p>{/if}
 		{#if s.comment}
 			<h3><Text of={m.ed_fieldComment} /></h3>
-			<p class="said" lang={langOf(s.comment)}>{s.comment}</p>
+			<p class="said quoted" lang={langOf(s.comment)}>{s.comment}</p>
 		{/if}
 	</section>
 
@@ -222,7 +221,7 @@
 				{#if s.decision}
 					<div>
 						<dt><Text of={m.ed_words} /></dt>
-						<dd class="said" lang={langOf(s.decision)}>{s.decision}</dd>
+						<dd class="said quoted" lang={langOf(s.decision)}>{s.decision}</dd>
 					</div>
 				{/if}
 			</dl>
@@ -404,11 +403,11 @@
 						</p>
 						{#if c.hidden}
 							<p class="none"><Text of={m.ed_hidden} /></p>
-							{#if c.hiddenReason}<p class="reason" lang={langOf(c.hiddenReason)}>
+							{#if c.hiddenReason}<p class="reason quoted" lang={langOf(c.hiddenReason)}>
 									{c.hiddenReason}
 								</p>{/if}
 						{/if}
-						{#if c.body !== null}<p class="said" lang={langOf(c.body)}>{c.body}</p>{/if}
+						{#if c.body !== null}<p class="said quoted" lang={langOf(c.body)}>{c.body}</p>{/if}
 						{#if data.may.hide}
 							{#if c.hidden}
 								<form method="POST" action="?/hide" use:enhance class="hide">
@@ -532,11 +531,13 @@
 		min-height: 9rem;
 		padding: 1rem;
 		color: var(--color-ink);
+		font-size: clamp(1rem, min(4vw, calc(var(--down, 16rem) / var(--length))), 2.75rem);
 	}
 
 	.tile :global(.mongol) {
 		--leading: 1.15;
 		max-height: none;
+		white-space: nowrap;
 	}
 
 	.kicker {
@@ -595,11 +596,6 @@
 	dt {
 		color: var(--color-dim);
 		font-size: 0.875rem;
-	}
-
-	.said {
-		white-space: pre-line;
-		overflow-wrap: anywhere;
 	}
 
 	.facts {
@@ -799,11 +795,17 @@
 		}
 	}
 
+	@media (height < 34rem) {
+		.h .tile {
+			--down: 10rem;
+		}
+	}
+
 	/* In columns: the parts one after the other, left to right, each its columns. */
 	.v {
 		flex-direction: row;
 		align-items: flex-start;
-		gap: 2.5rem;
+		gap: clamp(1rem, 2vw, 1.75rem);
 		height: 100%;
 	}
 
@@ -826,24 +828,14 @@
 	}
 
 	.v .head {
-		gap: 1rem;
+		gap: clamp(1rem, 2vw, 1.75rem);
+		height: 100%;
 	}
 
-	.v .word-v {
-		font-weight: 400;
-	}
-
-	.v .word-v :global(.mongol) {
-		--leading: 1.15;
-		max-height: var(--room);
-	}
-
-	.v .caption {
-		max-height: var(--room);
-		color: var(--color-dim);
-		font-size: 0.9375rem;
-		writing-mode: vertical-lr;
-		white-space: nowrap;
+	.v .part {
+		height: 100%;
+		padding-inline-start: clamp(1rem, 2vw, 1.75rem);
+		border-inline-start: 1px solid var(--color-hairline);
 	}
 
 	.v .facts-head {
@@ -864,13 +856,7 @@
 
 	.v .said,
 	.v .reason {
-		max-height: var(--room);
-		writing-mode: vertical-lr;
-	}
-
-	.v .said {
-		max-width: 16rem;
-		overflow-x: auto;
+		max-height: min(var(--room), 24rem);
 	}
 
 	.v .comment,
@@ -889,7 +875,7 @@
 	}
 
 	.v .comment .said {
-		max-height: calc(var(--room) - 2rem);
+		max-height: min(var(--room) - 2rem, 24rem);
 	}
 
 	.v .see {

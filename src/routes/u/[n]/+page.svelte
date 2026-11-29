@@ -60,6 +60,9 @@
 	const ruled = $derived(data.days.reduce((n, d) => n + d.ruled, 0));
 	const rejected = $derived(data.days.reduce((n, d) => n + d.rejected, 0));
 
+	/** A word too long to stand readable in one cell of the canvas's grid, in em. */
+	const LONG = 6;
+
 	/** What they have done, counted, leaving out what they have not. */
 	const tally = $derived(
 		(
@@ -160,7 +163,7 @@
 	</header>
 
 	{#if tally.length > 0}
-		<dl class="tally">
+		<dl class="tally" style:--cols={Math.max(4, tally.length)}>
 			{#each tally as t (t.label)}
 				<div>
 					<dt><Text of={t.label} /></dt>
@@ -228,7 +231,7 @@
 			<h2 id="{id}-reviewed"><Text of={m.info_reviews} /></h2>
 			<ol class="entries">
 				{#each data.reviewed.items as item (item.id)}
-					<li>
+					<li class={[vertical && letterLength(item.bichig) > LONG && 'long']}>
 						<a
 							class="entry"
 							href={localize(`/w/${item.id}`)}
@@ -414,15 +417,25 @@
 		font-size: 0.9375rem;
 	}
 
+	/* One row where there is room for all; narrower, rows that fill the width. */
 	.h .tally {
-		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+		display: flex;
+		flex-wrap: wrap;
 		gap: 0.75rem;
+	}
+
+	@media (width >= 40rem) {
+		.h .tally {
+			display: grid;
+			grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+		}
 	}
 
 	.h .tally div {
 		display: flex;
+		flex: 1 1 8.5rem;
 		flex-direction: column-reverse;
+		justify-content: flex-end;
 		gap: 0.125rem;
 		padding: 0.875rem 1rem;
 		border-radius: var(--radius-md);
@@ -570,15 +583,18 @@
 
 	.v .tally {
 		gap: 0;
+		height: 100%;
 	}
 
 	.v .tally div {
+		height: 100%;
 		padding: 0 0.75rem;
 		border-left: 1px solid var(--color-hairline);
 	}
 
 	.v .tally dd {
-		font-size: 1.375rem;
+		font-size: 1.75rem;
+		font-weight: 300;
 	}
 
 	.v .block {
@@ -592,8 +608,20 @@
 		font-weight: 400;
 	}
 
+	/* A day a strip, as many under one another as the column holds. */
 	.v .days {
+		display: grid;
+		grid-template-rows: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+		grid-auto-columns: max-content;
+		grid-auto-flow: column;
+		align-items: stretch;
 		gap: 0;
+		height: 100%;
+		max-height: var(--room);
+	}
+
+	.v .roles {
+		height: 100%;
 	}
 
 	.v .days li,
@@ -602,7 +630,7 @@
 		padding: 0 0.75rem;
 	}
 
-	.v .days li + li,
+	.v .days li,
 	.v .roles li + li {
 		border-left: 1px solid var(--color-hairline);
 	}
@@ -614,21 +642,38 @@
 	.v .entries {
 		display: grid;
 		flex: none;
-		grid-template-rows: repeat(auto-fill, minmax(min(8rem, 100%), 1fr));
-		grid-auto-columns: max-content;
+		grid-template-rows: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
+		grid-auto-columns: 3rem;
 		grid-auto-flow: column;
 		gap: 0.5rem;
 		height: 100%;
 		max-height: var(--room);
 	}
 
+	/* A card holds its word whole and its standing under it, at the foot: the
+	   word is set by the card's own height, a long one over two cells. */
+	.v .entries li {
+		container-type: size;
+	}
+
+	.v .entries .long {
+		grid-row: span 2;
+	}
+
 	.v .entry {
-		--glyph: 1.375rem;
+		--glyph: clamp(0.75rem, calc((100cqh - 3.5rem) / var(--length)), 1.375rem);
 		flex-direction: column;
+		justify-content: space-between;
+		gap: 0.5rem;
 		padding: 0.75rem 0.5rem;
 	}
 
+	.v .entry .script {
+		flex: none;
+	}
+
 	.v .entry :global(.mongol) {
-		max-height: 100%;
+		max-height: none;
+		white-space: nowrap;
 	}
 </style>

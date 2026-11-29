@@ -241,8 +241,10 @@ export async function seed(): Promise<Seeded> {
 			.get() as { id: number };
 		const before = db
 			.prepare(
-				`SELECT COUNT(*) AS n FROM words WHERE status IN ('ruled', 'proposed', 'rejected')
-				 AND json_extract(doc, '$.review.by') = 1 AND id < ?`
+				`SELECT COUNT(*) AS n FROM words AS w, words AS long
+				 WHERE long.id = ? AND json_extract(w.doc, '$.review.by') = 1
+				 AND (json_extract(w.doc, '$.review.date'), w.id) >
+				     (json_extract(long.doc, '$.review.date'), long.id)`
 			)
 			.get(LONG) as { n: number };
 		db.exec('COMMIT');

@@ -310,12 +310,22 @@
 		max-height: var(--room);
 	}
 
+	/* As many cards under one another as the column holds, filling it; the
+	   import that closes them has the column to itself. */
 	.v .events {
-		display: flex;
+		display: grid;
 		flex: none;
-		align-items: flex-start;
+		grid-template-rows: repeat(auto-fill, minmax(min(19rem, 100%), 1fr));
+		grid-auto-columns: max-content;
+		grid-auto-flow: column;
 		gap: 1rem;
 		height: 100%;
+		max-height: var(--room);
+	}
+
+	.v .events > :global(.beginning) {
+		grid-row: 1 / -1;
+		align-self: stretch;
 	}
 
 	/* In columns: the heading, then a day a column, each after a hairline. */
@@ -338,52 +348,27 @@
 		font-weight: 400;
 	}
 
+	/* Days under one another where the column holds more than one. */
 	.v .days {
+		display: grid;
+		grid-template-rows: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+		grid-auto-columns: max-content;
+		grid-auto-flow: column;
+		align-items: stretch;
 		gap: 0;
+		max-height: var(--room);
 	}
 
 	.v .days li {
-		flex-direction: column;
-		align-items: center;
+		align-items: flex-start;
 		gap: 0.625rem;
-		max-height: 100%;
-		padding: 0 0.75rem;
-	}
-
-	.v .days li + li {
+		min-height: 0;
+		padding: 0 0.875rem;
 		border-left: 1px solid var(--color-hairline);
 	}
 
 	.v .pager {
 		flex: none;
 		flex-direction: column;
-	}
-
-	/* A phone on its side: who and when beside what, not under it. */
-	@media (height < 34rem) {
-		.v .days li {
-			display: grid;
-			grid-template-rows: auto auto minmax(0, 1fr);
-			grid-template-columns: auto auto;
-			gap: 0.5rem 0.625rem;
-			justify-items: center;
-		}
-
-		.v .days .icon {
-			grid-area: 1 / 1;
-		}
-
-		.v .days .text {
-			grid-area: 2 / 1 / -1 / auto;
-		}
-
-		.v .days :global(.who) {
-			grid-area: 1 / 2 / 3 / auto;
-		}
-
-		.v .days :global(.date) {
-			grid-area: 3 / 2;
-			align-self: end;
-		}
 	}
 </style>
