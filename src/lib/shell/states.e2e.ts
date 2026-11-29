@@ -108,6 +108,29 @@ const pastTheEnd = (page: Page): Promise<string[]> =>
 		return found.slice(0, 3);
 	});
 
+/**
+ * On a phone's first screen, a field cut by the window's edge; and one too wide
+ * to be seen whole beside the rail wherever the page is scrolled.
+ */
+const cutFields = (page: Page): Promise<string[]> =>
+	page.evaluate(() => {
+		const found: string[] = [];
+		const rail = document.querySelector('main')!.getBoundingClientRect().left;
+		for (const e of document.querySelectorAll<HTMLElement>('main :is(input, textarea, select)')) {
+			if (e.getAttribute('type') === 'hidden' || e.closest('dialog')) continue;
+			if (!e.checkVisibility() || getComputedStyle(e).clipPath === 'inset(50%)') continue;
+			const r = e.getBoundingClientRect();
+			if (r.width < 3) continue;
+			const name = e.getAttribute('name') ?? e.className;
+			if (r.left < innerWidth - 1 && r.right > innerWidth + 1)
+				found.push(
+					`${name} is cut at ${Math.round(innerWidth - r.left)} of ${Math.round(r.width)}`
+				);
+			if (r.width > innerWidth - rail) found.push(`${name} is ${Math.round(r.width)}px wide`);
+		}
+		return found;
+	});
+
 /** Suggestions whose Cyrillic is cut, so that they cannot be told apart. */
 const cutWords = (options: Locator): Promise<string[]> =>
 	options
@@ -141,6 +164,53 @@ const smallLetters = async (page: Page, language: string): Promise<string[]> =>
 						.filter((e) => parseFloat(getComputedStyle(e).fontSize) < 14)
 						.map((e) => `"${e.textContent?.trim()}" is ${getComputedStyle(e).fontSize}`)
 				);
+
+/**
+ * A list whose items differ in size along it, or of which a part of one shows
+ * at the list's edge, or with a word that comes near the next one's.
+ */
+const unevenItems = (page: Page, list: string, items: string, language: string) =>
+	page.locator(list).evaluate(
+		(list, { items, upright }) => {
+			const found: string[] = [];
+			const box = list.getBoundingClientRect();
+			const all = [...list.querySelectorAll(items)];
+			const sizes = all.map((e) => {
+				const r = e.getBoundingClientRect();
+				return [Math.round(r.width), Math.round(r.height)].join(' by ');
+			});
+			if (new Set(sizes).size > 1) found.push(`they are ${[...new Set(sizes)].join(', ')}`);
+			all.forEach((e, i) => {
+				const r = e.getBoundingClientRect();
+				const next = all[i + 1]?.getBoundingClientRect();
+				if (upright ? next && next.left < r.right - 1 : next && next.top < r.bottom - 1)
+					found.push(`item ${i} does not come before the next`);
+				const seen = upright
+					? Math.min(r.right, box.right) - Math.max(r.left, box.left)
+					: Math.min(r.bottom, box.bottom) - Math.max(r.top, box.top);
+				const size = upright ? r.width : r.height;
+				if (seen > 2 && seen < size - 2)
+					found.push(`${Math.round(seen)}px of ${size} of item ${i} shows`);
+				const word = e.querySelector('.bichig')?.getBoundingClientRect();
+				if (!word) return;
+				const clear = upright
+					? Math.min(word.left - r.left, r.right - word.right, word.top - r.top)
+					: Math.min(word.top - r.top, r.bottom - word.bottom);
+				if (clear < (upright ? 2 : 8))
+					found.push(`the word of item ${i} is ${Math.round(clear)}px from its edge`);
+			});
+			const { bottom } = box;
+			if (bottom > innerHeight + 1) found.push(`the list ends ${Math.round(bottom)}px down`);
+			return found.slice(0, 6);
+		},
+		{ items, upright: language === 'bichig' }
+	);
+
+/** The suggestions: none cut, all of one size, only whole ones, each word apart. */
+const evenSuggestions = async (page: Page, language: string): Promise<string[]> => [
+	...(await cutWords(page.getByRole('option'))),
+	...(await unevenItems(page, 'main [role="listbox"]', '[role="option"]', language))
+];
 
 interface State {
 	id: string;
@@ -204,13 +274,13 @@ const STATES: State[] = [
 		id: `suggestions for "${word}"`,
 		path: '',
 		act: type(word),
-		more: (page: Page) => cutWords(page.getByRole('option'))
+		more: evenSuggestions
 	})),
 	{
 		id: 'suggestions on the search page',
 		path: '/search',
 		act: type('ш'),
-		more: (page) => cutWords(page.getByRole('option'))
+		more: evenSuggestions
 	},
 	{
 		id: 'deleting the account',
@@ -250,6 +320,28 @@ const STATES: State[] = [
 		who: 'contributor',
 		act: send,
 		root: 'main',
+		more: ownErrors
+	},
+	{
+		id: 'new word, already here',
+		path: '/new',
+		who: 'contributor',
+		act: async (page) => {
+			await page.locator('main input[name="cyrillic"]').first().fill('аа');
+			await page.locator('.dups li').nth(1).waitFor();
+		},
+		root: '.dups',
+		more: (page, language) => unevenItems(page, '.dups .list', 'li', language)
+	},
+	{
+		id: 'the log, a number sent empty',
+		path: '/log',
+		act: async (page) => {
+			await page.locator('main details.check > summary').click();
+			await page.locator('main .check .hash summary').click();
+			await page.locator('main .jump button').click();
+		},
+		root: 'main details.check',
 		more: ownErrors
 	},
 	{
@@ -304,10 +396,10 @@ const STATES: State[] = [
 		id: 'letter by letter',
 		path: '/w/3230',
 		act: async (page) => {
-			const closed = page.locator('main details:not([open]):has(.letters) > summary');
+			const closed = page.locator('main details:not([open]) > summary');
 			while ((await closed.count()) > 0) await closed.first().click();
 		},
-		root: 'details:has(.letters)',
+		root: 'main',
 		more: smallLetters
 	}
 ];
@@ -358,11 +450,70 @@ test.describe('the bichig site', () => {
 					await page.goto(path || '/');
 					await settled(page);
 					const place = `${p.id} at ${size.width}×${size.height}`;
+					if (size.width < 640) expect.soft(await cutFields(page), place).toEqual([]);
 					expect.soft(await uprightDigits(page), place).toEqual([]);
 					expect.soft(await pastTheEnd(page), place).toEqual([]);
 					expect.soft(await outOfReach(page.locator('main')), place).toEqual([]);
 				});
 			}
 		});
+	}
+});
+
+test.describe('the keys on suggestions', () => {
+	for (const language of LANGUAGES) {
+		test(`walk the list as it is laid, in ${language.id}`, async ({ page }) => {
+			await page.setViewportSize({ width: 390, height: 844 });
+			await page.goto(language.prefix || '/');
+			await settled(page);
+			await type('гал')(page);
+			const field = page.getByRole('main').getByRole('combobox');
+			const at = async () => {
+				const id = await field.getAttribute('aria-activedescendant');
+				const ids = await page.getByRole('option').evaluateAll((all) => all.map((e) => e.id));
+				return id === null ? -1 : ids.indexOf(id);
+			};
+			const inSight = () =>
+				page.evaluate(() => {
+					const list = document.querySelector('main [role="listbox"]')!.getBoundingClientRect();
+					const r = document.querySelector('[aria-selected="true"]')!.getBoundingClientRect();
+					return (
+						r.left >= list.left - 2 &&
+						r.right <= list.right + 2 &&
+						r.top >= list.top - 2 &&
+						r.bottom <= list.bottom + 2
+					);
+				});
+			const bichig = language.id === 'bichig';
+			const [on, back] = bichig ? ['ArrowRight', 'ArrowLeft'] : ['ArrowDown', 'ArrowUp'];
+			expect(await page.getByRole('listbox').getAttribute('aria-orientation')).toBe(
+				bichig ? 'horizontal' : null
+			);
+			// Until a word is under the keyboard, → moves in what is typed.
+			await page.keyboard.press('ArrowRight');
+			expect(await at()).toBe(-1);
+			await page.keyboard.press('ArrowDown');
+			expect(await at()).toBe(0);
+			for (let i = 1; i < 7; i++) {
+				await page.keyboard.press(on);
+				expect(await at()).toBe(i);
+				expect(await inSight(), `word ${i} is in sight`).toBe(true);
+			}
+			await page.keyboard.press(back);
+			expect(await at()).toBe(5);
+			expect(await inSight()).toBe(true);
+			await page.keyboard.press('Escape');
+			await expect(page.locator('main [role="listbox"]')).toBeHidden();
+		});
+	}
+});
+
+test('a role’s badge has the role’s colour on a profile', async ({ page }) => {
+	for (const [who, tone] of [
+		['editor', 'accent'],
+		['contributor', 'neutral']
+	] as const) {
+		await page.goto(`/en/u/${seeded.ids[who]}`);
+		await expect(page.locator('main .facts .badge')).toHaveClass(new RegExp(`\\b${tone}\\b`));
 	}
 });

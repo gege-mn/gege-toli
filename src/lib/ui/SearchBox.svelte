@@ -11,13 +11,20 @@
 
 	/** How long typing must pause before suggestions are asked for. */
 	export const SUGGEST_DELAY = 150;
+
+	// A row's height, in rem, and the em of script it holds at the smallest size that
+	// is read with ease. A longer word, one in twenty, is told by its Cyrillic.
+	const ROW = 6.25;
+	const ROW_HOLDS = 5.9;
+	const MAX_ROWS = 4;
+	const MIN_ROWS = 2;
 </script>
 
 <script lang="ts">
 	// The search field: a form that sends the query to /search, which is all it
 	// is without JavaScript. With it, the field is a combobox that suggests
-	// words as one types (ARIA's pattern: ↓ ↑ walk the list, Enter goes to the
-	// word, Escape closes it), and a button opens ScriptInput for typing bichig.
+	// words as one types (ARIA's pattern: ↓ ↑ walk the list, → ← too where it
+	// is columns, Enter goes to the word, Escape closes it), and a button opens ScriptInput for typing bichig.
 	// Bichig can also be pasted straight in. It lies flat in both modes, since
 	// what is typed in it is mostly Cyrillic or Latin.
 	import { onMount, tick } from 'svelte';
@@ -29,7 +36,7 @@
 	import { debounce, Latest, onKey, withOptions, type ListState } from './combobox.ts';
 	import Dialog from './Dialog.svelte';
 	import Icon from './Icon.svelte';
-	import { letterLength } from './length.ts';
+	import { measureLength } from './length.ts';
 	import { lintLocale, scriptInputLabels } from './script-labels.ts';
 	import { say, spoken } from './words.ts';
 
@@ -66,7 +73,11 @@
 	let enhanced = $state(false);
 	let focused = $state(false);
 	let arrived = false;
-	let items = $state.raw<SuggestItem[]>([]);
+	/** Each with how long its word runs down its column, in em. */
+	let items = $state.raw<(SuggestItem & { length: number })[]>([]);
+	let options = $state<HTMLUListElement>();
+	/** How many whole rows of the list the window has room for. */
+	let rows = $state(MAX_ROWS);
 	let list = $state<ListState>({ open: false, active: -1, count: 0 });
 	let announcement = $state('');
 	let form = $state<HTMLFormElement>();
@@ -84,8 +95,15 @@
 	async function show(text: string) {
 		const found = await suggest.ask(text);
 		if (found === null || text !== value.trim()) return;
-		items = found;
+		const lengths = await Promise.all(found.map((item) => measureLength(item.bichig)));
+		if (text !== value.trim()) return;
+		items = found.map((item, i) => ({ ...item, length: lengths[i] }));
 		list = withOptions(found.length, focused);
+		if (list.open) {
+			await tick();
+			options?.scrollTo({ left: 0, top: 0 });
+			makeRoom();
+		}
 		if (focused) {
 			announcement = spoken(
 				found.length > 0
@@ -93,6 +111,47 @@
 					: m.search_suggestNone
 			);
 		}
+	}
+
+	// Whole rows down to the window's end; where even two do not fit, as on a phone
+	// on its side, the field is brought to the top of the window first.
+	function makeRoom() {
+		if (vertical || !options || !form) return;
+		const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+		const room = () =>
+			(window.visualViewport?.height ?? window.innerHeight) -
+			options!.getBoundingClientRect().top -
+			1.5 * rem;
+		const wanted = Math.min(MIN_ROWS, items.length);
+		if (room() < wanted * ROW * rem) form.scrollIntoView({ block: 'start', behavior: 'instant' });
+		rows = Math.min(MAX_ROWS, Math.max(wanted, Math.floor(room() / (ROW * rem))));
+	}
+
+	/** Brings the option under the keyboard into the list's window. */
+	function follow() {
+		const option = options?.children[list.active];
+		if (!options || !option) return;
+		const box = options.getBoundingClientRect();
+		const r = option.getBoundingClientRect();
+		options.scrollBy({
+			left: Math.min(0, r.left - box.left) + Math.max(0, r.right - box.right),
+			top: Math.min(0, r.top - box.top) + Math.max(0, r.bottom - box.bottom),
+			behavior: 'instant'
+		});
+	}
+
+	// A wheel goes along the columns, one at a time: the list snaps to whole ones.
+	let turned = 0;
+	function wheel(event: WheelEvent) {
+		const option = options?.firstElementChild;
+		if (!vertical || !options || !option || event.ctrlKey) return;
+		if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+		event.preventDefault();
+		const { width } = option.getBoundingClientRect();
+		turned += event.deltaY * (event.deltaMode === 0 ? 1 : 16);
+		if (Math.abs(turned) < width / 2) return;
+		options.scrollBy({ left: Math.sign(turned) * width, behavior: 'instant' });
+		turned = 0;
 	}
 
 	const ask = debounce((text: string) => void show(text), SUGGEST_DELAY);
@@ -130,10 +189,11 @@
 
 	function keydown(event: KeyboardEvent) {
 		if (!enhanced || event.isComposing) return;
-		const result = onKey(list, event.key, event.altKey);
+		const result = onKey(list, event.key, event.altKey, vertical);
 		if (result.do === 'none') return;
 		event.preventDefault();
 		list = result.state;
+		if (result.do === 'move') follow();
 		if (result.do === 'choose') {
 			const item = items[result.index];
 			if (item) choose(item);
@@ -251,13 +311,19 @@
 
 	{#if enhanced}
 		<ul
+			bind:this={options}
 			id={listId}
 			class="options"
 			role="listbox"
 			aria-label={spoken(m.search_suggestions)}
+			aria-orientation={vertical ? 'horizontal' : undefined}
 			hidden={!list.open}
+			style:--row="{ROW}rem"
+			style:--rows={rows}
+			onwheel={wheel}
 		>
 			{#each items as item, i (item.id)}
+				{@const matched = item.text && item.text !== item.bichig && item.text !== item.roman}
 				<!-- Focus stays in the field: the keys move through these, as the pattern has it. -->
 				<!-- svelte-ignore a11y_click_events_have_key_events -->
 				<li
@@ -266,21 +332,23 @@
 					class="option"
 					aria-selected={i === list.active}
 					onmousedown={(e) => e.preventDefault()}
-					onmousemove={() => {
+					onmousemove={(e) => {
+						// A list scrolled under a still pointer moves nothing.
+						if (e.movementX === 0 && e.movementY === 0) return;
 						if (list.active !== i) list = { ...list, active: i };
 					}}
 					onclick={() => choose(item)}
 				>
-					<span class="glyph" aria-hidden="true" style:--length={letterLength(item.bichig)}>
-						<Bichig text={item.bichig} size="var(--glyph)" />
+					<span class="glyph" aria-hidden="true" style:--length={item.length}>
+						{#if vertical || item.length <= ROW_HOLDS}
+							<Bichig text={item.bichig} size="var(--glyph)" />
+						{/if}
 					</span>
 					<span class="what">
 						<span class="cyrillic" lang="mn-Cyrl">{item.cyrillic}</span>
-						<span class="roman" lang="mn-Latn">{item.roman}</span>
+						{#if !vertical}<span class="roman" lang="mn-Latn">{item.roman}</span>{/if}
 					</span>
-					{#if item.text && item.text !== item.bichig && item.text !== item.roman}
-						<span class="matched">{item.text}</span>
-					{/if}
+					{#if matched && !vertical}<span class="matched">{item.text}</span>{/if}
 				</li>
 			{/each}
 		</ul>
@@ -437,14 +505,11 @@
 	.options {
 		position: absolute;
 		top: calc(100% + 0.375rem);
-		right: 0;
-		left: 0;
 		z-index: 20;
-		max-height: min(26rem, 60dvh);
 		margin: 0;
-		padding: 0.375rem;
 		overflow: auto;
 		overscroll-behavior: contain;
+		scrollbar-width: thin;
 		border: 1px solid var(--color-hairline);
 		border-radius: var(--radius-lg);
 		background: var(--color-sheet);
@@ -455,28 +520,26 @@
 		display: none;
 	}
 
-	/* A row is as tall as its word: a long one is never set too small to read. */
 	.option {
+		position: relative;
 		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		min-height: 3.25rem;
-		padding: 0.375rem 0.75rem;
-		border-radius: var(--radius-sm);
 		cursor: pointer;
+		scroll-snap-align: start;
+	}
+
+	.option + .option::before {
+		content: '';
+		position: absolute;
+		background: var(--color-hairline);
 	}
 
 	.option[aria-selected='true'] {
 		background: var(--color-wash);
-		box-shadow: inset 2px 0 0 var(--color-acc);
 	}
 
 	.glyph {
-		--glyph: clamp(1rem, calc(2.75rem / var(--length)), 1.375rem);
 		display: flex;
 		flex: none;
-		justify-content: center;
-		width: 1.75rem;
 		color: var(--color-ink);
 	}
 
@@ -487,46 +550,57 @@
 		white-space: nowrap;
 	}
 
+	.cyrillic {
+		font-weight: 600;
+	}
+
+	/* ---------- across: rows of one height, and only whole ones ---------- */
+
+	.search:not(.v) .options {
+		right: 0;
+		left: 0;
+		max-height: calc(var(--rows) * var(--row) + 2px);
+		scroll-snap-type: y mandatory;
+	}
+
+	.search:not(.v) {
+		scroll-margin-top: 4.5rem;
+	}
+
+	.search:not(.v) .option {
+		align-items: center;
+		gap: 0.75rem;
+		height: var(--row);
+		padding-inline: 1rem;
+	}
+
+	.search:not(.v) .option + .option::before {
+		inset: 0 1rem auto;
+		height: 1px;
+	}
+
+	.search:not(.v) .option[aria-selected='true'] {
+		box-shadow: inset 2px 0 0 var(--color-acc);
+	}
+
+	.search:not(.v) .glyph {
+		--glyph: clamp(0.8rem, calc((var(--row) - 1.5rem) / var(--length)), 1.5rem);
+		justify-content: center;
+		width: 2rem;
+	}
+
 	.what {
 		display: flex;
 		flex: 1;
-		align-items: baseline;
-		gap: 0.625rem;
+		flex-direction: column;
+		gap: 0.125rem;
 		min-width: 0;
+		line-height: 1.3;
 	}
 
 	.what .cyrillic,
 	.what .roman {
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	/* A long romanization gives way before the word does. */
-	.what .roman {
-		flex: 0 1000 auto;
-	}
-
-	/* A narrow list tells its words apart by their Cyrillic, read whole. */
-	@container (width < 22rem) {
-		.option {
-			gap: 0.5rem;
-			padding-inline: 0.5rem;
-		}
-
-		.what .cyrillic {
-			overflow-wrap: anywhere;
-			white-space: normal;
-		}
-
-		.what .roman,
-		.matched {
-			display: none;
-		}
-	}
-
-	.cyrillic {
-		font-weight: 600;
+		overflow-wrap: anywhere;
 	}
 
 	.roman,
@@ -543,14 +617,84 @@
 		white-space: nowrap;
 	}
 
-	/* On the bichig site the field lies flat on the canvas, as wide as a
-	   phone allows (a page with columns before it says how wide in
-	   `--field`); the list under it stays inside the window's height. */
+	@container (width < 22rem) {
+		.matched {
+			display: none;
+		}
+	}
+
+	/* ---------- on the bichig site: columns of one width, the word and its
+	   Cyrillic lying beside it, and only whole ones ---------- */
+
+	/* The field lies flat on the canvas, as wide as a phone allows (a page
+	   with columns before it says how wide in `--field`); the list hangs from
+	   it inside the window's height. */
 	.v {
 		width: var(--field, min(30rem, calc(100vw - var(--rail) - 2 * var(--space))));
 	}
 
 	.v .options {
-		max-height: min(36rem, calc(var(--room) - 5.25rem));
+		--cols: 4;
+		--col: calc((100cqi - 2px) / var(--cols));
+		left: 0;
+		display: grid;
+		grid-auto-columns: var(--col);
+		grid-auto-flow: column;
+		max-width: 100%;
+		height: min(15rem, calc(var(--room) - 5.25rem));
+		scroll-snap-type: x mandatory;
+	}
+
+	.v .options[hidden] {
+		display: none;
+	}
+
+	@container (width >= 24rem) {
+		.v .options {
+			--cols: 6;
+		}
+	}
+
+	/* Beside a phone's heading the field is too narrow for a list of columns,
+	   which comes out to the left over it. */
+	@container (width < 16rem) {
+		.v .options {
+			--col: 4rem;
+			--largest: 1.375rem;
+			right: 0;
+			left: auto;
+			max-width: calc(round(down, 100vw - var(--rail) - 2 * var(--space) - 2px, var(--col)) + 2px);
+		}
+	}
+
+	.v .option {
+		--tall: calc(min(15rem, var(--room) - 5.25rem) - 2.125rem);
+		align-items: flex-start;
+		justify-content: center;
+		gap: 0.125rem;
+		min-width: 0;
+		/* A letter's dots reach left of its line. */
+		padding: 1rem 0.25rem 1rem 0.75rem;
+	}
+
+	.v .option + .option::before {
+		inset: 1rem auto 1rem 0;
+		width: 1px;
+	}
+
+	.v .option[aria-selected='true'] {
+		box-shadow: inset 0 2px 0 var(--color-acc);
+	}
+
+	.v .glyph {
+		--glyph: clamp(0.8rem, calc(var(--tall) / var(--length)), var(--largest, 1.625rem));
+	}
+
+	.v .what {
+		flex: none;
+		max-height: 100%;
+		writing-mode: vertical-lr;
+		font-size: 0.9375rem;
+		line-height: 1.25;
 	}
 </style>

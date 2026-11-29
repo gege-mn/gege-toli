@@ -5,7 +5,7 @@
 	// failed one, trying again.
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
-	import { PLACEHOLDER } from '#lib/search/examples.ts';
+	import { PLACEHOLDER, SHORT_PLACEHOLDER } from '#lib/search/examples.ts';
 	import { delocalize, isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import SearchBox from '#lib/ui/SearchBox.svelte';
@@ -37,7 +37,7 @@
 	{#if page.status === 404}
 		<div class="search" data-scrolls>
 			<p class="label"><Text of={m.errorSearch} /></p>
-			<SearchBox placeholder={PLACEHOLDER} />
+			<SearchBox placeholder={PLACEHOLDER} short={SHORT_PLACEHOLDER} />
 		</div>
 	{/if}
 	<div class="actions">
@@ -190,6 +190,31 @@
 	@media (width < 40rem) {
 		.v h1 {
 			font-size: 1.75rem;
+		}
+
+		.v .words {
+			min-width: calc(100vw - var(--rail) - var(--space) - 4.75rem);
+		}
+	}
+
+	/* A phone held upright has the height to stand one line under another, and
+	   so the width for the whole field beside them. */
+	@media (width < 40rem) and (height >= 40rem) {
+		.v .words {
+			flex-direction: column;
+			min-width: 0;
+		}
+
+		.v .words :global(.mongol) {
+			max-height: calc(var(--room) / 2);
+		}
+
+		.v .search {
+			flex-direction: column-reverse;
+		}
+
+		.v .search :global(form) {
+			width: calc(100vw - var(--rail) - 2 * var(--space) - 9rem);
 		}
 	}
 </style>

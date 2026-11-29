@@ -16,6 +16,7 @@
 	import Card from '#lib/ui/Card.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { sayNumbered } from '#lib/ui/format.ts';
+	import { letterLength } from '#lib/ui/length.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -107,9 +108,13 @@
 						{#each duplicates as d (d.id)}
 							<li>
 								<a class="dup" href={localize(`/w/${d.id}`)}>
-									<Bichig text={d.bichig} twin={d.cyrillic[0]} size="lg" />
-									<span class="words" lang="mn-Cyrl">{d.cyrillic.join(', ')}</span>
-									<span class="figure number"><Figure of={sayNumbered(d.id)} /></span>
+									<span class="script" style:--length={letterLength(d.bichig)}>
+										<Bichig text={d.bichig} twin={d.cyrillic[0]} size="var(--glyph)" />
+									</span>
+									<span class="said">
+										<span class="words" lang="mn-Cyrl">{d.cyrillic.join(', ')}</span>
+										<span class="figure number"><Figure of={sayNumbered(d.id)} /></span>
+									</span>
 								</a>
 								<span class="tags">
 									<StatusBadge status={d.status} />
@@ -175,30 +180,43 @@
 	}
 
 	.list {
-		display: flex;
-		gap: 0.75rem;
+		display: grid;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.list li {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem 1rem;
-	}
-
 	.dup {
-		display: inline-flex;
+		display: flex;
 		align-items: center;
 		gap: 0.75rem;
+		min-width: 0;
 		color: inherit;
 		text-decoration: none;
 	}
 
 	.dup:hover .words {
 		color: var(--color-acc);
+	}
+
+	.script {
+		display: flex;
+		flex: none;
+		justify-content: center;
+	}
+
+	.script :global(.bichig) {
+		max-height: none;
+		line-height: 1.15;
+		white-space: nowrap;
+	}
+
+	.said {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.125rem 0.75rem;
+		min-width: 0;
 	}
 
 	.number {
@@ -221,8 +239,36 @@
 		max-width: 46rem;
 	}
 
+	/* Rows of one height, the way to suggest at the end of each. */
 	.h .list {
-		flex-direction: column;
+		grid-auto-rows: minmax(6rem, 1fr);
+		margin-top: 0.25rem;
+	}
+
+	.h .list li {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto auto;
+		align-items: center;
+		gap: 0.5rem 1rem;
+		padding: 0.75rem 0 0.75rem 0.375rem;
+		border-top: 1px solid var(--color-hairline);
+	}
+
+	.h .script {
+		--glyph: clamp(0.8rem, calc(4.5rem / var(--length)), 1.5rem);
+		width: 2rem;
+	}
+
+	@media (width < 40rem) {
+		.h .list li {
+			grid-template-columns: minmax(0, 1fr);
+			justify-items: start;
+		}
+
+		.h .tags,
+		.h .list li > :global(.button) {
+			margin-left: 2.75rem;
+		}
 	}
 
 	.v {
@@ -237,24 +283,80 @@
 		height: 100%;
 	}
 
-	.v .list,
-	.v .list li,
-	.v .dup {
-		flex-direction: row;
-		align-items: flex-start;
-		max-height: 100%;
+	.v .hint :global(.mongol) {
+		max-height: calc(var(--room) - 3rem);
+	}
+
+	/* Columns of one width: the word and its Cyrillic, all as long, so that
+	   what is under them stands level. */
+	.v .list {
+		--tall: 14rem;
+		grid-auto-columns: 1fr;
+		grid-auto-flow: column;
+		height: 100%;
 	}
 
 	.v .list li {
+		display: flex;
 		flex-direction: column;
 		align-items: center;
+		gap: 1rem;
+		padding: 0.25rem 1rem;
+		border-left: 1px solid var(--color-hairline);
 	}
 
-	.v .words {
+	.v .dup {
+		align-items: flex-start;
+		gap: 0.5rem;
+		height: var(--tall);
+	}
+
+	.v .script {
+		--glyph: clamp(0.8rem, calc(var(--tall) / var(--length)), 2rem);
+	}
+
+	.v .said {
+		flex-direction: column;
+		align-items: flex-start;
+		flex-wrap: nowrap;
+		max-height: 100%;
 		writing-mode: vertical-lr;
+	}
+
+	.v .tags {
+		flex-wrap: nowrap;
+		align-items: flex-start;
+	}
+
+	@media (height < 34rem) {
+		.v .list li {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+
+		.v .dup {
+			height: calc(var(--room) - 2.5rem);
+		}
 	}
 
 	.v .none :global(.mongol) {
 		max-height: var(--room);
+	}
+
+	/* A phone's first screen is what this is for, in large words; the first
+	   field starts whole on the next, not cut by the window's edge. */
+	@media (width < 40rem) {
+		.v > :global(.head) {
+			flex: none;
+			min-width: calc(100vw - var(--rail) - var(--space));
+		}
+
+		.v > :global(.head h1) {
+			font-size: 2.25rem;
+		}
+
+		.v > :global(.head .about) {
+			font-size: 1.25rem;
+		}
 	}
 </style>

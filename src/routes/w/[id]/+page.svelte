@@ -471,7 +471,10 @@
 		grid-area: script;
 	}
 
+	/* Over the word, whose line is wider than its ink. */
 	.tools {
+		position: relative;
+		z-index: 1;
 		grid-area: tools;
 		justify-self: start;
 	}

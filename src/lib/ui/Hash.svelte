@@ -1,6 +1,7 @@
 <script lang="ts">
-	// A hash, short, opening to the whole of it. Written across in every
-	// language: it is hexadecimal, read and compared character by character.
+	// A hash, short, opening to the whole of it. On the bichig site it lies on its
+	// side, as every Latin letter and digit does.
+	import { isVertical } from '#lib/shell/locale.ts';
 	import { shortHash } from './events.ts';
 	import { spoken, type Label } from './words.ts';
 
@@ -14,7 +15,7 @@
 	let { hash, label, class: className }: Props = $props();
 </script>
 
-<details class={['hash', className]}>
+<details class={['hash', isVertical() && 'v', className]}>
 	<summary aria-label={`${spoken(label)}: ${shortHash(hash)}`}>
 		<code translate="no">{shortHash(hash)}</code><span class="more" aria-hidden="true">…</span>
 	</summary>
@@ -67,5 +68,20 @@
 		line-height: 1.45;
 		word-break: break-all;
 		user-select: all;
+	}
+
+	.v {
+		max-height: 100%;
+		writing-mode: vertical-lr;
+	}
+
+	.v summary {
+		padding: 0.375rem 0.125rem;
+	}
+
+	.v .full {
+		max-width: none;
+		max-height: min(17rem, calc(var(--room) - 1rem));
+		margin: 0 0 0 0.375rem;
 	}
 </style>

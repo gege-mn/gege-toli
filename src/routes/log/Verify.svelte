@@ -90,8 +90,8 @@
 		font-family: var(--font-mono);
 	}
 
-	/* In columns: the words stand as columns; the files and the code lie across,
-	   as code is written. */
+	/* In columns: the words stand as columns, and the files and the code lie on
+	   their side in columns of their own, as every Latin letter and digit does. */
 	:global(.verify.v) {
 		height: 100%;
 	}
@@ -107,23 +107,31 @@
 		font-size: 1.0625rem;
 	}
 
-	:global(.verify.v) :global(.mongol) {
+	:global(.card.verify.v) p :global(.mongol) {
 		--leading: 1.5;
-		max-height: 100%;
+		max-height: calc(var(--room) - 4.25rem);
+	}
+
+	:global(.verify.v) .files,
+	:global(.verify.v) pre {
+		align-self: flex-start;
+		max-height: calc(var(--room) - 4rem);
+		writing-mode: vertical-lr;
 	}
 
 	:global(.verify.v) .files {
-		flex-direction: column;
-		align-self: flex-start;
+		align-items: flex-start;
+	}
+
+	:global(.verify.v) .files a {
+		padding: 0.5rem 0.25rem;
 	}
 
 	:global(.verify.v) pre {
-		align-self: flex-start;
-		max-height: 100%;
-		overflow: auto;
-	}
-
-	:global(.verify.v) .code {
-		width: 38rem;
+		flex: none;
+		padding: 1rem 0.875rem;
+		overflow: visible;
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
 	}
 </style>

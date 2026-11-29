@@ -300,4 +300,11 @@
 		--leading: 1.3;
 		max-height: 8rem;
 	}
+
+	/* On a phone the search starts whole on the next screen. */
+	@media (width < 40rem) {
+		.v h1 {
+			min-width: calc(100vw - var(--rail) - var(--space) - 14rem);
+		}
+	}
 </style>

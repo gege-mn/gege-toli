@@ -227,7 +227,9 @@ The texts, the downloads and the contributors:
   to which word or person, who did it and when, in the page's script and
   numbers; each line's number leads to `/log/[n]`, and its short hash shows
   only on wide screens. The chain's head, the jump to an event and the
-  sample that checks the chain are folded in a `details` at the end.
+  sample that checks the chain are folded in a `details` at the end; on the
+  bichig site the hash, the file names and the code lie on their side in
+  columns, as every Latin letter and digit does.
   `/log/[n]` leads with the word, on its tile across and on `WordCanvas` on
   the bichig site, as a suggestion's page has it, under what happened and the event's number, and says in words whether the
   event matches the log (its hash and
@@ -828,7 +830,15 @@ the rest.
   ARIA combobox over `/api/suggest` (typing debounced 150 ms, each new ask
   aborting the one before and a late answer dropped: `combobox.ts`), and a
   button opens `ScriptInput` in a dialog, loaded only then, for typing
-  bichig. Bichig can be pasted into the field as it is.
+  bichig. Bichig can be pasted into the field as it is. The suggestions are
+  rows of one height across, as many whole ones as the window has room for
+  under the field, each word measured (`measureLength`) and sized to its row, a
+  word too long for that at 0.8rem left to its Cyrillic and romanization. On
+  the bichig site they are columns of one width and height running to the
+  right, the word and its Cyrillic on its side, snapped so that only whole ones
+  show: ↓ and ↑ walk them, and → and ← too once one is under the keyboard
+  (`aria-orientation="horizontal"`), the wheel goes along them, and the one
+  under the keyboard is always in sight.
 - `/search` groups a page of hits (`groupHits`, `src/lib/search/results.ts`):
   live misspellings first as "did you mean", then headword, other spelling,
   bichig, romanization, loose and substring, entries matched by one form side
@@ -1222,7 +1232,11 @@ the history.
   `--form-room` is the height a form gives each field. In a shorter window all
   of it follows along the line. What the browser itself finds wrong with a
   field (`required`, an address) is said in the page's words beside the field,
-  not in the browser's bubble (`ownWords` in `src/lib/ui/validity.ts`).
+  not in the browser's bubble (`ownWords` in `src/lib/ui/validity.ts`). On a
+  bichig phone no field is cut by the window's edge as the page opens: where the
+  heading's columns leave a field too little room, the heading keeps the first
+  screen to itself and the form starts on the next. `/new` lists the words
+  already in the dictionary in rows of one height, or columns of one width.
   `RadioGroup` (choices as cards, side by side
   in bichig) and `Turnstile` are in the kit; numbers and dates from data go
   through `sayNumber`, `sayNumeral`, `sayNumbered` (`№ n`), `sayDate` or
@@ -1468,8 +1482,10 @@ entry page to it too, and to a table of how large each window sets a word
 raises the table. `states.e2e.ts`
 measures the pages as they are used: suggestions open, sections and dialogs
 open, forms refused, an admin page without a key; that every control of a bichig
-page can be brought inside the window, clear of what lies over it; and that no
-digit stands upright there. The people, suggestions and events these pages show
+page can be brought inside the window, clear of what lies over it, and no field
+is cut by a phone's edge; that no digit stands upright there; that a list of
+suggestions has items of one size, only whole ones showing and each word clear
+of the next; and that the keys walk it as it is laid. The people, suggestions and events these pages show
 are added to the
 local database by `src/lib/testing/seed.ts`, once. What
 neither can show is checked by eye from `docs/browser-checks.md` before a

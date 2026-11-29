@@ -38,6 +38,7 @@ export const PAGES: {
 	{ id: 'search, nothing found', path: '/search?q=щщщщ' },
 	{ id: 'spelling', path: '/s/аа' },
 	{ id: 'spelling, long', path: '/s/шударгадуулах' },
+	{ id: 'spelling, none', path: '/s/щщщщ', status: 404 },
 	{ id: 'entry, short', path: '/w/3230' },
 	{ id: 'entry, several spellings', path: '/w/850' },
 	{ id: 'entry, rejected', path: '/w/4786' },

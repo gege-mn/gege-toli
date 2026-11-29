@@ -267,4 +267,11 @@
 	.v :global(.part) {
 		height: 100%;
 	}
+
+	/* On a phone the choices start whole on the next screen. */
+	@media (22.5rem <= width < 40rem) {
+		.v .form > :global(.field:first-of-type) {
+			min-width: calc(100vw - 15.75rem);
+		}
+	}
 </style>

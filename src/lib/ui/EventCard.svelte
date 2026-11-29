@@ -7,6 +7,8 @@
 	import type { EntryLink, EventView } from '#lib/history.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
+	import Badge from './Badge.svelte';
+	import Byline from './Byline.svelte';
 	import Card from './Card.svelte';
 	import EntryCard from './EntryCard.svelte';
 	import { EVENT_ICON, EVENT_LABEL, FIELD_LABEL } from './events.ts';
@@ -16,8 +18,8 @@
 	import Hash from './Hash.svelte';
 	import { langOf } from './html.ts';
 	import Icon from './Icon.svelte';
-	import Byline from './Byline.svelte';
 	import PersonName from './PersonName.svelte';
+	import { ROLE_TONE } from './roles.ts';
 	import Text from './Text.svelte';
 
 	type People = Readonly<Record<number, { id: number; name: Contributor['name'] | null }>>;
@@ -82,9 +84,11 @@
 	{#if event.role && event.subject !== null}
 		<p class="role">
 			<PersonName person={who(event.subject)} link />
-			<span class="term"><Text of={roleLabel(event.role.from)} /></span>
-			<span class="arrow" aria-hidden="true"><Icon name="arrow-right" size={16} /></span>
-			<span class="term strong"><Text of={roleLabel(event.role.to)} /></span>
+			<span class="turn">
+				<Badge label={roleLabel(event.role.from)} tone={ROLE_TONE[event.role.from]} />
+				<span class="arrow" aria-hidden="true"><Icon name="arrow-right" size={16} /></span>
+				<Badge label={roleLabel(event.role.to)} tone={ROLE_TONE[event.role.to]} />
+			</span>
 		</p>
 	{/if}
 
@@ -193,6 +197,7 @@
 		font-size: 0.8125rem;
 	}
 
+	.turn,
 	.role,
 	.fields,
 	.suggestion,
@@ -307,7 +312,6 @@
 
 	:global(.event.v) .suggestion a,
 	:global(.event.v) .role {
-		white-space: nowrap;
 		writing-mode: vertical-lr;
 	}
 
@@ -319,6 +323,19 @@
 	:global(.event.v) .role {
 		display: block;
 		line-height: 1.45;
+	}
+
+	/* A length, as a text's below: the roles go on into a second column where the
+	   card has no height for both. */
+	@media (height < 34rem) {
+		:global(.event.v) .role {
+			max-height: calc(var(--room) - 2.5rem);
+		}
+	}
+
+	:global(.event.v) .turn {
+		display: inline-flex;
+		gap: 0.375rem;
 	}
 
 	:global(.event.v) .arrow {

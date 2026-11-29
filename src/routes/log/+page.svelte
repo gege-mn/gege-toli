@@ -15,13 +15,15 @@
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import ToolHead from '#lib/ui/ToolHead.svelte';
-	import { spoken } from '#lib/ui/words.ts';
+	import { ownWords } from '#lib/ui/validity.ts';
+	import { spoken, type Message } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 	import Verify from './Verify.svelte';
 
 	let { data }: PageProps = $props();
 
 	const vertical = isVertical();
+	let wrong = $state<Message>();
 	const page = (before?: number | null) => (before ? `/log?before=${before}` : '/log');
 	const who = (id: number) => data.people[id] ?? { id, name: null };
 
@@ -123,10 +125,19 @@
 						placeholder={data.head.id ? String(data.head.id) : undefined}
 						required
 						lang="en"
+						aria-describedby={wrong ? 'log-event-error' : undefined}
+						aria-invalid={wrong ? true : undefined}
+						{@attach ownWords((text) => (wrong = text))}
 					/>
 					<Button label={m.log_go} type="submit" size="sm" />
 				</span>
 			</form>
+			{#if wrong}
+				<p id="log-event-error" class="wrong" role="alert">
+					<Icon name="error" size={16} />
+					<Text of={wrong} />
+				</p>
+			{/if}
 			<Verify />
 		</div>
 	</details>
@@ -207,6 +218,23 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
+	}
+
+	.wrong {
+		display: flex;
+		align-items: center;
+		gap: 0.375rem;
+		margin: 0;
+		color: var(--color-danger);
+		font-size: 0.875rem;
+	}
+
+	.jump input[aria-invalid='true'] {
+		border-color: var(--color-danger);
+	}
+
+	.v .wrong {
+		flex-direction: column;
 	}
 
 	.jump input {
@@ -307,5 +335,13 @@
 	.v :global(.mongol) {
 		--leading: 1.45;
 		max-height: var(--room);
+	}
+
+	/* A phone on its side: the last event, its number and its hash side by side. */
+	@media (height < 34rem) {
+		.v .inside > .head {
+			flex-direction: row;
+			align-items: flex-start;
+		}
 	}
 </style>

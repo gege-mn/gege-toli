@@ -19,6 +19,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import { letterLength } from '#lib/ui/length.ts';
 	import PersonName from '#lib/ui/PersonName.svelte';
+	import { ROLE_TONE } from '#lib/ui/roles.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -125,9 +126,9 @@
 				<PersonName person={who(event.subject)} link />
 				{#if event.role}
 					<span class="role">
-						<Badge label={roleLabel(event.role.from)} />
+						<Badge label={roleLabel(event.role.from)} tone={ROLE_TONE[event.role.from]} />
 						<span class="arrow" aria-hidden="true"><Icon name="arrow-right" size={16} /></span>
-						<Badge label={roleLabel(event.role.to)} tone="accent" />
+						<Badge label={roleLabel(event.role.to)} tone={ROLE_TONE[event.role.to]} />
 					</span>
 				{/if}
 			</p>

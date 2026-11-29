@@ -174,6 +174,15 @@
 		grid-area: new;
 	}
 
+	/* The smallest phone has no room for the field beside the columns: it takes
+	   the next screen. */
+	@media (width < 22.5rem) {
+		.v .rest {
+			width: calc(100vw - var(--rail) - 2 * var(--space));
+			margin-left: calc(100vw - var(--rail) - var(--space) - 8rem);
+		}
+	}
+
 	/* A phone on its side: the question and the field on the first screen. */
 	@media (height < 34rem) {
 		.h {

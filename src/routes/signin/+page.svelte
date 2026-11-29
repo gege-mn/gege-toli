@@ -190,4 +190,11 @@
 	.v :global(.mongol) {
 		max-height: var(--room);
 	}
+
+	/* A small phone: the form starts whole on the next screen. */
+	@media (width < 40rem) and (34rem <= height < 40rem) {
+		.v :global(.head) {
+			min-width: calc(100vw - var(--rail) - var(--space) - 5rem);
+		}
+	}
 </style>

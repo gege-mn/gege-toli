@@ -100,10 +100,16 @@ const closed = (s: ListState): ListState => ({ ...s, open: false, active: -1 });
  * A key in the field, as the ARIA combobox pattern has it: ↓ and ↑ open the list
  * and walk it, round from the last option to the first and through the field;
  * Enter takes the option under the keyboard, or else submits the form; Escape
- * closes the list, and a second Escape empties the field.
+ * closes the list, and a second Escape empties the field. Options that stand side
+ * by side (`across`) are walked with → and ← too, once one of them is under the
+ * keyboard: until then those move in what is typed.
  */
-export function onKey(state: ListState, key: string, alt = false): KeyResult {
+export function onKey(state: ListState, key: string, alt = false, across = false): KeyResult {
 	const { open, active, count } = state;
+	if (across && open && active >= 0 && !alt) {
+		if (key === 'ArrowRight') return onKey(state, 'ArrowDown');
+		if (key === 'ArrowLeft') return onKey(state, 'ArrowUp');
+	}
 	switch (key) {
 		case 'ArrowDown': {
 			if (count === 0) return { do: 'none' };

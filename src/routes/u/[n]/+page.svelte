@@ -26,6 +26,7 @@
 	import type { IconName } from '#lib/ui/icons.ts';
 	import Pagination from '#lib/ui/Pagination.svelte';
 	import PersonName from '#lib/ui/PersonName.svelte';
+	import { ROLE_TONE } from '#lib/ui/roles.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Label, type Words } from '#lib/ui/words.ts';
@@ -149,7 +150,10 @@
 			{/if}
 			{#if name}
 				<p class="facts">
-					{#if person.role}<Badge label={roleLabel(person.role)} tone="accent" />{/if}
+					{#if person.role}<Badge
+							label={roleLabel(person.role)}
+							tone={ROLE_TONE[person.role]}
+						/>{/if}
 					{#if person.joined}
 						<time datetime={person.joined}>
 							<Text of={sayFormatted(m.info_joined, { date: { date: person.joined } })} />
@@ -200,9 +204,9 @@
 					<li>
 						<time datetime={change.at}><Figure of={sayDate(change.at)} /></time>
 						<span class="change">
-							<Badge label={roleLabel(change.from)} />
+							<Badge label={roleLabel(change.from)} tone={ROLE_TONE[change.from]} />
 							<Icon name="arrow-right" size={16} class="arrow" />
-							<Badge label={roleLabel(change.to)} tone="accent" />
+							<Badge label={roleLabel(change.to)} tone={ROLE_TONE[change.to]} />
 						</span>
 						<span class="by">
 							<Text of={m.info_changedBy} />

@@ -335,4 +335,20 @@
 		align-items: flex-start;
 		height: 100%;
 	}
+
+	/* A phone's first screen is the welcome, in large words; the first field
+	   starts whole on the next, not cut by the window's edge. */
+	@media (width < 40rem) {
+		.v .head {
+			min-width: calc(100vw - var(--rail) - var(--space));
+		}
+
+		.v h1 {
+			font-size: 2.25rem;
+		}
+
+		.v .lead {
+			font-size: 1.25rem;
+		}
+	}
 </style>

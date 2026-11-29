@@ -118,6 +118,16 @@ describe('the keys of the combobox', () => {
 		expect(after(state({ active: 0 }), 'ArrowUp').active).toBe(-1);
 	});
 
+	it('walk options that stand side by side with → and ← too, but not from the field', () => {
+		const walk = (s: ListState, key: string) => onKey(s, key, false, true);
+		expect(walk(state({ active: 0 }), 'ArrowRight')).toMatchObject({ state: { active: 1 } });
+		expect(walk(state({ active: 2 }), 'ArrowRight')).toMatchObject({ state: { active: -1 } });
+		expect(walk(state({ active: 0 }), 'ArrowLeft')).toMatchObject({ state: { active: -1 } });
+		expect(walk(state({ active: 1 }), 'ArrowDown')).toMatchObject({ state: { active: 2 } });
+		expect(walk(state(), 'ArrowRight')).toEqual({ do: 'none' });
+		expect(walk(state({ open: false, active: 1 }), 'ArrowLeft')).toEqual({ do: 'none' });
+	});
+
 	it('do nothing with no options', () => {
 		for (const key of ['ArrowDown', 'ArrowUp', 'Enter']) {
 			expect(onKey(state({ count: 0, open: false }), key)).toEqual({ do: 'none' });
