@@ -274,17 +274,6 @@
 		gap: 0.5rem;
 	}
 
-	/* A tall window: a strip has the room's height, the name at its head and
-	   the counts at its foot. */
-	@media (height >= 40rem) {
-		.v .person {
-			flex-direction: column;
-			align-items: center;
-			justify-content: space-between;
-			height: var(--room);
-		}
-	}
-
 	.v .tally div {
 		flex-direction: column;
 		align-items: center;
