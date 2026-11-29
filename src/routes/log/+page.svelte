@@ -48,6 +48,8 @@
 <Seo
 	title={m.seo_logTitle()}
 	description={m.seo_logDescription()}
+	bgTitle={m.log_title}
+	bgDescription={m.log_lead}
 	path={page(data.before)}
 	index={!data.before}
 />

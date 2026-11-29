@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Who did something and when, said one way on every page: "name · date".
-	// The name in ink, linked to their page; the dot and the date dim. On the
+	// The name in ink, linked to their page; the dot and the date dim. A date
+	// that takes a line of its own drops its dot. On the
 	// bichig site the two stand as columns side by side, the gap their dot.
 	// Without a person (an import nobody signed) only the date is said.
 	import type { FullName } from '#lib/people.ts';
@@ -22,12 +23,14 @@
 	const vertical = isVertical();
 </script>
 
-<span class={['byline', vertical ? 'v' : 'h', className]}>
+<span class={['byline', vertical ? 'v' : 'h', person && 'signed', className]}>
 	{#if person}
 		<PersonName {person} link class="who" />
-		<span class="dot" aria-hidden="true">·</span>
 	{/if}
-	<When {at} {time} class="when" />
+	<span class="at">
+		{#if person}<span class="dot" aria-hidden="true">·</span>{/if}
+		<When {at} {time} class="when" />
+	</span>
 </span>
 
 <style>
@@ -35,7 +38,6 @@
 		display: inline-flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0 0.375rem;
 		color: var(--color-dim);
 	}
 
@@ -48,8 +50,35 @@
 		color: var(--color-acc);
 	}
 
-	.h :global(.when) {
+	.h :global(.when),
+	.h .at {
 		white-space: nowrap;
+	}
+
+	/* The dot hangs in a margin before the date, as wide as the one each line
+	   starts with, which is cut off: so it shows only between the two. The cut
+	   leaves room for the name's focus ring. */
+	.h.signed {
+		--dot: 0.875rem;
+		margin-left: calc(-1 * var(--dot));
+		clip-path: inset(-0.5rem -0.5rem -0.5rem calc(var(--dot) - 0.25rem));
+	}
+
+	/* No space of the markup's between the dot and the date. */
+	.h .at {
+		display: inline-flex;
+		align-items: baseline;
+	}
+
+	.h.signed > :global(.who) {
+		margin-left: var(--dot);
+	}
+
+	.h .dot {
+		display: inline-block;
+		width: var(--dot);
+		padding-right: 0.25rem;
+		text-align: center;
 	}
 
 	.v {
@@ -62,6 +91,10 @@
 	.v :global(.when) {
 		writing-mode: vertical-lr;
 		white-space: nowrap;
+	}
+
+	.v .at {
+		display: contents;
 	}
 
 	.v .dot {

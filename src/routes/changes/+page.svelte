@@ -51,6 +51,8 @@
 <Seo
 	title={m.seo_changesTitle()}
 	description={m.seo_changesDescription()}
+	bgTitle={m.changes_title}
+	bgDescription={m.changes_lead}
 	path={route(data.filter, data.before)}
 	index={indexed}
 />

@@ -37,6 +37,8 @@
 <Seo
 	title={m.seoInfoContributorsTitle()}
 	description={m.seoInfoContributorsDescription()}
+	bgTitle={m.info_peopleTitle}
+	bgDescription={m.info_peopleLead}
 	path={data.page === 1 ? '/contributors' : `/contributors?page=${data.page}`}
 />
 

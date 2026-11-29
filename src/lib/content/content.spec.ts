@@ -189,6 +189,12 @@ describe('bichig texts', () => {
 		}
 	});
 
+	it('sets -тай/-тэй apart by MVS, as the interface does', () => {
+		for (const name of BICHIG_PAGES)
+			for (const [word] of BICHIG[name].body.matchAll(/[\u180B-\u180F\u1820-\u1842]+/g))
+				expect(word, name).not.toMatch(/(?<!\u180E)\u1832[\u1820\u1821]\u1822(?:$|\u180E)/);
+	});
+
 	it('passes the linter without errors', () => {
 		for (const name of BICHIG_PAGES) {
 			const errors = lint(BICHIG[name].body.replace(/\{\w+\}/g, '')).filter(

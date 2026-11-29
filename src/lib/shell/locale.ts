@@ -61,10 +61,10 @@ export const isBichig = (locale: Locale = getLocale()) => locale === 'mn-Mong';
 
 /**
  * Addresses that are files, not pages, and the same in every language: the
- * nightly export, the snapshots, the sitemap and robots.txt.
+ * nightly export, the snapshots, the share cards, the sitemap and robots.txt.
  */
 export const isUnlocalized = (path: string) =>
-	/^\/(data|dl|api)(\/|$)/.test(path) ||
+	/^\/(data|dl|api|og)(\/|$)/.test(path) ||
 	path === '/sitemap.xml' ||
 	path === '/robots.txt' ||
 	path === '/changes.atom';

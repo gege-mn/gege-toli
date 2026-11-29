@@ -37,6 +37,7 @@
 <Seo
 	title={text.title}
 	description={text.description}
+	bgTitle={title}
 	{path}
 	type="article"
 	data={{

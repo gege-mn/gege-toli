@@ -18,6 +18,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { convert } from '@gege-mn/gege-converter';
 import { applyFixes, lint } from '@gege-mn/gege-linter';
+import { toScript } from '@gege-mn/mongol-bichig';
 import { bichigSource, BICHIG_PAGES, KEEP_CYRILLIC } from '../src/lib/content/source.ts';
 
 const wellFormed = (s: string) => lint(s).every((d) => d.severity !== 'error');
@@ -55,10 +56,21 @@ function words(text: string, keep: readonly string[]): string {
 	return parts.join('');
 }
 
+// -тай/-тэй stands apart by MVS, as in the interface (src/lib/shell/text.ts). The converter sets
+// it so itself but in these words, which its dictionary has whole.
+const APART = [
+	['aldatai', 'aldaγ-a-tai'],
+	['duγartai-ban', 'd1uγar-tai-ban'],
+	['ličenǰtei-ben', 'licēn1z-tei-ben'],
+	['qüčintei', 'küčün-tei'],
+	['ömnüqtei-ben', 'emüneki-tei-ben']
+].map(([from, to]) => [toScript(from), toScript(to)] as const);
+
 function convertRun(text: string): string {
 	if (!/[Ѐ-ӿ]/.test(text)) return text;
 	const script = convert(text, { stylisticSuffixes: 'joined', validate: wellFormed });
-	return applyFixes(script, lint(script));
+	const apart = APART.reduce((out, [from, to]) => out.replaceAll(from, to), script);
+	return applyFixes(apart, lint(apart));
 }
 
 // What must not pass through the converter: link targets, autolinks, bare

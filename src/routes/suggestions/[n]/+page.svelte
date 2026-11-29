@@ -99,6 +99,8 @@
 <Seo
 	{title}
 	description={seoText(m.ed_oneDescription)}
+	bgTitle={m.navSuggestions}
+	bgDescription={m.ed_listLead}
 	path={`/suggestions/${s.id}`}
 	index={s.state !== 'rejected' && s.state !== 'withdrawn'}
 />

@@ -25,7 +25,7 @@
 	const signIn = $derived(localize(`/signin?redirectTo=${encodeURIComponent(here)}`));
 </script>
 
-<Seo title={text.seo()} path={here} index={false} />
+<Seo title={text.seo()} bgTitle={text.title} bgDescription={text.hint} path={here} index={false} />
 
 <section class={['error', vertical ? 'v' : 'h']}>
 	<p class="status" lang="en">{page.status}</p>

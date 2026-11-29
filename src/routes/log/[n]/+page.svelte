@@ -62,6 +62,8 @@
 <Seo
 	title={m.seo_logEventTitle({ n: event.id })}
 	description={m.seo_logEventDescription({ n: event.id })}
+	bgTitle={m.log_title}
+	bgDescription={m.log_lead}
 	path="/log/{event.id}"
 />
 

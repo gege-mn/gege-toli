@@ -53,6 +53,8 @@
 <Seo
 	title={seoText(m.navSuggestions)}
 	description={seoText(m.ed_listDescription)}
+	bgTitle={m.navSuggestions}
+	bgDescription={m.ed_listLead}
 	path={path({ tab: data.tab, ...filter, before: data.before })}
 	index={!filtered && data.before === null}
 />

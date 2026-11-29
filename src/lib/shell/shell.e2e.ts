@@ -311,6 +311,102 @@ for (const { id, prefix, vertical, sizes } of LANGUAGES) {
 	}
 }
 
+test.describe('a bichig page wider than its window', () => {
+	const cue = '.shell .cue';
+
+	for (const size of [PHONES[2], LANDSCAPES[1]]) {
+		test(`shows which way it goes until it moves, at ${size.width}x${size.height}`, async ({
+			page
+		}) => {
+			await page.setViewportSize(size);
+			await page.goto('/about');
+			const m = await measure(page);
+			await expect(page.locator(cue)).toHaveCSS('opacity', '1');
+			const box = (await page.locator(cue).boundingBox())!;
+			expect(box.x + box.width).toBeGreaterThan(size.width - 2);
+			for (const c of [...m.controls, m.tray])
+				expect(
+					meet(c, {
+						what: 'cue',
+						left: box.x,
+						top: box.y,
+						right: box.x + box.width,
+						bottom: box.y + box.height
+					}),
+					`the cue lies over ${show(c)}`
+				).toBe(false);
+			// What it fades can still be pressed.
+			const under = await page.evaluate(
+				([x, y]) => document.elementFromPoint(x, y)?.closest('.cue') === null,
+				[box.x + box.width - 4, box.y + box.height / 2]
+			);
+			expect(under).toBe(true);
+
+			await page.locator('.canvas').evaluate((canvas) => canvas.scrollTo({ left: 80 }));
+			await expect(page.locator(cue)).toHaveCSS('opacity', '0');
+			await page.locator('.canvas').evaluate((canvas) => canvas.scrollTo({ left: 0 }));
+			await expect(page.locator(cue)).toHaveCSS('opacity', '1');
+		});
+	}
+
+	test('shows nothing on a desktop, nor where the page fits', async ({ page }) => {
+		await page.setViewportSize(DESKTOPS[1]);
+		await page.goto('/about');
+		await settled(page);
+		await expect(page.locator(cue)).toBeHidden();
+	});
+});
+
+test.describe('the content security policy', () => {
+	for (const path of ['/', '/w/3230', '/en/w/3230'])
+		test(`stops nothing of the site's own on ${path}`, async ({ page }) => {
+			const refused: string[] = [];
+			await page.addInitScript(() => {
+				const kept: string[] = [];
+				Object.assign(window, { refused: kept });
+				document.addEventListener('securitypolicyviolation', (e) =>
+					kept.push(`${e.effectiveDirective} ${e.blockedURI}`)
+				);
+			});
+			await page.goto(path);
+			await settled(page);
+			refused.push(
+				...(await page.evaluate(() => (window as unknown as { refused: string[] }).refused))
+			);
+			expect(refused).toEqual([]);
+			if (!path.startsWith('/en')) {
+				// And the spine is measured all the same, not only seeded.
+				const spine = await page.evaluate(() =>
+					document.documentElement.style.getPropertyValue('--vui-spine')
+				);
+				expect(Math.abs(parseFloat(spine) + 0.181)).toBeLessThan(0.01);
+			}
+		});
+});
+
+test.describe('the share card of a word', () => {
+	test('is the picture its page names, for GET and HEAD alike', async ({ page, request }) => {
+		await page.goto('/w/3230');
+		const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+		expect(image).toMatch(/\/og\/w\/3230\.png\?v=/);
+		const path = new URL(image!).pathname + new URL(image!).search;
+		const got = await request.get(path);
+		expect(got.status()).toBe(200);
+		expect(got.headers()['content-type']).toBe('image/png');
+		const png = await got.body();
+		expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+		const head = await request.head(path);
+		expect(head.status()).toBe(200);
+		expect(head.headers()['content-type']).toBe('image/png');
+
+		const site = await (await request.get('/og/toli-1.png')).body();
+		expect(png.equals(site)).toBe(false);
+		// A rejected spelling, and no entry at all, have the site's.
+		for (const other of ['/og/w/4786.png', '/og/w/99999999.png'])
+			expect((await (await request.get(other)).body()).equals(site), other).toBe(true);
+	});
+});
+
 test.describe('the offer of another language', () => {
 	test.use({ locale: 'mn-MN' });
 

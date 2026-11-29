@@ -4,7 +4,8 @@
 //   pnpm run db:reset            delete the local database, migrate it, seed it
 //   node scripts/seed.ts --sql   only write the SQL to .wrangler/seed/
 //
-// For the production database, once, on an empty migrated one:
+// For the production database, once, on an empty migrated one (created in APAC, see
+// docs/architecture.md):
 //   pnpm wrangler d1 migrations apply DB --remote
 //   node scripts/seed.ts --remote
 import { execFileSync } from 'node:child_process';

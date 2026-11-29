@@ -34,6 +34,8 @@
 <Seo
 	title={m.seoAccountSignInTitle()}
 	description={m.seoAccountSignInDescription()}
+	bgTitle={m.signIn}
+	bgDescription={m.account_signInLead}
 	path="/signin"
 	index={false}
 />

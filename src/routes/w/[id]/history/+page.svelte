@@ -48,6 +48,8 @@
 <Seo
 	title={m.seo_historyTitle({ cyrillic: headword, roman: word.roman })}
 	description={m.seo_historyDescription({ cyrillic: headword })}
+	bgTitle={m.history_title}
+	bgDescription={m.history_lead}
 	path="/w/{word.id}/history"
 />
 

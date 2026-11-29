@@ -126,9 +126,28 @@
 		font-size: 1.125rem;
 	}
 
+	/* As in Byline: a date that takes a line of its own drops its dot. */
+	.h .meta {
+		--dot: 1.25rem;
+		column-gap: 0;
+		margin-left: calc(-1 * var(--dot));
+		clip-path: inset(-0.5rem -0.5rem -0.5rem calc(var(--dot) - 0.25rem));
+	}
+
+	.h .meta :global(.who) {
+		margin-left: var(--dot);
+	}
+
+	.h .meta :global(.when) {
+		white-space: nowrap;
+	}
+
 	.h .meta :global(.when)::before {
 		content: '·';
-		margin-right: 0.625rem;
+		display: inline-block;
+		width: var(--dot);
+		padding-right: 0.25rem;
+		text-align: center;
 	}
 
 	.v {

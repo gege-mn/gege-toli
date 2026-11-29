@@ -141,7 +141,7 @@ const REPLACED_BY = "json_extract(doc, '$.replacedBy')";
 export const entriesReplacedBy = async (db: D1Database, id: number) =>
 	(await all<WordRow>(db, `${SELECT} WHERE ${REPLACED_BY} = ? ORDER BY id`, id)).map(fromRow);
 
-/** The entries ruled last, newest ruling first (`words_status` narrows them to the ruled). */
+/** The entries ruled last, newest ruling first (`words_status` has them in order). */
 export const recentlyRuled = async (db: D1Database, limit: number) =>
 	(
 		await all<WordRow>(

@@ -144,6 +144,16 @@ describe('the bichig messages (mn-Mong)', () => {
 		for (const key of keys) expect(lint(bichigMessages[key]), key).toEqual([]);
 	});
 
+	it('set -тай/-тэй apart by MVS, but in words that are not a stem with it', () => {
+		const whole = ['tabtai', 'töstei'].map(phrase);
+		for (const key of keys) {
+			for (const [word] of bichigMessages[key].matchAll(/[\u180B-\u180F\u1820-\u1842]+/g)) {
+				if (whole.includes(word)) continue;
+				expect(word, key).not.toMatch(/(?<!\u180E)\u1832[\u1820\u1821]\u1822(?:$|\u180E)/);
+			}
+		}
+	});
+
 	it('use MVS as the connector, never NNBSP', () => {
 		expect(bichigMessages.siteDescription).toContain('\u180E');
 		for (const value of Object.values(bichig)) expect(value).not.toContain('\u202F');

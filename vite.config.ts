@@ -62,6 +62,9 @@ export default defineConfig({
 			paths: { relative: false }
 		})
 	],
+	// The share cards' WebAssembly is left for wrangler to bundle, which makes it a
+	// module the Worker can load (src/lib/server/card/worker.ts).
+	build: { rolldownOptions: { external: [/^@resvg\/resvg-wasm(\/|$)/, /^harfbuzzjs\//] } },
 	// The Cloudflare adapter runs the server in an environment whose dependencies
 	// Vite pre-bundles; a pre-bundled copy of the kit throws `redirect()` and
 	// `error()` as objects the kit's own copy does not recognise, so each is a 500.

@@ -16,7 +16,8 @@
 		{
 			"binding": "DB",
 			"database_name": "gege-toli",
-			// A placeholder until the database is created at the first deploy.
+			// A placeholder until the database is created at the first deploy, in Asia Pacific:
+			// `d1 create gege-toli --location apac` (docs/architecture.md).
 			"database_id": "00000000-0000-0000-0000-000000000000",
 			"migrations_dir": "migrations"
 		}

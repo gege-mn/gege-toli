@@ -215,7 +215,7 @@
 	"changes_emptyText": "When someone changes the dictionary, it shows here.",
 	"changes_older": "Older changes",
 	"changes_newest": "Newest",
-	"changes_feed": "Follow by RSS",
+	"changes_feed": "Follow by Atom",
 	"changes_log": "The full log",
 	"changes_changed": "Changed",
 	"changes_began": "The dictionary began with {count} entries",

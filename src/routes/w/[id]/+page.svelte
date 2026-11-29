@@ -20,6 +20,7 @@
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Byline from '#lib/ui/Byline.svelte';
+	import { wordCard } from '#lib/ui/card.ts';
 	import { differs } from '#lib/ui/differ.ts';
 	import CopyButton from '#lib/ui/CopyButton.svelte';
 	import EntryActions from '#lib/ui/EntryActions.svelte';
@@ -146,6 +147,13 @@
 <Seo
 	title={m.seo_wordTitle({ cyrillic: headword, roman: word.roman })}
 	description={m.seo_wordDescription({ cyrillic: headword, roman: word.roman })}
+	bgTitle={word.bichig}
+	image={rejected
+		? undefined
+		: {
+				path: wordCard(word.id, data.updatedAt),
+				alt: `${headword} · ${m.siteName({}, { locale: citeIn })}`
+			}}
 	path="/w/{word.id}"
 	type="article"
 	data={{

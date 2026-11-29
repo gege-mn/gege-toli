@@ -56,6 +56,8 @@
 <Seo
 	title={seoText(m.review)}
 	description={seoText(m.ed_reviewDescription)}
+	bgTitle={m.review}
+	bgDescription={m.ed_reviewLead}
 	path={path(data.tab, data.before)}
 	index={false}
 />

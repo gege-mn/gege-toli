@@ -1,9 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { m } from '#lib/paraglide/messages.js';
 import { renderIn } from '#lib/testing/render.ts';
 import { CARD } from './card.ts';
 import Seo from './Seo.svelte';
+
+/** A tag's content, with the invisible characters the page writes as references. */
+const content = (head: string, property: string) =>
+	new RegExp(`<meta property="${property}" content="([^"]*)"`)
+		.exec(head)?.[1]
+		.replace(/&#x([0-9A-F]+);/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)));
 
 describe('what a page tells search engines', () => {
 	it('is its title and description, and its address in each language', () => {
@@ -84,6 +91,40 @@ describe('what a page tells search engines', () => {
 			expect(head).toContain(`<meta property="og:image:alt" content="${alt}"/>`);
 			expect(head).toContain('<meta name="twitter:card" content="summary_large_image"/>');
 		}
+	});
+
+	it('gives a page its own card, when it has one', () => {
+		const { head } = renderIn('mn-MN', Seo, {
+			title: 'хүн',
+			path: '/w/1',
+			image: { path: '/og/w/1.png?v=1', alt: 'хүн · Гэгэ толь' }
+		});
+		expect(head).toContain(
+			'<meta property="og:image" content="https://toli.gege.mn/og/w/1.png?v=1"/>'
+		);
+		expect(head).toContain('<meta property="og:image:alt" content="хүн · Гэгэ толь"/>');
+		expect(head).not.toContain(CARD);
+	});
+
+	it('tells link cards in bichig what it is, on the bichig site alone', () => {
+		const { head } = renderIn('mn-Mong', Seo, {
+			title: 'Өөрчлөлт',
+			path: '/changes',
+			bgTitle: m.changes_title,
+			bgDescription: m.changes_lead
+		});
+		expect(content(head, 'bg:title')).toBe(m.changes_title({}, { locale: 'mn-Mong' }));
+		expect(content(head, 'bg:description')).toBe(m.changes_lead({}, { locale: 'mn-Mong' }));
+		expect(head.indexOf('bg:title')).toBeLessThan(head.indexOf('og:title'));
+
+		const other = renderIn('mn-Mong', Seo, { title: 'Бүртгэл', path: '/account' }).head;
+		expect(content(other, 'bg:title')).toBe(m.siteName({}, { locale: 'mn-Mong' }));
+		expect(content(other, 'bg:description')).toBe(m.siteDescription({}, { locale: 'mn-Mong' }));
+
+		for (const locale of ['mn-MN', 'en'] as const)
+			expect(
+				renderIn(locale, Seo, { title: 'x', path: '/changes', bgTitle: m.changes_title }).head
+			).not.toContain('bg:');
 	});
 
 	it('has the card it points to, at the size it says', () => {

@@ -2,11 +2,11 @@
 	import '@gege-mn/vertical-ui/vertical-ui.css';
 	import './layout.css';
 	import { onMount } from 'svelte';
-	import { applySpine } from '@gege-mn/vertical-ui';
 	import { dev } from '$app/env';
 	import HorizontalShell from '#lib/shell/HorizontalShell.svelte';
 	import { getLocale, isBichig, isVertical } from '#lib/shell/locale.ts';
 	import VerticalShell from '#lib/shell/VerticalShell.svelte';
+	import { measureSpine } from '#lib/ui/spine.ts';
 	import type { LayoutProps } from './$types';
 
 	let { data, children }: LayoutProps = $props();
@@ -18,9 +18,7 @@
 	// stand in the middle of a box (`centred()`); layout.css seeds the value.
 	onMount(() => {
 		if (!isBichig(locale)) return;
-		void document.fonts.ready.then(() =>
-			applySpine(document.documentElement, '"Noto Sans Mongolian"')
-		);
+		void document.fonts.ready.then(measureSpine);
 	});
 
 	// `?spines` in development draws each bichig column's spine, to check by eye.

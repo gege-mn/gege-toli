@@ -40,6 +40,7 @@
 
 <Seo
 	title={`${data.spelling} · ${m.seoSpellingTitle()}`}
+	bgTitle={forms.join(' ')}
 	path={`/s/${encodeURIComponent(data.spelling)}`}
 	index={false}
 />

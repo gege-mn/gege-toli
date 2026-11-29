@@ -12,7 +12,7 @@ export const bindings = (event: WithPlatform): Env => event.platform?.env ?? wor
 /** The site's address without a trailing slash, from `ORIGIN`. */
 export const origin = (event: WithPlatform) => bindings(event).ORIGIN.replace(/\/+$/, '');
 
-const later = (event: WithPlatform, promise: Promise<unknown>) => {
+export const later = (event: WithPlatform, promise: Promise<unknown>) => {
 	const ctx = event.platform?.ctx;
 	if (ctx) ctx.waitUntil(promise);
 	else waitUntil(promise);

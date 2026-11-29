@@ -26,6 +26,15 @@ any code that departs from it.
   key and the Ray channel are placeholders to set before the first deploy;
   `MAIL_FROM` empty, the channel's own sender); `workers_dev` and
   `preview_urls` are off, so the site has no address but its own.
+- **The D1 database is created in Asia Pacific**, at the first deploy:
+  `pnpm wrangler d1 create gege-toli --location apac`, its id then into
+  `wrangler.jsonc`. Visitors in Mongolia reach Cloudflare through Hong Kong.
+  Without the hint the database lands near whoever ran the command, and a
+  database cannot be moved afterwards: only made again, filled and swapped in.
+  Far from Hong Kong, a page that asks several things waits for each of them
+  across continents. `pnpm wrangler d1 info gege-toli` says where it is, to be checked before
+  `seed.ts --remote` fills it. No `--jurisdiction`: that would overrule the
+  location.
 
 ### Development and production
 
@@ -251,6 +260,7 @@ cookie` either way; it is the one helper for this. `/account`,
 | `/robots.txt`                |                                                                                                           |
 | `/changes.atom`              | the latest changes to entries, in Cyrillic and English                                                    |
 | `/api/suggest?q=`            | suggestions as a query is typed, below                                                                    |
+| `/og/w/[id].png`             | an entry's share card, "Share cards" below                                                                |
 
 ## Data
 
@@ -481,6 +491,22 @@ rejected entries an entry replaced.
 CREATE INDEX events_actor_type ON events (actor, type, id);
 CREATE INDEX words_replaced_by ON words (json_extract(doc, '$.replacedBy'))
   WHERE json_extract(doc, '$.replacedBy') IS NOT NULL;
+```
+
+`0008_ordered.sql`, for home, the contributors' pages and the sitemap: the
+entries of a status, and those a person reviewed, in the order of their review
+from the index alone (home's latest rulings read six rows, not every ruled
+entry), and the sitemap index without reading every entry's text. It replaces
+`words_status` and `words_review_by`. `src/lib/server/plans.spec.ts` asks
+SQLite how it runs every query of the public pages, and fails on one that
+reads a large table row by row. What is left to read whole is counting:
+`counts` goes through `words_status` once for home, about and download.
+
+```sql
+CREATE INDEX words_status ON words (status, json_extract(doc, '$.review.date'));
+CREATE INDEX words_review_by ON words (json_extract(doc, '$.review.by'), json_extract(doc, '$.review.date'))
+  WHERE json_extract(doc, '$.review.by') IS NOT NULL;
+CREATE INDEX words_updated ON words (updated_at, status);
 ```
 
 ### The event log
@@ -1227,8 +1253,38 @@ the history.
 - **Share card.** Every page has `static/og/toli-1.png` (named in
   `src/lib/ui/card.ts`), drawn by `pnpm run og` (`scripts/og-card.ts`): the
   mark and the Cyrillic name and tagline, set from the self-hosted
-  Commissioner as outlines and drawn by resvg. It has no bichig, which needs a
-  real shaper. `Seo` takes no other picture.
+  Commissioner as outlines and drawn by resvg. An entry that is not rejected
+  has its own instead (`Seo`'s `image`), below.
+- **Share cards** (`src/lib/server/card/`). `/og/w/[id].png` is an entry's
+  card: its spelling on a violet panel, its Cyrillic beside it, in the day
+  colours. It is drawn the first time it is asked for, in the Worker, and kept
+  in R2 under `cards/<version>/<hash>.png`, the hash being of what is drawn and
+  of the faces, so an edit or a new font makes another and an old one is only
+  left behind. The page names it with the entry's time (`wordCard` in
+  `src/lib/ui/card.ts`), since apps keep a picture by its address. The bichig
+  is shaped by HarfBuzz (`harfbuzz.ts`, its wasm called directly: a Worker may
+  not compile wasm from bytes, which the package's own glue does), because
+  resvg's own shaping draws some words wrong. Letters go to resvg as
+  outlines, so no font is read there. The faces are
+  `src/lib/server/card/faces.generated.json`, which `pnpm run messages` writes
+  (`scripts/card-faces.ts`, not committed): Noto's shaping tables and the
+  outlines its letters need, and Commissioner's. A rejected spelling, no entry,
+  a letter the faces lack, or any failure gives the site's card, never an error
+  (`serve.ts`), for five minutes. `vite dev` cannot load the wasm, so there
+  every card is the site's; `pnpm run preview` draws them. Raise `LOOK` in
+  `serve.ts` when the design changes.
+- **Bichig link cards.** On the bichig site `Seo` also writes `bg:title` and
+  `bg:description`, the page's title and lead in the script, for apps that can
+  set it, invisible characters as references; the `og:` ones stay Cyrillic.
+- **The cue.** On a phone a bichig page wider than its window has a fade and a
+  small arrow at its right edge until it is first moved (`VerticalShell`), under
+  which everything can still be pressed. Nothing shows where the page fits or
+  the window is larger.
+- **The spine.** `measureSpine` (`src/lib/ui/spine.ts`) measures where Noto's
+  spine stands once fonts are ready. vertical-ui's own also loads a blank font
+  from a `data:` address, to find whether a nirugu is missing, which the policy
+  (`font-src 'self'`) refuses; ours leaves that out, since the font is ours and
+  has the nirugu, and the policy stays as it is.
 - **Words.** Components take a `Label`: a parameterless Paraglide message
   (`label={m.close}`), `say(m.key, inputs)` for one with inputs, or a string of
   data. On the bichig site every word shown is bichig, `aria-hidden`, with its
@@ -1310,6 +1366,7 @@ they test; `*.full.spec.ts` run over all of `data/` (`test:seed`,
 | `src/lib/server/admin/`                  | what the admin pages read and do: `people.ts`, `abilities.ts`, `entry.ts`, `rollback.ts`, `seal.ts` the rollback's seal, `recovery.ts` passkey resets and the legal-name check, `forms.ts` posted forms and refusals                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `src/lib/server/export/`                 | the nightly export (`run.ts`, `read.ts`, `shards.ts`, `events.ts`, `contributors.ts`, `head.ts`, `check.ts`, `keys.ts`, `serve.ts`) and the monthly snapshots (`monthly.ts`, `csv.ts`, `sqlite.ts`, `gzip.ts`, `sums.ts`, `manifest.ts`, `r2.ts`)                                                                                                                                                                                                                                                                                                                                                                                     |
 | `src/lib/server/search.ts`, `suggest.ts` | search and spelling lookups; suggestions as typed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `src/lib/server/card/`                   | entries' share cards: `serve.ts` draws once and keeps, `draw.ts` the picture, `harfbuzz.ts` the shaper, `render.ts` the PNG, `worker.ts` the wasm modules                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `src/lib/server/feeds.ts`                | the sitemap, robots.txt and the Atom feed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `src/lib/server/history.ts`              | events as the history, changes and log pages show them                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `src/lib/server/people.ts`               | contributors: names, counts, what each reviewed and did, role history                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
@@ -1337,6 +1394,9 @@ Tooling notes:
   pre-bundling: a pre-bundled copy throws `redirect()` and `error()` as
   objects the kit's own copy does not recognise, and each became a 500 in
   `dev`.
+- `vite.config.ts` leaves the `.wasm` modules of `@resvg/resvg-wasm` and
+  `harfbuzzjs` as imports: wrangler makes them modules of the Worker. They add
+  about 1 MB to it, gzipped (2.2 MB in all).
 - `_headers` (long cache for `/fonts/*` and `/og/*`) sits in the project root, not
   `static/`: the Cloudflare adapter refuses it there.
 - `tsconfig.json` has `checkJs: false`, because Paraglide's compiled JS in

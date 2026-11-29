@@ -81,6 +81,8 @@
 <Seo
 	title={seoText(m.ed_newTitle)}
 	description={seoText(m.ed_newDescription)}
+	bgTitle={m.ed_newTitle}
+	bgDescription={m.ed_newLead}
 	path="/new"
 	index={false}
 />

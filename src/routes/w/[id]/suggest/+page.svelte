@@ -24,6 +24,8 @@
 <Seo
 	title={`${seoText(m.ed_suggestTitle)} ${numbered(data.id)}`}
 	description={seoText(m.ed_suggestDescription)}
+	bgTitle={m.ed_suggestTitle}
+	bgDescription={m.ed_suggestLead}
 	path={`/w/${data.id}/suggest`}
 	index={false}
 />

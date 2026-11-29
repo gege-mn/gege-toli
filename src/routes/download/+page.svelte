@@ -77,6 +77,8 @@
 <Seo
 	title={m.seoInfoDownloadTitle()}
 	description={m.seoInfoDownloadDescription()}
+	bgTitle={m.info_dlTitle}
+	bgDescription={m.info_dlLead}
 	path="/download"
 	data={{
 		'@type': 'Dataset',

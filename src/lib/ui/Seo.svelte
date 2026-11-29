@@ -16,6 +16,8 @@
 	} from '#lib/shell/locale.ts';
 	import { siteOrigin } from '#lib/shell/site.ts';
 	import { CARD } from './card.ts';
+	import { scriptHtml } from './html.ts';
+	import { shown, type Label } from './words.ts';
 
 	const ORIGIN = $derived(siteOrigin());
 
@@ -23,6 +25,15 @@
 		/** The page's own title; the site's name is put after it unless `bare`. */
 		title: string;
 		description?: string;
+		/**
+		 * The page's title and description in bichig, said by the bichig site only, for link cards
+		 * that set the script (gege-pub reads `bg:title` and `bg:description` before OpenGraph).
+		 * Without one, the site's own.
+		 */
+		bgTitle?: Label;
+		bgDescription?: Label;
+		/** The page's own share card, 1200 x 630: its path and what it shows. The site's, without one. */
+		image?: { path: string; alt: string };
 		/** The page's address as bichig has it, from the root, perhaps with a query. */
 		path: string;
 		/** False keeps the page out of search results: searches, errors, private pages. */
@@ -36,6 +47,9 @@
 	let {
 		title,
 		description,
+		bgTitle = m.siteName,
+		bgDescription = m.siteDescription,
+		image,
 		path,
 		index = true,
 		bare = false,
@@ -46,8 +60,11 @@
 	const locale = getLocale();
 	// The card's words are Cyrillic; its description is the bichig site's in Cyrillic too.
 	const said = isBichig(locale) ? SPOKEN : locale;
-	const alt = $derived(
-		`${m.siteName({}, { locale: said })}: ${m.siteDescription({}, { locale: said })}`
+	const card = $derived(
+		image ?? {
+			path: CARD,
+			alt: `${m.siteName({}, { locale: said })}: ${m.siteDescription({}, { locale: said })}`
+		}
 	);
 	const site = m.seoSite();
 	const full = $derived(bare ? title : `${title} · ${site}`);
@@ -70,6 +87,12 @@
 		{/each}
 		<link rel="alternate" hreflang="x-default" href={address(baseLocale)} />
 	{/if}
+	{#if isBichig(locale)}
+		<!-- eslint-disable svelte/no-at-html-tags -- escaped by scriptHtml -->
+		{@html `<meta property="bg:title" content="${scriptHtml(shown(bgTitle))}"/>`}
+		{@html `<meta property="bg:description" content="${scriptHtml(shown(bgDescription))}"/>`}
+		<!-- eslint-enable svelte/no-at-html-tags -->
+	{/if}
 	<meta property="og:title" content={full} />
 	{#if description}<meta property="og:description" content={description} />{/if}
 	<meta property="og:type" content={type} />
@@ -79,13 +102,13 @@
 	{#each locales.filter((other) => other !== locale && OG_LOCALE[other] !== OG_LOCALE[locale]) as other (other)}
 		<meta property="og:locale:alternate" content={OG_LOCALE[other]} />
 	{/each}
-	<meta property="og:image" content={ORIGIN + CARD} />
+	<meta property="og:image" content={ORIGIN + card.path} />
 	<meta property="og:image:type" content="image/png" />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content={alt} />
+	<meta property="og:image:alt" content={card.alt} />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:image:alt" content={alt} />
+	<meta name="twitter:image:alt" content={card.alt} />
 	{#if json}
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -- built from data, `<` escaped -->
 		{@html `<script type="application/ld+json">${json}</` + 'script>'}

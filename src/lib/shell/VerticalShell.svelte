@@ -10,6 +10,7 @@
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { SessionUser } from '#lib/session.ts';
+	import Icon from '#lib/ui/Icon.svelte';
 	import Mark from '#lib/ui/Mark.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import { shown, spoken } from '#lib/ui/words.ts';
@@ -27,6 +28,9 @@
 	let canvas = $state<HTMLElement>();
 	// Once the page has moved, it slides under the rail, which turns to glass.
 	let scrolled = $state(false);
+	// The page is wider than the window: until it moves, a cue at its far edge
+	// says which way it goes (titem's, at the edge of a name's canvas).
+	let wider = $state(false);
 	let scroll: CanvasHandle | undefined;
 
 	const home = $derived(page.route.id === '/');
@@ -36,7 +40,13 @@
 		if (!canvas) return;
 		const box = canvas;
 		scroll = kineticScroll(box, { onProgress: () => (scrolled = Math.abs(box.scrollLeft) > 2) });
-		return scroll;
+		const sizes = new ResizeObserver(() => (wider = box.scrollWidth > box.clientWidth + 2));
+		for (const part of [box, ...box.children]) sizes.observe(part);
+		const stop = scroll;
+		return () => {
+			sizes.disconnect();
+			stop();
+		};
 	});
 
 	// A link to a part of the page (`#today`) brings it to the start of the
@@ -126,6 +136,9 @@
 				</p>
 			</footer>
 		</div>
+		<span class={['cue', wider && !scrolled && 'on']} aria-hidden="true">
+			<Icon name="chevron-right" size={16} />
+		</span>
 	</div>
 </div>
 
@@ -236,6 +249,7 @@
 	}
 
 	.body {
+		position: relative;
 		display: flex;
 		flex: 1;
 		flex-direction: column;
@@ -300,6 +314,44 @@
 
 	.end a:hover {
 		color: var(--color-ink);
+	}
+
+	/* Only on a phone: a wider window shows more of the page than its edge. It
+	   takes no touch, so what it fades is still pressed. */
+	.cue {
+		position: absolute;
+		inset-block: var(--bar) var(--tray);
+		right: 0;
+		z-index: 10;
+		display: none;
+		place-items: center end;
+		width: calc(2rem + env(safe-area-inset-right, 0px));
+		padding-right: calc(0.125rem + env(safe-area-inset-right, 0px));
+		background: linear-gradient(to right, transparent, var(--color-paper) 85%);
+		color: var(--color-acc);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 0.2s;
+	}
+
+	.cue.on {
+		opacity: 1;
+	}
+
+	.cue.on :global(svg) {
+		animation: nudge 1.6s var(--ease-reveal) 0.6s 2;
+	}
+
+	@keyframes nudge {
+		40% {
+			translate: 3px 0;
+		}
+	}
+
+	@media (width < 40rem), (height < 34rem) {
+		.cue {
+			display: grid;
+		}
 	}
 
 	/* A window too short to stand a page in: every page fits its height, its

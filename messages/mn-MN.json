@@ -215,7 +215,7 @@
 	"changes_emptyText": "Хэн нэгэн толийг өөрчлөхөд энд гарна.",
 	"changes_older": "Өмнөх өөрчлөлт",
 	"changes_newest": "Хамгийн шинэ",
-	"changes_feed": "RSS сувгаар дагах",
+	"changes_feed": "Atom сувгаар дагах",
 	"changes_log": "Бүх бүртгэл",
 	"changes_changed": "Өөрчилсөн",
 	"changes_began": "Толь {count} мөртэй эхэлсэн",

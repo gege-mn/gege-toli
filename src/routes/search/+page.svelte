@@ -70,6 +70,7 @@
 
 <Seo
 	title={data.q ? `${data.q} · ${m.seoSearchTitle()}` : m.seoSearchTitle()}
+	bgTitle={m.search_title}
 	path={data.q ? `/search?q=${encodeURIComponent(data.q)}` : '/search'}
 	index={false}
 />

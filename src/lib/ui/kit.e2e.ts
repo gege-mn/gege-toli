@@ -68,3 +68,38 @@ for (const language of ACROSS) {
 		});
 	}
 }
+
+for (const language of ACROSS) {
+	test(`a byline's dot stands only between its name and its date, ${language.id}`, async ({
+		page
+	}) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto(`${language.prefix}/w/3230`);
+		await settled(page);
+		const byline = page.locator('.byline.signed').first();
+		const measured = () =>
+			byline.evaluate((e) => {
+				const rect = (s: string) => e.querySelector(s)!.getBoundingClientRect();
+				const line = e.getBoundingClientRect();
+				const cut = /calc|inset/.test(getComputedStyle(e).clipPath)
+					? parseFloat(/inset\(.* (-?[\d.]+)px\)/.exec(getComputedStyle(e).clipPath)![1])
+					: 0;
+				return { left: line.left + cut, who: rect('.who'), dot: rect('.dot'), when: rect('.when') };
+			});
+		const one = await measured();
+		expect(Math.abs(one.who.bottom - one.when.bottom), 'on one line').toBeLessThan(4);
+		expect(one.dot.left).toBeGreaterThanOrEqual(one.who.right - 1);
+		expect(one.dot.right).toBeLessThanOrEqual(one.when.left + 1);
+
+		await byline.evaluate((e) => {
+			e.style.width = `${e.querySelector('.who')!.getBoundingClientRect().width + 20}px`;
+		});
+		const two = await measured();
+		expect(two.when.top, 'the date on a line of its own').toBeGreaterThanOrEqual(
+			two.who.bottom - 1
+		);
+		expect(Math.abs(two.when.left - two.who.left), 'under the name').toBeLessThan(1);
+		// Where the dot's ink is, in the middle of its box but for the padding, is cut off.
+		expect(two.dot.right - 4).toBeLessThanOrEqual(two.left + 1);
+	});
+}

@@ -139,7 +139,7 @@
 		--page: 76rem;
 		/* Noto Sans Mongolian 3.103 hangs its spine 0.181em left of the middle
 		   of a column (`@gege-mn/vertical-ui`). Seeded for the first paint;
-		   applySpine() in +layout.svelte measures it once the face loads. */
+		   measureSpine() in +layout.svelte measures it once the face loads. */
 		--vui-spine: -0.181em;
 		--vui-font-mongolian: var(--font-mongol);
 	}

@@ -36,6 +36,9 @@ worker-configuration.d.ts
 # pnpm run export:local
 /export-local
 
+# The faces of the words' share cards, from static/fonts by `pnpm run messages`
+/src/lib/server/card/faces.generated.json
+
 # Paraglide's output, compiled from messages/ by the Vite plugin and `pnpm run messages`
 /src/lib/paraglide/
 

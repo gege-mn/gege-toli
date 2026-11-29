@@ -67,6 +67,8 @@
 <Seo
 	title={`${seoText(m.ed_splitTitle)} № ${data.id}`}
 	description={seoText(m.ed_splitDescription)}
+	bgTitle={m.ed_splitTitle}
+	bgDescription={m.ed_splitLead}
 	path={`/w/${data.id}/split`}
 	index={false}
 />
