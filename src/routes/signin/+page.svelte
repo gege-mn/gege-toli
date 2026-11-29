@@ -8,8 +8,10 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
+	import { reach } from '#lib/ui/reach.ts';
 	import { focusProblem } from '#lib/ui/submit.ts';
 	import Seo from '#lib/ui/Seo.svelte';
+	import Stage from '#lib/ui/Stage.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
 	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import Turnstile from '#lib/ui/Turnstile.svelte';
@@ -52,7 +54,8 @@
 
 	<form
 		method="POST"
-		class="form"
+		class="form fields-down"
+		{@attach reach}
 		use:enhance={({ formElement }) => {
 			sending = true;
 			return async ({ result, update }) => {
@@ -89,6 +92,7 @@
 		{#if problem}<Notice tone="error" text={problem} />{/if}
 		<Button type="submit" variant="primary" icon="mail" label={m.account_sendLink} busy={sending} />
 	</form>
+	<Stage />
 </section>
 
 <style>
@@ -131,9 +135,21 @@
 		align-self: flex-start;
 	}
 
+	/* A phone on its side: the address on the first screen, clear of the tray. */
+	@media (height < 34rem) {
+		.h {
+			gap: 0.75rem;
+		}
+
+		.h .tile {
+			display: none;
+		}
+	}
+
 	/* In columns, from the left: the tile, what this is, then the form, each
 	   part pinned to the top; the address field and the check lie flat. */
 	.v {
+		flex: 1;
 		align-items: flex-start;
 		gap: clamp(1.25rem, 3vw, 2rem);
 		height: 100%;
@@ -142,6 +158,32 @@
 	.v .form {
 		align-items: flex-start;
 		max-height: 100%;
+	}
+
+	@media (height >= 40rem) {
+		.v .form {
+			--form-room: calc(var(--room) / 2);
+		}
+	}
+
+	/* A phone held upright: the heading, then the whole field beside it, and
+	   what it is about after the form. */
+	@media (width < 40rem) and (height >= 40rem) {
+		.v .tile {
+			display: none;
+		}
+
+		.v :global(.head) {
+			display: contents;
+		}
+
+		.v :global(.about) {
+			order: 1;
+		}
+
+		.v .form :global(.control) {
+			max-width: calc(100vw - var(--rail) - 2 * var(--space) - 8rem);
+		}
 	}
 
 	/* Each column ends above the tool bar. */

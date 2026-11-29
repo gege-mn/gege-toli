@@ -7,6 +7,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import Stage from '#lib/ui/Stage.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import type { PageProps } from './$types';
@@ -38,6 +39,7 @@
 		<div class="again"><Button href={again} icon="arrow-left" label={m.account_newLink} /></div>
 	</div>
 	{#if data.dev}<Notice tone="warning" text={m.account_sentDev} />{/if}
+	<Stage />
 </section>
 
 <style>
@@ -105,6 +107,7 @@
 	/* In columns, from the left, each part pinned to the top; the address,
 	   which is Latin, lies on its side. */
 	.v {
+		flex: 1;
 		align-items: flex-start;
 		gap: clamp(1.25rem, 3vw, 2rem);
 		height: 100%;

@@ -3,6 +3,7 @@
 	// it is Cyrillic or Latin; for bichig, use a TextArea with `script="bichig"`.
 	import type { HTMLInputAttributes } from 'svelte/elements';
 	import Field from './Field.svelte';
+	import { ownWords } from './validity.ts';
 	import type { Label } from './words.ts';
 
 	type Props = {
@@ -32,9 +33,10 @@
 
 	const auto = $props.id();
 	const id = $derived(given ?? auto);
+	let own = $state<Label>();
 </script>
 
-<Field {id} {label} {hint} {error} {optional} class={className}>
+<Field {id} {label} {hint} error={error ?? own} {optional} flat class={className}>
 	{#snippet children({ describedby, invalid })}
 		<input
 			{...rest}
@@ -43,6 +45,7 @@
 			{type}
 			class="input"
 			bind:value
+			{@attach ownWords((text) => (own = text))}
 			aria-describedby={describedby}
 			aria-invalid={invalid || undefined}
 		/>

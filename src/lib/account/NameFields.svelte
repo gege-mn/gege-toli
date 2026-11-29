@@ -16,6 +16,7 @@
 	import ScriptInput from '#lib/ui/ScriptInput.svelte';
 	import { lintLocale as scriptLintLocale } from '#lib/ui/script-labels.ts';
 	import Text from '#lib/ui/Text.svelte';
+	import { reach } from '#lib/ui/reach.ts';
 	import TextField from '#lib/ui/TextField.svelte';
 	import {
 		fieldError,
@@ -94,7 +95,7 @@
 				<p class="part-hint"><Text of={m.account_fatherOrFamily} /></p>
 			{/if}
 		</div>
-		<div class="fields">
+		<div class="fields fields-down" {@attach reach}>
 			{@render text('cyrillic', name)}
 			<div class={['bichig-field', bichigError && 'invalid']} data-scrolls>
 				<ScriptInput
@@ -395,6 +396,20 @@
 		flex-direction: column;
 		align-items: center;
 		max-height: 100%;
+	}
+
+	/* A tall window: a part's fields stand one over another beside its name. */
+	@media (height >= 40rem) {
+		.upright .fields {
+			--form-room: calc(var(--fields-room, var(--room)) - 12.5rem);
+			flex-flow: row wrap;
+			gap: 0.75rem;
+			height: var(--fields-room, var(--room));
+		}
+
+		.upright .bichig-field {
+			height: auto;
+		}
 	}
 
 	.v .preview {

@@ -117,6 +117,13 @@
 		}
 	}
 
+	/* A narrow phone: each as wide as its word, so that none is cut. */
+	@media (width < 24rem) {
+		.tray > * {
+			flex: 1 1 auto;
+		}
+	}
+
 	/* Down the rail, under the mark, where the page only slides under glass. */
 	@media (height < 34rem) {
 		.icons {

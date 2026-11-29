@@ -351,7 +351,6 @@
 						{/each}
 					</div>
 				</div>
-				<p id="{id}-roman-hint" class={['hint', mongol]}>{@render say(L.romanHint, T.romanHint)}</p>
 			</div>
 		{:else}
 			<div class="line">
@@ -384,173 +383,182 @@
 						</select>
 					</label>
 				</div>
-				<p id="{id}-keyboard-hint" class={['hint', mongol]}>
-					{@render say(L.keyboardHint, T.keyboardHint)}
-				</p>
 			</div>
 		{/if}
 
-		<!-- Always there, so a message that arrives is read out, and nothing jumps. -->
-		<div id="{id}-status" class={['status', status.tone]} aria-live="polite">
-			{#if status.tone !== 'none'}
-				<span class="sign" aria-hidden="true">{status.tone === 'ok' ? '✓' : '!'}</span>
-				<span class={['said', mongol]}>{@render say(status.text, status.twin)}</span>
-				{#if fixable.length > 0}
-					<button type="button" class="act" onclick={fixAll}>
-						<span class={mongol}>
-							{@render say(
-								fixable.length > 1 ? L.fixAll : L.fix,
-								fixable.length > 1 ? T.fixAll : T.fix
-							)}
-						</span>
-					</button>
-				{/if}
+		<div class="notes">
+			{#if mode === 'roman'}
+				<p id="{id}-roman-hint" class={['hint', 'how', mongol]}>
+					{@render say(L.romanHint, T.romanHint)}
+				</p>
+			{:else}
+				<p id="{id}-keyboard-hint" class={['hint', 'how', mongol]}>
+					{@render say(L.keyboardHint, T.keyboardHint)}
+				</p>
 			{/if}
-		</div>
 
-		{#if draft}
-			<div class="draft">
-				{#if cyrillic === undefined}
-					<div class="line">
-						<label class={['label', mongol]} for="{id}-cyrillic">
-							{@render say(L.draftInput, T.draftInput)}
-						</label>
-						<input
-							id="{id}-cyrillic"
-							class="cyrillic"
-							type="text"
-							lang="mn-Cyrl"
-							autocomplete="off"
-							bind:value={cyrillicText}
-							onkeydown={(e) => {
-								// Enter would submit the page's form around this field.
-								if (e.key !== 'Enter' || e.isComposing) return;
-								e.preventDefault();
-								if (canDraft) void makeDraft();
-							}}
-						/>
-					</div>
-				{/if}
-				<button
-					type="button"
-					class="act draw"
-					disabled={!canDraft}
-					aria-describedby={waiting ? `${id}-draft-waiting` : undefined}
-					onclick={makeDraft}
-				>
-					<span class={mongol}>
-						{@render say(drafting ? L.drafting : L.draft, drafting ? T.drafting : T.draft)}
-					</span>
-					{#if cyrillic && !up}<span class="from" lang="mn-Cyrl">{cyrillic}</span>{/if}
-				</button>
-				{#if waiting}
-					<p id="{id}-draft-waiting" class={['hint', mongol]}>
-						{@render say(L.draftWaiting, T.draftWaiting)}
-					</p>
-				{/if}
-				<div class="said-draft" aria-live="polite">
-					{#if draftError}
-						<p class={['bad', mongol]}>{@render say(L.draftFailed, T.draftFailed)}</p>
-					{:else if candidates !== null && candidates.length === 0}
-						<p class={['hint', mongol]}>{@render say(L.draftNone, T.draftNone)}</p>
+			<!-- Always there, so a message that arrives is read out, and nothing jumps. -->
+			<div id="{id}-status" class={['status', status.tone]} aria-live="polite">
+				{#if status.tone !== 'none'}
+					<span class="sign" aria-hidden="true">{status.tone === 'ok' ? '✓' : '!'}</span>
+					<span class={['said', mongol]}>{@render say(status.text, status.twin)}</span>
+					{#if fixable.length > 0}
+						<button type="button" class="act" onclick={fixAll}>
+							<span class={mongol}>
+								{@render say(
+									fixable.length > 1 ? L.fixAll : L.fix,
+									fixable.length > 1 ? T.fixAll : T.fix
+								)}
+							</span>
+						</button>
 					{/if}
-					{#if drafted}
-						<div class="notice">
-							<p class={mongol}>{@render say(L.draftNotice, T.draftNotice)}</p>
-							<button
-								type="button"
-								class="act solid"
-								onclick={() => (drafted = false)}
-								disabled={hasError(list)}
-							>
-								<span class={mongol}>{@render say(L.draftConfirm, T.draftConfirm)}</span>
-							</button>
+				{/if}
+			</div>
+
+			{#if draft}
+				<div class="draft">
+					{#if cyrillic === undefined}
+						<div class="line">
+							<label class={['label', mongol]} for="{id}-cyrillic">
+								{@render say(L.draftInput, T.draftInput)}
+							</label>
+							<input
+								id="{id}-cyrillic"
+								class="cyrillic"
+								type="text"
+								lang="mn-Cyrl"
+								autocomplete="off"
+								bind:value={cyrillicText}
+								onkeydown={(e) => {
+									// Enter would submit the page's form around this field.
+									if (e.key !== 'Enter' || e.isComposing) return;
+									e.preventDefault();
+									if (canDraft) void makeDraft();
+								}}
+							/>
+						</div>
+					{/if}
+					<button
+						type="button"
+						class="act draw"
+						disabled={!canDraft}
+						aria-describedby={waiting ? `${id}-draft-waiting` : undefined}
+						onclick={makeDraft}
+					>
+						<span class={mongol}>
+							{@render say(drafting ? L.drafting : L.draft, drafting ? T.drafting : T.draft)}
+						</span>
+						{#if cyrillic && !up}<span class="from" lang="mn-Cyrl">{cyrillic}</span>{/if}
+					</button>
+					{#if waiting}
+						<p id="{id}-draft-waiting" class={['hint', mongol]}>
+							{@render say(L.draftWaiting, T.draftWaiting)}
+						</p>
+					{/if}
+					<div class="said-draft" aria-live="polite">
+						{#if draftError}
+							<p class={['bad', mongol]}>{@render say(L.draftFailed, T.draftFailed)}</p>
+						{:else if candidates !== null && candidates.length === 0}
+							<p class={['hint', mongol]}>{@render say(L.draftNone, T.draftNone)}</p>
+						{/if}
+						{#if drafted}
+							<div class="notice">
+								<p class={mongol}>{@render say(L.draftNotice, T.draftNotice)}</p>
+								<button
+									type="button"
+									class="act solid"
+									onclick={() => (drafted = false)}
+									disabled={hasError(list)}
+								>
+									<span class={mongol}>{@render say(L.draftConfirm, T.draftConfirm)}</span>
+								</button>
+							</div>
+						{/if}
+					</div>
+					{#if candidates && candidates.length > 1}
+						<div class="others" role="group" aria-label={L.draftOthers}>
+							<p class={['hint', mongol]}>{@render say(L.draftOthers, T.draftOthers)}</p>
+							<ul class="candidates">
+								{#each candidates as c (c.script)}
+									<li>
+										<button
+											type="button"
+											aria-label={L.draftUse(c.roman || show(c.script))}
+											aria-pressed={c.script === value}
+											onclick={() => useCandidate(c)}
+										>
+											<span class="bichig small" lang="mn-Mong" aria-hidden="true">{c.script}</span>
+										</button>
+									</li>
+								{/each}
+							</ul>
 						</div>
 					{/if}
 				</div>
-				{#if candidates && candidates.length > 1}
-					<div class="others" role="group" aria-label={L.draftOthers}>
-						<p class={['hint', mongol]}>{@render say(L.draftOthers, T.draftOthers)}</p>
-						<ul class="candidates">
-							{#each candidates as c (c.script)}
-								<li>
-									<button
-										type="button"
-										aria-label={L.draftUse(c.roman || show(c.script))}
-										aria-pressed={c.script === value}
-										onclick={() => useCandidate(c)}
-									>
-										<span class="bichig small" lang="mn-Mong" aria-hidden="true">{c.script}</span>
-									</button>
-								</li>
-							{/each}
-						</ul>
-					</div>
-				{/if}
-			</div>
-		{/if}
+			{/if}
 
-		<details class="more-info">
-			<summary>
-				<Icon name="chevron-right" size={16} />
-				<span class={mongol}>{@render say(L.details, T.details)}</span>
-			</summary>
-			<div class="info">
-				<p class={['hint', mongol]}>{@render say(L.marksHint, T.marksHint)}</p>
-				{#if value !== ''}
-					<section aria-labelledby="{id}-preview">
-						<svelte:element this={heading} id="{id}-preview" class={['heading', mongol]}>
-							{@render say(L.preview, T.preview)}
-						</svelte:element>
-						<dl>
-							<dt class={mongol}>{@render say(L.romanization, T.romanization)}</dt>
-							<dd><code lang="mn-Latn">{canonical ?? '—'}</code></dd>
-							<dt class={mongol}>{@render say(L.codePoints, T.codePoints)}</dt>
-							<dd>
-								<ol class="cells">
-									{#each cells as c (c.index)}
-										<li class={['cell', cellSeverity[c.index]]}>
-											<span class="glyph" lang="mn-Mong" aria-hidden="true">{c.glyph ?? ''}</span>
-											<code>{c.hex}</code>
-											{#if c.name}<span class="name">{c.name}</span>{/if}
-										</li>
-									{/each}
-								</ol>
-							</dd>
-						</dl>
-					</section>
-				{/if}
-				<section aria-labelledby="{id}-checks">
-					<svelte:element this={heading} id="{id}-checks" class={['heading', mongol]}>
-						{@render say(L.checks, T.checks)}
-					</svelte:element>
-					{#if value !== '' && list.length === 0}
-						<p class={['clean', mongol]}>{@render say(L.clean, T.clean)}</p>
-					{:else if list.length > 0}
-						<ul class="findings">
-							{#each list as f, i (`${f.rule}:${f.start}:${f.end}:${i}`)}
-								<li class={['finding', f.severity]}>
-									<strong>{L.severity[f.severity]}</strong>
-									<span>{message(f)}</span>
-									{#if f.fix !== undefined}
-										<button type="button" class="act" onclick={() => fix(f)}>
-											{L.fix}: {change(f)}
-										</button>
-									{/if}
-								</li>
-							{/each}
-						</ul>
-					{:else}
-						<p class="hint">{L.previewEmpty}</p>
+			<details class="more-info">
+				<summary>
+					<Icon name="chevron-right" size={16} />
+					<span class={mongol}>{@render say(L.details, T.details)}</span>
+				</summary>
+				<div class="info">
+					<p class={['hint', mongol]}>{@render say(L.marksHint, T.marksHint)}</p>
+					{#if value !== ''}
+						<section aria-labelledby="{id}-preview">
+							<svelte:element this={heading} id="{id}-preview" class={['heading', mongol]}>
+								{@render say(L.preview, T.preview)}
+							</svelte:element>
+							<dl>
+								<dt class={mongol}>{@render say(L.romanization, T.romanization)}</dt>
+								<dd><code lang="mn-Latn">{canonical ?? '—'}</code></dd>
+								<dt class={mongol}>{@render say(L.codePoints, T.codePoints)}</dt>
+								<dd>
+									<ol class="cells">
+										{#each cells as c (c.index)}
+											<li class={['cell', cellSeverity[c.index]]}>
+												<span class="glyph" lang="mn-Mong" aria-hidden="true">{c.glyph ?? ''}</span>
+												<code>{c.hex}</code>
+												{#if c.name}<span class="name">{c.name}</span>{/if}
+											</li>
+										{/each}
+									</ol>
+								</dd>
+							</dl>
+						</section>
 					{/if}
-				</section>
-				{#if candidates?.[0]}
-					<p class="hint">
-						{L.provenance[candidates[0].provenance]}{#if candidates[0].verbForm}; {L.verbForm}{/if}
-					</p>
-				{/if}
-			</div>
-		</details>
+					<section aria-labelledby="{id}-checks">
+						<svelte:element this={heading} id="{id}-checks" class={['heading', mongol]}>
+							{@render say(L.checks, T.checks)}
+						</svelte:element>
+						{#if value !== '' && list.length === 0}
+							<p class={['clean', mongol]}>{@render say(L.clean, T.clean)}</p>
+						{:else if list.length > 0}
+							<ul class="findings">
+								{#each list as f, i (`${f.rule}:${f.start}:${f.end}:${i}`)}
+									<li class={['finding', f.severity]}>
+										<strong>{L.severity[f.severity]}</strong>
+										<span>{message(f)}</span>
+										{#if f.fix !== undefined}
+											<button type="button" class="act" onclick={() => fix(f)}>
+												{L.fix}: {change(f)}
+											</button>
+										{/if}
+									</li>
+								{/each}
+							</ul>
+						{:else}
+							<p class="hint">{L.previewEmpty}</p>
+						{/if}
+					</section>
+					{#if candidates?.[0]}
+						<p class="hint">
+							{L.provenance[candidates[0].provenance]}{#if candidates[0].verbForm}; {L.verbForm}{/if}
+						</p>
+					{/if}
+				</div>
+			</details>
+		</div>
 	</div>
 
 	{#if name}
@@ -753,10 +761,18 @@
 		font-size: 1.25rem;
 	}
 
+	.notes {
+		display: contents;
+	}
+
 	.hint {
 		color: var(--_dim);
 		font-size: 0.875rem;
 		line-height: 1.45;
+	}
+
+	.across .how {
+		margin-block-start: -0.375rem;
 	}
 
 	.layout {
@@ -938,7 +954,9 @@
 	}
 
 	.from {
+		min-width: 0;
 		color: var(--_dim);
+		overflow-wrap: anywhere;
 		font-weight: 400;
 	}
 
@@ -1345,6 +1363,75 @@
 		inline-size: 16rem;
 	}
 
+	/* A tall window, in a page: the card, and beside it the switch over the
+	   field over what is said of it, as across, so a form is one screen a part
+	   and not a row of columns. `--form-room` is the height a page gives it. */
+	@media (height >= 40rem) {
+		.up:not(:global(dialog *)) {
+			display: grid;
+			grid-template-areas: 'legend card modes' 'legend card entry' 'legend card notes';
+			grid-template-rows: auto auto auto;
+			grid-template-columns: auto auto max-content;
+			gap: 0.75rem;
+			block-size: auto;
+			max-block-size: none;
+		}
+
+		.up:not(:global(dialog *)) :is(.work, .line) {
+			display: contents;
+		}
+
+		.up:not(:global(dialog *)) .legend.mongol {
+			grid-area: legend;
+		}
+
+		.up:not(:global(dialog *)) .card {
+			grid-area: card;
+			align-self: stretch;
+		}
+
+		.up:not(:global(dialog *)) .modes {
+			flex-direction: row;
+			grid-area: modes;
+			justify-self: start;
+		}
+
+		.up:not(:global(dialog *)) .line > .label {
+			position: absolute;
+			clip-path: inset(50%);
+		}
+
+		.up:not(:global(dialog *)) .entry {
+			grid-area: entry;
+		}
+
+		.up:not(:global(dialog *)) .notes {
+			display: flex;
+			grid-area: notes;
+			align-items: flex-start;
+			gap: 0.625rem;
+		}
+
+		.up:not(:global(dialog *)) .notes .mongol {
+			max-inline-size: max(9rem, min(18rem, calc(var(--form-room, var(--room)) - 18.5rem)));
+		}
+	}
+
+	@media (width < 40rem) and (height >= 40rem) {
+		.up:not(:global(dialog *)) .notes .mongol {
+			max-inline-size: max(9rem, min(18rem, calc(var(--form-room, var(--room)) - 21.5rem)));
+		}
+
+		.up:not(:global(dialog *)) .card {
+			min-inline-size: 4.5rem;
+			padding-inline: 0.5rem;
+		}
+
+		.up:not(:global(dialog *)) .entry {
+			inline-size: min(15rem, calc(100vw - var(--rail, 0px) - 2 * var(--space, 1rem) - 8.75rem));
+		}
+	}
+
 	/* A dialog's title says what is typed: the legend is read, not shown again. */
 	:global(dialog) .up p.legend {
 		display: none;
@@ -1359,17 +1446,27 @@
 		white-space: nowrap;
 	}
 
+	/* In a dialog on a phone on its side there is room for one of the two: how
+	   to type, until something is typed, then whether it is right. */
+	@media (height < 34rem) {
+		:global(dialog) .across .notes:has(.sign) .how {
+			display: none;
+		}
+	}
+
 	/* In a dialog on a phone held upright, what is typed is in the first view:
 	   the card, and beside it the switch over the field. */
 	@media (width < 40rem) and (height >= 34rem) {
 		:global(dialog) .up {
+			align-items: stretch;
 			block-size: auto;
 			max-block-size: none;
 		}
 
 		:global(dialog) .up .card {
-			min-inline-size: 4rem;
-			padding-inline: 0.375rem;
+			align-self: stretch;
+			min-inline-size: 4.5rem;
+			padding-inline: 0.5rem;
 		}
 
 		:global(dialog) .up .work {

@@ -168,9 +168,9 @@
 		flex-direction: column;
 	}
 
-	/* The teeth sweep left of the column. */
+	/* The teeth and a final tail sweep left of the column. */
 	.h .head {
-		padding-left: 0.375rem;
+		padding-left: calc(var(--glyph) * 0.34);
 	}
 
 	.h dl {

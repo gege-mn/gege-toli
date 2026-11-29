@@ -107,6 +107,8 @@
 
 	onMount(() => {
 		enhanced = true;
+		// Focused as the page came in, before anything listened for it.
+		focused = document.activeElement === input;
 		return clear;
 	});
 
@@ -453,14 +455,13 @@
 		display: none;
 	}
 
-	/* Rows of one height, as the results are, whatever the word's length: the
-	   script is sized to stand inside its row. */
+	/* A row is as tall as its word: a long one is never set too small to read. */
 	.option {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
-		height: 3.25rem;
-		padding: 0.25rem 0.75rem;
+		min-height: 3.25rem;
+		padding: 0.375rem 0.75rem;
 		border-radius: var(--radius-sm);
 		cursor: pointer;
 	}
@@ -471,17 +472,19 @@
 	}
 
 	.glyph {
-		--glyph: clamp(0.75rem, calc(2.75rem / var(--length)), 1.375rem);
+		--glyph: clamp(1rem, calc(2.75rem / var(--length)), 1.375rem);
 		display: flex;
 		flex: none;
 		justify-content: center;
 		width: 1.75rem;
-		max-height: 2.75rem;
 		color: var(--color-ink);
 	}
 
+	/* A spelling of two words goes on down its column, never into a second. */
 	.glyph :global(.bichig) {
+		max-height: none;
 		line-height: 1.15;
+		white-space: nowrap;
 	}
 
 	.what {
@@ -502,6 +505,24 @@
 	/* A long romanization gives way before the word does. */
 	.what .roman {
 		flex: 0 1000 auto;
+	}
+
+	/* A narrow list tells its words apart by their Cyrillic, read whole. */
+	@container (width < 22rem) {
+		.option {
+			gap: 0.5rem;
+			padding-inline: 0.5rem;
+		}
+
+		.what .cyrillic {
+			overflow-wrap: anywhere;
+			white-space: normal;
+		}
+
+		.what .roman,
+		.matched {
+			display: none;
+		}
 	}
 
 	.cyrillic {
@@ -530,6 +551,6 @@
 	}
 
 	.v .options {
-		max-height: min(22rem, 55dvh);
+		max-height: min(36rem, calc(var(--room) - 5.25rem));
 	}
 </style>

@@ -150,7 +150,7 @@
 	<nav class="paths">
 		<LinkCards
 			label={m.search_paths}
-			rows={vertical ? 2 : 1}
+			rows={vertical ? 3 : 1}
 			items={PATHS.map((p) => ({
 				href: localize(p.path),
 				icon: p.icon,
@@ -430,7 +430,7 @@
 	   name's canvas, the numbers, the words ruled last, the ways on. */
 	.v {
 		--field: min(30rem, calc(100vw - var(--rail) - 2 * var(--space) - 8.5rem));
-		--above: 8.75rem;
+		--above: 8.3125rem;
 		display: flex;
 		align-items: stretch;
 		gap: clamp(1.25rem, 3vw, 2rem);

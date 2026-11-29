@@ -284,13 +284,11 @@
 		max-height: 100%;
 	}
 
+	/* Several spellings go on in a second line rather than be cut. */
 	.tile .cyrillic {
-		overflow: hidden;
 		max-height: 100%;
 		font-size: 0.9375rem;
 		line-height: 1.25;
-		text-overflow: ellipsis;
-		white-space: nowrap;
 	}
 
 	/* A finger's width to the touch, though its line is thin. */

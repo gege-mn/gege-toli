@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Pages of a list, as links, so each page has its own address. Across they
-	// run in a row; in the bichig site down a column, the earlier pages above.
+	// run in a row; in the bichig site down a column, the earlier pages above,
+	// their numbers lying on their side in it as every number does.
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import { numeral } from './format.ts';
@@ -139,10 +140,11 @@
 		color: var(--color-dim);
 	}
 
-	/* Down a column: the numbers stand upright, in their own boxes. A column
-	   too long for the window goes on in the next one, beside it, rather than
-	   off the bottom; the height is the window's, since the page around it
-	   has none of its own to give. */
+	/* Down a column, as wide as the column of its words: what is pressed is
+	   as wide as a finger, what is drawn is not. A column too long for the
+	   window goes on in the next one, beside it, rather than off the bottom;
+	   the height is the window's, since the page around it has none of its own
+	   to give. */
 	.upright,
 	.upright ol {
 		flex-direction: column;
@@ -151,18 +153,39 @@
 		max-height: calc(var(--room) - 2rem);
 	}
 
+	.upright .step,
+	.upright .number,
+	.upright .gap {
+		position: relative;
+		width: 1.875rem;
+		min-width: 0;
+		min-height: 2.25rem;
+		padding: 0.5rem 0;
+		font-weight: 400;
+	}
+
 	.upright .step {
 		flex-direction: column;
-		padding: 0.75rem 0.5rem;
-		font-weight: 400;
+		padding: 0.625rem 0;
+	}
+
+	.upright a::after {
+		content: '';
+		position: absolute;
+		inset: -0.125rem -0.4375rem;
 	}
 
 	.upright :global(.word) {
 		--leading: 1.4;
 	}
 
+	.upright .number,
+	.upright .gap {
+		writing-mode: vertical-lr;
+		text-orientation: mixed;
+	}
+
 	.upright .gap {
 		min-height: 1.5rem;
-		writing-mode: vertical-lr;
 	}
 </style>

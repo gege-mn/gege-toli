@@ -14,6 +14,7 @@
 	import Field from '#lib/ui/Field.svelte';
 	import { kindLabel, posLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
+	import { reach } from '#lib/ui/reach.ts';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import TextArea from '#lib/ui/TextArea.svelte';
@@ -116,7 +117,8 @@
 <form
 	method="POST"
 	{action}
-	class={['word-form', vertical ? 'v' : 'h']}
+	class={['word-form', vertical ? 'v fields-down' : 'h']}
+	{@attach reach}
 	use:enhance={({ cancel, submitter }) => {
 		checked = undefined;
 		// Only sending is held back for an unconfirmed spelling, not another button's check.
@@ -461,7 +463,26 @@
 		flex-direction: column;
 	}
 
-	.v :global(.draft) {
-		max-width: 34rem;
+	/* A tall window: the groups' fields run down a column and on into the next. */
+	@media (height >= 40rem) {
+		.v > :global(*),
+		.v .group > :global(*) {
+			flex: none;
+			max-height: var(--room);
+			writing-mode: horizontal-tb;
+		}
+
+		/* Each field is half a column at most, so that two stand in one. */
+		.v :is(.choices, .texts, .spelling) {
+			display: contents;
+		}
+
+		.v .group {
+			--form-room: calc(var(--room) / 2 - 0.875rem);
+		}
+
+		.v .group > :global(.spelling) {
+			--form-room: var(--room);
+		}
 	}
 </style>

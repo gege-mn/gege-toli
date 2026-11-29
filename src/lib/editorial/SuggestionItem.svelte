@@ -227,6 +227,24 @@
 		}
 	}
 
+	/* A narrow phone: the word has the row, and its state goes under it. */
+	@media (width < 23rem) {
+		.h,
+		.h:has(:global(.button)) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.h .word {
+			grid-row: auto;
+		}
+
+		.h .tags,
+		.h .counts {
+			justify-content: flex-start;
+			margin-left: 3.125rem;
+		}
+	}
+
 	/* In columns: a strip of the list, its parts in columns side by side. */
 	.v {
 		--glyph: clamp(1.125rem, calc((var(--room) - 4rem) / var(--length)), 1.75rem);

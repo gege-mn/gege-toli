@@ -3,6 +3,7 @@
 	// either mode, as the script is: `size` is then the length of a column.
 	import type { HTMLTextareaAttributes } from 'svelte/elements';
 	import Field from './Field.svelte';
+	import { ownWords } from './validity.ts';
 	import type { Label } from './words.ts';
 
 	type Props = {
@@ -39,9 +40,10 @@
 	const auto = $props.id();
 	const id = $derived(given ?? auto);
 	const bichig = $derived(script === 'bichig');
+	let own = $state<Label>();
 </script>
 
-<Field {id} {label} {hint} {error} {optional} class={className}>
+<Field {id} {label} {hint} error={error ?? own} {optional} flat={!bichig} class={className}>
 	{#snippet children({ describedby, invalid })}
 		<textarea
 			{...rest}
@@ -53,6 +55,7 @@
 			style:height={bichig ? size.height : undefined}
 			style:width={bichig ? size.width : undefined}
 			bind:value
+			{@attach ownWords((text) => (own = text))}
 			aria-describedby={describedby}
 			aria-invalid={invalid || undefined}></textarea>
 	{/snippet}

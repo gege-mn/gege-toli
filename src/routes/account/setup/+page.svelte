@@ -301,6 +301,11 @@
 		max-height: calc(var(--room) - 3rem);
 	}
 
+	/* Under its box, in the section's padding. */
+	.v .terms :global(.checkbox .mongol) {
+		max-height: calc(var(--room) - 6rem);
+	}
+
 	.v .more {
 		flex-direction: column;
 	}

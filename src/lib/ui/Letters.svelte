@@ -69,6 +69,8 @@
 		font-family: var(--font-mongol);
 		font-size: 1.625rem;
 		line-height: 1.25;
+		writing-mode: vertical-lr;
+		text-orientation: mixed;
 	}
 
 	/* Where a mark stands, a dashed box the height of a letter. */
@@ -98,30 +100,56 @@
 		font-size: 0.75rem;
 	}
 
-	/* On the bichig site: each letter a column, the letter on top, its name
-	   and code lying beside it down the column. */
+	/* On the bichig site: each letter a tile, its name and code lying down the
+	   tile under it, and the tiles run down the column as a word's letters do. */
 	.v {
-		flex-wrap: nowrap;
-		align-items: flex-start;
+		align-content: flex-start;
+		align-items: stretch;
+		max-height: var(--room);
+		writing-mode: vertical-lr;
 	}
 
 	.v li {
-		min-width: 0;
-		padding: 0.5rem 0.375rem;
+		flex-direction: row;
+		justify-content: flex-start;
+		gap: 0.5rem;
+		min-width: 3.25rem;
+		min-height: 8.25rem;
+		padding: 0.875rem 0.5rem;
+		font-size: 1rem;
 	}
 
-	.v .name,
+	.v .glyph {
+		font-size: 2.25rem;
+	}
+
+	.v .name {
+		font-size: 1.125rem;
+		white-space: nowrap;
+	}
+
 	.v .code {
-		writing-mode: vertical-lr;
+		font-size: 0.875rem;
 		white-space: nowrap;
 	}
 
 	.v .mark .name {
 		max-width: none;
-		font-size: 0.9375rem;
+		font-size: 1rem;
 	}
 
 	.v .mark .name :global(.mongol) {
 		--leading: 1.3;
+	}
+
+	@media (height < 34rem) {
+		.v li {
+			min-height: 0;
+			padding-block: 0.625rem;
+		}
+
+		.v .glyph {
+			font-size: 1.75rem;
+		}
 	}
 </style>

@@ -630,8 +630,9 @@
 		font-size: 1.75rem;
 	}
 
-	.v h1 :global(.mongol) {
-		max-height: calc(var(--room) - 4rem);
+	/* The name in one column where it can be, so that its number is under it. */
+	.v h1 :global(:is(.mongol, .script)) {
+		max-height: calc(var(--room) - 6rem);
 	}
 
 	.v .badges,

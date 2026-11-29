@@ -165,6 +165,14 @@
 		box-shadow: inset 0 0 0 1px var(--color-danger);
 	}
 
+	/* A tall window: a long list of tabs goes on in a second row. */
+	@media (height >= 40rem) {
+		.choices {
+			flex-wrap: wrap;
+			max-width: 15.5rem;
+		}
+	}
+
 	.choice {
 		position: relative;
 		display: inline-flex;

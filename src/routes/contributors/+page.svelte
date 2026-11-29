@@ -12,6 +12,7 @@
 	import type { Message } from '#lib/ui/words.ts';
 	import Pagination from '#lib/ui/Pagination.svelte';
 	import PersonName from '#lib/ui/PersonName.svelte';
+	import { ROLE_TONE } from '#lib/ui/roles.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import type { PageProps } from './$types';
@@ -61,7 +62,10 @@
 				<li class="person">
 					<p class="who">
 						<span class="name"><PersonName {person} link /></span>
-						{#if person.role}<Badge label={roleLabel(person.role)} tone="accent" />{/if}
+						{#if person.role}<Badge
+								label={roleLabel(person.role)}
+								tone={ROLE_TONE[person.role]}
+							/>{/if}
 					</p>
 					<dl class="tally">
 						{#each counts(person) as count (count.label)}
@@ -268,6 +272,17 @@
 
 	.v .tally {
 		gap: 0.5rem;
+	}
+
+	/* A tall window: a strip has the room's height, the name at its head and
+	   the counts at its foot. */
+	@media (height >= 40rem) {
+		.v .person {
+			flex-direction: column;
+			align-items: center;
+			justify-content: space-between;
+			height: var(--room);
+		}
 	}
 
 	.v .tally div {

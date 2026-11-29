@@ -8,6 +8,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import Stage from '#lib/ui/Stage.svelte';
 	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import type { PageProps } from './$types';
 
@@ -52,6 +53,7 @@
 		<Notice tone="warning" text={m.account_linkBadText} />
 		<Button href={again} variant="primary" icon="mail" label={m.account_newLink} />
 	{/if}
+	<Stage />
 </section>
 
 <style>
@@ -88,6 +90,7 @@
 
 	/* In columns, from the left, each part pinned to the top. */
 	.v {
+		flex: 1;
 		align-items: flex-start;
 		gap: clamp(1.25rem, 3vw, 2rem);
 		height: 100%;
