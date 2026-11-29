@@ -217,7 +217,9 @@ The texts, the downloads and the contributors:
   numbers; each line's number leads to `/log/[n]`, and its short hash shows
   only on wide screens. The chain's head, the jump to an event and the
   sample that checks the chain are folded in a `details` at the end.
-  `/log/[n]` says in words whether the event matches the log (its hash and
+  `/log/[n]` leads with the word, on its tile as a suggestion's page has it,
+  under what happened and the event's number, and says in words whether the
+  event matches the log (its hash and
   its link to the one before), and folds the file line, the hashed text and
   the download in a `details`. `EventCard` (the entry's history and
   `/changes`) shows its hash only with `showHash`, on by default for
@@ -712,6 +714,9 @@ account pages call), `hook.ts` (`loadUser`, for `hooks.server.ts`),
   browser's prompt at once (a browser that wants a click first leaves the
   button); once confirmed it goes to `redirectTo`. Opened with a check still
   fresh, it redirects there straight away.
+- The account page asks for a passkey in one place: with none yet, its callout
+  leads down to the passkeys' own part, which has the one form; with one, the
+  callout has the check and that part does not repeat it.
 
 ### Guards
 
@@ -1156,7 +1161,8 @@ the history.
   tall the tool bar stands up in the rail under the mark instead, in the
   name's place, so the foot of every column stays clear. The page is on a canvas that scrolls sideways (`canvas.ts`
   mapping the wheel and keys onto it), its footer at the canvas's far right
-  end. Across, the page is held to `--page` (76rem). Both footers carry
+  end. Across, the page is held to `--page` (76rem), and a short page is as
+  tall as the window, its footer in it and clear of the tool bar. Both footers carry
   titem's lines: what the site is, that anyone may use it with credit, the
   legal texts and the source, and the year, the authors and both licences. The legal pages are listed once, in `src/lib/shell/legal.ts`.
 - **The offer of another language** (`LanguageOffer`) is made only on the
@@ -1182,6 +1188,16 @@ the history.
   "letter by letter" detail; the split notice is for editors only. The
   history is a timeline: `FieldChanges` says each change as a line, the first
   state shows the word as it was, and the hashes stay in `/log/[n]`.
+- **Every word in its place.** A word of script is sized from its letters
+  (`letterLength` in `length.ts`) wherever it stands in a list: in its own slot
+  of a row across, in a strip of columns on the canvas (`EventList`,
+  `SuggestionItem`, the profile's cards), taking two places of a list when it
+  is long (`EntryItem`); a row grows before its word is set too small to read.
+  Headword script is in ink; the accent is for links and actions. A column's
+  height comes from `--room`, not from a percentage of a parent that has only
+  a cap. `TabLinks` stand side by side in a window too short for one over
+  another, and two by two on a phone across; `LinkCards` make one row there.
+  Buttons in cards and callouts keep their own width.
 - **Numbers.** Every number is in Latin digits, in every language: counts
   grouped by commas (`53,643`), a Mongolian day as `2026.11.28` and an English
   one as `Nov 28, 2026` (as titem writes it), a moment with its time in Ulaanbaatar
@@ -1329,8 +1345,14 @@ in all three languages: no page wider than the window, the top bar's
 controls whole and apart, nothing under the tool bar or the rail, the closing
 lines reachable and clear of the tool bar, the field level with the heading
 on the bichig site, no Mongolian digits, no bichig outside `lang="mn-Mong"`
-across, the language menu in the window, and the offer covering nothing. What
-neither can show is checked by eye from `docs/browser-checks.md` before a
+across, the language menu in the window, and the offer covering nothing.
+`src/lib/shell/ink.e2e.ts` opens every page, the account, editorial and admin
+ones signed in as people it adds to the local database, in all three languages
+at five sizes, and measures the ink of every visible run of text and icon (its
+`Range`, and the face's own metrics on a canvas): none leaves its card, row,
+badge or button, is cut by a box that hides its overflow, lies over another, or
+runs off the window, and an icon alone on a round ground stands in its middle.
+A page added to the site is added to its `PAGES`. What neither can show is checked by eye from `docs/browser-checks.md` before a
 release. In Vitest:
 
 - Pure modules (folding, formats, policy, hashing, export rendering) are unit

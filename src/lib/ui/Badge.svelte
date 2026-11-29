@@ -51,6 +51,12 @@
 		white-space: nowrap;
 	}
 
+	/* A long label on a phone wraps rather than leave the page. */
+	.badge:not(.upright) {
+		max-width: 100%;
+		white-space: normal;
+	}
+
 	.neutral {
 		--tone: var(--color-dim);
 	}

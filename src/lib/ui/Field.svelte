@@ -92,6 +92,11 @@
 		font-weight: 500;
 	}
 
+	/* A legend stands outside its fieldset's flex, so the gap passes it by. */
+	.field:not(.upright) > legend {
+		margin-bottom: 0.375rem;
+	}
+
 	.label :global(.optional) {
 		color: var(--color-dim);
 		font-size: 0.8125rem;

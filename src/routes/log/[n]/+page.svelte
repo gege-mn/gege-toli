@@ -1,23 +1,27 @@
 <script lang="ts">
-	// One event of the log, for anyone to read: what happened, to which word,
+	// One event of the log, for anyone to read: the word first, as the pages of
+	// suggestions have it, over it what happened and the event's number, then
 	// who did it and when, and whether it still matches the chain. The line the
 	// export holds for it and the exact text its hash was taken of are folded
 	// away underneath, for whoever checks.
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Badge from '#lib/ui/Badge.svelte';
+	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import Byline from '#lib/ui/Byline.svelte';
 	import Card from '#lib/ui/Card.svelte';
-	import EntryCard from '#lib/ui/EntryCard.svelte';
 	import { EVENT_ICON, EVENT_LABEL } from '#lib/ui/events.ts';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { roleLabel, sayNumbered } from '#lib/ui/format.ts';
 	import { pieces } from '#lib/ui/html.ts';
+	import { langOf } from '#lib/ui/html.ts';
 	import Icon from '#lib/ui/Icon.svelte';
+	import { letterLength } from '#lib/ui/length.ts';
 	import PersonName from '#lib/ui/PersonName.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import When from '#lib/ui/When.svelte';
 	import { spoken } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 	import Verify from '../Verify.svelte';
@@ -52,6 +56,7 @@
 	const entry = $derived(event.wordId !== null ? data.entries[event.wordId] : undefined);
 	const intact = $derived(data.hashMatches && (data.prevId === null || data.linkMatches));
 	const tone = $derived(event.type.split('.')[0]);
+	const what = $derived(event.type === 'word.import' ? m.log_imported : EVENT_LABEL[event.type]);
 </script>
 
 <Seo
@@ -66,13 +71,59 @@
 			<Icon name={vertical ? 'chevron-up' : 'chevron-left'} size={16} />
 			<Text of={m.log_title} />
 		</a>
-		<h1>
-			<span class={['icon', tone]} aria-hidden="true">
-				<Icon name={EVENT_ICON[event.type]} size={20} />
-			</span>
-			<Text of={event.type === 'word.import' ? m.log_imported : EVENT_LABEL[event.type]} />
-		</h1>
-		{#if entry}<EntryCard {entry} />{/if}
+		<div class="lead">
+			{#if entry && !vertical}
+				<a
+					class="tile dotted"
+					href={localize(`/w/${entry.id}`)}
+					tabindex="-1"
+					aria-hidden="true"
+					style:--length={letterLength(entry.bichig)}
+				>
+					<Bichig text={entry.bichig} size="var(--glyph)" />
+				</a>
+			{/if}
+			<div class="subject">
+				<p class="kicker">
+					<span class={['icon', `of-${tone}`]} aria-hidden="true">
+						<Icon name={EVENT_ICON[event.type]} size={16} />
+					</span>
+					{#if entry}<Text of={what} />{/if}
+					<span class="n"><Figure of={sayNumbered(event.id)} /></span>
+				</p>
+				{#if entry}
+					<h1>
+						<a class="headword" href={localize(`/w/${entry.id}`)}>
+							{#if vertical}
+								<Bichig
+									text={entry.bichig}
+									twin={entry.cyrillic[0]}
+									size="clamp(1.875rem, 3.4vw, 2.75rem)"
+								/>
+							{:else}
+								<span lang="mn-Cyrl">{entry.cyrillic[0]}</span>
+							{/if}
+						</a>
+					</h1>
+					<p class="forms">
+						{#if vertical}
+							<span class="caption" lang="mn-Cyrl" aria-hidden="true">
+								{entry.cyrillic.join(', ')}
+							</span>
+						{:else}
+							{#if entry.cyrillic.length > 1}
+								<span lang="mn-Cyrl">{entry.cyrillic.slice(1).join(', ')}</span>
+							{/if}
+							<span lang="mn-Latn">{entry.roman}</span>
+						{/if}
+						{#if entry.status !== 'unreviewed'}<StatusBadge status={entry.status} />{/if}
+					</p>
+				{:else}
+					<h1><Text of={what} /></h1>
+				{/if}
+				<p class="meta"><Byline person={who(event.actor)} at={event.at} time /></p>
+			</div>
+		</div>
 		{#if event.subject !== null}
 			<p class="about">
 				<span class="label"><Text of={m.log_subject} /></span>
@@ -97,13 +148,9 @@
 		{#if event.reason}
 			<blockquote class="reason">
 				<p class="label"><Text of={m.history_reason} /></p>
-				<p class="said">{event.reason}</p>
+				<p class="said" lang={langOf(event.reason)}>{event.reason}</p>
 			</blockquote>
 		{/if}
-		<p class="meta">
-			<PersonName person={who(event.actor)} link class="who" />
-			<When at={event.at} time />
-		</p>
 		<div class="checks">
 			{#if intact}
 				<p class="intact">
@@ -130,7 +177,6 @@
 					rel="prev"
 				/>
 			{/if}
-			<span class="n"><Figure of={sayNumbered(event.id)} /></span>
 			{#if data.nextId !== null}
 				<Button
 					href={localize(`/log/${data.nextId}`)}
@@ -215,32 +261,67 @@
 		text-decoration: underline;
 	}
 
-	h1 {
+	.lead {
+		display: flex;
+		gap: 1.5rem;
+	}
+
+	.subject {
+		display: flex;
+		gap: 0.625rem;
+		min-width: 0;
+	}
+
+	.kicker {
 		display: flex;
 		align-items: center;
-		gap: 0.75rem;
+		gap: 0.5rem;
+		color: var(--color-dim);
+		font-size: 0.9375rem;
+		font-weight: 500;
+	}
+
+	h1 {
 		font-weight: 600;
 		letter-spacing: -0.02em;
 		line-height: 1.15;
+	}
+
+	.headword,
+	.tile {
+		color: var(--color-ink);
+		text-decoration: none;
+	}
+
+	.headword:hover {
+		color: var(--color-acc);
+	}
+
+	.forms {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 0.75rem;
+		color: var(--color-dim);
 	}
 
 	.icon {
 		display: grid;
 		flex: none;
 		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
+		width: 1.75rem;
+		height: 1.75rem;
 		border-radius: 999px;
 		background: var(--color-wash);
 		color: var(--color-dim);
 	}
 
-	.icon.word {
+	.icon.of-word {
 		background: color-mix(in srgb, var(--color-acc) 12%, transparent);
 		color: var(--color-acc);
 	}
 
-	.icon.suggestion {
+	.icon.of-suggestion {
 		background: color-mix(in srgb, var(--color-info) 12%, transparent);
 		color: var(--color-info);
 	}
@@ -263,14 +344,6 @@
 		font-size: 0.875rem;
 	}
 
-	.meta {
-		color: var(--color-dim);
-	}
-
-	.meta :global(.who) {
-		color: var(--color-ink);
-	}
-
 	.arrow {
 		display: inline-flex;
 		color: var(--color-dim);
@@ -285,8 +358,7 @@
 	}
 
 	.n {
-		color: var(--color-dim);
-		font-size: 0.9375rem;
+		font-weight: 400;
 	}
 
 	.reason {
@@ -406,6 +478,49 @@
 
 	.h h1 {
 		font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+		overflow-wrap: anywhere;
+	}
+
+	.h .subject {
+		flex-direction: column;
+		justify-content: center;
+	}
+
+	/* The word on its canvas, as tall as a long one needs. */
+	.tile {
+		--glyph: clamp(1.25rem, calc(8rem / var(--length)), 2.75rem);
+		display: grid;
+		flex: none;
+		place-items: center;
+		align-self: flex-start;
+		width: 7.5rem;
+		min-height: 9rem;
+		padding: 1rem;
+	}
+
+	.tile :global(.bichig) {
+		max-height: none;
+		line-height: 1.15;
+		white-space: nowrap;
+	}
+
+	/* The quiet buttons' own padding stands outside the page's edge. */
+	.h .steps {
+		margin-left: -0.75rem;
+	}
+
+	@media (width < 30rem) {
+		.lead {
+			gap: 1rem;
+		}
+
+		.tile {
+			--glyph: clamp(1.125rem, calc(6.5rem / var(--length)), 2rem);
+			width: 5rem;
+			min-height: 7rem;
+			padding: 0.75rem;
+			border-radius: 1.25rem;
+		}
 	}
 
 	.h .raw {
@@ -442,10 +557,24 @@
 		height: 100%;
 	}
 
+	.v .lead,
+	.v .subject {
+		align-items: flex-start;
+		max-height: 100%;
+	}
+
+	.v .lead {
+		gap: 1rem;
+	}
+
+	.v .subject {
+		gap: 1rem;
+	}
+
 	.v .back,
-	.v h1,
+	.v .kicker,
 	.v .about,
-	.v .meta,
+	.v .forms,
 	.v .checks,
 	.v .steps,
 	.v .role,
@@ -460,6 +589,20 @@
 		--leading: 1.2;
 		font-size: clamp(1.875rem, 3.4vw, 2.75rem);
 		font-weight: 400;
+	}
+
+	.v .kicker {
+		order: 1;
+		font-size: 1.0625rem;
+	}
+
+	.v .meta {
+		order: 2;
+	}
+
+	.v .caption {
+		white-space: nowrap;
+		writing-mode: vertical-lr;
 	}
 
 	.v .back {

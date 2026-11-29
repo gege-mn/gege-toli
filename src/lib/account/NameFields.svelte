@@ -276,7 +276,7 @@
 
 	.preview :global(.art) {
 		max-height: 14rem;
-		color: var(--color-acc);
+		color: var(--color-ink);
 	}
 
 	.captions {

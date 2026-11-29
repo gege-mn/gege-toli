@@ -135,6 +135,7 @@
 		margin: 0;
 		padding-left: 1.25rem;
 		line-height: 1.5;
+		list-style: disc;
 	}
 
 	.form {
@@ -160,7 +161,7 @@
 
 	.points.v :global(.mongol) {
 		--leading: 1.6;
-		max-height: 100%;
+		max-height: calc(var(--room) - 2.5rem);
 	}
 
 	.form.v {

@@ -44,7 +44,7 @@
 
 <svelte:element
 	this={as}
-	class={['entry', entry.status, vertical ? 'tile' : 'row', className]}
+	class={['entry', entry.status, vertical ? 'tile' : 'row', length > 6.5 && 'long', className]}
 	style:--length={length}
 >
 	<a class="main" href={to}>
@@ -255,6 +255,12 @@
 		writing-mode: vertical-lr;
 	}
 
+	/* A long word takes two places of the column, so it stays large enough to read. */
+	.tile.long {
+		--glyph: clamp(1.125rem, calc((2 * var(--cell, 11rem) - 2rem) / var(--length)), 1.5rem);
+		grid-row: span 2;
+	}
+
 	.tile .main {
 		flex-direction: column;
 		align-items: flex-start;
@@ -283,11 +289,25 @@
 		white-space: nowrap;
 	}
 
+	/* A finger's width to the touch, though its line is thin. */
+	.tile .replaced::after {
+		content: '';
+		position: absolute;
+		inset-block: -0.875rem;
+		inset-inline: 0;
+	}
+
 	/* At the foot, under the caption, taking no column of its own. */
 	.tile .mark {
 		position: absolute;
 		right: 0.75rem;
 		bottom: 0.75rem;
+	}
+
+	/* A word struck through with the right one beside it needs no mark more, and
+	   the line to the right one takes the foot; it is still read out. */
+	.tile:has(.replaced) .mark {
+		clip-path: inset(50%);
 	}
 
 	.tile .note {

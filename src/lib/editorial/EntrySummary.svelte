@@ -6,6 +6,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from '#lib/ui/Bichig.svelte';
+	import { letterLength } from '#lib/ui/length.ts';
 	import { kindLabel, posLabel } from '#lib/ui/format.ts';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -29,16 +30,17 @@
 
 <section
 	class={['entry', vertical ? 'v' : 'h', className]}
+	style:--length={letterLength(word.bichig)}
 	aria-labelledby={title ? headingId : undefined}
 >
 	{#if title}<h2 id={headingId} class="title"><Text of={title} /></h2>{/if}
 	<div class="head">
 		{#if id !== null}
 			<a class="word-link" href={localize(`/w/${id}`)}>
-				<Bichig text={word.bichig} twin={word.cyrillic[0]} size="xl" class="word" />
+				<Bichig text={word.bichig} twin={word.cyrillic[0]} size="var(--glyph)" class="word" />
 			</a>
 		{:else}
-			<Bichig text={word.bichig} twin={word.cyrillic[0]} size="xl" class="word" />
+			<Bichig text={word.bichig} twin={word.cyrillic[0]} size="var(--glyph)" class="word" />
 		{/if}
 		{#if status}<div class="meta"><StatusBadge {status} /></div>{/if}
 	</div>
@@ -111,12 +113,12 @@
 	}
 
 	.word-link {
-		color: var(--color-acc);
+		color: var(--color-ink);
 		text-decoration: none;
 	}
 
 	.word-link:hover {
-		color: var(--color-ink);
+		color: var(--color-acc);
 	}
 
 	dl {
@@ -155,13 +157,20 @@
 
 	.misspellings li {
 		display: flex;
+		padding-inline: 0.1875rem;
 		align-items: flex-start;
 		gap: 0.375rem;
 	}
 
 	/* Across: the word and its number, then the list. */
 	.h {
+		--glyph: clamp(1.5rem, calc(16rem / var(--length)), 3.5rem);
 		flex-direction: column;
+	}
+
+	/* The teeth sweep left of the column. */
+	.h .head {
+		padding-left: 0.375rem;
 	}
 
 	.h dl {
@@ -175,7 +184,9 @@
 	}
 
 	/* In columns: the word, then each label with its value beside it. */
+	/* The word leaves room under it for its status. */
 	.v {
+		--glyph: clamp(1.25rem, calc((var(--room) - 11rem) / var(--length)), 3rem);
 		flex-direction: row;
 		align-items: flex-start;
 		max-height: 100%;

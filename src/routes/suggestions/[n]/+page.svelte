@@ -23,10 +23,12 @@
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Bichig from '#lib/ui/Bichig.svelte';
+	import Byline from '#lib/ui/Byline.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
-	import { sayDate, sayNumber, sayNumbered, statusLabel, termLabel } from '#lib/ui/format.ts';
+	import { sayNumber, sayNumbered, statusLabel, termLabel } from '#lib/ui/format.ts';
+	import { langOf } from '#lib/ui/html.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
@@ -46,6 +48,7 @@
 	const word = $derived(
 		s.kind === 'split' ? (s.proposal as { keep: Proposal }).keep : (s.proposal as Proposal)
 	);
+	const who = (id: number) => data.people[id] ?? { id, name: null };
 	const headword = $derived(word.cyrillic[0] ?? '');
 	const others = $derived(word.cyrillic.slice(1));
 	const title = $derived(`${seoText(KIND_LABEL[s.kind])}: ${headword} ${numbered(s.id)}`);
@@ -133,8 +136,7 @@
 			</p>
 			<p class="by">
 				<span class="label"><Text of={m.ed_author} /></span>
-				<Person id={s.actor} people={data.people} />
-				<time class="figure" datetime={s.createdAt}><Figure of={sayDate(s.createdAt)} /></time>
+				<Byline person={who(s.actor)} at={s.createdAt} />
 			</p>
 			{#if s.wordId !== null}
 				<a class="see" href={localize(`/w/${s.wordId}`)}>
@@ -167,12 +169,14 @@
 
 	<section class="part evidence" aria-labelledby="evidence-title">
 		<h2 id="evidence-title"><Text of={m.ed_evidence} /></h2>
-		{#if s.evidence}<p class="said">{s.evidence}</p>{:else}<p class="none">
+		{#if s.evidence}<p class="said" lang={langOf(s.evidence)}>{s.evidence}</p>{:else}<p
+				class="none"
+			>
 				<Text of={m.ed_noEvidence} />
 			</p>{/if}
 		{#if s.comment}
 			<h3><Text of={m.ed_fieldComment} /></h3>
-			<p class="said">{s.comment}</p>
+			<p class="said" lang={langOf(s.comment)}>{s.comment}</p>
 		{/if}
 	</section>
 
@@ -184,10 +188,11 @@
 					<div>
 						<dt><Text of={m.ed_decidedBy} /></dt>
 						<dd>
-							<Person id={s.decidedBy} people={data.people} />
-							{#if s.decidedAt}<time class="figure" datetime={s.decidedAt}>
-									<Figure of={sayDate(s.decidedAt)} />
-								</time>{/if}
+							{#if s.decidedAt}
+								<Byline person={who(s.decidedBy)} at={s.decidedAt} />
+							{:else}
+								<Person id={s.decidedBy} people={data.people} />
+							{/if}
 						</dd>
 					</div>
 				{/if}
@@ -215,7 +220,7 @@
 				{#if s.decision}
 					<div>
 						<dt><Text of={m.ed_words} /></dt>
-						<dd class="said">{s.decision}</dd>
+						<dd class="said" lang={langOf(s.decision)}>{s.decision}</dd>
 					</div>
 				{/if}
 			</dl>
@@ -393,40 +398,43 @@
 				{#each view.comments as c (c.id)}
 					<li class={['comment', c.hidden && 'hidden']}>
 						<p class="meta">
-							<Person id={c.actor} people={data.people} />
-							<time class="figure" datetime={c.createdAt}>
-								<Figure of={sayDate(c.createdAt)} />
-							</time>
+							<Byline person={who(c.actor)} at={c.createdAt} />
 						</p>
 						{#if c.hidden}
 							<p class="none"><Text of={m.ed_hidden} /></p>
-							{#if c.hiddenReason}<p class="reason">{c.hiddenReason}</p>{/if}
+							{#if c.hiddenReason}<p class="reason" lang={langOf(c.hiddenReason)}>
+									{c.hiddenReason}
+								</p>{/if}
 						{/if}
-						{#if c.body !== null}<p class="said">{c.body}</p>{/if}
+						{#if c.body !== null}<p class="said" lang={langOf(c.body)}>{c.body}</p>{/if}
 						{#if data.may.hide}
-							<form method="POST" action="?/hide" use:enhance class="hide">
-								<input type="hidden" name="comment" value={c.id} />
-								<input type="hidden" name="hidden" value={c.hidden ? '0' : '1'} />
-								{#if !c.hidden}
-									<label class="reason-field">
-										<span class="vh"><Text of={m.ed_reason} /></span>
-										<input
-											name="reason"
-											class="reason-input"
-											lang="mn-Cyrl"
-											required
-											maxlength={1000}
-											placeholder={spoken(m.ed_reason)}
-										/>
-									</label>
-								{/if}
-								<Button
-									label={c.hidden ? m.ed_show : m.ed_hide}
-									type="submit"
-									size="sm"
-									variant="quiet"
-								/>
-							</form>
+							{#if c.hidden}
+								<form method="POST" action="?/hide" use:enhance class="hide">
+									<input type="hidden" name="comment" value={c.id} />
+									<input type="hidden" name="hidden" value="0" />
+									<Button label={m.ed_show} type="submit" size="sm" variant="quiet" />
+								</form>
+							{:else}
+								<details class="hiding">
+									<summary><Text of={m.ed_hide} /></summary>
+									<form method="POST" action="?/hide" use:enhance class="hide">
+										<input type="hidden" name="comment" value={c.id} />
+										<input type="hidden" name="hidden" value="1" />
+										<label class="reason-field">
+											<span class="vh"><Text of={m.ed_reason} /></span>
+											<input
+												name="reason"
+												class="reason-input"
+												lang="mn-Cyrl"
+												required
+												maxlength={1000}
+												placeholder={spoken(m.ed_reason)}
+											/>
+										</label>
+										<Button label={m.ed_hide} type="submit" size="sm" />
+									</form>
+								</details>
+							{/if}
 						{/if}
 					</li>
 				{/each}
@@ -456,8 +464,7 @@
 			{#each view.events as e (e.id)}
 				<li>
 					<a href={localize(`/log/${e.id}`)}><Text of={eventLabel(e.type)} /></a>
-					<Person id={e.actor} people={data.people} />
-					<time class="figure" datetime={e.at}><Figure of={sayDate(e.at)} /></time>
+					<Byline person={who(e.actor)} at={e.at} />
 				</li>
 			{/each}
 		</ol>
@@ -522,7 +529,7 @@
 		width: 7.5rem;
 		min-height: 9rem;
 		padding: 1rem;
-		color: var(--color-acc);
+		color: var(--color-ink);
 	}
 
 	.tile :global(.mongol) {
@@ -582,7 +589,6 @@
 	.label,
 	.hint,
 	.none,
-	time,
 	.meaning,
 	dt {
 		color: var(--color-dim);
@@ -651,6 +657,24 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.5rem;
+	}
+
+	.hiding summary {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.25rem;
+		color: var(--color-dim);
+		font-size: 0.875rem;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	.hiding summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.hiding summary:hover {
+		color: var(--color-acc);
 	}
 
 	.reason {
@@ -804,7 +828,6 @@
 	}
 
 	.v .word-v {
-		color: var(--color-acc);
 		font-weight: 400;
 	}
 
@@ -838,8 +861,7 @@
 	}
 
 	.v .said,
-	.v .reason,
-	.v time {
+	.v .reason {
 		max-height: var(--room);
 		writing-mode: vertical-lr;
 	}
@@ -864,6 +886,10 @@
 		max-height: 100%;
 	}
 
+	.v .comment .said {
+		max-height: calc(var(--room) - 2rem);
+	}
+
 	.v .see {
 		flex-direction: column;
 	}
@@ -872,6 +898,11 @@
 	.v .vote-count {
 		flex-direction: column;
 		padding: 1rem 0.5rem;
+	}
+
+	.v .hiding summary {
+		min-width: 2.75rem;
+		justify-content: center;
 	}
 
 	.v .reason-input {

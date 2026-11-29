@@ -71,7 +71,8 @@ const ROMAN = {
 	errorSearch: 'esebel üge-ben qaiǰu üǰegerei.', // Эсвэл үгээ хайж үзээрэй.
 	errorReload: 'daqin ačiyalaqu', // Дахин ачаалах
 	pageForbidden: 'ene qaγudasun-du erke tani kürkü ügei', // Энэ хуудсанд эрх тань хүрэхгүй
-	forbiddenHint: 'kereg-tei erke-tei büridkel-iyer-iyen nebteren-e üü.', // Хэрэгтэй эрхтэй бүртгэлээрээ нэвтэрнэ үү.
+	forbiddenHint:
+		'öger-e büridkel-tei bol tegüber-iyen nebteregerei. erke yaγakiǰu abqu-yi rēdakhci-yin bodulγ-a-ača ungsiγarai.', // Өөр бүртгэлтэй бол түүгээрээ нэвтрээрэй. Эрх яаж авахыг редакцийн бодлогоос уншаарай.
 
 	// The components
 	close: 'qaγaqu', // Хаах
@@ -366,9 +367,8 @@ const ROMAN = {
 	info_policyTitle: 'rēdakhci-yin bodulγ-a', // Редакцийн бодлого
 	info_termsTitle: 'orulčaqu, asiγlaqu nöküčel', // Оролцох, ашиглах нөхцөл
 	info_privacyTitle: 'niγučalal-un bodulγ-a', // Нууцлалын бодлого
-	info_updated: 'sinečilegsen {date}', // Шинэчилсэн: {date}
+	info_updated: 'sinečilegsen {date}', // Шинэчилсэн {date}
 	info_contents: 'γarčiγ', // Гарчиг
-	info_wordsLabel: 'üge', // үг
 	info_dlTitle: 'tataǰu abqu', // Татаж авах
 	info_dlLead:
 		'toli-yin bügüde öggügdel-i üne ügei tataǰu, ner-e-yi ni durdaγad čilügetei asiγlaγarai.', // Толийн бүх өгөгдлийг үнэгүй татаж, нэрийг нь дурдаад чөлөөтэй ашиглаарай.
@@ -589,7 +589,7 @@ const ROMAN = {
 	log_count: '{count} ögerečilelte', // {count} өөрчлөлт
 	log_newestFirst: 'sin-e ni eke-dü-ben', // Шинэ нь эхэндээ
 	log_check: 'büridkel-i silγaqu', // Бүртгэлийг шалгах
-	log_intact: 'büridkel-tei-ben taγaraǰu bain-a', // Бүртгэлтэйгээ таарч байна
+	log_intact: 'qesi ni büridkel-tei taγaraǰu bain-a', // Хэш нь бүртгэлтэй таарч байна
 	log_raw: 'tüqei öggügdel, qesi', // Түүхий өгөгдөл, хэш
 	log_imported: 'angq-a oruγuluγsan', // Анх оруулсан
 	// Search, on the home page and its own

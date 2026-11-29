@@ -150,6 +150,7 @@
 		margin: 0;
 		padding: 0 0 0 1.25rem;
 		line-height: 1.5;
+		list-style: disc;
 	}
 
 	.more {
@@ -191,9 +192,8 @@
 	.h {
 		flex-direction: column;
 		gap: 2.5rem;
-		max-width: 44rem;
-		margin: 0 auto;
-		padding: clamp(1rem, 4vh, 3rem) var(--space) 2rem;
+		max-width: 46rem;
+		padding: clamp(1rem, 4vh, 3rem) 0 2rem;
 	}
 
 	.h .setup {

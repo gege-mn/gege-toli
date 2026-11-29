@@ -68,7 +68,7 @@ describe('/about', () => {
 
 		const mn = await about('mn-MN');
 		expect(mn.body).toContain('Гэгэ толийн тухай</h1>');
-		expect(mn.body).toContain('Шинэчилсэн: 2026.11.28');
+		expect(mn.body).toContain('Шинэчилсэн 2026.11.28');
 	});
 
 	it('gives the bichig site the whole text in the script, with the live count and its Cyrillic for screen readers', async () => {
@@ -90,7 +90,12 @@ describe('/about', () => {
 	it('shows the same live count in every language', async () => {
 		for (const locale of LOCALES) {
 			const { body } = await about(locale);
-			expect(body, locale).toMatch(/>5<\/span>/);
+			const said = {
+				en: 'It holds 5 words',
+				'mn-MN': 'Одоогоор 5 үгтэй',
+				'mn-Mong': /[\u1820-\u1842] 5 [\u1820-\u1842]/
+			};
+			expect(body, locale).toMatch(said[locale]);
 		}
 	});
 });

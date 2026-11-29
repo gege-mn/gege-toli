@@ -453,6 +453,7 @@
 	}
 
 	.h h1 {
+		font-weight: 600;
 		font-size: var(--text-2xl);
 		letter-spacing: -0.02em;
 		line-height: var(--text-2xl--line-height);

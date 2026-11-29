@@ -83,6 +83,16 @@
 		min-width: 0;
 	}
 
+	/* A button is as wide as its words, not as the notice. */
+	.body > :global(.button) {
+		align-self: flex-start;
+		margin-top: 0.375rem;
+	}
+
+	.upright .body > :global(.button) {
+		margin-top: 0;
+	}
+
 	p {
 		margin: 0;
 	}
@@ -114,7 +124,7 @@
 
 	/* Under its icon and padding, and often under a field's label too, where
 	   a percentage has no height to resolve against. */
-	.upright :global(.mongol) {
+	.notice.upright :global(.mongol) {
 		--leading: 1.6;
 		max-height: calc(var(--room, 100vh) - 7rem);
 	}

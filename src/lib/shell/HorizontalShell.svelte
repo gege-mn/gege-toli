@@ -20,32 +20,34 @@
 
 <a class="skip pill pill-solid" href="#main">{m.skipToContent()}</a>
 
-<TopBar {user} />
+<div class="shell">
+	<TopBar {user} />
 
-<main id="main" tabindex="-1">
-	{@render children()}
-</main>
+	<main id="main" tabindex="-1">
+		{@render children()}
+	</main>
 
-<!-- What closes every page, in four quiet lines as titem's: what the site
+	<!-- What closes every page, in four quiet lines as titem's: what the site
      is, what anyone may do with it, the pages about its rules, and whose it
      is under which licence. -->
-<footer class="foot">
-	<p>{m.siteDescription()}</p>
-	<p>{m.footerFree()}</p>
-	<p class="legal">
-		{#each LEGAL as item (item.path)}
-			<a href={localize(item.path)}>{item.label()}</a>
-		{/each}
-		<a href={REPOSITORY}>{m.footerSource()}</a>
-	</p>
-	<p>
-		© {year}
-		{m.word_citeAuthors()} ·
-		<a href={DATA_LICENCE.href} rel="license" lang="en">{DATA_LICENCE.name}</a>
-		<span aria-hidden="true">·</span>
-		<a href={CODE_LICENCE.href}>{m.footerCode()} {CODE_LICENCE.name}</a>
-	</p>
-</footer>
+	<footer class="foot">
+		<p>{m.siteDescription()}</p>
+		<p>{m.footerFree()}</p>
+		<p class="legal">
+			{#each LEGAL as item (item.path)}
+				<a href={localize(item.path)}>{item.label()}</a>
+			{/each}
+			<a href={REPOSITORY}>{m.footerSource()}</a>
+		</p>
+		<p>
+			© {year}
+			{m.word_citeAuthors()} ·
+			<a href={DATA_LICENCE.href} rel="license" lang="en">{DATA_LICENCE.name}</a>
+			<span aria-hidden="true">·</span>
+			<a href={CODE_LICENCE.href}>{m.footerCode()} {CODE_LICENCE.name}</a>
+		</p>
+	</footer>
+</div>
 
 <ToolTray />
 
@@ -63,11 +65,19 @@
 		translate: 0;
 	}
 
+	/* A short page is as tall as the window, its closing lines in it and clear
+	   of the tool bar. */
+	.shell {
+		display: flex;
+		flex-direction: column;
+		min-height: 100dvh;
+	}
+
 	/* A page as wide as the bar's ends at most, starting a little under it. */
 	main {
+		flex: 1 0 auto;
 		width: 100%;
 		max-width: var(--page);
-		min-height: calc(100dvh - var(--bar) - 12rem);
 		margin: 0 auto;
 		padding: clamp(1rem, 4vw, 3.5rem) var(--space) 0;
 		outline: none;
@@ -77,6 +87,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.25rem;
+		width: 100%;
 		max-width: var(--page);
 		margin: 0 auto;
 		padding: 3rem var(--space) calc(var(--tray) + 1rem);

@@ -147,7 +147,7 @@ describe('one event of the log', () => {
 		const { data } = await one(String(n));
 		const { head, body } = showOne('en', data);
 		expect(head).toContain(`<title>Event ${n} · Gege Toli</title>`);
-		expect(body).toContain(data.prevId === null ? 'The first event' : 'Matches the log');
+		expect(body).toContain(data.prevId === null ? 'The first event' : 'Its hash matches the log');
 		expect(body).toContain('<details class="raw');
 		expect(body).toContain('href="/en/u/1"');
 		expect(data.linkMatches).toBe(true);
@@ -183,7 +183,7 @@ describe('one event of the log', () => {
 		expect(showOne('en', after).body).toContain('Not linked to the event before');
 		const before = (await one(String(all.events[1].id))).data;
 		expect(before.linkMatches).toBe(true);
-		expect(showOne('en', before).body).toContain('Matches the log');
+		expect(showOne('en', before).body).toContain('Its hash matches the log');
 	});
 
 	it('marks the first event as the first', async () => {

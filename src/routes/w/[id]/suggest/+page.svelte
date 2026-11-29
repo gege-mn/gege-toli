@@ -70,7 +70,7 @@
 		padding-block: clamp(1rem, 4vh, 2.5rem);
 	}
 
-	.h :global(.now) {
+	.h > :global(:is(.now, .notice)) {
 		max-width: 46rem;
 	}
 

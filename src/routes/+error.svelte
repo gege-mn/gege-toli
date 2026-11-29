@@ -40,8 +40,11 @@
 		</div>
 	{/if}
 	<div class="actions">
-		{#if page.status === 403 && !signedIn}
-			<Button label={m.signIn} href={signIn} icon="user" variant="primary" />
+		{#if page.status === 403}
+			{#if !signedIn}
+				<Button label={m.signIn} href={signIn} icon="user" variant="primary" />
+			{/if}
+			<Button label={m.policyTitle} href={localize('/policy')} icon="book" />
 		{:else if page.status >= 500}
 			<Button label={m.errorReload} href={page.url.pathname + page.url.search} variant="primary" />
 		{/if}

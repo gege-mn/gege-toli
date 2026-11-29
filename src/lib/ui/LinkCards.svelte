@@ -169,4 +169,17 @@
 			grid-auto-columns: 11rem;
 		}
 	}
+
+	/* Too short to stand two cards in: one row, the tile beside the words, the
+	   card as wide as they are. */
+	@media (height < 34rem) {
+		.v {
+			grid-template-rows: minmax(0, 1fr);
+			grid-auto-columns: max-content;
+		}
+
+		.v .card {
+			flex-direction: row;
+		}
+	}
 </style>

@@ -174,8 +174,10 @@
 				<Examples />
 			</div>
 			<div class="body">
-				{@render stage()}
-				{@render counts()}
+				<div class="first">
+					{@render stage()}
+					{@render counts()}
+				</div>
 				{@render lists()}
 				{@render paths()}
 			</div>
@@ -410,7 +412,14 @@
 		}
 
 		.h .words {
-			gap: 0.25rem;
+			flex-flow: row wrap;
+			align-items: baseline;
+			gap: 0 1rem;
+		}
+
+		/* The field's own hint names the scripts. */
+		.h .ask {
+			display: none;
 		}
 	}
 
@@ -506,6 +515,10 @@
 		padding: 1rem;
 	}
 
+	.v .first {
+		display: contents;
+	}
+
 	.v .counts {
 		display: flex;
 		flex: none;
@@ -557,6 +570,7 @@
 
 	.v .all {
 		margin-top: auto;
+		padding-inline: 0.6875rem;
 	}
 
 	.v .ruled {
@@ -585,8 +599,31 @@
 		/* The words to try would stack chip under chip beside so narrow a field
 		   and push the rest under the tool bar; the field's hint shows them. */
 		.v .ask,
-		.v .stage,
 		.v .find :global(.examples) {
+			display: none;
+		}
+
+		/* The numbers, and under them the name's canvas in what they leave. */
+		.v .first {
+			display: flex;
+			flex: none;
+			flex-direction: column-reverse;
+			justify-content: flex-end;
+			gap: 1.25rem;
+			height: 100%;
+		}
+
+		.v .stage {
+			--art: clamp(2rem, calc((var(--room) - 20rem) / 4), 4.5rem);
+			flex: 1;
+			width: 100%;
+			min-height: 0;
+			padding: 0.5rem;
+		}
+	}
+
+	@media (width < 40rem) and (height < 46rem) {
+		.v .stage {
 			display: none;
 		}
 	}

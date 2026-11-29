@@ -57,18 +57,20 @@
 <ol class={['events', vertical ? 'v' : 'h']} aria-label={spoken(label)}>
 	{#each events as event (event.id)}
 		<li class="event" style:--length={event.entry ? letterLength(event.entry.bichig) : undefined}>
-			<span class={['icon', tone(event.type)]} aria-hidden="true">
+			<span class={['icon', `of-${tone(event.type)}`]} aria-hidden="true">
 				<Icon name={EVENT_ICON[event.type]} size={16} />
 			</span>
+			{#if event.entry && !vertical}
+				<a class="script" href={localize(`/w/${event.entry.id}`)} tabindex="-1" aria-hidden="true">
+					<Bichig text={event.entry.bichig} size="var(--glyph)" />
+				</a>
+			{/if}
 			<span class="subject">
 				{#if event.entry}
 					<a class="word" href={localize(`/w/${event.entry.id}`)}>
 						{#if vertical}
 							<Bichig text={event.entry.bichig} twin={event.entry.cyrillic} size="var(--glyph)" />
 						{:else}
-							<span class="script" aria-hidden="true">
-								<Bichig text={event.entry.bichig} size="var(--glyph)" />
-							</span>
 							<span lang="mn-Cyrl">{event.entry.cyrillic}</span>
 						{/if}
 					</a>
@@ -131,12 +133,12 @@
 		color: var(--color-dim);
 	}
 
-	.icon.word {
+	.icon.of-word {
 		background: color-mix(in srgb, var(--color-acc) 12%, transparent);
 		color: var(--color-acc);
 	}
 
-	.icon.suggestion {
+	.icon.of-suggestion {
 		background: color-mix(in srgb, var(--color-info) 12%, transparent);
 		color: var(--color-info);
 	}
@@ -178,10 +180,6 @@
 		color: var(--color-dim);
 	}
 
-	.h .meta > :global(*) {
-		white-space: nowrap;
-	}
-
 	.n {
 		position: relative;
 		color: var(--color-dim);
@@ -216,10 +214,10 @@
 	.h .event {
 		display: grid;
 		grid-template-areas:
-			'icon subject chain'
-			'icon what what'
-			'icon meta meta';
-		grid-template-columns: auto minmax(0, 1fr) auto;
+			'icon script subject chain'
+			'icon script what what'
+			'icon script meta meta';
+		grid-template-columns: auto 2rem minmax(0, 1fr) auto;
 		align-items: center;
 		column-gap: 0.875rem;
 		row-gap: 0.125rem;
@@ -241,26 +239,26 @@
 		grid-area: subject;
 		min-width: 0;
 		font-size: 1.0625rem;
+		line-height: 1.35;
+		overflow-wrap: anywhere;
 	}
 
-	.h .word {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.75rem;
-	}
-
-	/* The word's script in a slot of its own, sized to stand in the row. */
+	/* The word's script in a slot of its own beside every line of the row, sized
+	   to stand in it; a long word is never set too small to read: its row grows. */
 	.h .script {
-		--glyph: clamp(1rem, calc(2.75rem / var(--length, 3)), 1.5rem);
+		--glyph: clamp(0.875rem, calc(3.25rem / var(--length, 3)), 1.5rem);
 		display: flex;
-		flex: none;
+		grid-area: script;
+		align-self: center;
 		justify-content: center;
-		width: 2rem;
-		max-height: 3rem;
+		color: var(--color-ink);
+		text-decoration: none;
 	}
 
 	.h .script :global(.bichig) {
 		line-height: 1.15;
+		max-height: none;
+		white-space: nowrap;
 	}
 
 	.h .what {
@@ -274,6 +272,8 @@
 
 	.h .meta {
 		grid-area: meta;
+		min-width: 0;
+		overflow-wrap: anywhere;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0 0.625rem;
@@ -300,10 +300,10 @@
 
 	@media (width >= 60rem) {
 		.h .event {
-			grid-template-areas: 'icon subject what meta chain';
+			grid-template-areas: 'icon script subject what meta chain';
 			grid-template-columns:
-				auto minmax(10rem, 1fr) minmax(10rem, 15rem) minmax(13rem, 19rem)
-				7.5rem;
+				auto 2rem minmax(10.5rem, 1.1fr) minmax(8.5rem, 1fr) minmax(12rem, 1.3fr)
+				7rem;
 			min-height: 4rem;
 			padding-block: 0.5rem;
 		}

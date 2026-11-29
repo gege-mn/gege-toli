@@ -10,6 +10,7 @@
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import { letterLength } from '#lib/ui/length.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import TabLinks from '#lib/ui/TabLinks.svelte';
@@ -71,9 +72,11 @@
 	{:else if data.tab === 'split'}
 		<ul class="list panel">
 			{#each data.entries as e (e.id)}
-				<li class="entry">
+				<li class="entry" style:--length={letterLength(e.bichig)}>
 					<a class="word" href={localize(`/w/${e.id}`)}>
-						<Bichig text={e.bichig} twin={e.cyrillic[0]} size="lg" />
+						<span class="glyph">
+							<Bichig text={e.bichig} twin={e.cyrillic[0]} size="var(--glyph)" />
+						</span>
 						<span class="cyrillic" lang="mn-Cyrl">{e.cyrillic.join(', ')}</span>
 					</a>
 					<StatusBadge status={e.status} />
@@ -165,7 +168,19 @@
 		color: var(--color-acc);
 	}
 
+	.glyph {
+		display: flex;
+		flex: none;
+		justify-content: center;
+	}
+
+	.glyph :global(.bichig) {
+		line-height: 1.15;
+		white-space: nowrap;
+	}
+
 	.cyrillic {
+		min-width: 0;
 		font-weight: 600;
 	}
 
@@ -181,8 +196,9 @@
 	}
 
 	.h .entry {
+		--glyph: clamp(0.875rem, calc(3.25rem / var(--length)), 1.5rem);
 		min-height: 3.75rem;
-		padding: 0.625rem 0.25rem;
+		padding: 0.625rem 0.375rem;
 		border-bottom: 1px solid var(--color-hairline);
 	}
 
@@ -192,10 +208,19 @@
 
 	.h .word {
 		flex: 1 1 14rem;
+		min-width: 0;
 	}
 
-	.h .word :global(.mongol) {
-		max-height: 3rem;
+	.h .glyph {
+		width: 2.25rem;
+	}
+
+	.h .glyph :global(.bichig) {
+		max-height: none;
+	}
+
+	.h .cyrillic {
+		overflow-wrap: anywhere;
 	}
 
 	@media (width < 30rem) {
@@ -231,29 +256,32 @@
 		flex-direction: column;
 	}
 
+	/* The word, its Cyrillic beside it, then its standing and what to do. */
 	.v .entry {
+		--glyph: clamp(1.125rem, calc((var(--room) - 4rem) / var(--length)), 1.75rem);
 		flex: none;
-		flex-direction: column;
 		flex-wrap: nowrap;
-		width: 5.5rem;
+		align-items: flex-start;
+		gap: 0.625rem;
 		max-height: 100%;
-		padding: 0.25rem 0.5rem;
+		padding: 0.25rem 0.75rem;
 		border-right: 1px solid var(--color-hairline);
 	}
 
 	.v .word {
-		flex-direction: column;
-		flex: 1 1 auto;
-		min-height: 0;
-	}
-
-	.v .word :global(.mongol) {
-		max-height: calc(var(--room) * 0.45);
+		align-items: flex-start;
+		gap: 0.375rem;
+		max-height: 100%;
 	}
 
 	.v .cyrillic {
-		max-height: 10rem;
+		max-height: calc(var(--room) - 3rem);
 		overflow: hidden;
+		font-size: 0.875rem;
+		font-weight: 500;
+		line-height: 1.5;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 		writing-mode: vertical-lr;
 	}
 

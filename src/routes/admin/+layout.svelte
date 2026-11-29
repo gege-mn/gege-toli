@@ -97,6 +97,7 @@
 
 	.place {
 		display: inline-flex;
+		flex: none;
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;

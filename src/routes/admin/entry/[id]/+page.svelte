@@ -275,7 +275,6 @@
 
 	h1 {
 		margin: 0;
-		color: var(--color-acc);
 	}
 
 	.forms,
@@ -307,6 +306,10 @@
 		flex-direction: column;
 		gap: 1rem;
 		max-width: 36rem;
+	}
+
+	.form > :global(.button) {
+		align-self: flex-start;
 	}
 
 	.list {

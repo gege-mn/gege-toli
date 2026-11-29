@@ -63,6 +63,11 @@
 		text-decoration: none;
 	}
 
+	/* A button is as wide as its words, not as the card. */
+	.card > :global(.button:not(.block)) {
+		align-self: flex-start;
+	}
+
 	.holder {
 		display: flex;
 		min-width: 0;

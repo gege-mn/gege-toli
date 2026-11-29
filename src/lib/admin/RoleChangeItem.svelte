@@ -76,12 +76,15 @@
 		font-size: 0.9375rem;
 	}
 
-	.v,
+	.v {
+		flex-wrap: nowrap;
+		align-items: flex-start;
+	}
+
 	.v .roles,
 	.v .meta {
 		flex-direction: column;
 		flex-wrap: nowrap;
-		max-height: 100%;
 	}
 
 	.v :global(.mongol) {

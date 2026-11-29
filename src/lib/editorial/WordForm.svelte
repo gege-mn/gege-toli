@@ -390,7 +390,7 @@
 		max-width: 22rem;
 		min-height: 2.875rem;
 		padding: 0.625rem 0.875rem;
-		border: 1px solid var(--color-hairline);
+		border: 1px solid var(--color-edge);
 		border-radius: var(--radius-md);
 		background: var(--color-sheet);
 		color: var(--color-ink);

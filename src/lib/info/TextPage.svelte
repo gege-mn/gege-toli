@@ -1,11 +1,9 @@
 <script lang="ts">
 	// One of the site's own texts: about, the editorial policy, the terms,
 	// privacy. Across: the heading, the day it last changed, the text set for
-	// reading, and beside it on a wide screen what the page puts there (the
-	// contents of a long text, or `aside`). On the bichig canvas the whole text
+	// reading, and beside it on a wide screen the contents of a long text. On the bichig canvas the whole text
 	// is bichig, set in the script's own columns after the heading; its
 	// Cyrillic, which it was drafted from, is there for screen readers.
-	import type { Snippet } from 'svelte';
 	import type { RenderedPage } from '#lib/content/index.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, isBichig, isVertical } from '#lib/shell/locale.ts';
@@ -24,11 +22,9 @@
 		title: Message;
 		/** A table of contents of its sections, beside the text on a wide screen. */
 		toc?: boolean;
-		/** What stands beside the text across, or before it on the canvas. */
-		aside?: Snippet;
 	};
 
-	let { text, path, title, toc = false, aside }: Props = $props();
+	let { text, path, title, toc = false }: Props = $props();
 
 	const vertical = isVertical();
 	const locale = getLocale();
@@ -61,7 +57,6 @@
 		<div id="{id}-title" class="title">
 			<ToolHead heading={title}>{@render day()}</ToolHead>
 		</div>
-		{@render aside?.()}
 		<Prose html={text.html} columns aria-hidden class="text" />
 		{#if text.twin}
 			<!-- eslint-disable-next-line svelte/no-at-html-tags -- the site's own Markdown, escaped by its renderer -->
@@ -69,23 +64,20 @@
 		{/if}
 	</article>
 {:else}
-	<article class={['h', (contents || aside) && 'wide']} aria-labelledby="{id}-title">
+	<article class={['h', contents && 'wide']} aria-labelledby="{id}-title">
 		<div id="{id}-title" class="title">
 			<ToolHead heading={text.title}>{@render day()}</ToolHead>
 		</div>
-		{#if contents || aside}
+		{#if contents}
 			<div class="side">
-				{@render aside?.()}
-				{#if contents}
-					<nav class="toc" aria-labelledby="{id}-toc">
-						<h2 id="{id}-toc">{m.info_contents()}</h2>
-						<ol>
-							{#each sections as section (section.id)}
-								<li><a href="#{section.id}">{section.text}</a></li>
-							{/each}
-						</ol>
-					</nav>
-				{/if}
+				<nav class="toc" aria-labelledby="{id}-toc">
+					<h2 id="{id}-toc">{m.info_contents()}</h2>
+					<ol>
+						{#each sections as section (section.id)}
+							<li><a href="#{section.id}">{section.text}</a></li>
+						{/each}
+					</ol>
+				</nav>
 			</div>
 		{/if}
 		<Prose html={text.html} class="text" />
@@ -102,8 +94,7 @@
 		font-size: 0.875rem;
 	}
 
-	/* Across: a reading column, and beside it on a wide screen what the page
-	   puts there, held while the text scrolls. */
+	/* Across: a reading column, and beside it on a wide screen the contents, held while the text scrolls. */
 	.h {
 		display: grid;
 		grid-template-columns: minmax(0, 40rem);
@@ -188,8 +179,8 @@
 		}
 	}
 
-	/* On the canvas, from the left: the heading and its day, what the page
-	   puts before the text, then the text's own columns. */
+	/* On the canvas, from the left: the heading and its lines, then the text's
+	   own columns. */
 	.v {
 		display: flex;
 		align-items: flex-start;

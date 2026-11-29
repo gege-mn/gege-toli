@@ -166,9 +166,13 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
-		color: var(--color-acc);
+		color: var(--color-ink);
 		font-weight: 600;
 		text-decoration: none;
+	}
+
+	.filter-word:hover {
+		color: var(--color-acc);
 	}
 
 	.clear {

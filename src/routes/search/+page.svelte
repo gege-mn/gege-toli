@@ -85,8 +85,10 @@
 				autofocus={!data.q}
 			/>
 			{#if !results}
-				<p class="prompt"><Text of={m.search_scripts} /></p>
-				<Examples />
+				<div class="start">
+					<p class="prompt"><Text of={m.search_scripts} /></p>
+					<Examples />
+				</div>
 			{/if}
 		</div>
 
@@ -265,6 +267,15 @@
 		max-width: none;
 	}
 
+	.start {
+		display: flex;
+		gap: 0.875rem;
+	}
+
+	.h .start {
+		flex-direction: column;
+	}
+
 	.h .prompt {
 		font-size: 0.9375rem;
 	}
@@ -381,6 +392,19 @@
 
 	.v .prompt :global(.mongol) {
 		--leading: 1.4;
+		max-height: calc(var(--room) - var(--above));
+	}
+
+	/* The chips go down beside their label, so a phone has them on the canvas. */
+	.v .start {
+		width: max-content;
+		align-items: flex-start;
+		gap: 1.25rem;
+	}
+
+	.v .start :global(.examples ul) {
+		flex-direction: column;
+		align-items: flex-start;
 	}
 
 	/* The canvas's height less the field's above it. */

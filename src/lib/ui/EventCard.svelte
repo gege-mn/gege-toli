@@ -14,6 +14,7 @@
 	import Figure from './Figure.svelte';
 	import { roleLabel, sayNumbered, termLabel } from './format.ts';
 	import Hash from './Hash.svelte';
+	import { langOf } from './html.ts';
 	import Icon from './Icon.svelte';
 	import Byline from './Byline.svelte';
 	import PersonName from './PersonName.svelte';
@@ -63,7 +64,7 @@
 
 <Card as="li" pad="md" class={['event', vertical ? 'v' : 'h', className].filter(Boolean).join(' ')}>
 	<header class="head">
-		<span class={['icon', event.type.split('.')[0]]}>
+		<span class={['icon', `of-${event.type.split('.')[0]}`]}>
 			<Icon name={EVENT_ICON[event.type]} size={18} />
 		</span>
 		<svelte:element this={`h${level}`} class="what">
@@ -75,7 +76,7 @@
 	</header>
 
 	{#if detail === 'summary' && entry}
-		<EntryCard {entry} size="md" />
+		<EntryCard {entry} />
 	{/if}
 
 	{#if event.role && event.subject !== null}
@@ -90,7 +91,7 @@
 	{#if related?.entry}
 		<div class="related">
 			<p class="label"><Text of={related.label} /></p>
-			<EntryCard entry={related.entry} size="md" />
+			<EntryCard entry={related.entry} />
 		</div>
 	{/if}
 
@@ -112,7 +113,7 @@
 	{#if event.reason}
 		<blockquote class="reason">
 			<p class="label"><Text of={m.history_reason} /></p>
-			<p class="said">{event.reason}</p>
+			<p class="said" lang={langOf(event.reason)}>{event.reason}</p>
 		</blockquote>
 	{/if}
 
@@ -163,12 +164,12 @@
 		color: var(--color-ink);
 	}
 
-	.icon.word {
+	.icon.of-word {
 		background: color-mix(in srgb, var(--color-acc) 12%, transparent);
 		color: var(--color-acc);
 	}
 
-	.icon.suggestion {
+	.icon.of-suggestion {
 		background: color-mix(in srgb, var(--color-info) 12%, transparent);
 		color: var(--color-info);
 	}

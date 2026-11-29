@@ -13,6 +13,7 @@
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import EventList, { type ListedEvent } from '#lib/ui/EventList.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
+	import { letterLength } from '#lib/ui/length.ts';
 	import {
 		roleLabel,
 		sayDate,
@@ -228,8 +229,15 @@
 			<ol class="entries">
 				{#each data.reviewed.items as item (item.id)}
 					<li>
-						<a class="entry" href={localize(`/w/${item.id}`)}>
-							<Bichig text={item.bichig} twin={item.cyrillic} size="1.375rem" />
+						<a
+							class="entry"
+							href={localize(`/w/${item.id}`)}
+							style:--length={letterLength(item.bichig)}
+							style:--letters={item.cyrillic.length}
+						>
+							<span class="script">
+								<Bichig text={item.bichig} twin={item.cyrillic} size="var(--glyph)" />
+							</span>
 							{#if !vertical}
 								<span class="cyrillic" lang="mn-Cyrl" aria-hidden="true">{item.cyrillic}</span>
 							{/if}
@@ -281,10 +289,6 @@
 		color: var(--color-acc);
 	}
 
-	.art {
-		color: var(--color-acc);
-	}
-
 	.facts,
 	.change,
 	.by {
@@ -333,7 +337,6 @@
 	}
 
 	.cyrillic {
-		flex: 1;
 		min-width: 0;
 		font-weight: 500;
 		overflow-wrap: anywhere;
@@ -366,7 +369,7 @@
 		display: flex;
 		flex-direction: column;
 		gap: 2.25rem;
-		max-width: 56rem;
+		max-width: 52rem;
 		padding-top: clamp(0.5rem, 3vh, 2rem);
 	}
 
@@ -390,6 +393,8 @@
 		display: flex;
 		flex-direction: column;
 		gap: 0.375rem;
+		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 
 	.h h1 {
@@ -473,8 +478,40 @@
 		gap: 0.5rem;
 	}
 
+	/* The script in a slot of its own, its card as tall as it needs; beside it
+	   the Cyrillic, on one line however long, over its standing. */
+	.h .entry {
+		--glyph: clamp(0.875rem, calc(3.5rem / var(--length)), 1.5rem);
+		display: grid;
+		grid-template-columns: 1.75rem minmax(0, 1fr);
+		grid-template-rows: 1fr auto auto 1fr;
+		gap: 0.125rem 0.625rem;
+		min-height: 4.75rem;
+	}
+
+	.h .entry .script {
+		display: flex;
+		grid-row: 1 / -1;
+		align-self: center;
+		justify-content: center;
+	}
+
 	.h .entry :global(.bichig) {
-		max-height: 4.5rem;
+		max-height: none;
+		line-height: 1.15;
+		white-space: nowrap;
+	}
+
+	.h .cyrillic {
+		grid-row: 2;
+		grid-column: 2;
+		font-size: clamp(0.8125rem, calc(11.5rem / var(--letters)), 1rem);
+		line-height: 1.3;
+	}
+
+	.h .state {
+		grid-row: 3;
+		grid-column: 2;
 	}
 
 	/* On the canvas, from the left: the name and the facts in columns, the
@@ -541,7 +578,6 @@
 	}
 
 	.v .tally dd {
-		color: var(--color-acc);
 		font-size: 1.375rem;
 	}
 
@@ -562,9 +598,7 @@
 
 	.v .days li,
 	.v .roles li {
-		flex-direction: column;
-		align-items: center;
-		gap: 0.625rem;
+		gap: 0.5rem;
 		padding: 0 0.75rem;
 	}
 
@@ -589,6 +623,7 @@
 	}
 
 	.v .entry {
+		--glyph: 1.375rem;
 		flex-direction: column;
 		padding: 0.75rem 0.5rem;
 	}

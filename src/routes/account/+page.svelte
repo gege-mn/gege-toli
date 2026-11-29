@@ -57,6 +57,8 @@
 	});
 	/** The name form stays open while it has something to say. */
 	const editing = $derived(nameErrors.length > 0 || shown.bichig === '');
+	/** The page asks for a check at its head; the passkeys' own part then does not ask again. */
+	const called = $derived((data.editor || data.check) && !data.passkeyFresh);
 	const hasPasskeys = $derived(data.passkeys.length > 0);
 	// Adding or removing a passkey on an account that has one needs one confirmed first.
 	const mayChange = $derived(!hasPasskeys || data.passkeyRecent);
@@ -105,7 +107,7 @@
 		</dl>
 	</header>
 
-	{#if (data.editor || data.check) && !data.passkeyFresh}
+	{#if called}
 		<Card as="section" tone="accent" class="part" aria-labelledby="editor-title">
 			<h2 id="editor-title"><Text of={m.account_editorTitle} /></h2>
 			<p><Text of={hasPasskeys ? m.account_editorStale : m.account_editorNone} /></p>
@@ -116,7 +118,7 @@
 					ondone={() => (data.redirectTo ? location.assign(data.redirectTo) : refreshAll())}
 				/>
 			{:else}
-				<PasskeyAction kind="add" ondone={refreshAll} />
+				<Button label={m.account_passkeyAdd} href="#passkeys-title" icon="key" variant="primary" />
 			{/if}
 		</Card>
 	{/if}
@@ -232,7 +234,7 @@
 			<PasskeyAction kind="add" variant="secondary" ondone={refreshAll} />
 		{:else}
 			<p class="dim"><Text of={m.account_passkeyChangeFirst} /></p>
-			<PasskeyAction kind="confirm" variant="secondary" ondone={refreshAll} />
+			{#if !called}<PasskeyAction kind="confirm" variant="secondary" ondone={refreshAll} />{/if}
 		{/if}
 	</Card>
 
@@ -410,6 +412,7 @@
 		margin: 0;
 		padding: 0 0 0 1.25rem;
 		line-height: 1.5;
+		list-style: disc;
 	}
 
 	.me {
@@ -420,12 +423,14 @@
 
 	.me :global(.me-art) {
 		max-height: 12rem;
-		color: var(--color-acc);
+		color: var(--color-ink);
 	}
 
 	.me-captions {
 		display: flex;
 		flex-direction: column;
+		min-width: 0;
+		overflow-wrap: anywhere;
 		gap: 0.125rem;
 		font-size: 1.125rem;
 	}
@@ -504,8 +509,7 @@
 	.h {
 		flex-direction: column;
 		gap: 1.5rem;
-		max-width: 44rem;
-		margin: 0 auto;
+		max-width: 46rem;
 		padding-top: clamp(1rem, 4vh, 3rem);
 	}
 

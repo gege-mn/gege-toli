@@ -78,6 +78,7 @@
 
 	/* Logical sides: in a column the chip runs down it, as wide as the label. */
 	.count {
+		flex: none;
 		min-inline-size: 1.5rem;
 		padding-inline: 0.375rem;
 		border-radius: 999px;
@@ -108,5 +109,30 @@
 	.upright :global(.mongol) {
 		--leading: 1.4;
 		max-height: min(12rem, calc(var(--room, 48rem) / 4 - 4.5rem));
+	}
+
+	/* Too short to stand four one over another: side by side, each its column. */
+	@media (height < 54rem) {
+		.upright {
+			flex-direction: row;
+		}
+
+		.upright :global(.mongol) {
+			max-height: 12rem;
+		}
+	}
+
+	/* A phone: two by two, so none is cut at the edge. */
+	@media (width < 40rem) {
+		.tabs:not(.upright) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.tabs:not(.upright) a {
+			white-space: normal;
+			line-height: 1.25;
+			text-align: center;
+		}
 	}
 </style>

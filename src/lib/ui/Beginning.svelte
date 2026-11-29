@@ -160,7 +160,8 @@
 		font-weight: 400;
 	}
 
-	.v :global(.mongol) {
-		max-height: var(--room);
+	/* Under its tile, and over its edges. */
+	.beginning.v :global(.mongol) {
+		max-height: calc(var(--room) - 6rem);
 	}
 </style>
