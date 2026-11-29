@@ -16,6 +16,7 @@
 	import FieldChanges from '#lib/ui/FieldChanges.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { sayNumbered, termLabel } from '#lib/ui/format.ts';
+	import { langOf } from '#lib/ui/html.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { letterLength } from '#lib/ui/length.ts';
 	import Misspellings from '#lib/ui/Misspellings.svelte';
@@ -23,6 +24,7 @@
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import ToolHead from '#lib/ui/ToolHead.svelte';
+	import WordCanvas from '#lib/ui/WordCanvas.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -98,15 +100,19 @@
 
 <div class={['history', vertical ? 'v' : 'h']}>
 	<ToolHead heading={m.history_title} about={m.history_lead}>
-		<a class="back" href={localize(`/w/${word.id}`)}>
-			<Icon name="arrow-left" size={18} />
-			<span class="spelling" style:--length={letterLength(word.bichig)}>
-				<Bichig text={word.bichig} twin={headword} size="1em" />
-			</span>
-			<span class="cyr" lang="mn-Cyrl" aria-hidden="true">{headword}</span>
-			<span class="vh"><Text of={m.history_back} /></span>
-		</a>
+		{#if !vertical}
+			<a class="back" href={localize(`/w/${word.id}`)}>
+				<Icon name="arrow-left" size={18} />
+				<span class="cyr" lang="mn-Cyrl">{headword}</span>
+				<span class="vh"><Text of={m.history_back} /></span>
+			</a>
+		{/if}
 	</ToolHead>
+	{#if vertical}
+		<WordCanvas {word} href={localize(`/w/${word.id}`)}>
+			{#snippet action()}<Text of={m.history_back} />{/snippet}
+		</WordCanvas>
+	{/if}
 
 	{#if data.events.length === 0}
 		<EmptyState title={m.changes_emptyTitle} />
@@ -128,7 +134,7 @@
 						{#if event.reason}
 							<blockquote class="reason">
 								<span class="vh"><Text of={m.history_reason} /></span>
-								<p lang="mn-Cyrl">{event.reason}</p>
+								<p class="quoted" lang={langOf(event.reason)}>{event.reason}</p>
 							</blockquote>
 						{/if}
 						{#if reason}<p class="term"><Text of={termLabel(reason)} /></p>{/if}
@@ -145,7 +151,7 @@
 							<p class="related">
 								<span class="label"><Text of={related.label} /></span>
 								<a href={localize(`/w/${related.entry.id}`)}>
-									<span class="spelling small">
+									<span class="spelling small" style:--length={letterLength(related.entry.bichig)}>
 										<Bichig
 											text={related.entry.bichig}
 											twin={related.entry.cyrillic[0]}
@@ -221,12 +227,13 @@
 		font-size: 2.25rem;
 	}
 
-	.back .spelling {
-		font-size: 1.375rem;
+	.spelling :global(.mongol) {
+		max-height: none;
+		white-space: nowrap;
 	}
 
 	.spelling.small {
-		font-size: 1.5rem;
+		font-size: clamp(1rem, calc(9rem / var(--length)), 1.5rem);
 	}
 
 	.cyr {
@@ -288,8 +295,6 @@
 		padding: 0.5rem 0.875rem;
 		border-left: 3px solid var(--color-hairline);
 		color: var(--color-ink);
-		white-space: pre-line;
-		overflow-wrap: anywhere;
 	}
 
 	.term {
@@ -415,19 +420,24 @@
 		grid-template-columns: auto minmax(0, 1fr);
 		align-items: center;
 		gap: 0.5rem 1.25rem;
-		width: 100%;
+		min-width: min(100%, 28rem);
 		background: var(--color-sheet);
 		box-shadow: inset 0 0 0 1px var(--color-hairline);
 	}
 
 	.h .snapshot > .spelling {
 		grid-area: spelling;
+		font-size: clamp(1rem, calc(9rem / var(--length)), 2.25rem);
 	}
 
 	.h .snapshot .facts {
 		grid-area: facts;
 		flex-direction: row;
 		align-items: center;
+	}
+
+	.h .snapshot .facts:last-child {
+		grid-row: 1 / -1;
 	}
 
 	.h .snapshot .second {
@@ -451,8 +461,9 @@
 
 	/* ---------- in columns ---------- */
 
-	/* The heading, then the events left to right along a line at the top,
-	   each a group of columns hanging from its dot. */
+	/* The heading and the word on its canvas, then the events, newest first,
+	   each a group of columns beside its dot and the line down from it, two
+	   under one another where the column has the height. */
 	.v {
 		display: flex;
 		flex: 1 0 auto;
@@ -464,48 +475,41 @@
 		flex-direction: row;
 	}
 
-	.v .back {
-		flex-direction: column;
-		width: auto;
-		padding: 0.75rem 0.375rem;
-	}
-
-	.v .back .spelling {
-		font-size: clamp(1rem, calc((var(--room) - 5rem) / var(--length)), 1.375rem);
-	}
-
-	/* A phone on its side: a long word and its Cyrillic are taller than it. */
-	@media (height < 34rem) {
-		.v .back .cyr {
-			display: none;
-		}
-	}
-
 	.v .cyr {
 		writing-mode: vertical-lr;
 		white-space: nowrap;
 	}
 
 	.v .timeline {
-		display: flex;
+		display: grid;
 		flex: none;
+		grid-template-rows: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
+		grid-auto-columns: max-content;
+		grid-auto-flow: column;
+		column-gap: 2.25rem;
 		height: 100%;
+		max-height: var(--room);
 	}
 
 	.v .event {
-		flex-direction: column;
-		height: 100%;
-		padding-right: 2.25rem;
+		min-height: 0;
+		padding-bottom: 1.5rem;
 	}
 
-	.v .event:not(:last-child)::before {
+	.v .event::before {
 		content: '';
 		position: absolute;
-		top: calc(1rem - 0.5px);
-		left: 2.25rem;
-		right: 0.25rem;
-		height: 1px;
+		top: 2.25rem;
+		bottom: 0.25rem;
+		left: calc(1rem - 0.5px);
+		width: 1px;
 		background: var(--color-hairline);
+	}
+
+	@media (height < 34rem) {
+		.v .event {
+			padding-bottom: 0;
+		}
 	}
 
 	.v .body,
@@ -529,17 +533,29 @@
 		align-items: center;
 	}
 
-	/* Beside the dot, inside the card's edges. */
+	/* Inside the card's edges, however many events stand in the column. */
 	.v .body {
-		--cards-room: calc(var(--room) - 4.5rem);
+		--cards-room: min(var(--room) - 1.5rem, 16rem);
+	}
+
+	.v .event:only-child .body {
+		--cards-room: calc(var(--room) - 4rem);
 	}
 
 	.v .what :global(.mongol) {
-		max-height: calc(var(--room) - 3rem);
+		max-height: min(var(--room), 17.5rem);
 	}
 
 	.v .facts {
 		flex-direction: column;
+	}
+
+	/* A long word and its standing are taller than a phone on its side. */
+	@media (height < 34rem) {
+		.v .facts {
+			flex-direction: row;
+			align-items: flex-start;
+		}
 	}
 
 	.v .what {
@@ -553,11 +569,13 @@
 	}
 
 	.v .reason {
-		max-height: min(100%, 20rem);
 		border-left: 0;
 		border-top: 3px solid var(--color-hairline);
 		padding: 0.75rem 0.5rem;
-		writing-mode: vertical-rl;
+	}
+
+	.v .reason p {
+		max-height: min(var(--room) - 6rem, 15rem);
 	}
 
 	.v .snapshot {
@@ -566,7 +584,7 @@
 	}
 
 	.v .snapshot > .spelling {
-		font-size: clamp(1.125rem, calc((var(--room) - 7rem) / var(--length)), 2.25rem);
+		font-size: clamp(1rem, calc(13.5rem / var(--length)), 2.25rem);
 	}
 
 	.v .snapshot {

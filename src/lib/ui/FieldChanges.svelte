@@ -16,6 +16,7 @@
 	import Figure from './Figure.svelte';
 	import { kindLabel, posLabel, sayNumbered, termLabel } from './format.ts';
 	import Icon from './Icon.svelte';
+	import { letterLength } from './length.ts';
 	import Misspellings from './Misspellings.svelte';
 	import StatusBadge from './StatusBadge.svelte';
 	import PersonName from './PersonName.svelte';
@@ -133,7 +134,7 @@
 {/snippet}
 
 {#snippet spelling(s: { bichig: string; roman: string }, old = false)}
-	<span class={['spelling', old && 'old']}>
+	<span class={['spelling', old && 'old']} style:--length={letterLength(s.bichig)}>
 		<Bichig text={s.bichig} twin={s.roman} twinLang="mn-Latn" size="1em" />
 	</span>
 {/snippet}
@@ -245,7 +246,11 @@
 		--leading: 1.4;
 		--hyphen: currentColor;
 		display: inline-flex;
-		font-size: 1.75rem;
+		font-size: clamp(1rem, calc(9rem / var(--length)), 1.75rem);
+	}
+
+	.spelling :global(.mongol) {
+		white-space: nowrap;
 	}
 
 	.wrong {
@@ -340,7 +345,7 @@
 	}
 
 	.v .spelling {
-		font-size: 1.625rem;
+		font-size: clamp(1rem, calc(14rem / var(--length)), 1.625rem);
 	}
 
 	.v :global(.mongol) {

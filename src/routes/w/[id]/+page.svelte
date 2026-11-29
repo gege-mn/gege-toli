@@ -23,9 +23,10 @@
 	import { differs } from '#lib/ui/differ.ts';
 	import CopyButton from '#lib/ui/CopyButton.svelte';
 	import EntryActions from '#lib/ui/EntryActions.svelte';
+	import { fitted } from '#lib/ui/fitted.svelte.ts';
 	import { posLabel, termMeaning } from '#lib/ui/format.ts';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { estimateLength, measureLength } from '#lib/ui/length.ts';
+	import { letterLength } from '#lib/ui/length.ts';
 	import Letters from '#lib/ui/Letters.svelte';
 	import Misspellings from '#lib/ui/Misspellings.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
@@ -124,23 +125,9 @@
 			)
 	);
 
-	// The word is set as large as its column allows: its length in em, guessed
-	// from its letters until the face has measured it. A rejected word and
-	// the right one are set by the longer of the two, so they stand the same
-	// size.
-	const shown = $derived(right ? [word.bichig, right.bichig] : [word.bichig]);
-	let measured = $state.raw<{ text: string; length: number }>();
-	const length = $derived(
-		measured?.text === shown.join(' ') ? measured.length : Math.max(...shown.map(estimateLength))
-	);
-	$effect(() => {
-		const texts = shown;
-		let live = true;
-		void Promise.all(texts.map(measureLength)).then((lengths) => {
-			if (live) measured = { text: texts.join(' '), length: Math.max(...lengths) };
-		});
-		return () => (live = false);
-	});
+	// The word is set as large as its column allows. A rejected word and the
+	// right one are set by the longer of the two, so they stand the same size.
+	const fit = fitted(() => (right ? [word.bichig, right.bichig] : [word.bichig]));
 </script>
 
 <Seo
@@ -212,7 +199,7 @@
 				<Icon name={wrong ? 'close' : other.status} size={14} />
 				<span class="vh">{spoken(wrong ? m.word_wrong : statusLabel(other.status))}</span>
 			</span>
-			<span class="spelling">
+			<span class="spelling" style:--length={letterLength(other.bichig)}>
 				<Bichig text={other.bichig} twin={other.cyrillic[0]} size="1em" />
 			</span>
 			<span class="cyr" lang="mn-Cyrl" aria-hidden="true">{other.cyrillic.join(', ')}</span>
@@ -220,7 +207,7 @@
 	</li>
 {/snippet}
 
-<div class={['entry', vertical ? 'v' : 'h', word.status]} style:--length={length}>
+<div class={['entry', vertical ? 'v' : 'h', word.status]} style:--length={fit.length}>
 	<!-- The next word one keystroke away, as titem's name page has it. On the
 	     page of one word the word is the heading; these words are only what
 	     the field is for. -->
@@ -713,11 +700,18 @@
 		border-color: var(--color-acc);
 	}
 
+	/* A long word is set smaller, never too small to read, and its card grows. */
 	.other .spelling {
 		--leading: 1.5;
 		display: flex;
-		font-size: 1.625rem;
-		max-height: 6rem;
+		justify-content: center;
+		min-width: 2.25rem;
+		font-size: clamp(1rem, calc(8rem / var(--length)), 1.625rem);
+	}
+
+	.other .spelling :global(.mongol) {
+		max-height: none;
+		white-space: nowrap;
 	}
 
 	.other.wrong .spelling {
@@ -1160,6 +1154,7 @@
 
 		.h .panel {
 			--room: max(4rem, 100dvh - var(--bar) - var(--tray) - 9rem);
+			--min: 1rem;
 			--max: 6rem;
 			gap: 0.5rem;
 			padding: 0.625rem 1rem 0.75rem;
@@ -1461,14 +1456,36 @@
 		align-items: flex-start;
 	}
 
+	/* The mark over the word, its Cyrillic beside it, as a misspelling's card
+	   has its romanization. */
 	.v .other {
-		flex-direction: column;
-		padding: 0.625rem 0.5rem;
+		display: grid;
+		grid-template-areas: 'mark .' 'spelling cyr';
+		align-items: start;
+		gap: 0.5rem 0.375rem;
+		max-height: 100%;
+		padding: 0.625rem 0.625rem 0.875rem 0.5rem;
+	}
+
+	.v .other .mark {
+		grid-area: mark;
+		justify-self: center;
+	}
+
+	.v .other .spelling {
+		grid-area: spelling;
+		font-size: clamp(
+			1rem,
+			min(calc(16rem / var(--length)), calc((var(--room) - 5rem) / var(--length))),
+			1.75rem
+		);
 	}
 
 	.v .other .cyr {
-		writing-mode: vertical-lr;
+		grid-area: cyr;
+		max-height: calc(var(--room) - 4rem);
 		font-size: 0.9375rem;
+		writing-mode: vertical-lr;
 	}
 
 	.v .more-row {
@@ -1685,6 +1702,7 @@
 			grid-row: 1 / -1;
 			grid-column: 3;
 			--room: calc(100dvh - var(--bar) - var(--tray) - 6.5rem);
+			--min: 1rem;
 			min-width: 0;
 		}
 
@@ -1692,10 +1710,17 @@
 			align-self: flex-start;
 		}
 
+		.v .facts dd,
+		.v .cite-foot {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+
 		/* The pair and the way on in the first screen. */
 		.v .panel.pair {
 			--room: calc(100dvh - var(--bar) - var(--tray) - 9rem);
 			--across: 5.5rem;
+			--min: 0.875rem;
 			padding: 1rem;
 		}
 

@@ -22,6 +22,7 @@
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
+	import WordCanvas from '#lib/ui/WordCanvas.svelte';
 	import { spoken } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 	import Verify from '../Verify.svelte';
@@ -72,7 +73,11 @@
 			<Text of={m.log_title} />
 		</a>
 		<div class="lead">
-			{#if entry && !vertical}
+			{#if vertical}
+				<WordCanvas word={entry} href={entry && localize(`/w/${entry.id}`)} as="h1">
+					<h1><Text of={what} /></h1>
+				</WordCanvas>
+			{:else if entry}
 				<a
 					class="tile dotted"
 					href={localize(`/w/${entry.id}`)}
@@ -91,35 +96,23 @@
 					{#if entry}<Text of={what} />{/if}
 					<span class="n"><Figure of={sayNumbered(event.id)} /></span>
 				</p>
-				{#if entry}
+				{#if entry && !vertical}
 					<h1>
 						<a class="headword" href={localize(`/w/${entry.id}`)}>
-							{#if vertical}
-								<Bichig
-									text={entry.bichig}
-									twin={entry.cyrillic[0]}
-									size="clamp(1.875rem, 3.4vw, 2.75rem)"
-								/>
-							{:else}
-								<span lang="mn-Cyrl">{entry.cyrillic[0]}</span>
-							{/if}
+							<span lang="mn-Cyrl">{entry.cyrillic[0]}</span>
 						</a>
 					</h1>
 					<p class="forms">
-						{#if vertical}
-							<span class="caption" lang="mn-Cyrl" aria-hidden="true">
-								{entry.cyrillic.join(', ')}
-							</span>
-						{:else}
-							{#if entry.cyrillic.length > 1}
-								<span lang="mn-Cyrl">{entry.cyrillic.slice(1).join(', ')}</span>
-							{/if}
-							<span lang="mn-Latn">{entry.roman}</span>
+						{#if entry.cyrillic.length > 1}
+							<span lang="mn-Cyrl">{entry.cyrillic.slice(1).join(', ')}</span>
 						{/if}
+						<span lang="mn-Latn">{entry.roman}</span>
 						{#if entry.status !== 'unreviewed'}<StatusBadge status={entry.status} />{/if}
 					</p>
-				{:else}
+				{:else if !vertical}
 					<h1><Text of={what} /></h1>
+				{:else if entry && entry.status !== 'unreviewed'}
+					<p class="forms"><StatusBadge status={entry.status} /></p>
 				{/if}
 				<p class="meta"><Byline person={who(event.actor)} at={event.at} time /></p>
 			</div>
@@ -148,7 +141,7 @@
 		{#if event.reason}
 			<blockquote class="reason">
 				<p class="label"><Text of={m.history_reason} /></p>
-				<p class="said" lang={langOf(event.reason)}>{event.reason}</p>
+				<p class="said quoted" lang={langOf(event.reason)}>{event.reason}</p>
 			</blockquote>
 		{/if}
 		<div class="checks">
@@ -371,11 +364,6 @@
 		border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 	}
 
-	.said {
-		white-space: pre-line;
-		overflow-wrap: anywhere;
-	}
-
 	summary {
 		display: inline-flex;
 		align-items: center;
@@ -564,7 +552,8 @@
 	}
 
 	.v .lead {
-		gap: 1rem;
+		gap: clamp(1rem, 2vw, 1.75rem);
+		height: 100%;
 	}
 
 	.v .subject {
@@ -600,13 +589,21 @@
 		order: 2;
 	}
 
-	.v .caption {
-		white-space: nowrap;
-		writing-mode: vertical-lr;
-	}
-
 	.v .back {
 		font-size: 1.0625rem;
+	}
+
+	.v .about .link {
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+
+	/* A phone on its side: whom it is about beside what it was. */
+	@media (height < 34rem) {
+		.v .about {
+			flex-direction: row;
+			align-items: flex-start;
+		}
 	}
 
 	.v .arrow {
@@ -622,8 +619,7 @@
 	}
 
 	.v .said {
-		max-height: min(100%, 20rem);
-		writing-mode: vertical-lr;
+		max-height: min(var(--room) - 2rem, 20rem);
 	}
 
 	.v .raw {

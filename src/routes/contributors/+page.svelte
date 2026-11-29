@@ -235,14 +235,23 @@
 		font-size: 0.9375rem;
 	}
 
-	.v .person {
-		gap: 0.75rem;
-		padding: 0 1rem;
-		border-left: 1px solid var(--color-hairline);
+	/* Strips under one another where the column holds more than one. */
+	.v .list {
+		display: grid;
+		flex: none;
+		grid-template-rows: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+		grid-auto-columns: max-content;
+		grid-auto-flow: column;
+		align-items: stretch;
+		height: 100%;
+		max-height: var(--room);
 	}
 
-	.v .person:last-child {
-		border-right: 1px solid var(--color-hairline);
+	.v .person {
+		gap: 0.75rem;
+		min-height: 0;
+		padding: 0 1.25rem 0 1rem;
+		border-left: 1px solid var(--color-hairline);
 	}
 
 	.v .who {

@@ -274,6 +274,23 @@
 		text-orientation: mixed;
 	}
 
+	/* What a person wrote, in Cyrillic or Latin, more than a line of it: on the
+	   bichig site it is turned on its side as a page is turned, so its lines
+	   follow one another to the left and read on with the head tilted. Written
+	   in bichig, its columns run to the right, as bichig does. */
+	.quoted {
+		white-space: pre-line;
+		overflow-wrap: anywhere;
+	}
+
+	[data-mode='vertical'] .quoted {
+		writing-mode: vertical-rl;
+	}
+
+	[data-mode='vertical'] .quoted:lang(mn-Mong) {
+		writing-mode: vertical-lr;
+	}
+
 	/* A button holds one column of script, so it stands upright: a tall
 	   rounded tab, a thumb wide. Written across in the horizontal site. */
 	.pill {
