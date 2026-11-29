@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { settled } from '../testing/settle.ts';
 
 // The site's own pages, measured: the texts, the downloads, signing in and
 // the error page, in all three languages at titem's sizes. On the bichig
@@ -141,8 +142,7 @@ for (const { id, prefix, vertical } of LANGUAGES) {
 				test(`${p.id} fits`, async ({ page }) => {
 					const response = await page.goto(prefix + p.path);
 					expect(response?.status()).toBe(p.status);
-					await page.evaluate(() => document.fonts.ready);
-					await page.waitForTimeout(200);
+					await settled(page);
 					const m = await measure(page);
 
 					expect(m.digits, 'Mongolian digits on the page').toEqual([]);

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { settled } from '../testing/settle.ts';
 
 // Kit pieces measured where the pages use them: the link cards fill their row
 // with no empty track, and home's selected mark has its tab over the frame's
@@ -44,7 +45,7 @@ for (const language of ACROSS) {
 				page
 			}) => {
 				await page.goto(language.prefix || '/');
-				await page.evaluate(() => document.fonts.ready);
+				await settled(page);
 				const m = await page.locator('figure.selected').evaluate((figure) => {
 					const frame = figure.querySelector('.frame')!.getBoundingClientRect();
 					const tag = figure.querySelector('.tag')!.getBoundingClientRect();

@@ -14,27 +14,31 @@ const PHONES = [
 	{ width: 390, height: 844 },
 	{ width: 430, height: 932 }
 ];
-/** A phone held on its side, where the old rail lost its sign-in. */
-const LANDSCAPE = { width: 844, height: 390 };
+/** Phones held on their side, where the old rail lost its sign-in. */
+const LANDSCAPES = [
+	{ width: 667, height: 375 },
+	{ width: 844, height: 390 }
+];
 const DESKTOPS = [
 	{ width: 1024, height: 700 },
 	{ width: 1440, height: 900 }
 ];
 
 const LANGUAGES = [
-	{ id: 'bichig', prefix: '', vertical: true, sizes: [...PHONES, LANDSCAPE, ...DESKTOPS] },
+	{ id: 'bichig', prefix: '', vertical: true, sizes: [...PHONES, ...LANDSCAPES, ...DESKTOPS] },
 	{ id: 'mn', prefix: '/mn', vertical: false, sizes: [PHONES[0], PHONES[2], ...DESKTOPS] },
 	{ id: 'en', prefix: '/en', vertical: false, sizes: [PHONES[0], PHONES[2], ...DESKTOPS] }
 ] as const;
 
-const PAGES: { id: string; path: string; field: boolean; deeper?: number }[] = [
-	// Its link cards (`LinkCards`) hang a few pixels under a phone on its side.
-	{ id: 'home', path: '/', field: true, deeper: 8 },
+const PAGES: { id: string; path: string; field: boolean }[] = [
+	{ id: 'home', path: '/', field: true },
 	{ id: 'entry', path: '/w/3230', field: false },
 	{ id: 'rejected entry', path: '/w/4786', field: false },
 	{ id: 'history', path: '/w/3230/history', field: false },
+	{ id: 'history of a long word', path: '/w/10670/history', field: false },
 	{ id: 'search', path: '/search?q=' + encodeURIComponent('гал'), field: true },
 	{ id: 'changes', path: '/log', field: false },
+	{ id: 'profile', path: '/u/1', field: false },
 	{ id: 'about', path: '/about', field: false }
 ];
 
@@ -159,7 +163,7 @@ const show = (b: Box) =>
 	`${b.what} [${[b.left, b.top, b.right, b.bottom].map(Math.round).join(', ')}]`;
 
 /** What holds on every page, in either mode, at every size. */
-function sound(m: Measured, vertical: boolean, deeper: number) {
+function sound(m: Measured, vertical: boolean) {
 	expect(m.digits, 'Mongolian digits on the page').toEqual([]);
 	expect(m.wider, 'the page is no wider than the window').toBeLessThanOrEqual(SLACK);
 
@@ -185,7 +189,7 @@ function sound(m: Measured, vertical: boolean, deeper: number) {
 
 	if (vertical) {
 		// The page stands in the window's height, and nothing of it runs under the tool bar.
-		expect(m.deeper, 'the page is no taller than its canvas').toBeLessThanOrEqual(deeper);
+		expect(m.deeper, 'the page is no taller than its canvas').toBeLessThanOrEqual(SLACK);
 		const under = m.texts.filter((t) => meet(t, m.tray)).map(show);
 		expect(under, `under ${show(m.tray)}`).toEqual([]);
 
@@ -233,7 +237,7 @@ for (const { id, prefix, vertical, sizes } of LANGUAGES) {
 						vertical ? 'vertical' : 'horizontal'
 					);
 					const m = await measure(page);
-					sound(m, vertical, p.deeper ?? SLACK);
+					sound(m, vertical);
 
 					if (!vertical) {
 						expect(await strayScript(page)).toEqual([]);
@@ -310,7 +314,7 @@ for (const { id, prefix, vertical, sizes } of LANGUAGES) {
 test.describe('the offer of another language', () => {
 	test.use({ locale: 'mn-MN' });
 
-	for (const size of [PHONES[0], PHONES[2], LANDSCAPE, DESKTOPS[0]]) {
+	for (const size of [PHONES[0], PHONES[2], ...LANDSCAPES, DESKTOPS[0]]) {
 		test(`stands in the top bar and covers nothing, at ${size.width}x${size.height}`, async ({
 			page
 		}) => {

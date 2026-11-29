@@ -812,7 +812,9 @@ the rest.
   letters are cut off its end (never under two letters, rejected left out).
   Hits are `EntryItem`s on an `EntryList` panel: rows across, two or three
   side by side, and on the bichig site tiles running down columns, each word
-  sized to fill its tile and its Cyrillic a caption column. It is `noindex`.
+  sized to fill its tile and its Cyrillic a caption column; the panel measures
+  how far its tiles reach, since Chrome may keep a narrower width. It is
+  `noindex`.
 - `/` shows `counts.words` (`counts()` in `entries.ts`: every entry but the
   rejected ones, the one count every page shows, the about page's too), how
   far they are reviewed, the latest site changes when there are any, and the

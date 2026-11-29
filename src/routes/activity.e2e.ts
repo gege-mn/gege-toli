@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { settled } from '../lib/testing/settle.ts';
 
 // The pages of the dictionary's activity, measured: the changes, the log and
 // one event of it, the contributors and a profile, in all three languages.
@@ -32,8 +33,7 @@ const PAGES = [
 type Box = { what: string; left: number; top: number; right: number; bottom: number };
 
 async function measure(page: Page) {
-	await page.evaluate(() => document.fonts.ready);
-	await page.waitForTimeout(200);
+	await settled(page);
 	return page.evaluate(() => {
 		const label = (e: Element) =>
 			e.tagName.toLowerCase() +

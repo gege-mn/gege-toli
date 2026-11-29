@@ -262,6 +262,14 @@ test.describe('bichig lists stay on their panels', () => {
 		});
 	}
 
+	test('a spelling on a narrow phone shows the first of its words', async ({ page }) => {
+		await page.setViewportSize({ width: 320, height: 568 });
+		await page.goto('/s/' + encodeURIComponent('аа'));
+		await settled(page);
+		const tile = (await page.locator('main .entry .main').first().boundingBox())!;
+		expect(tile.x + tile.width, 'the first word and its caption').toBeLessThanOrEqual(320 + SLACK);
+	});
+
 	test('a short list is only as tall as its tiles', async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto('/s/' + encodeURIComponent('аа'));

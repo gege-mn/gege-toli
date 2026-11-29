@@ -60,11 +60,37 @@
 			const count = Math.max(1, Math.round(room / base));
 			panel.style.setProperty('--fit-room', `${Math.floor(room)}px`);
 			panel.style.setProperty('--cell', `${Math.floor(room / count)}px`);
+			// Where a column holds one tile, a long word's fills it as any other does.
+			panel.style.setProperty('--long', String(Math.min(2, count)));
 			list.dataset.fit = '';
 		};
+		// Chrome may keep the width the columns had before the tiles changed
+		// height, and settles the tiles a frame later, so the list is told how far
+		// they reach each time one of them changes size.
+		const reach = () => {
+			list.style.minWidth = '';
+			const { left } = list.getBoundingClientRect();
+			const ends = [...list.children].map((tile) => tile.getBoundingClientRect().right - left);
+			list.style.minWidth = `${Math.ceil(Math.max(0, ...ends))}px`;
+		};
+		const sizes = new ResizeObserver(reach);
+		const watch = () => {
+			sizes.disconnect();
+			for (const tile of list.children) sizes.observe(tile);
+		};
+		const tiles = new MutationObserver(() => {
+			share();
+			watch();
+		});
 		share();
+		watch();
+		tiles.observe(list, { childList: true });
 		addEventListener('resize', share);
-		return () => removeEventListener('resize', share);
+		return () => {
+			removeEventListener('resize', share);
+			tiles.disconnect();
+			sizes.disconnect();
+		};
 	}
 </script>
 

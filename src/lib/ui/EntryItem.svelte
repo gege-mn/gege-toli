@@ -257,8 +257,12 @@
 
 	/* A long word takes two places of the column, so it stays large enough to read. */
 	.tile.long {
-		--glyph: clamp(1.125rem, calc((2 * var(--cell, 11rem) - 2rem) / var(--length)), 1.5rem);
-		grid-row: span 2;
+		--glyph: clamp(
+			1.125rem,
+			calc((var(--long, 2) * var(--cell, 11rem) - 2rem) / var(--length)),
+			1.5rem
+		);
+		grid-row: span var(--long, 2);
 	}
 
 	.tile .main {

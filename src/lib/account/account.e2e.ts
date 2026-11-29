@@ -3,6 +3,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { expect, test, type Page } from '@playwright/test';
+import { settled } from '../testing/settle.ts';
 
 // The account page and the first-time setup, measured in all three languages
 // at titem's sizes: nothing wider than the window, numbers in Latin digits, no
@@ -94,8 +95,7 @@ type Measured = {
 };
 
 async function measure(page: Page): Promise<Measured> {
-	await page.evaluate(() => document.fonts.ready);
-	await page.waitForTimeout(200);
+	await settled(page);
 	return page.evaluate(() => {
 		const box = (what: string, r: DOMRect): Box => ({
 			what,

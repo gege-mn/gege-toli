@@ -3,6 +3,7 @@ import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { expect, test, type Page } from '@playwright/test';
+import { settled } from '../testing/settle.ts';
 
 // The admin pages, measured, signed in as an editor whose passkey is fresh, in
 // all three languages at titem's sizes: the places strip whole and in the
@@ -99,8 +100,7 @@ type Measured = {
 };
 
 async function measure(page: Page): Promise<Measured> {
-	await page.evaluate(() => document.fonts.ready);
-	await page.waitForTimeout(200);
+	await settled(page);
 	return page.evaluate(() => {
 		const box = (what: string, r: DOMRect): Box => ({
 			what,

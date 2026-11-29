@@ -315,7 +315,7 @@
 	}
 
 	:global(.event.v) .said {
-		max-height: min(100%, 20rem);
+		max-height: min(var(--room) - 5rem, 20rem);
 		writing-mode: vertical-lr;
 	}
 

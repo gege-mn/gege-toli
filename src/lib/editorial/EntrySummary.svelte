@@ -198,6 +198,18 @@
 		align-items: center;
 	}
 
+	/* Too short for a status under a long word: beside it. */
+	@media (height < 34rem) {
+		.v {
+			--glyph: clamp(1.125rem, calc((var(--room) - 5rem) / var(--length)), 3rem);
+		}
+
+		.v .head {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+	}
+
 	.v dl,
 	.v .item {
 		flex-direction: row;

@@ -193,4 +193,24 @@
 		--leading: 1.3;
 		max-height: var(--room);
 	}
+
+	/* A phone: the first of the words stands on the first screen. */
+	@media (width < 40rem) {
+		.v {
+			gap: 0.75rem;
+		}
+
+		.v .head {
+			gap: 0.375rem;
+		}
+
+		.v .forms {
+			--glyph: clamp(1.5rem, calc((var(--room) - 2rem) / var(--length)), 2.25rem);
+			gap: 0.125em;
+		}
+
+		.v .typed {
+			font-size: 1.0625rem;
+		}
+	}
 </style>

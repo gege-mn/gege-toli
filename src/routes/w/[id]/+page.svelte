@@ -1637,6 +1637,13 @@
 		}
 	}
 
+	/* A short phone, where a long word is set smaller still. */
+	@media (width < 40rem) and (height < 44rem) {
+		.v .panel {
+			--min: 1rem;
+		}
+	}
+
 	/* A short phone, with no height for one word over the other: side by side,
 	   the toolbar under them and the way to the right one beside. */
 	@media (width < 40rem) and (34rem <= height < 44rem) {

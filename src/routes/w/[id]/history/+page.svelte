@@ -17,6 +17,7 @@
 	import Figure from '#lib/ui/Figure.svelte';
 	import { sayNumbered, termLabel } from '#lib/ui/format.ts';
 	import Icon from '#lib/ui/Icon.svelte';
+	import { letterLength } from '#lib/ui/length.ts';
 	import Misspellings from '#lib/ui/Misspellings.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
@@ -60,7 +61,7 @@
 	     it is mistyped and who checked it on the second. -->
 	<div class="snapshot">
 		{#if bichig}
-			<span class="spelling">
+			<span class="spelling" style:--length={letterLength(bichig.to.bichig)}>
 				<Bichig text={bichig.to.bichig} twin={bichig.to.roman} twinLang="mn-Latn" size="1em" />
 			</span>
 		{/if}
@@ -99,7 +100,7 @@
 	<ToolHead heading={m.history_title} about={m.history_lead}>
 		<a class="back" href={localize(`/w/${word.id}`)}>
 			<Icon name="arrow-left" size={18} />
-			<span class="spelling">
+			<span class="spelling" style:--length={letterLength(word.bichig)}>
 				<Bichig text={word.bichig} twin={headword} size="1em" />
 			</span>
 			<span class="cyr" lang="mn-Cyrl" aria-hidden="true">{headword}</span>
@@ -469,6 +470,17 @@
 		padding: 0.75rem 0.375rem;
 	}
 
+	.v .back .spelling {
+		font-size: clamp(1rem, calc((var(--room) - 5rem) / var(--length)), 1.375rem);
+	}
+
+	/* A phone on its side: a long word and its Cyrillic are taller than it. */
+	@media (height < 34rem) {
+		.v .back .cyr {
+			display: none;
+		}
+	}
+
 	.v .cyr {
 		writing-mode: vertical-lr;
 		white-space: nowrap;
@@ -551,6 +563,10 @@
 	.v .snapshot {
 		width: auto;
 		padding: 0.75rem;
+	}
+
+	.v .snapshot > .spelling {
+		font-size: clamp(1.125rem, calc((var(--room) - 7rem) / var(--length)), 2.25rem);
 	}
 
 	.v .snapshot {
