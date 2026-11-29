@@ -139,7 +139,7 @@
 
 	.quiet-v :global(.mongol) {
 		--leading: 1.4;
-		max-height: 100%;
+		max-height: calc(var(--room, 100vh) - 2.5rem);
 	}
 
 	.upright .action {

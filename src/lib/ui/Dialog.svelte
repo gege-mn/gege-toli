@@ -1,7 +1,9 @@
 <script lang="ts">
 	// A dialog over the page, so nothing under it moves. Escape closes it, and so
 	// does a press on the dim around it, only if the press began there (a
-	// drag-select that ends outside must not close it). In the bichig site its
+	// drag-select that ends outside must not close it). It is as large as what it
+	// holds, up to the window; then what it holds scrolls, its title, its close
+	// button and its actions staying where they are. In the bichig site its
 	// title and words stand in columns, read from the left.
 	import type { Snippet } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
@@ -84,8 +86,12 @@
 		border-radius: var(--radius-xl);
 		background: var(--color-sheet);
 		color: var(--color-ink);
-		overflow: auto;
+		overflow: hidden;
 		overscroll-behavior: contain;
+	}
+
+	.dialog[open] {
+		display: flex;
 	}
 
 	.sm {
@@ -112,11 +118,24 @@
 	}
 
 	.frame {
+		--pad: 1.5rem;
 		position: relative;
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		flex: 1;
+		grid-template-areas: 'title' 'body' 'actions';
+		grid-template-rows: auto minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 1rem;
-		padding: 1.25rem 1.5rem 1.5rem;
+		min-width: 0;
+		padding: 1.25rem var(--pad) var(--pad);
+	}
+
+	.frame:not(:has(> footer)) {
+		row-gap: 0;
+	}
+
+	.frame:not(:has(> footer)) > .body {
+		margin-top: 1rem;
 	}
 
 	.frame > :global(.close) {
@@ -126,37 +145,79 @@
 	}
 
 	h2 {
+		grid-area: title;
 		margin: 0.25rem 2.5rem 0 0;
 		font-size: 1.25rem;
 		font-weight: 600;
 		line-height: 1.3;
 	}
 
+	/* Scrolls to the dialog's own edges, so nothing in it is cut short of them. */
 	.body {
+		grid-area: body;
+		position: relative;
 		min-width: 0;
+		margin-inline: calc(-1 * var(--pad));
+		padding-inline: var(--pad);
+		overflow: hidden auto;
+		overscroll-behavior: contain;
 		font-size: 1rem;
 		line-height: 1.55;
 	}
 
 	footer {
+		grid-area: actions;
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: flex-end;
 		gap: 0.5rem;
 	}
 
-	/* In columns: as tall as the window lets it be, and as wide as its
-	   columns; the title first, then the words, then the buttons. */
+	@media (width < 30rem) {
+		.frame {
+			--pad: 1rem;
+			padding-top: 1rem;
+		}
+	}
+
+	/* A phone on its side: the actions beside the title, so what it holds has
+	   the height. */
+	@media (height < 34rem) and (width >= 34rem) {
+		.dialog:not(.upright) .frame {
+			grid-template-areas: 'title actions' 'body body';
+			grid-template-rows: auto minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1fr) auto;
+			gap: 0.75rem;
+			padding-top: 0.75rem;
+		}
+
+		.dialog:not(.upright) footer {
+			margin-right: 2.5rem;
+		}
+
+		.dialog:not(.upright) h2 {
+			align-self: center;
+			margin: 0;
+		}
+	}
+
+	/* In columns: as wide as its columns and as tall as it needs to be, the
+	   title first, then the words, then the buttons under the close button. */
 	.upright {
-		width: auto;
+		--room: min(21rem, calc(100dvh - 5rem));
+		width: fit-content;
 		max-width: calc(100vw - 2rem);
-		height: min(32rem, calc(100dvh - 2rem));
 	}
 
 	.upright .frame {
-		flex-direction: row;
-		height: 100%;
-		padding: 1.5rem 4rem 1.5rem 1.5rem;
+		grid-template-areas: 'title body actions';
+		grid-template-rows: minmax(0, var(--room));
+		grid-template-columns: auto minmax(0, auto) minmax(1.25rem, auto);
+		padding: 1.5rem;
+	}
+
+	.upright .frame > :global(.close) {
+		right: 1.25rem;
 	}
 
 	.upright h2 {
@@ -168,19 +229,54 @@
 
 	.upright :global(.mongol) {
 		--leading: 1.5;
-		max-height: 100%;
+		max-height: var(--room);
 	}
 
 	.upright .body {
 		display: flex;
 		gap: 1rem;
-		max-height: 100%;
+		margin-inline: 0;
+		padding-inline: 0;
+		overflow: auto;
 	}
 
 	.upright footer {
 		flex-direction: column;
 		flex-wrap: nowrap;
+		align-items: center;
 		justify-content: flex-end;
+		min-width: 2.25rem;
+		padding-top: 3rem;
+	}
+
+	/* A phone held upright: the title's column and what it holds, and the
+	   actions at the foot, under what they act on. */
+	@media (width < 40rem) and (height >= 34rem) {
+		.upright {
+			--room: min(40rem, calc(100dvh - 5rem));
+		}
+
+		.upright .frame {
+			--pad: 1rem;
+			grid-template-areas: 'title body' 'actions actions';
+			grid-template-rows: minmax(0, 1fr) auto;
+			grid-template-columns: auto minmax(0, 1fr);
+			gap: 0.75rem;
+			padding: 1rem;
+		}
+
+		.upright .frame > :global(.close) {
+			top: auto;
+			right: auto;
+			bottom: 1rem;
+			left: 1rem;
+		}
+
+		.upright footer {
+			flex-direction: row;
+			align-items: flex-end;
+			padding: 0 0 0 3rem;
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

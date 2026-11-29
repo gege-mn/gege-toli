@@ -37,6 +37,7 @@
 	import { DEFAULT_LABELS, type ScriptInputLabels } from '../bichig/labels';
 	import { insertAt, parseRoman, ROMAN_KEYS, romanize, type RomanKey } from '../bichig/roman';
 	import { scriptHtml } from './html';
+	import Icon from './Icon.svelte';
 
 	type Props = {
 		value?: string;
@@ -490,7 +491,10 @@
 		{/if}
 
 		<details class="more-info">
-			<summary><span class={mongol}>{@render say(L.details, T.details)}</span></summary>
+			<summary>
+				<Icon name="chevron-right" size={16} />
+				<span class={mongol}>{@render say(L.details, T.details)}</span>
+			</summary>
 			<div class="info">
 				<p class={['hint', mongol]}>{@render say(L.marksHint, T.marksHint)}</p>
 				{#if value !== ''}
@@ -628,7 +632,7 @@
 
 	.card .bichig {
 		max-block-size: 16rem;
-		color: var(--_acc);
+		color: var(--_ink);
 		font-size: var(--script-input-size, 2.5rem);
 	}
 
@@ -651,7 +655,9 @@
 
 	.modes {
 		display: inline-flex;
+		flex-wrap: wrap;
 		align-self: flex-start;
+		max-inline-size: 100%;
 		gap: 0.25rem;
 		padding: 0.25rem;
 		border-radius: 0.875rem;
@@ -995,13 +1001,32 @@
 		align-items: center;
 		gap: 0.375rem;
 		min-block-size: 2.75rem;
-		color: var(--_dim);
+		padding-inline: 0.5rem 0.75rem;
+		margin-inline-start: -0.5rem;
+		border-radius: 0.75rem;
+		color: var(--_ink);
 		font-size: 0.875rem;
+		font-weight: 500;
+		list-style: none;
 		cursor: pointer;
 	}
 
+	.more-info summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.more-info summary :global(svg) {
+		flex: none;
+		color: var(--_dim);
+		transition: rotate 0.18s;
+	}
+
+	.more-info[open] > summary :global(svg) {
+		rotate: 90deg;
+	}
+
 	.more-info summary:hover {
-		color: var(--_acc);
+		background: var(--_wash);
 	}
 
 	.info {
@@ -1148,6 +1173,15 @@
 		.across .mode {
 			padding-inline: 0.625rem;
 		}
+
+		.across dl {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.25rem;
+		}
+
+		.across dd {
+			margin-block-end: 0.5rem;
+		}
 	}
 
 	/* ---------- in bichig: the parts follow one another along the line ---------- */
@@ -1260,19 +1294,105 @@
 		max-block-size: 100%;
 	}
 
+	.up .more-info summary {
+		flex-direction: column;
+		margin: 0;
+		padding: 0.625rem 0.375rem;
+		font-size: 1rem;
+		font-weight: 400;
+	}
+
+	/* Opened, what it holds stands in the columns after it. */
 	.up .more-info[open] {
 		display: flex;
-		inline-size: 18rem;
-		flex-direction: column;
-		overflow-y: auto;
+		gap: 0.5rem;
 	}
 
-	.up .more-info .info {
-		flex-direction: row;
-		flex-wrap: wrap;
+	.up .more-info[open]::details-content {
+		display: flex;
+		max-block-size: 100%;
 	}
 
+	.up .more-info .info,
 	.up .more-info .info section {
-		inline-size: 100%;
+		display: flex;
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 0.625rem;
+		max-block-size: 100%;
+	}
+
+	.up .more-info dl {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem;
+	}
+
+	.up .more-info dd code {
+		writing-mode: vertical-lr;
+	}
+
+	.up .more-info .cells {
+		display: grid;
+		grid-template-columns: repeat(3, auto);
+	}
+
+	.up .more-info .cell code {
+		writing-mode: horizontal-tb;
+	}
+
+	.up .more-info .findings {
+		inline-size: 16rem;
+	}
+
+	/* A dialog's title says what is typed: the legend is read, not shown again. */
+	:global(dialog) .up p.legend {
+		display: none;
+	}
+
+	:global(dialog) legend:not(.vh) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	/* In a dialog on a phone held upright, what is typed is in the first view:
+	   the card, and beside it the switch over the field. */
+	@media (width < 40rem) and (height >= 34rem) {
+		:global(dialog) .up {
+			block-size: auto;
+			max-block-size: none;
+		}
+
+		:global(dialog) .up .card {
+			min-inline-size: 4rem;
+			padding-inline: 0.375rem;
+		}
+
+		:global(dialog) .up .work {
+			flex: 1;
+			flex-wrap: wrap;
+			block-size: auto;
+			min-inline-size: 0;
+		}
+
+		:global(dialog) .up .modes {
+			flex-direction: row;
+		}
+
+		:global(dialog) .up .line {
+			display: contents;
+		}
+
+		:global(dialog) .up .line > .label {
+			display: none;
+		}
+
+		:global(dialog) .up .entry {
+			inline-size: 100%;
+		}
 	}
 </style>

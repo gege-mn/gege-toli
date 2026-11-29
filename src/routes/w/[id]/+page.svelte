@@ -69,6 +69,9 @@
 		!!data.user && atLeast(data.user.role, 'editor') && !rejected && word.cyrillic.length > 1
 	);
 
+	// What stands beside the canvas is short: there is room under it for the rest.
+	const brief = $derived((word.misspellings?.length ?? 0) <= 6);
+
 	// How far the word can be trusted, said as a person would say it.
 	const SAID: Record<Status, Label> = {
 		ruled: m.word_saidRuled,
@@ -223,10 +226,16 @@
 	     the field is for. -->
 	<section class="ask" aria-label={spoken(m.search_title)}>
 		<p class="heading"><Text of={m.search_title} /></p>
-		<SearchBox placeholder={PLACEHOLDER} short={SHORT_PLACEHOLDER} class="field" />
+		<SearchBox
+			q={headword}
+			selects
+			placeholder={PLACEHOLDER}
+			short={SHORT_PLACEHOLDER}
+			class="field"
+		/>
 	</section>
 
-	<div class="stage">
+	<div class={['stage', brief && 'brief']}>
 		<section class={['panel', 'dotted', right && 'pair']} aria-labelledby="headword">
 			<div class="panel-head">
 				<span class="layer"><Text of={m.scriptName} /></span>
@@ -276,27 +285,27 @@
 						<a class="script" href={localize(`/w/${right.id}`)}>
 							<Bichig text={right.bichig} twin={right.cyrillic[0]} size="1em" />
 						</a>
-						<div class="tools">
-							<EntryActions text={right.bichig} {links} label={m.word_actions} />
-						</div>
 						<figcaption class="caption">
 							<p class="cyrillic" lang="mn-Cyrl" aria-hidden="true">{right.cyrillic.join(', ')}</p>
 							{#if !vertical}<p class="roman" lang="mn-Latn">{right.roman}</p>{/if}
 						</figcaption>
 					</figure>
+					<div class="act">
+						<div class="lead-on">
+							<Button
+								href={localize(`/w/${right.id}`)}
+								label={m.word_goRight}
+								icon="arrow-right"
+								variant="primary"
+								class="go"
+							/>
+						</div>
+						<div class="tools">
+							<EntryActions text={right.bichig} {links} label={m.word_actions} />
+						</div>
+					</div>
 				{/if}
 			</div>
-
-			{#if right}
-				<div class="lead-on">
-					<Button
-						href={localize(`/w/${right.id}`)}
-						label={m.word_goRight}
-						icon="arrow-right"
-						variant="primary"
-					/>
-				</div>
-			{/if}
 		</section>
 
 		<aside class="side">
@@ -477,7 +486,7 @@
 		display: flex;
 		color: var(--color-ink);
 		font-size: clamp(
-			1.5rem,
+			var(--min, 1.5rem),
 			min(calc(var(--room) / var(--length)), calc(var(--across) / 1.6)),
 			var(--max)
 		);
@@ -573,10 +582,25 @@
 		color: var(--color-dim);
 	}
 
+	.act {
+		display: contents;
+	}
+
 	.lead-on {
 		display: flex;
 		flex: none;
 		justify-content: center;
+	}
+
+	/* A rejected word and the right one: the word, its tag and its caption one
+	   under another, with no room beside it for tools, which are the pair's. */
+	.pair .word {
+		grid-template-areas: 'tag' 'script' 'caption';
+		grid-template-columns: minmax(0, auto);
+	}
+
+	.pair .tools {
+		justify-self: auto;
 	}
 
 	/* ---------- trust ---------- */
@@ -864,11 +888,6 @@
 		padding: 1rem 1.25rem 1.5rem;
 	}
 
-	/* A rejected word and the right one side by side, each half the room. */
-	.h .panel.pair {
-		--across: calc((var(--wide) - var(--tools) - 4.5rem) / 2);
-	}
-
 	/* As tall as the longest word it could hold, so the canvas keeps its size
 	   while the face loads and measures the word. */
 	.h .objects {
@@ -876,12 +895,51 @@
 		padding-block: 0.25rem 0.5rem;
 	}
 
+	/* A rejected word and the right one side by side, the arrow between them
+	   and the way to the right one directly under them, the pair in the middle
+	   of the canvas and the toolbar beside the right one, all of it above the
+	   tool bar. */
+	.h .panel.pair {
+		--room: clamp(6rem, 100dvh - var(--bar) - var(--tray) - 24rem, 34rem);
+		--across: calc((var(--wide) - 14rem) / 2);
+	}
+
 	.h .pair .objects {
-		align-items: flex-start;
+		display: grid;
+		grid-template-areas:
+			'. wrong towards right tools'
+			'lead lead lead lead lead';
+		grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
+		grid-template-rows: auto auto;
+		align-content: center;
+		align-items: start;
+		justify-items: center;
+		gap: 1rem 1.5rem;
+		min-height: calc(var(--room) + 10rem);
+		padding-block: 0;
+	}
+
+	.h .pair .word {
+		grid-area: wrong;
+	}
+
+	.h .pair .word.right {
+		grid-area: right;
 	}
 
 	.h .pair .towards {
+		grid-area: towards;
 		align-self: center;
+	}
+
+	.h .pair .tools {
+		grid-area: tools;
+		justify-self: start;
+		padding-top: 2.375rem;
+	}
+
+	.h .pair .lead-on {
+		grid-area: lead;
 	}
 
 	.h .cyrillic {
@@ -965,6 +1023,10 @@
 			grid-template-rows: auto 1fr;
 		}
 
+		.h .stage.brief {
+			grid-template-areas: 'panel side' 'panel about';
+		}
+
 		.h .side .part {
 			gap: 0.625rem;
 		}
@@ -995,16 +1057,62 @@
 			padding: 0.75rem 1rem 1rem;
 		}
 
-		.h .panel.pair {
-			--across: calc((var(--wide) - var(--tools) - 3.5rem) / 2);
-		}
-
 		.h .objects {
 			gap: 0.75rem;
 		}
 
+		/* The toolbar beside the way to the right word, so that the pair has
+		   the canvas's whole width. */
+		.h .panel.pair {
+			--room: clamp(4.5rem, 100dvh - var(--bar) - var(--tray) - 23.5rem, 22rem);
+			--across: calc((var(--wide) - 4rem) * 0.55);
+			--max: 9rem;
+			--min: 1.25rem;
+			--toolbar: row;
+		}
+
+		.h .pair .objects {
+			grid-template-areas: 'wrong towards right' 'act act act';
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+			gap: 0.75rem;
+			min-height: 0;
+		}
+
+		.h .act {
+			grid-area: act;
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: center;
+			gap: 0.5rem;
+		}
+
+		.h .pair .tools {
+			padding-top: 0;
+		}
+
+		.h .lead-on :global(.go) {
+			padding-inline: 0.75rem;
+			font-size: 0.9375rem;
+		}
+
+		.h .lead-on :global(.go svg) {
+			display: none;
+		}
+
+		.h .pair .cyrillic {
+			font-size: 1.5rem;
+		}
+
 		.h .word {
 			column-gap: 0.75rem;
+		}
+	}
+
+	@media (width < 22.5rem) {
+		.h .panel.pair {
+			--wide: calc(100vw - 2 * var(--space) - 1rem);
+			padding-inline: 0.5rem;
 		}
 	}
 
@@ -1059,6 +1167,40 @@
 
 		.h .objects {
 			padding: 0;
+		}
+
+		/* The pair's way on and its toolbar beside it, where the window has no
+		   height for them under it. */
+		.h .panel.pair {
+			--room: max(4rem, 100dvh - var(--bar) - var(--tray) - 9.5rem);
+			--across: calc((100vw - 2 * var(--space) - 16rem - 1.25rem - 2rem - 17rem) / 2);
+			--toolbar: row;
+		}
+
+		.h .pair .panel-head {
+			display: none;
+		}
+
+		.h .pair .objects {
+			grid-template-areas: 'wrong towards right act';
+			grid-template-columns: auto auto auto auto;
+			grid-template-rows: auto;
+			justify-content: center;
+			gap: 1rem;
+			min-height: 0;
+		}
+
+		.h .act {
+			grid-area: act;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			align-self: center;
+			gap: 0.75rem;
+		}
+
+		.h .pair .tools {
+			padding-top: 0;
 		}
 
 		.h .word {
@@ -1199,6 +1341,51 @@
 
 	.v .lead-on {
 		align-self: center;
+	}
+
+	.v .pair .word {
+		grid-template-areas: 'tag also' 'script also' 'caption also';
+		grid-template-columns: auto auto;
+		grid-template-rows: auto auto 1fr;
+	}
+
+	.v .pair .tools {
+		padding-top: 2.125rem;
+	}
+
+	/* With room, the tag's words stand in a column beside the word. */
+	@media (width >= 64rem) and (height >= 40rem) {
+		.v.rejected .word {
+			grid-template-areas: 'side script tools also' '. caption tools also';
+			grid-template-columns: auto auto auto auto;
+			grid-template-rows: auto 1fr;
+		}
+
+		.v.rejected .pair .word {
+			grid-template-areas: 'side script also' '. caption also';
+			grid-template-columns: auto auto auto;
+		}
+
+		.v.rejected .tag {
+			grid-area: side;
+			flex-direction: column;
+			padding: 0.375rem 0.125rem 0.5rem;
+			font-weight: 400;
+		}
+
+		.v.rejected .tag :global(.mongol) {
+			display: inline-block;
+			--leading: 1.4;
+		}
+
+		.v.rejected .pair .tools {
+			padding-top: 0;
+		}
+	}
+
+	/* The button's words are whole: only the words on the canvas are cut to its room. */
+	.v .act :global(.mongol) {
+		max-height: none;
 	}
 
 	.v .trust {
@@ -1348,6 +1535,7 @@
 		.v {
 			--window: calc(100vw - var(--rail) - 2 * var(--space));
 			--field: calc(var(--window) - 3.25rem - 1rem);
+			--head: 8.75rem;
 			column-gap: 1rem;
 		}
 
@@ -1356,45 +1544,124 @@
 			grid-template-columns: 3.25rem minmax(var(--field), max-content);
 		}
 
+		/* The row is as tall as the heading, which is whole: the field at its
+		   foot, the canvas under both. */
 		.v .heading {
 			grid-row: 1;
-			max-height: 8rem;
-			font-size: 1.75rem;
+			padding-top: 0;
+			font-size: 1.5rem;
+		}
+
+		.v .heading :global(.mongol) {
+			max-height: var(--head);
 		}
 
 		.v :global(.field) {
 			align-self: end;
 		}
 
-		/* Too narrow for two words side by side: the wrong one over the right
-		   one, each half the room down, the arrow turned to point down. */
-		.v .panel.pair {
-			--room: calc((100dvh - var(--bar) - var(--tray) - 0.25rem - 16rem - 9rem) / 2);
-			--across: calc(var(--window) - 2rem - 10.5rem);
-		}
-
-		.v .pair .objects {
-			flex-direction: column;
-			align-items: center;
-			gap: 0.5rem;
-		}
-
-		.v .pair .towards {
-			rotate: 90deg;
-		}
-
 		.v .panel {
 			grid-column: 1 / span 2;
-			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 16rem);
-			--across: calc(var(--window) - 2rem - 6rem);
+			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--head) - 8.25rem);
+			--across: calc(var(--window) - 2rem - 7.75rem);
 			gap: 0.875rem;
 			min-width: var(--window);
 			padding: 1rem 0.875rem;
 		}
 
+		/* Too narrow for two words side by side: the wrong one over the right
+		   one, each half the room down, the arrow turned to point down; the
+		   toolbar and the way to the right one in a column beside them. */
+		.v .panel.pair {
+			--room: calc(
+				(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--head) - 1rem - 2rem - 12rem) / 2
+			);
+			--across: calc(var(--window) - 2rem - 6.5rem);
+			--min: 1.125rem;
+		}
+
+		.v .pair .objects {
+			display: grid;
+			grid-template-areas: 'wrong tools' 'towards lead' 'right lead';
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-self: stretch;
+			align-content: center;
+			align-items: center;
+			justify-items: center;
+			gap: 0.5rem;
+		}
+
+		.v .pair .word {
+			grid-area: wrong;
+			gap: 0.5rem;
+		}
+
+		.v .pair .word.right {
+			grid-area: right;
+		}
+
+		.v .pair .towards {
+			grid-area: towards;
+			rotate: 90deg;
+		}
+
+		.v .pair .tools {
+			grid-area: tools;
+			align-self: start;
+			padding-top: 0;
+		}
+
+		.v .pair .lead-on {
+			grid-area: lead;
+			align-self: end;
+		}
+
+		.v .cyrillic {
+			font-size: 1.375rem;
+		}
+
 		.v .panel-head {
 			padding-right: 0.75rem;
 			font-size: 0.875rem;
+		}
+	}
+
+	/* A small phone, with no width for the canvas's own label. */
+	@media (width < 24rem) {
+		.v .panel {
+			--across: calc(var(--window) - 2rem - 5rem);
+		}
+
+		.v .panel-head {
+			display: none;
+		}
+	}
+
+	/* A short phone, with no height for one word over the other: side by side,
+	   the toolbar under them and the way to the right one beside. */
+	@media (width < 40rem) and (34rem <= height < 44rem) {
+		.v .panel.pair {
+			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--head) - 1rem - 8rem);
+			--across: calc(var(--window) / 2 - 3.75rem);
+			--toolbar: row;
+		}
+
+		.v .pair .objects {
+			grid-template-areas: 'wrong towards right lead' 'tools tools tools lead';
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+		}
+
+		.v .pair .towards {
+			rotate: none;
+		}
+
+		.v .pair .tools,
+		.v .pair .lead-on {
+			align-self: center;
+		}
+
+		.v .pair .cyrillic {
+			font-size: 1rem;
 		}
 	}
 
@@ -1416,6 +1683,22 @@
 
 		.v .objects {
 			align-self: flex-start;
+		}
+
+		/* The pair and the way on in the first screen. */
+		.v .panel.pair {
+			--room: calc(100dvh - var(--bar) - var(--tray) - 9rem);
+			--across: 5.5rem;
+			padding: 1rem;
+		}
+
+		.v .pair .panel-head {
+			display: none;
+		}
+
+		.v .pair .objects {
+			align-self: center;
+			gap: 0.75rem;
 		}
 	}
 </style>

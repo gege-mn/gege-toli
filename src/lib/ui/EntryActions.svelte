@@ -108,7 +108,8 @@
 	.toolbar {
 		display: flex;
 		flex: none;
-		flex-direction: column;
+		/* A page with little height may lay it in a row. */
+		flex-direction: var(--toolbar, column);
 		align-self: flex-start;
 		gap: 0.125rem;
 		padding: 0.3125rem;

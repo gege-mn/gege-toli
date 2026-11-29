@@ -117,7 +117,7 @@
 	}
 
 	.v :global(.mongol) {
-		max-height: var(--room);
+		max-height: calc(var(--room) - 0.75rem);
 	}
 
 	@media (width < 40rem) {
@@ -128,6 +128,14 @@
 		.v .about,
 		.v .note {
 			font-size: 0.9375rem;
+		}
+	}
+
+	/* A phone on its side: a long heading goes on in a second column. */
+	@media (height < 34rem) {
+		.v h1 {
+			font-size: 1.75rem;
+			white-space: normal;
 		}
 	}
 </style>

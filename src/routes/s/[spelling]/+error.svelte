@@ -137,7 +137,7 @@
 
 	.v h1 :global(.mongol) {
 		--leading: 1.4;
-		max-height: var(--room);
+		max-height: calc(var(--room) - 0.25rem);
 	}
 
 	.v .rest {
@@ -166,7 +166,7 @@
 
 	.v .hint :global(.mongol) {
 		--leading: 1.4;
-		max-height: 100%;
+		max-height: calc(var(--room) - 5rem);
 	}
 
 	.v .new {
@@ -197,6 +197,16 @@
 
 		.h .hint {
 			flex: 1 0 100%;
+		}
+
+		.v .rest {
+			grid-template-areas: 'field hint new';
+			grid-template-rows: minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1fr) auto auto;
+		}
+
+		.v .hint :global(.mongol) {
+			max-height: calc(var(--room) - 0.25rem);
 		}
 
 		.h .field {

@@ -171,8 +171,9 @@
 		gap: 0.5rem;
 	}
 
-	.upright :global(.mongol) {
+	/* The box above it, and what a form has over both. */
+	.checkbox.upright :global(.mongol) {
 		--leading: 1.5;
-		max-height: 100%;
+		max-height: calc(var(--room, 100vh) - 6rem);
 	}
 </style>
