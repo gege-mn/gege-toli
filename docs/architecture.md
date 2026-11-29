@@ -1462,7 +1462,10 @@ round ground stands in its middle. A page added to the site is added to its
 it measures the same ink where a page shows the longest words, down to a phone
 of 667×375, and more there: no spelling broken over two columns, nothing below a
 phone on its side, the word's canvas as tall as the column, icons in their cards,
-the events of a list on one line, quoted text turned one way. `states.e2e.ts`
+the events of a list on one line, quoted text turned one way. `src/routes/w/[id]/entry.e2e.ts` holds the
+entry page to it too, and to a table of how large each window sets a word
+(`inked()` gives the ink of a page's parts): a layout that leaves a word more room
+raises the table. `states.e2e.ts`
 measures the pages as they are used: suggestions open, sections and dialogs
 open, forms refused, an admin page without a key; that every control of a bichig
 page can be brought inside the window, clear of what lies over it; and that no
