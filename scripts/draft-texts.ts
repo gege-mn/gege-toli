@@ -66,10 +66,15 @@ const APART = [
 	['ömnüqtei-ben', 'emüneki-tei-ben']
 ].map(([from, to]) => [toScript(from), toScript(to)] as const);
 
+// Ruled whole (entry 20956), where the converter sets the ending apart.
+const RULED = [['qereγ-tei', 'qereγtei']].map(
+	([from, to]) => [toScript(from), toScript(to)] as const
+);
+
 function convertRun(text: string): string {
 	if (!/[Ѐ-ӿ]/.test(text)) return text;
 	const script = convert(text, { stylisticSuffixes: 'joined', validate: wellFormed });
-	const apart = APART.reduce((out, [from, to]) => out.replaceAll(from, to), script);
+	const apart = [...APART, ...RULED].reduce((out, [from, to]) => out.replaceAll(from, to), script);
 	return applyFixes(apart, lint(apart));
 }
 

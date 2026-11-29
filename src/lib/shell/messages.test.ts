@@ -144,8 +144,9 @@ describe('the bichig messages (mn-Mong)', () => {
 		for (const key of keys) expect(lint(bichigMessages[key]), key).toEqual([]);
 	});
 
-	it('set -тай/-тэй apart by MVS, but in words that are not a stem with it', () => {
-		const whole = ['tabtai', 'töstei'].map(phrase);
+	it('set -тай/-тэй apart by MVS, but in words ruled or written whole', () => {
+		// хэрэгтэй is ruled whole (entry 20956); the others are not a stem with it.
+		const whole = ['qereγtei', 'tabtai', 'töstei'].map(phrase);
 		for (const key of keys) {
 			for (const [word] of bichigMessages[key].matchAll(/[\u180B-\u180F\u1820-\u1842]+/g)) {
 				if (whole.includes(word)) continue;

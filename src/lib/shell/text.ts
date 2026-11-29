@@ -95,7 +95,7 @@ const ROMAN = {
 	admin_setupAction: 'büridqel γüičeγeqü', // Бүртгэл гүйцээх
 	admin_passkeyTitle: 'tülqiγür-iyer batulaγaǰiγulun-a uu', // Түлхүүрээр баталгаажуулна уу
 	admin_passkeyText:
-		'ende öγerečilelte büri-tü seγül-ün 12 čaγ-tu batulaγaǰiγuluγsan tülqiγür qereγ-tei. tüngγüiγ-iyer ǰöbqen qaraǰu bolun-a.', // Энд өөрчлөлт бүрт сүүлийн 12 цагт баталгаажуулсан түлхүүр хэрэгтэй. Түүнгүйгээр зөвхөн харж болно.
+		'ende öγerečilelte büri-tü seγül-ün 12 čaγ-tu batulaγaǰiγuluγsan tülqiγür qereγtei. tüngγüiγ-iyer ǰöbqen qaraǰu bolun-a.', // Энд өөрчлөлт бүрт сүүлийн 12 цагт баталгаажуулсан түлхүүр хэрэгтэй. Түүнгүйгээр зөвхөн харж болно.
 	admin_passkeyAction: 'tülqiγür-iyer batulaγaǰiγulqu', // Түлхүүрээр баталгаажуулах
 	admin_overviewLead: 'qümüs, teden-ü erqe, tan-i qüliyeǰü bui aǰil.', // Хүмүүс, тэдний эрх, таныг хүлээж буй ажил.
 	admin_peopleTitle: 'qümüs', // Хүмүүс
@@ -269,7 +269,7 @@ const ROMAN = {
 	admin_rollbackTimeInvalid: 'ongnaγ-a, čaγ bičin-e üü.', // Огноо, цаг бичнэ үү.
 	admin_rollbackDry: 'yaγu bolqu-yi qaraqu', // Юу болохыг харах
 	admin_rollbackLocked:
-		'yaγu bolqu-yi qaraqu-du seγül-ün 12 čaγ-tu batulaγaǰiγuluγsan tülqiγür qereγ-tei.', // Юу болохыг харахад сүүлийн 12 цагт баталгаажуулсан түлхүүр хэрэгтэй.
+		'yaγu bolqu-yi qaraqu-du seγül-ün 12 čaγ-tu batulaγaǰiγuluγsan tülqiγür qereγtei.', // Юу болохыг харахад сүүлийн 12 цагт баталгаажуулсан түлхүүр хэрэгтэй.
 	admin_rollbackPlanTitle: 'yaγu bolqu', // Юу болох
 	admin_rollbackRestore: 'serγüγen-e', // Сэргээнэ
 	admin_rollbackRestoreHint:
@@ -281,7 +281,7 @@ const ROMAN = {
 	admin_rollbackSkippedHint: 'qeb-iyer üleden-e. šaγardalγ-a-tai bol γar-iyar ǰasan-a uu.', // Хэвээр үлдэнэ. Шаардлагатай бол гараар засна уу.
 	admin_rollbackWhyLater:
 		'teden-eče qoisi öγer-e qümün öγerečilegsen, esbel quγučaγan-u daraγ-a öbersed-iyen öγerečilegsen.', // Тэднээс хойш өөр хүн өөрчилсөн, эсвэл хугацааны дараа өөрсдөө өөрчилсөн.
-	admin_rollbackWhyRuled: 'siidügsen üγe tula öγerečileqü-dü qoyar-daqi rēdakht1ur qereγ-tei.', // Шийдсэн үг тул өөрчлөхөд хоёр дахь редактор хэрэгтэй.
+	admin_rollbackWhyRuled: 'siidügsen üγe tula öγerečileqü-dü qoyar-daqi rēdakht1ur qereγtei.', // Шийдсэн үг тул өөрчлөхөд хоёр дахь редактор хэрэгтэй.
 	admin_rollbackLeaves: 'üledeγeqü', // Үлдээх
 	admin_rollbackLater: 'daraγ-a-yin öγerečilelte', // Дараагийн өөрчлөлт
 	admin_rollbackUnchanged: 'ali qedü-yin qaγučin-iyar-iyan', // Аль хэдийн хуучнаараа
@@ -448,7 +448,7 @@ const ROMAN = {
 	word_basis: 'ündüsülel', // Үндэслэл
 	word_homographs: 'adali bičilge-tei öger-e üge', // Ижил бичлэгтэй өөр үг
 	word_splitTitle: 'qedün üge bayiǰu maγad', // Хэд хэдэн үг байж магадгүй
-	word_splitText: 'ende nige-eče olan khirill üge bui. tusγai salγaqu kereg-tei bayiǰu maγad.', // Энд нэгээс олон кирилл үг бий. Тусад нь салгах хэрэгтэй байж магадгүй.
+	word_splitText: 'ende nige-eče olan khirill üge bui. tusγai salγaqu keregtei bayiǰu maγad.', // Энд нэгээс олон кирилл үг бий. Тусад нь салгах хэрэгтэй байж магадгүй.
 	word_rejectedTitle: 'ene bičilge küčün ügei boluγsan', // Энэ бичлэг хүчингүй болсон
 	word_replacedBy: 'orun-a ni oruγsan üge', // Оронд нь орсон үг
 	word_onward: 'tere ni basa solibai', // Тэр нь бас солигдсон
@@ -684,7 +684,7 @@ const ROMAN = {
 		'silγalta ačiyalaγdaγsan ügei. qaγudasu-ban daqin ačiyalan-a uu, esebel utasun-u-ban kötüči-ber neγeγen-e üü.', // Шалгалт ачаалагдсангүй. Хуудсаа дахин ачаална уу, эсвэл утасныхаа хөтчөөр нээнэ үү.
 	turnstile_retry: 'daqin orulduqu', // Дахин оролдох
 	account_needsScript:
-		'egün-dü JavaScript kereg-tei. kötüči-eče-ben asaγaγad qaγudasu-ban daqin ačiyalan-a uu.', // Үүнд JavaScript хэрэгтэй. Хөтчөөсөө асаагаад хуудсаа дахин ачаална уу.
+		'egün-dü JavaScript keregtei. kötüči-eče-ben asaγaγad qaγudasu-ban daqin ačiyalan-a uu.', // Үүнд JavaScript хэрэгтэй. Хөтчөөсөө асаагаад хуудсаа дахин ачаална уу.
 	account_signedIn:
 		'ta nebteregsen bain-a. öger-e qayaγ-iyar nebterebel ene büridkel-eče-ben γarun-a.', // Та нэвтэрсэн байна. Өөр хаягаар нэвтэрвэл энэ бүртгэлээсээ гарна.
 	account_deleted: 'büridkel-i tani usadqal-a. oruγuluγsan ǰüil qeb-iyer, d1uγar-iyar qaraγdan-a.', // Бүртгэлийг тань устгалаа. Оруулсан зүйл хэвээр, дугаараар харагдана.
@@ -819,7 +819,7 @@ const ROMAN = {
 	ed_evidenceHint:
 		'nom, sonin, sambar-a, wēb qaγudasu geged ner-e-yi ni bičigerei. on, qayaγ ni baibal bür sain. rēdakht1ur silγan-a. notalaγ-a ügei bičilge-yi abqu ügei.', // Ном, сонин, самбар, вэб хуудас гээд нэрийг нь бичээрэй. Он, хаяг нь байвал бүр сайн. Редактор шалгана. Нотолгоогүй бичлэгийг авахгүй.
 	ed_fieldComment: 'tailburi', // Тайлбар
-	ed_commentHint: 'qinaγči-du medeqü qereγ-tei öγer-e ǰüil.', // Хянагчид мэдэх хэрэгтэй өөр зүйл.
+	ed_commentHint: 'qinaγči-du medeqü qereγtei öγer-e ǰüil.', // Хянагчид мэдэх хэрэгтэй өөр зүйл.
 	ed_preview: 'tan-u öγerečilelte', // Таны өөрчлөлт
 	ed_previewEmpty: 'qaraqan yaγu-ču öγerečilegsen ügei.', // Хараахан юу ч өөрчлөөгүй.
 	ed_send: 'sanal ileγeqü', // Санал илгээх
@@ -928,7 +928,7 @@ const ROMAN = {
 	ed_confirm: 'öγerečilelte, notalaγ-a-yi ungsiγsan', // Өөрчлөлт, нотолгоог уншсан
 	ed_confirmStale: 'odu-yin üγe-tei qaričaγuluγsan', // Одоогийн үгтэй харьцуулсан
 	ed_passkeyNeeded:
-		'rēdakht1ur-un siidbüri-dü segül-ün 12 čaγ-tu batulaγaǰiγuluγsan nebterekü tülkigür kereγ-tei.', // Редакторын шийдвэрт сүүлийн 12 цагт баталгаажуулсан нэвтрэх түлхүүр хэрэгтэй.
+		'rēdakht1ur-un siidbüri-dü segül-ün 12 čaγ-tu batulaγaǰiγuluγsan nebterekü tülkigür kereγtei.', // Редакторын шийдвэрт сүүлийн 12 цагт баталгаажуулсан нэвтрэх түлхүүр хэрэгтэй.
 	ed_passkeyCheck: 'tülkigür-iyer batulaγaǰiγulqu', // Түлхүүрээр баталгаажуулах
 	ed_firstEditorNote: 'ta küliyen abuγsan tula qoyar-daqi rēdakht1ur öγer-e qümün bain-a.', // Та хүлээн авсан тул хоёр дахь редактор өөр хүн байна.
 	ed_doneSent: 'sanal ileγel-e. qinaγči üǰen-e.', // Санал илгээлээ. Хянагч үзнэ.

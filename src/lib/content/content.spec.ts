@@ -23,6 +23,7 @@ import { bichigSource } from './source';
 import { SENT_COOKIE } from '../server/account';
 import { CHALLENGE_COOKIE, SESSION_COOKIE } from '../server/auth/cookies';
 import { LOCALE_COOKIE } from '../shell/locale';
+import { bichigMessages } from '../shell/text';
 
 const ROUTES = [
 	'/',
@@ -189,10 +190,15 @@ describe('bichig texts', () => {
 		}
 	});
 
-	it('sets -тай/-тэй apart by MVS, as the interface does', () => {
+	it('sets -тай/-тэй apart by MVS, as the interface does, but хэрэгтэй whole, as it is ruled', () => {
+		const needed = toScript('qereγtei');
 		for (const name of BICHIG_PAGES)
 			for (const [word] of BICHIG[name].body.matchAll(/[\u180B-\u180F\u1820-\u1842]+/g))
-				expect(word, name).not.toMatch(/(?<!\u180E)\u1832[\u1820\u1821]\u1822(?:$|\u180E)/);
+				if (!word.startsWith(needed))
+					expect(word, name).not.toMatch(/(?<!\u180E)\u1832[\u1820\u1821]\u1822(?:$|\u180E)/);
+		for (const { body } of BICHIG_PAGES.map((name) => BICHIG[name]))
+			expect(body).not.toContain(toScript('qereγ-tei'));
+		expect(Object.values(bichigMessages).join(' ')).not.toContain(toScript('qereγ-tei'));
 	});
 
 	it('passes the linter without errors', () => {
