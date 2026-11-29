@@ -21,6 +21,7 @@
 	import { roleLabel, sayDate, sayNumeral } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
+	import { ROLE_TONE } from '#lib/ui/roles.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import { focusProblem } from '#lib/ui/submit.ts';
 	import Text from '#lib/ui/Text.svelte';
@@ -102,7 +103,7 @@
 			</div>
 			<div>
 				<dt><Text of={m.account_role} /></dt>
-				<dd><Badge label={roleLabel(data.role)} tone="accent" icon="user" /></dd>
+				<dd><Badge label={roleLabel(data.role)} tone={ROLE_TONE[data.role]} icon="user" /></dd>
 			</div>
 		</dl>
 	</header>
@@ -258,35 +259,37 @@
 		{:else}
 			<details class="leave" open={form?.form === 'delete'}>
 				<summary><h2 id="delete-title"><Text of={m.account_delete} /></h2></summary>
-				<ul class="facts">
-					<li><Text of={m.account_deleteGoes} /></li>
-					<li><Text of={m.account_deleteStays} /></li>
-					<li><Text of={m.account_deleteAgain} /></li>
-				</ul>
-				<form method="POST" action="?/delete" class="stack" use:enhance={keep('delete')}>
-					<Checkbox
-						label={m.account_deleteSure}
-						name="sure"
-						value="yes"
-						error={form?.form === 'delete' && 'code' in form && form.code === 'unsure'
-							? m.account_deleteSureRequired
-							: undefined}
-						required
-					/>
-					{#if deleteProblem && !(form?.form === 'delete' && 'code' in form && form.code === 'unsure')}
-						<Notice tone="error" text={deleteProblem} />
-					{/if}
-					{#if hasPasskeys && !data.passkeyRecent}
-						<p class="dim"><Text of={m.account_deletePasskeyFirst} /></p>
-					{/if}
-					<Button
-						type="submit"
-						variant="danger"
-						label={m.account_delete}
-						busy={busy === 'delete'}
-						disabled={hasPasskeys && !data.passkeyRecent}
-					/>
-				</form>
+				<div class="leaving">
+					<ul class="facts">
+						<li><Text of={m.account_deleteGoes} /></li>
+						<li><Text of={m.account_deleteStays} /></li>
+						<li><Text of={m.account_deleteAgain} /></li>
+					</ul>
+					<form method="POST" action="?/delete" class="stack" use:enhance={keep('delete')}>
+						<Checkbox
+							label={m.account_deleteSure}
+							name="sure"
+							value="yes"
+							error={form?.form === 'delete' && 'code' in form && form.code === 'unsure'
+								? m.account_deleteSureRequired
+								: undefined}
+							required
+						/>
+						{#if deleteProblem && !(form?.form === 'delete' && 'code' in form && form.code === 'unsure')}
+							<Notice tone="error" text={deleteProblem} />
+						{/if}
+						{#if hasPasskeys && !data.passkeyRecent}
+							<p class="dim"><Text of={m.account_deletePasskeyFirst} /></p>
+						{/if}
+						<Button
+							type="submit"
+							variant="danger"
+							label={m.account_delete}
+							busy={busy === 'delete'}
+							disabled={hasPasskeys && !data.passkeyRecent}
+						/>
+					</form>
+				</div>
 			</details>
 		{/if}
 	</section>
@@ -430,7 +433,7 @@
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
-		overflow-wrap: anywhere;
+		overflow-wrap: break-word;
 		gap: 0.125rem;
 		font-size: 1.125rem;
 	}
@@ -493,8 +496,10 @@
 		padding: 0 0.25rem;
 	}
 
-	.leave > :not(summary) + :not(summary) {
-		margin-top: 0.75rem;
+	.leaving {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
 	}
 
 	.account :global(.bare > .label) {
@@ -530,7 +535,9 @@
 		flex-basis: 100%;
 	}
 
+	/* A name too long to stand beside the script goes under it, whole. */
 	.h .me {
+		flex-wrap: wrap;
 		padding: 1.25rem 1.5rem;
 		border: 1px solid var(--color-hairline);
 		border-radius: 1.25rem;
@@ -579,7 +586,8 @@
 	.v .me,
 	.v .me-captions,
 	.v .edit[open],
-	.v .leave[open] {
+	.v .leave[open],
+	.v .leaving {
 		display: flex;
 		flex-direction: row;
 		align-items: flex-start;
@@ -590,6 +598,11 @@
 	.v .me-captions p {
 		writing-mode: vertical-lr;
 		white-space: nowrap;
+	}
+
+	/* In its card. */
+	.v .edit {
+		--fields-room: calc(var(--room) - 4.5rem);
 	}
 
 	.v .edit-open,
@@ -632,6 +645,11 @@
 	.v .facts {
 		padding: 0;
 		list-style: none;
+	}
+
+	/* Inside its card, under its circle. */
+	.v :global(.bare .choices .choice .mongol) {
+		max-height: calc(var(--room) - 8.5rem);
 	}
 
 	.v .row {

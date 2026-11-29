@@ -2,7 +2,8 @@
 	// The frame of a form control: its label, a hint and an error, tied to the
 	// control for screen readers. Across, they stack above and under it; in the
 	// bichig site the label stands in a column before the control and the hint
-	// and the error after it. Used by TextField, TextArea, Select and the like.
+	// and the error after it, or under it where it is one flat box and the
+	// window is tall (`flat`). Used by TextField, TextArea, Select and the like.
 	import type { Snippet } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
@@ -21,6 +22,8 @@
 		optional?: boolean;
 		/** A set of choices (radios, checkboxes): a fieldset with a legend. */
 		group?: boolean;
+		/** One flat box to type in: in the bichig site its notes stand under it. */
+		flat?: boolean;
 		children: Snippet<[{ describedby: string | undefined; invalid: boolean }]>;
 		class?: string;
 	};
@@ -32,6 +35,7 @@
 		error,
 		optional = false,
 		group = false,
+		flat = false,
 		children,
 		class: className
 	}: Props = $props();
@@ -48,12 +52,16 @@
 {/snippet}
 
 {#snippet notes()}
-	{#if hint}<p id="{id}-hint" class="hint"><Text of={hint} /></p>{/if}
-	{#if error}
-		<p id="{id}-error" class="error">
-			<Icon name="error" size={16} />
-			<Text of={error} />
-		</p>
+	{#if hint || error}
+		<div class="notes">
+			{#if hint}<p id="{id}-hint" class="hint"><Text of={hint} /></p>{/if}
+			{#if error}
+				<p id="{id}-error" class="error">
+					<Icon name="error" size={16} />
+					<Text of={error} />
+				</p>
+			{/if}
+		</div>
 	{/if}
 {/snippet}
 
@@ -64,7 +72,7 @@
 		{@render notes()}
 	</fieldset>
 {:else}
-	<div class={['field', vertical && 'upright', className]}>
+	<div class={['field', vertical && 'upright', flat && 'flat', className]}>
 		<label class="label" for={id}>{@render title()}</label>
 		<div class="control">{@render children({ describedby, invalid: !!error })}</div>
 		{@render notes()}
@@ -108,6 +116,10 @@
 		min-width: 0;
 	}
 
+	.notes {
+		display: contents;
+	}
+
 	.hint,
 	.error {
 		margin: 0;
@@ -149,10 +161,10 @@
 	/* The field's own height is not fixed, so a percentage caps nothing: the
 	   canvas's room does, less the most a field starts below the bar. It
 	   outranks a page's cap for all its columns, which knows nothing of where
-	   a field starts. */
+	   a field starts. A form that gives each field less says so in `--form-room`. */
 	.field.upright :global(.mongol) {
 		--leading: 1.5;
-		max-height: calc(var(--room, 100vh) - 3.5rem);
+		max-height: calc(var(--form-room, calc(var(--room, 100vh) - 3.5rem)));
 	}
 
 	.upright .hint,
@@ -165,6 +177,46 @@
 
 	.upright .error :global(svg) {
 		margin: 0;
+	}
+
+	@media (height >= 40rem) {
+		.flat.upright {
+			display: grid;
+			grid-template-columns: auto auto;
+			gap: 0.75rem;
+		}
+
+		/* What may be left empty is said beside the name, not under it: the box
+		   next to them is one line tall. */
+		.flat.upright .label {
+			flex-direction: row;
+			grid-row: 1 / span 2;
+			align-items: flex-start;
+			gap: 0.125rem;
+		}
+
+		.flat.upright .control {
+			align-self: start;
+		}
+
+		.flat.upright .notes {
+			display: flex;
+			grid-column: 2;
+			align-items: flex-start;
+			gap: 0.5rem;
+		}
+
+		/* The whole box fits in a phone beside its label. */
+		@media (width < 40rem) {
+			.flat.upright .control {
+				max-width: calc(100vw - var(--rail, 0px) - 7rem);
+			}
+		}
+
+		/* Under the box, and what a form has over both. */
+		.flat.upright .notes :global(.mongol) {
+			max-height: calc(var(--form-room, calc(var(--room, 100vh) - 3rem)) - 8rem);
+		}
 	}
 
 	/* A legend will not sit in a flex row; this one does as it is told. */

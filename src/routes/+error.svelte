@@ -10,6 +10,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import SearchBox from '#lib/ui/SearchBox.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import Stage from '#lib/ui/Stage.svelte';
 	import Text from '#lib/ui/Text.svelte';
 
 	const vertical = isVertical();
@@ -55,6 +56,7 @@
 			variant={page.status === 404 || page.status === 403 ? 'secondary' : 'quiet'}
 		/>
 	</div>
+	<Stage />
 </section>
 
 <style>
@@ -128,10 +130,26 @@
 		align-self: stretch;
 	}
 
+	/* A phone on its side: the search on the first screen, clear of the tray. */
+	@media (height < 34rem) {
+		.h {
+			display: grid;
+			grid-template-columns: auto 1fr;
+			gap: 0.75rem 1.5rem;
+			padding-top: 0;
+		}
+
+		.h .search,
+		.h .actions {
+			grid-column: 1 / -1;
+		}
+	}
+
 	/* In columns, from the left, each part pinned to the top: the number
 	   lies on its side as any Latin run does in a column, what happened, the
 	   search, which lies flat as fields do, and where to go. */
 	.v {
+		flex: 1;
 		align-items: flex-start;
 		gap: clamp(1.25rem, 3vw, 2rem);
 		height: 100%;

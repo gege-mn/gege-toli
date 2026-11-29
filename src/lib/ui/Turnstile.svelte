@@ -197,8 +197,8 @@
 		max-height: 100%;
 	}
 
-	.upright :global(.mongol) {
+	.turnstile.upright :global(.mongol) {
 		--leading: 1.5;
-		max-height: 100%;
+		max-height: calc(var(--form-room, var(--room, 100vh)) - 1rem);
 	}
 </style>

@@ -145,6 +145,14 @@ const ROMAN = {
 	admin_errorExpired: 'tölübleγe qaγučiraγsan. sinečilegsen-i ungsiγad aǰillaγulun-a uu.', // Төлөвлөгөө хуучирсан. Шинэчилснийг уншаад ажиллуулна уу.
 	admin_errorOutdated:
 		'qaraγsan-ača tan-u qoisi öγerečilelte γaruγsan. sin-e tölübleγe-yi daqin ungsin-a uu.', // Харснаас тань хойш өөрчлөлт гарсан. Шинэ төлөвлөгөөг дахин уншина уу.
+	admin_problemOwn: 'öber-ün-iyen öγerečilelte-yi bučaγaǰu bolqu üγei.', // Өөрийнхөө өөрчлөлтийг буцааж болохгүй.
+	admin_problemOwner: 'erqileγči-yin öγerečilelte-yi bučaγaǰu bolqu üγei.', // Эрхлэгчийн өөрчлөлтийг буцааж болохгүй.
+	admin_problemWindow: 'daγusqu čaγ-i eqileqü čaγ-ača qoisi songγun-a uu.', // Дуусах цагийг эхлэх цагаас хойш сонгоно уу.
+	admin_problemMany: 'qetü olan öγerečilelte bain-a. quγučaγ-a-yi boγunisqan-a uu.', // Хэт олон өөрчлөлт байна. Хугацааг богиносгоно уу.
+	admin_problemOpen:
+		'ene qümün-ü tuqai qüselte neγeγelte-tei bain-a. eqileγed teγün-i siidün-e üü.', // Энэ хүний тухай хүсэлт нээлттэй байна. Эхлээд түүнийг шийднэ үү.
+	admin_problemAsker: 'qüselte γarγaγsan qümün odu rēdakht1ur bisi. qüselte-eče tataγalǰan-a uu.', // Хүсэлт гаргасан хүн одоо редактор биш. Хүсэлтээс татгалзана уу.
+	admin_problemEligible: 'šaγardalγ-a-yi ni qangγaγ-a üγei bain-a.', // Шаардлагыг нь хангаагүй байна.
 	admin_reason: 'siltaγan', // Шалтгаан
 	admin_reasonHint: 'öγerečileltetei qamtu qadaγalan-a. 1000 temdeγ-tü qürtel-e.', // Өөрчлөлттэй хамт хадгална. 1000 тэмдэгт хүртэл.
 	admin_cancel: 'boliqu', // Болих

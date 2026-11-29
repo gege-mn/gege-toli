@@ -41,7 +41,14 @@
 	// As typed: the entries that already have this bichig or Cyrillic, asked a moment after the
 	// typing stops, and only when what is asked about has changed.
 	let live = $state<Duplicate[] | null>(null);
-	const duplicates = $derived(live ?? result?.duplicates ?? null);
+	const duplicates = $derived(live ?? (looked(result) ? result?.duplicates : null) ?? null);
+
+	// A form sent empty was looked up under nothing, and nothing is found under that.
+	function looked(r: Result | null) {
+		const form = r?.values?.form;
+		return !form || form.bichig !== '' || form.cyrillic.some((c) => c !== '');
+	}
+
 	let asked = '';
 	let timer: ReturnType<typeof setTimeout> | undefined;
 

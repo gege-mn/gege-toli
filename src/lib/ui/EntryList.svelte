@@ -85,9 +85,11 @@
 		share();
 		watch();
 		tiles.observe(list, { childList: true });
-		addEventListener('resize', share);
+		// The room changes with the window, and once as the faces come in above.
+		const room = new ResizeObserver(share);
+		room.observe(panel.parentElement!);
 		return () => {
-			removeEventListener('resize', share);
+			room.disconnect();
 			tiles.disconnect();
 			sizes.disconnect();
 		};
@@ -183,7 +185,8 @@
 
 	.v ul {
 		display: grid;
-		grid-auto-columns: max-content;
+		/* Each as wide as the widest, where one's Cyrillic takes two lines. */
+		grid-auto-columns: minmax(max-content, 1fr);
 		grid-auto-flow: column;
 		grid-template-rows: repeat(auto-fit, var(--cell));
 		column-gap: 1rem;
@@ -192,6 +195,11 @@
 
 	.v ul > :global(li) {
 		min-height: 0;
+	}
+
+	/* The panel's own edge ends a column: no hairline doubles it. */
+	.v ul {
+		clip-path: inset(-0.5rem -0.5rem 1px);
 	}
 
 	@media (height < 34rem) {

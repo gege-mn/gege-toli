@@ -125,8 +125,8 @@
 	/* The spelling as typed, large, with the script it stands for beside it. */
 	.h .title {
 		display: flex;
-		align-items: center;
-		gap: 1.25rem;
+		align-items: flex-start;
+		gap: 2rem;
 	}
 
 	.h h1 {

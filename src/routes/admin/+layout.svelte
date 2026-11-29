@@ -204,6 +204,11 @@
 			flex-wrap: wrap;
 		}
 
+		/* The way through goes under the words, however short its name. */
+		.h .words {
+			flex-basis: calc(100% - 3.5rem);
+		}
+
 		.h .gate :global(.button) {
 			margin-left: 3.5rem;
 		}
@@ -234,10 +239,19 @@
 		--leading: 1.3;
 	}
 
+	/* The way through stands beside the words, not under them: a column of
+	   words may be as long as the card. */
 	.v .gate {
-		flex-direction: column;
-		align-items: center;
+		display: grid;
+		flex: none;
+		grid-template-columns: auto auto;
+		align-items: start;
 		max-height: var(--room);
+	}
+
+	.v .gate :global(.button) {
+		grid-row: 1 / span 2;
+		grid-column: 2;
 	}
 
 	.v .words {
@@ -248,7 +262,7 @@
 
 	.v .words :global(.mongol) {
 		--leading: 1.45;
-		max-height: calc(var(--room) - 7rem);
+		max-height: calc(var(--room) - 5rem);
 	}
 
 	.v .inside {

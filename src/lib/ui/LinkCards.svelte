@@ -2,7 +2,8 @@
 	// Places to go, as titem's home shows its tools: a card each with a filled
 	// icon tile, a name and a line about it. Across, a grid that turns into a
 	// list of rows on a phone; in the bichig site, columns of cards two high
-	// that run on sideways and fill the height.
+	// that run on sideways and fill the height, or three high (`rows`), each
+	// card's words beside its tile.
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Icon from './Icon.svelte';
 	import type { IconName } from './icons.ts';
@@ -13,8 +14,8 @@
 		/** What the list is, read out. */
 		label: Label;
 		items: { href: string; icon: IconName; title: Label; line?: Label }[];
-		/** Rows of cards in the bichig site; 1 for a short list. */
-		rows?: 1 | 2;
+		/** Rows of cards in the bichig site: 1 for a short list, 3 for three cards in one column. */
+		rows?: 1 | 2 | 3;
 	};
 
 	let { label, items, rows = 2 }: Props = $props();
@@ -22,7 +23,11 @@
 	const vertical = isVertical();
 </script>
 
-<ul class={['cards', vertical ? 'v' : 'h']} style:--rows={rows} aria-label={spoken(label)}>
+<ul
+	class={['cards', vertical ? 'v' : 'h', rows === 3 && 'thirds']}
+	style:--rows={rows}
+	aria-label={spoken(label)}
+>
 	{#each items as item (item.href)}
 		<li>
 			<a class="card" href={item.href}>
@@ -170,10 +175,30 @@
 		}
 	}
 
+	.v.thirds {
+		grid-auto-columns: 15.5rem;
+	}
+
+	.v.thirds .card {
+		flex-direction: row;
+	}
+
+	@media (width < 40rem) {
+		.v.thirds {
+			grid-auto-columns: 14rem;
+		}
+
+		.v.thirds .card {
+			gap: 0.75rem;
+			padding: 0.875rem;
+		}
+	}
+
 	/* Too short to stand two cards in: one row, the tile beside the words, the
 	   card as wide as they are. */
 	@media (height < 34rem) {
-		.v {
+		.v,
+		.v.thirds {
 			grid-template-rows: minmax(0, 1fr);
 			grid-auto-columns: max-content;
 		}

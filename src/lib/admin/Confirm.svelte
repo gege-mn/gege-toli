@@ -74,6 +74,9 @@
 				hint={reasonHint ?? m.admin_reasonHint}
 				name="reason"
 				required
+				error={failure?.problems.some((p) => p.startsWith('reason is required'))
+					? m.ed_errRequired
+					: undefined}
 				maxlength={1000}
 				rows={3}
 				value={values.reason ?? ''}

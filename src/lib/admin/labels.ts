@@ -1,15 +1,7 @@
-// The admin pages' role tones and the words they give each threshold, refusal and request.
+// The words the admin pages give each threshold, refusal and request.
 
 import { m } from '#lib/paraglide/messages.js';
-import type { Role } from '#lib/session.ts';
 import type { Message } from '#lib/ui/words.ts';
-
-export const ROLE_TONE: Record<Role, 'neutral' | 'info' | 'accent' | 'ok'> = {
-	contributor: 'neutral',
-	reviewer: 'info',
-	editor: 'accent',
-	owner: 'ok'
-};
 
 /** The thresholds of policy.ts, as `eligibility()` names them. */
 export const THRESHOLD = {

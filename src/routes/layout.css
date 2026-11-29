@@ -274,6 +274,29 @@
 		text-orientation: mixed;
 	}
 
+	/* A form's fields in a tall bichig window: down a column and on into the
+	   next. Written in columns itself, so it is as wide as they come to, which
+	   a wrapping column in a page written across is not. */
+	@media (height >= 40rem) {
+		[data-mode='vertical'] .fields-down {
+			display: flex;
+			flex-flow: row wrap;
+			flex: none;
+			align-content: flex-start;
+			align-items: flex-start;
+			gap: 1.5rem;
+			height: var(--fields-room, var(--room));
+			max-height: none;
+			writing-mode: vertical-lr;
+		}
+
+		[data-mode='vertical'] .fields-down > * {
+			flex: none;
+			max-height: var(--fields-room, var(--room));
+			writing-mode: horizontal-tb;
+		}
+	}
+
 	/* A button holds one column of script, so it stands upright: a tall
 	   rounded tab, a thumb wide. Written across in the horizontal site. */
 	.pill {

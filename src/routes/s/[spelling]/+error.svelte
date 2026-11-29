@@ -10,6 +10,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import SearchBox from '#lib/ui/SearchBox.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import Stage from '#lib/ui/Stage.svelte';
 	import Text from '#lib/ui/Text.svelte';
 
 	const vertical = isVertical();
@@ -36,6 +37,7 @@
 			</span>
 		{/if}
 	</div>
+	<Stage />
 </section>
 
 <style>
@@ -110,8 +112,7 @@
 		display: flex;
 		align-items: flex-start;
 		gap: 1.25rem;
-		/* As wide as the window, so the field can take what the columns leave. */
-		width: min(48rem, calc(100vw - var(--rail) - 2 * var(--space)));
+		flex: 1;
 		height: 100%;
 		padding-top: 0.25rem;
 	}
@@ -143,15 +144,15 @@
 	.v .rest {
 		--field: 100%;
 		display: grid;
-		flex: 1 1 auto;
+		flex: none;
 		grid-template-areas: 'field field' 'hint new';
 		grid-template-rows: auto minmax(0, 1fr);
 		grid-template-columns: auto 1fr;
 		gap: 1rem 1.25rem;
 		align-self: stretch;
-		width: auto;
-		min-width: 0;
-		max-width: 30rem;
+		/* On a phone, what the columns leave of the window. */
+		width: min(26rem, calc(100vw - var(--rail) - 2 * var(--space) - 8rem));
+		min-width: 12rem;
 	}
 
 	.v .field {

@@ -7,10 +7,12 @@
 	import type { ScriptInputLabels } from '#lib/bichig/labels.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, isVertical } from '#lib/shell/locale.ts';
+	import Icon from '#lib/ui/Icon.svelte';
 	import ScriptInput from '#lib/ui/ScriptInput.svelte';
 	import { lintLocale, scriptInputLabels } from '#lib/ui/script-labels.ts';
+	import Text from '#lib/ui/Text.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
-	import { spoken, type Label } from '#lib/ui/words.ts';
+	import type { Label } from '#lib/ui/words.ts';
 
 	type Props = {
 		/** The script; bindable. */
@@ -72,7 +74,12 @@
 			{level}
 			lintLocale={lintLocale()}
 		/>
-		{#if error}<p class="error" role="alert">{spoken(error)}</p>{/if}
+		{#if error}
+			<p class={['error', vertical && 'v']} role="alert">
+				<Icon name="error" size={16} />
+				<Text of={error} />
+			</p>
+		{/if}
 	</div>
 {:else}
 	<TextField
@@ -100,9 +107,37 @@
 		writing-mode: horizontal-tb;
 	}
 
+	/* In columns it is as wide as its parts, and nothing of it is cut. */
+	:global([data-mode='vertical']) .spelling {
+		flex-direction: row;
+		align-items: flex-start;
+		gap: 1rem;
+		width: max-content;
+		max-width: none;
+		overflow: visible;
+	}
+
 	.error {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.375rem;
 		margin: 0;
 		color: var(--color-danger);
 		font-size: 0.875rem;
+	}
+
+	.error :global(svg) {
+		flex: none;
+		margin-top: 0.125rem;
+	}
+
+	.error.v {
+		flex-direction: column;
+		align-items: center;
+		font-size: 0.9375rem;
+	}
+
+	.error.v :global(svg) {
+		margin: 0;
 	}
 </style>

@@ -5,6 +5,7 @@
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Icon from './Icon.svelte';
 	import Text from './Text.svelte';
+	import { ownWords } from './validity.ts';
 	import type { Label } from './words.ts';
 
 	type Props = {
@@ -33,8 +34,10 @@
 	const auto = $props.id();
 	const id = $derived(given ?? auto);
 	const vertical = isVertical();
+	let own = $state<Label>();
+	const problem = $derived(error ?? own);
 	const describedby = $derived(
-		[hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined
+		[hint && `${id}-hint`, problem && `${id}-error`].filter(Boolean).join(' ') || undefined
 	);
 </script>
 
@@ -49,15 +52,16 @@
 			{name}
 			{value}
 			bind:checked
+			{@attach ownWords((text) => (own = text))}
 			aria-describedby={describedby}
-			aria-invalid={error ? true : undefined}
+			aria-invalid={problem ? true : undefined}
 		/>
 		<Icon name="done" size={16} />
 	</label>
 	<span class="words">
 		<label for={id}><Text of={label} /></label>
 		{#if hint}<span id="{id}-hint" class="hint"><Text of={hint} /></span>{/if}
-		{#if error}<span id="{id}-error" class="error"><Text of={error} /></span>{/if}
+		{#if problem}<span id="{id}-error" class="error"><Text of={problem} /></span>{/if}
 	</span>
 </div>
 
@@ -174,6 +178,6 @@
 	/* The box above it, and what a form has over both. */
 	.checkbox.upright :global(.mongol) {
 		--leading: 1.5;
-		max-height: calc(var(--room, 100vh) - 6rem);
+		max-height: calc(var(--form-room, var(--room, 100vh)) - 6rem);
 	}
 </style>

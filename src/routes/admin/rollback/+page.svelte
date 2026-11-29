@@ -20,6 +20,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
+	import { reach } from '#lib/ui/reach.ts';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
@@ -127,7 +128,7 @@
 			<Button label={m.admin_rollbackAnother} href={localize('/admin/rollback')} variant="quiet" />
 		</Section>
 	{:else}
-		<form method="GET" action={localize('/admin/rollback')} class="ask">
+		<form method="GET" action={localize('/admin/rollback')} class="ask fields-down" {@attach reach}>
 			<TextField
 				label={m.admin_rollbackWho}
 				hint={m.admin_rollbackWhoHint}
@@ -502,7 +503,6 @@
 	}
 
 	.v .intro,
-	.v .ask,
 	.v .links,
 	.v .list {
 		flex: none;
@@ -510,6 +510,22 @@
 		flex-wrap: nowrap;
 		align-items: flex-start;
 		max-height: var(--room);
+	}
+
+	.v .ask {
+		--form-room: calc(var(--room) / 2);
+		flex: none;
+	}
+
+	.v .ask :global(.mongol) {
+		max-height: var(--form-room);
+	}
+
+	@media (height < 40rem) {
+		.v .ask {
+			--form-room: calc(var(--room) - 2rem);
+			flex-wrap: nowrap;
+		}
 	}
 
 	.v h1 {

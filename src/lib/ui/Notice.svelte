@@ -126,7 +126,7 @@
 	   a percentage has no height to resolve against. */
 	.notice.upright :global(.mongol) {
 		--leading: 1.6;
-		max-height: calc(var(--room, 100vh) - 7rem);
+		max-height: calc(var(--form-room, var(--room, 100vh)) - 7rem);
 	}
 
 	.upright > :global(svg) {

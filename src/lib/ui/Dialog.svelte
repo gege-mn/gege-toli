@@ -142,6 +142,7 @@
 		position: absolute;
 		top: 0.75rem;
 		right: 0.75rem;
+		z-index: 1;
 	}
 
 	h2 {
@@ -266,16 +267,14 @@
 		}
 
 		.upright .frame > :global(.close) {
-			top: auto;
-			right: auto;
-			bottom: 1rem;
-			left: 1rem;
+			top: 0.875rem;
+			right: 0.875rem;
 		}
 
 		.upright footer {
 			flex-direction: row;
 			align-items: flex-end;
-			padding: 0 0 0 3rem;
+			padding: 0;
 		}
 	}
 
