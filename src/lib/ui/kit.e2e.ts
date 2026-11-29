@@ -80,16 +80,26 @@ for (const language of ACROSS) {
 		const measured = () =>
 			byline.evaluate((e) => {
 				const rect = (s: string) => e.querySelector(s)!.getBoundingClientRect();
-				const line = e.getBoundingClientRect();
-				const cut = /calc|inset/.test(getComputedStyle(e).clipPath)
-					? parseFloat(/inset\(.* (-?[\d.]+)px\)/.exec(getComputedStyle(e).clipPath)![1])
-					: 0;
-				return { left: line.left + cut, who: rect('.who'), dot: rect('.dot'), when: rect('.when') };
+				return { who: rect('.who'), dot: rect('.dot'), when: rect('.when') };
 			});
+		// Whether the dot is seen: whether the window looks otherwise without it.
+		const seen = async () => {
+			const shot = () => page.screenshot({ animations: 'disabled', caret: 'hide' });
+			const dot = byline.locator('.dot');
+			const withDot = await shot();
+			await dot.evaluate((e) => (e.style.visibility = 'hidden'));
+			const without = await shot();
+			await dot.evaluate((e) => (e.style.visibility = ''));
+			return !withDot.equals(without);
+		};
+		await byline.scrollIntoViewIfNeeded();
+		await byline.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+
 		const one = await measured();
 		expect(Math.abs(one.who.bottom - one.when.bottom), 'on one line').toBeLessThan(4);
 		expect(one.dot.left).toBeGreaterThanOrEqual(one.who.right - 1);
 		expect(one.dot.right).toBeLessThanOrEqual(one.when.left + 1);
+		expect(await seen(), 'the dot between the two').toBe(true);
 
 		await byline.evaluate((e) => {
 			e.style.width = `${e.querySelector('.who')!.getBoundingClientRect().width + 20}px`;
@@ -99,7 +109,6 @@ for (const language of ACROSS) {
 			two.who.bottom - 1
 		);
 		expect(Math.abs(two.when.left - two.who.left), 'under the name').toBeLessThan(1);
-		// Where the dot's ink is, in the middle of its box but for the padding, is cut off.
-		expect(two.dot.right - 4).toBeLessThanOrEqual(two.left + 1);
+		expect(await seen(), 'the dot at the start of a line').toBe(false);
 	});
 }

@@ -146,7 +146,6 @@
 		content: '·';
 		display: inline-block;
 		width: var(--dot);
-		padding-right: 0.25rem;
 		text-align: center;
 	}
 

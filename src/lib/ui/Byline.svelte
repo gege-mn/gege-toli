@@ -77,8 +77,17 @@
 	.h .dot {
 		display: inline-block;
 		width: var(--dot);
-		padding-right: 0.25rem;
+		font-size: 0;
 		text-align: center;
+	}
+
+	/* Drawn, not set: a letter cut off here would still be one outside its card. */
+	.h .dot::before {
+		content: '';
+		display: inline-block;
+		border: 0.09375rem solid currentColor;
+		border-radius: 50%;
+		vertical-align: 0.25rem;
 	}
 
 	.v {
