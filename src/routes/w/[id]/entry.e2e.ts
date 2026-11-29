@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { inked } from '../../../lib/testing/ink.ts';
 import { settled } from '../../../lib/testing/settle.ts';
 
 // The entry page and its history, measured in all three languages at titem's
@@ -17,6 +18,7 @@ const SIZES = [
 	{ width: 320, height: 568 },
 	{ width: 360, height: 740 },
 	{ width: 390, height: 844 },
+	{ width: 667, height: 375 },
 	{ width: 844, height: 390 },
 	{ width: 1280, height: 800 },
 	{ width: 1440, height: 900 }
@@ -27,8 +29,36 @@ const LANGUAGES = [
 	{ id: 'en', prefix: '/en', vertical: false }
 ] as const;
 // ийм (ruled, misspellings), iimü (rejected), аа (five Cyrillic spellings,
-// a long tail), наймдахь (eleven misspellings).
-const ENTRIES = [3230, 4786, 850, 10583];
+// a long tail), наймдахь (eleven misspellings), наймалзаргана (a long one, rejected).
+// Each with how long its word runs, in em: shaped, not guessed from its letters.
+const ENTRIES = { 3230: 2.13, 4786: 2.13, 850: 1.91, 10583: 4.08, 10630: 5.35 };
+const REJECTED = [4786, 10630];
+
+// How large each window sets a word: this long down its column, or, where its
+// breadth stops it first, in a face this large, and never in one under `least`;
+// all in px. A rejected word and the right one share the room. Measured off the
+// page, so a change that leaves a word more room raises these.
+type Room = { tall: number; face?: number; least?: number };
+const ROOM: Record<'down' | 'across', Record<string, { one: Room; pair: Room }>> = {
+	down: {
+		'320×568': { one: { tall: 164, face: 75 }, pair: { tall: 174, face: 32.5 } },
+		'360×740': { one: { tall: 336, face: 100 }, pair: { tall: 146 } },
+		'390×844': { one: { tall: 440, face: 106 }, pair: { tall: 198, face: 88.8 } },
+		'667×375': { one: { tall: 207 }, pair: { tall: 179 } },
+		'844×390': { one: { tall: 222 }, pair: { tall: 194 } },
+		'1280×800': { one: { tall: 464, face: 192 }, pair: { tall: 464, face: 192 } },
+		'1440×900': { one: { tall: 564, face: 192 }, pair: { tall: 564, face: 192 } }
+	},
+	across: {
+		'320×568': { one: { tall: 146 }, pair: { tall: 100, least: 20 } },
+		'360×740': { one: { tall: 264, face: 110 }, pair: { tall: 272, face: 101.5 } },
+		'390×844': { one: { tall: 352, face: 128 }, pair: { tall: 376, face: 114.6 } },
+		'667×375': { one: { tall: 119 }, pair: { tall: 70, least: 16 } },
+		'844×390': { one: { tall: 134 }, pair: { tall: 134 } },
+		'1280×800': { one: { tall: 340 }, pair: { tall: 288 } },
+		'1440×900': { one: { tall: 440, face: 192 }, pair: { tall: 388, face: 161 } }
+	}
+};
 
 type Box = { what: string; left: number; top: number; right: number; bottom: number };
 
@@ -48,24 +78,18 @@ const show = (b: Box) =>
 
 async function measureEntry(page: Page) {
 	await settled(page);
-	return page.evaluate(() => {
+	const { problems, ink } = await inked(page, {
+		script: '.word:not(.right) .script',
+		right: '.word.right .script',
+		lead: '.lead-on a'
+	});
+	const boxes = await page.evaluate(() => {
 		const box = (what: string, element: Element | null): Box | null => {
 			if (!element) return null;
 			const r = element.getBoundingClientRect();
 			return { what, left: r.left, top: r.top, right: r.right, bottom: r.bottom };
 		};
 		const script = document.querySelector('.word .script .mongol');
-		// A column of script is as wide as its leading, its letters far
-		// narrower: they stand about the spine, which is moved onto the middle
-		// (`--vui-spine`, 0.181em left of the box's middle), and reach under
-		// half an em to either side of it.
-		const ink = (what: string, e: Element | null) => {
-			const b = box(what, e);
-			if (!b || !e) return b;
-			const em = parseFloat(getComputedStyle(e).fontSize);
-			const spine = (b.left + b.right) / 2 - 0.181 * em;
-			return { ...b, left: spine - 0.45 * em, right: spine + 0.45 * em };
-		};
 		const seen = (pattern: RegExp) => {
 			const walker = document.createTreeWalker(
 				document.querySelector('main')!,
@@ -82,7 +106,6 @@ async function measureEntry(page: Page) {
 			}
 			return false;
 		};
-		const rights = [...document.querySelectorAll('.word.right .script')];
 		const words = (e: Element) =>
 			[...e.querySelectorAll('.words')].some((w) => w.checkVisibility());
 		const toolbar = document.querySelector('[role="toolbar"]')!;
@@ -93,15 +116,34 @@ async function measureEntry(page: Page) {
 			wider: document.documentElement.scrollWidth - innerWidth,
 			tray: box('tray', document.querySelector('nav.tray'))!,
 			panel: box('panel', document.querySelector('.panel'))!,
-			script: ink('word', script)!,
 			// A column of script cut by its own box loses the end of the word.
-			clipped: script ? script.scrollHeight - script.clientHeight : 0,
+			clipped: Math.max(
+				...[...document.querySelectorAll('.word .script .mongol')].map(
+					(e) => e.scrollHeight - e.clientHeight
+				)
+			),
 			caption: box('caption', document.querySelector('#headword'))!,
 			tools: box('toolbar', toolbar)!,
 			toolWords: words(toolbar),
 			field: box('search field', document.querySelector('main form[role="search"]')),
 			side: box('trust', document.querySelector('.side')),
 			lead: box('go to the right spelling', document.querySelector('.lead-on a')),
+			// What lies on the way on, at its middle and near its corners.
+			leadUnder: (() => {
+				const a = document.querySelector('.lead-on a');
+				if (!a) return [];
+				const r = a.getBoundingClientRect();
+				const points = [0.1, 0.5, 0.9].flatMap((x) =>
+					[0.1, 0.5, 0.9].map((y) => [r.left + r.width * x, r.top + r.height * y])
+				);
+				return points
+					.map(([x, y]) => document.elementFromPoint(x, y))
+					.filter((e) => !e || !a.contains(e))
+					.map((e) => e?.className || e?.tagName || 'nothing');
+			})(),
+			// The bichig canvas fades at the window's edge where more of it waits.
+			fade: box('fade', document.querySelector('.cue.on')),
+			bar: box('bar', document.querySelector('header')),
 			keys: box('bichig keyboard', document.querySelector('main form[role="search"] .keys')),
 			heading: box('title', document.querySelector('.heading')),
 			title: box(
@@ -137,11 +179,17 @@ async function measureEntry(page: Page) {
 				: null,
 			also: box('other spellings', document.querySelector('.word .also')),
 			tag: box('wrong mark', document.querySelector('.tag.bad')),
-			rights: rights.map((r, i) => ink(`right ${i}`, r.querySelector('.mongol'))!),
 			letters: [...document.querySelectorAll('.letters')].some((e) => e.checkVisibility()),
 			code: seen(/U\+18|MVS|FVS/)
 		};
 	});
+	const named = (what: string, b: (typeof ink)[keyof typeof ink]) => (b ? { what, ...b } : null);
+	return {
+		...boxes,
+		problems,
+		script: named('word', ink.script)!,
+		right: named('right word', ink.right)
+	};
 }
 
 for (const language of LANGUAGES) {
@@ -149,7 +197,7 @@ for (const language of LANGUAGES) {
 		test.describe(`the entry page in ${language.id} at ${size.width}×${size.height}`, () => {
 			test.use({ viewport: size });
 
-			for (const id of ENTRIES) {
+			for (const [id, length] of Object.entries(ENTRIES).map(([id, l]) => [Number(id), l])) {
 				test(`stands ${id}'s word whole on its canvas`, async ({ page }) => {
 					await page.goto(`${language.prefix}/w/${id}`);
 					const m = await measureEntry(page);
@@ -168,11 +216,17 @@ for (const language of LANGUAGES) {
 						expect(meet(m.also, m.tools), `${show(m.also)} over ${show(m.tools)}`).toBe(false);
 						expect(meet(m.also, m.script), `${show(m.also)} over ${show(m.script)}`).toBe(false);
 					}
-					// The word itself big: a figure, not a line of text, its face never
-					// under 1.5rem (its letters' 0.9em at 24px), however long the word.
-					expect(m.script.right - m.script.left, 'the word is a figure').toBeGreaterThanOrEqual(
-						21.5
+					// The word as large as the window lets it be.
+					const room =
+						ROOM[language.vertical ? 'down' : 'across'][`${size.width}×${size.height}`][
+							REJECTED.includes(id) ? 'pair' : 'one'
+						];
+					const face = Math.max(
+						room.least ?? 0,
+						Math.min(room.tall / length, room.face ?? Infinity)
 					);
+					const tall = m.script.bottom - m.script.top;
+					expect(tall, `the word at ${face}px or so`).toBeGreaterThanOrEqual(face * length * 0.98);
 
 					// The word and its toolbar in the first screen, clear of the tool bar.
 					const seen = {
@@ -238,10 +292,10 @@ for (const language of LANGUAGES) {
 					expect(m.letters, 'the letters are folded away').toBe(false);
 					expect(m.code, 'a code point in sight').toBe(false);
 
-					if (id === 4786) {
+					if (REJECTED.includes(id)) {
 						expect(m.tag, 'the wrong mark').not.toBeNull();
-						expect(m.rights.length, 'the right word').toBe(1);
-						const [r] = m.rights;
+						expect(m.right, 'the right word').not.toBeNull();
+						const r = m.right!;
 						expect(inside(r, m.panel), `${show(r)} outside ${show(m.panel)}`).toBe(true);
 						expect(meet(r, m.script), `${show(r)} over ${show(m.script)}`).toBe(false);
 						expect(meet(r, m.tools), `${show(r)} over ${show(m.tools)}`).toBe(false);
@@ -255,21 +309,41 @@ for (const language of LANGUAGES) {
 							Math.abs(r.bottom - r.top - (m.script.bottom - m.script.top)),
 							'the same size'
 						).toBeLessThanOrEqual(Math.max(8, (m.script.bottom - m.script.top) * 0.25));
+						expect(inside(r, seen), `${show(r)} out of the first screen`).toBe(true);
+						expect(meet(r, m.tray), `${show(r)} under the tool bar`).toBe(false);
+						// The toolbar is the right word's: beside it, or under it, or over
+						// the way on; never before the wrong one.
+						expect(
+							m.tools.left >= m.script.right || m.tools.top >= m.script.bottom,
+							`${show(m.tools)} before ${show(m.script)}`
+						).toBe(true);
 						if (size.width >= 1024)
-							expect(m.tools.left, 'the toolbar by the right word').toBeGreaterThan(r.left);
+							expect(m.tools.left, 'the toolbar beside the right word').toBeGreaterThan(r.right);
 						// The way to the right one on the canvas, by the words, over none
 						// of them, and in the first screen.
 						expect(m.lead, 'the way to the right spelling').not.toBeNull();
 						const lead = m.lead!;
 						expect(inside(lead, m.panel), `${show(lead)} outside the canvas`).toBe(true);
 						expect(inside(lead, seen), `${show(lead)} out of the first screen`).toBe(true);
-						for (const b of [m.tray, m.script, r, m.caption, m.tools])
+						expect(m.leadUnder, 'on the way on').toEqual([]);
+						for (const b of [
+							m.tray,
+							m.script,
+							r,
+							m.caption,
+							m.tools,
+							m.bar!,
+							...(m.fade ? [m.fade] : [])
+						])
 							expect(meet(lead, b), `${show(lead)} over ${show(b)}`).toBe(false);
 						expect(
 							Math.max(lead.top - r.bottom, lead.left - r.right),
 							'the way on by the right word'
 						).toBeLessThanOrEqual(144);
 					}
+
+					// No ink of the page cut, off its box or over another's.
+					expect(m.problems).toEqual([]);
 				});
 			}
 

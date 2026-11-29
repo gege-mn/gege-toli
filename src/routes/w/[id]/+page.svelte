@@ -129,6 +129,11 @@
 	// The word is set as large as its column allows. A rejected word and the
 	// right one are set by the longer of the two, so they stand the same size.
 	const fit = fitted(() => (right ? [word.bichig, right.bichig] : [word.bichig]));
+
+	// The longer of the Cyrillic captions under them, in letters.
+	const letters = $derived(
+		Math.max(1, headword.length, right ? right.cyrillic.join(', ').length : 0)
+	);
 </script>
 
 <Seo
@@ -215,7 +220,11 @@
 	</li>
 {/snippet}
 
-<div class={['entry', vertical ? 'v' : 'h', word.status]} style:--length={fit.length}>
+<div
+	class={['entry', vertical ? 'v' : 'h', word.status]}
+	style:--length={fit.length}
+	style:--letters={letters}
+>
 	<!-- The next word one keystroke away, as titem's name page has it. On the
 	     page of one word the word is the heading; these words are only what
 	     the field is for. -->
@@ -581,6 +590,12 @@
 		display: contents;
 	}
 
+	/* Over the empty edge of the word's wide line, which would take their touch. */
+	.act > * {
+		position: relative;
+		z-index: 1;
+	}
+
 	.lead-on {
 		display: flex;
 		flex: none;
@@ -902,7 +917,7 @@
 	   of the canvas and the toolbar beside the right one, all of it above the
 	   tool bar. */
 	.h .panel.pair {
-		--room: clamp(6rem, 100dvh - var(--bar) - var(--tray) - 24rem, 34rem);
+		--room: clamp(6rem, 100dvh - var(--bar) - var(--tray) - 22.75rem, 34rem);
 		--across: calc((var(--wide) - 14rem) / 2);
 	}
 
@@ -946,6 +961,12 @@
 
 	.h .cyrillic {
 		font-size: clamp(1.75rem, 3vw, 2.5rem);
+	}
+
+	/* Two long captions leave the toolbar its room beside them. */
+	.h .pair .cyrillic {
+		--col: calc((var(--wide) - 2 * 6.25rem - 8rem) / 2);
+		font-size: clamp(0.875rem, min(calc(var(--col) / (0.6 * var(--letters))), 3vw), 2.5rem);
 	}
 
 	.h .side {
@@ -1054,8 +1075,8 @@
 		}
 
 		.h .panel {
-			--room: clamp(7rem, 100dvh - var(--bar) - var(--tray) - 21rem, 22rem);
-			--max: 7.5rem;
+			--room: clamp(9.125rem, 100dvh - var(--bar) - var(--tray) - 21rem, 22rem);
+			--max: 8rem;
 			padding: 0.75rem 1rem 1rem;
 		}
 
@@ -1066,8 +1087,10 @@
 		/* The toolbar beside the way to the right word, so that the pair has
 		   the canvas's whole width. */
 		.h .panel.pair {
-			--room: clamp(4.5rem, 100dvh - var(--bar) - var(--tray) - 23.5rem, 22rem);
-			--across: calc((var(--wide) - 4rem) * 0.55);
+			--room: clamp(5.75rem, 100dvh - var(--bar) - var(--tray) - 20.5rem, 26rem);
+			--across: calc((var(--wide) - 4rem) * 0.7);
+			/* A face's line reaches past its ink, and would widen the page. */
+			overflow-x: clip;
 			--max: 9rem;
 			--min: 1.25rem;
 			--toolbar: row;
@@ -1102,8 +1125,21 @@
 			display: none;
 		}
 
+		.h .pair .panel-head {
+			display: none;
+		}
+
+		.h .pair .script {
+			--leading: 1.15;
+		}
+
+		.h .pair .roman {
+			font-size: 0.875rem;
+		}
+
 		.h .pair .cyrillic {
-			font-size: 1.5rem;
+			--col: calc((var(--wide) - 3rem) / 2);
+			font-size: clamp(0.875rem, calc(var(--col) / (0.56 * var(--letters))), 1.5rem);
 		}
 
 		.h .word {
@@ -1142,6 +1178,7 @@
 			display: grid;
 			grid-template-columns: minmax(12rem, 16rem) minmax(0, 1fr);
 			align-items: start;
+			margin-top: -0.75rem;
 		}
 
 		.h .ask {
@@ -1161,11 +1198,19 @@
 		}
 
 		.h .panel {
-			--room: max(4rem, 100dvh - var(--bar) - var(--tray) - 9rem);
+			position: relative;
+			--room: max(4rem, 100dvh - var(--bar) - var(--tray) - 6.75rem);
 			--min: 1rem;
-			--max: 6rem;
+			--max: 8rem;
 			gap: 0.5rem;
 			padding: 0.625rem 1rem 0.75rem;
+		}
+
+		/* In the canvas's corner, the word's height its own. */
+		.h .panel-head {
+			position: absolute;
+			top: 0.625rem;
+			left: 1rem;
 		}
 
 		.h .objects {
@@ -1175,8 +1220,8 @@
 		/* The pair's way on and its toolbar beside it, where the window has no
 		   height for them under it. */
 		.h .panel.pair {
-			--room: max(4rem, 100dvh - var(--bar) - var(--tray) - 9.5rem);
-			--across: calc((100vw - 2 * var(--space) - 16rem - 1.25rem - 2rem - 17rem) / 2);
+			--room: max(4rem, 100dvh - var(--bar) - var(--tray) - 6.75rem);
+			--across: calc((100vw - 2 * var(--space) - 16rem - 1.25rem - 2rem - 17.5rem) / 2);
 			--toolbar: row;
 		}
 
@@ -1189,7 +1234,7 @@
 			grid-template-columns: auto auto auto auto;
 			grid-template-rows: auto;
 			justify-content: center;
-			gap: 1rem;
+			gap: 0.75rem;
 			min-height: 0;
 		}
 
@@ -1210,13 +1255,64 @@
 			gap: 0.375rem 0.75rem;
 		}
 
+		/* The tag beside its word, not over it. */
+		.h .pair .word {
+			grid-template-areas: 'tag script .' 'caption caption caption';
+			grid-template-columns: 1.75rem auto 1.75rem;
+			column-gap: 0;
+		}
+
+		.h .script {
+			--leading: 1.2;
+		}
+
+		.h .lead-on :global(.go) {
+			padding-inline: 0.75rem;
+			font-size: 0.9375rem;
+		}
+
+		.h .lead-on :global(.go svg) {
+			display: none;
+		}
+
 		.h .cyrillic {
 			font-size: 1.375rem;
+		}
+
+		.h .pair .cyrillic {
+			--col: 7.5rem;
+			font-size: clamp(0.875rem, calc(var(--col) / (0.56 * var(--letters))), 1.375rem);
 		}
 
 		.h .roman,
 		.h .also {
 			font-size: 0.875rem;
+		}
+	}
+
+	/* A narrower one: the words over the pair's way on and its toolbar. */
+	@media (height < 34rem) and (40rem <= width < 48rem) {
+		.h {
+			grid-template-columns: 13rem minmax(0, 1fr);
+		}
+
+		.h .stage {
+			--wide: calc(100vw - 2 * var(--space) - 13rem - 1.25rem - 2rem);
+		}
+
+		.h .panel.pair {
+			--room: max(4.375rem, 100dvh - var(--bar) - var(--tray) - 11rem);
+			--across: calc((var(--wide) - 7rem) / 2);
+		}
+
+		.h .pair .objects {
+			grid-template-areas: 'wrong towards right' 'act act act';
+			grid-template-columns: auto auto auto;
+			gap: 0.5rem 1rem;
+		}
+
+		.h .act {
+			flex-direction: row;
 		}
 	}
 
@@ -1588,7 +1684,7 @@
 		.v .panel {
 			grid-column: 1 / span 2;
 			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--head) - 8.25rem);
-			--across: calc(var(--window) - 2rem - 7.75rem);
+			--across: calc(var(--window) - 2rem - 6.25rem);
 			gap: 0.875rem;
 			min-width: var(--window);
 			padding: 1rem 0.875rem;
@@ -1599,9 +1695,9 @@
 		   toolbar and the way to the right one in a column beside them. */
 		.v .panel.pair {
 			--room: calc(
-				(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--head) - 1rem - 2rem - 12rem) / 2
+				(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--head) - 1rem - 2rem - 8rem) / 2
 			);
-			--across: calc(var(--window) - 2rem - 6.5rem);
+			--across: calc(var(--window) - 2rem - 8rem);
 			--min: 1.125rem;
 		}
 
@@ -1642,7 +1738,7 @@
 		}
 
 		.v .cyrillic {
-			font-size: 1.375rem;
+			font-size: clamp(0.875rem, calc(var(--across) / (0.56 * var(--letters))), 1.375rem);
 		}
 
 		.v .panel-head {
@@ -1673,12 +1769,20 @@
 	   the toolbar under them and the way to the right one beside. */
 	@media (width < 40rem) and (34rem <= height < 44rem) {
 		.v .panel.pair {
-			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--head) - 1rem - 8rem);
-			--across: calc(var(--window) / 2 - 3.75rem);
+			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--head) - 1rem - 6.5rem);
+			--across: calc(var(--window) / 2 - 4rem);
 			--toolbar: row;
+			/* The way on clear of the fade at the window's edge. */
+			padding-inline: 0.5rem 1rem;
+		}
+
+		.v .towards :global(svg) {
+			width: 16px;
+			height: 16px;
 		}
 
 		.v .pair .objects {
+			gap: 0.25rem;
 			grid-template-areas: 'wrong towards right lead' 'tools tools tools lead';
 			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
 		}
@@ -1691,31 +1795,67 @@
 		.v .pair .lead-on {
 			align-self: center;
 		}
+	}
 
-		.v .pair .cyrillic {
+	/* The word's Cyrillic lies beside it, not under it, where the column is
+	   short or two words stand side by side on a phone. */
+	@media (height < 34rem) {
+		.v .word {
+			grid-template-areas: 'tag . tools also' 'script caption tools also';
+			grid-template-columns: auto auto auto auto;
+			grid-template-rows: auto 1fr;
+		}
+
+		.v .cyrillic {
+			max-height: var(--room);
 			font-size: 1rem;
+			writing-mode: vertical-lr;
+			white-space: nowrap;
 		}
 	}
 
-	/* A phone on its side, as titem's: the heading, the field at the top of
-	   its own column, then the canvas the window's height, the word in what
-	   the tool bar leaves in sight. */
+	@media (height < 34rem), (width < 40rem) {
+		.v .pair .word {
+			grid-template-areas: 'tag . also' 'script caption also';
+			grid-template-columns: auto auto auto;
+			grid-template-rows: auto 1fr;
+			column-gap: 0.125rem;
+		}
+
+		.v .pair .script :global(.mongol) {
+			--leading: 1.15;
+		}
+
+		.v .pair .lead-on :global(.go) {
+			padding-block: 0.75rem;
+			font-size: 1rem;
+		}
+
+		.v .pair .cyrillic {
+			max-height: var(--room);
+			font-size: min(1rem, calc(var(--room) / (0.56 * var(--letters))));
+			writing-mode: vertical-lr;
+			white-space: nowrap;
+		}
+	}
+
+	/* A phone on its side: the heading, then the field over the canvas, the
+	   word as tall as the rest of the column. */
 	@media (height < 34rem) {
-		.v :global(.field) {
-			grid-row: 1 / -1;
-			align-self: start;
+		.v {
+			row-gap: 0.75rem;
 		}
 
 		.v .panel {
-			grid-row: 1 / -1;
-			grid-column: 3;
-			--room: calc(100dvh - var(--bar) - var(--tray) - 6.5rem);
+			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 5.75rem);
+			--across: 12rem;
 			--min: 1rem;
-			min-width: 0;
+			padding: 0.875rem 1rem;
 		}
 
 		.v .objects {
-			align-self: flex-start;
+			align-self: stretch;
+			align-items: center;
 		}
 
 		.v .facts dd,
@@ -1726,10 +1866,9 @@
 
 		/* The pair and the way on in the first screen. */
 		.v .panel.pair {
-			--room: calc(100dvh - var(--bar) - var(--tray) - 9rem);
-			--across: 5.5rem;
+			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 7.5rem);
+			--across: calc((100vw - var(--rail) - 20rem) / 2);
 			--min: 0.875rem;
-			padding: 1rem;
 		}
 
 		.v .pair .panel-head {
