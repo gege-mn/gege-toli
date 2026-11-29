@@ -323,6 +323,20 @@
 		justify-content: flex-start;
 	}
 
+	/* A phone on its side: who and when beside what happened, not under it. */
+	@media (height < 34rem) {
+		:global(.event.v) .head {
+			display: grid;
+			grid-template-rows: auto minmax(0, 1fr);
+			grid-auto-flow: column;
+		}
+
+		:global(.event.v) .meta {
+			grid-row: 1 / -1;
+			align-items: flex-start;
+		}
+	}
+
 	:global(.event.v) :global(.mongol) {
 		--leading: 1.45;
 		max-height: 100%;

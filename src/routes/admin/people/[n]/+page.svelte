@@ -656,6 +656,13 @@
 		align-items: flex-start;
 	}
 
+	@media (height < 34rem) {
+		.v .links {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+	}
+
 	.v .actions {
 		gap: 0.5rem;
 	}

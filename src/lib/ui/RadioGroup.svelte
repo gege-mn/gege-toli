@@ -166,8 +166,9 @@
 		font-size: 0.9375rem;
 	}
 
-	.upright :global(.mongol) {
+	/* Under its circle and inside its card. */
+	.choices.upright .choice :global(.mongol) {
 		--leading: 1.5;
-		max-height: 100%;
+		max-height: calc(var(--room, 100vh) - 5.5rem);
 	}
 </style>

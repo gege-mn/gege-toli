@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { settled } from '../../../lib/testing/settle.ts';
 
 // The entry page and its history, measured in all three languages at titem's
 // sizes: the search field above the canvas; the word in bichig the figure on
@@ -6,11 +7,15 @@ import { expect, test, type Page } from '@playwright/test';
 // it and its narrow toolbar beside it, none over another; at desktop width
 // the trust and misspellings beside the canvas; the misspelling cards hold
 // their words; the letter-by-letter detail stays folded; a rejected word
-// stands beside the right one, the toolbar by the right one; the byline's
-// name and date stand apart; the history's events stand clear of each other.
+// stands beside the right one, as large, and the way to it directly by them,
+// in the first screen; the field keeps its bichig keyboard and the page's
+// title is whole; the byline's name and date stand apart; the history's events
+// stand clear of each other and its misspellings are told apart.
 // The shell's own checks are in `shell.e2e.ts`.
 
 const SIZES = [
+	{ width: 320, height: 568 },
+	{ width: 360, height: 740 },
 	{ width: 390, height: 844 },
 	{ width: 844, height: 390 },
 	{ width: 1280, height: 800 },
@@ -41,13 +46,8 @@ const inside = (a: Box, b: Box) =>
 const show = (b: Box) =>
 	`${b.what} [${[b.left, b.top, b.right, b.bottom].map(Math.round).join(', ')}]`;
 
-async function settle(page: Page) {
-	await page.evaluate(() => document.fonts.ready);
-	await page.waitForTimeout(200);
-}
-
 async function measureEntry(page: Page) {
-	await settle(page);
+	await settled(page);
 	return page.evaluate(() => {
 		const box = (what: string, element: Element | null): Box | null => {
 			if (!element) return null;
@@ -102,6 +102,16 @@ async function measureEntry(page: Page) {
 			field: box('search field', document.querySelector('main form[role="search"]')),
 			side: box('trust', document.querySelector('.side')),
 			lead: box('go to the right spelling', document.querySelector('.lead-on a')),
+			keys: box('bichig keyboard', document.querySelector('main form[role="search"] .keys')),
+			heading: box('title', document.querySelector('.heading')),
+			title: box(
+				'title’s words',
+				document.querySelector('.heading .mongol') ?? document.querySelector('.heading')
+			),
+			titleCut: (() => {
+				const e = document.querySelector('.heading .mongol');
+				return e ? e.scrollHeight - e.clientHeight : 0;
+			})(),
 			// Where the glyph's column and the caption have their middles.
 			middles: spine
 				? {
@@ -165,8 +175,6 @@ for (const language of LANGUAGES) {
 					);
 
 					// The word and its toolbar in the first screen, clear of the tool bar.
-					// Under 34rem the bichig canvas scrolls down too, and what is lower
-					// is reached by scrolling.
 					const seen = {
 						what: 'window',
 						left: 0,
@@ -174,13 +182,21 @@ for (const language of LANGUAGES) {
 						right: m.window.width,
 						bottom: m.window.height
 					};
-					const roomy = !language.vertical || size.height >= 544;
-					if (roomy) {
-						for (const b of [m.script, m.tools]) {
-							expect(inside(b, seen), `${show(b)} out of the first screen`).toBe(true);
-							expect(meet(b, m.tray), `${show(b)} under the tool bar`).toBe(false);
-						}
+					for (const b of [m.script, m.tools]) {
+						expect(inside(b, seen), `${show(b)} out of the first screen`).toBe(true);
+						expect(meet(b, m.tray), `${show(b)} under the tool bar`).toBe(false);
 					}
+
+					// The page's title whole, none of it under the canvas.
+					expect(m.titleCut, 'the title is cut short').toBeLessThanOrEqual(SLACK);
+					expect(meet(m.title!, m.panel), `${show(m.title!)} over ${show(m.panel)}`).toBe(false);
+
+					// The bichig keyboard in the field, whole, at every width.
+					expect(m.keys, 'the bichig keyboard').not.toBeNull();
+					expect(m.keys!.right - m.keys!.left, 'the keyboard’s width').toBeGreaterThanOrEqual(24);
+					expect(inside(m.keys!, m.field!), `${show(m.keys!)} outside ${show(m.field!)}`).toBe(
+						true
+					);
 
 					// The field for the next word above the canvas, in the first screen.
 					expect(m.field, 'the search field').not.toBeNull();
@@ -230,8 +246,7 @@ for (const language of LANGUAGES) {
 						expect(meet(r, m.script), `${show(r)} over ${show(m.script)}`).toBe(false);
 						expect(meet(r, m.tools), `${show(r)} over ${show(m.tools)}`).toBe(false);
 						// The wrong and the right side by side (on a bichig phone, the
-						// wrong one over the right one), the same size, the toolbar
-						// beside the right one.
+						// wrong one over the right one), the same size.
 						expect(
 							r.left > m.script.right || r.top > m.script.bottom,
 							'the right word after the wrong one'
@@ -240,18 +255,29 @@ for (const language of LANGUAGES) {
 							Math.abs(r.bottom - r.top - (m.script.bottom - m.script.top)),
 							'the same size'
 						).toBeLessThanOrEqual(Math.max(8, (m.script.bottom - m.script.top) * 0.25));
-						expect(m.tools.left, 'the toolbar by the right word').toBeGreaterThan(r.left);
+						if (size.width >= 1024)
+							expect(m.tools.left, 'the toolbar by the right word').toBeGreaterThan(r.left);
+						// The way to the right one on the canvas, by the words, over none
+						// of them, and in the first screen.
 						expect(m.lead, 'the way to the right spelling').not.toBeNull();
-						expect(inside(m.lead!, m.panel), `${show(m.lead!)} outside the canvas`).toBe(true);
+						const lead = m.lead!;
+						expect(inside(lead, m.panel), `${show(lead)} outside the canvas`).toBe(true);
+						expect(inside(lead, seen), `${show(lead)} out of the first screen`).toBe(true);
+						for (const b of [m.tray, m.script, r, m.caption, m.tools])
+							expect(meet(lead, b), `${show(lead)} over ${show(b)}`).toBe(false);
+						expect(
+							Math.max(lead.top - r.bottom, lead.left - r.right),
+							'the way on by the right word'
+						).toBeLessThanOrEqual(144);
 					}
 				});
 			}
 
 			test('opens the letters on request, in plain words, inside the page', async ({ page }) => {
 				await page.goto(`${language.prefix}/w/46526`);
-				await settle(page);
+				await settled(page);
 				await page.locator('details.more summary').first().click();
-				await settle(page);
+				await settled(page);
 				const open = await page.evaluate(() => {
 					const letters = document.querySelector('.letters')!;
 					const r = letters.getBoundingClientRect();
@@ -273,7 +299,7 @@ for (const language of LANGUAGES) {
 
 			test('stands its events apart, each with its dot', async ({ page }) => {
 				await page.goto(`${language.prefix}/w/3230/history`);
-				await settle(page);
+				await settled(page);
 				const m = await page.evaluate(() => {
 					const box = (what: string, e: Element) => {
 						const r = e.getBoundingClientRect();
@@ -286,12 +312,23 @@ for (const language of LANGUAGES) {
 							body: box(`event ${i}`, e.querySelector('.body')!),
 							all: box(`event ${i}`, e)
 						})),
+						wrongs: [...document.querySelectorAll('.wrongs .card')].map((e, i) => ({
+							card: box(`misspelling ${i}`, e),
+							roman: box(`romanization ${i}`, e.querySelector('.latin')!),
+							marked: !!e.querySelector('.differs') && !!e.querySelector('.latin mark, .latin .gap')
+						})),
 						hash: /\b[0-9a-f]{12,}\b/.test(document.querySelector('main')!.innerText)
 					};
 				});
 				expect(m.wider, 'the page is no wider than the window').toBeLessThanOrEqual(SLACK);
 				expect(m.events.length).toBeGreaterThan(0);
 				expect(m.hash, 'a hash in sight').toBe(false);
+				// Each misspelling with its romanization, where it is wrong marked in both.
+				expect(m.wrongs.length, 'misspellings').toBeGreaterThan(0);
+				for (const w of m.wrongs) {
+					expect(inside(w.roman, w.card), `${show(w.roman)} outside ${show(w.card)}`).toBe(true);
+					expect(w.marked, 'what is wrong is marked').toBe(true);
+				}
 				for (const [i, e] of m.events.entries()) {
 					expect(meet(e.node, e.body), `${show(e.node)} over ${show(e.body)}`).toBe(false);
 					for (const other of m.events.slice(i + 1))

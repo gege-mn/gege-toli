@@ -417,13 +417,6 @@
 		min-height: 0;
 	}
 
-	/* A short window lets the page run down to 26rem and scroll (the shell). */
-	@media (height < 34rem) {
-		.v .body {
-			--room: calc(26rem - var(--above));
-		}
-	}
-
 	.v .found,
 	.v .none {
 		display: flex;
@@ -434,10 +427,14 @@
 	}
 
 	.v .count :global(.mongol),
-	.v .none :global(.mongol),
 	.v :global(.list .head .mongol) {
 		--leading: 1.4;
 		max-height: var(--room);
+	}
+
+	.v .none :global(.mongol) {
+		--leading: 1.4;
+		max-height: calc(var(--room) - 0.75rem);
 	}
 
 	/* What was asked lies in its own column, as data does; how many beside it. */
@@ -476,5 +473,28 @@
 
 	.v :global(.tries) {
 		flex: none;
+	}
+
+	/* A phone on its side: what to try beside how to search, not under it, and
+	   what no results say beside the field. */
+	@media (height < 34rem) {
+		.v .field {
+			flex-flow: row wrap;
+			align-content: flex-start;
+		}
+
+		.v .prompt :global(.mongol) {
+			max-height: calc(var(--room) - 5rem);
+		}
+
+		.v .field :global(.examples) {
+			flex: 1;
+			min-width: 0;
+		}
+
+		.v .main:has(.none) {
+			--above: 0rem;
+			flex-direction: row;
+		}
 	}
 </style>

@@ -273,4 +273,11 @@
 		color: var(--color-acc);
 		font-size: 1.25rem;
 	}
+
+	@media (height < 34rem) {
+		.v .who {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+	}
 </style>

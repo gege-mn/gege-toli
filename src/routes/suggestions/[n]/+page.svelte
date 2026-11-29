@@ -911,6 +911,6 @@
 
 	.v .panel {
 		height: 100%;
-		max-height: 100%;
+		max-height: var(--room);
 	}
 </style>

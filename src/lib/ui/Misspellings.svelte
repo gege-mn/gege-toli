@@ -11,7 +11,7 @@
 	import { differs, widen, type Parts } from './differ.ts';
 	import Icon from './Icon.svelte';
 	import { scriptHtml } from './html.ts';
-	import { estimateLength } from './length.ts';
+	import { letterLength } from './length.ts';
 	import { spoken } from './words.ts';
 
 	type Spelling = { bichig: string; roman: string };
@@ -28,6 +28,9 @@
 	const vertical = isVertical();
 	const JOIN = '&#x200D;';
 	const drawn = (text: string) => scriptHtml(text.replaceAll('-', '᠆'));
+
+	/** About how long a letter of romanization is in a card, in rem. */
+	const LATIN = 0.5;
 
 	// The cut part keeps its joins where it is shaped apart from the rest (a
 	// joiner on each side of the cut), so the word looks as it does whole.
@@ -49,14 +52,26 @@
 	const cards = $derived(
 		wrong.map((w) => ({
 			...w,
-			length: estimateLength(w.bichig),
+			length: letterLength(w.bichig),
 			script: marked(widen(differs(w.bichig, right.bichig))),
 			latin: differs(w.roman, right.roman)
 		}))
 	);
+	// Across, as wide as the longest romanization, so that none is broken mid-word.
+	const wide = $derived(Math.max(...cards.map((c) => c.roman.length)) * LATIN + 1.5);
+	// How tall the tallest card stands in columns, in rem, its words at their largest.
+	const tall = $derived(
+		Math.max(...cards.map((c) => Math.max(c.length * 1.625, c.roman.length * LATIN))) + 2.75
+	);
 </script>
 
-<ul class={['cards', vertical ? 'v' : 'h']} aria-labelledby={labelledby}>
+<ul
+	class={['cards', vertical ? 'v' : 'h']}
+	aria-labelledby={labelledby}
+	style:--tall="{tall}rem"
+	style:--wide="{wide}rem"
+	style:--count={cards.length}
+>
 	{#each cards as card (card.bichig)}
 		<li class="card" style:--length={card.length}>
 			<span class="mark" aria-hidden="true"><Icon name="close" size={12} /></span>
@@ -146,7 +161,7 @@
 	/* ---------- across ---------- */
 
 	.h {
-		grid-template-columns: repeat(auto-fill, minmax(5.75rem, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, max(5.75rem, var(--wide))), 1fr));
 	}
 
 	.h .card {
@@ -164,12 +179,20 @@
 
 	/* ---------- in columns ---------- */
 
-	/* The cards run left to right; in each, the mark on top, the word and its
-	   romanization side by side, the card no taller than the room. */
+	/* The cards stand one under another as far as the column goes, then in the
+	   next, left to right; in each, the mark on top, the word and its
+	   romanization side by side, the card no taller than the room. A grid, since
+	   a wrapping column of flex items does not widen to the columns it makes. */
 	.v {
-		display: flex;
-		align-items: flex-start;
-		max-height: 100%;
+		--height: min(
+			var(--cards-room, var(--room)),
+			calc(var(--count) * (var(--tall) + 0.5rem) - 0.5rem)
+		);
+		grid-template-rows: repeat(auto-fill, min(var(--height), var(--tall)));
+		grid-auto-columns: max-content;
+		grid-auto-flow: column;
+		align-content: start;
+		height: var(--height);
 	}
 
 	.v .card {
@@ -184,7 +207,7 @@
 	}
 
 	.v .spelling {
-		font-size: clamp(1rem, calc((var(--room) - 7rem) / var(--length)), 1.625rem);
+		font-size: clamp(1rem, calc((var(--height) - 3rem) / var(--length)), 1.625rem);
 	}
 
 	.v .latin {

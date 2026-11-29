@@ -302,7 +302,9 @@
 		color: var(--color-ink);
 	}
 
-	/* A window too short to stand a page in: let it scroll down as well.
+	/* A window too short to stand a page in: every page fits its height, its
+	   columns wrapping earlier, and only what can give up no more height (a
+	   phone's keyboard open over a field) lets the canvas scroll down as well.
 	   `canvas.ts` reads this, and gives the wheel back while it applies. */
 	@media (height < 34rem) {
 		.canvas {
@@ -310,9 +312,12 @@
 			touch-action: auto;
 		}
 
-		main,
 		.end {
-			min-height: 26rem;
+			white-space: normal;
+		}
+
+		.end :global(.mongol) {
+			max-height: var(--room);
 		}
 
 		/* The tool bar stands in the rail under the mark, in the name's place. */

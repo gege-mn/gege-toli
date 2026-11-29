@@ -255,6 +255,13 @@
 		flex-direction: column;
 	}
 
+	@media (height < 34rem) {
+		.v .picks,
+		.v .buttons {
+			flex-flow: row nowrap;
+		}
+	}
+
 	.v :global(.part) {
 		height: 100%;
 	}
