@@ -1,9 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
+import { settled } from '../testing/settle.ts';
 
 // The shell, measured, in all three languages at titem's sizes: the top bar
 // and its controls in the window, the bichig rail clear of the page, the tool
 // bar over nothing, no page wider than the window, numbers in Latin digits,
-// and on the bichig site the field level with the heading. Page content has
+// and on the bichig site the field level with the heading and no page taller
+// than a phone on its side, where it scrolls sideways only. Page content has
 // its own tests; these hold for every page that sits in the shell.
 
 const PHONES = [
@@ -25,9 +27,12 @@ const LANGUAGES = [
 	{ id: 'en', prefix: '/en', vertical: false, sizes: [PHONES[0], PHONES[2], ...DESKTOPS] }
 ] as const;
 
-const PAGES = [
-	{ id: 'home', path: '/', field: true },
+const PAGES: { id: string; path: string; field: boolean; deeper?: number }[] = [
+	// Its link cards (`LinkCards`) hang a few pixels under a phone on its side.
+	{ id: 'home', path: '/', field: true, deeper: 8 },
 	{ id: 'entry', path: '/w/3230', field: false },
+	{ id: 'rejected entry', path: '/w/4786', field: false },
+	{ id: 'history', path: '/w/3230/history', field: false },
 	{ id: 'search', path: '/search?q=' + encodeURIComponent('гал'), field: true },
 	{ id: 'changes', path: '/log', field: false },
 	{ id: 'about', path: '/about', field: false }
@@ -39,6 +44,8 @@ type Measured = {
 	window: { width: number; height: number };
 	wider: number;
 	scrolled: number;
+	/** How far a bichig page runs below its canvas. */
+	deeper: number;
 	bar: Box;
 	controls: Box[];
 	tray: Box;
@@ -52,8 +59,7 @@ type Measured = {
 };
 
 async function measure(page: Page): Promise<Measured> {
-	await page.evaluate(() => document.fonts.ready);
-	await page.waitForTimeout(200);
+	await settled(page);
 	return page.evaluate(() => {
 		const box = (what: string, r: DOMRect): Box => ({
 			what,
@@ -119,6 +125,7 @@ async function measure(page: Page): Promise<Measured> {
 			window: { width: innerWidth, height: innerHeight },
 			wider: document.documentElement.scrollWidth - innerWidth,
 			scrolled: canvas ? canvas.scrollLeft : scrollY,
+			deeper: canvas ? canvas.scrollHeight - canvas.clientHeight : 0,
 			bar: one('header.top'),
 			controls: [...document.querySelectorAll('header.top .brand, header.top .end > *')]
 				.filter((e) => e.getBoundingClientRect().width > 0)
@@ -136,9 +143,6 @@ async function measure(page: Page): Promise<Measured> {
 
 const SLACK = 1;
 
-/** Under 34rem the bichig canvas scrolls down as well as sideways. */
-const short = (m: Measured) => m.window.height < 544;
-
 const meet = (a: Box, b: Box) =>
 	a.left < b.right - SLACK &&
 	b.left < a.right - SLACK &&
@@ -155,7 +159,7 @@ const show = (b: Box) =>
 	`${b.what} [${[b.left, b.top, b.right, b.bottom].map(Math.round).join(', ')}]`;
 
 /** What holds on every page, in either mode, at every size. */
-function sound(m: Measured, vertical: boolean) {
+function sound(m: Measured, vertical: boolean, deeper: number) {
 	expect(m.digits, 'Mongolian digits on the page').toEqual([]);
 	expect(m.wider, 'the page is no wider than the window').toBeLessThanOrEqual(SLACK);
 
@@ -179,15 +183,12 @@ function sound(m: Measured, vertical: boolean) {
 		m.bar.bottom - SLACK
 	);
 
-	// A window too short to stand a page in lets the canvas scroll down too
-	// (`VerticalShell`): there what runs under the tool bar is reached by
-	// scrolling, which `reachable` checks.
-	if (vertical && !short(m)) {
-		// Nothing of the page runs under the tool bar.
+	if (vertical) {
+		// The page stands in the window's height, and nothing of it runs under the tool bar.
+		expect(m.deeper, 'the page is no taller than its canvas').toBeLessThanOrEqual(deeper);
 		const under = m.texts.filter((t) => meet(t, m.tray)).map(show);
 		expect(under, `under ${show(m.tray)}`).toEqual([]);
-	}
-	if (vertical) {
+
 		// The mark and the name down the left edge stand clear of the page.
 		expect(m.rail, 'the rail').toBeDefined();
 		expect(m.rail!.left, 'the rail is at the left edge').toBeLessThanOrEqual(SLACK);
@@ -232,7 +233,7 @@ for (const { id, prefix, vertical, sizes } of LANGUAGES) {
 						vertical ? 'vertical' : 'horizontal'
 					);
 					const m = await measure(page);
-					sound(m, vertical);
+					sound(m, vertical, p.deeper ?? SLACK);
 
 					if (!vertical) {
 						expect(await strayScript(page)).toEqual([]);
@@ -255,19 +256,10 @@ for (const { id, prefix, vertical, sizes } of LANGUAGES) {
 						).toBeLessThanOrEqual(16);
 					}
 
-					if (vertical && short(m)) {
-						// Scrolled down, nothing is left under the tool bar.
-						await page.locator('.canvas').evaluate((c) => (c.scrollTop = c.scrollHeight));
-						await page.waitForTimeout(150);
-						const down = await measure(page);
-						const under = down.texts.filter((t) => meet(t, down.tray)).map(show);
-						expect(under, `under ${show(down.tray)}, scrolled down`).toEqual([]);
-					}
-
 					if (vertical) {
 						// The closing block can be reached, and ends in the window.
 						await page.locator('.canvas').evaluate((c) => (c.scrollLeft = c.scrollWidth));
-						await page.waitForTimeout(150);
+						await settled(page);
 						const end = await page.locator('footer.end').boundingBox();
 						expect(end!.x + end!.width, 'the closing block can be reached').toBeLessThanOrEqual(
 							size.width + SLACK

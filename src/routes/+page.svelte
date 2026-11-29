@@ -458,7 +458,7 @@
 	.v .lead :global(.mongol),
 	.v .ask :global(.mongol) {
 		--leading: 1.5;
-		max-height: var(--room);
+		max-height: calc(var(--room) - 0.25rem);
 	}
 
 	.v .main {
@@ -487,9 +487,21 @@
 		min-height: 0;
 	}
 
+	/* A phone on its side: the rest beside the field, not under it, so that
+	   its columns have the window's height. */
 	@media (height < 34rem) {
-		.v .body {
-			--room: calc(26rem - var(--above));
+		.v {
+			--field: 20rem;
+			--above: 0rem;
+		}
+
+		.v .main {
+			flex-direction: row;
+			gap: clamp(1.25rem, 3vw, 2rem);
+		}
+
+		.v .find :global(.examples) {
+			flex-wrap: wrap;
 		}
 
 		.v .stage {
@@ -578,7 +590,7 @@
 	   how to search goes, as the field's own hint shows the three scripts. */
 	@media (width < 40rem) {
 		.v {
-			--field: calc(100vw - var(--rail) - 2 * var(--space) - 6rem);
+			--field: calc(100vw - var(--rail) - 2 * var(--space) - 6.25rem);
 			--above: 4.75rem;
 		}
 

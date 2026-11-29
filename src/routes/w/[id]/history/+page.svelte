@@ -17,6 +17,7 @@
 	import Figure from '#lib/ui/Figure.svelte';
 	import { sayNumbered, termLabel } from '#lib/ui/format.ts';
 	import Icon from '#lib/ui/Icon.svelte';
+	import Misspellings from '#lib/ui/Misspellings.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -70,19 +71,12 @@
 			{/if}
 		</span>
 		{#if (wrong && wrong.added.length > 0) || review?.to}
-			<span class="second">
+			<div class="second">
 				{#if wrong && wrong.added.length > 0}
-					<span class="wrongs">
+					<div class="wrongs">
 						<span class="label"><Text of={m.history_fieldMisspellings} /></span>
-						{#each wrong.added as w (w.bichig)}
-							<span class="wrong">
-								<span class="mark" aria-hidden="true"><Icon name="close" size={12} /></span>
-								<span class="spelling small">
-									<Bichig text={w.bichig} twin={w.roman} twinLang="mn-Latn" size="1em" />
-								</span>
-							</span>
-						{/each}
-					</span>
+						<Misspellings wrong={wrong.added} right={bichig?.to ?? word} />
+					</div>
 				{/if}
 				{#if review?.to}
 					<!-- Checked by the one who brought it in: their name is said once, above. -->
@@ -96,7 +90,7 @@
 						{/if}
 					</span>
 				{/if}
-			</span>
+			</div>
 		{/if}
 	</div>
 {/snippet}
@@ -142,7 +136,7 @@
 							{#if firstState(event)}
 								{@render snapshot(event.changes, event.actor)}
 							{:else}
-								<FieldChanges changes={event.changes} people={data.people} />
+								<FieldChanges changes={event.changes} people={data.people} right={word} />
 							{/if}
 						{/if}
 
@@ -347,26 +341,6 @@
 		font-size: 0.9375rem;
 	}
 
-	.wrong {
-		display: inline-flex;
-		align-items: flex-start;
-		gap: 0.25rem;
-	}
-
-	.wrong .spelling {
-		color: var(--color-danger);
-	}
-
-	.mark {
-		display: grid;
-		place-items: center;
-		width: 1rem;
-		height: 1rem;
-		border-radius: 999px;
-		background: color-mix(in srgb, var(--color-danger) 14%, var(--color-paper));
-		color: var(--color-danger);
-	}
-
 	.related a {
 		color: var(--color-ink);
 		text-decoration: none;
@@ -383,6 +357,8 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 0.375rem;
+		min-width: 1.5rem;
+		min-height: 1.5rem;
 		color: var(--color-acc);
 		text-decoration: none;
 	}
@@ -455,7 +431,21 @@
 
 	.h .snapshot .second {
 		grid-area: second;
-		gap: 0.375rem 1.25rem;
+		flex-flow: column;
+		align-items: stretch;
+		gap: 0.625rem;
+	}
+
+	.h .wrongs {
+		flex-flow: column;
+		align-items: stretch;
+	}
+
+	@media (width < 40rem) {
+		.h .snapshot {
+			grid-template-areas: 'spelling facts' 'second second';
+			padding: 0.875rem;
+		}
 	}
 
 	/* ---------- in columns ---------- */
@@ -523,14 +513,17 @@
 	}
 
 	.v .facts,
-	.v .wrongs,
 	.v .checked {
 		align-items: center;
 	}
 
-	.v .wrong {
-		flex-direction: column;
-		align-items: center;
+	/* Beside the dot, inside the card's edges. */
+	.v .body {
+		--cards-room: calc(var(--room) - 4.5rem);
+	}
+
+	.v .what :global(.mongol) {
+		max-height: calc(var(--room) - 3rem);
 	}
 
 	.v .facts {

@@ -42,6 +42,8 @@
 		/** What it shows instead where the field is too narrow for all of that. */
 		short?: string;
 		autofocus?: boolean;
+		/** Pressing into the field selects the query it came with, so typing replaces it. */
+		selects?: boolean;
 		class?: string;
 	};
 
@@ -51,6 +53,7 @@
 		placeholder,
 		short,
 		autofocus = false,
+		selects = false,
 		class: className
 	}: Props = $props();
 
@@ -62,6 +65,7 @@
 	let value = $derived(q);
 	let enhanced = $state(false);
 	let focused = $state(false);
+	let arrived = false;
 	let items = $state.raw<SuggestItem[]>([]);
 	let list = $state<ListState>({ open: false, active: -1, count: 0 });
 	let announcement = $state('');
@@ -149,7 +153,11 @@
 
 	// Measured once the script runs; the page as served carries the whole hint.
 	let width = $state(0);
-	const hint = $derived(enhanced && short && width > 0 && width < 320 ? short : placeholder);
+	const hint = $derived.by(() => {
+		if (!enhanced || !short || width === 0 || width >= 320) return placeholder;
+		// Beside the keyboard and the button of a small phone, one example is all that fits.
+		return width >= 200 ? short : short.split(' · ')[0];
+	});
 
 	const active = $derived(list.open && list.active >= 0 ? optionId(list.active) : undefined);
 </script>
@@ -189,7 +197,11 @@
 			aria-activedescendant={active}
 			oninput={(e) => typed(e.currentTarget.value)}
 			onkeydown={keydown}
-			onfocus={() => (focused = true)}
+			onfocus={() => (focused = arrived = true)}
+			onclick={() => {
+				if (selects && arrived && value === q) input?.select();
+				arrived = false;
+			}}
 			onblur={() => {
 				focused = false;
 				list = { ...list, open: false, active: -1 };
@@ -379,16 +391,44 @@
 		}
 	}
 
-	/* Narrower still (a phone's bichig page, beside its columns): only the
-	   field, the clearing cross and the button. */
+	/* Narrower still: the cross goes, whose work the phone's own keys do, then
+	   (a phone's bichig page, beside its columns) the lens. The bichig keyboard
+	   stays: a phone has no bichig keys of its own. */
+	@container (width < 20rem) {
+		.bar :global(.clear) {
+			display: none;
+		}
+	}
+
 	@container (width < 17rem) {
-		.lens,
-		.bar :global(.keys) {
+		.lens {
 			display: none;
 		}
 
 		.bar {
 			padding-left: 0.75rem;
+		}
+	}
+
+	@container (width < 13rem) {
+		.bar {
+			gap: 0.125rem;
+			padding: 0.1875rem 0.1875rem 0.1875rem 0.5rem;
+		}
+
+		.bar :global(.keys),
+		.bar :global(.go) {
+			width: 2.125rem;
+			min-width: 0;
+			min-height: 2.75rem;
+		}
+	}
+
+	/* The smallest phone's field: what is typed, and the keyboard. The phone's
+	   own Enter searches, and so does the keyboard's button. */
+	@container (width < 9rem) {
+		.bar :global(.go) {
+			display: none;
 		}
 	}
 

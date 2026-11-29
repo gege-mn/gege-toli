@@ -1154,9 +1154,12 @@ the history.
   It steps aside while a search is typed. The bichig shell's rail down the
   left edge holds only the mark and the site's name; in a window under 34rem
   tall the tool bar stands up in the rail under the mark instead, in the
-  name's place, so the foot of every column stays clear. The page is on a canvas that scrolls sideways (`canvas.ts`
-  mapping the wheel and keys onto it), its footer at the canvas's far right
-  end. Across, the page is held to `--page` (76rem). Both footers carry
+  name's place, so the foot of every column stays clear, and every page
+  stands in the window's height, its parts side by side (each page's
+  `@media (height < 34rem)`); only a window shorter still than a phone on its
+  side (844×390) scrolls down as well. The page is on a canvas that scrolls
+  sideways (`canvas.ts` mapping the wheel and keys onto it), its footer at the
+  canvas's far right end. Across, the page is held to `--page` (76rem). Both footers carry
   titem's lines: what the site is, that anyone may use it with credit, the
   legal texts and the source, and the year, the authors and both licences. The legal pages are listed once, in `src/lib/shell/legal.ts`.
 - **The offer of another language** (`LanguageOffer`) is made only on the
@@ -1166,6 +1169,10 @@ the history.
   bar, where it would cover them).
 - **One component per page, laid out by mode** (`isVertical()`): pages build
   from `src/lib/ui`, whose components lay themselves out in either mode.
+- **The search field and its keyboard.** The field keeps its bichig keyboard
+  button at every width: a narrow one gives up the lens, the cross, then the
+  button that searches. `Dialog` is as large as what it holds, up to the
+  window; then its body scrolls and its title and actions stay.
 - **Forms on the canvas.** Text fields, `ScriptInput` and Turnstile lie flat
   even on the bichig site; a page puts them in a box marked `data-scrolls`,
   which scrolls down inside itself, and `canvas.ts` leaves the wheel to that
@@ -1176,8 +1183,10 @@ the history.
 - **The entry page** follows titem's name page: the bichig on the dotted
   canvas as large as its room allows (`length.ts` measures the drawn word),
   `EntryActions` (titem's dark toolbar) beside it, the Cyrillic under it as
-  the `h1`. Its standing is a sentence, not a label; misspellings are wrong →
-  right pairs (`Misspellings`); the romanization, the kind of word and the
+  the `h1`, the search field above holding it, selected when pressed into. A
+  rejected word and the right one stand as a pair of one size, the button to
+  the right one directly by them and always in the first screen. Its standing is a sentence, not a label; misspellings are cards,
+  what is wrong in each marked (`Misspellings`, also in the history); the romanization, the kind of word and the
   code points (`Letters`, the invisible ones named in words) wait in a folded
   "letter by letter" detail; the split notice is for editors only. The
   history is a timeline: `FieldChanges` says each change as a line, the first
@@ -1327,9 +1336,14 @@ the `*.e2e.ts` files under `src/`. `src/lib/shell/shell.e2e.ts` measures the
 shell as titem's geometry tests do, at titem's sizes plus a phone on its side,
 in all three languages: no page wider than the window, the top bar's
 controls whole and apart, nothing under the tool bar or the rail, the closing
-lines reachable and clear of the tool bar, the field level with the heading
+lines reachable and clear of the tool bar, no bichig page taller than its
+canvas, the field level with the heading
 on the bichig site, no Mongolian digits, no bichig outside `lang="mn-Mong"`
-across, the language menu in the window, and the offer covering nothing. What
+across, the language menu in the window, and the offer covering nothing. The tests
+wait with `settled()` (`src/lib/testing/settle.ts`), not for
+`document.fonts.ready` alone, which is already resolved where no face has begun
+to load: a face that comes in after the canvas was scrolled to its end moves
+that end. What
 neither can show is checked by eye from `docs/browser-checks.md` before a
 release. In Vitest:
 

@@ -356,4 +356,32 @@
 		flex: none;
 		flex-direction: column;
 	}
+
+	/* A phone on its side: who and when beside what, not under it. */
+	@media (height < 34rem) {
+		.v .days li {
+			display: grid;
+			grid-template-rows: auto auto minmax(0, 1fr);
+			grid-template-columns: auto auto;
+			gap: 0.5rem 0.625rem;
+			justify-items: center;
+		}
+
+		.v .days .icon {
+			grid-area: 1 / 1;
+		}
+
+		.v .days .text {
+			grid-area: 2 / 1 / -1 / auto;
+		}
+
+		.v .days :global(.who) {
+			grid-area: 1 / 2 / 3 / auto;
+		}
+
+		.v .days :global(.date) {
+			grid-area: 3 / 2;
+			align-self: end;
+		}
+	}
 </style>

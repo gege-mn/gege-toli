@@ -1,10 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
+import { settled } from '../../lib/testing/settle.ts';
 
 // The home page, the search and a spelling's page, measured in all three
 // languages at titem's sizes: the field whole and in the window, the first
 // word found on the first screen, rows of one height, the query said back
 // with a count in Latin digits, and the suggestions under the field.
 
+const SMALLEST = { width: 320, height: 568 };
 const SIZES = [
 	{ width: 390, height: 844 },
 	{ width: 844, height: 390 },
@@ -28,11 +30,6 @@ const boxOf = async (page: Page, selector: string): Promise<Box> => {
 	return { left: r.x, top: r.y, right: r.x + r.width, bottom: r.y + r.height };
 };
 
-const settle = async (page: Page) => {
-	await page.evaluate(() => document.fonts.ready);
-	await page.waitForTimeout(200);
-};
-
 /** The field, whole, inside the window and clear of the tool bar. */
 async function fieldInSight(page: Page) {
 	const size = page.viewportSize()!;
@@ -42,7 +39,8 @@ async function fieldInSight(page: Page) {
 	expect(field.right, 'the field ends in the window').toBeLessThanOrEqual(size.width + SLACK);
 	expect(field.top, 'the field is in the window').toBeGreaterThanOrEqual(-SLACK);
 	expect(field.bottom, 'the field is clear of the tool bar').toBeLessThanOrEqual(tray.top + SLACK);
-	const button = await boxOf(page, 'main form.search button[type="submit"]');
+	// The smallest field keeps its keyboard and gives up the button that searches.
+	const button = await boxOf(page, 'main form.search button:visible >> nth=-1');
 	expect(button.right, 'the search button is inside the field').toBeLessThanOrEqual(
 		field.right + SLACK
 	);
@@ -55,15 +53,20 @@ for (const language of LANGUAGES) {
 	const { prefix, vertical } = language;
 	const at = (path: string) => prefix + path;
 	test.describe(`${language.id}: home, search and spellings`, () => {
-		for (const size of SIZES) {
-			test.describe(`${size.width}×${size.height}`, () => {
+		for (const size of [SMALLEST, ...SIZES]) {
+			test.describe(`${size.width}×${size.height}, the field`, () => {
 				test.use({ viewport: size });
 
 				test('the home page opens on its field and real words', async ({ page }) => {
 					await page.goto(prefix || '/');
-					await settle(page);
+					await settled(page);
 					await fieldInSight(page);
 					await noMongolianDigits(page);
+					const keys = await boxOf(page, 'main form.search .keys');
+					const field = await boxOf(page, 'main form.search');
+					expect(keys.right, 'the bichig keyboard is inside the field').toBeLessThanOrEqual(
+						field.right + SLACK
+					);
 					// Words ruled lately, never an empty "no changes".
 					expect(await page.locator('main .entry-list li').count()).toBeGreaterThan(0);
 					if (!vertical) {
@@ -74,9 +77,54 @@ for (const language of LANGUAGES) {
 					}
 				});
 
+				test('the bichig keyboard opens as large as it needs, its button in sight', async ({
+					page
+				}) => {
+					await page.goto(prefix || '/');
+					await settled(page);
+					await page.locator('main form.search .keys').first().click();
+					await expect(page.locator('dialog[open] .script-input')).toBeVisible();
+					await settled(page);
+					const screen = page.viewportSize()!;
+					const whole = async (when: string) => {
+						const dialog = await boxOf(page, 'dialog[open]');
+						const button = await boxOf(page, 'dialog[open] footer button');
+						const scroller = await boxOf(page, 'dialog[open] .body');
+						expect(dialog.left, when).toBeGreaterThanOrEqual(-SLACK);
+						expect(dialog.top, when).toBeGreaterThanOrEqual(-SLACK);
+						expect(dialog.right, when).toBeLessThanOrEqual(screen.width + SLACK);
+						expect(dialog.bottom, when).toBeLessThanOrEqual(screen.height + SLACK);
+						expect(button.right, `the button, ${when}`).toBeLessThanOrEqual(dialog.right + SLACK);
+						expect(button.bottom, `the button, ${when}`).toBeLessThanOrEqual(dialog.bottom + SLACK);
+						expect(
+							button.left < scroller.right - SLACK &&
+								scroller.left < button.right - SLACK &&
+								button.top < scroller.bottom - SLACK &&
+								scroller.top < button.bottom - SLACK,
+							`the button over what scrolls, ${when}`
+						).toBe(false);
+						return dialog;
+					};
+					const opened = await whole('opened');
+					if (vertical && screen.width >= 1280)
+						expect(opened.right - opened.left, 'as wide as what it holds').toBeLessThan(
+							screen.width * 0.7
+						);
+					await page.locator('dialog .roman').fill('mongγul');
+					await page.locator('dialog summary').click();
+					await settled(page);
+					await whole('its details open');
+				});
+			});
+		}
+
+		for (const size of SIZES) {
+			test.describe(`${size.width}×${size.height}`, () => {
+				test.use({ viewport: size });
+
 				test('a search says back what was asked and lists rows of one height', async ({ page }) => {
 					await page.goto(at(q('гал')));
-					await settle(page);
+					await settled(page);
 					await fieldInSight(page);
 					await noMongolianDigits(page);
 					await expect(page.locator('.found .query')).toContainText('гал');
@@ -103,7 +151,7 @@ for (const language of LANGUAGES) {
 
 				test('a search for nothing says what found nothing, and what to do', async ({ page }) => {
 					await page.goto(at(q('жмхщ')));
-					await settle(page);
+					await settled(page);
 					await fieldInSight(page);
 					await expect(page.locator('main')).toContainText('жмхщ');
 					await expect(page.locator(`main a[href="${prefix}/new"]`)).toBeVisible();
@@ -111,7 +159,7 @@ for (const language of LANGUAGES) {
 
 				test('a spelling of several words lists them all', async ({ page }) => {
 					await page.goto(at('/s/' + encodeURIComponent('аа')));
-					await settle(page);
+					await settled(page);
 					expect(await page.locator('main .entry-list li').count()).toBeGreaterThan(1);
 					const first = await boxOf(page, 'main .entry-list li');
 					expect(first.right).toBeLessThanOrEqual(page.viewportSize()!.width + SLACK);
@@ -121,7 +169,7 @@ for (const language of LANGUAGES) {
 				test('a spelling of no word says so, with a field to search', async ({ page }) => {
 					const response = await page.goto(at('/s/' + encodeURIComponent('жмхщ')));
 					expect(response?.status()).toBe(404);
-					await settle(page);
+					await settled(page);
 					await fieldInSight(page);
 					await expect(page.locator(`main a[href="${prefix}/new"]`)).toBeVisible();
 				});
@@ -133,7 +181,7 @@ for (const language of LANGUAGES) {
 
 			test('the suggestions open under the field, in the window', async ({ page }) => {
 				await page.goto(prefix || '/');
-				await settle(page);
+				await settled(page);
 				const input = page.locator('main form.search input');
 				await expect(input).toHaveAttribute('role', 'combobox');
 				await input.pressSequentially('гал', { delay: 40 });
@@ -191,7 +239,7 @@ test.describe('bichig lists stay on their panels', () => {
 			await page.setViewportSize(size);
 			for (const path of PAGES) {
 				await page.goto(path);
-				await settle(page);
+				await settled(page);
 				const lists = await listBoxes(page);
 				const out: string[] = [];
 				for (const [i, { panel, items }] of lists.entries()) {
@@ -217,7 +265,7 @@ test.describe('bichig lists stay on their panels', () => {
 	test('a short list is only as tall as its tiles', async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto('/s/' + encodeURIComponent('аа'));
-		await settle(page);
+		await settled(page);
 		const [list] = await listBoxes(page);
 		const last = list.items.at(-1)!;
 		expect(list.panel.bottom - last.bottom, 'no empty panel under the tiles').toBeLessThan(40);

@@ -16,6 +16,7 @@
 	import Figure from './Figure.svelte';
 	import { kindLabel, posLabel, sayNumbered, termLabel } from './format.ts';
 	import Icon from './Icon.svelte';
+	import Misspellings from './Misspellings.svelte';
 	import StatusBadge from './StatusBadge.svelte';
 	import PersonName from './PersonName.svelte';
 	import Text from './Text.svelte';
@@ -25,10 +26,12 @@
 	type Props = {
 		changes: readonly FieldChange[];
 		people?: Readonly<Record<number, { id: number; name: Contributor['name'] | null }>>;
+		/** The entry's own spelling, which its misspellings are marked against. */
+		right?: { bichig: string; roman: string };
 		class?: string;
 	};
 
-	let { changes, people = {}, class: className }: Props = $props();
+	let { changes, people = {}, right, class: className }: Props = $props();
 
 	const vertical = isVertical();
 	const who = (id: number) => people[id] ?? { id, name: null };
@@ -159,12 +162,18 @@
 						<span class="cyr" lang="mn-Cyrl">{c.to.join(', ')}</span>
 					{/if}
 				{:else if c.field === 'misspellings'}
-					{#each line.part === 'added' ? c.added : c.removed as w (w.bichig)}
-						<span class="wrong">
-							<span class="mark" aria-hidden="true"><Icon name="close" size={12} /></span>
-							{@render spelling(w, line.part === 'removed')}
-						</span>
-					{/each}
+					{@const list = line.part === 'added' ? c.added : c.removed}
+					{#if right}
+						<Misspellings wrong={list} {right} />
+					{:else}
+						{#each list as w (w.bichig)}
+							<span class="wrong">
+								<span class="mark" aria-hidden="true"><Icon name="close" size={12} /></span>
+								{@render spelling(w, line.part === 'removed')}
+								<span class="latin" lang="mn-Latn" aria-hidden="true">{w.roman}</span>
+							</span>
+						{/each}
+					{/if}
 				{:else if c.field === 'review'}
 					{#if c.to}
 						<span class="review">
@@ -250,6 +259,11 @@
 		color: color-mix(in srgb, var(--color-danger) 45%, var(--color-paper));
 	}
 
+	.wrong .latin {
+		align-self: center;
+		font-size: 0.875rem;
+	}
+
 	.mark {
 		display: grid;
 		place-items: center;
@@ -276,6 +290,10 @@
 	}
 
 	.ref {
+		display: inline-flex;
+		align-items: center;
+		min-width: 1.5rem;
+		min-height: 1.5rem;
 		color: var(--color-acc);
 		text-decoration: none;
 	}

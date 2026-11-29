@@ -114,7 +114,7 @@
 
 	/* Under its icon and padding, and often under a field's label too, where
 	   a percentage has no height to resolve against. */
-	.upright :global(.mongol) {
+	.notice.upright :global(.mongol) {
 		--leading: 1.6;
 		max-height: calc(var(--room, 100vh) - 7rem);
 	}

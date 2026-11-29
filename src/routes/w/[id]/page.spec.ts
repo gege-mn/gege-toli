@@ -206,7 +206,7 @@ describe('the page of an entry', () => {
 		// The way to the right spelling is the main action; the toolbar stands
 		// beside the right word and copies it, never the wrong one.
 		expect(body).toMatch(
-			/<a class="[^"]*primary[^"]*" href="\/en\/w\/3230"[^>]*>[\s\S]*?Go to the right spelling/
+			/<a class="[^"]*primary[^"]*" href="\/en\/w\/3230"[^>]*>[\s\S]*?Go to the right one/
 		);
 		const right = body.slice(body.indexOf('class="word right'));
 		expect(body.indexOf('role="toolbar"')).toBeGreaterThan(body.indexOf('class="word right'));

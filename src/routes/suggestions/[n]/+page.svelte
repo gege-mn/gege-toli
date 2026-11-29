@@ -864,6 +864,10 @@
 		max-height: 100%;
 	}
 
+	.v .comment .said {
+		max-height: calc(var(--room) - 2rem);
+	}
+
 	.v .see {
 		flex-direction: column;
 	}
@@ -880,6 +884,6 @@
 
 	.v .panel {
 		height: 100%;
-		max-height: 100%;
+		max-height: var(--room);
 	}
 </style>
