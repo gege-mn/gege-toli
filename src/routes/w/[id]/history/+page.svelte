@@ -546,16 +546,11 @@
 		max-height: min(var(--room), 17.5rem);
 	}
 
+	/* The word's standing beside its Cyrillic: under it, a long one's would
+	   leave the card. */
 	.v .facts {
-		flex-direction: column;
-	}
-
-	/* A long word and its standing are taller than a phone on its side. */
-	@media (height < 34rem) {
-		.v .facts {
-			flex-direction: row;
-			align-items: flex-start;
-		}
+		flex-direction: row;
+		align-items: flex-start;
 	}
 
 	.v .what {

@@ -217,8 +217,8 @@ The texts, the downloads and the contributors:
   numbers; each line's number leads to `/log/[n]`, and its short hash shows
   only on wide screens. The chain's head, the jump to an event and the
   sample that checks the chain are folded in a `details` at the end.
-  `/log/[n]` leads with the word, on its tile as a suggestion's page has it,
-  under what happened and the event's number, and says in words whether the
+  `/log/[n]` leads with the word, on its tile across and on `WordCanvas` on
+  the bichig site, as a suggestion's page has it, under what happened and the event's number, and says in words whether the
   event matches the log (its hash and
   its link to the one before), and folds the file line, the hashed text and
   the download in a `details`. `EventCard` (the entry's history and
@@ -1255,6 +1255,21 @@ draft 'Кирилл'` drafts the romanization from the converter and the
 - **Cyrillic beside the script** (`Gloss.svelte`): where a first visitor
   decides (a page's heading, a form's lead), the Cyrillic stands small and
   dim beside the bichig, hidden from screen readers.
+- **Pages with little on them.** On the bichig site a page never stops halfway
+  down the column. The word it is about stands on `WordCanvas` (an event, a
+  history, a suggestion), as tall as the column and the word as large as that
+  allows (`fitted.svelte.ts`), its Cyrillic under it, or on a phone beside it; a person's
+  name is never framed so. Lists (the log, changes, a history, the profile,
+  contributors) are grids whose rows share the column's height, as many as it
+  has room for, and one where it has no more
+  (`repeat(auto-fit, minmax(min(19rem, 100%), 1fr))`), flowing in columns, each event's parts (icon, what, who and
+  when) starting on one line in the same place on every card (`EventList` by
+  subgrid, `EventCard` by one row of parts).
+- **What a person wrote** in Cyrillic or Latin, more than a line of it, is
+  `.quoted` (`layout.css`): `vertical-rl` on the bichig site, the page turned
+  clockwise, so its lines read on with the head tilted. Bichig in it, and every
+  single line of anything, is `vertical-lr`. titem has no such text to follow:
+  its sideways Cyrillic and Latin are single lines.
 - **titem's kit.** `ToolHead` heads a page (bichig headings are columns of
   1.875–2.75rem, never display words), `Selected` frames a spelling as a
   design tool frames what it has selected, on a `.dotted` canvas (home's
@@ -1316,7 +1331,7 @@ they test; `*.full.spec.ts` run over all of `data/` (`test:seed`,
 | `src/lib/server/texts.ts`                | the long texts for a page, with the live word count and links in its language                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `src/lib/server/downloads.ts`            | the snapshot manifest and the export head from R2, as the download page shows them                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `src/lib/server/test/`                   | `db.ts` (`freshDb`), `route.ts` (`routeEvent`, `answer`, `signedInAs`), `page.ts` (`pageEvent`), `words.ts` (`realWords`, `seedReal`, `putWords`), `people.ts` a small dictionary with people, `cookies.ts`, `authenticator.ts`                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `src/lib/testing/render.ts`              | `renderIn(locale, Component, props, page)`, `RAW_INVISIBLE`, heading and invisible checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `src/lib/testing/render.ts`              | `renderIn(locale, Component, props, page)`, `RAW_INVISIBLE`, heading and invisible checks; `ink.ts` what is wrong with a page's ink, in the browser                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | `src/routes/`                            | pages, thin: they load through `src/lib/server` and render; `layout.css` the tokens; every route is in the tables above                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `worker/`                                | the Worker entry: SvelteKit's fetch plus `scheduled`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `scripts/`                               | `check-data.ts`, `check-sync.ts`, `seed.ts`, `owner.ts`, `owner-recover.ts`, `export-local.ts`, `bichig-messages.ts`, `draft-bichig.ts`, `draft-texts.ts`, `og-card.ts`, `paraglide.js`                                                                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -1368,7 +1383,11 @@ of every visible run of text and icon (its `Range`, and the face's own metrics o
 a canvas): none leaves its card, row, badge or button, is cut by a box that hides
 its overflow, lies over another, or runs off the window, and an icon alone on a
 round ground stands in its middle. A page added to the site is added to its
-`PAGES`. The people, suggestions and events these pages show are added to the
+`PAGES`. `src/lib/shell/words.e2e.ts` measures the same ink
+(`src/lib/testing/ink.ts`) where a page shows the longest words, down to a phone
+of 667×375, and more there: no spelling broken over two columns, nothing below a
+phone on its side, the word's canvas as tall as the column, icons in their cards,
+the events of a list on one line, quoted text turned one way. The people, suggestions and events these pages show are added to the
 local database by `src/lib/testing/seed.ts`, once. What
 neither can show is checked by eye from `docs/browser-checks.md` before a
 release. In Vitest:

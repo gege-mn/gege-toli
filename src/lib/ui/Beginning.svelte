@@ -154,6 +154,13 @@
 		align-items: center;
 	}
 
+	@media (height < 34rem) {
+		.v .meta {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+	}
+
 	.v strong {
 		--leading: 1.3;
 		font-size: 1.375rem;

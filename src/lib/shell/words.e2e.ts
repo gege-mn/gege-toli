@@ -282,17 +282,19 @@ test.describe('on the bichig site', () => {
 });
 
 for (const language of LANGUAGES) {
-	test(`status icons stand inside their cards, in ${language.id}`, async ({ page }) => {
+	test(`icons and badges stand inside their cards, in ${language.id}`, async ({ page }) => {
 		test.setTimeout(90_000);
-		for (const c of [LISTS[2], LISTS[3], ENTRIES[0], LISTS[0]]) {
+		for (const c of [LISTS[2], LISTS[3], ENTRIES[0], LISTS[0], ...HISTORIES]) {
 			for (const size of SIZES) {
 				await page.setViewportSize(size);
 				await open(page, language.prefix, c);
 				const out = await page.evaluate((slack) => {
 					const found: string[] = [];
-					for (const card of document.querySelectorAll('main :is(.entries li, .other, .event)')) {
+					for (const card of document.querySelectorAll(
+						'main :is(.entries li, .other, .event, .snapshot)'
+					)) {
 						const r = card.getBoundingClientRect();
-						for (const icon of card.querySelectorAll('svg')) {
+						for (const icon of card.querySelectorAll('svg, .badge')) {
 							if (!icon.checkVisibility()) continue;
 							const i = icon.getBoundingClientRect();
 							if (
