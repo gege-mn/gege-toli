@@ -10,7 +10,8 @@ import {
 	foundation,
 	logEvent,
 	logPage,
-	recentChanges
+	recentChanges,
+	reviewsBefore
 } from './history.ts';
 import { publicEvent } from './export/events.ts';
 import { people } from './people.ts';
@@ -238,6 +239,17 @@ describe('the import the dictionary began with', () => {
 		expect(start).toMatchObject({ count: IDS.length, first: 1, last: IDS.length });
 		expect(start!.actor.id).toBe(1);
 		expect(start!.at).toBe('2026-11-27T00:00:00.000Z');
+	});
+
+	it('counts the reviews up to its day in Ulaanbaatar', async () => {
+		const start = (await foundation(db))!;
+		const latest = (await reviewsBefore(db, start))[0].date;
+		const eve = new Date(Date.parse(latest) - 1).toISOString();
+		const counted = async (at: string) =>
+			(await reviewsBefore(db, { ...start, at })).some((r) => r.date === latest);
+		// The day begins there at 16:00 in UTC, the day before.
+		expect(await counted(eve.slice(0, 10) + 'T15:59:59.999Z')).toBe(false);
+		expect(await counted(eve.slice(0, 10) + 'T16:00:00.000Z')).toBe(true);
 	});
 
 	it('is nothing in an empty log', async () => {

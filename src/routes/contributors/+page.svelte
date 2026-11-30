@@ -289,7 +289,8 @@
 		font-size: 1.25rem;
 	}
 
-	@media (height < 34rem) {
+	/* Where a strip is short, the role beside the name, not at the next one's head. */
+	@media (height < 56rem) {
 		.v .who {
 			flex-direction: row;
 			align-items: flex-start;

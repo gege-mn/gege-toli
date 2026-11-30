@@ -91,7 +91,8 @@
 	}
 
 	/* In columns: the words stand as columns, and the files and the code lie on
-	   their side in columns of their own, as every Latin letter and digit does. */
+	   their side, as every Latin letter and digit does: turned as a page is, so
+	   their lines follow one another to the left. */
 	:global(.verify.v) {
 		height: 100%;
 	}
@@ -116,7 +117,7 @@
 	:global(.verify.v) pre {
 		align-self: flex-start;
 		max-height: calc(var(--room) - 4rem);
-		writing-mode: vertical-lr;
+		writing-mode: vertical-rl;
 	}
 
 	:global(.verify.v) .files {

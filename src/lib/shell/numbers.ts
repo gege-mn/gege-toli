@@ -1,3 +1,4 @@
+import { dayOf, partsOf } from '#lib/day.ts';
 import { getLocale, type Locale } from './locale.ts';
 
 // Every language writes Latin digits, the bichig site too, beside the script:
@@ -19,11 +20,12 @@ const ENGLISH_DATE = new Intl.DateTimeFormat('en-US', {
 });
 
 /**
- * A day, from an ISO time or a `YYYY-MM-DD` date, in UTC, so the same for every reader:
- * Mongolian as 2026.11.28, English as Nov 28, 2026.
+ * A day, from a `YYYY-MM-DD` date or an ISO time, whose day is Ulaanbaatar's, the same for
+ * every reader: Mongolian as 2026.11.28, English as Nov 28, 2026.
  */
 export function formatDay(iso: string, locale: Locale = getLocale()): string {
-	const day = iso.slice(0, 10);
+	if (Number.isNaN(Date.parse(iso))) return iso;
+	const day = dayOf(iso);
 	if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return iso;
 	if (locale === 'en') return ENGLISH_DATE.format(new Date(`${day}T00:00:00Z`));
 	return day.replaceAll('-', '.');
@@ -31,28 +33,6 @@ export function formatDay(iso: string, locale: Locale = getLocale()): string {
 
 export function dateFormat(locale: Locale = getLocale()): (iso: string) => string {
 	return (iso) => formatDay(iso, locale);
-}
-
-// A moment is shown in Ulaanbaatar's time, where the dictionary's readers are,
-// so its day may differ from a bare day's (those are UTC, as the data has them).
-const PARTS = new Intl.DateTimeFormat('en-GB', {
-	year: 'numeric',
-	month: '2-digit',
-	day: '2-digit',
-	hour: '2-digit',
-	minute: '2-digit',
-	hourCycle: 'h23',
-	timeZone: 'Asia/Ulaanbaatar'
-});
-
-function partsOf(iso: string) {
-	const parts = Object.fromEntries(
-		PARTS.formatToParts(new Date(iso)).map((part) => [part.type, part.value])
-	);
-	return {
-		day: `${parts.year}-${parts.month}-${parts.day}`,
-		time: `${parts.hour}:${parts.minute}`
-	};
 }
 
 /** The time of day of an ISO time, `17:05`, in Ulaanbaatar. */

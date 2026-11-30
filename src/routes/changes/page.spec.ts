@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { dayOf } from '#lib/day.ts';
 import { changeEntry, getEntry } from '#lib/server/entries.ts';
 import { appendEvents } from '#lib/server/events.ts';
 import { freshDb } from '#lib/server/test/db.ts';
@@ -116,7 +117,7 @@ describe('the recent changes', () => {
 		const { data } = await open();
 		expect(data.foundation).toMatchObject({ count: 4, words: 2, rejected: 2 });
 		expect(data.reviews.length).toBeGreaterThan(0);
-		expect(data.reviews.every((r) => r.date <= data.foundation!.at.slice(0, 10))).toBe(true);
+		expect(data.reviews.every((r) => r.date <= dayOf(data.foundation!.at))).toBe(true);
 		expect(data.reviews.reduce((n, r) => n + r.count, 0)).toBeGreaterThanOrEqual(2);
 		const en = show('en', data).body;
 		expect(en).toContain('Of these, 2 are words and 2 are spellings marked wrong.');

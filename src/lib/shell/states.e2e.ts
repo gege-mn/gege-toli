@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
-import { LANGUAGES, PAGES, problems, signIn, SIZES } from '../testing/ink.ts';
+import { LANGUAGES, PAGES, problems, signIn, SIZES, uprightDigits } from '../testing/ink.ts';
 import { seed, type Seeded, type Who } from '../testing/seed.ts';
 import { settled } from '../testing/settle.ts';
 
@@ -65,29 +65,6 @@ const outOfReach = (root: Locator): Promise<string[]> =>
 				found.push(`${name(e)} is under ${hit ? `${hit.tagName}.${hit.className}` : 'nothing'}`);
 		}
 		return found;
-	});
-
-/** Text with a digit in it that does not lie on its side with the column. */
-const uprightDigits = (page: Page): Promise<string[]> =>
-	page.evaluate(() => {
-		const found = new Set<string>();
-		const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-		while (walker.nextNode()) {
-			const e = walker.currentNode.parentElement;
-			const text = walker.currentNode.textContent ?? '';
-			if (!e || !/[0-9᠐-᠙]/.test(text)) continue;
-			if (e.closest('script, style, noscript, template, option, textarea')) continue;
-			if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
-			const s = getComputedStyle(e);
-			if (s.clipPath === 'inset(50%)' || e.closest('.vh')) continue;
-			if (
-				!s.writingMode.startsWith('vertical') ||
-				s.textOrientation === 'upright' ||
-				s.textCombineUpright !== 'none'
-			)
-				found.add(`"${text.trim().slice(0, 32)}" in ${e.tagName.toLowerCase()}.${e.className}`);
-		}
-		return [...found];
 	});
 
 /** What of the page reaches past its end, under the lines that close it. */

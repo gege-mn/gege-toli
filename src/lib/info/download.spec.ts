@@ -113,6 +113,18 @@ describe('/download', () => {
 		expect(body).toMatch(/<h1[^>]*>/);
 	});
 
+	it('gives the next snapshot by the day in Ulaanbaatar', () => {
+		// Midnight there is 16:00 in UTC.
+		for (const [now, next] of [
+			['2026-11-30T15:59:59.999Z', '2026-12-01'],
+			['2026-11-30T16:00:00.000Z', '2026-12-01'],
+			['2026-12-01T15:59:59.999Z', '2026-12-01'],
+			['2026-12-01T16:00:00.000Z', '2027-01-01'],
+			['2026-12-31T16:00:00.000Z', '2027-01-01']
+		])
+			expect(nextSnapshotDay(new Date(now)), now).toBe(next);
+	});
+
 	it('offers the repository on GitHub until the first snapshot, in every language', async () => {
 		const next = nextSnapshotDay(new Date());
 		for (const locale of LOCALES) {

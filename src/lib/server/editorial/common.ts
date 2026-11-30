@@ -1,3 +1,4 @@
+import { dayOf } from '../../day.ts';
 import { atLeast, ROLES, type Role, type SessionUser } from '../../session.ts';
 import type { Basis, Status, Word } from '../../words.ts';
 import { first } from '../db.ts';
@@ -71,7 +72,8 @@ export interface Options {
 }
 
 export const nowOf = (options: Options = {}) => options.now?.() ?? new Date().toISOString();
-export const dateOf = (iso: string) => iso.slice(0, 10);
+/** The day a review is dated, Ulaanbaatar's. */
+export const dateOf = (iso: string) => dayOf(iso);
 
 export const LIMITS = {
 	comment: 2000,

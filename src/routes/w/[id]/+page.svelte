@@ -1258,6 +1258,50 @@
 			gap: 0.375rem 0.75rem;
 		}
 
+		/* One word: under its toolbar how it is romanized and spelt otherwise,
+		   so under the word its Cyrillic alone, clear of the tool bar. */
+		.h .panel:not(.pair) {
+			--room: max(4rem, 100dvh - var(--bar) - var(--tray) - 4.75rem);
+		}
+
+		.h .panel:not(.pair) .objects {
+			min-height: calc(var(--room) + 2.25rem);
+		}
+
+		.h .panel:not(.pair) .word {
+			grid-template-areas:
+				'. tag .'
+				'. script tools'
+				'. script roman'
+				'. script also'
+				'caption caption caption';
+			grid-template-rows: auto auto auto 1fr auto;
+		}
+
+		.h .panel:not(.pair) .caption {
+			display: contents;
+		}
+
+		.h .panel:not(.pair) .cyrillic {
+			grid-area: caption;
+		}
+
+		.h .panel:not(.pair) :is(.roman, .also) {
+			justify-self: start;
+			justify-content: flex-start;
+			max-width: 9.5rem;
+			padding-inline: 0.5rem;
+			text-align: start;
+		}
+
+		.h .panel:not(.pair) .roman {
+			grid-area: roman;
+		}
+
+		.h .panel:not(.pair) .also {
+			grid-area: also;
+		}
+
 		/* The tag beside its word, not over it. */
 		.h .pair .word {
 			grid-template-areas: 'tag script .' 'caption caption caption';
@@ -1301,6 +1345,10 @@
 
 		.h .stage {
 			--wide: calc(100vw - 2 * var(--space) - 13rem - 1.25rem - 2rem);
+		}
+
+		.h .panel:not(.pair) {
+			--max: 4rem;
 		}
 
 		.h .panel.pair {

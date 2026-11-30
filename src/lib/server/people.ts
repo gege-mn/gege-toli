@@ -1,4 +1,5 @@
 import type { Contributor } from '../contributors.ts';
+import { dayOf } from '../day.ts';
 import type { Profile } from '../people.ts';
 import { ROLES, type Role } from '../session.ts';
 import type { Status, Word } from '../words.ts';
@@ -130,7 +131,7 @@ function profileOf(row: UserRow): Profile {
 		id: row.id,
 		name: JSON.parse(row.name) as Profile['name'],
 		role: isRole(row.role) ? row.role : 'contributor',
-		joined: row.created_at.slice(0, 10)
+		joined: dayOf(row.created_at)
 	};
 }
 

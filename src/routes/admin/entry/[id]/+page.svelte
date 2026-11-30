@@ -17,6 +17,7 @@
 	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
+	import { letterLength } from '#lib/ui/length.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -52,8 +53,8 @@
 
 <div class={['page', vertical ? 'v' : 'h']}>
 	<header class="intro">
-		<h1>
-			<Bichig text={w.bichig} twin={w.cyrillic.join(', ')} size="xl" />
+		<h1 style:--length={letterLength(w.bichig)}>
+			<Bichig text={w.bichig} twin={w.cyrillic.join(', ')} size="var(--glyph)" />
 			<span class="vh"><Text of={m.admin_entryHeading} /></span>
 		</h1>
 		<p class="forms">
@@ -274,6 +275,7 @@
 	}
 
 	h1 {
+		--glyph: 2.5rem;
 		margin: 0;
 	}
 
@@ -353,6 +355,15 @@
 		flex-wrap: nowrap;
 		align-items: flex-start;
 		max-height: 100%;
+	}
+
+	/* As large as the column holds whole. */
+	.v h1 {
+		--glyph: clamp(1.25rem, calc((var(--room) - 1rem) / var(--length)), 2.5rem);
+	}
+
+	.v h1 :global(.bichig) {
+		white-space: nowrap;
 	}
 
 	.v .form {

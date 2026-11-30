@@ -81,7 +81,7 @@ describe('numbers and dates', () => {
 	it('are Latin digits on the bichig site too, one date style in Mongolian', () => {
 		expect(numeral(3230)).toBe('3230');
 		expect(day('2026-11-27', 'en')).toBe('Nov 27, 2026');
-		expect(day('2026-11-27T23:30:00.000Z', 'mn-MN')).toBe('2026.11.27');
+		expect(day('2026-11-27T23:30:00.000Z', 'mn-MN')).toBe('2026.11.28');
 		expect(day('2026-11-27', 'mn-Mong')).toBe('2026.11.27');
 		// A moment is in Ulaanbaatar's time, eight hours ahead of UTC.
 		expect(moment('2026-11-27T09:05:00.000Z', 'mn-MN')).toBe('2026.11.27 17:05');
@@ -91,6 +91,10 @@ describe('numbers and dates', () => {
 	});
 
 	it('stand in a <time> with the machine date', () => {
+		// The day shown is Ulaanbaatar's, the machine's the very moment.
+		const night = renderIn('mn-MN', When, { at: '2026-11-29T23:10:00.000Z' }).body;
+		expect(night).toContain('datetime="2026-11-29T23:10:00.000Z"');
+		expect(night).toContain('2026.11.30');
 		const en = renderIn('en', When, { at: '2026-11-27T09:05:00.000Z', time: true }).body;
 		expect(en).toContain('datetime="2026-11-27T09:05:00.000Z"');
 		expect(en).toContain('Nov 27, 2026, 17:05');

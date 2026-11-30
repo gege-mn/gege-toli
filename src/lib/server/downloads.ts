@@ -1,3 +1,4 @@
+import { dayOf } from '../day.ts';
 import { parseManifest, type Manifest } from './export/manifest.ts';
 import type { Head } from './export/head.ts';
 
@@ -122,9 +123,13 @@ export function exportView(head: Head | null): ExportView | null {
 	};
 }
 
-/** The day of the next snapshot: today if it is the 1st, else the 1st of next month (UTC). */
+/**
+ * The day of the next snapshot: today if it is the 1st in Ulaanbaatar, else the 1st of next month.
+ * The cron runs at 03:15 UTC, 11:15 there, so its day is the same in both.
+ */
 export function nextSnapshotDay(now: Date): string {
-	if (now.getUTCDate() === 1) return now.toISOString().slice(0, 10);
-	const next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
-	return next.toISOString().slice(0, 10);
+	const today = dayOf(now);
+	const [year, month, day] = today.split('-').map(Number);
+	if (day === 1) return today;
+	return new Date(Date.UTC(year, month, 1)).toISOString().slice(0, 10);
 }

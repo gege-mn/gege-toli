@@ -177,7 +177,6 @@
 		align-items: center;
 		min-height: 3.75rem;
 		padding: 0.625rem 0.375rem;
-		border-bottom: 1px solid var(--color-hairline);
 	}
 
 	.h:has(:global(.button)) {
@@ -247,13 +246,9 @@
 
 	/* In columns: a strip of the list, its parts in columns side by side. */
 	.v {
-		--glyph: clamp(1.125rem, calc((var(--room) - 4rem) / var(--length)), 1.75rem);
-		flex: none;
+		--glyph: clamp(1.125rem, calc((var(--row) - 2.5rem) / var(--length)), 1.75rem);
 		align-items: flex-start;
 		gap: 0.625rem;
-		max-height: 100%;
-		padding: 0.25rem 0.75rem;
-		border-right: 1px solid var(--color-hairline);
 	}
 
 	.v .word {
@@ -267,7 +262,7 @@
 	}
 
 	.v .names {
-		max-height: calc(var(--room) - 3rem);
+		max-height: calc(var(--row) - 2rem);
 	}
 
 	/* Its other spellings, when there are more than the column holds, trail off. */

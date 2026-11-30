@@ -2,6 +2,7 @@
 	// What waits for the reviewer: the suggestions by state, each with its next step, and the
 	// entries that hold two words, in one panel as titem lists them.
 	import { m } from '#lib/paraglide/messages.js';
+	import ItemList from '#lib/editorial/ItemList.svelte';
 	import PageHead from '#lib/editorial/PageHead.svelte';
 	import { listPath } from '#lib/editorial/paths.ts';
 	import SuggestionItem from '#lib/editorial/SuggestionItem.svelte';
@@ -72,7 +73,7 @@
 	{#if empty}
 		<EmptyState title={m.ed_queueEmpty} text={m.ed_queueEmptyHint} />
 	{:else if data.tab === 'split'}
-		<ul class="list panel">
+		<ItemList>
 			{#each data.entries as e (e.id)}
 				<li class="entry" style:--length={letterLength(e.bichig)}>
 					<a class="word" href={localize(`/w/${e.id}`)}>
@@ -94,13 +95,13 @@
 					{/if}
 				</li>
 			{/each}
-		</ul>
+		</ItemList>
 	{:else}
-		<ul class="list panel">
+		<ItemList>
 			{#each data.items as item (item.id)}
 				<SuggestionItem {item} people={data.people} {action} />
 			{/each}
-		</ul>
+		</ItemList>
 	{/if}
 
 	{#if data.next !== null || data.before !== null}
@@ -136,19 +137,9 @@
 		color: var(--color-dim);
 	}
 
-	.list,
 	.more {
 		display: flex;
 		gap: 0.75rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.panel {
-		border: 1px solid var(--color-hairline);
-		border-radius: var(--radius-lg);
-		background: var(--color-sheet);
 	}
 
 	.entry {
@@ -191,21 +182,10 @@
 		padding-block: clamp(1rem, 4vh, 2.5rem);
 	}
 
-	.h .list {
-		flex-direction: column;
-		gap: 0;
-		padding: 0.25rem 1rem;
-	}
-
 	.h .entry {
 		--glyph: clamp(0.875rem, calc(3.25rem / var(--length)), 1.5rem);
 		min-height: 3.75rem;
 		padding: 0.625rem 0.375rem;
-		border-bottom: 1px solid var(--color-hairline);
-	}
-
-	.h .list > :global(li:last-child) {
-		border-bottom: 0;
 	}
 
 	.h .word {
@@ -225,12 +205,6 @@
 		overflow-wrap: anywhere;
 	}
 
-	@media (width < 30rem) {
-		.h .list {
-			padding-inline: 0.75rem;
-		}
-	}
-
 	.v {
 		flex-direction: row;
 		align-items: flex-start;
@@ -238,20 +212,10 @@
 		height: 100%;
 	}
 
-	.v .list,
 	.v .more {
 		flex-direction: row;
 		align-items: flex-start;
 		height: 100%;
-	}
-
-	.v .list {
-		gap: 0;
-		padding: 0.75rem 0.25rem;
-	}
-
-	.v .list > :global(li:last-child) {
-		border-right: 0;
 	}
 
 	.v .more {
@@ -260,14 +224,10 @@
 
 	/* The word, its Cyrillic beside it, then its standing and what to do. */
 	.v .entry {
-		--glyph: clamp(1.125rem, calc((var(--room) - 4rem) / var(--length)), 1.75rem);
-		flex: none;
+		--glyph: clamp(1.125rem, calc((var(--row) - 2.5rem) / var(--length)), 1.75rem);
 		flex-wrap: nowrap;
 		align-items: flex-start;
 		gap: 0.625rem;
-		max-height: 100%;
-		padding: 0.25rem 0.75rem;
-		border-right: 1px solid var(--color-hairline);
 	}
 
 	.v .word {
@@ -277,7 +237,7 @@
 	}
 
 	.v .cyrillic {
-		max-height: calc(var(--room) - 3rem);
+		max-height: calc(var(--row) - 2rem);
 		overflow: hidden;
 		font-size: 0.875rem;
 		font-weight: 500;

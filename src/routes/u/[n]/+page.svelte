@@ -6,6 +6,7 @@
 	// Someone shown by number is shown by their number and their work alone.
 	import { m } from '#lib/paraglide/messages.js';
 	import { fullName } from '#lib/contributors.ts';
+	import { dayOf } from '#lib/day.ts';
 	import { spokenName } from '#lib/people.ts';
 	import { getLocale, isVertical, localize } from '#lib/shell/locale.ts';
 	import Badge from '#lib/ui/Badge.svelte';
@@ -92,7 +93,7 @@
 		if (data.imported)
 			out.push({
 				key: 'import',
-				date: data.imported.at.slice(0, 10),
+				date: dayOf(data.imported.at),
 				icon: 'book',
 				text: sayFormatted(m.info_importedCount, { count: { number: data.imported.count } })
 			});

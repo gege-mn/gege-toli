@@ -20,7 +20,7 @@ import type { Words } from './words.ts';
 /** A count, `53,643`, the same in every language. */
 export const formatNumber = (n: number): string => formatCount(n);
 
-/** A day (`YYYY-MM-DD`, or the start of an ISO time): `2026.11.28` in Mongolian. */
+/** A day (`YYYY-MM-DD`, or an ISO time's in Ulaanbaatar): `2026.11.28` in Mongolian. */
 export const formatDate = (iso: string, locale: Locale = getLocale()): string =>
 	formatDay(iso, locale);
 
@@ -81,7 +81,7 @@ export const sayNumeral = (n: number): Words => String(n);
 /** An entry's, an event's or a person's number: `№ 12`. */
 export const sayNumbered = (n: number): Words => numbered(n);
 
-/** A day, from an ISO time or a `YYYY-MM-DD` date, in UTC: the same for every reader. */
+/** A day, from a `YYYY-MM-DD` date or an ISO time's in Ulaanbaatar. */
 export const day = (iso: string, locale: Locale = getLocale()): string => formatDate(iso, locale);
 
 /** The time of day, `17:05`, in Ulaanbaatar. */

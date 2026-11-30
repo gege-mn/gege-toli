@@ -53,8 +53,8 @@ const ROOM: Record<'down' | 'across', Record<string, { one: Room; pair: Room }>>
 		'320×568': { one: { tall: 146 }, pair: { tall: 100, least: 20 } },
 		'360×740': { one: { tall: 264, face: 110 }, pair: { tall: 272, face: 101.5 } },
 		'390×844': { one: { tall: 352, face: 128 }, pair: { tall: 376, face: 114.6 } },
-		'667×375': { one: { tall: 119 }, pair: { tall: 70, least: 16 } },
-		'844×390': { one: { tall: 134 }, pair: { tall: 134 } },
+		'667×375': { one: { tall: 151, face: 64 }, pair: { tall: 70, least: 16 } },
+		'844×390': { one: { tall: 166 }, pair: { tall: 134 } },
 		'1280×800': { one: { tall: 340 }, pair: { tall: 288 } },
 		'1440×900': { one: { tall: 440, face: 192 }, pair: { tall: 388, face: 161 } }
 	}
@@ -177,6 +177,9 @@ async function measureEntry(page: Page) {
 						when: box('date', by.querySelector('.when'))
 					}
 				: null,
+			called: [...document.querySelectorAll('.word :is(.cyrillic, .roman, .also)')].map((e, i) =>
+				box(`caption ${i}`, e)!
+			),
 			also: box('other spellings', document.querySelector('.word .also')),
 			tag: box('wrong mark', document.querySelector('.tag.bad')),
 			letters: [...document.querySelectorAll('.letters')].some((e) => e.checkVisibility()),
@@ -273,6 +276,10 @@ for (const language of LANGUAGES) {
 								Math.abs(m.middles.glyph - m.middles.caption),
 								'the caption under the word'
 							).toBeLessThanOrEqual(24);
+						// On a phone on its side the tool bar touches none of what the word is called.
+						if (size.height < 544)
+							for (const b of m.called)
+								expect(meet(b, m.tray), `${show(b)} under the tool bar`).toBe(false);
 						// At desktop width the trust stands beside the canvas.
 						if (size.width >= 1024)
 							expect(m.side!.left, 'the trust beside the canvas').toBeGreaterThanOrEqual(

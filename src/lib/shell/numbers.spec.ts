@@ -10,12 +10,27 @@ describe('numbers', () => {
 	it('writes an English day short, as titem does', () => {
 		expect(formatDay('2026-11-27', 'en')).toBe('Nov 27, 2026');
 		expect(formatDay('2026-12-01', 'en')).toBe('Dec 1, 2026');
-		expect(formatDay('2026-11-27T23:30:00.000Z', 'en')).toBe('Nov 27, 2026');
 	});
 
 	it('writes a Mongolian day with dots, the same on the bichig site', () => {
 		expect(formatDay('2026-11-27', 'mn-MN')).toBe('2026.11.27');
 		expect(formatDay('2026-11-27', 'mn-Mong')).toBe('2026.11.27');
+	});
+
+	it('gives a moment its day in Ulaanbaatar, the one its time is of', () => {
+		// Midnight there is 16:00 in UTC.
+		for (const [at, en, mn] of [
+			['2026-11-29T15:59:59.999Z', 'Nov 29, 2026', '2026.11.29'],
+			['2026-11-29T16:00:00.000Z', 'Nov 30, 2026', '2026.11.30'],
+			['2026-11-29T23:10:00.000Z', 'Nov 30, 2026', '2026.11.30'],
+			['2026-12-31T16:00:00.000Z', 'Jan 1, 2027', '2027.01.01']
+		]) {
+			expect(formatDay(at, 'en')).toBe(en);
+			expect(formatDay(at, 'mn-MN')).toBe(mn);
+			expect(formatDay(at, 'mn-Mong')).toBe(mn);
+			for (const locale of ['en', 'mn-MN', 'mn-Mong'] as const)
+				expect(formatMoment(at, locale)).toContain(formatDay(at, locale));
+		}
 	});
 
 	it('leaves what is not a day as it is', () => {

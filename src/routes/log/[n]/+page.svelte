@@ -393,13 +393,6 @@
 	}
 
 	pre,
-	.input,
-	.hash,
-	.file {
-		writing-mode: horizontal-tb;
-	}
-
-	pre,
 	.input {
 		padding: 0.875rem 1rem;
 		border-radius: var(--radius-sm);
@@ -532,7 +525,9 @@
 	}
 
 	/* On the canvas: the event in columns, the raw record folded into one
-	   column after it; opened, its panels are data and lie across. */
+	   column after it; opened, its panels stand side by side, and the data in
+	   them is turned on its side as a page is, as every Latin letter and digit
+	   is: the lines follow one another to the left. */
 	.v {
 		display: flex;
 		align-items: flex-start;
@@ -656,25 +651,48 @@
 		max-height: 100%;
 	}
 
+	.v .panels :global(.mongol) {
+		max-height: calc(var(--room) - 4.25rem);
+	}
+
 	.v pre,
-	.v .input {
-		width: 30rem;
-		max-height: 100%;
-		overflow: auto;
+	.v .input,
+	.v .hash,
+	.v .file {
+		flex: none;
 		align-self: flex-start;
+		max-height: calc(var(--room) - 4rem);
+		writing-mode: vertical-rl;
+	}
+
+	.v .input,
+	.v .hash {
+		height: calc(var(--room) - 4rem);
+	}
+
+	.v .input li,
+	.v .hash {
+		grid-template-columns: 5.5rem minmax(0, 1fr);
 	}
 
 	.v .hash {
-		width: 22rem;
-		align-self: flex-start;
+		padding: 1rem 0;
 	}
 
-	.v .hint,
-	.v .file {
-		max-height: 100%;
+	/* Where a line is short, each name has one of its own. */
+	@media (height < 34rem) {
+		.v .input {
+			gap: 0.625rem;
+		}
+
+		.v .input li,
+		.v .hash {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
 	}
 
-	.v .file {
-		writing-mode: vertical-lr;
+	.v .panels .link {
+		flex-direction: column;
 	}
 </style>

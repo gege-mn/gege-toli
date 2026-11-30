@@ -4,6 +4,7 @@
 	// the tool bar that floats over it.
 	import type { Snippet } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
+	import { dayOf } from '#lib/day.ts';
 	import type { SessionUser } from '#lib/session.ts';
 	import { LEGAL } from './legal.ts';
 	import { localize } from './locale.ts';
@@ -15,7 +16,7 @@
 
 	let { user, children }: Props = $props();
 
-	const year = new Date().getUTCFullYear();
+	const year = dayOf(new Date()).slice(0, 4);
 </script>
 
 <a class="skip pill pill-solid" href="#main">{m.skipToContent()}</a>

@@ -9,6 +9,7 @@
 	import { afterNavigate, replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
+	import { dayOf } from '#lib/day.ts';
 	import type { SessionUser } from '#lib/session.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Mark from '#lib/ui/Mark.svelte';
@@ -34,7 +35,7 @@
 	let scroll: CanvasHandle | undefined;
 
 	const home = $derived(page.route.id === '/');
-	const year = new Date().getUTCFullYear();
+	const year = dayOf(new Date()).slice(0, 4);
 
 	onMount(() => {
 		if (!canvas) return;

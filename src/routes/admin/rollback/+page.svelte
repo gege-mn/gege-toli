@@ -553,6 +553,20 @@
 		max-height: 100%;
 	}
 
+	/* Whom and when, the one beside the other where they cannot stand in one
+	   column; a long run of time goes on in the next. */
+	@media (height < 40rem) {
+		.v .line {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+	}
+
+	.v .line .figure {
+		max-height: calc(var(--room) - 2rem);
+		white-space: normal;
+	}
+
 	/* A long run of events goes on in the next column, not off the foot. */
 	.v .events {
 		flex-wrap: wrap;

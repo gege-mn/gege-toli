@@ -47,6 +47,20 @@ describe('the contributors', () => {
 		expect(await getProfile(db, 2)).toEqual({ id: 2, name: null });
 		expect(await getProfile(db, 99)).toBeNull();
 	});
+
+	it('gives the joined day as it was in Ulaanbaatar', async () => {
+		const joined = async (at: string) => {
+			await db.prepare('UPDATE users SET created_at = ? WHERE id = 1').bind(at).run();
+			return ((await getProfile(db, 1)) as { joined: string }).joined;
+		};
+		const before = await db
+			.prepare('SELECT created_at FROM users WHERE id = 1')
+			.first<string>('created_at');
+		// Midnight there is 16:00 in UTC.
+		expect(await joined('2026-11-29T15:59:59.999Z')).toBe('2026-11-29');
+		expect(await joined('2026-11-29T16:00:00.000Z')).toBe('2026-11-30');
+		await joined(before!);
+	});
 });
 
 describe("one contributor's work", () => {

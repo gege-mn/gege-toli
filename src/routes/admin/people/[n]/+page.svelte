@@ -657,7 +657,17 @@
 		align-items: flex-start;
 	}
 
+	/* A phone on its side: its number beside it, and the column is the name's. */
 	@media (height < 34rem) {
+		.v h1 :global(.person) {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+
+		.v h1 :global(:is(.mongol, .script)) {
+			max-height: calc(var(--room) - 1rem);
+		}
+
 		.v .links {
 			flex-direction: row;
 			align-items: flex-start;

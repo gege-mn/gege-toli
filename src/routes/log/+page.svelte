@@ -310,6 +310,14 @@
 		font-size: 0.9375rem;
 	}
 
+	/* A phone on its side: the newer's button beside the older's. */
+	@media (height < 34rem) {
+		.v .pager {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+	}
+
 	.v .check {
 		display: flex;
 		flex: none;

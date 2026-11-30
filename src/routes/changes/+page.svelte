@@ -371,4 +371,12 @@
 		flex: none;
 		flex-direction: column;
 	}
+
+	/* A phone on its side: the newer's button beside the older's. */
+	@media (height < 34rem) {
+		.v .pager {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+	}
 </style>

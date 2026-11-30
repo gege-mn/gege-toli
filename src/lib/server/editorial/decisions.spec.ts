@@ -82,6 +82,23 @@ describe('accept', () => {
 		await chainOk(db);
 	});
 
+	it('dates the review by the day it is in Ulaanbaatar, its events still to the millisecond', async () => {
+		// Midnight there is 16:00 in UTC.
+		for (const [roman, at, day] of [
+			['aγula', '2026-12-01T15:59:59.999Z', '2026-12-01'],
+			['naγur', '2026-12-01T16:00:00.000Z', '2026-12-02'],
+			['modu', '2026-12-31T23:10:00.000Z', '2027-01-01']
+		] as const) {
+			const s = await openSuggestion(db, as(CARA), { proposal: proposal(roman) });
+			const out = await accept(db, as(ED), s.id, { status: 'ruled' }, { now: () => at });
+			if (out.state !== 'accepted') throw new Error(out.state);
+			expect((await getEntry(db, out.wordId))?.word.review).toEqual(review(ED, day));
+			const events = (await eventsBySuggestion(db, s.id)).items;
+			expect(events.find((e) => e.type === 'word.create')?.at).toBe(at);
+		}
+		await chainOk(db);
+	});
+
 	it('applies an edit of an entry that is not ruled, proposed or marked proposed', async () => {
 		const id = await seed(db, word('aγula'));
 		const s = await edit(id);

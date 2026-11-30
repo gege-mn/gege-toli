@@ -2,6 +2,7 @@
 	// The suggestions, by state, newest first, in one panel as titem lists them. The address may
 	// narrow it to one word's or one person's; the page names which, with a way back to all.
 	import { m } from '#lib/paraglide/messages.js';
+	import ItemList from '#lib/editorial/ItemList.svelte';
 	import PageHead from '#lib/editorial/PageHead.svelte';
 	import { listPath } from '#lib/editorial/paths.ts';
 	import SuggestionItem from '#lib/editorial/SuggestionItem.svelte';
@@ -97,11 +98,11 @@
 			{/snippet}
 		</EmptyState>
 	{:else}
-		<ul class="list panel">
+		<ItemList>
 			{#each data.items as item (item.id)}
 				<SuggestionItem {item} people={data.people} />
 			{/each}
-		</ul>
+		</ItemList>
 	{/if}
 
 	{#if data.next !== null || data.before !== null}
@@ -133,22 +134,9 @@
 	}
 
 	.controls,
-	.list,
 	.more {
 		display: flex;
 		gap: 0.75rem;
-	}
-
-	.list {
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.panel {
-		border: 1px solid var(--color-hairline);
-		border-radius: var(--radius-lg);
-		background: var(--color-sheet);
 	}
 
 	.filter {
@@ -203,22 +191,6 @@
 		flex-direction: column;
 	}
 
-	.h .list {
-		flex-direction: column;
-		gap: 0;
-		padding: 0.25rem 1rem;
-	}
-
-	.h .list > :global(li:last-child) {
-		border-bottom: 0;
-	}
-
-	@media (width < 30rem) {
-		.h .list {
-			padding-inline: 0.75rem;
-		}
-	}
-
 	.v {
 		flex-direction: row;
 		align-items: flex-start;
@@ -227,7 +199,6 @@
 	}
 
 	.v .controls,
-	.v .list,
 	.v .more {
 		flex-direction: row;
 		align-items: flex-start;
@@ -248,15 +219,6 @@
 
 	.v .clear {
 		padding: 0.625rem 0.25rem;
-	}
-
-	.v .list {
-		gap: 0;
-		padding: 0.75rem 0.25rem;
-	}
-
-	.v .list > :global(li:last-child) {
-		border-right: 0;
 	}
 
 	.v .more {

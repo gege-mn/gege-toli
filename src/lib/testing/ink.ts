@@ -116,6 +116,29 @@ export async function signIn(context: BrowserContext, baseURL: string, seeded: S
 	]);
 }
 
+/** Text with a digit in it that does not lie on its side with the column. */
+export const uprightDigits = (page: Page): Promise<string[]> =>
+	page.evaluate(() => {
+		const found = new Set<string>();
+		const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+		while (walker.nextNode()) {
+			const e = walker.currentNode.parentElement;
+			const text = walker.currentNode.textContent ?? '';
+			if (!e || !/[0-9᠐-᠙]/.test(text)) continue;
+			if (e.closest('script, style, noscript, template, option, textarea')) continue;
+			if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+			const s = getComputedStyle(e);
+			if (s.clipPath === 'inset(50%)' || e.closest('.vh')) continue;
+			if (
+				!s.writingMode.startsWith('vertical') ||
+				s.textOrientation === 'upright' ||
+				s.textCombineUpright !== 'none'
+			)
+				found.add(`"${text.trim().slice(0, 32)}" in ${e.tagName.toLowerCase()}.${e.className}`);
+		}
+		return [...found];
+	});
+
 export type Box = { left: number; top: number; right: number; bottom: number };
 
 /** What is wrong with the page's ink, said in words; nothing when every word is in its place. */

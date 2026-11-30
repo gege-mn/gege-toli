@@ -1,3 +1,4 @@
+import { dayOf } from '../day.ts';
 import { diffWords } from '../diff.ts';
 import type { EntryLink, EventView } from '../history.ts';
 import { formatEvent, type EventType } from '../events/event.ts';
@@ -272,7 +273,7 @@ export async function reviewsBefore(db: D1Database, start: Foundation): Promise<
 		 FROM words WHERE json_extract(doc, '$.review.by') IS NOT NULL
 		   AND json_extract(doc, '$.review.date') <= ?
 		 GROUP BY date, by ORDER BY date DESC, by`,
-		start.at.slice(0, 10)
+		dayOf(start.at)
 	);
 	const named = await people(db, [...new Set(rows.map((r) => r.by))]);
 	return rows.map((r) => ({

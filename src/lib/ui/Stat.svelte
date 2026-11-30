@@ -101,7 +101,7 @@
 		font-size: 1rem;
 	}
 
-	.v :global(.mongol) {
+	.stat.v :global(.mongol) {
 		--leading: 1.4;
 		max-height: 10rem;
 	}
