@@ -34,7 +34,9 @@ At 1024×700 and on a phone on its side, on the bichig site:
    both whole at the right, and with the offer showing (a browser set to
    Cyrillic or English), the offer in the bar's row, covering nothing.
 9. Admin: a rollback with many events, and a person with many badges.
-10. Suggestions under the home search field: inside the window?
+10. Suggestions under the home search field (at its right on the bichig site):
+    inside the window? In Safari and Firefox, does the bichig field stand in a
+    column, its caret and selection with it, and do ↓ and ↑ move a letter?
 
 ## Moving about
 

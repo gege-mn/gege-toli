@@ -4,7 +4,7 @@ import { settled } from '../../lib/testing/settle.ts';
 // The home page, the search and a spelling's page, measured in all three
 // languages at titem's sizes: the field whole and in the window, the first
 // word found on the first screen, rows of one height, the query said back
-// with a count in Latin digits, and the suggestions under the field.
+// with a count in Latin digits, and the suggestions beside the line typed.
 
 const SMALLEST = { width: 320, height: 568 };
 const SIZES = [
@@ -38,7 +38,11 @@ async function fieldInSight(page: Page) {
 	expect(field.left, 'the field starts in the window').toBeGreaterThanOrEqual(-SLACK);
 	expect(field.right, 'the field ends in the window').toBeLessThanOrEqual(size.width + SLACK);
 	expect(field.top, 'the field is in the window').toBeGreaterThanOrEqual(-SLACK);
-	expect(field.bottom, 'the field is clear of the tool bar').toBeLessThanOrEqual(tray.top + SLACK);
+	expect(
+		field.bottom <= tray.top + SLACK || field.left >= tray.right - SLACK,
+		'the field is clear of the tool bar'
+	).toBe(true);
+	expect(field.bottom, 'the field ends in the window').toBeLessThanOrEqual(size.height + SLACK);
 	// The smallest field keeps its keyboard and gives up the button that searches.
 	const button = await boxOf(page, 'main form.search button:visible >> nth=-1');
 	expect(button.right, 'the search button is inside the field').toBeLessThanOrEqual(
@@ -179,7 +183,7 @@ for (const language of LANGUAGES) {
 		test.describe('on a phone', () => {
 			test.use({ viewport: { width: 390, height: 844 } });
 
-			test('the suggestions open under the field, in the window', async ({ page }) => {
+			test('the suggestions open beside what is typed, in the window', async ({ page }) => {
 				await page.goto(prefix || '/');
 				await settled(page);
 				const input = page.locator('main form.search input');
@@ -189,9 +193,16 @@ for (const language of LANGUAGES) {
 				await expect(list).toBeVisible();
 				const box = await boxOf(page, 'main [role="listbox"]');
 				const field = await boxOf(page, 'main form.search .bar');
-				expect(box.top, 'the list starts under the field').toBeGreaterThanOrEqual(
-					field.bottom - SLACK
-				);
+				if (vertical) {
+					expect(box.left, 'the list starts right of the field').toBeGreaterThanOrEqual(
+						field.right - SLACK
+					);
+					expect(Math.abs(box.top - field.top), 'level with its top').toBeLessThanOrEqual(SLACK);
+				} else {
+					expect(box.top, 'the list starts under the field').toBeGreaterThanOrEqual(
+						field.bottom - SLACK
+					);
+				}
 				expect(box.left).toBeGreaterThanOrEqual(-SLACK);
 				expect(box.right).toBeLessThanOrEqual(390 + SLACK);
 				expect(box.bottom, 'the list ends in the window').toBeLessThanOrEqual(844 + SLACK);
@@ -203,6 +214,87 @@ for (const language of LANGUAGES) {
 		});
 	});
 }
+
+test.describe('the bichig field stands in a column', () => {
+	const PAGES = ['/', '/search', q('гал'), '/w/3230', '/s/' + encodeURIComponent('жмхщ'), '/nope'];
+	for (const size of [SMALLEST, ...SIZES]) {
+		test(`at ${size.width}×${size.height}`, async ({ page }) => {
+			await page.setViewportSize(size);
+			for (const path of PAGES) {
+				await page.goto(path);
+				await settled(page);
+				const input = page.locator('main form.search input');
+				expect(await input.evaluate((e) => getComputedStyle(e).writingMode), path).toBe(
+					'vertical-lr'
+				);
+				const bar = await boxOf(page, 'main form.search .bar');
+				const tall = bar.bottom - bar.top;
+				expect(tall, `${path}: a column`).toBeGreaterThan(3 * (bar.right - bar.left));
+				// All of the page's height, as its other columns have it.
+				const room = await page.locator('.canvas').evaluate((c) => {
+					const style = getComputedStyle(c);
+					return c.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+				});
+				expect(Math.abs(tall - room), `${path}: as tall as the page`).toBeLessThanOrEqual(2);
+				const typed = (await input.boundingBox())!;
+				expect(typed.height, `${path}: room to type`).toBeGreaterThan(96);
+			}
+		});
+	}
+
+	test('and the home page’s columns end level with it', async ({ page }) => {
+		for (const size of [SIZES[2], SIZES[3], { width: 1920, height: 1080 }]) {
+			await page.setViewportSize(size);
+			await page.goto('/');
+			await settled(page);
+			const bar = await boxOf(page, 'main form.search .bar');
+			for (const part of ['.glance', '.paths .cards']) {
+				const box = await boxOf(page, `main ${part}`);
+				expect(Math.abs(box.top - bar.top), `${part}, its top`).toBeLessThanOrEqual(2);
+				expect(Math.abs(box.bottom - bar.bottom), `${part}, its foot`).toBeLessThanOrEqual(2);
+			}
+			const list = await boxOf(page, 'main .ruled .entry-list');
+			expect(Math.abs(list.bottom - bar.bottom), 'the list, its foot').toBeLessThanOrEqual(6);
+			const feet = await page
+				.locator('main .statuses .number')
+				.evaluateAll((all) => all.map((e) => e.getBoundingClientRect().bottom));
+			expect(Math.max(...feet) - Math.min(...feet), 'the numbers end level').toBeLessThanOrEqual(1);
+		}
+	});
+
+	test('its caret goes up and down, past a letter and its selector together', async ({ page }) => {
+		await page.goto('/');
+		await settled(page);
+		const input = page.locator('main form.search input');
+		await expect(input).toHaveAttribute('role', 'combobox');
+		await input.fill('\u1830\u1820\u1836\u180B\u1822');
+		const at = () =>
+			input.evaluate((e) => [
+				(e as HTMLInputElement).selectionStart,
+				(e as HTMLInputElement).selectionEnd
+			]);
+		await page.keyboard.press('ArrowUp');
+		expect(await at()).toEqual([4, 4]);
+		await page.keyboard.press('ArrowUp');
+		expect(await at()).toEqual([2, 2]);
+		await page.keyboard.press('Shift+ArrowDown');
+		expect(await at()).toEqual([2, 4]);
+		await page.keyboard.press('ArrowUp');
+		expect(await at()).toEqual([2, 2]);
+	});
+
+	test('what is typed past its foot is kept in sight', async ({ page }) => {
+		await page.setViewportSize({ width: 844, height: 390 });
+		await page.goto('/');
+		await settled(page);
+		const input = page.locator('main form.search input');
+		await input.click();
+		await page.keyboard.type('хайрцаглагдсан хайрцаглагдсан хайрцаглагдсан');
+		const scrolled = await input.evaluate((e) => [e.scrollTop, e.scrollHeight - e.clientHeight]);
+		expect(scrolled[1]).toBeGreaterThan(0);
+		expect(scrolled[0]).toBeGreaterThanOrEqual(scrolled[1] - 2);
+	});
+});
 
 /** Every bichig list on a page: its panel, and each tile's box. */
 const listBoxes = (page: Page) =>

@@ -5,7 +5,7 @@ import { settled } from '../testing/settle.ts';
 // the error page, in all three languages at titem's sizes. On the bichig
 // canvas every column ends above the tool bar and clear of the rail, nothing
 // Cyrillic longer than a typed example lies on its side, and a field lies
-// flat in the window; across, no page is wider than the window. Numbers are
+// flat in the window, but for the search's, which stands in a column; across, no page is wider than the window. Numbers are
 // Latin digits everywhere. `shell.e2e.ts` measures the shell around them.
 
 const SIZES = [
@@ -110,7 +110,7 @@ function measure(page: Page): Promise<Measured> {
 			rail: rail ? box('rail', rail.getBoundingClientRect()) : undefined,
 			texts,
 			sideways,
-			fields: [...main.querySelectorAll('input:not([type="hidden"])')]
+			fields: [...main.querySelectorAll('input:not([type="hidden"]):not(.search.v input)')]
 				.filter((e) => e.getBoundingClientRect().width > 0)
 				.map((e) => box(label(e), e.getBoundingClientRect())),
 			digits

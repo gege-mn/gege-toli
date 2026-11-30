@@ -42,13 +42,13 @@ const REJECTED = [4786, 10630];
 type Room = { tall: number; face?: number; least?: number };
 const ROOM: Record<'down' | 'across', Record<string, { one: Room; pair: Room }>> = {
 	down: {
-		'320×568': { one: { tall: 164, face: 75 }, pair: { tall: 174, face: 32.5 } },
-		'360×740': { one: { tall: 336, face: 100 }, pair: { tall: 146 } },
-		'390×844': { one: { tall: 440, face: 106 }, pair: { tall: 198, face: 88.8 } },
-		'667×375': { one: { tall: 207 }, pair: { tall: 179 } },
-		'844×390': { one: { tall: 222 }, pair: { tall: 194 } },
-		'1280×800': { one: { tall: 464, face: 192 }, pair: { tall: 464, face: 192 } },
-		'1440×900': { one: { tall: 564, face: 192 }, pair: { tall: 564, face: 192 } }
+		'320×568': { one: { tall: 268, face: 127 }, pair: { tall: 174, face: 32.5 } },
+		'360×740': { one: { tall: 440, face: 152 }, pair: { tall: 146 } },
+		'390×844': { one: { tall: 544, face: 128 }, pair: { tall: 198, face: 81 } },
+		'667×375': { one: { tall: 267, face: 120 }, pair: { tall: 179 } },
+		'844×390': { one: { tall: 282, face: 120 }, pair: { tall: 194 } },
+		'1280×800': { one: { tall: 540, face: 192 }, pair: { tall: 540, face: 192 } },
+		'1440×900': { one: { tall: 640, face: 192 }, pair: { tall: 640, face: 192 } }
 	},
 	across: {
 		'320×568': { one: { tall: 146 }, pair: { tall: 100, least: 20 } },
@@ -256,14 +256,24 @@ for (const language of LANGUAGES) {
 						true
 					);
 
-					// The field for the next word above the canvas, in the first screen.
+					// The field for the next word above the canvas, or in columns before it, in the
+					// first screen; a bichig phone too narrow for both has it next, wholly.
 					expect(m.field, 'the search field').not.toBeNull();
-					if (size.height >= 544) {
-						expect(m.field!.bottom, 'the field above the canvas').toBeLessThanOrEqual(
-							m.panel.top + SLACK
+					if (language.vertical && size.width < 384) {
+						expect(m.field!.left, 'the field after the canvas').toBeGreaterThanOrEqual(
+							m.window.width - SLACK
 						);
+					} else {
+						if (language.vertical)
+							expect(m.field!.right, 'the field before the canvas').toBeLessThanOrEqual(
+								m.panel.left + SLACK
+							);
+						else if (size.height >= 544)
+							expect(m.field!.bottom, 'the field above the canvas').toBeLessThanOrEqual(
+								m.panel.top + SLACK
+							);
+						expect(inside(m.field!, seen), `${show(m.field!)} out of the first screen`).toBe(true);
 					}
-					expect(inside(m.field!, seen), `${show(m.field!)} out of the first screen`).toBe(true);
 
 					// A narrow toolbar, its words short; icons alone where room is short.
 					if (!language.vertical) {

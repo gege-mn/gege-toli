@@ -834,11 +834,15 @@ the rest.
   rows of one height across, as many whole ones as the window has room for
   under the field, each word measured (`measureLength`) and sized to its row, a
   word too long for that at 0.8rem left to its Cyrillic and romanization. On
-  the bichig site they are columns of one width and height running to the
-  right, the word and its Cyrillic on its side, snapped so that only whole ones
-  show: ↓ and ↑ walk them, and → and ← too once one is under the keyboard
-  (`aria-orientation="horizontal"`), the wheel goes along them, and the one
-  under the keyboard is always in sight.
+  the bichig site the field stands in a column (the native input in
+  `vertical-lr`: bichig joined, Cyrillic and Latin on their side) and they are
+  columns of one width at its right, level with its top, snapped so that only
+  whole ones show and kept above a phone's keyboard; where too few fit, the
+  page moves on until the field is at its start. → and ← walk them
+  (`aria-orientation="horizontal"`), ↓ and ↑ move the caret down and up what is
+  typed (`caret.ts`: browsers take them for the ends of a field of one column)
+  and ↓ at its end goes on into the list; the wheel goes along them, and the
+  one under the keyboard is always in sight.
 - `/search` groups a page of hits (`groupHits`, `src/lib/search/results.ts`):
   live misspellings first as "did you mean", then headword, other spelling,
   bichig, romanization, loose and substring, entries matched by one form side
@@ -1217,11 +1221,16 @@ the history.
 - **One component per page, laid out by mode** (`isVertical()`): pages build
   from `src/lib/ui`, whose components lay themselves out in either mode.
 - **The search field and its keyboard.** The field keeps its bichig keyboard
-  button at every width: a narrow one gives up the lens, the cross, then the
-  button that searches. `Dialog` is as large as what it holds, up to the
+  button at every width: across, a narrow one gives up the lens, the cross,
+  then the button that searches. `Dialog` is as large as what it holds, up to the
   window; then its body scrolls and its title and actions stay. A suggestion
   is a row as tall as its word needs, its script in a tile of its own; in a
   narrow list the romanization gives way to the Cyrillic, which is never cut.
+  On the bichig site the field is a column the height of its page (`--field`),
+  in the order the page across has it: the heading, the field, what it leads to.
+- **The bichig home is the page across turned**: the same parts in the same
+  order, each a column or a stack as tall as the canvas, so all of them start
+  and end level.
 - **Forms on the canvas.** Text fields, `ScriptInput` and Turnstile lie flat
   even on the bichig site; a page puts them in a box marked `data-scrolls`,
   which scrolls down inside itself, and `canvas.ts` leaves the wheel to that
@@ -1244,7 +1253,8 @@ the history.
 - **The entry page** follows titem's name page: the bichig on the dotted
   canvas as large as its room allows (`length.ts` measures the drawn word),
   `EntryActions` (titem's dark toolbar) beside it, the Cyrillic under it as
-  the `h1`, the search field above holding it, selected when pressed into. A
+  the `h1`, the search field above it (before it, on the bichig site) holding it, selected
+  when pressed into. A
   rejected word and the right one stand as a pair of one size, the button to
   the right one directly by them and always in the first screen. Its standing is a sentence, not a label; misspellings are cards,
   what is wrong in each marked (`Misspellings`, also in the history); the romanization, the kind of word and the

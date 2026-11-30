@@ -22,6 +22,7 @@
 	import Pagination from '#lib/ui/Pagination.svelte';
 	import SearchBox from '#lib/ui/SearchBox.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import Stage from '#lib/ui/Stage.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import { say, type Message } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
@@ -75,8 +76,19 @@
 	index={false}
 />
 
+{#snippet foundLine()}
+	<p class="found">
+		<span class="query" lang={vertical ? undefined : 'mn'}>«{data.q}»</span>
+		<span class="count"><Text of={say(m.search_found, { count: found })} /></span>
+	</p>
+{/snippet}
+
 <div class={['search-page', vertical ? 'v' : 'h']}>
-	<h1><Text of={m.search_title} /></h1>
+	<div class="title">
+		<h1><Text of={m.search_title} /></h1>
+		<!-- In columns what was found stands under the heading, beside the field. -->
+		{#if vertical && results && results.hits.length > 0}{@render foundLine()}{/if}
+	</div>
 	<div class="main">
 		<div class="field">
 			<SearchBox
@@ -125,11 +137,8 @@
 					{:else}
 						<Examples class="tries" />
 					{/if}
-				{:else}
-					<p class="found">
-						<span class="query" lang={vertical ? undefined : 'mn'}>«{data.q}»</span>
-						<span class="count"><Text of={say(m.search_found, { count: found })} /></span>
-					</p>
+				{:else if !vertical}
+					{@render foundLine()}
 				{/if}
 
 				{#if grouped.didYouMean.length > 0}
@@ -183,6 +192,7 @@
 			</div>
 		{/if}
 	</div>
+	{#if !results || (results.hits.length === 0 && !data.near)}<Stage />{/if}
 </div>
 
 <style>
@@ -245,7 +255,8 @@
 		gap: 1.25rem 2rem;
 	}
 
-	.h .main {
+	.h .main,
+	.h .title {
 		display: contents;
 	}
 
@@ -346,22 +357,27 @@
 
 	/* ---------- in columns ---------- */
 
-	/* From the left: the heading; then the field lying flat at the top, level
-	   with it, and under the field what was found, the lists and the pages,
-	   so that even a phone shows results on its first screen, as titem's name
-	   page shows its spelling under the field. */
+	/* From the left: the heading, and under it how many were found; the field
+	   in its column; then the lists, each as tall as the page. */
 	.v {
-		--field: min(30rem, calc(100vw - var(--rail) - 2 * var(--space) - 5.25rem));
-		--above: 4.75rem;
+		--field: 100%;
 		display: flex;
 		align-items: stretch;
-		gap: clamp(1.25rem, 3vw, 2rem);
+		flex: 1;
+		gap: clamp(0.75rem, 2vw, 1.5rem);
+		height: 100%;
+	}
+
+	.v .title {
+		display: flex;
+		flex: none;
+		flex-direction: column;
+		gap: 1.5rem;
 		height: 100%;
 	}
 
 	.v h1 {
 		flex: none;
-		padding-top: 0.25rem;
 		font-size: clamp(1.875rem, min(3.4vw, 6vh), 2.75rem);
 		font-weight: 400;
 	}
@@ -374,17 +390,15 @@
 	.v .main {
 		display: flex;
 		flex: none;
-		flex-direction: column;
-		gap: 1rem;
+		gap: clamp(0.75rem, 2vw, 1.5rem);
 		height: 100%;
 	}
 
 	.v .field {
 		display: flex;
 		flex: none;
-		flex-direction: column;
-		gap: 1rem;
-		width: var(--field);
+		gap: clamp(0.75rem, 2vw, 1.5rem);
+		height: 100%;
 	}
 
 	.v .prompt {
@@ -393,65 +407,53 @@
 
 	.v .prompt :global(.mongol) {
 		--leading: 1.4;
-		max-height: calc(var(--room) - var(--above));
+		max-height: var(--room);
 	}
 
-	/* The chips go down beside their label, so a phone has them on the canvas. */
 	.v .start {
-		width: max-content;
 		align-items: flex-start;
 		gap: 1.25rem;
 	}
 
-	.v .start :global(.examples ul) {
-		flex-direction: column;
-		align-items: flex-start;
-	}
-
-	/* The canvas's height less the field's above it. */
 	.v .body {
-		--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--above));
 		display: flex;
-		flex: 1;
+		flex: none;
 		align-items: stretch;
 		gap: 1.25rem;
-		min-height: 0;
+		height: 100%;
 	}
 
-	.v .found,
+	.v .found {
+		display: flex;
+		flex: 1;
+		justify-content: center;
+		gap: 0.25rem;
+		min-height: 0;
+		font-size: 1.0625rem;
+	}
+
 	.v .none {
 		display: flex;
 		flex: none;
 		align-items: flex-start;
-		gap: 0.375rem;
+		gap: 0.875rem;
 		max-height: 100%;
 	}
 
 	.v .count :global(.mongol),
-	.v :global(.list .head .mongol) {
+	.v :global(.list .head .mongol),
+	.v .none :global(.mongol) {
 		--leading: 1.4;
 		max-height: var(--room);
 	}
 
-	.v .none :global(.mongol) {
-		--leading: 1.4;
-		max-height: calc(var(--room) - 0.75rem);
-	}
-
 	/* What was asked lies in its own column, as data does; how many beside it. */
-	.v .found {
-		padding-top: 0.25rem;
-		font-size: 1.0625rem;
-	}
-
 	.v .query {
-		writing-mode: vertical-lr;
+		max-height: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
 		white-space: nowrap;
-	}
-
-	.v .none {
-		gap: 0.875rem;
-		padding-top: 0.25rem;
+		writing-mode: vertical-lr;
 	}
 
 	.v .none .mark {
@@ -476,26 +478,16 @@
 		flex: none;
 	}
 
-	/* A phone on its side: what to try beside how to search, not under it, and
-	   what no results say beside the field. */
+	/* A phone on its side has no height under the heading: what was found
+	   stands beside it. */
 	@media (height < 34rem) {
-		.v .field {
-			flex-flow: row wrap;
-			align-content: flex-start;
-		}
-
-		.v .prompt :global(.mongol) {
-			max-height: calc(var(--room) - 5rem);
-		}
-
-		.v .field :global(.examples) {
-			flex: 1;
-			min-width: 0;
-		}
-
-		.v .main:has(.none) {
-			--above: 0rem;
+		.v .title {
 			flex-direction: row;
+			gap: 0.75rem;
+		}
+
+		.v .found {
+			flex: none;
 		}
 	}
 </style>

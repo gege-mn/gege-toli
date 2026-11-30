@@ -17,11 +17,13 @@
 		head?: Snippet;
 		/** `accent` for a list set apart: "did you mean". */
 		tone?: 'plain' | 'accent';
+		/** On the bichig site, the most tiles down a column, however tall the page. */
+		down?: number;
 		class?: string;
 		children: Snippet;
 	};
 
-	let { label, head, tone = 'plain', class: className, children }: Props = $props();
+	let { label, head, tone = 'plain', down, class: className, children }: Props = $props();
 
 	const vertical = isVertical();
 
@@ -57,7 +59,7 @@
 			const value = style.getPropertyValue('--cell-base').trim();
 			const rem = px(getComputedStyle(document.documentElement).fontSize) || 16;
 			const base = (px(value) || 11) * (value.endsWith('px') ? 1 : rem);
-			const count = Math.max(1, Math.round(room / base));
+			const count = Math.min(down ?? Infinity, Math.max(1, Math.round(room / base)));
 			panel.style.setProperty('--fit-room', `${Math.floor(room)}px`);
 			panel.style.setProperty('--cell', `${Math.floor(room / count)}px`);
 			// Where a column holds one tile, a long word's fills it as any other does.

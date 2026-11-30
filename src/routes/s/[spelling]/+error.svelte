@@ -106,15 +106,14 @@
 	}
 
 	/* In columns, from the left: what was asked and what happened, then the
-	   field lying flat on top, as titem lays its search, and under it why and
-	   what to do. */
+	   field in its column, why, and what to do. */
 	.v {
+		--field: 100%;
 		display: flex;
 		align-items: flex-start;
-		gap: 1.25rem;
+		gap: clamp(0.75rem, 2vw, 1.25rem);
 		flex: 1;
 		height: 100%;
-		padding-top: 0.25rem;
 	}
 
 	.v .mark {
@@ -142,45 +141,22 @@
 	}
 
 	.v .rest {
-		--field: 100%;
-		display: grid;
 		flex: none;
-		grid-template-areas: 'field field' 'hint new';
-		grid-template-rows: auto minmax(0, 1fr);
-		grid-template-columns: auto 1fr;
-		gap: 1rem 1.25rem;
-		align-self: stretch;
-		/* On a phone, what the columns leave of the window. */
-		width: min(26rem, calc(100vw - var(--rail) - 2 * var(--space) - 8rem));
-		min-width: 12rem;
+		flex-direction: row;
+		gap: clamp(0.75rem, 2vw, 1.25rem);
+		width: auto;
+		height: 100%;
 	}
 
 	.v .field {
-		grid-area: field;
+		width: auto;
+		height: 100%;
 		padding-top: 0;
-	}
-
-	.v .hint {
-		grid-area: hint;
-		min-height: 0;
 	}
 
 	.v .hint :global(.mongol) {
 		--leading: 1.4;
-		max-height: calc(var(--room) - 5rem);
-	}
-
-	.v .new {
-		grid-area: new;
-	}
-
-	/* The smallest phone has no room for the field beside the columns: it takes
-	   the next screen. */
-	@media (width < 22.5rem) {
-		.v .rest {
-			width: calc(100vw - var(--rail) - 2 * var(--space));
-			margin-left: calc(100vw - var(--rail) - var(--space) - 8rem);
-		}
+		max-height: var(--room);
 	}
 
 	/* A phone on its side: the question and the field on the first screen. */
@@ -207,16 +183,6 @@
 
 		.h .hint {
 			flex: 1 0 100%;
-		}
-
-		.v .rest {
-			grid-template-areas: 'field hint new';
-			grid-template-rows: minmax(0, 1fr);
-			grid-template-columns: minmax(0, 1fr) auto auto;
-		}
-
-		.v .hint :global(.mongol) {
-			max-height: calc(var(--room) - 0.25rem);
 		}
 
 		.h .field {

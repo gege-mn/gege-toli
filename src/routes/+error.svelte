@@ -147,8 +147,9 @@
 
 	/* In columns, from the left, each part pinned to the top: the number
 	   lies on its side as any Latin run does in a column, what happened, the
-	   search, which lies flat as fields do, and where to go. */
+	   search in its column, and where to go. */
 	.v {
+		--field: 100%;
 		flex: 1;
 		align-items: flex-start;
 		gap: clamp(1.25rem, 3vw, 2rem);
@@ -183,8 +184,8 @@
 		max-height: var(--room);
 	}
 
-	.v .search :global(form) {
-		width: min(22rem, calc(100vw - var(--rail) - 4 * var(--space)));
+	.v .search {
+		height: 100%;
 	}
 
 	@media (width < 40rem) {
@@ -207,14 +208,6 @@
 
 		.v .words :global(.mongol) {
 			max-height: calc(var(--room) / 2);
-		}
-
-		.v .search {
-			flex-direction: column-reverse;
-		}
-
-		.v .search :global(form) {
-			width: calc(100vw - var(--rail) - 2 * var(--space) - 9rem);
 		}
 	}
 </style>

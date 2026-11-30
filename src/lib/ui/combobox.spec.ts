@@ -118,14 +118,20 @@ describe('the keys of the combobox', () => {
 		expect(after(state({ active: 0 }), 'ArrowUp').active).toBe(-1);
 	});
 
-	it('walk options that stand side by side with → and ← too, but not from the field', () => {
-		const walk = (s: ListState, key: string) => onKey(s, key, false, true);
-		expect(walk(state({ active: 0 }), 'ArrowRight')).toMatchObject({ state: { active: 1 } });
-		expect(walk(state({ active: 2 }), 'ArrowRight')).toMatchObject({ state: { active: -1 } });
-		expect(walk(state({ active: 0 }), 'ArrowLeft')).toMatchObject({ state: { active: -1 } });
-		expect(walk(state({ active: 1 }), 'ArrowDown')).toMatchObject({ state: { active: 2 } });
-		expect(walk(state(), 'ArrowRight')).toEqual({ do: 'none' });
-		expect(walk(state({ open: false, active: 1 }), 'ArrowLeft')).toEqual({ do: 'none' });
+	it('in a column, → and ← walk the options beside it, and ↓ ↑ stay in what is typed', () => {
+		const press = (s: ListState, key: string, atEnd = true) => onKey(s, key, false, { atEnd });
+		expect(press(state(), 'ArrowRight')).toMatchObject({ state: { active: 0 } });
+		expect(press(state({ active: 0 }), 'ArrowRight')).toMatchObject({ state: { active: 1 } });
+		expect(press(state({ active: 2 }), 'ArrowRight')).toMatchObject({ state: { active: -1 } });
+		expect(press(state({ active: 0 }), 'ArrowLeft')).toMatchObject({ state: { active: -1 } });
+		expect(press(state({ active: 1 }), 'ArrowDown')).toMatchObject({ state: { active: 2 } });
+		expect(press(state({ active: 1 }), 'ArrowUp')).toMatchObject({ state: { active: 0 } });
+		expect(press(state(), 'ArrowLeft')).toEqual({ do: 'none' });
+		expect(press(state(), 'ArrowUp')).toEqual({ do: 'none' });
+		expect(press(state(), 'ArrowDown', false)).toEqual({ do: 'none' });
+		expect(press(state(), 'ArrowDown')).toMatchObject({ state: { active: 0 } });
+		expect(press(state({ open: false }), 'ArrowRight')).toEqual({ do: 'none' });
+		expect(press(state({ open: false }), 'ArrowDown')).toMatchObject({ state: { active: 0 } });
 	});
 
 	it('do nothing with no options', () => {

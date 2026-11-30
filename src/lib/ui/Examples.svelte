@@ -91,10 +91,16 @@
 		padding: 0.25rem;
 	}
 
-	/* On the bichig site the label stands in a column before the chips. */
-	.v {
+	/* On the bichig site the same row turned: the label at the head of a column,
+	   the chips under it, each a pill with its word down its middle. */
+	.v,
+	.v ul {
+		flex-direction: column;
 		flex-wrap: nowrap;
-		align-items: flex-start;
+	}
+
+	.v {
+		gap: 0.875rem;
 	}
 
 	.v .label {
@@ -103,5 +109,31 @@
 
 	.v .label :global(.mongol) {
 		--leading: 1.3;
+	}
+
+	.v .chip {
+		min-width: 3.25rem;
+		min-height: 3.25rem;
+		padding: 0.875rem 0.375rem;
+		font-size: 1rem;
+		writing-mode: vertical-lr;
+	}
+
+	.v .chip :global(.bichig) {
+		font-size: 1.125rem !important;
+	}
+
+	/* A phone on its side: the label beside the chips, two over two. */
+	@media (height < 34rem) {
+		.v {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+
+		.v ul {
+			display: grid;
+			grid-template-rows: repeat(2, auto);
+			grid-auto-flow: column;
+		}
 	}
 </style>

@@ -1373,29 +1373,29 @@
 
 	/* ---------- in columns ---------- */
 
-	/* Read left to right: what the page is; the field lying flat at the top
-	   and under it the canvas, the word filling it; how far the word can be
-	   trusted and how it is mistyped; then each thing known a group of
-	   columns behind a hairline. */
+	/* Read left to right: what the page is; the field in its column; the canvas,
+	   the word filling it; how far the word can be trusted and how it is mistyped;
+	   then each thing known a group of columns behind a hairline. */
 	.v {
-		--field: clamp(15rem, 24vw, 20rem);
-		display: grid;
-		grid-template-rows: auto minmax(0, 1fr);
-		grid-auto-columns: max-content;
-		grid-auto-flow: column;
-		gap: 1rem clamp(1.25rem, 3vw, 2.5rem);
+		--field: 100%;
+		display: flex;
+		gap: clamp(1.25rem, 3vw, 2.5rem);
 		height: 100%;
 	}
 
-	.v .ask,
+	.v .ask {
+		display: flex;
+		flex: none;
+		align-items: flex-start;
+		gap: clamp(0.75rem, 2vw, 1.5rem);
+		height: 100%;
+	}
+
 	.v .stage {
 		display: contents;
 	}
 
 	.v .heading {
-		grid-row: 1 / -1;
-		grid-column: 1;
-		padding-top: 0.25rem;
 		font-size: clamp(1.875rem, min(3.4vw, 6vh), 2.75rem);
 		font-weight: 400;
 		letter-spacing: 0;
@@ -1406,29 +1406,24 @@
 		max-height: var(--room);
 	}
 
-	.v :global(.field) {
-		grid-row: 1;
-		grid-column: 2;
-	}
-
 	.v .panel {
-		grid-row: 2;
-		grid-column: 2;
-		/* Room down the column: the page's, less the field above, the
-		   canvas's edges and the caption under the word. */
-		--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 12rem);
+		/* Room down the column: the page's, less the canvas's edges and the
+		   caption under the word. */
+		--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 7.25rem);
 		--across: 30rem;
 		--max: 12rem;
+		flex: none;
 		gap: 1.5rem;
-		min-width: var(--field);
+		min-width: clamp(15rem, 24vw, 20rem);
+		height: 100%;
 		min-height: 0;
 		padding: 1.5rem;
 	}
 
 	.v .side,
 	.v .about {
-		grid-row: 1 / -1;
 		display: flex;
+		flex: none;
 		gap: var(--space);
 		max-height: 100%;
 		min-height: 0;
@@ -1704,55 +1699,52 @@
 		align-items: center;
 	}
 
-	/* A phone, as titem's: the heading and the field across the top, the
-	   field at the foot of the heading; under them the canvas, as wide as the
-	   window, the word filling it. */
+	/* A phone: the field, whose own hint says what it is for, and beside it the
+	   canvas to the window's edge, its toolbar under the word. */
 	@media (width < 40rem) {
 		.v {
-			--window: calc(100vw - var(--rail) - 2 * var(--space));
-			--field: calc(var(--window) - 3.25rem - 1rem);
-			--head: 8.75rem;
-			column-gap: 1rem;
+			--window: calc(100vw - var(--rail) - 2 * var(--space) - 4.25rem);
+			gap: 0.75rem;
 		}
 
-		.v {
-			/* A word written beside the right one may widen the canvas, and the page. */
-			grid-template-columns: 3.25rem minmax(var(--field), max-content);
-		}
-
-		/* The row is as tall as the heading, which is whole: the field at its
-		   foot, the canvas under both. */
 		.v .heading {
-			grid-row: 1;
-			padding-top: 0;
-			font-size: 1.5rem;
-		}
-
-		.v .heading :global(.mongol) {
-			max-height: var(--head);
-		}
-
-		.v :global(.field) {
-			align-self: end;
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
 		}
 
 		.v .panel {
-			grid-column: 1 / span 2;
-			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--head) - 8.25rem);
-			--across: calc(var(--window) - 2rem - 6.25rem);
+			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 10.5rem);
+			--across: calc(var(--window) - 1.75rem);
+			--toolbar: row;
 			gap: 0.875rem;
 			min-width: var(--window);
 			padding: 1rem 0.875rem;
+		}
+
+		.v .panel-head {
+			display: none;
+		}
+
+		.v .panel:not(.pair) .word {
+			grid-template-areas:
+				'tag also'
+				'script also'
+				'caption also'
+				'tools tools';
+			grid-template-columns: auto auto;
+			grid-template-rows: auto auto auto auto;
 		}
 
 		/* Too narrow for two words side by side: the wrong one over the right
 		   one, each half the room down, the arrow turned to point down; the
 		   toolbar and the way to the right one in a column beside them. */
 		.v .panel.pair {
-			--room: calc(
-				(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--head) - 1rem - 2rem - 8rem) / 2
-			);
-			--across: calc(var(--window) - 2rem - 8rem);
+			--room: calc((100dvh - var(--bar) - var(--tray) - 0.25rem - 2rem - 8rem) / 2);
+			--across: calc(var(--window) - 2rem - 4.5rem);
+			--toolbar: column;
 			--min: 1.125rem;
 		}
 
@@ -1795,21 +1787,22 @@
 		.v .cyrillic {
 			font-size: clamp(0.875rem, calc(var(--across) / (0.56 * var(--letters))), 1.375rem);
 		}
-
-		.v .panel-head {
-			padding-right: 0.75rem;
-			font-size: 0.875rem;
-		}
 	}
 
-	/* A small phone, with no width for the canvas's own label. */
+	/* A small phone has no width for the field beside the word: it comes next. */
 	@media (width < 24rem) {
-		.v .panel {
-			--across: calc(var(--window) - 2rem - 5rem);
+		.v {
+			--window: calc(100vw - var(--rail) - 2 * var(--space));
+			gap: var(--space);
 		}
 
-		.v .panel-head {
-			display: none;
+		.v .panel {
+			order: -1;
+		}
+
+		.v .side,
+		.v .about {
+			order: 1;
 		}
 	}
 
@@ -1824,7 +1817,7 @@
 	   the toolbar under them and the way to the right one beside. */
 	@media (width < 40rem) and (34rem <= height < 44rem) {
 		.v .panel.pair {
-			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--head) - 1rem - 6.5rem);
+			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 6.5rem);
 			--across: calc(var(--window) / 2 - 4rem);
 			--toolbar: row;
 			/* The way on clear of the fade at the window's edge. */
@@ -1894,15 +1887,14 @@
 		}
 	}
 
-	/* A phone on its side: the heading, then the field over the canvas, the
-	   word as tall as the rest of the column. */
+	/* A phone on its side: the word as tall as the column. */
 	@media (height < 34rem) {
 		.v {
-			row-gap: 0.75rem;
+			gap: 0.75rem;
 		}
 
 		.v .panel {
-			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 5.75rem);
+			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 2rem);
 			--across: 12rem;
 			--min: 1rem;
 			padding: 0.875rem 1rem;
@@ -1929,7 +1921,7 @@
 
 		/* The pair and the way on in the first screen. */
 		.v .panel.pair {
-			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 7.5rem);
+			--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - 3.5rem);
 			--across: calc((100vw - var(--rail) - 20rem) / 2);
 			--min: 0.875rem;
 		}
@@ -1941,6 +1933,17 @@
 		.v .pair .objects {
 			align-self: center;
 			gap: 0.75rem;
+		}
+	}
+
+	/* A small one gives the pair the heading's room: the field says what it is. */
+	@media (height < 34rem) and (width < 52rem) {
+		.v .ask:has(+ .stage .pair) .heading {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
 		}
 	}
 </style>

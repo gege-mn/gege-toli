@@ -22,6 +22,14 @@
 	const SMALLEST = 0.7;
 	const MAX_ROWS = 4;
 	const MIN_ROWS = 2;
+
+	// On the bichig site: a column's width in rem, how many are shown at most, and
+	// how many at least before the field is brought to the window's start for them;
+	// and how tall they stand at most.
+	const COL = 4.5;
+	const MAX_COLS = 8;
+	const MIN_COLS = 4;
+	const TALL = 20;
 </script>
 
 <script lang="ts">
@@ -29,14 +37,17 @@
 	// is without JavaScript. With it, the field is a combobox that suggests
 	// words as one types (ARIA's pattern: ↓ ↑ walk the list, → ← too where it
 	// is columns, Enter goes to the word, Escape closes it), and a button opens ScriptInput for typing bichig.
-	// Bichig can also be pasted straight in. It lies flat in both modes, since
-	// what is typed in it is mostly Cyrillic or Latin.
+	// Bichig can also be pasted straight in. On the bichig site the field stands
+	// in a column, as everything there does: bichig typed into it stands joined,
+	// Cyrillic and Latin run down it on their side, and the suggestions are
+	// columns at its right.
 	import { onMount, tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Bichig from './Bichig.svelte';
 	import Button from './Button.svelte';
+	import { moveCaret } from './caret.ts';
 	import { debounce, Latest, onKey, withOptions, type ListState } from './combobox.ts';
 	import Dialog from './Dialog.svelte';
 	import Icon from './Icon.svelte';
@@ -83,6 +94,9 @@
 	/** How many whole rows of the list the window has room for. */
 	let rows = $state(MAX_ROWS);
 	let row = $state(ROW);
+	/** In columns: how many the window has room for, and how tall they stand, in px. */
+	let cols = $state(MIN_COLS);
+	let tall = $state(0);
 	let list = $state<ListState>({ open: false, active: -1, count: 0 });
 	let announcement = $state('');
 	let form = $state<HTMLFormElement>();
@@ -121,8 +135,9 @@
 	// Whole rows down to the window's end; where even two do not fit, as on a phone
 	// on its side, the field is brought to the top of the window first.
 	function makeRoom() {
-		if (vertical || !options || !form) return;
+		if (!options || !form) return;
 		const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+		if (vertical) return makeColumns(rem);
 		const room = () =>
 			(window.visualViewport?.height ?? window.innerHeight) -
 			options!.getBoundingClientRect().top -
@@ -135,6 +150,21 @@
 		if (room() < wanted * row * rem) row = grown(SMALLEST);
 		const least = row > ROW ? 1 : wanted;
 		rows = Math.min(MAX_ROWS, Math.max(least, Math.floor(room() / (row * rem))));
+	}
+
+	// Whole columns to the window's end, above a phone's keyboard; where too few fit
+	// beside the field, the page moves on until the field stands at its start.
+	function makeColumns(rem: number) {
+		const view = window.visualViewport;
+		const col = COL * rem;
+		const room = () => window.innerWidth - form!.getBoundingClientRect().right - 1.5 * rem;
+		if (room() < Math.min(MIN_COLS, items.length) * col) {
+			form!.scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'instant' });
+		}
+		cols = Math.min(MAX_COLS, items.length, Math.max(1, Math.floor(room() / col)));
+		const { top, height } = form!.getBoundingClientRect();
+		const seen = (view ? view.offsetTop + view.height : window.innerHeight) - top - 0.5 * rem;
+		tall = Math.max(6 * rem, Math.min(TALL * rem, height, seen));
 	}
 
 	/** Brings the option under the keyboard into the list's window. */
@@ -179,7 +209,15 @@
 		void document.fonts.ready.then(() => (ready = true));
 		// Focused as the page came in, before anything listened for it.
 		focused = document.activeElement === input;
-		return clear;
+		// A phone's keyboard, come up or gone.
+		const refit = () => {
+			if (list.open) makeRoom();
+		};
+		window.visualViewport?.addEventListener('resize', refit);
+		return () => {
+			window.visualViewport?.removeEventListener('resize', refit);
+			clear();
+		};
 	});
 
 	const href = (item: SuggestItem) => localize(`/w/${item.id}`);
@@ -200,8 +238,17 @@
 
 	function keydown(event: KeyboardEvent) {
 		if (!enhanced || event.isComposing) return;
-		const result = onKey(list, event.key, event.altKey, vertical);
-		if (result.do === 'none') return;
+		const plain = !event.ctrlKey && !event.metaKey;
+		const atEnd = !!input && plain && input.selectionStart === input.value.length;
+		const result = onKey(list, event.key, event.altKey, vertical ? { atEnd } : undefined);
+		if (result.do === 'none') {
+			// Browsers take ↓ and ↑ in a field of one column for its end and its start.
+			if (vertical && input && plain && !event.altKey && /^Arrow(Down|Up)$/.test(event.key)) {
+				event.preventDefault();
+				moveCaret(input, event.key === 'ArrowDown', event.shiftKey);
+			}
+			return;
+		}
 		event.preventDefault();
 		list = result.state;
 		if (result.do === 'move') follow();
@@ -227,9 +274,11 @@
 	// Measured once the script runs; the page as served carries the whole hint. The
 	// field shows as much of it as it holds whole, an example fewer at a time.
 	let width = $state(0);
+	let height = $state(0);
 	let ready = $state(false);
 	const hint = $derived.by(() => {
-		if (!enhanced || !placeholder || !ready || !input || width === 0) return placeholder;
+		const along = vertical ? height : width;
+		if (!enhanced || !placeholder || !ready || !input || along === 0) return placeholder;
 		const pen = document.createElement('canvas').getContext('2d');
 		if (!pen) return placeholder;
 		const style = getComputedStyle(input);
@@ -239,7 +288,8 @@
 			placeholder,
 			...examples.map((_, i) => examples.slice(0, examples.length - i).join(' · '))
 		];
-		const holds = width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 1;
+		const holds =
+			along - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd) - 1;
 		return texts.find((text) => pen.measureText(text).width <= holds) ?? examples[0];
 	});
 
@@ -263,6 +313,7 @@
 		<input
 			bind:this={input}
 			bind:clientWidth={width}
+			bind:clientHeight={height}
 			{id}
 			name="q"
 			type="search"
@@ -324,7 +375,7 @@
 			type="submit"
 			label={m.navSearch}
 			icon="search"
-			iconOnly={vertical}
+			iconOnly={vertical && size === 'md'}
 			variant="primary"
 			size={size === 'lg' ? 'md' : 'sm'}
 			class="go"
@@ -342,6 +393,9 @@
 			hidden={!list.open}
 			style:--row="{row}rem"
 			style:--rows={rows}
+			style:--col="{COL}rem"
+			style:--cols={cols}
+			style:--tall="{tall}px"
 			onwheel={wheel}
 		>
 			{#each items as item, i (item.id)}
@@ -405,6 +459,9 @@
 		position: relative;
 		width: 100%;
 		max-width: 40rem;
+	}
+
+	.search:not(.v) {
 		container-type: inline-size;
 	}
 
@@ -444,6 +501,11 @@
 		/* 16px or more, or iOS zooms the page in when it is focused. */
 		font-size: 1.0625rem;
 		outline: none;
+	}
+
+	/* The browser's own search field, where it has one, stands only across. */
+	input {
+		appearance: none;
 	}
 
 	input::placeholder {
@@ -643,25 +705,78 @@
 		}
 	}
 
-	/* ---------- on the bichig site: columns of one width, the word and its
-	   Cyrillic lying beside it, and only whole ones ---------- */
+	/* ---------- on the bichig site: the field stands in a column, as tall as
+	   its page has room for (`--field` to say otherwise) ---------- */
 
-	/* The field lies flat on the canvas, as wide as a phone allows (a page
-	   with columns before it says how wide in `--field`); the list hangs from
-	   it inside the window's height. */
 	.v {
-		width: var(--field, min(30rem, calc(100vw - var(--rail) - 2 * var(--space))));
+		flex: none;
+		width: max-content;
+		max-width: none;
+		height: var(--field, min(var(--room), 40rem));
 	}
 
+	/* Over the glass of the rail, which the page may have slid the field under. */
+	.v:focus-within {
+		z-index: 21;
+	}
+
+	.v .bar {
+		flex-direction: column;
+		gap: 0.5rem;
+		width: 3.5rem;
+		height: 100%;
+		padding: 0.875rem 0.3125rem 0.3125rem;
+	}
+
+	.v input {
+		width: 100%;
+		min-width: 0;
+		min-height: 0;
+		padding: 0.25rem 0;
+		writing-mode: vertical-lr;
+		text-orientation: mixed;
+		line-height: 1.4;
+	}
+
+	.v.lg .bar {
+		width: 4.5rem;
+		padding: 1.25rem 0.5rem 0.5rem;
+	}
+
+	.v.lg input {
+		font-size: 1.375rem;
+	}
+
+	.v.lg .bar :global(.go) {
+		width: 100%;
+	}
+
+	/* A phone on its side: the button is its icon, the room what is typed. */
+	@media (height < 34rem) {
+		.v.lg .bar {
+			width: 3.75rem;
+			padding-top: 0.875rem;
+		}
+
+		.v.lg .bar :global(.go) {
+			padding-block: 0;
+		}
+
+		.v.lg .bar :global(.go .mongol) {
+			display: none;
+		}
+	}
+
+	/* The suggestions: columns of one width at the field's right, level with its
+	   top, the word and its Cyrillic lying beside it, and only whole ones. */
 	.v .options {
-		--cols: 4;
-		--col: calc((100cqi - 2px) / var(--cols));
-		left: 0;
+		top: 0;
+		left: calc(100% + 0.375rem);
 		display: grid;
 		grid-auto-columns: var(--col);
 		grid-auto-flow: column;
-		max-width: 100%;
-		height: min(15rem, calc(var(--room) - 5.25rem));
+		width: calc(var(--cols) * var(--col) + 2px);
+		max-height: var(--tall);
 		scroll-snap-type: x mandatory;
 	}
 
@@ -669,26 +784,7 @@
 		display: none;
 	}
 
-	@container (width >= 24rem) {
-		.v .options {
-			--cols: 6;
-		}
-	}
-
-	/* Beside a phone's heading the field is too narrow for a list of columns,
-	   which comes out to the left over it. */
-	@container (width < 16rem) {
-		.v .options {
-			--col: 4rem;
-			--largest: 1.375rem;
-			right: 0;
-			left: auto;
-			max-width: calc(round(down, 100vw - var(--rail) - 2 * var(--space) - 2px, var(--col)) + 2px);
-		}
-	}
-
 	.v .option {
-		--tall: calc(min(15rem, var(--room) - 5.25rem) - 2.125rem);
 		align-items: flex-start;
 		justify-content: center;
 		gap: 0.125rem;
@@ -707,7 +803,7 @@
 	}
 
 	.v .glyph {
-		--glyph: clamp(0.8rem, calc(var(--tall) / var(--length)), var(--largest, 1.625rem));
+		--glyph: clamp(0.8rem, calc((var(--tall) - 2.125rem) / var(--length)), 1.625rem);
 	}
 
 	.v .what {

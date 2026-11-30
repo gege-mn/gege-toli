@@ -100,15 +100,24 @@ const closed = (s: ListState): ListState => ({ ...s, open: false, active: -1 });
  * A key in the field, as the ARIA combobox pattern has it: ↓ and ↑ open the list
  * and walk it, round from the last option to the first and through the field;
  * Enter takes the option under the keyboard, or else submits the form; Escape
- * closes the list, and a second Escape empties the field. Options that stand side
- * by side (`across`) are walked with → and ← too, once one of them is under the
- * keyboard: until then those move in what is typed.
+ * closes the list, and a second Escape empties the field. In a field that stands in
+ * a column (`column`), with its options to the right of it, → and ← walk them, and ↓
+ * and ↑ move in what is typed, until an option is under the keyboard or the caret is
+ * at the end of it, from where ↓ goes on into the list.
  */
-export function onKey(state: ListState, key: string, alt = false, across = false): KeyResult {
+export function onKey(
+	state: ListState,
+	key: string,
+	alt = false,
+	column?: { atEnd: boolean }
+): KeyResult {
 	const { open, active, count } = state;
-	if (across && open && active >= 0 && !alt) {
-		if (key === 'ArrowRight') return onKey(state, 'ArrowDown');
-		if (key === 'ArrowLeft') return onKey(state, 'ArrowUp');
+	if (column && !alt) {
+		const walking = open && active >= 0;
+		if (key === 'ArrowRight') return open ? onKey(state, 'ArrowDown') : { do: 'none' };
+		if (key === 'ArrowLeft') return walking ? onKey(state, 'ArrowUp') : { do: 'none' };
+		if (key === 'ArrowDown' && !walking && !column.atEnd) return { do: 'none' };
+		if (key === 'ArrowUp' && !walking) return { do: 'none' };
 	}
 	switch (key) {
 		case 'ArrowDown': {

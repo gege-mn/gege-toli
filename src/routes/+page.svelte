@@ -4,8 +4,8 @@
 	// titem's dotted canvas beside them; then how many words the dictionary
 	// holds and how far they are reviewed, the words ruled last (and the latest
 	// changes, once there are any), and the ways to the rest of the site. On the
-	// bichig site the same parts stand as columns on the canvas, read from the
-	// left, the field level with the heading and the rest under it.
+	// bichig site it is the same page turned: the same parts in the same order
+	// are columns read from the left, all of one height, the field among them.
 	import { m } from '#lib/paraglide/messages.js';
 	import { PLACEHOLDER, SHORT_PLACEHOLDER } from '#lib/search/examples.ts';
 	import { formatCount } from '#lib/shell/numbers.ts';
@@ -111,7 +111,7 @@
 
 {#snippet lists()}
 	{#if data.recent.length > 0}
-		<EntryList label={m.search_recent} class="recent">
+		<EntryList label={m.search_recent} down={3} class="recent">
 			{#snippet head()}<span class="label"><Text of={m.search_recent} /></span>{/snippet}
 			{#each data.recent as change (change.event)}
 				<EntryItem entry={change.entry} status={false}>
@@ -127,7 +127,7 @@
 	{/if}
 	{#if data.ruled.length > 0}
 		<section class="ruled" aria-labelledby="home-ruled">
-			<EntryList label={m.search_ruled}>
+			<EntryList label={m.search_ruled} down={3}>
 				{#snippet head()}
 					<h2 id="home-ruled" class="label"><Text of={m.search_ruled} /></h2>
 					<a class="all" href={localize('/changes')}><Text of={m.search_recentAll} /></a>
@@ -163,25 +163,23 @@
 
 {#if vertical}
 	<div class="home v">
-		<section class="intro" aria-labelledby="home-title">
-			<h1 id="home-title"><Text of={m.siteName} /></h1>
-			<p class="lead"><Text of={m.siteDescription} /></p>
-			<p class="ask"><Text of={m.search_scripts} /></p>
-		</section>
-		<div class="main">
+		<div class="hero">
+			<section class="intro" aria-labelledby="home-title">
+				<h1 id="home-title"><Text of={m.siteName} /></h1>
+				<p class="lead"><Text of={m.siteDescription} /></p>
+			</section>
 			<div class="find">
-				<SearchBox placeholder={PLACEHOLDER} short={SHORT_PLACEHOLDER} />
+				<SearchBox size="lg" placeholder={PLACEHOLDER} short={SHORT_PLACEHOLDER} />
+				<p class="ask"><Text of={m.search_scripts} /></p>
 				<Examples />
 			</div>
-			<div class="body">
-				<div class="first">
-					{@render stage()}
-					{@render counts()}
-				</div>
-				{@render lists()}
-				{@render paths()}
-			</div>
 		</div>
+		<div class="glance">
+			{@render stage()}
+			{@render counts()}
+		</div>
+		{@render lists()}
+		{@render paths()}
 	</div>
 {:else}
 	<div class="home h">
@@ -425,147 +423,117 @@
 
 	/* ---------- in columns ---------- */
 
-	/* From the left: the name, what it is and how to search; then the field
-	   lying flat at the top, level with the name, and under it the rest: the
-	   name's canvas, the numbers, the words ruled last, the ways on. */
+	/* From the left: the name and what it is, the field and what to try in it;
+	   the name's canvas over the numbers; the words ruled last; the ways on.
+	   Each is as tall as the page. */
 	.v {
-		--field: min(30rem, calc(100vw - var(--rail) - 2 * var(--space) - 8.5rem));
-		--above: 8.3125rem;
+		--field: 100%;
 		display: flex;
 		align-items: stretch;
-		gap: clamp(1.25rem, 3vw, 2rem);
+		gap: clamp(1.5rem, 3vw, 2.75rem);
+		height: 100%;
+	}
+
+	.v .hero,
+	.v .intro,
+	.v .find {
+		display: flex;
+		flex: none;
+		gap: clamp(0.75rem, 1.5vw, 1.25rem);
 		height: 100%;
 	}
 
 	.v .intro {
-		display: flex;
-		flex: none;
 		align-items: flex-start;
-		gap: 0.75rem;
-		padding-top: 0.25rem;
 	}
 
 	.v h1 {
-		margin-right: 0.25rem;
-		font-size: clamp(1.875rem, min(3.4vw, 6vh), 2.75rem);
+		font-size: clamp(2.25rem, min(6vw, 10vh), 5.5rem);
 		font-weight: 400;
 	}
 
 	.v h1 :global(.mongol) {
-		--leading: 1.2;
+		--leading: 1.15;
 		max-height: var(--room);
 	}
 
 	.v .lead {
-		font-size: 1.125rem;
+		font-size: clamp(1.125rem, 1.6vw, 1.375rem);
 	}
 
 	.v .ask {
-		font-size: 1rem;
+		font-size: 1.0625rem;
 	}
 
 	.v .lead :global(.mongol),
 	.v .ask :global(.mongol) {
 		--leading: 1.5;
-		max-height: calc(var(--room) - 0.25rem);
-	}
-
-	.v .main {
-		display: flex;
-		flex: none;
-		flex-direction: column;
-		gap: 1.25rem;
-		height: 100%;
+		max-height: var(--room);
 	}
 
 	.v .find {
+		align-items: flex-start;
+	}
+
+	.v .glance {
 		display: flex;
 		flex: none;
 		flex-direction: column;
-		gap: 0.875rem;
-		width: var(--field);
-	}
-
-	/* The canvas's height less the field's above it. */
-	.v .body {
-		--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem - var(--above));
-		display: flex;
-		flex: 1;
-		align-items: stretch;
-		gap: clamp(1.25rem, 3vw, 2rem);
-		min-height: 0;
-	}
-
-	/* A phone on its side: the rest beside the field, not under it, so that
-	   its columns have the window's height. */
-	@media (height < 34rem) {
-		.v {
-			--field: 20rem;
-			--above: 0rem;
-		}
-
-		.v .main {
-			flex-direction: row;
-			gap: clamp(1.25rem, 3vw, 2rem);
-		}
-
-		.v .find :global(.examples) {
-			flex-wrap: wrap;
-		}
-
-		.v .stage {
-			display: none;
-		}
+		gap: 1.5rem;
+		width: clamp(15rem, 20vw, 19rem);
+		height: 100%;
 	}
 
 	.v .stage {
-		/* The name stands about four of its sizes tall, under the frame's tag. */
-		--art: clamp(2.5rem, calc((var(--room) - 6.5rem) / 4), 5.5rem);
-		flex: none;
-		width: 13rem;
-		height: 100%;
-		padding: 1rem;
+		flex: 1;
+		min-height: 0;
+		container-type: size;
 	}
 
-	.v .first {
-		display: contents;
+	/* The name stands about four of its sizes tall, under the frame's tag. */
+	.v .stage :global(.art) {
+		font-size: var(--art) !important;
 	}
 
+	.v .stage :global(*) {
+		--art: clamp(2rem, calc((100cqh - 6.5rem) / 4.1), 5.5rem);
+	}
+
+	/* The rows of the numbers turned: a column each, the badge at its head and
+	   the number at its foot, all the feet level. */
 	.v .counts {
 		display: flex;
 		flex: none;
-		align-items: flex-start;
-		gap: 1rem;
-		max-height: 100%;
-		padding-top: 0.25rem;
+		justify-content: space-between;
+		gap: 0.75rem;
 	}
 
-	/* The count lies on its side in its column, as every number does. */
 	.v .counts h2 {
-		font-size: 1.75rem;
+		font-size: 2.25rem;
 		font-weight: 400;
 	}
 
 	.v .counts h2 :global(.mongol) {
-		--leading: 1.3;
+		--leading: 1.15;
 		max-height: var(--room);
 	}
 
 	.v .statuses {
 		display: flex;
-		gap: 0.625rem;
 	}
 
 	.v .statuses li {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 0.625rem;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding-inline: 0.75rem;
+		border-left: 1px solid var(--color-hairline);
 	}
 
-	/* Each status is its badge with its number under it, all above the tool bar. */
-	.v .statuses li :global(.mongol) {
-		max-height: calc(var(--room) - 4rem);
+	.v .statuses li:last-child {
+		border-right: 1px solid var(--color-hairline);
 	}
 
 	.v .statuses .number {
@@ -600,43 +568,13 @@
 		height: 100%;
 	}
 
-	/* A phone: the field takes what the name and its line leave; the line on
-	   how to search goes, as the field's own hint shows the three scripts. */
-	@media (width < 40rem) {
-		.v {
-			--field: calc(100vw - var(--rail) - 2 * var(--space) - 6.25rem);
-			--above: 4.75rem;
-		}
-
-		/* The words to try would stack chip under chip beside so narrow a field
-		   and push the rest under the tool bar; the field's hint shows them. */
-		.v .ask,
-		.v .find :global(.examples) {
-			display: none;
-		}
-
-		/* The numbers, and under them the name's canvas in what they leave. */
-		.v .first {
-			display: flex;
-			flex: none;
-			flex-direction: column-reverse;
-			justify-content: flex-end;
-			gap: 1.25rem;
-			height: 100%;
-		}
-
-		.v .stage {
-			--art: clamp(2rem, calc((var(--room) - 20rem) / 4), 4.5rem);
-			flex: 1;
-			width: 100%;
-			min-height: 0;
-			padding: 0.5rem;
-		}
-	}
-
-	@media (width < 40rem) and (height < 46rem) {
+	@media (height < 44rem) {
 		.v .stage {
 			display: none;
+		}
+
+		.v .glance {
+			width: auto;
 		}
 	}
 </style>

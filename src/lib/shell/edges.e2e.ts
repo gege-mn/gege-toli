@@ -34,7 +34,7 @@ async function open(page: Page, path: string, baseURL: string, who?: Who) {
 test.describe('the sideways cue', () => {
 	for (const size of [PHONE, SMALL])
 		for (const colorScheme of ['light', 'dark'] as const)
-			for (const path of ['/', '/w/24581'])
+			for (const path of ['/search?q=' + encodeURIComponent('жмхщ')])
 				test(`leaves a control under it as it is: ${path} ${size.width} ${colorScheme}`, async ({
 					page,
 					baseURL
@@ -45,7 +45,7 @@ test.describe('the sideways cue', () => {
 					await expect(page.locator('.cue')).toHaveCSS('opacity', '1');
 					const zone = (await page.locator('.cue').boundingBox())!;
 					const controls = await page
-						.locator('main :is(button, .button, .bar, input, .pill):visible')
+						.locator('main :is(button, .button, .bar, input, .pill, .chip):visible')
 						.evaluateAll((all) =>
 							all.map((e) => {
 								const r = e.getBoundingClientRect();
@@ -60,7 +60,7 @@ test.describe('the sideways cue', () => {
 							height: c.height
 						}))
 						.filter((c) => c.width >= 1 && c.y >= zone.y && c.y + c.height <= zone.y + zone.height);
-					// The field's button reaches into the cue on a phone.
+					// What to try, or the way to add a word, reaches into the cue on a phone.
 					expect(under.length).toBeGreaterThan(0);
 					const washed = await page.screenshot();
 					await page.locator('.cue').evaluate((cue) => (cue.style.visibility = 'hidden'));
@@ -196,9 +196,12 @@ test.describe('the hint of the search field', () => {
 					const style = getComputedStyle(input);
 					const pen = document.createElement('canvas').getContext('2d')!;
 					pen.font = `${style.fontSize} ${style.fontFamily}`;
+					const along = style.writingMode.startsWith('vertical')
+						? input.clientHeight
+						: input.clientWidth;
 					return (
 						pen.measureText(input.placeholder).width -
-						(input.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight))
+						(along - parseFloat(style.paddingInlineStart) - parseFloat(style.paddingInlineEnd))
 					);
 				});
 				expect(over).toBeLessThanOrEqual(0);

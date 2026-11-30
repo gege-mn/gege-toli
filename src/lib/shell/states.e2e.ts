@@ -466,10 +466,14 @@ test.describe('the keys on suggestions', () => {
 			expect(await page.getByRole('listbox').getAttribute('aria-orientation')).toBe(
 				bichig ? 'horizontal' : null
 			);
-			// Until a word is under the keyboard, → moves in what is typed.
-			await page.keyboard.press('ArrowRight');
+			// Along the line typed, the caret moves; across it, the list is walked.
+			await page.keyboard.press(bichig ? 'ArrowUp' : 'ArrowLeft');
 			expect(await at()).toBe(-1);
-			await page.keyboard.press('ArrowDown');
+			expect(await field.evaluate((e) => (e as HTMLInputElement).selectionStart)).toBe(2);
+			await page.keyboard.press(bichig ? 'ArrowDown' : 'ArrowRight');
+			expect(await at()).toBe(-1);
+			expect(await field.evaluate((e) => (e as HTMLInputElement).selectionStart)).toBe(3);
+			await page.keyboard.press(on);
 			expect(await at()).toBe(0);
 			for (let i = 1; i < 7; i++) {
 				await page.keyboard.press(on);
