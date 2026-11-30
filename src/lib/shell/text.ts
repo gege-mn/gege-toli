@@ -636,7 +636,7 @@ const ROMAN = {
 	search_near: 'oiralčaγ-a üge', // Ойролцоо үг
 	search_none: '{q} gegsen üge oldaγsan ügei', // «{q}» гэсэн үг олдсонгүй
 	search_found: '{count} üge oldaba', // {count} үг олдлоо
-	spelling_which: 'ali üge we?', // Аль үг вэ?
+	spelling_which: 'ali üge bui?', // Аль үг вэ?
 	spelling_whichHint: 'ingǰü bičideg {count} üge bain-a.', // Ингэж бичдэг {count} үг байна.
 	spelling_noneTitle: 'eimü bičilge-tei üge alaγ-a', // Ийм бичлэгтэй үг алга
 	spelling_noneHint: 'qaiγad üǰegerei, esebel sin-e üge sanal bolγaγarai.', // Хайгаад үзээрэй, эсвэл шинэ үг санал болгоорой.
