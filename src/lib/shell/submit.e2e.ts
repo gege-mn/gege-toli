@@ -293,6 +293,7 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await lands(page, page.locator('main input[name="cyrillic"]').first());
 			// All that is wrong is said at once, so one refusal is enough.
 			expect(await page.locator('main [id$="-error"]').count()).toBeGreaterThan(1);
+			await expect(page.locator('main [id$="-error"]').first()).toBeInViewport({ ratio: 0.9 });
 			await page.locator('main input[name="cyrillic"]').first().fill('туршилтхан');
 			await typeBichig(page, 'mongγuluγčinar');
 			const evidence = page.locator('main textarea[name="evidence"]');
@@ -637,10 +638,14 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await press(page, edit.locator('button[type="submit"]'));
 			await lands(page, success(page));
 
-			await open(
-				`/admin/rollback?of=${author.id}&from=2026-01-01T00:00&to=2099-01-01T00:00`,
-				person('editor')
-			);
+			await open('/admin/rollback', person('editor'));
+			const ask = page.locator('main form.ask');
+			await ask.locator('[name="of"]').fill(String(author.id));
+			await ask.locator('[name="from"]').fill('2026-01-01T00:00');
+			await ask.locator('[name="to"]').fill('2099-01-01T00:00');
+			await ask.locator('button[type="submit"]').click();
+			await expect(page).toHaveURL(/of=/);
+			await lands(page, page.locator('#plan-title'));
 			const run = page.locator('main .confirm form');
 			await refused(run.locator('button[type="submit"]'));
 			await lands(page, run.locator('.field:has([name="reason"])'));

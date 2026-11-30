@@ -302,7 +302,7 @@ describe('the page of an entry', () => {
 			const { body } = show(locale, data);
 			expect(body, locale).toMatch(new RegExp(`<h1[^>]*>${first}</h1>`));
 			const forms = body.match(/<span class="forms[^"]*" lang="mn-Cyrl">([^<]*)<\/span>/);
-			expect(forms?.[1], locale).toBe(rest.join(' · '));
+			expect(forms?.[1], locale).toBe(rest.join('\u00a0· '));
 		}
 	});
 

@@ -1399,12 +1399,48 @@
 		grid-template-columns: repeat(3, auto);
 	}
 
+	.up .more-info :is(.cell, .findings, .hint) {
+		writing-mode: vertical-lr;
+		text-orientation: mixed;
+	}
+
+	/* The letter over its name, its code point in a column beside them. */
+	.up .more-info .cell {
+		grid-template-areas: 'glyph name' 'code code';
+		align-items: center;
+		gap: 0;
+		padding: 0.25rem 0.125rem;
+	}
+
+	.up .more-info .cell .glyph {
+		grid-area: glyph;
+	}
+
+	.up .more-info .cell .name {
+		grid-area: name;
+	}
+
 	.up .more-info .cell code {
-		writing-mode: horizontal-tb;
+		grid-area: code;
 	}
 
 	.up .more-info .findings {
 		inline-size: 16rem;
+	}
+
+	.up .more-info .finding {
+		padding-block-start: 0.625rem;
+		padding-inline-start: 0;
+		border-block-start: 3px solid var(--_line);
+		border-inline-start: 0;
+	}
+
+	.up .more-info .finding.error {
+		border-color: var(--_error);
+	}
+
+	.up .more-info .finding.warning {
+		border-color: var(--_warn);
 	}
 
 	/* A tall window, in a page: the card, and beside it the switch over the
@@ -1572,10 +1608,6 @@
 
 		:global(dialog) .up .more-info .cells {
 			grid-template-columns: repeat(2, auto);
-		}
-
-		:global(dialog) .up .more-info .findings {
-			inline-size: 100%;
 		}
 	}
 

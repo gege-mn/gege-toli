@@ -51,10 +51,10 @@ async function open(page: Page, prefix: string, p: (typeof PAGES)[number]) {
 	await settled(page);
 }
 
-/** Unfolds every part of the page, the script field's letters apart; how many there are. */
+/** Unfolds every part of the page; how many there are. */
 async function unfold(page: Page): Promise<number> {
 	const n = await page.evaluate(() => {
-		const all = [...document.querySelectorAll<HTMLDetailsElement>('main details:not(.more-info)')];
+		const all = [...document.querySelectorAll<HTMLDetailsElement>('main details')];
 		for (const e of all) e.open = true;
 		return all.filter((e) => e.checkVisibility()).length;
 	});

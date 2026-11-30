@@ -179,6 +179,15 @@
 		font-size: 0.9375rem;
 	}
 
+	/* What is wrong stands next to what it is about, the hint after it. */
+	.upright .error {
+		order: 1;
+	}
+
+	.upright .hint {
+		order: 2;
+	}
+
 	.upright .error :global(svg) {
 		margin: 0;
 	}

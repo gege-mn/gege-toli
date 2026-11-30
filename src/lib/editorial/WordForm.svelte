@@ -462,6 +462,13 @@
 		flex-direction: column;
 	}
 
+	/* On the narrowest phone the box leaves room for what is wrong beside it. */
+	@media (width < 22.5rem) {
+		.v .row:only-child .text[name='cyrillic'] {
+			max-width: 9.5rem;
+		}
+	}
+
 	/* A tall window: the groups' fields run down a column and on into the next. */
 	@media (height >= 40rem) {
 		.v > :global(*),

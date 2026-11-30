@@ -3,6 +3,7 @@
 	// work without JavaScript: the dry run (a GET, so it has an address) shows
 	// exactly what would happen, and only its own signed plan can be run, with
 	// a reason. A plan that moved since it was shown is refused and shown again.
+	import { afterNavigate } from '$app/navigation';
 	import Confirm from '#lib/admin/Confirm.svelte';
 	import Stats from '#lib/ui/Stats.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
@@ -21,6 +22,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import { reach } from '#lib/ui/reach.ts';
+	import { show } from '#lib/ui/submit.ts';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
@@ -47,6 +49,13 @@
 			view.requests === 0
 	);
 	const failed = $derived(form && form.form === 'run' ? form : null);
+
+	// Asking is a GET, which no form's answer brings into the window.
+	afterNavigate(({ type }) => {
+		if (type !== 'form') return;
+		const answer = document.querySelector<HTMLElement>('.ask ~ .notice, #plan-title');
+		if (answer) show(answer, answer.closest('section') ?? answer);
+	});
 
 	const reasons = REASONS.map((r) => ({ value: r.code, label: termLabel(r) }));
 </script>

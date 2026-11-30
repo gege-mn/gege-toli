@@ -201,7 +201,7 @@
 {#snippet also()}
 	<p class="also">
 		<span class="also-label"><Text of={m.word_also} /></span>
-		<span class="forms" lang="mn-Cyrl">{others.join(' · ')}</span>
+		<span class="forms" lang="mn-Cyrl">{others.join('\u00a0· ')}</span>
 	</p>
 {/snippet}
 
@@ -461,6 +461,10 @@
 		align-items: start;
 		justify-items: center;
 		gap: 0.75rem 1rem;
+	}
+
+	.h .word {
+		max-width: 100%;
 	}
 
 	.tag {
@@ -1473,7 +1477,7 @@
 
 	.v .also .forms {
 		writing-mode: vertical-lr;
-		white-space: nowrap;
+		max-height: calc(var(--room) + 4rem - 3.5rem);
 	}
 
 	/* A tag over the word is a mark alone in a column: its words are read out. */
@@ -1907,6 +1911,14 @@
 		.v .objects {
 			align-self: stretch;
 			align-items: center;
+		}
+
+		.v .also {
+			max-height: var(--room);
+		}
+
+		.v .also .forms {
+			max-height: calc(var(--room) - 3rem);
 		}
 
 		.v .facts dd,

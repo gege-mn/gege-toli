@@ -29,9 +29,10 @@ const LANGUAGES = [
 	{ id: 'en', prefix: '/en', vertical: false }
 ] as const;
 // ийм (ruled, misspellings), iimü (rejected), аа (five Cyrillic spellings,
-// a long tail), наймдахь (eleven misspellings), наймалзаргана (a long one, rejected).
+// a long tail), хүсч (the most of other spellings), наймдахь (eleven misspellings),
+// наймалзаргана (a long one, rejected).
 // Each with how long its word runs, in em: shaped, not guessed from its letters.
-const ENTRIES = { 3230: 2.13, 4786: 2.13, 850: 1.91, 10583: 4.08, 10630: 5.35 };
+const ENTRIES = { 3230: 2.13, 4786: 2.13, 850: 1.91, 24581: 3.21, 10583: 4.08, 10630: 5.35 };
 const REJECTED = [4786, 10630];
 
 // How large each window sets a word: this long down its column, or, where its
