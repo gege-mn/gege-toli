@@ -222,10 +222,12 @@
 		max-height: 100%;
 	}
 
+	/* A height of its own, and not a share of a card's, so that the card is as wide
+	   as the list wrapped in it. */
 	.v .side,
 	.v ul {
 		writing-mode: vertical-lr;
-		max-height: 100%;
+		max-height: calc(var(--room) - 2.75rem);
 	}
 
 	.v .misspellings li {

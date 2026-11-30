@@ -15,6 +15,7 @@
 	import { kindLabel, posLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import { reach } from '#lib/ui/reach.ts';
+	import { sent } from '#lib/ui/submit.ts';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import TextArea from '#lib/ui/TextArea.svelte';
@@ -119,15 +120,13 @@
 	{action}
 	class={['word-form', vertical ? 'v fields-down' : 'h']}
 	{@attach reach}
-	use:enhance={({ cancel, submitter }) => {
-		checked = undefined;
-		// Only sending is held back for an unconfirmed spelling, not another button's check.
-		if (!submitter?.hasAttribute('formaction') && bichig !== '' && !bichigValid) {
-			checked = 'draft';
-			cancel();
+	novalidate={js}
+	use:enhance={sent({
+		before: () => {
+			checked = bichig !== '' && !bichigValid ? 'draft' : undefined;
+			return checked === undefined;
 		}
-		return async ({ update }) => update({ reset: false });
-	}}
+	})}
 >
 	{#if errors.form}<Notice tone="error" text={err(errors.form)} />{/if}
 

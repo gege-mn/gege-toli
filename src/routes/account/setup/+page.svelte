@@ -15,7 +15,7 @@
 	import Notice from '#lib/ui/Notice.svelte';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
-	import { focusProblem } from '#lib/ui/submit.ts';
+	import { sent } from '#lib/ui/submit.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import type { PageProps } from './$types';
 	import { DISPLAY_OPTIONS } from '../display.ts';
@@ -37,14 +37,12 @@
 	<form
 		method="POST"
 		class="setup"
-		use:enhance={({ formElement }) => {
-			saving = true;
-			return async ({ result, update }) => {
-				await update({ reset: false });
-				saving = false;
-				if (result.type === 'failure') await focusProblem(formElement);
-			};
-		}}
+		novalidate
+		use:enhance={sent({
+			keep: true,
+			before: () => void (saving = true),
+			after: () => (saving = false)
+		})}
 	>
 		<header class="head">
 			<h1><Text of={m.account_setupTitle} /></h1>

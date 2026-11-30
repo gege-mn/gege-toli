@@ -66,7 +66,11 @@
 {/snippet}
 
 {#if group}
-	<fieldset class={['field', vertical && 'upright', className]} aria-describedby={describedby}>
+	<fieldset
+		class={['field', vertical && 'upright', className]}
+		aria-describedby={describedby}
+		data-wrong={error ? '' : undefined}
+	>
 		<legend class="label">{@render title()}</legend>
 		<div class="control">{@render children({ describedby, invalid: !!error })}</div>
 		{@render notes()}

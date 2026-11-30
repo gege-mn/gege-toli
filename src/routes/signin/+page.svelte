@@ -9,7 +9,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import { reach } from '#lib/ui/reach.ts';
-	import { focusProblem } from '#lib/ui/submit.ts';
+	import { sent } from '#lib/ui/submit.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Stage from '#lib/ui/Stage.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
@@ -56,15 +56,14 @@
 		method="POST"
 		class="form fields-down"
 		{@attach reach}
-		use:enhance={({ formElement }) => {
-			sending = true;
-			return async ({ result, update }) => {
+		use:enhance={sent({
+			keep: true,
+			before: () => void (sending = true),
+			after: ({ result }) => {
 				sending = false;
 				if (result.type !== 'redirect') turnstile?.reset();
-				await update({ reset: false });
-				if (result.type === 'failure') await focusProblem(formElement);
-			};
-		}}
+			}
+		})}
 	>
 		{#if data.redirectTo}<input type="hidden" name="redirectTo" value={data.redirectTo} />{/if}
 		<TextField

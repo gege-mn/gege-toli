@@ -214,6 +214,13 @@
 		}
 	}
 
+	@media (width < 22rem) {
+		.h .gate :global(.button) {
+			width: 100%;
+			margin-left: 0;
+		}
+	}
+
 	/* In columns: the tabs standing in their track at the left, then the gate
 	   and the page along the canvas. */
 	.v {

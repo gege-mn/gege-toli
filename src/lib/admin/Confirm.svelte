@@ -5,8 +5,11 @@
 	// action is dangerous; across its parts go down, in the bichig site they
 	// stand in columns, left to right.
 	import type { Snippet } from 'svelte';
+	import { afterNavigate } from '$app/navigation';
+	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
+	import { show } from '#lib/ui/submit.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import TextArea from '#lib/ui/TextArea.svelte';
@@ -55,9 +58,19 @@
 	}: Props = $props();
 
 	const vertical = isVertical();
+
+	// Opened by an action's button (`?do=`), it may be screens away from it.
+	let section = $state<HTMLElement>();
+	afterNavigate(({ type }) => {
+		if (section && type !== 'enter' && page.url.searchParams.has('do')) show(section);
+	});
 </script>
 
-<section class={['confirm', tone, vertical ? 'cv' : 'ch']} aria-labelledby="{id}-title">
+<section
+	bind:this={section}
+	class={['confirm', tone, vertical ? 'cv' : 'ch']}
+	aria-labelledby="{id}-title"
+>
 	<h2 id="{id}-title" class="title"><Text of={title} /></h2>
 	<ul class={['points', vertical && 'v']}>
 		{#each points as point, i (i)}<li><Text of={point} /></li>{/each}

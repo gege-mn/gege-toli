@@ -113,8 +113,9 @@ class Refusal extends Error {
 }
 
 /** A decision needs the box ticked that says the change and its evidence were read. */
-function confirmed(data: FormData) {
-	if (formText(data, 'confirm') === '') throw new Refusal({ confirm: 'confirm' });
+function confirmed(data: FormData, errors: FieldErrors = {}) {
+	if (formText(data, 'confirm') === '') errors.confirm = 'confirm';
+	if (Object.keys(errors).length > 0) throw new Refusal(errors);
 }
 
 const limited = async (db: D1Database, what: 'vote' | 'comment', user: SessionUser) => {
@@ -175,10 +176,12 @@ export const actions: Actions = {
 		act(event, 'reject', async (db, n, data) => {
 			const user = ready(event);
 			const code = formText(data, 'code');
-			if (!isReasonCode(code)) throw new Refusal({ code: 'choose' });
 			const words = formText(data, 'words');
-			if (code === 'other' && words === '') throw new Refusal({ words: 'other' });
-			confirmed(data);
+			const errors: FieldErrors = {};
+			if (!isReasonCode(code)) errors.code = 'choose';
+			if (code === 'other' && words === '') errors.words = 'other';
+			confirmed(data, errors);
+			if (!isReasonCode(code)) throw new Refusal({ code: 'choose' });
 			// A reviewer rejects without a passkey; an editor's rejection is an editor's action.
 			if (atLeast(user.role, 'editor')) allowed(event, 'decide');
 			await reject(db, user, n, { code, words });
@@ -189,8 +192,8 @@ export const actions: Actions = {
 		act(event, 'accept', async (db, n, data) => {
 			const user = allowed(event, 'decide');
 			const status = formText(data, 'status');
+			confirmed(data, status === 'ruled' || status === 'proposed' ? {} : { status: 'choose' });
 			if (status !== 'ruled' && status !== 'proposed') throw new Refusal({ status: 'choose' });
-			confirmed(data);
 			const version = formNumber(data, 'version') ?? undefined;
 			const r = await accept(db, user, n, { status, words: formText(data, 'words'), version });
 			return r.state === 'pending' ? 'pending' : 'accepted';

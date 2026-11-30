@@ -12,10 +12,14 @@
 	/** How long typing must pause before suggestions are asked for. */
 	export const SUGGEST_DELAY = 150;
 
-	// A row's height, in rem, and the em of script it holds at the smallest size that
-	// is read with ease. A longer word, one in twenty, is told by its Cyrillic.
+	// A row's height, in rem, which a list with a longer word (one list in a few) is
+	// grown past for all its rows: the word at the size read with ease, or where the
+	// window is short at the smallest that is read. The longest word there is, 10em,
+	// then stands in 8.5rem.
 	const ROW = 6.25;
-	const ROW_HOLDS = 5.9;
+	const ROW_PAD = 1.5;
+	const EASE = 0.8;
+	const SMALLEST = 0.7;
 	const MAX_ROWS = 4;
 	const MIN_ROWS = 2;
 </script>
@@ -78,6 +82,7 @@
 	let options = $state<HTMLUListElement>();
 	/** How many whole rows of the list the window has room for. */
 	let rows = $state(MAX_ROWS);
+	let row = $state(ROW);
 	let list = $state<ListState>({ open: false, active: -1, count: 0 });
 	let announcement = $state('');
 	let form = $state<HTMLFormElement>();
@@ -121,10 +126,15 @@
 		const room = () =>
 			(window.visualViewport?.height ?? window.innerHeight) -
 			options!.getBoundingClientRect().top -
-			1.5 * rem;
+			rem;
 		const wanted = Math.min(MIN_ROWS, items.length);
-		if (room() < wanted * ROW * rem) form.scrollIntoView({ block: 'start', behavior: 'instant' });
-		rows = Math.min(MAX_ROWS, Math.max(wanted, Math.floor(room() / (ROW * rem))));
+		const longest = Math.max(...items.map((item) => item.length));
+		const grown = (size: number) => Math.max(ROW, longest * size + ROW_PAD);
+		row = grown(EASE);
+		if (room() < wanted * row * rem) form.scrollIntoView({ block: 'start', behavior: 'instant' });
+		if (room() < wanted * row * rem) row = grown(SMALLEST);
+		const least = row > ROW ? 1 : wanted;
+		rows = Math.min(MAX_ROWS, Math.max(least, Math.floor(room() / (row * rem))));
 	}
 
 	/** Brings the option under the keyboard into the list's window. */
@@ -166,6 +176,7 @@
 
 	onMount(() => {
 		enhanced = true;
+		void document.fonts.ready.then(() => (ready = true));
 		// Focused as the page came in, before anything listened for it.
 		focused = document.activeElement === input;
 		return clear;
@@ -213,12 +224,23 @@
 		form?.requestSubmit();
 	}
 
-	// Measured once the script runs; the page as served carries the whole hint.
+	// Measured once the script runs; the page as served carries the whole hint. The
+	// field shows as much of it as it holds whole, an example fewer at a time.
 	let width = $state(0);
+	let ready = $state(false);
 	const hint = $derived.by(() => {
-		if (!enhanced || !short || width === 0 || width >= 320) return placeholder;
-		// Beside the keyboard and the button of a small phone, one example is all that fits.
-		return width >= 200 ? short : short.split(' · ')[0];
+		if (!enhanced || !placeholder || !ready || !input || width === 0) return placeholder;
+		const pen = document.createElement('canvas').getContext('2d');
+		if (!pen) return placeholder;
+		const style = getComputedStyle(input);
+		pen.font = `${style.fontSize} ${style.fontFamily}`;
+		const examples = (short ?? placeholder).split(' · ');
+		const texts = [
+			placeholder,
+			...examples.map((_, i) => examples.slice(0, examples.length - i).join(' · '))
+		];
+		const holds = width - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 1;
+		return texts.find((text) => pen.measureText(text).width <= holds) ?? examples[0];
 	});
 
 	const active = $derived(list.open && list.active >= 0 ? optionId(list.active) : undefined);
@@ -232,7 +254,6 @@
 	method="get"
 	data-sveltekit-keepfocus
 	onsubmit={clear}
-	bind:clientWidth={width}
 >
 	<label class="vh" for={id}>{spoken(m.search_label)}</label>
 	<div class="bar">
@@ -241,6 +262,7 @@
 		<!-- svelte-ignore a11y_autofocus -->
 		<input
 			bind:this={input}
+			bind:clientWidth={width}
 			{id}
 			name="q"
 			type="search"
@@ -318,7 +340,7 @@
 			aria-label={spoken(m.search_suggestions)}
 			aria-orientation={vertical ? 'horizontal' : undefined}
 			hidden={!list.open}
-			style:--row="{ROW}rem"
+			style:--row="{row}rem"
 			style:--rows={rows}
 			onwheel={wheel}
 		>
@@ -340,9 +362,7 @@
 					onclick={() => choose(item)}
 				>
 					<span class="glyph" aria-hidden="true" style:--length={item.length}>
-						{#if vertical || item.length <= ROW_HOLDS}
-							<Bichig text={item.bichig} size="var(--glyph)" />
-						{/if}
+						<Bichig text={item.bichig} size="var(--glyph)" />
 					</span>
 					<span class="what">
 						<span class="cyrillic" lang="mn-Cyrl">{item.cyrillic}</span>
@@ -564,7 +584,7 @@
 	}
 
 	.search:not(.v) {
-		scroll-margin-top: 4.5rem;
+		scroll-margin-top: 0.75rem;
 	}
 
 	.search:not(.v) .option {
@@ -584,7 +604,7 @@
 	}
 
 	.search:not(.v) .glyph {
-		--glyph: clamp(0.8rem, calc((var(--row) - 1.5rem) / var(--length)), 1.5rem);
+		--glyph: clamp(0.7rem, calc((var(--row) - 1.5rem) / var(--length)), 1.5rem);
 		justify-content: center;
 		width: 2rem;
 	}

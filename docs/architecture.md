@@ -1276,11 +1276,21 @@ the history.
   it sits in a box laid across. There are no Mongolian digits and no upright
   numbers; `text.ts` leaves digits as they are.
 - **Focus.** A busy `Button` is `aria-disabled`, not `disabled`, so a pressed
-  submit keeps its focus; after a form comes back with a problem,
-  `focusProblem()` (`src/lib/ui/submit.ts`) moves focus to the first invalid
-  field. On the canvas, a link to a part of the page (`#today`) goes through
+  submit keeps its focus. On the canvas, a link to a part of the page (`#today`) goes through
   the canvas's glide and lands clear of the rail (`VerticalShell`). Touch
   targets are 44px, grown with `::after` where the box is drawn smaller.
+- **Sending a form** (`src/lib/ui/submit.ts`). What comes of it is brought into
+  the window, both ways, and focused: refused, the first wrong field
+  (`aria-invalid`, or `data-wrong` on what holds one), else the notice of it;
+  done, the notice (`Notice` with `live` is `data-result`), else what the page
+  names (`to`: the comment just posted), else the page's heading. Forms sent in
+  place use `use:enhance={sent()}`, which clears the form when done (`keep` for
+  a setting) and leaves the page where it stands when the answer is the page
+  itself; the admin's, which the browser sends, are met by the root layout as
+  the page arrives. Neither can be sent again while it is being sent
+  (`guardSubmits`). A form with several fields has `novalidate`, so the server
+  says all that is wrong at once. `submit.e2e.ts` sends every form, in three
+  languages, to a server of its own on a copy of the database.
 - **Share card.** Every page has `static/og/toli-1.png` (named in
   `src/lib/ui/card.ts`), drawn by `pnpm run og` (`scripts/og-card.ts`): the
   mark and the Cyrillic name and tagline, set from the self-hosted
@@ -1309,8 +1319,10 @@ the history.
   set it, invisible characters as references; the `og:` ones stay Cyrillic.
 - **The cue.** On a phone a bichig page wider than its window has a fade and a
   small arrow at its right edge until it is first moved (`VerticalShell`), under
-  which everything can still be pressed. Nothing shows where the page fits or
-  the window is larger.
+  which everything can still be pressed. The fade leaves out what has a face of
+  its own there (a button, a field, a small box), which would look switched off
+  under it, and the arrow stands in the nearest gap. Nothing shows where the page
+  fits or the window is larger.
 - **The spine.** `measureSpine` (`src/lib/ui/spine.ts`) measures where Noto's
   spine stands once fonts are ready. vertical-ui's own also loads a blank font
   from a `data:` address, to find whether a nirugu is missing, which the policy

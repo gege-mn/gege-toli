@@ -16,6 +16,7 @@
 	import Notice from '#lib/ui/Notice.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
+	import { sent } from '#lib/ui/submit.ts';
 	import TextArea from '#lib/ui/TextArea.svelte';
 	import { spoken } from '#lib/ui/words.ts';
 	import { KINDS, POS, type Kind, type Pos, type Status } from '#lib/words.ts';
@@ -74,7 +75,10 @@
 />
 
 <div class={['page', vertical ? 'v' : 'h']}>
-	<PageHead title={m.ed_splitTitle} lead={data.splittable ? m.ed_splitLead : undefined} />
+	<PageHead
+		title={m.ed_splitTitle}
+		lead={data.splittable && !data.done ? m.ed_splitLead : undefined}
+	/>
 
 	{#if data.done}
 		<Notice tone="success" text={m.ed_doneSplit} live>
@@ -89,8 +93,11 @@
 		</Notice>
 	{/if}
 
-	{#if !data.splittable}
-		<Notice tone="info" text={data.status === 'rejected' ? m.ed_splitNotLive : m.ed_splitOne} />
+	{#if data.done || !data.splittable}
+		{#if !data.done}<Notice
+				tone="info"
+				text={data.status === 'rejected' ? m.ed_splitNotLive : m.ed_splitOne}
+			/>{/if}
 		<Card as="section" tone="wash" class="part">
 			<EntrySummary word={data.base} id={data.id} status={data.status} title={m.ed_entryNow} />
 			<Button
@@ -107,9 +114,13 @@
 		<form
 			method="POST"
 			action="?/split"
-			use:enhance={() =>
-				async ({ update }) =>
-					update({ reset: false })}
+			novalidate
+			use:enhance={sent({
+				to: ({ submitter }) =>
+					submitter?.hasAttribute('formaction')
+						? document.querySelector<HTMLElement>('.both')
+						: undefined
+			})}
 			class="form"
 		>
 			<input type="hidden" name="version" value={data.version} />
@@ -195,6 +206,10 @@
 </div>
 
 <style>
+	.both {
+		scroll-margin-block: 1rem;
+	}
+
 	.page,
 	.form,
 	.both,

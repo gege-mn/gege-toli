@@ -62,7 +62,11 @@
 </script>
 
 {#if js}
-	<div class="spelling" lang={getLocale() === 'en' ? undefined : 'mn-Cyrl'}>
+	<div
+		class="spelling"
+		lang={getLocale() === 'en' ? undefined : 'mn-Cyrl'}
+		data-wrong={error ? '' : undefined}
+	>
 		<ScriptInput
 			bind:value
 			bind:valid

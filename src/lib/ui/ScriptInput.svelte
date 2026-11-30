@@ -77,12 +77,19 @@
 	const id = $props.id();
 	const heading = $derived(`h${level}`);
 	const L = $derived({ ...DEFAULT_LABELS, ...labels });
-	const layouts = LAYOUTS.filter((l) => l.script === 'uigar');
 	/** Bichig words stand as columns; the field's parts then follow along the line. */
 	const up = $derived(/[ᠠ-᢯]/u.test(L.label));
 	const mongol = $derived(up ? 'mongol' : undefined);
 	/** The Cyrillic of each bichig word, for screen readers. */
 	const T = $derived<Partial<ScriptInputLabels>>(labels.twin ?? {});
+	const choices = $derived([
+		...LAYOUTS.filter((l) => l.script === 'uigar').map((l) => ({
+			id: l.id,
+			text: L.layoutName(l.id, l.name),
+			twin: T.layoutName?.(l.id, l.name)
+		})),
+		{ id: 'system', text: L.layoutSystem, twin: T.layoutSystem }
+	]);
 	const LETTERS = ROMAN_KEYS.filter((k) => !/^[-\d]$/.test(k));
 	const MARKS = ROMAN_KEYS.filter((k) => /^[-\d]$/.test(k));
 	const exampleScript = $derived(
@@ -222,6 +229,12 @@
 		value = c.script;
 		drafted = true;
 	}
+
+	// In a dialog on a phone what opens is below what is seen.
+	const opened = (e: Event & { currentTarget: HTMLDetailsElement }) => {
+		if (e.currentTarget.open && e.currentTarget.closest('dialog'))
+			e.currentTarget.scrollIntoView({ block: 'start', inline: 'nearest', behavior: 'smooth' });
+	};
 
 	/** The one line under the field: what is wrong, or that nothing is. */
 	type Status = { tone: 'ok' | 'bad' | 'warn' | 'none'; text: string; twin?: string };
@@ -373,15 +386,33 @@
 						aria-invalid={status.tone === 'bad'}
 						aria-describedby="{id}-keyboard-hint {id}-status"
 					/>
-					<label class="layout">
-						<span class={mongol}>{@render say(L.layout, T.layout)}</span>
-						<select bind:value={layoutId}>
-							{#each layouts as l (l.id)}
-								<option value={l.id}>{L.layoutName(l.id, l.name)}</option>
-							{/each}
-							<option value="system">{L.layoutSystem}</option>
-						</select>
-					</label>
+					{#if up}
+						<!-- Bichig cannot stand in a select's list. -->
+						<div class="layout" role="radiogroup" aria-label={T.layout ?? L.layout}>
+							<span class="mongol">{@render say(L.layout)}</span>
+							<div class="modes">
+								{#each choices as c (c.id)}
+									<label class={['mode', layoutId === c.id && 'on']}>
+										<input
+											type="radio"
+											name="{id}-layout"
+											form="{id}-none"
+											bind:group={layoutId}
+											value={c.id}
+										/>
+										<span class="mongol">{@render say(c.text, c.twin)}</span>
+									</label>
+								{/each}
+							</div>
+						</div>
+					{:else}
+						<label class="layout">
+							<span>{L.layout}</span>
+							<select bind:value={layoutId}>
+								{#each choices as c (c.id)}<option value={c.id}>{c.text}</option>{/each}
+							</select>
+						</label>
+					{/if}
 				</div>
 			</div>
 		{/if}
@@ -497,7 +528,7 @@
 				</div>
 			{/if}
 
-			<details class="more-info">
+			<details class="more-info" ontoggle={opened}>
 				<summary>
 					<Icon name="chevron-right" size={16} />
 					<span class={mongol}>{@render say(L.details, T.details)}</span>
@@ -1254,6 +1285,15 @@
 		padding: 0.75rem 0.375rem;
 	}
 
+	.up .layout {
+		flex-wrap: nowrap;
+		align-items: flex-start;
+	}
+
+	.up .layout .modes {
+		flex-direction: row;
+	}
+
 	.up .line {
 		flex-direction: row;
 		align-items: flex-start;
@@ -1318,6 +1358,10 @@
 		padding: 0.625rem 0.375rem;
 		font-size: 1rem;
 		font-weight: 400;
+	}
+
+	.up .more-info[open] > summary {
+		align-self: flex-start;
 	}
 
 	/* Opened, what it holds stands in the columns after it. */
@@ -1452,19 +1496,35 @@
 		:global(dialog) .across .notes:has(.sign) .how {
 			display: none;
 		}
+
+		:global(dialog) .across .card {
+			min-block-size: 8rem;
+			padding-block: 0.5rem;
+		}
+
+		:global(dialog) .across .card .bichig {
+			max-block-size: calc(100dvh - 10rem);
+			font-size: 2rem;
+		}
 	}
 
 	/* In a dialog on a phone held upright, what is typed is in the first view:
 	   the card, and beside it the switch over the field. */
 	@media (width < 40rem) and (height >= 34rem) {
 		:global(dialog) .up {
+			flex: 1;
 			align-items: stretch;
+			align-self: flex-start;
 			block-size: auto;
+			min-inline-size: 0;
 			max-block-size: none;
 		}
 
 		:global(dialog) .up .card {
-			align-self: stretch;
+			position: sticky;
+			top: 0.25rem;
+			align-self: start;
+			block-size: min(26rem, calc(100dvh - 13rem));
 			min-inline-size: 4.5rem;
 			padding-inline: 0.5rem;
 		}
@@ -1490,6 +1550,38 @@
 
 		:global(dialog) .up .entry {
 			inline-size: 100%;
+		}
+
+		/* Opened, the details go on down the dialog, which scrolls only that way. */
+		:global(dialog) .up .more-info[open] {
+			inline-size: 100%;
+			max-block-size: none;
+		}
+
+		:global(dialog) .up .more-info[open]::details-content {
+			flex: 1;
+			min-inline-size: 0;
+			max-block-size: none;
+		}
+
+		:global(dialog) .up .more-info :is(.info, .info section, dl) {
+			flex-wrap: wrap;
+			min-inline-size: 0;
+			max-block-size: none;
+		}
+
+		:global(dialog) .up .more-info .cells {
+			grid-template-columns: repeat(2, auto);
+		}
+
+		:global(dialog) .up .more-info .findings {
+			inline-size: 100%;
+		}
+	}
+
+	@media (width < 22.5rem) and (height >= 34rem) {
+		:global(dialog) .up .layout {
+			flex-wrap: wrap;
 		}
 	}
 </style>

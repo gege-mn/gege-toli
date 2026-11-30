@@ -33,6 +33,12 @@
 	// says which way it goes (titem's, at the edge of a name's canvas).
 	let wider = $state(false);
 	let scroll: CanvasHandle | undefined;
+	// Where the cue's wash leaves the page as it is, down its height: at a button or a
+	// field, which would look switched off under it; and where that leaves its arrow.
+	let cue = $state<HTMLElement>();
+	let wash = $state<string>();
+	let arrow = $state<number | null>(null);
+	const WASHED = 'main :is(a, button, input, textarea, select, summary, label, .bar)';
 
 	const home = $derived(page.route.id === '/');
 	const year = dayOf(new Date()).slice(0, 4);
@@ -41,14 +47,88 @@
 		if (!canvas) return;
 		const box = canvas;
 		scroll = kineticScroll(box, { onProgress: () => (scrolled = Math.abs(box.scrollLeft) > 2) });
-		const sizes = new ResizeObserver(() => (wider = box.scrollWidth > box.clientWidth + 2));
+		let frame = 0;
+		const measure = () => {
+			wider = box.scrollWidth > box.clientWidth + 2;
+			cancelAnimationFrame(frame);
+			frame = requestAnimationFrame(clearCue);
+		};
+		const sizes = new ResizeObserver(measure);
 		for (const part of [box, ...box.children]) sizes.observe(part);
+		const changes = new MutationObserver(measure);
+		changes.observe(box, {
+			childList: true,
+			subtree: true,
+			attributes: true,
+			attributeFilter: ['open', 'hidden', 'class']
+		});
+		void document.fonts.ready.then(measure);
 		const stop = scroll;
 		return () => {
+			cancelAnimationFrame(frame);
 			sizes.disconnect();
+			changes.disconnect();
 			stop();
 		};
 	});
+
+	/** Whether it has a face of its own, not a word set in the page. */
+	function boxed(control: Element): boolean {
+		const style = getComputedStyle(control);
+		return (
+			control.matches('input, textarea, select') ||
+			parseFloat(style.borderTopWidth) > 0 ||
+			!/^(transparent|rgba\(.*, 0\))$/.test(style.backgroundColor)
+		);
+	}
+
+	function clearCue() {
+		if (!canvas || !cue || !wider || scrolled) return;
+		const zone = cue.getBoundingClientRect();
+		if (zone.width === 0) return;
+		const clear = [...canvas.querySelectorAll(WASHED)]
+			.filter(boxed)
+			.map((control) => ({
+				control,
+				r: control.getBoundingClientRect()
+			}))
+			.filter(
+				({ control, r }) =>
+					r.width > 0 &&
+					r.right > zone.left &&
+					r.left < zone.right &&
+					r.bottom > zone.top &&
+					r.top < zone.bottom &&
+					// A card that is a link is the page going on.
+					(control.matches('button, .button, input, textarea, select') ||
+						r.height < zone.height * 0.5)
+			)
+			.map(({ r }) => [r.top - zone.top - 4, r.bottom - zone.top + 4])
+			.sort((a, b) => a[0] - b[0])
+			.reduce<number[][]>((bands, band) => {
+				const last = bands.at(-1);
+				if (last && band[0] <= last[1] + 16) last[1] = Math.max(last[1], band[1]);
+				else bands.push(band);
+				return bands;
+			}, []);
+		const stops = clear.map(
+			([from, to]) =>
+				`#000 ${from - 8}px, transparent ${from}px, transparent ${to}px, #000 ${to + 8}px`
+		);
+		wash = stops.length ? `linear-gradient(#000 0, ${stops.join(', ')})` : undefined;
+		// The arrow stands in the gap nearest the middle that holds it.
+		const middle = zone.height / 2;
+		let at: number | null = null;
+		let from = 0;
+		for (const [top, bottom] of [...clear, [zone.height, zone.height]]) {
+			if (top - from >= 40) {
+				const y = Math.min(Math.max(middle, from + 20), top - 20);
+				if (at === null || Math.abs(y - middle) < Math.abs(at - middle)) at = y;
+			}
+			from = bottom;
+		}
+		arrow = at;
+	}
 
 	// A link to a part of the page (`#today`) brings it to the start of the
 	// window, clear of the rail, through the canvas's own glide. Left to the
@@ -85,6 +165,7 @@
 	// opened at one of its parts goes there once the face has set its columns.
 	afterNavigate(({ from, to }) => {
 		if (from && to && from.url.pathname !== to.url.pathname) canvas?.scrollTo({ left: 0, top: 0 });
+		requestAnimationFrame(clearCue);
 		const hash = to?.url.hash;
 		if (hash) void document.fonts.ready.then(() => bringIntoView(hash));
 	});
@@ -137,7 +218,13 @@
 				</p>
 			</footer>
 		</div>
-		<span class={['cue', wider && !scrolled && 'on']} aria-hidden="true">
+		<span
+			bind:this={cue}
+			class={['cue', wider && !scrolled && 'on']}
+			aria-hidden="true"
+			style:--wash={wash}
+			style:--arrow={arrow === null ? undefined : `${arrow}px`}
+		>
 			<Icon name="chevron-right" size={16} />
 		</span>
 	</div>
@@ -325,14 +412,25 @@
 		right: 0;
 		z-index: 10;
 		display: none;
-		place-items: center end;
 		width: calc(2rem + env(safe-area-inset-right, 0px));
-		padding-right: calc(0.125rem + env(safe-area-inset-right, 0px));
-		background: linear-gradient(to right, transparent, var(--color-paper) 85%);
 		color: var(--color-acc);
 		opacity: 0;
 		pointer-events: none;
 		transition: opacity 0.2s;
+	}
+
+	.cue::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to right, transparent, var(--color-paper) 85%);
+		mask-image: var(--wash, none);
+	}
+
+	.cue :global(svg) {
+		position: absolute;
+		top: calc(var(--arrow, 50%) - 8px);
+		right: calc(0.125rem + env(safe-area-inset-right, 0px));
 	}
 
 	.cue.on {

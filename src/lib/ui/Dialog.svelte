@@ -164,6 +164,15 @@
 		overscroll-behavior: contain;
 		font-size: 1rem;
 		line-height: 1.55;
+		/* A shade at an edge it goes on past, which what comes with the text covers
+		   once the edge is reached. */
+		background:
+			linear-gradient(var(--color-sheet) 40%, transparent) top / 100% 2rem no-repeat local,
+			linear-gradient(to top, var(--color-sheet) 40%, transparent) bottom / 100% 2rem no-repeat
+				local,
+			linear-gradient(var(--shade), transparent) top / 100% 0.75rem no-repeat scroll,
+			linear-gradient(to top, var(--shade), transparent) bottom / 100% 0.75rem no-repeat scroll;
+		--shade: color-mix(in srgb, var(--color-ink) 16%, transparent);
 	}
 
 	footer {
@@ -238,7 +247,14 @@
 		gap: 1rem;
 		margin-inline: 0;
 		padding-inline: 0;
-		overflow: auto;
+		overflow: auto hidden;
+		background:
+			linear-gradient(to right, var(--color-sheet) 40%, transparent) left / 2rem 100% no-repeat
+				local,
+			linear-gradient(to left, var(--color-sheet) 40%, transparent) right / 2rem 100% no-repeat
+				local,
+			linear-gradient(to right, var(--shade), transparent) left / 0.75rem 100% no-repeat scroll,
+			linear-gradient(to left, var(--shade), transparent) right / 0.75rem 100% no-repeat scroll;
 	}
 
 	.upright footer {
@@ -275,6 +291,32 @@
 			flex-direction: row;
 			align-items: flex-end;
 			padding: 0;
+		}
+
+		/* The room a focused field's ring takes. */
+		.upright .body {
+			margin: -0.25rem;
+			padding: 0.25rem;
+			overflow: hidden auto;
+			background:
+				linear-gradient(var(--color-sheet) 40%, transparent) top / 100% 2rem no-repeat local,
+				linear-gradient(to top, var(--color-sheet) 40%, transparent) bottom / 100% 2rem no-repeat
+					local,
+				linear-gradient(var(--shade), transparent) top / 100% 0.75rem no-repeat scroll,
+				linear-gradient(to top, var(--shade), transparent) bottom / 100% 0.75rem no-repeat scroll;
+		}
+	}
+
+	/* The smallest phone: the title is read out, and its column goes to what it names. */
+	@media (width < 22.5rem) and (height >= 34rem) {
+		.upright.lg .frame {
+			grid-template-areas: 'body' 'actions';
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.upright.lg h2 {
+			position: absolute;
+			clip-path: inset(50%);
 		}
 	}
 

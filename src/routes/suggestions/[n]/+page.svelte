@@ -36,8 +36,10 @@
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import StatusBadge from '#lib/ui/StatusBadge.svelte';
+	import { sent } from '#lib/ui/submit.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import TextArea from '#lib/ui/TextArea.svelte';
+	import TextField from '#lib/ui/TextField.svelte';
 	import WordCanvas from '#lib/ui/WordCanvas.svelte';
 	import { spoken, type Message } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
@@ -95,6 +97,8 @@
 		'suggestion.reject': STATE_LABEL.rejected,
 		'suggestion.withdraw': STATE_LABEL.withdrawn
 	};
+	const lastComment = () => document.querySelector<HTMLElement>('.thread > li:last-child');
+	const hiding = (id: number) => sent({ to: () => document.getElementById(`comment-${id}`) });
 	const eventLabel = (type: string) => EVENT[type] ?? m.ed_evWord;
 </script>
 
@@ -112,6 +116,8 @@
 {/snippet}
 
 <article class={['page', vertical ? 'v' : 'h']}>
+	{#if done}<Notice tone="success" text={done} live />{/if}
+
 	<header class="head">
 		{#if vertical}
 			<WordCanvas {word} as="h1" />
@@ -147,8 +153,6 @@
 			{/if}
 		</div>
 	</header>
-
-	{#if done}<Notice tone="success" text={done} live />{/if}
 
 	<section class="part change" aria-labelledby="change-title">
 		<h2 id="change-title"><Text of={m.ed_change} /></h2>
@@ -248,9 +252,8 @@
 				<form
 					method="POST"
 					action={forward ? `?/${forward}` : '?/reject'}
-					use:enhance={() =>
-						async ({ update }) =>
-							update({ reset: false })}
+					novalidate
+					use:enhance={sent()}
 					class="form panel"
 				>
 					{@render formError(decideErrors)}
@@ -325,7 +328,7 @@
 	{#if data.may.withdraw}
 		<section class="part withdraw" aria-labelledby="withdraw-title">
 			<h2 id="withdraw-title" class="vh"><Text of={m.ed_withdraw} /></h2>
-			<form method="POST" action="?/withdraw" use:enhance class="form">
+			<form method="POST" action="?/withdraw" use:enhance={sent()} class="form">
 				{@render formError(errorsOf('withdraw'))}
 				<p class="hint"><Text of={m.ed_withdrawHint} /></p>
 				<Checkbox
@@ -345,7 +348,12 @@
 	<section class="part votes" aria-labelledby="votes-title">
 		<h2 id="votes-title"><Text of={m.ed_votes} /></h2>
 		{@render formError(errorsOf('vote'))}
-		<form method="POST" action="?/vote" use:enhance class="vote">
+		<form
+			method="POST"
+			action="?/vote"
+			use:enhance={sent({ to: ({ submitter }) => submitter })}
+			class="vote"
+		>
 			{#each [{ v: 1, label: m.ed_voteFor, n: view.votes.up, icon: 'chevron-up' as const }, { v: -1, label: m.ed_voteAgainst, n: view.votes.down, icon: 'chevron-down' as const }] as b (b.v)}
 				{@const pressed = view.votes.mine === b.v}
 				{#if data.may.vote}
@@ -397,7 +405,7 @@
 		{:else}
 			<ol class="thread">
 				{#each view.comments as c (c.id)}
-					<li class={['comment', c.hidden && 'hidden']}>
+					<li id="comment-{c.id}" class={['comment', c.hidden && 'hidden']}>
 						<p class="meta">
 							<Byline person={who(c.actor)} at={c.createdAt} />
 						</p>
@@ -410,7 +418,7 @@
 						{#if c.body !== null}<p class="said quoted" lang={langOf(c.body)}>{c.body}</p>{/if}
 						{#if data.may.hide}
 							{#if c.hidden}
-								<form method="POST" action="?/hide" use:enhance class="hide">
+								<form method="POST" action="?/hide" use:enhance={hiding(c.id)} class="hide">
 									<input type="hidden" name="comment" value={c.id} />
 									<input type="hidden" name="hidden" value="0" />
 									<Button label={m.ed_show} type="submit" size="sm" variant="quiet" />
@@ -418,20 +426,16 @@
 							{:else}
 								<details class="hiding">
 									<summary><Text of={m.ed_hide} /></summary>
-									<form method="POST" action="?/hide" use:enhance class="hide">
+									<form method="POST" action="?/hide" use:enhance={hiding(c.id)} class="hide">
 										<input type="hidden" name="comment" value={c.id} />
 										<input type="hidden" name="hidden" value="1" />
-										<label class="reason-field">
-											<span class="vh"><Text of={m.ed_reason} /></span>
-											<input
-												name="reason"
-												class="reason-input"
-												lang="mn-Cyrl"
-												required
-												maxlength={1000}
-												placeholder={spoken(m.ed_reason)}
-											/>
-										</label>
+										<TextField
+											label={m.ed_reason}
+											name="reason"
+											lang="mn-Cyrl"
+											required
+											maxlength={1000}
+										/>
 										<Button label={m.ed_hide} type="submit" size="sm" />
 									</form>
 								</details>
@@ -442,7 +446,7 @@
 			</ol>
 		{/if}
 		{#if data.may.comment}
-			<form method="POST" action="?/comment" use:enhance class="form">
+			<form method="POST" action="?/comment" use:enhance={sent({ to: lastComment })} class="form">
 				{@render formError(errorsOf('comment'))}
 				<TextArea
 					label={m.ed_commentAdd}
@@ -680,17 +684,6 @@
 		font-style: italic;
 	}
 
-	.reason-input {
-		min-height: 2.25rem;
-		padding: 0.375rem 0.625rem;
-		border: 1px solid var(--color-edge);
-		border-radius: var(--radius-sm);
-		background: var(--color-sheet);
-		color: var(--color-ink);
-		font: inherit;
-		font-size: 1rem;
-	}
-
 	.log li {
 		display: flex;
 		flex-wrap: wrap;
@@ -891,10 +884,6 @@
 	.v .hiding summary {
 		min-width: 2.75rem;
 		justify-content: center;
-	}
-
-	.v .reason-input {
-		width: 10rem;
 	}
 
 	.v .panel {

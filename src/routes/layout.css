@@ -205,6 +205,12 @@
 		overscroll-behavior: none;
 	}
 
+	/* `hidden` would still be scrolled by what is brought into view in the canvas,
+	   past the rail the canvas keeps clear of. */
+	html[data-mode='vertical'] body {
+		overflow: clip;
+	}
+
 	html {
 		background: var(--color-paper);
 		color: var(--color-ink);

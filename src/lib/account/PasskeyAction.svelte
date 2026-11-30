@@ -8,6 +8,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
+	import { land } from '#lib/ui/submit.ts';
 	import type { Message } from '#lib/ui/words.ts';
 	import { addPasskey, confirmPasskey, type Outcome } from './passkeys.ts';
 
@@ -26,6 +27,7 @@
 	let running = $state(false);
 	let busy = $state(false);
 	let name = $state('');
+	let form = $state<HTMLFormElement>();
 	let outcome = $state<Outcome | null>(null);
 
 	onMount(() => {
@@ -54,10 +56,11 @@
 			name = '';
 			await ondone?.();
 		}
+		await land(form, result.ok);
 	}
 </script>
 
-<form class={['passkey-action', vertical && 'upright']} onsubmit={(e) => run(e)}>
+<form bind:this={form} class={['passkey-action', vertical && 'upright']} onsubmit={(e) => run(e)}>
 	{#if kind === 'add'}
 		<TextField
 			label={m.account_passkeyName}

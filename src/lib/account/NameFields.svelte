@@ -97,7 +97,11 @@
 		</div>
 		<div class="fields fields-down" {@attach reach}>
 			{@render text('cyrillic', name)}
-			<div class={['bichig-field', bichigError && 'invalid']} data-scrolls>
+			<div
+				class={['bichig-field', bichigError && 'invalid']}
+				data-wrong={bichigError ? '' : undefined}
+				data-scrolls
+			>
 				<ScriptInput
 					bind:value={fields[`bichig.${name}`]}
 					name="bichig.{name}"

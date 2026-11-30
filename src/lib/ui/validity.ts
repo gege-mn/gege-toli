@@ -1,5 +1,7 @@
+import { tick } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import { m } from '#lib/paraglide/messages.js';
+import { show } from './submit.ts';
 import type { Message } from './words.ts';
 
 type Control = HTMLInputElement | HTMLTextAreaElement;
@@ -24,7 +26,8 @@ export const ownWords =
 			event.preventDefault();
 			say(validityText(control));
 			// With its bubble stopped, the browser moves focus nowhere.
-			if (control.form?.querySelector(':invalid:not(fieldset)') === control) control.focus();
+			if (control.form?.querySelector(':invalid:not(fieldset)') === control)
+				void tick().then(() => show(control, control.closest('.field, .checkbox') ?? control));
 		};
 		const changed = () => say(undefined);
 		control.addEventListener('invalid', invalid);

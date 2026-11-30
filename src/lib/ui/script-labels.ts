@@ -9,6 +9,13 @@ import { getLocale, isBichig, SPOKEN, type Locale } from '#lib/shell/locale.ts';
 
 const SELECTOR: Record<string, string> = { '1': 'FVS1', '2': 'FVS2', '3': 'FVS3', '4': 'FVS4' };
 
+/** typepad's layouts, by the names the page gives them. */
+const LAYOUT: Record<string, typeof m.scriptInput_layoutStandard> = {
+	standard: m.scriptInput_layoutStandard,
+	latin: m.scriptInput_layoutLatin,
+	monkhgal: m.scriptInput_layoutMonkhgal
+};
+
 /** The language of what ScriptInput says aloud on a page of `locale`. */
 const scriptInputLocale = (locale: Locale = getLocale()): Locale =>
 	isBichig(locale) ? SPOKEN : locale;
@@ -52,6 +59,7 @@ function labelsIn(locale: Locale): Partial<ScriptInputLabels> {
 		keyboardInput: m.scriptInput_keyboardInput({}, v),
 		keyboardHint: m.scriptInput_keyboardHint({}, v),
 		layout: m.scriptInput_layout({}, v),
+		layoutName: (id, name) => LAYOUT[id]?.({}, v) ?? name,
 		layoutSystem: m.scriptInput_layoutSystem({}, v),
 		preview: m.scriptInput_preview({}, v),
 		previewAlt: (roman) => m.scriptInput_previewAlt({ roman }, o),

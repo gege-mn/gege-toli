@@ -9,6 +9,7 @@
 	import Notice from '#lib/ui/Notice.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Stage from '#lib/ui/Stage.svelte';
+	import { sent } from '#lib/ui/submit.ts';
 	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import type { PageProps } from './$types';
 
@@ -35,13 +36,11 @@
 		<ToolHead heading={m.account_verifyTitle} about={m.account_verifyLead} />
 		<form
 			method="POST"
-			use:enhance={() => {
-				signingIn = true;
-				return async ({ update }) => {
-					await update();
-					signingIn = false;
-				};
-			}}
+			use:enhance={sent({
+				keep: true,
+				before: () => void (signingIn = true),
+				after: () => (signingIn = false)
+			})}
 		>
 			<input type="hidden" name="token" value={data.token} />
 			{#if data.redirectTo}<input type="hidden" name="redirectTo" value={data.redirectTo} />{/if}

@@ -653,6 +653,9 @@ const ROMAN = {
 	scriptInput_keyboardHint:
 		'tobči büri γar deger-e-ki orun-iyar-iyan bičin-e. ǰiruγasu daγaburi ǰalγan-a.', // Товч бүр гар дээрх байрлалаараа бичнэ. Зураас дагавар залгана.
 	scriptInput_layout: 'γar-un bairilal', // Гарын байрлал
+	scriptInput_layoutStandard: 'st1andart', // Стандарт
+	scriptInput_layoutLatin: 'lat1in', // Латин
+	scriptInput_layoutMonkhgal: 'möngkegal', // Мөнхгал
 	scriptInput_layoutSystem: 'öber-ün γar', // Өөрийн гар
 	scriptInput_preview: 'bičigsen ni', // Бичсэн нь
 	scriptInput_romanization: 'γaliγ', // Галиг

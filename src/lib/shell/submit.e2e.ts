@@ -1,0 +1,680 @@
+import { spawn, type ChildProcess } from 'node:child_process';
+import { createHash, randomBytes } from 'node:crypto';
+import { mkdtempSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { createServer } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { expect, test, type Locator, type Page, type Request } from '@playwright/test';
+import { settled } from '../testing/settle.ts';
+
+// Every form of the site, sent: what came of it is in the window and focused, the
+// first wrong field where it was refused; done, the form is empty or gone; and a
+// second press at once sends nothing more. In all three languages, on a phone and
+// on a desktop.
+//
+// What is sent here changes words and people for good, so it is sent to a server of
+// this file's own, on a copy of the local database that is thrown away after.
+
+const SIZES = [
+	{ width: 390, height: 844 },
+	{ width: 1440, height: 900 }
+];
+const LANGUAGES = [
+	{ id: 'bichig', prefix: '' },
+	{ id: 'mn', prefix: '/mn' },
+	{ id: 'en', prefix: '/en' }
+];
+
+const STATE = '.wrangler/state/v3/d1/miniflare-D1DatabaseObject';
+let dir = '';
+let server: ChildProcess | undefined;
+let site = '';
+let db: DatabaseSync;
+
+const freePort = () =>
+	new Promise<number>((resolve, reject) => {
+		const probe = createServer();
+		probe.once('error', reject);
+		probe.listen(0, () => {
+			const { port } = probe.address() as { port: number };
+			probe.close(() => resolve(port));
+		});
+	});
+
+test.describe.configure({ mode: 'parallel', timeout: 60_000 });
+
+test.beforeAll(async () => {
+	test.setTimeout(120_000);
+	const file = readdirSync(STATE).find((f) => f.endsWith('.sqlite') && f !== 'metadata.sqlite');
+	if (!file) throw new Error('no local database: run pnpm run db:reset');
+	dir = mkdtempSync(join(tmpdir(), 'toli-submit-'));
+	const into = join(dir, 'v3/d1/miniflare-D1DatabaseObject');
+	mkdirSync(into, { recursive: true });
+	const source = new DatabaseSync(join(STATE, file));
+	source.exec('PRAGMA busy_timeout = 20000');
+	source.prepare('VACUUM INTO ?').run(join(into, file));
+	source.close();
+
+	const port = await freePort();
+	site = `http://localhost:${port}`;
+	server = spawn(
+		'pnpm',
+		[
+			...['wrangler', 'dev', '--port', String(port), '--inspector-port', String(await freePort())],
+			...['--persist-to', dir, '--var', `ORIGIN:${site}`]
+		],
+		{ stdio: ['ignore', 'pipe', 'pipe'], detached: true }
+	);
+	let said = '';
+	for (const out of [server.stdout, server.stderr]) out!.on('data', (text) => (said += text));
+	await expect
+		.poll(
+			() =>
+				fetch(`${site}/en/about`).then(
+					(r) => r.status,
+					() => 0
+				),
+			{ timeout: 90_000 }
+		)
+		.toBe(200)
+		.catch((e: Error) => {
+			throw new Error(`${e.message}\n${said}`);
+		});
+	db = new DatabaseSync(join(into, file));
+	db.exec('PRAGMA busy_timeout = 20000');
+});
+
+test.afterAll(() => {
+	db?.close();
+	if (server?.pid && server.exitCode === null) process.kill(-server.pid);
+	if (dir) rmSync(dir, { recursive: true, force: true });
+});
+
+// ---------- people, words and suggestions of a test's own ----------
+
+const NAME = JSON.stringify({
+	bichig: { given: 'ᠲᠡᠰᠲ', family: 'ᠪᠣᠷᠵᠢᠭᠢᠨ' },
+	cyrillic: { given: 'Тест', family: 'Боржигин' },
+	latin: { given: 'Test', family: 'Borjigin' }
+});
+
+type Role = 'contributor' | 'reviewer' | 'editor';
+type Person = { id: number; token: string };
+
+function person(role: Role, { setUp = true, fresh = role === 'editor' } = {}): Person {
+	const now = new Date().toISOString();
+	const { lastInsertRowid } = db
+		.prepare(
+			`INSERT INTO users (email, role, name, display, terms_at, created_at)
+			 VALUES (?, ?, ?, 'named', ?, ?)`
+		)
+		.run(
+			`${randomBytes(8).toString('hex')}@example.test`,
+			role,
+			setUp ? NAME : null,
+			setUp ? now : null,
+			now
+		);
+	const id = Number(lastInsertRowid);
+	const token = randomBytes(32).toString('base64url');
+	db.prepare(
+		`INSERT INTO sessions (id, user_id, created_at, expires_at, seen_at, passkey_at)
+		 VALUES (?, ?, ?, ?, ?, ?)`
+	).run(
+		createHash('sha256').update(token).digest('hex'),
+		id,
+		now,
+		new Date(Date.now() + 86_400_000).toISOString(),
+		now,
+		fresh ? now : null
+	);
+	return { id, token };
+}
+
+function passkey(of: Person) {
+	const now = new Date().toISOString();
+	db.prepare(
+		`INSERT INTO passkeys (id, user_id, public_key, counter, name, created_at)
+		 VALUES (?, ?, 'AAAA', 0, 'Phone', ?)`
+	).run(randomBytes(16).toString('base64url'), of.id, now);
+}
+
+type Row = { id: number; doc: string; version: number };
+const used = new Set<number>();
+
+/** A word nothing else here has changed, with this many Cyrillic spellings. */
+function word(spellings = 1, status = 'unreviewed'): Row {
+	const rows = db
+		.prepare(
+			`SELECT id, doc, version FROM words
+			 WHERE json_extract(doc, '$.status') = ? AND json_array_length(doc, '$.cyrillic') = ?
+			 ORDER BY id LIMIT 400`
+		)
+		.all(status, spellings) as Row[];
+	const row = rows.find((r) => !used.has(r.id))!;
+	used.add(row.id);
+	return row;
+}
+
+function suggestion(
+	by: Person,
+	{ state = 'open', decidedBy }: { state?: string; decidedBy?: Person } = {}
+) {
+	const row = word();
+	const proposal = JSON.parse(row.doc) as Record<string, unknown> & { cyrillic: string[] };
+	for (const key of ['id', 'status', 'review']) delete proposal[key];
+	proposal.cyrillic = [...proposal.cyrillic, 'туршилт'];
+	const now = new Date().toISOString();
+	const { lastInsertRowid } = db
+		.prepare(
+			`INSERT INTO suggestions (word_id, kind, actor, base_version, proposal, evidence, comment,
+			   state, decided_by, decided_at, accept_status, created_at, updated_at)
+			 VALUES (?, 'edit', ?, ?, ?, 'Толь бичиг', NULL, ?, ?, ?, ?, ?, ?)`
+		)
+		.run(
+			row.id,
+			by.id,
+			row.version,
+			JSON.stringify(proposal),
+			state,
+			decidedBy?.id ?? null,
+			decidedBy ? now : null,
+			decidedBy ? 'ruled' : null,
+			now,
+			now
+		);
+	return Number(lastInsertRowid);
+}
+
+function comment(on: number, by: Person) {
+	const now = new Date().toISOString();
+	const { lastInsertRowid } = db
+		.prepare('INSERT INTO comments (suggestion_id, actor, body, created_at) VALUES (?, ?, ?, ?)')
+		.run(on, by.id, 'Би ингэж бичнэ.', now);
+	return Number(lastInsertRowid);
+}
+
+// ---------- sending ----------
+
+/** Presses twice at once, and expects it sent once; `/new` also checks as one types. */
+async function press(page: Page, button: Locator): Promise<void> {
+	let posts = 0;
+	const count = (request: Request) => {
+		if (request.method() !== 'POST' || request.url().endsWith('?/check')) return;
+		if (request.isNavigationRequest() || request.headers()['x-sveltekit-action']) posts++;
+	};
+	page.on('request', count);
+	await button.scrollIntoViewIfNeeded();
+	const answered = page.waitForResponse(
+		(r) => r.request().method() === 'POST' && !r.url().endsWith('?/check')
+	);
+	// Two presses in one go, as a finger that bounces makes them.
+	await button.evaluate((b: HTMLElement) => {
+		b.click();
+		b.click();
+	});
+	await answered;
+	await page.waitForLoadState();
+	await settled(page);
+	page.off('request', count);
+	expect(posts, 'how many times it was sent').toBe(1);
+}
+
+/** Presses where the page itself is to refuse, sending nothing. */
+async function refused(button: Locator): Promise<void> {
+	await button.scrollIntoViewIfNeeded();
+	await button.click();
+}
+
+/** The element is in the window with nothing over it, and focus is in it. */
+async function lands(page: Page, on: Locator): Promise<void> {
+	await expect(on.first()).toBeVisible();
+	await expect
+		.poll(
+			() =>
+				on.first().evaluate((element) => {
+					const r = element.getBoundingClientRect();
+					const canvas = document.querySelector('.canvas');
+					const margin = canvas ? parseFloat(getComputedStyle(canvas).scrollPaddingLeft) : 0;
+					const rail = document.querySelector('.rail')?.getBoundingClientRect().right ?? 0;
+					const found: string[] = [];
+					if (!element.contains(document.activeElement))
+						found.push(`focus is on ${document.activeElement?.outerHTML.slice(0, 200)}`);
+					// What is larger than the window is seen from its start, clear of the rail.
+					const whole = r.width < innerWidth - margin && r.height < innerHeight * 0.75;
+					const inside =
+						r.left >= rail - 1 &&
+						r.top >= -1 &&
+						(whole
+							? r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1
+							: r.left < innerWidth / 2 && r.top < innerHeight / 2);
+					if (!inside)
+						found.push(
+							`at ${[r.left, r.top, r.right, r.bottom].map(Math.round).join(',')} in ${innerWidth}x${innerHeight}`
+						);
+					else
+						for (const [x, y] of [
+							[r.left + 6, r.top + 6],
+							...(whole ? [[r.right - 6, r.bottom - 6]] : [])
+						]) {
+							const top = document.elementFromPoint(x, y);
+							if (!top || !(element.contains(top) || top.contains(element)))
+								found.push(`under ${top?.outerHTML.slice(0, 80)}`);
+						}
+					return found.join('; ');
+				}),
+			{ timeout: 5000 }
+		)
+		.toBe('');
+}
+
+const success = (page: Page) => page.locator('main .notice.success');
+const error = (page: Page) => page.locator('main .notice.error');
+
+type Ctx = {
+	page: Page;
+	open: (path: string, as?: Person) => Promise<void>;
+};
+
+async function typeBichig(page: Page, roman: string, nth = 0) {
+	const input = page.locator('main .script-input input.roman').nth(nth);
+	await input.fill(roman);
+	await input.blur();
+}
+
+const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
+	{
+		id: 'a new entry, refused empty, then sent',
+		run: async ({ page, open }) => {
+			await open('/new', person('contributor'));
+			const send = page.locator('main .word-form button[type="submit"]').last();
+			await press(page, send);
+			await lands(page, page.locator('main input[name="cyrillic"]').first());
+			// All that is wrong is said at once, so one refusal is enough.
+			expect(await page.locator('main [id$="-error"]').count()).toBeGreaterThan(1);
+			await page.locator('main input[name="cyrillic"]').first().fill('туршилтхан');
+			await typeBichig(page, 'mongγuluγčinar');
+			const evidence = page.locator('main textarea[name="evidence"]');
+			await evidence.fill('Толь бичиг');
+			const kind = page.locator('main select[name="kind"]');
+			if (await kind.count()) await kind.selectOption('lemma');
+			else
+				await page
+					.locator('main input[name="kind"]')
+					.first()
+					.evaluate((e: HTMLElement) => e.click());
+			await press(page, send);
+			await expect(page).toHaveURL(/\/suggestions\/\d+\?done=/);
+			await lands(page, success(page));
+		}
+	},
+	{
+		id: 'an edit, refused unchanged, then sent',
+		run: async ({ page, open }) => {
+			await open(`/w/${word().id}/suggest`, person('contributor'));
+			await page.locator('main textarea[name="evidence"]').fill('Толь бичиг');
+			const send = page.locator('main .word-form button[type="submit"]').last();
+			await press(page, send);
+			await lands(page, error(page));
+			await page.locator('main input[name="cyrillic"]').first().fill('туршилтхан');
+			await press(page, send);
+			await expect(page).toHaveURL(/\/suggestions\/\d+\?done=/);
+			await lands(page, success(page));
+		}
+	},
+	{
+		id: 'a split, looked at, refused, then done',
+		run: async ({ page, open }) => {
+			await open(`/w/${word(2).id}/split`, person('editor'));
+			const form = page.locator('main form.form');
+			await press(page, form.locator('button[formaction="?/preview"]'));
+			await lands(page, form.locator('.both'));
+			await form.locator('textarea[name="reason"]').fill('Хоёр үг');
+			await form.locator('input[name="confirm"]').evaluate((e: HTMLElement) => e.click());
+			const go = form.locator('button[type="submit"]').last();
+			await press(page, go);
+			await lands(page, form.locator('#move, .field:has(input[name="move"])').first());
+			await form
+				.locator('input[name="move"]')
+				.last()
+				.evaluate((e: HTMLElement) => e.click());
+			await press(page, go);
+			await expect(page).toHaveURL(/done=split/);
+			await lands(page, success(page));
+			await expect(form).toHaveCount(0);
+		}
+	},
+	{
+		id: 'accepting, refused unticked, then done',
+		run: async ({ page, open }) => {
+			await open(`/suggestions/${suggestion(person('contributor'))}`, person('editor'));
+			const decide = page.locator('main .decide form');
+			const accept = decide.locator('button[type="submit"]').first();
+			await press(page, accept);
+			await lands(page, decide.locator('.checkbox:has(input[name="confirm"])'));
+			await decide.locator('input[name="confirm"]').evaluate((e: HTMLElement) => e.click());
+			await press(page, accept);
+			await expect(page).toHaveURL(/done=accepted/);
+			await lands(page, success(page));
+			await expect(decide).toHaveCount(0);
+		}
+	},
+	{
+		id: 'rejecting, refused without a reason, then done',
+		run: async ({ page, open }) => {
+			await open(`/suggestions/${suggestion(person('contributor'))}`, person('editor'));
+			const decide = page.locator('main .decide form');
+			const reject = decide.locator('button[type="submit"]').last();
+			await press(page, reject);
+			await lands(page, decide.locator('.field:has([name="code"])'));
+			await expect(decide.locator('[id$="-error"]')).toHaveCount(2);
+			await decide.locator('input[name="confirm"]').evaluate((e: HTMLElement) => e.click());
+			const code = decide.locator('select[name="code"]');
+			if (await code.count()) await code.selectOption({ index: 1 });
+			else
+				await decide
+					.locator('input[name="code"]')
+					.nth(1)
+					.evaluate((e: HTMLElement) => e.click());
+			await press(page, reject);
+			await expect(page).toHaveURL(/done=rejected/);
+			await lands(page, success(page));
+			await expect(decide).toHaveCount(0);
+		}
+	},
+	{
+		id: 'proposing and withdrawing one’s own',
+		run: async ({ page, open }) => {
+			const author = person('contributor');
+			const n = suggestion(author);
+			await open(`/suggestions/${n}`, author);
+			const withdraw = page.locator('main .withdraw form');
+			await refused(withdraw.locator('button[type="submit"]'));
+			await lands(page, withdraw.locator('.checkbox'));
+			await withdraw.locator('input[name="confirm"]').evaluate((e: HTMLElement) => e.click());
+			await press(page, withdraw.locator('button[type="submit"]'));
+			await expect(page).toHaveURL(/done=withdrawn/);
+			await lands(page, success(page));
+			await expect(withdraw).toHaveCount(0);
+
+			await open(`/suggestions/${suggestion(person('contributor'))}`, person('reviewer'));
+			const decide = page.locator('main .decide form');
+			await decide.locator('input[name="confirm"]').evaluate((e: HTMLElement) => e.click());
+			await press(page, decide.locator('button[type="submit"]').first());
+			await expect(page).toHaveURL(/done=proposed/);
+			await lands(page, success(page));
+		}
+	},
+	{
+		id: 'agreeing to another editor’s acceptance',
+		run: async ({ page, open }) => {
+			const first = person('editor');
+			const n = suggestion(person('contributor'), { state: 'pending', decidedBy: first });
+			await open(`/suggestions/${n}`, person('editor'));
+			const decide = page.locator('main .decide form');
+			await decide.locator('input[name="confirm"]').evaluate((e: HTMLElement) => e.click());
+			await press(page, decide.locator('button[type="submit"]').first());
+			await expect(page).toHaveURL(/done=accepted/);
+			await lands(page, success(page));
+		}
+	},
+	{
+		id: 'a comment and a vote',
+		run: async ({ page, open }) => {
+			const n = suggestion(person('contributor'));
+			comment(n, person('contributor'));
+			await open(`/suggestions/${n}`, person('contributor'));
+			const form = page.locator('main .comments > form');
+			await refused(form.locator('button[type="submit"]'));
+			await lands(page, form.locator('.field'));
+			await form.locator('textarea').fill('Энэ зөв.');
+			await press(page, form.locator('button[type="submit"]'));
+			await lands(page, page.locator('main .thread > li').last());
+			await expect(page.locator('main .thread > li')).toHaveCount(2);
+			await expect(form.locator('textarea')).toHaveValue('');
+
+			const vote = page.locator('main .vote button').first();
+			await press(page, vote);
+			await expect(vote).toHaveAttribute('aria-pressed', 'true');
+			await lands(page, vote);
+		}
+	},
+	{
+		id: 'hiding a comment, and showing it again',
+		run: async ({ page, open }) => {
+			const n = suggestion(person('contributor'));
+			for (let i = 0; i < 3; i++) comment(n, person('contributor'));
+			await open(`/suggestions/${n}`, person('reviewer'));
+			const item = page.locator('main .thread > li').nth(1);
+			await item.locator('summary').click();
+			await refused(item.locator('button[type="submit"]'));
+			await lands(page, item.locator('.field'));
+			await item.locator('input[name="reason"]').fill('Зар');
+			await press(page, item.locator('button[type="submit"]'));
+			await expect(item).toHaveClass(/hidden/);
+			await lands(page, item);
+			await press(page, item.locator('button[type="submit"]'));
+			await expect(item).not.toHaveClass(/hidden/);
+			await lands(page, item);
+		}
+	},
+	{
+		id: 'the name and how it is shown',
+		run: async ({ page, open }) => {
+			await open('/account', person('contributor'));
+			const edit = page.locator('main details.edit');
+			await edit.locator('summary.edit-open').click();
+			const family = edit.locator('input[name="cyrillic.family"]');
+			await family.fill('');
+			await press(page, edit.locator('button[type="submit"]').last());
+			await lands(page, edit.locator('.field:has([aria-invalid="true"])'));
+			await family.fill('Боржигид');
+			await press(page, edit.locator('button[type="submit"]').last());
+			await lands(page, success(page));
+			await expect(edit).not.toHaveAttribute('open');
+
+			const display = page.locator('main form[action="?/display"]');
+			await display
+				.locator('input[name="display"]')
+				.last()
+				.evaluate((e: HTMLElement) => e.click());
+			await press(page, display.locator('button[type="submit"]'));
+			await lands(page, display.locator('.notice.success'));
+		}
+	},
+	{
+		id: 'a passkey renamed and removed',
+		run: async ({ page, open }) => {
+			const me = person('contributor', { fresh: true });
+			passkey(me);
+			passkey(me);
+			await open('/account', me);
+			const key = page.locator('main .passkey').first();
+			await key.locator('summary').first().click();
+			await key.locator('input[name="name"]').fill('Утас');
+			await press(page, key.locator('form[action="?/rename"] button[type="submit"]'));
+			await lands(page, success(page));
+			await expect(key.locator('details[open]')).toHaveCount(0);
+			await key.locator('summary').last().click();
+			await press(page, key.locator('form[action="?/remove"] button[type="submit"]'));
+			await lands(page, success(page));
+			await expect(page.locator('main .passkey')).toHaveCount(1);
+		}
+	},
+	{
+		id: 'a passkey added',
+		run: async ({ page, open }) => {
+			const cdp = await page.context().newCDPSession(page);
+			await cdp.send('WebAuthn.enable');
+			await cdp.send('WebAuthn.addVirtualAuthenticator', {
+				options: {
+					protocol: 'ctap2',
+					transport: 'internal',
+					hasResidentKey: true,
+					hasUserVerification: true,
+					isUserVerified: true,
+					automaticPresenceSimulation: true
+				}
+			});
+			await open('/account', person('contributor', { fresh: true }));
+			const add = page.locator('main form.passkey-action').last();
+			await add.locator('button[type="submit"]').click();
+			await expect(page.locator('main .passkey')).toHaveCount(1);
+			await settled(page);
+			await lands(page, success(page));
+		}
+	},
+	{
+		id: 'deleting the account',
+		run: async ({ page, open }) => {
+			await open('/account', person('contributor'));
+			const leave = page.locator('main details.leave');
+			await leave.locator('summary').click();
+			await refused(leave.locator('button[type="submit"]'));
+			await lands(page, leave.locator('.checkbox'));
+			await leave.locator('input[name="sure"]').evaluate((e: HTMLElement) => e.click());
+			await press(page, leave.locator('button[type="submit"]'));
+			await expect(page).toHaveURL(/\/signin\?deleted/);
+			await lands(page, success(page));
+		}
+	},
+	{
+		id: 'setting up',
+		run: async ({ page, open }) => {
+			await open('/account/setup', person('contributor', { setUp: false }));
+			const form = page.locator('main form.setup');
+			await press(page, form.locator('button[type="submit"]').last());
+			await lands(page, form.locator('.bichig-field.invalid .entry').first());
+			await typeBichig(page, 'test');
+			await typeBichig(page, 'batu', 2);
+			await form.locator('input[name="terms"]').evaluate((e: HTMLElement) => e.click());
+			await press(page, form.locator('button[type="submit"]').last());
+			await expect(page).not.toHaveURL(/setup/);
+			await lands(page, page.locator('main h1'));
+		}
+	},
+	{
+		id: 'sign in, refused',
+		run: async ({ page, open }) => {
+			await open('/signin');
+			const form = page.locator('main form');
+			await page.locator('input[name="email"]').fill('бат');
+			await refused(form.locator('button[type="submit"]'));
+			await lands(page, page.locator('main .field:has(input[name="email"])'));
+		}
+	},
+	{
+		id: 'blocking a person and changing a role',
+		run: async ({ page, open }) => {
+			const who = person('contributor');
+			const me = person('editor');
+			await open(`/admin/people/${who.id}`, me);
+			await page.locator(`main a[href$="?do=block"]`).click();
+			const confirm = page.locator('main .confirm');
+			await lands(page, confirm);
+			await refused(confirm.locator('button[type="submit"]'));
+			await lands(page, confirm.locator('.field'));
+			await confirm.locator('textarea').fill('Зар');
+			await press(page, confirm.locator('button[type="submit"]'));
+			await expect(page).toHaveURL(/done=blocked/);
+			await lands(page, success(page));
+			await expect(confirm).toHaveCount(0);
+
+			const reader = person('contributor');
+			await open(`/admin/people/${reader.id}`, me);
+			await page.locator(`main a[href$="?do=verify"]`).click();
+			await lands(page, confirm);
+			await press(page, confirm.locator('button[type="submit"]'));
+			await expect(page).toHaveURL(/done=verified/);
+			await lands(page, success(page));
+
+			const reviewer = person('reviewer');
+			await open(`/admin/people/${reviewer.id}`, me);
+			await page.locator(`main a[href$="?do=demote"]`).click();
+			await lands(page, confirm);
+			await confirm.locator('textarea').fill('Өөрөө хүссэн');
+			await press(page, confirm.locator('button[type="submit"]'));
+			await expect(page).toHaveURL(/done=demoted/);
+			await lands(page, success(page));
+		}
+	},
+	{
+		id: 'an entry edited and rejected by an editor',
+		run: async ({ page, open }) => {
+			const row = word();
+			await open(`/admin/entry/${row.id}`, person('editor'));
+			const edit = page.locator('main form[action="?/edit"]');
+			await edit.locator('[name="cyrillic"]').fill('туршилт');
+			await refused(edit.locator('button[type="submit"]'));
+			await lands(page, edit.locator('.field:has([name="reason"])'));
+			await edit.locator('[name="reason"]').fill('Засвар');
+			await press(page, edit.locator('button[type="submit"]'));
+			await expect(page).toHaveURL(/done=/);
+			await lands(page, success(page));
+			await expect(edit.locator('[name="reason"]')).toHaveValue('');
+
+			const rule = page.locator('main form[action="?/rule"]');
+			await rule.locator('textarea').fill('Зөв');
+			await press(page, rule.locator('button[type="submit"]'));
+			await lands(page, success(page));
+
+			await open(`/admin/entry/${word().id}`, person('editor'));
+			const reject = page.locator('main form[action="?/reject"]');
+			await reject.locator('textarea').fill('Буруу');
+			await press(page, reject.locator('button[type="submit"]'));
+			await lands(page, success(page));
+		}
+	},
+	{
+		id: 'a rollback run',
+		run: async ({ page, open }) => {
+			const author = person('editor');
+			await open(`/admin/entry/${word().id}`, author);
+			const edit = page.locator('main form[action="?/edit"]');
+			await edit.locator('[name="cyrillic"]').fill('туршилт');
+			await edit.locator('[name="reason"]').fill('Засвар');
+			await press(page, edit.locator('button[type="submit"]'));
+			await lands(page, success(page));
+
+			await open(
+				`/admin/rollback?of=${author.id}&from=2026-01-01T00:00&to=2099-01-01T00:00`,
+				person('editor')
+			);
+			const run = page.locator('main .confirm form');
+			await refused(run.locator('button[type="submit"]'));
+			await lands(page, run.locator('.field:has([name="reason"])'));
+			await run.locator('[name="reason"]').fill('Туршилт');
+			await press(page, run.locator('button[type="submit"]'));
+			await expect(page).toHaveURL(/done=/);
+			await lands(page, success(page));
+			await expect(run).toHaveCount(0);
+		}
+	}
+];
+
+for (const language of LANGUAGES)
+	for (const size of SIZES)
+		test.describe(`${language.id} ${size.width}x${size.height}`, () => {
+			test.use({ viewport: size, contextOptions: { reducedMotion: 'reduce' } });
+			for (const form of FORMS)
+				test(form.id, async ({ page, context }) => {
+					await form.run({
+						page,
+						open: async (path, as) => {
+							if (as)
+								await context.addCookies([
+									{
+										name: 'toli-session',
+										value: as.token,
+										url: site,
+										httpOnly: true,
+										sameSite: 'Lax'
+									}
+								]);
+							await page.goto(site + language.prefix + path);
+							await settled(page);
+						}
+					});
+				});
+		});

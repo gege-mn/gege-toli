@@ -4,7 +4,7 @@
 	// account. Each part is its own form, so each works without JavaScript;
 	// only passkeys need it, as the browser's passkey prompt does.
 	import { untrack } from 'svelte';
-	import { enhance, type SubmitFunction } from '$app/forms';
+	import { enhance } from '$app/forms';
 	import { refreshAll } from '$app/navigation';
 	import NameFields from '#lib/account/NameFields.svelte';
 	import { fullIn, nameError } from '#lib/account/name.ts';
@@ -23,7 +23,7 @@
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
 	import { ROLE_TONE } from '#lib/ui/roles.ts';
 	import Seo from '#lib/ui/Seo.svelte';
-	import { focusProblem } from '#lib/ui/submit.ts';
+	import { sent } from '#lib/ui/submit.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
 	import type { Message } from '#lib/ui/words.ts';
@@ -37,17 +37,23 @@
 	let display = $state(untrack(() => data.display));
 	let busy = $state<string | null>(null);
 
-	/** Sends a part's form in place, and keeps what was typed when it is refused. */
-	const keep =
-		(part: string): SubmitFunction =>
-		({ formElement }) => {
-			busy = part;
-			return async ({ result, update }) => {
-				await update({ reset: false });
+	// The part that asked for the passkey goes once it is confirmed; this says that it was.
+	let confirmed = $state(false);
+	const checked = async () => {
+		confirmed = true;
+		await refreshAll();
+	};
+
+	/** Sends a part's form in place; done, what opened to hold it closes. */
+	const keep = (part: string) =>
+		sent({
+			keep: true,
+			before: () => void (busy = part),
+			after: ({ result, formElement }) => {
 				busy = null;
-				if (result.type === 'failure') await focusProblem(formElement);
-			};
-		};
+				if (result.type !== 'failure') formElement.closest('details')?.removeAttribute('open');
+			}
+		});
 
 	const nameForm = $derived(form?.form === 'name' ? form : null);
 	const nameErrors = $derived((nameForm && 'errors' in nameForm && nameForm.errors) || []);
@@ -116,12 +122,16 @@
 				<PasskeyAction
 					kind="confirm"
 					auto={data.check}
-					ondone={() => (data.redirectTo ? location.assign(data.redirectTo) : refreshAll())}
+					ondone={() => (data.redirectTo ? location.assign(data.redirectTo) : checked())}
 				/>
 			{:else}
 				<Button label={m.account_passkeyAdd} href="#passkeys-title" icon="key" variant="primary" />
 			{/if}
 		</Card>
+	{/if}
+
+	{#if confirmed && !called}
+		<Notice tone="success" live text={m.account_passkeyConfirmed} />
 	{/if}
 
 	<Card as="section" class="part" aria-labelledby="name-title">
@@ -169,7 +179,9 @@
 	<Card as="section" class="part" aria-labelledby="passkeys-title">
 		<h2 id="passkeys-title"><Text of={m.account_passkeys} /></h2>
 		<p class="dim"><Text of={m.account_passkeysLead} /></p>
-		{#if form?.form === 'passkeys' && 'removed' in form}
+		{#if form?.form === 'passkeys' && 'renamed' in form}
+			<Notice tone="success" live text={m.account_saved} />
+		{:else if form?.form === 'passkeys' && 'removed' in form}
 			<Notice tone="success" live text={m.account_passkeyRemoved} />
 		{:else if passkeyProblem}
 			<Notice tone="error" text={passkeyProblem} />
@@ -235,7 +247,7 @@
 			<PasskeyAction kind="add" variant="secondary" ondone={refreshAll} />
 		{:else}
 			<p class="dim"><Text of={m.account_passkeyChangeFirst} /></p>
-			{#if !called}<PasskeyAction kind="confirm" variant="secondary" ondone={refreshAll} />{/if}
+			{#if !called}<PasskeyAction kind="confirm" variant="secondary" ondone={checked} />{/if}
 		{/if}
 	</Card>
 

@@ -1,7 +1,8 @@
 <script lang="ts">
 	// A message about the page or what was just done: information, success, a
 	// warning or an error, each with its icon. An error is announced as it
-	// appears; the others when `live` is set.
+	// appears; the others when `live` is set. Either is what came of a form, which
+	// is brought into the window (`submit.ts`).
 	import type { Snippet } from 'svelte';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Icon from './Icon.svelte';
@@ -35,7 +36,11 @@
 	const role = $derived(tone === 'error' ? 'alert' : live ? 'status' : undefined);
 </script>
 
-<div class={['notice', tone, vertical && 'upright', className]} {role}>
+<div
+	class={['notice', tone, vertical && 'upright', className]}
+	{role}
+	data-result={role ? tone : undefined}
+>
 	<Icon name={ICON[tone]} size={20} />
 	<div class="body">
 		{#if title}<p class="title"><Text of={title} /></p>{/if}
