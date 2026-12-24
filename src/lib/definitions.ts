@@ -1,6 +1,10 @@
 // The definitions, a set of their own under their own licence: `definitions/` at the top of the
 // repository, never part of `data/` or its downloads.
 
+import { foldRoman } from './search/fold.ts';
+import { setOf } from './sets.ts';
+import { escapeInvisibles, type Word } from './words.ts';
+
 export interface Phrase {
 	/** The set phrase the word stands in. */
 	text: string;
@@ -69,13 +73,39 @@ const isSense = (value: unknown) =>
 	}) &&
 	((value as Sense).text !== '' || (value as Sense).phrases !== undefined);
 
+const isNumber = (value: unknown) => Number.isInteger(value) && Number(value) > 0;
+
+const isDefinition = (value: unknown): value is Definition =>
+	hasShape(value, {
+		n: { needed: true, is: isNumber },
+		cyrillic: {
+			needed: true,
+			is: (forms) => isList(forms, (form) => isText(form) && FORM.test(form))
+		},
+		homonym: { is: isNumber },
+		words: { needed: true, is: (ids) => Array.isArray(ids) && ids.every(isNumber) },
+		senses: { needed: true, is: (senses) => isList(senses, isSense) }
+	});
+
+/** One line of `definitions/definitions.jsonl`, exactly as it must be written. */
+export const formatDefinition = (definition: Definition) =>
+	escapeInvisibles(JSON.stringify(definition));
+
+/** Problems in one parsed definition, judged on its own. */
+export function definitionProblems(value: unknown): string[] {
+	if (!isDefinition(value)) return ['not a definition, or not in canonical form'];
+	const { words } = value;
+	return words.every((id, i) => i === 0 || words[i - 1] < id)
+		? []
+		: ['words must be ascending, each once'];
+}
+
 /** What is wrong in `definitions/definitions.jsonl`, given the numbers of the live entries. */
 export function checkDefinitions(text: string, live: ReadonlySet<number>): string[] {
 	const problems: string[] = [];
 	const at = (n: number, msg: string) => problems.push(`definitions.jsonl:${n}: ${msg}`);
 	if (!text.endsWith('\n') || text.endsWith('\n\n') || text.includes('\r'))
 		problems.push('definitions.jsonl: must be lines, each ended by one newline');
-	const ascending = (ids: readonly number[]) => ids.every((id, i) => i === 0 || ids[i - 1] < id);
 
 	text
 		.replace(/\n$/, '')
@@ -88,21 +118,73 @@ export function checkDefinitions(text: string, live: ReadonlySet<number>): strin
 			} catch {
 				return at(n, 'not JSON');
 			}
-			const whole = hasShape(value, {
-				n: { needed: true, is: (number) => number === n },
-				cyrillic: {
-					needed: true,
-					is: (forms) => isList(forms, (form) => isText(form) && FORM.test(form))
-				},
-				homonym: { is: (number) => Number.isInteger(number) && Number(number) > 0 },
-				words: { needed: true, is: (ids) => Array.isArray(ids) && ids.every(Number.isInteger) },
-				senses: { needed: true, is: (senses) => isList(senses, isSense) }
-			});
-			if (!whole) return at(n, 'not a definition, or not in canonical form');
-			if (JSON.stringify(value) !== line) at(n, 'not in canonical form');
-			const { words } = value as Definition;
-			if (!ascending(words)) at(n, 'words must be ascending, each once');
-			for (const id of words) if (!live.has(id)) at(n, `defines ${id}, which is no live entry`);
+			for (const problem of definitionProblems(value)) at(n, problem);
+			if (!isDefinition(value)) return;
+			if (value.n !== n) at(n, `is numbered ${value.n}`);
+			if (formatDefinition(value) !== line) at(n, 'not in canonical form');
+			for (const id of value.words)
+				if (!live.has(id)) at(n, `defines ${id}, which is no live entry`);
 		});
 	return problems;
+}
+
+/** What tells words written alike apart: `definitions/letters.json`, by a definition's number. */
+export interface Letters {
+	/**
+	 * The letters of the word it defines, as `lettersOf` gives them, a space between two spellings;
+	 * null where it is not known which of the words it is of.
+	 */
+	letters: Record<string, string | null>;
+	/** The place it defines, as the place's entry writes it: Тайвань. */
+	names: Record<string, string>;
+}
+
+// Letters that share a shape, or that the dictionary's old script writes now one way, now another.
+const ALIKE: [RegExp, string][] = [
+	[/e/g, 'a'],
+	[/o/g, 'u'],
+	[/d/g, 't'],
+	[/y/g, 'i'],
+	[/kh|g/g, 'k'],
+	[/i+/g, 'i'],
+	[/k+/g, 'k'],
+	[/^i(?=[au])/, '']
+];
+
+/** A romanized word's letters, those that are alike made one. */
+export const lettersOf = (roman: string) =>
+	ALIKE.reduce((letters, [from, to]) => letters.replace(from, to), foldRoman(roman));
+
+/**
+ * Finds the entries a definition is of: the live words written as its headword, or else as its
+ * other forms. Of words written alike it is of those with its letters, or of all where it has none
+ * or none fits. One that `letters` leaves out stays with the oldest of them, so that a word added
+ * later beside it takes nothing.
+ */
+export function linker(words: Iterable<Word>, { letters, names }: Letters) {
+	const live = [...words].filter((w) => w.status !== 'rejected').sort((a, b) => a.id - b.id);
+	const byForm = (list: readonly Word[]) => {
+		const found = new Map<string, Word[]>();
+		for (const word of list)
+			for (const form of word.cyrillic) found.set(form, [...(found.get(form) ?? []), word]);
+		return (form: string) => found.get(form) ?? [];
+	};
+	const ordinary = byForm(live.filter((w) => w.names === undefined));
+	const places = byForm(live.filter((w) => setOf(w) === 'places'));
+	const lead = (word: Word) => word.variantOf ?? word.id;
+
+	return ({ n, cyrillic: [form, ...others] }: Pick<Definition, 'n' | 'cyrillic'>): number[] => {
+		const headed = ordinary(form);
+		const alike = headed.length > 0 ? headed : others.flatMap(ordinary);
+		const own =
+			n in letters
+				? (letters[n]?.split(' ') ?? [])
+				: alike.slice(0, 1).map((w) => lettersOf(w.roman));
+		const fit = alike.filter((w) => own.includes(lettersOf(w.roman)));
+		// Another right spelling of a word means what the leading one does.
+		const leads = new Set((fit.length > 0 ? fit : alike).map(lead));
+		const found = alike.filter((w) => leads.has(lead(w)));
+		const place = n in names ? places(names[n]) : [];
+		return [...new Set([...found, ...place].map((w) => w.id))].sort((a, b) => a - b);
+	};
 }

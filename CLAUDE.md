@@ -14,7 +14,8 @@ layout. Read it before changing code, and change it with the code.
 must all pass before anything is called done. `pnpm run format` writes the
 house style. `pnpm run dev` runs the site against the local D1;
 `pnpm run db:reset` rebuilds that database from `data/`, and `pnpm run db:owner`
-gives contributor 1 the address in `TOLI_OWNER_EMAIL`. `pnpm run test:seed`
+gives contributor 1 the address in `TOLI_OWNER_EMAIL`. `pnpm run definitions`
+ties `definitions/` to the entries again after any change to `data/words`. `pnpm run test:seed`
 seeds all of `data/` into a test database, verifies its hash chain, then
 exports it again and checks the words and contributors come back byte for
 byte. `pnpm run gen` writes the Worker's binding types

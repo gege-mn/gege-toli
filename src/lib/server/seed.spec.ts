@@ -135,7 +135,8 @@ describe('seed', () => {
 		files.get('a.jsonl') + lines(w(100_001, 'aγulan', { cyrillic: ['уулан'] }))
 	);
 	const definition = (n: number, words: number[], text: string) =>
-		JSON.stringify({ n, cyrillic: ['гэр'], words, senses: [{ text }] }) + '\n';
+		JSON.stringify({ n, cyrillic: ['гэр'], words, senses: [{ text, examples: ['гэр барих'] }] }) +
+		'\n';
 
 	it('imports the entries added later after all the first, at their own time', async () => {
 		const { statements, head } = await seed(added, contributors);
@@ -167,8 +168,8 @@ describe('seed', () => {
 		await clear(db);
 		await db.batch(statements.map((s) => db.prepare(s)));
 		expect(await definitionsOf(db, 3)).toEqual([
-			{ n: 1, cyrillic: ['гэр'], words: [3], senses: [{ text: meaning }] },
-			{ n: 7, cyrillic: ['гэр'], words: [3], senses: [{ text: 'айл' }] }
+			{ n: 1, cyrillic: ['гэр'], words: [3], senses: [{ text: meaning, examples: ['гэр барих'] }] },
+			{ n: 7, cyrillic: ['гэр'], words: [3], senses: [{ text: 'айл', examples: ['гэр барих'] }] }
 		]);
 		expect(await definitionsOf(db, 100_001)).toHaveLength(1);
 		expect(await all(db, 'SELECT n, word_id FROM day_words ORDER BY word_id')).toEqual([

@@ -36,6 +36,7 @@
 		"db:seed": "node scripts/seed.ts",
 		"db:reset": "node scripts/seed.ts --reset",
 		"db:owner": "node scripts/owner.ts",
+		"definitions": "node scripts/definitions.ts",
 		"messages": "node scripts/bichig-messages.ts && node scripts/card-faces.ts",
 		"draft": "node scripts/draft-bichig.ts",
 		"draft:texts": "node scripts/draft-texts.ts",
