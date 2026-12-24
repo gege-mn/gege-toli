@@ -55,7 +55,9 @@ if (existsSync(definitions)) {
 const tracked = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: root })
 	.toString()
 	.split('\n')
-	.filter((f) => /\.(ts|js|svelte|json|jsonc|md|html|css|sql|yml|yaml|txt)$/.test(f));
+	.filter((f) => /\.(ts|js|svelte|json|jsonc|md|html|css|sql|yml|yaml|txt)$/.test(f))
+	// Git still tracks a file whose deletion is not staged.
+	.filter((f) => existsSync(join(root, f)));
 for (const file of tracked) {
 	if (hasRawInvisible(readFileSync(join(root, file), 'utf8'))) {
 		problems.push(`${file}: raw invisible character; write \\uXXXX`);

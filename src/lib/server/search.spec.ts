@@ -294,7 +294,7 @@ describe('lookupSpelling', () => {
 	const ids = (hits: Hit[]) => hits.map((h) => h.id);
 
 	it('names one entry by its Cyrillic, romanization or bichig', async () => {
-		for (const q of ['гэр', 'ГЭР', 'ger', toScript('ger'), 'qaγan', 'kagan']) {
+		for (const q of ['аньс', 'АНЬС', 'ger', toScript('ger'), 'qaγan', 'kagan']) {
 			const r = await lookupSpelling(db, q);
 			expect(r.hits.length, q).toBe(1);
 			expect(r.redirect, q).toBe(r.hits[0].id);
