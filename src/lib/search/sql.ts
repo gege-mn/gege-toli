@@ -1,4 +1,6 @@
-import { planQuery, RANKS, type QueryKey, type QueryPlan, type Rank } from './keys.ts';
+import { SETS, type WordSet } from '../sets.ts';
+import { bareKey, planQuery, RANKS, type QueryKey, type QueryPlan, type Rank } from './keys.ts';
+import { REJECTED, SET_ORDER, SET_SPAN, TEXT_SPAN } from './standing.ts';
 
 export const DEFAULT_LIMIT = 20;
 export const MAX_LIMIT = 100;
@@ -10,8 +12,8 @@ export const MAX_OFFSET = 1000;
 export const MAX_COUNT = 1000;
 /** Trigram search finds nothing in a shorter text. */
 const MIN_SUBSTRING = 3;
-/** The most substring matches considered, so a common trigram cannot make a query slow. */
-const SUBSTRING_CAP = 1000;
+/** The most substring matches considered in a set, so a common trigram cannot make a query slow. */
+const SUBSTRING_CAP = MAX_COUNT;
 
 export type Stage = 'exact' | 'prefix' | 'substring';
 const STAGES: Stage[] = ['exact', 'prefix', 'substring'];
@@ -25,12 +27,17 @@ export interface SearchOptions {
 	substring?: boolean;
 	/** Include rejected entries, after the live entries of each stage; on by default. */
 	rejected?: boolean;
+	/** Only the entries of one set. */
+	set?: WordSet | null;
 }
 
 export interface SearchQuery {
 	sql: string;
 	params: string[];
-	/** How many entries match in all, with the same parameters; at most `MAX_COUNT` is exact. */
+	/**
+	 * How many entries of each set match, whichever set was asked for, with the same parameters: a
+	 * row `{ part, n }` for each place of `SET_ORDER` that has any. At most `MAX_COUNT` is exact.
+	 */
 	countSql: string;
 	/** The page size asked for. The statement returns one row more when there is a next page. */
 	limit: number;
@@ -42,8 +49,9 @@ export interface SearchQuery {
 export interface SearchRow {
 	id: number;
 	doc: string;
-	status: string;
 	score: number;
+	/** The entry's first sense with any text, whole. */
+	gist: string | null;
 }
 
 /** The upper bound of a prefix range: every key that starts with `key` sorts below it. */
@@ -66,29 +74,43 @@ const whole = (value: number | undefined, fallback: number, max: number) =>
 		? fallback
 		: Math.min(max, Math.max(0, Math.trunc(value)));
 
-/** D1 refuses a compound SELECT of more than five terms; the statement has at most four. */
+/** D1 refuses a compound SELECT of more than five terms; each here has at most four. */
 export const MAX_COMPOUND = 5;
 /** A key shorter than this is a short prefix, which matches only short keys. */
 const SHORT_PREFIX = 3;
 /**
- * The longest key a short prefix matches, as `search_keys_short` (migrations/0001) indexes
+ * The longest key a short prefix matches, as `search_keys_short` (migrations/0009) indexes
  * them: a one-letter prefix otherwise reads tens of thousands of rows, on every keystroke.
  */
 export const SHORT_KEY = 6;
+
+const isShort = ({ key }: QueryKey) => [...bareKey(key)].length < SHORT_PREFIX;
+
+/** SQL for the numbers from a set's first to the next set's, each standing `span` numbers wide. */
+const within = (number: string, set: WordSet, span = 1) => {
+	const from = SET_ORDER.indexOf(set) * SET_SPAN * span;
+	return `${number} >= ${from} AND ${number} < ${from + SET_SPAN * span}`;
+};
+
+/** SQL for an entry's first sense with any text, by its number. */
+export const senseOf = (id: string) => `(SELECT json_extract(sense.value, '$.text')
+	FROM definitions AS d, json_each(d.doc, '$.senses') AS sense
+	WHERE d.word_id = ${id} AND json_extract(sense.value, '$.text') <> '' ORDER BY d.n LIMIT 1)`;
 
 /**
  * The statement for a search, its parameters, and how it was planned; `null`
  * when the query has nothing to look up. Matches are ranked exact, then
  * prefix, then substring; within each, live entries before rejected ones, then
- * by how the key matched (`RANKS`), then ruled, proposed, the rest, then the
- * shorter key, then the entry number.
+ * by how the key matched (`RANKS`), then by the entry's standing
+ * (`standing.ts`), then the shorter key, then the entry number.
  *
  * The query's keys are a VALUES table joined to `search_keys`, each key with
  * the upper bound of its prefix range, its tier and Latin reading (`base`),
- * its best rank, and whether it is a short prefix (`SHORT_PREFIX`). CROSS JOIN keeps the keys as the outer loop, so each key is
- * one index lookup or one index range. Scores are built from small whole
- * numbers of our own, never from the query, so they are written into the
- * statement; every string is a parameter.
+ * its best rank, and whether it is a short prefix (`SHORT_PREFIX`). CROSS JOIN
+ * keeps the keys as the outer loop, so each key is one index lookup or one
+ * index range, and `words` is read for the page's entries only. Scores are
+ * built from small whole numbers of our own, never from the query, so they are
+ * written into the statement; every string is a parameter.
  */
 export function searchQuery(q: string, options: SearchOptions = {}): SearchQuery | null {
 	const plan = planQuery(q);
@@ -96,59 +118,58 @@ export function searchQuery(q: string, options: SearchOptions = {}): SearchQuery
 	const limit = whole(options.limit, DEFAULT_LIMIT, MAX_LIMIT) || DEFAULT_LIMIT;
 	const offset = whole(options.offset, 0, MAX_OFFSET);
 	const params: string[] = [];
-	const isShort = (k: QueryKey) => [...k.key].length < SHORT_PREFIX;
-	const rows = plan.keys.map((k) => {
-		params.push(k.key, prefixEnd(k.key));
-		return `(?, ?, ${k.tier * 100 + k.alt}, ${k.rank}, ${isShort(k) ? 1 : 0})`;
-	});
-	const score = (stage: number) => `${stage * 1000} + q.base + MAX(s.rank, q.rank) * 10`;
-	const parts = [
-		`SELECT s.word_id, ${score(0)} AS score, 0 AS len FROM q CROSS JOIN search_keys AS s ON s.key = q.key`
+	const bind = (value: string) => `?${params.push(value)}`;
+
+	const rows = plan.keys.map(
+		(k) =>
+			`(${bind(k.key)}, ${bind(prefixEnd(k.key))}, ${k.tier * 100 + k.alt}, ${k.rank}, ${isShort(k) ? 1 : 0})`
+	);
+	const score = (stage: number) => `${stage * 1000} + q.base + MAX(s.rank, q.rank) * 10 AS score`;
+	const byKey = [
+		`SELECT s.word_id, s.standing, ${score(0)}, 0 AS len FROM q CROSS JOIN search_keys AS s ON s.key = q.key`
 	];
 	if (options.prefix !== false) {
-		const prefix = `SELECT s.word_id, ${score(1)} AS score, length(s.key) AS len FROM q CROSS JOIN`;
-		if (plan.keys.some((k) => !isShort(k))) {
-			parts.push(`${prefix} search_keys AS s ON q.short = 0 AND s.key >= q.key AND s.key < q.hi`);
-		}
+		const prefix = `SELECT s.word_id, s.standing, ${score(1)}, length(s.key) AS len FROM q CROSS JOIN search_keys AS s`;
+		const range = 's.key >= q.key AND s.key < q.hi';
+		if (plan.keys.some((k) => !isShort(k))) byKey.push(`${prefix} ON q.short = 0 AND ${range}`);
 		if (plan.keys.some(isShort)) {
-			parts.push(
-				`${prefix} search_keys AS s INDEXED BY search_keys_short ON q.short = 1 AND s.key >= q.key AND s.key < q.hi AND length(s.key) <= ${SHORT_KEY}`
+			byKey.push(
+				`${prefix} INDEXED BY search_keys_short ON q.short = 1 AND ${range} AND length(s.key) <= ${SHORT_KEY}`
 			);
 		}
 	}
-	const match = options.substring === false ? null : ftsMatch(plan.texts);
-	if (match !== null) {
-		parts.push(
-			`SELECT word_id, 2000 AS score, length(text) AS len FROM (SELECT CAST(word_id AS INTEGER) AS word_id, text FROM search_text WHERE search_text MATCH ? LIMIT ${SUBSTRING_CAP})`
-		);
-		params.push(match);
-	}
 
+	const match = options.substring === false ? null : ftsMatch(plan.texts);
+	const matched = match === null ? '' : bind(match);
+	// `search_text` gives its rows in their order, which is the order of standing: the first of them
+	// are the best.
+	const byText = (set: WordSet | null | undefined) =>
+		`SELECT * FROM (SELECT rowid % ${TEXT_SPAN} AS word_id, rowid / ${TEXT_SPAN} AS standing, 2000 AS score, length(text) AS len
+			FROM search_text WHERE search_text MATCH ${matched}${set ? ` AND ${within('rowid', set, TEXT_SPAN)}` : ''} ORDER BY rowid LIMIT ${SUBSTRING_CAP})`;
+
+	const asked = [
+		options.set ? within('standing', options.set) : '',
+		options.rejected === false ? `NOT (${REJECTED})` : ''
+	].filter((condition) => condition !== '');
+	const order = `best / 1000, ${REJECTED}, best, standing, letters, word_id`;
+	const union = (parts: readonly string[]) => parts.join('\nUNION ALL\n');
 	const keys = `WITH q (key, hi, base, rank, short) AS (VALUES ${rows.join(', ')})`;
-	const live = options.rejected === false ? "WHERE w.status <> 'rejected'" : '';
-	const countSql = [
-		keys,
-		'SELECT COUNT(*) AS n FROM (SELECT word_id FROM (',
-		parts.join('\nUNION ALL\n'),
-		') GROUP BY word_id) AS m',
-		live ? `JOIN words AS w ON w.id = m.word_id ${live}` : ''
-	]
-		.filter((line) => line !== '')
-		.join('\n');
-	const sql = [
-		keys,
-		'SELECT w.id AS id, w.doc AS doc, w.status AS status, m.score AS score',
-		'FROM (SELECT word_id, MIN(score) AS score, MIN(len) AS len FROM (',
-		parts.join('\nUNION ALL\n'),
-		') GROUP BY word_id) AS m',
-		'JOIN words AS w ON w.id = m.word_id',
-		live,
-		"ORDER BY m.score / 1000, w.status = 'rejected', m.score, CASE w.status WHEN 'ruled' THEN 0 WHEN 'proposed' THEN 1 WHEN 'unreviewed' THEN 2 ELSE 3 END, m.len, w.id",
-		`LIMIT ${limit + 1} OFFSET ${offset}`
-	]
-		.filter((line) => line !== '')
-		.join('\n');
-	return { sql, params, countSql, limit, offset, plan };
+	return {
+		sql: `${keys}
+SELECT w.id, w.doc, m.best AS score, ${senseOf('w.id')} AS gist
+FROM (SELECT word_id, standing, MIN(score) AS best, MIN(len) AS letters FROM (
+${union(match === null ? byKey : [...byKey, byText(options.set)])}
+)${asked.length > 0 ? ` WHERE ${asked.join(' AND ')}` : ''} GROUP BY word_id ORDER BY ${order} LIMIT ${limit + 1} OFFSET ${offset}) AS m
+CROSS JOIN words AS w ON w.id = m.word_id ORDER BY ${order}`,
+		countSql: `${keys}
+SELECT standing / ${SET_SPAN} AS part, COUNT(DISTINCT word_id) AS n FROM (
+${union(match === null ? byKey : [...byKey, `SELECT * FROM (${union(SETS.map(byText))})`])}
+)${options.rejected === false ? ` WHERE NOT (${REJECTED})` : ''} GROUP BY part`,
+		params,
+		limit,
+		offset,
+		plan
+	};
 }
 
 export interface Match {

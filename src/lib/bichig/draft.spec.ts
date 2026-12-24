@@ -1,6 +1,6 @@
-import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
 import { draftFromCyrillic } from './draft';
+import { toScript } from './roman';
 
 describe('draftFromCyrillic', () => {
 	it('offers readings best first, each with its romanization', () => {
@@ -25,8 +25,8 @@ describe('draftFromCyrillic', () => {
 	it('gives one reading of the whole when the converter splits the word', () => {
 		const list = draftFromCyrillic('мэдэхгүй');
 		expect(list).toHaveLength(1);
-		expect(list[0]?.script).toContain(' ');
-		expect(list[0]?.roman).toBe('');
+		expect(list[0]?.script).toBe(toScript('medekü ügei'));
+		expect(list[0]?.roman).toBe('medekü ügei');
 	});
 
 	it('has nothing for no Cyrillic word', () => {

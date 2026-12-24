@@ -33,17 +33,17 @@ const MANIFEST = JSON.stringify({
 });
 
 const HEAD = JSON.stringify({
-	event: 1234,
+	event: 51_234,
 	hash: sum('e'),
 	at: '2026-11-27T22:00:00.000Z',
 	exported: '2026-11-28T03:00:00.000Z',
 	words: 53_599,
 	contributors: 12,
-	events: 1234,
+	events: 51_234,
 	files: [
 		{ name: 'contributors.jsonl', bytes: 2_000, sha256: sum('1') },
-		{ name: 'events/2026-10.jsonl', bytes: 50_000, sha256: sum('2') },
-		{ name: 'events/2026-11.jsonl', bytes: 60_000, sha256: sum('3') },
+		{ name: 'events/0000001.jsonl', bytes: 50_000, sha256: sum('2') },
+		{ name: 'events/0050001.jsonl', bytes: 60_000, sha256: sum('3') },
 		{ name: 'words/a.jsonl', bytes: 400_000, sha256: sum('4') }
 	]
 });
@@ -93,7 +93,8 @@ describe('/download', () => {
 		expect(dev).toContain('href="/data/head.json"');
 		expect(dev).toContain('href="/data/words/a.jsonl"');
 		expect(dev).toContain('href="/data/contributors.jsonl"');
-		expect(dev.indexOf('events/2026-11.jsonl')).toBeLessThan(dev.indexOf('events/2026-10.jsonl'));
+		expect(dev.indexOf('events/0050001.jsonl')).toBeGreaterThan(-1);
+		expect(dev.indexOf('events/0050001.jsonl')).toBeLessThan(dev.indexOf('events/0000001.jsonl'));
 		expect(dev).toContain('git clone https://github.com/gege-mn/gege-toli.git');
 		expect(dev).toContain('href="https://github.com/gege-mn/gege-toli#the-data"');
 		expect(body.indexOf('class="dev')).toBeGreaterThan(body.indexOf('class="credit'));

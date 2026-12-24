@@ -1,4 +1,5 @@
-import { FIELDS, type Word } from '../words.ts';
+import { setOfNames } from '../sets.ts';
+import { canonicalWord, FIELDS, type Names, type Origin, type Word } from '../words.ts';
 
 /** What a suggestion proposes: the entry's words, without its number, status and review. */
 export type Proposal = Omit<Word, 'id' | 'status' | 'review'>;
@@ -9,8 +10,10 @@ export interface SplitProposal {
 	into: Proposal;
 }
 
-const OMITTED = new Set(['id', 'status', 'review']);
-const PROPOSAL_FIELDS = FIELDS.filter((f) => !OMITTED.has(f));
+const PROPOSAL_FIELDS = FIELDS.filter(
+	(f): f is Exclude<typeof f, 'id' | 'status' | 'review'> =>
+		f !== 'id' && f !== 'status' && f !== 'review'
+);
 
 /** The entry's proposal: what a suggestion against it starts from. */
 export function proposalOf(word: Word): Proposal {
@@ -21,6 +24,29 @@ export function proposalOf(word: Word): Proposal {
 	return out as Proposal;
 }
 
+/**
+ * `p` with what no form shows as the entry has it, so that no change loses or moves it: what the
+ * name names after the first kind, a country's code, the places a place lies in, a person's
+ * name's origin and bearers, the leading spelling. What a word that names what `p` does cannot
+ * have is left out: only an entry of several places, by its number `id`, lies within itself.
+ */
+export function keepUnshown(p: Proposal, entry: Proposal & { id?: number }): Proposal {
+	const names = p.names?.length === 1 && p.names[0] === entry.names?.[0] ? entry.names : p.names;
+	const set = setOfNames(names);
+	const person = set === 'people';
+	const several = (names?.length ?? 0) > 1;
+	const places = entry.within?.filter((place) => several || place !== entry.id) ?? [];
+	return canonicalWord({
+		...p,
+		names,
+		code: names?.includes('country') ? entry.code : undefined,
+		within: set === 'places' && places.length > 0 ? places : undefined,
+		origin: person ? entry.origin : undefined,
+		bearers: person ? entry.bearers : undefined,
+		variantOf: entry.variantOf
+	} as Word);
+}
+
 type Misspelling = NonNullable<Word['misspellings']>[number];
 
 /**
@@ -28,47 +54,56 @@ type Misspelling = NonNullable<Word['misspellings']>[number];
  * bichig, and two romanizations of one bichig are one spelling.
  */
 export function sameProposal(a: Proposal, b: Proposal): boolean {
-	const ms = (p: Proposal) => (p.misspellings ?? []).map((m) => m.bichig).join('\n');
-	return (
-		a.lang === b.lang &&
-		a.bichig === b.bichig &&
-		a.cyrillic.join('\n') === b.cyrillic.join('\n') &&
-		a.kind === b.kind &&
-		a.pos === b.pos &&
-		ms(a) === ms(b) &&
-		a.unstableN === b.unstableN &&
-		a.replacedBy === b.replacedBy
-	);
+	const compared = (p: Proposal) =>
+		JSON.stringify(
+			PROPOSAL_FIELDS.map((f) =>
+				f === 'roman' ? null : f === 'misspellings' ? p[f]?.map((m) => m.bichig) : p[f]
+			)
+		);
+	return compared(a) === compared(b);
 }
 
 export type DiffChange = 'same' | 'changed' | 'added' | 'removed';
 
+interface Lists<T> {
+	change: DiffChange;
+	before: T[];
+	after: T[];
+	added: T[];
+	removed: T[];
+}
+
 export type FieldDiff =
 	| {
-			field: 'lang' | 'bichig' | 'roman' | 'kind' | 'pos' | 'unstableN' | 'replacedBy';
+			field:
+				| 'lang'
+				| 'bichig'
+				| 'roman'
+				| 'en'
+				| 'kind'
+				| 'pos'
+				| 'code'
+				| 'bearers'
+				| 'unstableN'
+				| 'variantOf'
+				| 'replacedBy';
 			change: DiffChange;
 			before?: string | number | boolean;
 			after?: string | number | boolean;
 	  }
-	| {
-			field: 'cyrillic';
-			change: DiffChange;
-			before: string[];
-			after: string[];
-			added: string[];
-			removed: string[];
-	  }
-	| {
-			field: 'misspellings';
-			change: DiffChange;
-			before: Misspelling[];
-			after: Misspelling[];
-			added: Misspelling[];
-			removed: Misspelling[];
-	  };
+	| ({ field: 'cyrillic' | 'short' } & Lists<string>)
+	| ({ field: 'names' } & Lists<Names>)
+	/** The numbers of the places it lies in. */
+	| ({ field: 'within' } & Lists<number>)
+	| ({ field: 'origin' } & Lists<Origin>)
+	| ({ field: 'misspellings' } & Lists<Misspelling>);
 
 const changeOf = (had: boolean, has: boolean, same: boolean): DiffChange =>
 	!had ? 'added' : !has ? 'removed' : same ? 'same' : 'changed';
+
+/** What tells one item of a list from another: a misspelling by its script. */
+const keyOf = (item: unknown) =>
+	typeof item === 'object' && item !== null ? (item as Misspelling).bichig : item;
 
 /**
  * Field by field, what the proposal changes in the entry (`before`, null for a new entry), in
@@ -76,49 +111,33 @@ const changeOf = (had: boolean, has: boolean, same: boolean): DiffChange =>
  * removed; the Cyrillic list is ordered (the first is the headword), so a reordering is a change.
  */
 export function diffProposal(before: Proposal | null, after: Proposal): FieldDiff[] {
-	const b = (before ?? {}) as Partial<Proposal>;
+	const b: Partial<Proposal> = before ?? {};
 	const out: FieldDiff[] = [];
 	for (const field of PROPOSAL_FIELDS) {
-		const x = b[field as keyof Proposal];
-		const y = after[field as keyof Proposal];
+		const x: unknown = b[field];
+		const y: unknown = after[field];
 		if (x === undefined && y === undefined) continue;
-		if (field === 'cyrillic') {
-			const was = (x as string[] | undefined) ?? [];
-			const now = (y as string[] | undefined) ?? [];
+		if (Array.isArray(x) || Array.isArray(y)) {
+			const was = (x as unknown[] | undefined) ?? [];
+			const now = (y as unknown[] | undefined) ?? [];
+			const [wasKeys, nowKeys] = [was.map(keyOf), now.map(keyOf)];
+			const same = was.length === now.length && wasKeys.every((k, i) => k === nowKeys[i]);
 			out.push({
 				field,
-				change: changeOf(x !== undefined, y !== undefined, was.join('\n') === now.join('\n')),
+				change: changeOf(x !== undefined, y !== undefined, same),
 				before: was,
 				after: now,
-				added: now.filter((c) => !was.includes(c)),
-				removed: was.filter((c) => !now.includes(c))
-			});
-		} else if (field === 'misspellings') {
-			const was = (x as Misspelling[] | undefined) ?? [];
-			const now = (y as Misspelling[] | undefined) ?? [];
-			const has = (list: Misspelling[], m: Misspelling) => list.some((o) => o.bichig === m.bichig);
-			const added = now.filter((m) => !has(was, m));
-			const removed = was.filter((m) => !has(now, m));
-			out.push({
-				field,
-				change: changeOf(
-					x !== undefined,
-					y !== undefined,
-					added.length === 0 && removed.length === 0
-				),
-				before: was,
-				after: now,
-				added,
-				removed
-			});
+				added: now.filter((_, i) => !wasKeys.includes(nowKeys[i])),
+				removed: was.filter((_, i) => !nowKeys.includes(wasKeys[i]))
+			} as FieldDiff);
 		} else {
 			const same = field === 'roman' ? b.bichig === after.bichig : x === y;
 			out.push({
-				field: field as 'lang',
+				field,
 				change: changeOf(x !== undefined, y !== undefined, same),
-				...(x !== undefined ? { before: x as string } : {}),
-				...(y !== undefined ? { after: y as string } : {})
-			});
+				...(x !== undefined ? { before: x } : {}),
+				...(y !== undefined ? { after: y } : {})
+			} as FieldDiff);
 		}
 	}
 	return out;

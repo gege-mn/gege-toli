@@ -241,6 +241,13 @@ describe('the import the dictionary began with', () => {
 		expect(start!.at).toBe('2026-11-27T00:00:00.000Z');
 	});
 
+	it('is of the day its last entries came in, when they came on several', async () => {
+		const doc = { ...(await getEntry(db, 1))!.word, id: 100_001 };
+		const at = '2026-12-24T00:00:00.000Z';
+		await appendEvents(db, [{ actor: 1, type: 'word.import', wordId: doc.id, data: { doc }, at }]);
+		expect(await foundation(db)).toMatchObject({ count: IDS.length + 1, at });
+	});
+
 	it('counts the reviews up to its day in Ulaanbaatar', async () => {
 		const start = (await foundation(db))!;
 		const latest = (await reviewsBefore(db, start))[0].date;

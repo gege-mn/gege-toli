@@ -1,13 +1,15 @@
+import { createHash } from 'node:crypto';
 import { hasRawInvisible } from '../words.ts';
 import {
 	EVENT_FIELDS,
 	EVENT_TYPES,
+	EVENTS_PER_FILE,
 	eventFile,
 	formatEvent,
 	hashFields,
 	type LogEvent
 } from './event.ts';
-import { GENESIS, eventHash } from './hash.ts';
+import { GENESIS, hashInput } from './hash.ts';
 
 export interface EventRefs {
 	contributors: ReadonlySet<number>;
@@ -22,7 +24,6 @@ export interface EventCheck {
 	last: { id: number; hash: string; at: string } | null;
 }
 
-const FILE = /^\d{4}-(0[1-9]|1[0-2])\.jsonl$/;
 const AT = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):[0-5]\d:[0-5]\d\.\d{3}Z$/;
 const HEX = /^[0-9a-f]{64}$/;
 const REQUIRED = ['id', 'at', 'actor', 'type', 'data', 'prev', 'hash'];
@@ -71,19 +72,16 @@ function lineProblems(e: Record<string, unknown>, refs: EventRefs): string[] {
 }
 
 /** Problems in data/events: file name → contents. The files together are one hash chain. */
-export async function checkEventFiles(
-	files: ReadonlyMap<string, string>,
-	refs: EventRefs
-): Promise<EventCheck> {
+export function checkEventFiles(files: ReadonlyMap<string, string>, refs: EventRefs): EventCheck {
 	const problems: string[] = [];
-	const hashes: Promise<void>[] = [];
 	let last: EventCheck['last'] = null;
 	let count = 0;
 	let prev = { id: 0, hash: GENESIS };
 
 	for (const [file, text] of [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
 		const at = (n: number, msg: string) => problems.push(`events/${file}:${n}: ${msg}`);
-		if (!FILE.test(file)) problems.push(`events/${file}: not a <YYYY-MM>.jsonl file`);
+		if (eventFile(parseInt(file, 10)) !== file)
+			problems.push(`events/${file}: not named for the first of ${EVENTS_PER_FILE} events`);
 		if (text.includes('\r')) problems.push(`events/${file}: CR line endings`);
 		if (!text.endsWith('\n') || text.endsWith('\n\n')) {
 			problems.push(`events/${file}: must end in one newline`);
@@ -114,12 +112,11 @@ export async function checkEventFiles(
 					if (Object.keys(e).join() !== order.join()) {
 						at(n, `fields out of order: ${order.join(', ')}`);
 					} else if (line !== formatEvent(e)) at(n, 'not in canonical form');
-					if (eventFile(e.at) !== file) at(n, `belongs in events/${eventFile(e.at)}`);
-					hashes.push(
-						eventHash(hashFields(e)).then((hash) => {
-							if (hash !== e.hash) at(n, `hash of event ${e.id} is wrong`);
-						})
-					);
+					if (eventFile(e.id) !== file) at(n, `belongs in events/${eventFile(e.id)}`);
+					const hash = createHash('sha256')
+						.update(hashInput(hashFields(e)))
+						.digest('hex');
+					if (hash !== e.hash) at(n, `hash of event ${e.id} is wrong`);
 				}
 				if (e.id <= prev.id) at(n, `id ${e.id} does not follow ${prev.id}`);
 				if (e.prev !== prev.hash) {
@@ -134,6 +131,5 @@ export async function checkEventFiles(
 				last = { id: e.id, hash: e.hash, at: e.at };
 			});
 	}
-	await Promise.all(hashes);
 	return { problems, count, last };
 }

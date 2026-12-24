@@ -2,10 +2,11 @@
 import initSqlJs from 'sql.js/dist/sql-wasm-browser.js';
 import type { SqlJsStatic, Statement } from 'sql.js';
 import { fullName, type Contributor } from '../../contributors.ts';
-import type { LogEvent } from '../../events/event.ts';
 import type { Word } from '../../words.ts';
 import { sortWords } from './shards.ts';
 
+// No index beyond the keys, and not the event log: the file has to fit in a Worker's memory
+// (`SQLITE_BYTES`), a scan of every entry takes milliseconds, and the log is a download of its own.
 const SCHEMA = `
 CREATE TABLE meta (
   key   TEXT PRIMARY KEY,
@@ -17,18 +18,19 @@ CREATE TABLE words (
   lang         TEXT NOT NULL,
   bichig       TEXT NOT NULL,
   roman        TEXT NOT NULL,
+  en           TEXT,
   kind         TEXT NOT NULL,
   pos          TEXT,
+  code         TEXT,
+  bearers      INTEGER,
   status       TEXT NOT NULL,
   unstable_n   INTEGER NOT NULL DEFAULT 0,
+  variant_of   INTEGER REFERENCES words (id),
   review_by    INTEGER REFERENCES contributors (id),
   review_date  TEXT,
   review_basis TEXT,
   replaced_by  INTEGER REFERENCES words (id)
 );
-CREATE INDEX words_bichig ON words (bichig, id);
-CREATE INDEX words_roman ON words (roman);
-CREATE INDEX words_status ON words (status);
 
 CREATE TABLE cyrillic (
   word_id  INTEGER NOT NULL REFERENCES words (id),
@@ -36,7 +38,32 @@ CREATE TABLE cyrillic (
   spelling TEXT NOT NULL,
   PRIMARY KEY (word_id, position)
 ) WITHOUT ROWID;
-CREATE INDEX cyrillic_spelling ON cyrillic (spelling, word_id);
+
+CREATE TABLE short (
+  word_id  INTEGER NOT NULL REFERENCES words (id),
+  position INTEGER NOT NULL,
+  spelling TEXT NOT NULL,
+  PRIMARY KEY (word_id, position)
+) WITHOUT ROWID;
+
+CREATE TABLE names (
+  word_id INTEGER NOT NULL REFERENCES words (id),
+  name_of TEXT NOT NULL,
+  PRIMARY KEY (word_id, name_of)
+) WITHOUT ROWID;
+
+CREATE TABLE lies_in (
+  word_id  INTEGER NOT NULL REFERENCES words (id),
+  place_id INTEGER NOT NULL REFERENCES words (id),
+  PRIMARY KEY (word_id, place_id)
+) WITHOUT ROWID;
+
+CREATE TABLE origin (
+  word_id  INTEGER NOT NULL REFERENCES words (id),
+  position INTEGER NOT NULL,
+  lang     TEXT NOT NULL,
+  PRIMARY KEY (word_id, position)
+) WITHOUT ROWID;
 
 CREATE TABLE misspellings (
   word_id INTEGER NOT NULL REFERENCES words (id),
@@ -44,7 +71,6 @@ CREATE TABLE misspellings (
   roman   TEXT NOT NULL,
   PRIMARY KEY (word_id, bichig)
 ) WITHOUT ROWID;
-CREATE INDEX misspellings_bichig ON misspellings (bichig, word_id);
 
 CREATE TABLE contributors (
   id       INTEGER PRIMARY KEY,
@@ -53,29 +79,11 @@ CREATE TABLE contributors (
   cyrillic TEXT,
   latin    TEXT
 );
-
-CREATE TABLE events (
-  id            INTEGER PRIMARY KEY,
-  at            TEXT NOT NULL,
-  actor         INTEGER NOT NULL REFERENCES contributors (id),
-  type          TEXT NOT NULL,
-  word_id       INTEGER,
-  suggestion_id INTEGER,
-  subject       INTEGER,
-  data          TEXT NOT NULL,
-  reason        TEXT,
-  prev_hash     TEXT NOT NULL,
-  hash          TEXT NOT NULL
-);
-CREATE INDEX events_word ON events (word_id, id);
-CREATE INDEX events_actor ON events (actor, id);
-CREATE INDEX events_type ON events (type, id);
 `;
 
 export interface SqliteInput {
 	words: Iterable<Word>;
 	contributors: Iterable<Contributor>;
-	events: Iterable<LogEvent>;
 	/** Written into `meta` as text: the export's event, hash, date and the like. */
 	meta?: Record<string, string | number>;
 }
@@ -117,7 +125,6 @@ export interface SqliteBuilder {
 	/** Words are inserted as given; pass them in file order for a file in that order. */
 	addWords(words: Iterable<Word>): void;
 	addContributors(contributors: Iterable<Contributor>): void;
-	addEvents(events: Iterable<LogEvent>): void;
 	/** The file's size so far, in bytes. */
 	size(): number;
 	/** Writes `meta`, commits, and returns the file. */
@@ -126,9 +133,35 @@ export interface SqliteBuilder {
 	close(): void;
 }
 
-export async function openSqlite(wasm: WebAssembly.Module): Promise<SqliteBuilder> {
-	const SQL = await load(wasm);
-	const db = new SQL.Database();
+/** Where the header of a SQLite file says how many pages it has. */
+const HEADER_PAGES = 28;
+
+/**
+ * A database with the schema, whose file sql.js writes into `file`. Left to itself it moves the
+ * file to a new array an eighth larger each time it is full, and copies it whole to export it:
+ * up to four times the file in memory at once, much of it garbage. But it keeps what `slice` of
+ * the bytes it opens returns, and writes there in place while there is room.
+ */
+function openInPlace(SQL: SqlJsStatic, room: number) {
+	const empty = new SQL.Database();
+	try {
+		empty.exec('PRAGMA user_version = 1;' + SCHEMA);
+		const image = empty.export();
+		const file = new Uint8Array(Math.max(room, image.byteLength));
+		file.set(image);
+		Object.defineProperty(image, 'slice', { value: () => file });
+		return { db: new SQL.Database(image), file };
+	} finally {
+		empty.close();
+	}
+}
+
+/** `room` is how large the file may grow in place; past it, sql.js moves and copies it. */
+export async function openSqlite(
+	wasm: WebAssembly.Module,
+	room = 1024 * 1024
+): Promise<SqliteBuilder> {
+	const { db, file } = openInPlace(await load(wasm), room);
 	const statements: Statement[] = [];
 	const prepare = (sql: string) => {
 		const s = db.prepare(sql);
@@ -136,18 +169,21 @@ export async function openSqlite(wasm: WebAssembly.Module): Promise<SqliteBuilde
 		return s;
 	};
 	const free = () => statements.splice(0).forEach((s) => s.free());
-	try {
-		db.exec('PRAGMA user_version = 1;' + SCHEMA);
-		db.exec('BEGIN');
-	} catch (e) {
-		db.close();
-		throw e;
-	}
-	const word = prepare('INSERT INTO words VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+	const pages = () => {
+		const [count, bytes] = db
+			.exec('PRAGMA page_count; PRAGMA page_size')
+			.map((r) => Number(r.values[0][0]));
+		return { count, size: count * bytes };
+	};
+	db.exec('BEGIN');
+	const word = prepare('INSERT INTO words VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
 	const cyrillic = prepare('INSERT INTO cyrillic VALUES (?, ?, ?)');
+	const short = prepare('INSERT INTO short VALUES (?, ?, ?)');
+	const name = prepare('INSERT INTO names VALUES (?, ?)');
+	const liesIn = prepare('INSERT INTO lies_in VALUES (?, ?)');
+	const origin = prepare('INSERT INTO origin VALUES (?, ?, ?)');
 	const miss = prepare('INSERT INTO misspellings VALUES (?, ?, ?)');
 	const person = prepare('INSERT INTO contributors VALUES (?, ?, ?, ?, ?)');
-	const event = prepare('INSERT INTO events VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
 	let open = true;
 
 	return {
@@ -158,16 +194,24 @@ export async function openSqlite(wasm: WebAssembly.Module): Promise<SqliteBuilde
 					w.lang,
 					w.bichig,
 					w.roman,
+					w.en ?? null,
 					w.kind,
 					w.pos ?? null,
+					w.code ?? null,
+					w.bearers ?? null,
 					w.status,
 					w.unstableN ? 1 : 0,
+					w.variantOf ?? null,
 					w.review?.by ?? null,
 					w.review?.date ?? null,
 					w.review?.basis ?? null,
 					w.replacedBy ?? null
 				]);
 				w.cyrillic.forEach((c, i) => cyrillic.run([w.id, i + 1, c]));
+				w.short?.forEach((s, i) => short.run([w.id, i + 1, s]));
+				for (const n of w.names ?? []) name.run([w.id, n]);
+				for (const place of w.within ?? []) liesIn.run([w.id, place]);
+				w.origin?.forEach((lang, i) => origin.run([w.id, i + 1, lang]));
 				for (const m of w.misspellings ?? []) miss.run([w.id, m.bichig, m.roman]);
 			}
 		},
@@ -183,35 +227,16 @@ export async function openSqlite(wasm: WebAssembly.Module): Promise<SqliteBuilde
 				]);
 			}
 		},
-		addEvents(events) {
-			for (const e of events) {
-				event.run([
-					e.id,
-					e.at,
-					e.actor,
-					e.type,
-					e.word ?? null,
-					e.suggestion ?? null,
-					e.subject ?? null,
-					JSON.stringify(e.data),
-					e.reason ?? null,
-					e.prev,
-					e.hash
-				]);
-			}
-		},
-		size() {
-			const [pages, size] = db
-				.exec('PRAGMA page_count; PRAGMA page_size')
-				.map((r) => Number(r.values[0][0]));
-			return pages * size;
-		},
+		size: () => pages().size,
 		finish(meta = {}) {
 			const m = prepare('INSERT INTO meta VALUES (?, ?)');
 			for (const [key, value] of Object.entries(meta)) m.run([key, String(value)]);
 			free();
 			db.exec('COMMIT');
-			return db.export();
+			const { count, size } = pages();
+			const inPlace =
+				size <= file.byteLength && new DataView(file.buffer).getUint32(HEADER_PAGES) === count;
+			return inPlace ? file.subarray(0, size) : db.export();
 		},
 		close() {
 			if (!open) return;
@@ -231,7 +256,6 @@ export async function buildSqlite(
 	try {
 		builder.addWords(sortWords(input.words));
 		builder.addContributors(input.contributors);
-		builder.addEvents(input.events);
 		return builder.finish(input.meta);
 	} finally {
 		builder.close();

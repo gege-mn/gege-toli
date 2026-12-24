@@ -24,12 +24,11 @@ export interface HeadInput {
 	words: number;
 	contributors: number;
 	events: number;
-	/** Path under `data/` (`words/a.jsonl`, `contributors.jsonl`, `events/2026-11.jsonl`) → contents. */
+	/** Path under `data/` (`words/a.jsonl`, `contributors.jsonl`, `events/0000001.jsonl`) → contents. */
 	files: ReadonlyMap<string, string | Uint8Array>;
 }
 
-export const EXPORT_PATH =
-	/^(?:words\/[a-z]+\.jsonl|contributors\.jsonl|events\/\d{4}-\d{2}\.jsonl)$/;
+export const EXPORT_PATH = /^(?:words\/[a-z]+\.jsonl|contributors\.jsonl|events\/\d{7}\.jsonl)$/;
 
 export async function buildHead(input: HeadInput): Promise<Head> {
 	const names = [...input.files.keys()].sort();

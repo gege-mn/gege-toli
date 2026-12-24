@@ -1,7 +1,7 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
 import type { Word } from '../words.ts';
-import { foldBichig, FOLDED, MAX_QUERY } from './fold.ts';
+import { ENGLISH, foldBichig, FOLDED, MAX_QUERY } from './fold.ts';
 import {
 	MAX_KEYS,
 	planQuery,
@@ -54,6 +54,28 @@ describe('searchKeys', () => {
 		const w: Word = { ...entry(3448), cyrillic: ['овол', 'өвөл'] };
 		expect(keyMap(w).get('овол')).toBe(R.headword);
 		expect(keyMap(w).get('өвөл')).toBe(R.spelling);
+	});
+
+	it('keys an abbreviation and an English name, each apart from the word itself', () => {
+		const w: Word = {
+			...entry(3448),
+			cyrillic: ['Боловсролын яам'],
+			short: ['БЯ', 'Б.яам'],
+			en: 'Ministry of Education',
+			names: ['body']
+		};
+		const keys = keyMap(w);
+		expect(keys.get('боловсролыняам')).toBe(R.headword);
+		expect(keys.get('бя')).toBe(R.short);
+		expect(keys.get('бяам')).toBe(R.short);
+		expect(keys.get(ENGLISH + 'ministryofeducation')).toBe(R.en);
+		expect(keys.has('ministryofeducation')).toBe(false);
+	});
+
+	it('finds a short form loosely, as people type НӨАТ', () => {
+		const keys = keyMap({ ...entry(3448), cyrillic: ['татвар'], short: ['НӨАТ'] });
+		expect(keys.get('нөат')).toBe(R.short);
+		expect(keys.get('ноат')).toBe(R.loose);
 	});
 
 	it('keys a misspelling by its exact bichig, apart from the word it folds to', () => {
@@ -127,6 +149,18 @@ describe('searchText', () => {
 		expect(forms).toContain(foldBichig(toScript('čimai')));
 	});
 
+	it('holds abbreviations and the English name, and a phrase without its spaces', () => {
+		const w: Word = {
+			...entry(3448),
+			cyrillic: ['Улсын Их Хурал'],
+			short: ['УИХ'],
+			en: 'State Great Khural'
+		};
+		expect(searchText(w).split(' ')).toEqual(
+			expect.arrayContaining(['улсыниххурал', 'уих', 'stategreatkhural'])
+		);
+	});
+
 	it('has no control character and no empty form for any entry', () => {
 		for (const w of words) {
 			const text = searchText(w);
@@ -172,6 +206,7 @@ describe('planQuery', () => {
 			['latin', 'гэр', 0, 0],
 			['latin', 'гер', 0, 1],
 			['roman', toScript('ger'), 0, 0],
+			['english', ENGLISH + 'ger', 0, 0],
 			['roman-folded', 'ger', 1, 0]
 		]);
 		expect(keys.find((k) => k.via === 'roman')?.rank).toBe(R.roman);
@@ -188,14 +223,14 @@ describe('planQuery', () => {
 
 	it('plans classical romanization without Cyrillic readings', () => {
 		const keys = queryKeys('čimay1i');
-		expect(keys.map((k) => k.via)).toEqual(['roman', 'roman-folded']);
+		expect(keys.map((k) => k.via)).toEqual(['roman', 'english', 'roman-folded']);
 		expect(keys[0].key).toBe(entry(46540).bichig);
 	});
 
 	it('gives Latin that does not romanize no romanization in script', () => {
-		const vias = queryKeys('khvn').map((k) => k.via);
+		const vias = queryKeys('xaan').map((k) => k.via);
 		expect(vias).toContain('latin');
-		expect(queryKeys('haan').map((k) => k.via)).not.toContain('roman');
+		expect(vias).not.toContain('roman');
 	});
 
 	it('plans nothing for an empty query or one without letters', () => {

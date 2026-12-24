@@ -85,7 +85,7 @@ export async function chain(head: Head, drafts: readonly EventDraft[], at: strin
 	let prev = head;
 	for (const d of drafts) {
 		const wanted = d.at ?? at;
-		// Times never go back, so each month's export file continues the one before.
+		// Times never go back, so the log is in the order of its times as well as of its numbers.
 		const row: EventRow = {
 			id: prev.id + 1,
 			at: prev.at && prev.at > wanted ? prev.at : wanted,

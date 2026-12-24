@@ -1,9 +1,13 @@
 import type { Word } from '#lib/words.ts';
 
 /** What a list shows of an entry (`EntryItem`). */
-export type EntrySummary = Pick<Word, 'id' | 'bichig' | 'roman' | 'cyrillic' | 'status'> & {
-	replacedBy?: number;
-};
+export type EntrySummary = Pick<
+	Word,
+	'id' | 'bichig' | 'roman' | 'cyrillic' | 'status' | 'names' | 'short' | 'en' | 'replacedBy'
+>;
+
+/** An entry in a list that also says what the word means: the start of its first sense. */
+export type EntryWithGist = EntrySummary & { gist?: string };
 
 export function summary(w: EntrySummary): EntrySummary {
 	const s: EntrySummary = {
@@ -13,6 +17,9 @@ export function summary(w: EntrySummary): EntrySummary {
 		cyrillic: w.cyrillic,
 		status: w.status
 	};
+	if (w.names !== undefined) s.names = w.names;
+	if (w.short !== undefined) s.short = w.short;
+	if (w.en !== undefined) s.en = w.en;
 	if (w.replacedBy !== undefined) s.replacedBy = w.replacedBy;
 	return s;
 }

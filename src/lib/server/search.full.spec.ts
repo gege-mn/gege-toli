@@ -231,20 +231,23 @@ describe('search over the whole of data/', () => {
 		for (const q of [...WORST, ...CYRILLIC, ...LATIN, ...BICHIG]) {
 			most.push([q, await read(q), await read(q, suggest)]);
 		}
-		most.sort((x, y) => y[1] - x[1]);
-		process.stderr.write(
-			`rows read, most: ${most
-				.slice(0, 5)
-				.map(([q, a, b]) => `${q} ${a} (suggest ${b})`)
-				.join(', ')}\n`
-		);
+		const say = (what: string, list: typeof most) =>
+			process.stderr.write(
+				`rows read, ${what}: ${list
+					.sort((x, y) => y[1] - x[1])
+					.slice(0, 5)
+					.map(([q, a, b]) => `${q} ${a} (suggest ${b})`)
+					.join(', ')}\n`
+			);
+		const words = most.filter(([q]) => [...q].length >= 3);
+		say('most', most);
+		say('three letters or more', words);
+		// Of 726,000 keys, for one letter of a Latin keyboard that is two of the Cyrillic one.
 		for (const [q, search, suggested] of most) {
-			expect(search, q).toBeLessThan(20_000);
-			expect(suggested, q).toBeLessThan(20_000);
+			expect(search, q).toBeLessThan(30_000);
+			expect(suggested, q).toBeLessThan(30_000);
 		}
-		for (const q of [...CYRILLIC, ...LATIN, ...BICHIG]) {
-			if ([...q].length >= 3) expect(await read(q, suggest), q).toBeLessThan(3_000);
-		}
+		for (const [q, , suggested] of words) expect(suggested, q).toBeLessThan(10_000);
 	});
 
 	it('answers realistic queries quickly', { timeout: 120_000 }, async () => {

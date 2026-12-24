@@ -1,11 +1,19 @@
 # Gege Toli
 
-An open dictionary of Mongol bichig, the traditional Mongolian script:
-**53,599 words** with their Cyrillic spellings, romanization, review status and
-the misspellings people commonly type. No definitions yet.
+An open dictionary of Mongol bichig, the traditional Mongolian script. It holds
+words and phrases; the names of people, countries, places in Mongolia and state
+bodies; and what abbreviations are short for. Each has its Cyrillic spellings,
+its romanization, how far it has been reviewed and the misspellings people
+commonly type.
 
 - **Data** (`data/`): [CC BY 4.0](data/LICENSE). Credit "Gege Toli contributors"
-  and link here; see [ATTRIBUTION.md](ATTRIBUTION.md).
+  and link here; see [ATTRIBUTION.md](ATTRIBUTION.md). How many people bear a
+  name is from the National Statistics Office of Mongolia
+  ([1212.mn](https://www.1212.mn), CC BY 4.0).
+- **Definitions** (`definitions/`): not part of the data. They are from
+  [toli.query.mn](https://toli.query.mn), under
+  [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/): credit
+  it, share alike, no commercial use. The exports and downloads leave them out.
 - **Code**: [MIT](LICENSE).
 - **Site**: toli.gege.mn, where anyone will be able to suggest a word or a fix
   and trusted editors decide. Coming soon.
@@ -19,7 +27,8 @@ by `id`, split by the first letter (`qa` holds both q- and k- words, `ga` both
 γ- and g-, because each pair is one letter in the script). Words that share a
 spelling are separate entries with their own numbers; an entry with several
 Cyrillic headwords may still hold more than one word, and editors split those
-as they review them.
+as they review them. An entry with `names` is a proper name: its Cyrillic keeps
+its capitals, and several Cyrillic spellings are ways to write the one name.
 
 ```jsonl
 {
@@ -50,20 +59,33 @@ as they review them.
 }
 ```
 
-| field          |           |                                                                                       |
-| -------------- | --------- | ------------------------------------------------------------------------------------- |
-| `id`           | always    | The entry's permanent number. It never changes, whatever happens to the spelling.     |
-| `lang`         | always    | The entry's language, `mn`. Each entry is one word in one language.                   |
-| `bichig`       | always    | The word in Unicode Mongolian script (U+1800–18AF).                                   |
-| `roman`        | always    | Its romanization.                                                                     |
-| `cyrillic`     | always    | Cyrillic spellings, headword first. Several words can share one Cyrillic spelling.    |
-| `kind`         | always    | `stem`, or `form` (an inflected or suffixed form).                                    |
-| `pos`          | sometimes | Part of speech, only where known.                                                     |
-| `status`       | always    | `ruled`, `proposed`, `unreviewed` or `rejected`, below.                               |
-| `misspellings` | sometimes | Wrong spellings people type that should be corrected to this word.                    |
-| `unstableN`    | sometimes | `true` when the word has a тогтворгүй н (an н that appears only before some endings). |
-| `review`       | sometimes | Who reviewed it (a number in `data/contributors.jsonl`), when, and on what basis.     |
-| `replacedBy`   | sometimes | On a `rejected` entry: the `id` of the entry that replaced it.                        |
+| field          |           |                                                                                                   |
+| -------------- | --------- | ------------------------------------------------------------------------------------------------- |
+| `id`           | always    | The entry's permanent number. It never changes, whatever happens to the spelling. Some go unused. |
+| `lang`         | always    | The entry's language, `mn`. Each entry is one word, phrase or name in one language.               |
+| `bichig`       | always    | The word in Unicode Mongolian script (U+1800–18AF), the words of a phrase a space apart.          |
+| `roman`        | always    | Its romanization.                                                                                 |
+| `cyrillic`     | always    | Cyrillic spellings, headword first. Several words can share one Cyrillic spelling.                |
+| `short`        | sometimes | Its abbreviations in Cyrillic: `ХХК`.                                                             |
+| `en`           | sometimes | Its name in English, for a place, a state body or a term.                                         |
+| `kind`         | always    | `stem`, or `form` (an inflected or suffixed form).                                                |
+| `pos`          | sometimes | Part of speech, only where known.                                                                 |
+| `names`        | sometimes | What a proper name is the name of, below. An ordinary word or phrase has none.                    |
+| `code`         | sometimes | A country's ISO 3166-1 code. Entries that share one name the same country.                        |
+| `within`       | sometimes | On a place: the `id`s of the places it lies in; its own, if it names an aimag and a soum in it.   |
+| `origin`       | sometimes | On a person's name: the languages it comes from (BCP 47; `trk` is Turkic).                        |
+| `bearers`      | sometimes | On a person's name: how many people in Mongolia bear it.                                          |
+| `status`       | always    | `ruled`, `proposed`, `unreviewed` or `rejected`, below.                                           |
+| `misspellings` | sometimes | Wrong spellings people type that should be corrected to this word.                                |
+| `unstableN`    | sometimes | `true` when the word has a тогтворгүй н (an н that appears only before some endings).             |
+| `variantOf`    | sometimes | On another right spelling of a word: the `id` of the entry of its leading spelling.               |
+| `review`       | sometimes | Who reviewed it (a number in `data/contributors.jsonl`), when, and on what basis.                 |
+| `replacedBy`   | sometimes | On a `rejected` entry: the `id` of the entry that replaced it.                                    |
+
+`names` is a list of `person`, `country`, `capital`, `city`, `aimag`,
+`district`, `soum`, `region`, `mountain`, `river`, `lake`, `place` and `body`
+(a state body): several where one name is of several places, such as an aimag
+and a soum.
 
 A review's `basis` is `reviewed` when a person checked the word, or `rule` when
 a general rule decided it rather than one by one. Its `date` is the day in
@@ -71,12 +93,14 @@ Ulaanbaatar.
 
 ### Status
 
-| status       |  words | meaning                                                                                 |
-| ------------ | -----: | --------------------------------------------------------------------------------------- |
-| `ruled`      |    704 | Decided by an editor. Changes only by a newer ruling.                                   |
-| `proposed`   |    186 | Checked by a person, not yet ruled.                                                     |
-| `unreviewed` | 52,709 | Not yet checked by a person. Usually right; treat it as a good guess, not an authority. |
-| `rejected`   |     44 | A spelling ruled wrong, kept so old links resolve; `replacedBy` says what replaced it.  |
+| status       | meaning                                                                                 |
+| ------------ | --------------------------------------------------------------------------------------- |
+| `ruled`      | Decided by an editor. Changes only by a newer ruling.                                   |
+| `proposed`   | Checked by a person, not yet ruled.                                                     |
+| `unreviewed` | Not yet checked by a person. Usually right; treat it as a good guess, not an authority. |
+| `rejected`   | A spelling ruled wrong, kept so old links resolve; `replacedBy` says what replaced it.  |
+
+Most entries are still `unreviewed`.
 
 ### Contributors
 
@@ -108,11 +132,13 @@ is listed as `{"id": 7}`.
 
 ### The event log
 
-Every change made on the site is an event, and `data/events/<YYYY-MM>.jsonl`
-(from the first export) holds them, one per line in the order they happened, a file for each month
-(UTC). Events are never changed or removed, and each carries the hash of the
-one before it, so the log is a chain anyone can check: change, drop or reorder
-one event and every hash after it stops matching.
+Every change made on the site is an event, and `data/events/` (from the first
+export) holds them, one per line in the order they happened, 50,000 to a file.
+A file is named for the number of its first event, `0000001.jsonl`,
+`0050001.jsonl` and so on; once full it never changes again. Events are never
+changed or removed, and each carries the hash of the one before it, so the log
+is a chain anyone can check: change, drop or reorder one event and every hash
+after it stops matching.
 
 | field        |           |                                                                                    |
 | ------------ | --------- | ---------------------------------------------------------------------------------- |
@@ -140,11 +166,14 @@ with its size in bytes and SHA-256, so a copy can be checked against it.
 
 On the 1st of each month the site also keeps a snapshot, compressed with gzip
 and listed with SHA-256 sums: all entries as one JSONL file, as CSV, and as a
-SQLite database (entries, their Cyrillic spellings and misspellings,
-contributors and the event log, with indexes). The CSV has a header row and the
-columns `id`, `lang`, `bichig`, `roman`, `cyrillic`, `kind`, `pos`, `status`,
-`misspellings`, `unstableN`, `review_by`, `review_date`, `review_basis` and
-`replacedBy`; several Cyrillic spellings or misspellings (in bichig) are joined
+SQLite database (entries and contributors, with a table for each list an entry
+has). The event log is not in it, being in the files above, and nor are any
+indexes: add those your queries need, such as
+`CREATE INDEX words_bichig ON words (bichig)`. The CSV has a header row and the
+columns `id`, `lang`, `bichig`, `roman`, `cyrillic`, `short`, `en`, `kind`,
+`pos`, `names`, `code`, `within`, `origin`, `bearers`, `status`,
+`misspellings` (in bichig), `unstableN`, `variantOf`, `review_by`,
+`review_date`, `review_basis` and `replacedBy`; the items of a list are joined
 with `; `. Unlike the JSONL files, the CSV and SQLite keep the invisible
 characters as real characters, not escapes, so text can be matched against them
 directly.

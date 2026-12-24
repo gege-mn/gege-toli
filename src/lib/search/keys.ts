@@ -1,8 +1,9 @@
-import { isRomanizable, toScript } from '@gege-mn/mongol-bichig';
+import { parseRoman } from '../bichig/roman.ts';
 import type { Word } from '../words.ts';
 import {
 	capQuery,
 	classify,
+	ENGLISH,
 	exactBichig,
 	foldBichig,
 	foldCyrillic,
@@ -13,8 +14,17 @@ import {
 } from './fold.ts';
 import { latinToCyrillic } from './latin.ts';
 
-/** What a key of an entry is, best first; the index is its `rank`. */
-export const RANKS = ['headword', 'spelling', 'bichig', 'roman', 'misspelling', 'loose'] as const;
+/** What a key of an entry is, best first; the index is its `rank`. A score has room for ten. */
+export const RANKS = [
+	'headword',
+	'spelling',
+	'short',
+	'bichig',
+	'roman',
+	'en',
+	'misspelling',
+	'loose'
+] as const;
 export type Rank = (typeof RANKS)[number];
 const RANK = Object.fromEntries(RANKS.map((r, i) => [r, i])) as Record<Rank, number>;
 
@@ -34,6 +44,7 @@ export type Via =
 	| 'bichig-folded'
 	| 'roman'
 	| 'roman-folded'
+	| 'english'
 	| 'latin'
 	| 'latin-loose';
 
@@ -48,12 +59,16 @@ export interface QueryKey {
 	via: Via;
 }
 
+/** A key without the prefix that keeps its kind apart. */
+export const bareKey = (key: string) =>
+	key.startsWith(FOLDED) || key.startsWith(ENGLISH) ? key.slice(1) : key;
+
 class Keys {
 	readonly list: SearchKey[] = [];
 	private readonly at = new Map<string, number>();
 
 	add(key: string, rank: number) {
-		if (key === '' || key === FOLDED) return;
+		if (bareKey(key) === '') return;
 		const i = this.at.get(key);
 		if (i === undefined) {
 			this.at.set(key, this.list.length);
@@ -62,37 +77,36 @@ class Keys {
 	}
 }
 
-/** Which part of an entry a key or a substring match comes from. */
+type Misspelling = NonNullable<Word['misspellings']>[number];
+
+/** Which part of an entry a key or a substring match comes from, as the entry writes it. */
 export type Field =
-	| { field: 'cyrillic'; index: number }
-	| { field: 'bichig' }
-	| { field: 'roman' }
-	| { field: 'misspelling'; index: number };
+	| { field: 'cyrillic' | 'short' | 'bichig' | 'roman' | 'en'; text: string }
+	| { field: 'misspelling'; misspelling: Misspelling };
 
 export type KeyedForm = SearchKey & { of: Field };
 
 /** Every key of an entry with the part it comes from, in `searchKeys` order, repeats kept. */
 export function keyedForms(word: Word): KeyedForm[] {
+	const { cyrillic, short = [], bichig, roman, en, misspellings = [] } = word;
 	const out: KeyedForm[] = [];
-	word.cyrillic.forEach((c, index) =>
-		out.push({
-			key: foldCyrillic(c),
-			rank: index === 0 ? RANK.headword : RANK.spelling,
-			of: { field: 'cyrillic', index }
-		})
+	const add = (key: string, rank: Rank, of: Field) => out.push({ key, rank: RANK[rank], of });
+	cyrillic.forEach((text, i) =>
+		add(foldCyrillic(text), i === 0 ? 'headword' : 'spelling', { field: 'cyrillic', text })
 	);
-	out.push({ key: exactBichig(word.bichig), rank: RANK.bichig, of: { field: 'bichig' } });
-	out.push({ key: FOLDED + foldBichig(word.bichig), rank: RANK.bichig, of: { field: 'bichig' } });
-	out.push({ key: foldRoman(word.roman), rank: RANK.roman, of: { field: 'roman' } });
-	(word.misspellings ?? []).forEach((m, index) => {
-		const of = { field: 'misspelling', index } as const;
-		out.push({ key: exactBichig(m.bichig), rank: RANK.misspelling, of });
-		out.push({ key: FOLDED + foldBichig(m.bichig), rank: RANK.misspelling, of });
-		out.push({ key: foldRoman(m.roman), rank: RANK.misspelling, of });
-	});
-	word.cyrillic.forEach((c, index) =>
-		out.push({ key: foldLoose(c), rank: RANK.loose, of: { field: 'cyrillic', index } })
-	);
+	for (const text of short) add(foldCyrillic(text), 'short', { field: 'short', text });
+	add(exactBichig(bichig), 'bichig', { field: 'bichig', text: bichig });
+	add(FOLDED + foldBichig(bichig), 'bichig', { field: 'bichig', text: bichig });
+	add(foldRoman(roman), 'roman', { field: 'roman', text: roman });
+	if (en !== undefined) add(ENGLISH + foldRoman(en), 'en', { field: 'en', text: en });
+	for (const misspelling of misspellings) {
+		const of = { field: 'misspelling', misspelling } as const;
+		add(exactBichig(misspelling.bichig), 'misspelling', of);
+		add(FOLDED + foldBichig(misspelling.bichig), 'misspelling', of);
+		add(foldRoman(misspelling.roman), 'misspelling', of);
+	}
+	for (const text of cyrillic) add(foldLoose(text), 'loose', { field: 'cyrillic', text });
+	for (const text of short) add(foldLoose(text), 'loose', { field: 'short', text });
 	return out;
 }
 
@@ -107,30 +121,35 @@ export function searchKeys(word: Word): SearchKey[] {
 	return keys.list;
 }
 
-/** The entry's text for substring search: its folded forms, each once, by spaces. */
-export function searchText(word: Word): string {
-	const forms = new Set<string>();
-	for (const c of word.cyrillic) forms.add(foldCyrillic(c));
-	for (const c of word.cyrillic) forms.add(foldLoose(c));
-	forms.add(foldBichig(word.bichig));
-	forms.add(foldRoman(word.roman));
-	for (const m of word.misspellings ?? []) {
-		forms.add(foldBichig(m.bichig));
-		forms.add(foldRoman(m.roman));
+/** The folded forms a substring is looked for in, each with the part of the entry it comes from. */
+export function textForms(word: Word): { text: string; of: Field }[] {
+	const { cyrillic, short = [], bichig, roman, en, misspellings = [] } = word;
+	const out: { text: string; of: Field }[] = [];
+	const add = (of: Field, ...texts: string[]) => out.push(...texts.map((text) => ({ text, of })));
+	for (const text of cyrillic)
+		add({ field: 'cyrillic', text }, foldCyrillic(text), foldLoose(text));
+	for (const text of short) add({ field: 'short', text }, foldCyrillic(text), foldLoose(text));
+	add({ field: 'bichig', text: bichig }, foldBichig(bichig));
+	add({ field: 'roman', text: roman }, foldRoman(roman));
+	if (en !== undefined) add({ field: 'en', text: en }, foldRoman(en));
+	for (const misspelling of misspellings) {
+		add(
+			{ field: 'misspelling', misspelling },
+			foldBichig(misspelling.bichig),
+			foldRoman(misspelling.roman)
+		);
 	}
-	forms.delete('');
-	return [...forms].join(' ');
+	return out.filter(({ text }) => text !== '');
 }
+
+/** The entry's text for substring search: its folded forms, each once, by spaces. */
+export const searchText = (word: Word) =>
+	[...new Set(textForms(word).map(({ text }) => text))].join(' ');
 
 /** A romanization as bichig, as typed; empty when it does not romanize. */
 export const romanScript = (q: string) => {
-	const s = q.normalize('NFC').toLowerCase().replace(/\s+/gu, '');
-	if (s === '' || !isRomanizable(s)) return '';
-	try {
-		return exactBichig(toScript(s));
-	} catch {
-		return '';
-	}
+	const parsed = parseRoman(q.toLowerCase().trim().replace(/\s+/gu, ' '));
+	return parsed.ok ? exactBichig(parsed.script) : '';
 };
 
 export interface QueryPlan {
@@ -148,7 +167,7 @@ export function planQuery(q: string): QueryPlan {
 	const texts: string[] = [];
 	const seen = new Set<string>();
 	const add = (key: string, via: Via, rank: number, tier: 0 | 1 = 0, alt = 0) => {
-		if (key === '' || key === FOLDED || seen.has(key) || keys.length >= MAX_KEYS) return;
+		if (bareKey(key) === '' || seen.has(key) || keys.length >= MAX_KEYS) return;
 		seen.add(key);
 		keys.push({ key, rank, tier, alt, via });
 	};
@@ -170,6 +189,7 @@ export function planQuery(q: string): QueryPlan {
 		const readings = latinToCyrillic(text);
 		readings.forEach((c, alt) => add(foldCyrillic(c), 'latin', RANK.headword, 0, alt));
 		add(romanScript(text), 'roman', RANK.roman);
+		add(ENGLISH + foldRoman(text), 'english', RANK.en);
 		readings.forEach((c, alt) => add(foldLoose(c), 'latin-loose', RANK.loose, 0, alt));
 		add(foldRoman(text), 'roman-folded', RANK.roman, 1);
 		for (const c of readings) addText(foldCyrillic(c));

@@ -42,6 +42,9 @@ export interface ExportResult {
 	removed: string[];
 }
 
+/** What starts with no letter: signs, and the letters of other scripts in the block. */
+const OTHER = 'words/other.jsonl';
+
 const lineCount = (text: string) => text.split('\n').length - 1;
 
 /**
@@ -125,27 +128,8 @@ async function exportOnce(env: ExportEnv, options: ExportOptions): Promise<Expor
 	const written = new Map<string, Written>();
 
 	try {
-		const shards = new Map<string, R2FileWriter>();
-		let words = 0;
-		for await (const page of wordsAsOf(db, head, options.pageSize)) {
-			const lines = new Map<string, string[]>();
-			for (const word of page) {
-				const name = `words/${shardOf(word.bichig)}`;
-				const list = lines.get(name) ?? [];
-				if (list.length === 0) lines.set(name, list);
-				list.push(wordLine(word));
-				words++;
-			}
-			for (const [name, list] of lines) {
-				let writer = shards.get(name);
-				if (!writer) shards.set(name, (writer = open(name)));
-				await writer.write(list.join(''));
-			}
-		}
-		for (const [name, writer] of shards) written.set(name, await writer.close());
-
+		const words = await writeWords(db, head, options.pageSize, open, written);
 		const events = await writeEvents(db, head, options.pageSize, open, written);
-
 		const people = open('contributors.jsonl');
 		await people.write(contributors);
 		written.set('contributors.jsonl', await people.close());
@@ -192,7 +176,49 @@ async function exportOnce(env: ExportEnv, options: ExportOptions): Promise<Expor
 }
 
 /**
- * The log up to the head, one file per UTC month, checking every link and hash as it goes: an
+ * Every entry, in the file of its first letter. Entries come in the order of the script, so a
+ * letter's file is whole when the next begins and is closed then: left open, each would hold a
+ * part of 8 MiB. What is no letter comes both before them and after, so OTHER waits for the end.
+ */
+async function writeWords(
+	db: D1Database,
+	head: ExportHead,
+	pageSize: number | undefined,
+	open: (name: string) => R2FileWriter,
+	written: Map<string, Written>
+): Promise<number> {
+	const writers = new Map<string, R2FileWriter>();
+	const close = async (name: string, writer: R2FileWriter) => {
+		written.set(name, await writer.close());
+		writers.delete(name);
+	};
+	let words = 0;
+
+	for await (const page of wordsAsOf(db, head, pageSize)) {
+		const lines = new Map<string, string[]>();
+		for (const word of page) {
+			const name = `words/${shardOf(word.bichig)}`;
+			const list = lines.get(name) ?? [];
+			if (list.length === 0) lines.set(name, list);
+			list.push(wordLine(word));
+			words++;
+		}
+		for (const [name, list] of lines) {
+			let writer = writers.get(name);
+			if (!writer) {
+				if (written.has(name)) throw new Error(`${name} was closed before its last entry`);
+				for (const [done, w] of writers) if (done !== OTHER) await close(done, w);
+				writers.set(name, (writer = open(name)));
+			}
+			await writer.write(list.join(''));
+		}
+	}
+	for (const [name, writer] of writers) await close(name, writer);
+	return words;
+}
+
+/**
+ * The log up to the head, one file after another, checking every link and hash as it goes: an
  * export never publishes a chain that `check:data` would refuse.
  */
 async function writeEvents(
@@ -219,9 +245,8 @@ async function writeEvents(
 			if (createHash('sha256').update(hashInput(row)).digest('hex') !== row.hash) {
 				throw new Error(`event ${row.id}: its hash is not the hash of its fields`);
 			}
-			const name = `events/${eventFile(row.at)}`;
+			const name = `events/${eventFile(row.id)}`;
 			if (name !== file) {
-				if (name < file) throw new Error(`event ${row.id} goes back to ${name}`);
 				await flush();
 				if (writer) written.set(file, await writer.close());
 				writer = open(name);

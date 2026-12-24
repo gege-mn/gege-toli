@@ -1,7 +1,7 @@
 // A split as the split page builds it from what the editor picks: the Cyrillic spellings and
 // misspellings that move to a new entry, and that entry's kind and part of speech.
 
-import type { Kind, Pos } from '../words.ts';
+import { canonicalWord, type Kind, type Pos, type Word } from '../words.ts';
 import type { Proposal } from './diff.ts';
 
 export interface SplitPick {
@@ -13,6 +13,11 @@ export interface SplitPick {
 	pos: Pos | '';
 }
 
+/**
+ * The part that stays keeps all else the entry says. The new entry is the name of the same kind
+ * of thing, in the same country and places and from the same languages; which part an
+ * abbreviation, an English name or a count of bearers belongs to nobody has said, so they stay.
+ */
 export function splitParts(base: Proposal, pick: SplitPick): { keep: Proposal; into: Proposal } {
 	const moving = new Set(pick.move);
 	const movingMs = new Set(pick.moveMisspellings);
@@ -21,15 +26,20 @@ export function splitParts(base: Proposal, pick: SplitPick): { keep: Proposal; i
 	const keep: Proposal = { ...base, cyrillic: base.cyrillic.filter((c) => !moving.has(c)) };
 	if (stays.length > 0) keep.misspellings = stays;
 	else delete keep.misspellings;
-	const into: Proposal = {
-		lang: base.lang,
-		bichig: base.bichig,
-		roman: base.roman,
+	const { lang, bichig, roman, names, code, within, origin, unstableN } = base;
+	const into: Proposal = canonicalWord({
+		lang,
+		bichig,
+		roman,
 		cyrillic: base.cyrillic.filter((c) => moving.has(c)),
 		kind: pick.kind,
-		...(pick.pos !== '' ? { pos: pick.pos } : {}),
-		...(goes.length > 0 ? { misspellings: goes } : {}),
-		...(base.unstableN ? { unstableN: true as const } : {})
-	};
+		pos: pick.pos === '' ? undefined : pick.pos,
+		names,
+		code,
+		within,
+		origin,
+		misspellings: goes.length > 0 ? goes : undefined,
+		unstableN
+	} as Word);
 	return { keep, into };
 }

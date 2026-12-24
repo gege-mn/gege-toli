@@ -1,5 +1,7 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { proposalOf } from '../../editorial/diff.ts';
+import type { Word } from '../../words.ts';
 import { first } from '../db.ts';
 import { editEntry, planDigest, planRollback } from '../editorial/index.ts';
 import {
@@ -20,7 +22,7 @@ import {
 } from '../editorial/test/fixtures.ts';
 import { freshDb } from '../test/db.ts';
 import { abilities, NONE, type Subject } from './abilities.ts';
-import { proposalFromForm } from './entry.ts';
+import { formOf, proposalFromForm } from './entry.ts';
 import { ulaanbaatarField, ulaanbaatarTime } from '#lib/admin/time.ts';
 import { asNumber, overview, personDetail, searchPeople } from './people.ts';
 import { ownerRecoverySql, resetPasskeys, setVerified } from './recovery.ts';
@@ -196,6 +198,69 @@ describe('form fields', () => {
 				'bad pos'
 			]
 		);
+	});
+});
+
+describe('a list in the edit form', () => {
+	it('is one item a line, or between semicolons, whatever commas an item has', () => {
+		const { proposal } = proposalFromForm({
+			roman: 'aγula',
+			cyrillic: 'жижиг,дунд үйлдвэр\nуул; хад',
+			kind: 'stem',
+			pos: '',
+			short: 'ЖДҮ, Ж',
+			misspellings: 'aqula, naran; aqula'
+		});
+		expect(proposal).toMatchObject({
+			cyrillic: ['жижиг, дунд үйлдвэр', 'уул', 'хад'],
+			short: ['ЖДҮ, Ж']
+		});
+		expect(proposal!.misspellings!.map((m) => m.roman).sort()).toEqual(['aqula', 'aqula, naran']);
+	});
+});
+
+describe('the edit form of a name', () => {
+	const f = { roman: 'orqun', cyrillic: 'Орхон', kind: 'stem', pos: '', misspellings: '' };
+
+	it('keeps its capitals and commas, and reads its abbreviations and English name', () => {
+		const { proposal } = proposalFromForm({
+			...f,
+			cyrillic: 'Хөдөлмөр,  нийгмийн хамгааллын яам\nХНХЯ',
+			names: 'body',
+			short: 'ХНХЯ\r\nХНХ; ХНХЯ',
+			en: " Ministry of Labour and Citizens' Protection "
+		});
+		expect(proposal).toMatchObject({
+			cyrillic: ['Хөдөлмөр, нийгмийн хамгааллын яам', 'ХНХЯ'],
+			names: ['body'],
+			short: ['ХНХЯ', 'ХНХ'],
+			en: 'Ministry of Labour and Citizens’ Protection'
+		});
+	});
+
+	it('tells a field the form does not have from one left empty', () => {
+		const without = proposalFromForm(f).proposal!;
+		expect(['short', 'en', 'names'].filter((k) => k in without)).toEqual([]);
+		const empty = proposalFromForm({ ...f, short: '', en: ' ', names: '' }).proposal!;
+		expect(['short', 'en', 'names'].filter((k) => k in empty)).toEqual(['short', 'en', 'names']);
+		expect([empty.short, empty.en, empty.names]).toEqual([undefined, undefined, undefined]);
+		expect(empty.cyrillic).toEqual(['орхон']);
+	});
+
+	it('is filled from an entry and read back as it was', () => {
+		const word: Word = {
+			id: 100_002,
+			lang: 'mn',
+			bichig: toScript('orqun'),
+			roman: 'orqun',
+			cyrillic: ['Орхон', 'Орхон гол'],
+			short: ['ОА'],
+			en: 'Orkhon',
+			kind: 'stem',
+			names: ['river'],
+			status: 'unreviewed'
+		};
+		expect(proposalFromForm(formOf(word)).proposal).toEqual(proposalOf(word));
 	});
 });
 

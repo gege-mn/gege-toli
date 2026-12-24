@@ -7,17 +7,33 @@
 // (а о у) or all front (э ө ү), with и in either, so "o" and "u" are read as о
 // and у in a word with "a", as ө and ү in a word with "e", and both ways in a
 // word with neither. The passport standard (MNS 5217:2012) writes ө and ү as
-// "u" as well, so in a front word "u" may also be ө. Many people type ү as
-// "v" (хүн as "khvn"), which is read as ү where it cannot be в.
+// "u" as well, so in a front word "u" may also be ө. So it may in a name made
+// of two words, a front one and a back one: Мөнхбат, "munkhbat". Many people
+// type ү as "v" (хүн as "khvn"), which is read as ү where it cannot be в.
 
 /** At most this many readings are returned. */
 export const MAX_READINGS = 6;
 
 const BEAM = 16;
 
-// Front words read "u" as ү, or, in the passport's spelling, as ө.
-type Harmony = 'back' | 'front' | 'front-ö';
+type Harmony = 'back' | 'front' | 'front-ö' | 'mixed';
 type Option = [text: string, cost: number];
+
+const U: Record<Harmony, Option[]> = {
+	back: [['у', 0]],
+	front: [
+		['ү', 0],
+		['ө', 1]
+	],
+	'front-ö': [
+		['ө', 0],
+		['ү', 1]
+	],
+	mixed: [
+		['ө', 0],
+		['у', 0.5]
+	]
+};
 
 const VOWELS = new Set(['a', 'e', 'i', 'o', 'u', 'ö', 'ü', 'y']);
 const SIMPLE: Record<string, string> = {
@@ -91,7 +107,7 @@ function clean(text: string): string | null {
 }
 
 function segments(s: string, harmony: Harmony): Option[][] {
-	const front = harmony !== 'back';
+	const front = harmony === 'front' || harmony === 'front-ö';
 	const out: Option[][] = [];
 	let i = 0;
 	while (i < s.length) {
@@ -125,6 +141,12 @@ function segments(s: string, harmony: Harmony): Option[][] {
 			i += 3;
 			continue;
 		}
+		// A long vowel is one vowel twice.
+		if (pair === 'uu') {
+			out.push(U[harmony].map(([vowel, cost]) => [vowel + vowel, cost]));
+			i += 2;
+			continue;
+		}
 		const digraph = DIGRAPHS[pair];
 		if (digraph) {
 			// "ii" after a consonant is as often ы: алтны, "altnii"; наймыг, "naimiig".
@@ -143,18 +165,7 @@ function segments(s: string, harmony: Harmony): Option[][] {
 				options = front ? [['ө', 0]] : [['о', 0]];
 				break;
 			case 'u':
-				options =
-					harmony === 'front'
-						? [
-								['ү', 0],
-								['ө', 1]
-							]
-						: harmony === 'front-ö'
-							? [
-									['ө', 0],
-									['ү', 1]
-								]
-							: [['у', 0]];
+				options = U[harmony];
 				break;
 			case 'e':
 				options = [
@@ -247,7 +258,13 @@ function harmonies(s: string): [Harmony, number][] {
 	const back = s.includes('a');
 	const front = /[eöü]/u.test(s) || s.includes('vv') || s.includes('yy');
 	const u = s.includes('u');
-	if (back && !front) return [['back', 0]];
+	const backs: [Harmony, number][] = u
+		? [
+				['back', 0],
+				['mixed', 1]
+			]
+		: [['back', 0]];
+	if (back && !front) return backs;
 	const fronts: [Harmony, number][] = u
 		? [
 				['front', 0],

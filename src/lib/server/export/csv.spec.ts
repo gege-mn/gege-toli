@@ -46,7 +46,7 @@ describe('renderCsv', () => {
 		expect(lines).toHaveLength(4);
 		expect(lines[3]).toBe('');
 		expect(lines[0]).toBe(CSV_COLUMNS.join(','));
-		expect(lines[1]).toBe(`1,mn,${toScript('aγula')},aγula,уул,stem,,unreviewed,,,,,,`);
+		expect(lines[1]).toBe(`1,mn,${toScript('aγula')},aγula,уул,,,stem,,,,,,,unreviewed,,,,,,,`);
 		expect(lines[2]).toBe(
 			[
 				'5',
@@ -54,17 +54,60 @@ describe('renderCsv', () => {
 				toScript('aγula-yin'),
 				'aγula-yin',
 				'уулын; уулийн',
+				'',
+				'',
 				'form',
 				'noun',
+				'',
+				'',
+				'',
+				'',
+				'',
 				'rejected',
 				`${toScript('aγulayin')}; ${toScript('aγuleyin')}`,
 				'true',
+				'',
 				'1',
 				'2026-11-27',
 				'reviewed',
 				'1'
 			].join(',')
 		);
+	});
+
+	it('writes what a name says of itself, its lists joined', () => {
+		const cells = (w: Word) => {
+			const [header, row] = renderCsv([w]).split('\r\n');
+			const values = row.match(/("(?:[^"]|"")*"|[^",]*)(?:,|$)/g)!.map((v) => v.replace(/,$/, ''));
+			return Object.fromEntries(
+				header.split(',').flatMap((name, i) => (values[i] ? [[name, values[i]]] : []))
+			);
+		};
+		expect(
+			cells(
+				word({
+					cyrillic: ['Орхон', 'Наран, Саран'],
+					short: ['ОА', 'О.'],
+					en: 'Orkhon, a river',
+					names: ['aimag', 'river'],
+					within: [100_001, 100_007],
+					variantOf: 100_009
+				})
+			)
+		).toMatchObject({
+			cyrillic: '"Орхон; Наран, Саран"',
+			short: 'ОА; О.',
+			en: '"Orkhon, a river"',
+			names: 'aimag; river',
+			within: '100001; 100007',
+			variantOf: '100009'
+		});
+		expect(cells(word({ names: ['country'], code: 'MN' }))).toMatchObject({ code: 'MN' });
+		expect(cells(word({ names: ['person'], origin: ['bo', 'sa'], bearers: 93 }))).toMatchObject({
+			names: 'person',
+			origin: 'bo; sa',
+			bearers: '93'
+		});
 	});
 
 	it('keeps invisible characters as characters', () => {

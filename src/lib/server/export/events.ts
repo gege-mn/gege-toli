@@ -40,11 +40,11 @@ export function publicEvent(row: EventRow): LogEvent {
 	};
 }
 
-/** Rows in id order → `<YYYY-MM>.jsonl` → contents, one file per UTC month. */
+/** Rows in id order → the files of `data/events` they go in, by name. */
 export function renderEvents(rows: Iterable<EventRow>): Map<string, string> {
 	const lines = new Map<string, string[]>();
 	for (const row of rows) {
-		const name = eventFile(row.at);
+		const name = eventFile(row.id);
 		const list = lines.get(name) ?? [];
 		if (list.length === 0) lines.set(name, list);
 		list.push(formatEvent(publicEvent(row)) + '\n');

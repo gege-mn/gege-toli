@@ -1,15 +1,9 @@
-import {
-	classify,
-	foldBichig,
-	foldCyrillic,
-	foldLoose,
-	foldRoman,
-	type Script
-} from '../search/fold.ts';
+import { classify, type Script } from '../search/fold.ts';
 import {
 	keyedForms,
 	RANKS,
 	romanScript,
+	textForms,
 	type Field,
 	type QueryPlan,
 	type Rank
@@ -21,11 +15,16 @@ import {
 	MAX_OFFSET,
 	page,
 	searchQuery,
+	type Match,
 	type SearchOptions,
 	type SearchRow,
 	type Stage
 } from '../search/sql.ts';
-import type { Status, Word } from '../words.ts';
+import { SET_ORDER } from '../search/standing.ts';
+import type { WordSet } from '../sets.ts';
+import { summary, type EntryWithGist } from '../ui/entry.ts';
+import type { Word } from '../words.ts';
+import { cut, GIST } from './definitions.ts';
 
 /** How an entry matched: a rank of `RANKS`, or `substring` for the query found inside it. */
 export type MatchKind = Rank | 'substring';
@@ -36,21 +35,13 @@ export interface HitMatch {
 	/** Only a folded form matched: bichig without its FVS and MVS, or romanization folded. */
 	folded: boolean;
 	field: Field['field'];
-	/** The entry's form the query matched: a Cyrillic spelling, the bichig, the romanization, or a misspelling. */
+	/** The entry's form the query matched, as the entry writes it. */
 	text: string;
 	/** The misspelling the query was, for "did you mean". */
 	misspelling?: { bichig: string; roman: string };
 }
 
-export interface Hit {
-	id: number;
-	bichig: string;
-	roman: string;
-	cyrillic: string[];
-	status: Status;
-	replacedBy?: number;
-	match: HitMatch;
-}
+export type Hit = EntryWithGist & { match: HitMatch };
 
 export interface Results {
 	q: string;
@@ -63,86 +54,57 @@ export interface Results {
 	nextOffset: number | null;
 	/** How many entries match in all; `MAX_COUNT` or more means at least that many. */
 	total: number;
+	/** How many match in each set, as `total` counts them, whichever set was asked for. */
+	sets: Record<WordSet, number>;
 }
 
-const RANK_INDEX = Object.fromEntries(RANKS.map((r, i) => [r, i])) as Record<Rank, number>;
-
-function keyedField(word: Word, plan: QueryPlan, row: SearchRow): Field | null {
-	const m = decodeScore(row.score);
-	if (m.rank === null) return null;
-	const want = RANK_INDEX[m.rank];
+function keyedField(word: Word, plan: QueryPlan, m: Match): Field | undefined {
 	const keys = plan.keys.filter((k) => k.tier === m.tier && k.alt === m.alt);
-	for (const f of keyedForms(word)) {
-		for (const k of keys) {
-			const hit = m.stage === 'exact' ? f.key === k.key : f.key.startsWith(k.key);
-			if (hit && Math.max(f.rank, k.rank) === want) return f.of;
-		}
-	}
-	return null;
+	return keyedForms(word).find((f) =>
+		keys.some(
+			(k) =>
+				(m.stage === 'exact' ? f.key === k.key : f.key.startsWith(k.key)) &&
+				RANKS[Math.max(f.rank, k.rank)] === m.rank
+		)
+	)?.of;
 }
 
-function substringField(word: Word, plan: QueryPlan): Field | null {
-	const has = (form: string) => plan.texts.some((t) => form.includes(t));
-	const c = word.cyrillic.findIndex((s) => has(foldCyrillic(s)) || has(foldLoose(s)));
-	if (c >= 0) return { field: 'cyrillic', index: c };
-	if (has(foldBichig(word.bichig))) return { field: 'bichig' };
-	if (has(foldRoman(word.roman))) return { field: 'roman' };
-	const m = (word.misspellings ?? []).findIndex(
-		(x) => has(foldBichig(x.bichig)) || has(foldRoman(x.roman))
-	);
-	return m >= 0 ? { field: 'misspelling', index: m } : null;
-}
+const substringField = (word: Word, plan: QueryPlan) =>
+	textForms(word).find((f) => plan.texts.some((t) => f.text.includes(t)))?.of;
 
 function toHit(row: SearchRow, plan: QueryPlan): Hit {
 	const word = JSON.parse(row.doc) as Word;
 	const m = decodeScore(row.score);
-	const kind: MatchKind = m.rank ?? 'substring';
-	const of =
-		(m.rank === null ? substringField(word, plan) : keyedField(word, plan, row)) ??
-		({ field: 'cyrillic', index: 0 } as const);
-	let field: Field['field'] = of.field;
-	let text: string;
-	let misspelling: HitMatch['misspelling'];
-	if (kind === 'roman' || (kind === 'substring' && of.field === 'roman')) {
-		field = 'roman';
-		text = word.roman;
-	} else if (kind === 'bichig' || of.field === 'bichig') {
-		field = 'bichig';
-		text = word.bichig;
-	} else if (of.field === 'misspelling') {
-		const x = word.misspellings?.[of.index] ?? { bichig: word.bichig, roman: word.roman };
-		misspelling = { bichig: x.bichig, roman: x.roman };
-		text = plan.script === 'bichig' ? x.bichig : x.roman;
-	} else {
-		text = word.cyrillic[of.field === 'cyrillic' ? of.index : 0] ?? word.cyrillic[0];
-	}
-	const hit: Hit = {
-		id: word.id,
-		bichig: word.bichig,
-		roman: word.roman,
-		cyrillic: word.cyrillic,
-		status: word.status,
-		match: { kind, stage: m.stage, folded: m.tier === 1, field, text }
+	const found = m.rank === null ? substringField(word, plan) : keyedField(word, plan, m);
+	// A romanization is looked up in script, so what it found is the entry's bichig.
+	const of: Field =
+		m.rank === 'roman'
+			? { field: 'roman', text: word.roman }
+			: (found ?? { field: 'cyrillic', text: word.cyrillic[0] });
+	const match: Pick<HitMatch, 'kind' | 'stage' | 'folded'> = {
+		kind: m.rank ?? 'substring',
+		stage: m.stage,
+		folded: m.tier === 1
 	};
-	if (misspelling) hit.match.misspelling = misspelling;
-	if (word.replacedBy !== undefined) hit.replacedBy = word.replacedBy;
-	return hit;
+	return {
+		...summary(word),
+		...(row.gist === null ? {} : { gist: cut(row.gist, GIST) }),
+		match:
+			of.field === 'misspelling'
+				? { ...match, ...of, text: of.misspelling[plan.script === 'bichig' ? 'bichig' : 'roman'] }
+				: { ...match, ...of }
+	};
 }
 
-async function run(db: D1Database, q: string, options: SearchOptions, count = false) {
+/** The first entries a query finds, without counting the rest: one statement. */
+export async function find(db: D1Database, q: string, options: SearchOptions): Promise<Hit[]> {
 	const query = searchQuery(q, options);
-	if (query === null) return null;
-	const rows = db.prepare(query.sql).bind(...query.params);
-	if (!count) {
-		const { results } = await rows.all<SearchRow>();
-		return { query, total: null, ...page(results, query.limit) };
-	}
-	const [found, counted] = await db.batch<SearchRow & { n: number }>([
-		rows,
-		db.prepare(query.countSql).bind(...query.params)
-	]);
-	const total = Math.min(counted.results[0]?.n ?? 0, MAX_COUNT);
-	return { query, total, ...page(found.results, query.limit) };
+	if (query === null) return [];
+	const { results } = await db
+		.prepare(query.sql)
+		.bind(...query.params)
+		.all<SearchRow>();
+	return page(results, query.limit).rows.map((r) => toHit(r, query.plan));
 }
 
 /**
@@ -154,8 +116,9 @@ export async function search(
 	q: string,
 	options: SearchOptions = {}
 ): Promise<Results> {
-	const found = await run(db, q, options, true);
-	if (found === null) {
+	const sets = { words: 0, people: 0, places: 0, bodies: 0 };
+	const query = searchQuery(q, options);
+	if (query === null) {
 		return {
 			q,
 			script: null,
@@ -164,27 +127,37 @@ export async function search(
 			limit: 0,
 			hasMore: false,
 			nextOffset: null,
-			total: 0
+			total: 0,
+			sets
 		};
 	}
-	const { query, rows, more } = found;
-	const next = query.offset + query.limit;
+	const { sql, countSql, params, plan, offset, limit } = query;
+	const [found, counted] = await db.batch<SearchRow & { part: number; n: number }>(
+		[sql, countSql].map((statement) => db.prepare(statement).bind(...params))
+	);
+	const { rows, more } = page(found.results, limit);
+	for (const { part, n } of counted.results) sets[SET_ORDER[part]] = Math.min(n, MAX_COUNT);
+	const matches = options.set
+		? sets[options.set]
+		: Object.values(sets).reduce((sum, n) => sum + n, 0);
+	const next = offset + limit;
 	return {
 		q,
-		script: query.plan.script,
-		hits: rows.map((r) => toHit(r, query.plan)),
-		offset: query.offset,
-		limit: query.limit,
+		script: plan.script,
+		hits: rows.map((r) => toHit(r, plan)),
+		offset,
+		limit,
 		hasMore: more,
 		nextOffset: more && next <= MAX_OFFSET ? next : null,
 		// Never fewer than the pages shown so far.
-		total: Math.max(found.total ?? 0, query.offset + rows.length + (more ? 1 : 0))
+		total: Math.max(Math.min(matches, MAX_COUNT), offset + rows.length + (more ? 1 : 0)),
+		sets
 	};
 }
 
 /** The ranks a spelling address accepts: the word as written, never a guess. */
 const SPELLING: Record<'cyrillic' | 'bichig', readonly MatchKind[]> = {
-	cyrillic: ['headword', 'spelling'],
+	cyrillic: ['headword', 'spelling', 'short'],
 	bichig: ['bichig', 'misspelling']
 };
 
@@ -198,21 +171,18 @@ export interface Spelling {
 }
 
 /**
- * The entries a spelling names exactly, for `/s/[spelling]`: a Cyrillic spelling, a bichig
- * spelling, or a romanization, which is turned into script and compared as bichig (or a
- * misspelling of one, which names its word). Loose Cyrillic, bichig without its FVS and MVS,
- * and Latin read as Cyrillic are not exact.
+ * The entries a spelling names exactly, for `/s/[spelling]`: a Cyrillic spelling, an
+ * abbreviation, a bichig spelling, or a romanization, which is turned into script and compared
+ * as bichig (or a misspelling of one, which names its word). Loose Cyrillic, bichig without its
+ * FVS and MVS, and Latin read as Cyrillic are not exact.
  */
 export async function lookupSpelling(db: D1Database, text: string): Promise<Spelling> {
 	const typed = classify(text);
 	const q = typed === 'latin' ? romanScript(text) : text;
 	const script = typed === 'latin' ? 'bichig' : typed;
 	if (script === null || q === '') return { hits: [], redirect: null };
-	const found = await run(db, q, { prefix: false, substring: false, limit: MAX_LIMIT });
-	if (!found) return { hits: [], redirect: null };
-	const hits = found.rows
-		.map((r) => toHit(r, found.query.plan))
-		.filter((h) => !h.match.folded && SPELLING[script].includes(h.match.kind));
+	const found = await find(db, q, { prefix: false, substring: false, limit: MAX_LIMIT });
+	const hits = found.filter((h) => !h.match.folded && SPELLING[script].includes(h.match.kind));
 	const ids = new Set(hits.map((h) => h.id));
 	const choices = hits.filter(
 		(h) => h.status !== 'rejected' || h.replacedBy === undefined || !ids.has(h.replacedBy)

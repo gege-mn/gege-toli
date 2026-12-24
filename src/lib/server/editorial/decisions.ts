@@ -114,22 +114,18 @@ export async function accept(
 				}
 				const at = nowOf(options);
 				const decided = { ...s, decision: words };
-				let version: number | undefined;
-				let pending = false;
+				const entry = s.kind === 'new' ? null : await getEntry(db, s.wordId!);
 				if (s.kind !== 'new') {
-					const entry = await getEntry(db, s.wordId!);
 					if (!entry) throw new EditorialError('not-found', [`entry ${s.wordId}`]);
-					version = input.version ?? s.baseVersion ?? undefined;
-					if (entry.version !== version) throw stale(entry.word.id, entry.version, version!);
-					pending = needsSecondEditor(entry.word.status, me);
+					const version = input.version ?? s.baseVersion!;
+					if (entry.version !== version) throw stale(entry.word.id, entry.version, version);
 				}
 				const plan = await planEntryChanges(db, [
-					changeFor(decided, {
+					changeFor(decided, entry, {
 						actor: me.id,
 						status: input.status,
 						reviewBy: me.id,
-						date: dateOf(at),
-						version
+						date: dateOf(at)
 					})
 				]);
 				const set = {
@@ -137,7 +133,7 @@ export async function accept(
 					decision: words,
 					accept_status: input.status
 				};
-				if (pending) {
+				if (entry && needsSecondEditor(entry.word.status, me)) {
 					return {
 						events: [
 							{
@@ -145,7 +141,7 @@ export async function accept(
 								type: 'suggestion.accept',
 								wordId: s.wordId,
 								suggestionId: id,
-								data: { pending: true, version },
+								data: { pending: true, version: entry.version },
 								reason: words
 							}
 						] satisfies EventDraft[],
@@ -153,7 +149,7 @@ export async function accept(
 							updateSuggestion(db, id, s.state, {
 								...set,
 								state: 'pending',
-								base_version: version!,
+								base_version: entry.version,
 								decided_at: evs[0].at,
 								updated_at: evs[0].at
 							})
@@ -241,12 +237,11 @@ export async function agree(
 					throw stale(entry.word.id, entry.version, s.baseVersion!);
 				}
 				const plan = await planEntryChanges(db, [
-					changeFor(s, {
+					changeFor(s, entry, {
 						actor: me.id,
 						status: s.acceptStatus!,
 						reviewBy: s.decidedBy!,
-						date: dateOf(nowOf(options)),
-						version: s.baseVersion
+						date: dateOf(nowOf(options))
 					})
 				]);
 				const n = plan.events.length;

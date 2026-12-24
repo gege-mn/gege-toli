@@ -80,12 +80,16 @@ export const LIMITS = {
 	evidence: 2000,
 	/** A decision's or a direct action's own words. */
 	words: 1000,
-	// A proposal's fields, in characters (code points) and items. The longest in the seed are
-	// 21 (bichig, roman), 17 (a Cyrillic form), 5 Cyrillic forms and 11 misspellings.
-	bichig: 64,
-	roman: 128,
-	cyrillic: 64,
-	cyrillicForms: 16,
+	// A proposal's fields, in characters (code points) and items. The longest in the data are a
+	// court's name (over 80 letters, over 60 in English), a person's name written 22 ways and a
+	// word misspelled 11.
+	bichig: 200,
+	roman: 250,
+	cyrillic: 200,
+	cyrillicForms: 40,
+	short: 30,
+	shortForms: 10,
+	en: 200,
 	misspellings: 32
 } as const;
 

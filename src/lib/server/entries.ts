@@ -1,4 +1,7 @@
+import { exactBichig } from '../search/fold.ts';
 import { searchKeys, searchText } from '../search/keys.ts';
+import { standing, textNumber, TEXT_SPAN } from '../search/standing.ts';
+import { setOf } from '../sets.ts';
 import { canonicalWord, STATUSES, wordProblems, type Status, type Word } from '../words.ts';
 import { all, first, insertRows, prepare, type Value } from './db.ts';
 import {
@@ -36,14 +39,20 @@ const fromRow = (r: WordRow): Entry => ({
 	updatedAt: r.updated_at
 });
 
-/** Several Cyrillic headwords may be several words, until someone rules on it. */
-const needsSplit = (w: Word) => w.cyrillic.length > 1 && w.status !== 'ruled';
+/**
+ * Several Cyrillic headwords may be several words, until someone rules on it. Those of a proper
+ * name are the ways one name is written.
+ */
+const needsSplit = (w: Word) =>
+	w.cyrillic.length > 1 && w.status !== 'ruled' && w.names === undefined;
 
 export const WORD_COLUMNS = [
 	'id',
 	'doc',
 	'bichig',
 	'status',
+	'shelf',
+	'weight',
 	'needs_split',
 	'version',
 	'last_event',
@@ -56,24 +65,26 @@ export const wordRow = (w: Word, version: number, lastEvent: number, at: string)
 	JSON.stringify(w),
 	w.bichig,
 	w.status,
+	setOf(w),
+	w.bearers ?? 0,
 	needsSplit(w) ? 1 : 0,
 	version,
 	lastEvent,
 	at
 ];
 
-/** The entry's search keys, each once. */
-export function keyRows(w: Word): [string, number, number][] {
-	const seen = new Set<string>();
-	const out: [string, number, number][] = [];
-	for (const { key, rank } of searchKeys(w)) {
-		const k = `${rank}\u0000${key}`;
-		if (key === '' || seen.has(k)) continue;
-		seen.add(k);
-		out.push([key, w.id, rank]);
-	}
-	return out;
+export const KEY_COLUMNS = ['key', 'word_id', 'rank', 'standing'] as const;
+
+/** The entry's search_keys rows, in KEY_COLUMNS order. */
+export function keyRows(w: Word): Value[][] {
+	const stands = standing(w);
+	return searchKeys(w).map(({ key, rank }) => [key, w.id, rank, stands]);
 }
+
+export const TEXT_COLUMNS = ['rowid', 'text'] as const;
+
+/** The entry's search_text row, in TEXT_COLUMNS order. */
+export const textRow = (w: Word): Value[] => [textNumber(w), searchText(w)];
 
 /** What writes an entry's rows in words, search_keys and search_text: a new one, or a change. */
 function writeStatements(
@@ -93,20 +104,23 @@ function writeStatements(
 				)
 			: prepare(
 					db,
-					`UPDATE words SET doc = ?, bichig = ?, status = ?, needs_split = ?, version = ?,
-					last_event = ?, updated_at = ? WHERE id = ? AND version = ?`,
+					`UPDATE words SET ${WORD_COLUMNS.slice(1)
+						.map((c) => `${c} = ?`)
+						.join(', ')} WHERE id = ? AND version = ?`,
 					[...row.slice(1), w.id, version - 1]
 				);
 	return [
 		word,
+		// The text is numbered by the standing the entry had, which its keys still say.
+		prepare(
+			db,
+			`DELETE FROM search_text WHERE rowid =
+				(SELECT standing * ${TEXT_SPAN} + word_id FROM search_keys WHERE word_id = ? LIMIT 1)`,
+			[w.id]
+		),
 		prepare(db, 'DELETE FROM search_keys WHERE word_id = ?', [w.id]),
-		...insertRows(db, 'search_keys', ['key', 'word_id', 'rank'], keyRows(w)),
-		prepare(db, 'DELETE FROM search_text WHERE rowid = ?', [w.id]),
-		prepare(db, 'INSERT INTO search_text (rowid, word_id, text) VALUES (?, ?, ?)', [
-			w.id,
-			w.id,
-			searchText(w)
-		])
+		...insertRows(db, 'search_keys', KEY_COLUMNS, keyRows(w)),
+		...insertRows(db, 'search_text', TEXT_COLUMNS, [textRow(w)])
 	];
 }
 
@@ -134,22 +148,21 @@ export async function getEntries(db: D1Database, ids: readonly number[]) {
 export const entriesByBichig = async (db: D1Database, bichig: string) =>
 	(await all<WordRow>(db, `${SELECT} WHERE bichig = ? ORDER BY id`, bichig)).map(fromRow);
 
-// Indexed by `words_replaced_by`; a query uses that index only with this very expression.
+// Each is indexed (`words_replaced_by`, `words_variant_of`, `words_code`, `words_within`); a query
+// uses the index only with this very expression.
 const REPLACED_BY = "json_extract(doc, '$.replacedBy')";
+export const VARIANT_OF = "json_extract(doc, '$.variantOf')";
+export const CODE = "json_extract(doc, '$.code')";
+/** Whether an entry lies within the place whose number is bound to its `?`. */
+export const WITHIN = `(json_extract(doc, '$.within') IS NOT NULL
+	AND EXISTS (SELECT 1 FROM json_each(doc, '$.within') WHERE value = ?))`;
+
+const entriesWhere = async (db: D1Database, condition: string, value: Value) =>
+	(await all<WordRow>(db, `${SELECT} WHERE ${condition} ORDER BY id`, value)).map(fromRow);
 
 /** The entries `replacedBy` this one, by number. */
-export const entriesReplacedBy = async (db: D1Database, id: number) =>
-	(await all<WordRow>(db, `${SELECT} WHERE ${REPLACED_BY} = ? ORDER BY id`, id)).map(fromRow);
-
-/** The entries ruled last, newest ruling first (`words_status` has them in order). */
-export const recentlyRuled = async (db: D1Database, limit: number) =>
-	(
-		await all<WordRow>(
-			db,
-			`${SELECT} WHERE status = 'ruled' ORDER BY json_extract(doc, '$.review.date') DESC, id DESC LIMIT ?`,
-			limit
-		)
-	).map(fromRow);
+export const entriesReplacedBy = (db: D1Database, id: number) =>
+	entriesWhere(db, `${REPLACED_BY} = ?`, id);
 
 /** Every event of the entry, newest first. */
 export const history = (db: D1Database, id: number) => allEventsOfWord(db, id);
@@ -227,7 +240,27 @@ export class EntryError extends Error {
 	}
 }
 
-const needle = (bichig: string) => `"bichig":${JSON.stringify(bichig)}`;
+const live = (w: Word) => w.status !== 'rejected';
+
+/** Why `lead` cannot be the leading spelling of `w`; null when it can. */
+const leadProblem = (w: Word, lead: Word | undefined) => {
+	if (!lead) return 'which does not exist';
+	if (!live(lead) || lead.variantOf !== undefined) return 'which is not a leading spelling';
+	return lead.cyrillic.some((c) => w.cyrillic.includes(c)) ? null : 'which is another word';
+};
+
+/** The live entries a spelling is a misspelling of: `search_keys` has each misspelling as written. */
+const misspelledAs = async (db: D1Database, bichig: string) =>
+	(
+		await all<{ doc: string }>(
+			db,
+			`SELECT doc FROM words WHERE status <> 'rejected'
+			AND id IN (SELECT word_id FROM search_keys WHERE key = ?)`,
+			exactBichig(bichig)
+		)
+	)
+		.map((r) => JSON.parse(r.doc) as Word)
+		.filter((w) => w.misspellings?.some((m) => m.bichig === bichig));
 
 /**
  * What the export's checks would refuse across entries, for the words of one change, judged
@@ -240,56 +273,72 @@ async function crossProblems(
 ): Promise<string[]> {
 	const out: string[] = [];
 	const mine = new Map(changed.map((w) => [w.id, w]));
-	const live = (w: Word) => w.status !== 'rejected';
+	const named = async (id: number) => mine.get(id) ?? (await getEntry(db, id))?.word;
 
 	for (const w of changed) {
+		const was = prior.get(w.id);
 		if (w.replacedBy !== undefined) {
-			const target = mine.get(w.replacedBy) ?? (await getEntry(db, w.replacedBy))?.word;
+			const target = await named(w.replacedBy);
 			if (w.replacedBy === w.id) out.push('an entry cannot replace itself');
 			else if (!target) out.push(`replacedBy ${w.replacedBy}, which does not exist`);
 			else if (!live(target)) out.push(`replacedBy ${w.replacedBy}, which is rejected`);
+		}
+		if (w.variantOf !== undefined) {
+			const problem = leadProblem(w, await named(w.variantOf));
+			if (problem) out.push(`variantOf ${w.variantOf}, ${problem}`);
+		}
+		for (const place of w.within ?? []) {
+			const target = await named(place);
+			// One entry names both Булган the aimag and the soum in it.
+			const itself = place === w.id && (w.names?.length ?? 0) < 2;
+			if (itself || !target || setOf(target) !== 'places')
+				out.push(`within ${place}, which is not another place`);
 		}
 		if (w.review) {
 			const by = await first(db, 'SELECT id FROM users WHERE id = ?', w.review.by);
 			if (!by) out.push(`reviewed by contributor ${w.review.by}, who does not exist`);
 		}
+		if (was) {
+			for (const { word: other } of await entriesWhere(db, `${VARIANT_OF} = ?`, w.id)) {
+				const problem = mine.has(other.id) ? null : leadProblem(other, w);
+				if (problem) out.push(`entry ${other.id} is variantOf this one, ${problem}`);
+			}
+			if (setOf(was) === 'places' && setOf(w) !== 'places') {
+				for (const { word: other } of await entriesWhere(db, WITHIN, w.id)) {
+					if (!mine.has(other.id))
+						out.push(`entry ${other.id} is within this one, which is no longer a place`);
+				}
+			}
+		}
 		if (!live(w)) {
-			const was = prior.get(w.id);
 			if (was && live(was)) {
-				const pointing = await all<{ id: number }>(
-					db,
-					`SELECT id FROM words WHERE ${REPLACED_BY} = ?`,
-					w.id
-				);
-				for (const { id } of pointing) {
-					if (!mine.has(id))
-						out.push(`entry ${id} is replaced by this one, so it cannot be rejected`);
+				for (const { word: other } of await entriesReplacedBy(db, w.id)) {
+					if (!mine.has(other.id))
+						out.push(`entry ${other.id} is replaced by this one, so it cannot be rejected`);
 				}
 			}
 			continue;
 		}
+		// A person's name may be spelled as an ordinary word may not be.
+		const set = setOf(w);
+		const beside = changed.filter((o) => o.id !== w.id && live(o) && setOf(o) === set);
 		for (const m of w.misspellings ?? []) {
 			const words = await all<{ id: number }>(
 				db,
-				"SELECT id FROM words WHERE bichig = ? AND status != 'rejected'",
+				"SELECT id FROM words WHERE shelf = ? AND bichig = ? AND status != 'rejected'",
+				set,
 				m.bichig
 			);
 			const clash = [
-				...words.filter(({ id }) => !mine.has(id)).map(({ id }) => id),
-				...changed.filter((o) => o.id !== w.id && live(o) && o.bichig === m.bichig).map((o) => o.id)
+				...words.filter(({ id }) => !mine.has(id)),
+				...beside.filter((o) => o.bichig === m.bichig)
 			];
-			for (const id of clash) out.push(`misspelling ${m.roman} is entry ${id}`);
+			for (const { id } of clash) out.push(`misspelling ${m.roman} is entry ${id}`);
 		}
-		const was = prior.get(w.id);
-		if (!was || was.bichig !== w.bichig || !live(was)) {
-			const rows = await all<{ id: number; doc: string }>(
-				db,
-				"SELECT id, doc FROM words WHERE status != 'rejected' AND instr(doc, ?) > 0",
-				needle(w.bichig)
-			);
+		if (!was || was.bichig !== w.bichig || !live(was) || setOf(was) !== set) {
 			const others = [
-				...rows.filter(({ id }) => !mine.has(id)).map((r) => JSON.parse(r.doc) as Word),
-				...changed.filter((o) => o.id !== w.id && live(o))
+				...(await misspelledAs(db, w.bichig)).filter((o) => !mine.has(o.id) && setOf(o) === set),
+				...beside
 			];
 			for (const o of others) {
 				if (o.misspellings?.some((m) => m.bichig === w.bichig)) {

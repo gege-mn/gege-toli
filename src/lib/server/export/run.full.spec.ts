@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { eventFile, EVENTS_PER_FILE } from '../../events/event';
 import { freshDb } from '../test/db';
 import { checkExport, readExport } from './check';
 import { load, repositoryData } from './fixture.test-helper';
@@ -47,6 +48,10 @@ describe('the whole of data/', () => {
 		for (const [name, text] of words)
 			expect(out.files.get(`words/${name}`) === text, name).toBe(true);
 		expect(out.files.get('contributors.jsonl')).toBe(contributors);
+		const logs = Math.ceil(result.events / EVENTS_PER_FILE);
+		expect([...out.files.keys()].filter((name) => name.startsWith('events/'))).toEqual(
+			Array.from({ length: logs }, (_, i) => `events/${eventFile(i * EVENTS_PER_FILE + 1)}`)
+		);
 		expect(await checkExport(out.files, out.head)).toEqual([]);
 		expect((await runExport({ DB: db, FILES: files })).skipped).toBe(true);
 

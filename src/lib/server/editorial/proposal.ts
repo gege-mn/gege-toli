@@ -1,9 +1,10 @@
 import { canonicalWord, wordProblems, type Status, type Word } from '../../words.ts';
-import { proposalOf, type Proposal } from '../../editorial/diff.ts';
+import { keepUnshown, proposalOf, type Proposal } from '../../editorial/diff.ts';
 import { EditorialError, LIMITS } from './common.ts';
 
 export {
 	diffProposal,
+	keepUnshown,
 	proposalOf,
 	sameProposal,
 	type DiffChange,
@@ -14,9 +15,17 @@ export {
 
 const OMITTED = new Set(['id', 'status', 'review']);
 
-/** The proposal as a Word with `status` and `review`, for the entries layer to check and write. */
+/**
+ * The proposal as a Word with `status` and `review`, for the entries layer to check and write. A
+ * rejected word is no other spelling of anything.
+ */
 export const wordOf = (p: Proposal, status: Status, review: Word['review']) =>
-	({ ...p, status, ...(review ? { review } : {}) }) as Omit<Word, 'id'>;
+	({
+		...p,
+		status,
+		...(status === 'rejected' ? { variantOf: undefined } : {}),
+		...(review ? { review } : {})
+	}) as Omit<Word, 'id'>;
 
 const chars = (v: unknown) => (typeof v === 'string' ? [...v].length : 0);
 
@@ -28,11 +37,15 @@ export function sizeProblems(value: Record<string, unknown>): string[] {
 	};
 	over('bichig', value.bichig, LIMITS.bichig);
 	over('roman', value.roman, LIMITS.roman);
-	if (Array.isArray(value.cyrillic)) {
-		if (value.cyrillic.length > LIMITS.cyrillicForms) {
-			out.push(`over ${LIMITS.cyrillicForms} Cyrillic forms`);
-		} else value.cyrillic.forEach((c, i) => over(`cyrillic ${i + 1}`, c, LIMITS.cyrillic));
-	}
+	const list = (field: string, items: string, count: number, max: number) => {
+		const v = value[field];
+		if (!Array.isArray(v)) return;
+		if (v.length > count) out.push(`over ${count} ${items}`);
+		else v.forEach((c, i) => over(`${field} ${i + 1}`, c, max));
+	};
+	list('cyrillic', 'Cyrillic forms', LIMITS.cyrillicForms, LIMITS.cyrillic);
+	list('short', 'abbreviations', LIMITS.shortForms, LIMITS.short);
+	over('en', value.en, LIMITS.en);
 	if (Array.isArray(value.misspellings)) {
 		if (value.misspellings.length > LIMITS.misspellings) {
 			out.push(`over ${LIMITS.misspellings} misspellings`);
@@ -52,11 +65,13 @@ export function sizeProblems(value: Record<string, unknown>): string[] {
 /**
  * A proposal from untrusted input, in canonical order, and what is wrong with it alone.
  * `replacedBy` is only an editor's, when rejecting an entry. One over the size limits is
- * refused at once (`too-large`), before anything else reads it.
+ * refused at once (`too-large`), before anything else reads it. Of the `entry` it changes it
+ * keeps what no form shows, and `names`, `short` and `en` where it does not say them at all:
+ * said as undefined, they are taken away.
  */
 export function readProposal(
 	value: unknown,
-	options: { replacedBy?: boolean } = {}
+	options: { replacedBy?: boolean; entry?: Proposal & { id?: number } } = {}
 ): { proposal: Proposal; problems: string[] } {
 	if (typeof value !== 'object' || value === null || Array.isArray(value)) {
 		return { proposal: value as Proposal, problems: ['not an object'] };
@@ -67,17 +82,19 @@ export function readProposal(
 	for (const key of Object.keys(value)) {
 		if (OMITTED.has(key)) problems.push(`a proposal does not set ${key}`);
 	}
-	const raw = { ...(value as Record<string, unknown>) };
+	const { names, short, en } = options.entry ?? {};
+	const raw: Record<string, unknown> = { names, short, en, ...value };
 	for (const key of OMITTED) delete raw[key];
 	if ('replacedBy' in raw && !options.replacedBy) {
 		problems.push('a proposal does not set replacedBy');
 		delete raw.replacedBy;
 	}
-	const proposal = proposalOf(canonicalWord(raw as unknown as Word));
-	const { replacedBy, ...rest } = proposal;
+	const read = proposalOf(canonicalWord(raw as unknown as Word));
+	const { replacedBy, ...rest } = read;
 	problems.push(...wordProblems({ id: 1, ...rest, status: 'unreviewed' }));
 	if (replacedBy !== undefined && !(Number.isInteger(replacedBy) && replacedBy >= 1)) {
 		problems.push('replacedBy is not an entry number');
 	}
+	const proposal = options.entry && problems.length === 0 ? keepUnshown(read, options.entry) : read;
 	return { proposal, problems };
 }

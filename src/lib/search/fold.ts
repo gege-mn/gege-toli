@@ -4,11 +4,13 @@
 
 export type Script = 'bichig' | 'cyrillic' | 'latin';
 
-/** The longest query that is folded; anything past it is ignored. */
-export const MAX_QUERY = 64;
+/** The longest query that is folded, longer than any entry; anything past it is ignored. */
+export const MAX_QUERY = 100;
 
 /** Prefix of folded bichig keys, so that they never meet exact bichig keys. */
 export const FOLDED = '~';
+/** Prefix of English keys, so that they never meet a romanization. */
+export const ENGLISH = '=';
 
 const MONGOLIAN = /[\u1810-\u1819\u1820-\u18AA]/u;
 const CYRILLIC_LETTER = /[Ѐ-ӿ]/u;
@@ -74,22 +76,16 @@ const ROMAN: [RegExp, string][] = [
 	[/sh/gu, 's'],
 	[/γ/gu, 'g'],
 	[/q/gu, 'k'],
-	[/ǰ/gu, 'j'],
-	[/č/gu, 'c'],
-	[/š/gu, 's'],
-	[/ö/gu, 'o'],
-	[/ü/gu, 'u'],
-	[/ē/gu, 'e'],
 	[/v/gu, 'w']
 ];
 
 /**
- * Romanization folded: γ→g, q→k, ǰ→j, č→c, š→s, ö→o, ü→u, the ASCII
- * spellings gh, ch, sh read the same way, and FVS digits, hyphens and
- * everything else that is not a letter dropped.
+ * Latin folded, a romanization or an English name: γ→g, q→k, v→w, letters without their marks
+ * (ǰ→j, č→c, š→s, ö→o, ü→u), the ASCII spellings gh, ch, sh read the same way, and FVS digits,
+ * hyphens and everything else that is not a letter dropped.
  */
 export function foldRoman(text: string): string {
-	let s = lower(text);
+	let s = lower(text).normalize('NFD').replace(/\p{M}/gu, '');
 	for (const [from, to] of ROMAN) s = s.replace(from, to);
 	return s.replace(/[^a-z]/gu, '');
 }

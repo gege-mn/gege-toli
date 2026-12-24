@@ -89,8 +89,9 @@ describe('accept', () => {
 			['naγur', '2026-12-01T16:00:00.000Z', '2026-12-02'],
 			['modu', '2026-12-31T23:10:00.000Z', '2027-01-01']
 		] as const) {
-			const s = await openSuggestion(db, as(CARA), { proposal: proposal(roman) });
-			const out = await accept(db, as(ED), s.id, { status: 'ruled' }, { now: () => at });
+			const then = { now: () => at };
+			const s = await openSuggestion(db, as(CARA), { proposal: proposal(roman) }, then);
+			const out = await accept(db, as(ED), s.id, { status: 'ruled' }, then);
 			if (out.state !== 'accepted') throw new Error(out.state);
 			expect((await getEntry(db, out.wordId))?.word.review).toEqual(review(ED, day));
 			const events = (await eventsBySuggestion(db, s.id)).items;
@@ -171,6 +172,25 @@ describe('accept', () => {
 		expect(out.state).toBe('accepted');
 		// The proposal replaces the words: pos was not in it.
 		expect((await getEntry(db, id))?.word.pos).toBeUndefined();
+	});
+
+	it('applies a suggestion to an entry that moved without undoing what it does not show', async () => {
+		const person = { cyrillic: ['Дорж'], names: ['person' as const], bearers: 93 };
+		const id = await seed(db, word('dorji', { ...person, origin: ['bo'] }));
+		const s = await openSuggestion(db, as(CARA), {
+			wordId: id,
+			proposal: proposal('dorji', { ...person, cyrillic: ['Дорж', 'Доржи'] })
+		});
+		const doc = word('dorji', { ...person, origin: ['bo', 'sa'], bearers: 94 });
+		await changeEntry(db, { type: 'word.edit', actor: OWNER, id, doc });
+		await accept(db, as(ED), s.id, { status: 'ruled', version: 2 }, DAY);
+		expect((await getEntry(db, id))?.word).toEqual({
+			id,
+			...doc,
+			cyrillic: ['Дорж', 'Доржи'],
+			status: 'ruled',
+			review: review(ED, '2026-12-01')
+		});
 	});
 
 	it('refuses a proposal that the entries since make invalid', async () => {

@@ -13,7 +13,8 @@ export interface Grouped {
 	rejected: Hit[];
 }
 
-const groupOf = (kind: MatchKind): Group | 'misspelling' => kind;
+const groupOf = (kind: MatchKind): Group | 'misspelling' =>
+	kind === 'short' ? 'spelling' : kind === 'en' ? 'roman' : kind;
 
 /** Sorts a page of hits for showing, keeping the server's order within each part. */
 export function groupHits(hits: readonly Hit[]): Grouped {

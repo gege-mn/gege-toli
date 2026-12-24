@@ -3,10 +3,12 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { formatContributor } from '../contributors';
 import { formatWord, type Word } from '../words';
 import { all } from './db';
+import { definitionsOf } from './definitions';
 import { counts, getEntry } from './entries';
 import { getEvent, verifyChain } from './events';
 import { seed, SEED_AT } from './seed';
 import { freshDb } from './test/db';
+import { clear } from './test/words';
 
 const w = (id: number, roman: string, over: Partial<Word> = {}): Word => ({
 	id,
@@ -125,6 +127,60 @@ describe('seed', () => {
 			{ n: 4 }
 		]);
 		expect(await all(db, 'SELECT COUNT(*) AS n FROM search_text')).toEqual([{ n: 4 }]);
+	});
+
+	// An entry of the second list, in a file whose others came first.
+	const added = new Map(files).set(
+		'a.jsonl',
+		files.get('a.jsonl') + lines(w(100_001, 'aγulan', { cyrillic: ['уулан'] }))
+	);
+	const definition = (n: number, words: number[], text: string) =>
+		JSON.stringify({ n, cyrillic: ['гэр'], words, senses: [{ text }] }) + '\n';
+
+	it('imports the entries added later after all the first, at their own time', async () => {
+		const { statements, head } = await seed(added, contributors);
+		await clear(db);
+		await db.batch(statements.map((s) => db.prepare(s)));
+		expect(await verifyChain(db)).toEqual({ ok: true, checked: 5, head });
+		const events = await all<{ word_id: number; at: string }>(
+			db,
+			'SELECT word_id, at FROM events ORDER BY id'
+		);
+		expect(events.map((e) => [e.word_id, e.at])).toEqual([
+			[1, SEED_AT],
+			[2, SEED_AT],
+			[4, SEED_AT],
+			[3, SEED_AT],
+			[100_001, '2026-12-24T00:00:00.000Z']
+		]);
+		expect((await getEntry(db, 100_001))?.updatedAt).toBe('2026-12-24T00:00:00.000Z');
+	});
+
+	it('puts a definition under each entry it defines, and lists the words fit for a day', async () => {
+		const meaning = 'айл өрх амьдран суух байр';
+		const definitions =
+			definition(1, [3, 100_001], meaning) +
+			definition(2, [], 'толгой') +
+			definition(7, [3], 'айл');
+		const { statements, definitions: count } = await seed(added, contributors, definitions);
+		expect(count).toBe(3);
+		await clear(db);
+		await db.batch(statements.map((s) => db.prepare(s)));
+		expect(await definitionsOf(db, 3)).toEqual([
+			{ n: 1, cyrillic: ['гэр'], words: [3], senses: [{ text: meaning }] },
+			{ n: 7, cyrillic: ['гэр'], words: [3], senses: [{ text: 'айл' }] }
+		]);
+		expect(await definitionsOf(db, 100_001)).toHaveLength(1);
+		expect(await all(db, 'SELECT n, word_id FROM day_words ORDER BY word_id')).toEqual([
+			{ n: expect.any(Number) as number, word_id: 3 },
+			{ n: expect.any(Number) as number, word_id: 100_001 }
+		]);
+	});
+
+	it('refuses a definition of an entry that is not there', async () => {
+		await expect(seed(files, contributors, definition(5, [9], 'айл'))).rejects.toThrow(
+			'definition 5 is of entry 9, which is not there'
+		);
 	});
 
 	it('refuses data that fails its checks', async () => {

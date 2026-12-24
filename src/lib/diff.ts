@@ -1,4 +1,4 @@
-import type { Word } from './words.ts';
+import { FIELDS, type Names, type Origin, type Word } from './words.ts';
 
 type Misspelling = NonNullable<Word['misspellings']>[number];
 type Review = NonNullable<Word['review']>;
@@ -9,37 +9,58 @@ export interface Spelling {
 	roman: string;
 }
 
+interface Lists<T> {
+	from: T[];
+	to: T[];
+	added: T[];
+	removed: T[];
+}
+
 export type FieldChange =
 	| { field: 'bichig'; from?: Spelling; to: Spelling }
 	/** The same script written in another romanization (γ for g, say). */
 	| { field: 'roman'; from?: string; to: string }
-	| { field: 'cyrillic'; from: string[]; to: string[]; added: string[]; removed: string[] }
+	| ({ field: 'cyrillic' | 'short' } & Lists<string>)
+	| ({ field: 'names' } & Lists<Names>)
+	/** The numbers of the places it lies in. */
+	| ({ field: 'within' } & Lists<number>)
+	| ({ field: 'origin' } & Lists<Origin>)
 	| { field: 'misspellings'; added: Misspelling[]; removed: Misspelling[] }
 	| { field: 'review'; from?: Review; to?: Review }
 	| {
-			field: 'lang' | 'kind' | 'pos' | 'status' | 'unstableN' | 'replacedBy';
+			field: (typeof SCALARS)[number];
 			from?: string | number | boolean;
 			to?: string | number | boolean;
 	  };
 
 export type Field = FieldChange['field'];
 
-/** The order changes are listed in: the entry's own field order. */
-const DIFF_FIELDS: readonly Field[] = [
-	'bichig',
-	'roman',
+/** The order changes are listed in: the entry's own field order, its spelling first. */
+const DIFF_FIELDS: readonly string[] = ['bichig', 'roman', ...FIELDS];
+
+const LISTS = ['cyrillic', 'short', 'names', 'within', 'origin'] as const;
+const SCALARS = [
 	'lang',
-	'cyrillic',
+	'en',
 	'kind',
 	'pos',
+	'code',
+	'bearers',
 	'status',
-	'misspellings',
 	'unstableN',
-	'review',
+	'variantOf',
 	'replacedBy'
-];
+] as const;
 
-const SCALARS = ['lang', 'kind', 'pos', 'status', 'unstableN', 'replacedBy'] as const;
+function listChange(from: readonly unknown[], to: readonly unknown[]) {
+	if (from.length === to.length && from.every((v, i) => v === to[i])) return null;
+	return {
+		from,
+		to,
+		added: to.filter((v) => !from.includes(v)),
+		removed: from.filter((v) => !to.includes(v))
+	};
+}
 
 const sameReview = (a?: Review, b?: Review) =>
 	a === b || (!!a && !!b && a.by === b.by && a.date === b.date && a.basis === b.basis);
@@ -62,15 +83,9 @@ export function diffWords(before: Word | null, after: Word): FieldChange[] {
 		out.push({ field: 'roman', from: before.roman, to: after.roman });
 	}
 
-	const was = before?.cyrillic ?? [];
-	if (was.join('\n') !== after.cyrillic.join('\n')) {
-		out.push({
-			field: 'cyrillic',
-			from: was,
-			to: after.cyrillic,
-			added: after.cyrillic.filter((c) => !was.includes(c)),
-			removed: was.filter((c) => !after.cyrillic.includes(c))
-		});
+	for (const field of LISTS) {
+		const change = listChange(before?.[field] ?? [], after[field] ?? []);
+		if (change) out.push({ field, ...change } as FieldChange);
 	}
 
 	const old = before?.misspellings ?? [];

@@ -1,6 +1,7 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Locale } from '#lib/paraglide/runtime.js';
+import { MAX_QUERY } from '#lib/search/fold.ts';
 import type { Results } from '#lib/server/search.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import { putWords, realWords } from '#lib/server/test/words.ts';
@@ -48,7 +49,7 @@ describe('the search page load', () => {
 	it('gives no results for no query, as the home page does', async () => {
 		for (const query of ['', '?q=', '?q=%20%20']) {
 			const { data } = await call(query);
-			expect(data).toEqual({ q: '', results: null, near: null });
+			expect(data).toEqual({ q: '', set: null, sets: null, results: null, near: null });
 		}
 	});
 
@@ -82,7 +83,7 @@ describe('the search page load', () => {
 
 	it('keeps the query as typed, cut to its length, and pages from the offset', async () => {
 		expect((await call(q('  гэр  '))).data.q).toBe('гэр');
-		expect((await call(q('а'.repeat(500)))).data.q).toHaveLength(64);
+		expect((await call(q('а'.repeat(500)))).data.q).toHaveLength(MAX_QUERY);
 		const first = (await call(q('сая'))).data.results;
 		const later = (await call(q('сая', '&offset=1'))).data.results;
 		expect(later?.offset).toBe(1);

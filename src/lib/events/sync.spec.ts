@@ -6,40 +6,45 @@ import { describe, expect, it } from 'vitest';
 import { checkSync, type SyncSide } from './sync.ts';
 
 const hex = (n: number) => n.toString(16).padStart(64, '0');
-const line = (id: number, at: string, hash = hex(id)) =>
-	`{"id":${id},"at":"${at}","actor":1,"type":"word.import","data":{},"prev":"${hex(id - 1)}","hash":"${hash}"}`;
+const line = (id: number, hash = hex(id)) =>
+	`{"id":${id},"at":"2026-11-27T00:00:00.000Z","actor":1,"type":"word.import","data":{},"prev":"${hex(id - 1)}","hash":"${hash}"}`;
 const file = (...lines: string[]) => lines.join('\n') + '\n';
 const head = (event: number, hash = hex(event)) => JSON.stringify({ event, hash });
 
-const OCT = file(line(1, '2026-10-01T00:00:00.000Z'), line(2, '2026-10-30T00:00:00.000Z'));
-const NOV = file(line(3, '2026-11-02T00:00:00.000Z'), line(4, '2026-11-20T00:00:00.000Z'));
+const FIRST = '0000001.jsonl';
+const SECOND = '0050001.jsonl';
+const THIRD = '0100001.jsonl';
+
+// The ends of a full file and of the one that goes on after it.
+const full = file(line(49_999), line(50_000));
+const open = file(line(50_001), line(50_002));
 const committed: SyncSide = {
-	head: head(4),
+	head: head(50_002),
 	events: new Map([
-		['2026-10.jsonl', OCT],
-		['2026-11.jsonl', NOV]
+		[FIRST, full],
+		[SECOND, open]
 	])
 };
-const site = (events: [string, string][], at = 6): SyncSide => ({
+const site = (events: [string, string][], at = 100_001): SyncSide => ({
 	head: head(at),
 	events: new Map(events)
 });
-const NOV_MORE = NOV + file(line(5, '2026-11-25T00:00:00.000Z'));
-const DEC = file(line(6, '2026-12-01T00:00:00.000Z'));
+const longer = open + file(line(50_003), line(100_000));
+const next = file(line(100_001));
 
 describe('checkSync', () => {
 	it('lets an export that only adds to the log replace the committed copy', () => {
 		const grown = site([
-			['2026-10.jsonl', OCT],
-			['2026-11.jsonl', NOV_MORE],
-			['2026-12.jsonl', DEC]
+			[FIRST, full],
+			[SECOND, longer],
+			[THIRD, next]
 		]);
 		expect(checkSync(committed, grown)).toEqual([]);
 		expect(checkSync(committed, { ...committed })).toEqual([]);
 	});
 
 	it('takes the first export when nothing is committed yet', () => {
-		const first = site([['2026-12.jsonl', DEC]]);
+		const first = site([[FIRST, full]], 50_000);
 		expect(checkSync({ head: null, events: new Map() }, first)).toEqual([]);
 		expect(checkSync({ head: head(0), events: new Map() }, first)).toEqual([]);
 	});
@@ -47,84 +52,100 @@ describe('checkSync', () => {
 	it('refuses a head behind the committed one', () => {
 		const behind = site(
 			[
-				['2026-10.jsonl', OCT],
-				['2026-11.jsonl', file(line(3, '2026-11-02T00:00:00.000Z'))]
+				[FIRST, full],
+				[SECOND, file(line(50_001))]
 			],
-			3
+			50_001
 		);
 		expect(checkSync(committed, behind)).toEqual([
-			'the site is at event 3, behind the committed event 4',
-			"the committed head, event 4, is not in the site's event files",
-			'2026-11.jsonl does not continue the committed file'
+			'the site is at event 50001, behind the committed event 50002',
+			`the committed head, event 50002, is not in the site's ${SECOND}`,
+			`${SECOND} does not continue the committed file`
 		]);
 	});
 
 	it('refuses an export whose committed head was rewritten, even ahead of it', () => {
-		const rewritten = NOV.replace(hex(4), hex(99));
+		const rewritten = longer.replace(`"hash":"${hex(50_002)}"`, `"hash":"${hex(99)}"`);
 		const out = checkSync(
 			committed,
-			site([
-				['2026-10.jsonl', OCT],
-				['2026-11.jsonl', rewritten + file(line(5, '2026-11-25T00:00:00.000Z'))]
-			])
+			site(
+				[
+					[FIRST, full],
+					[SECOND, rewritten]
+				],
+				100_000
+			)
 		);
-		expect(out).toContain("event 4 has another hash on the site than the committed head's");
-		expect(out).toContain('2026-11.jsonl does not continue the committed file');
+		expect(out).toEqual([
+			"event 50002 has another hash on the site than the committed head's",
+			'event 50002 is written differently on the site',
+			`${SECOND} does not continue the committed file`
+		]);
 	});
 
-	it('refuses a changed byte in an earlier month, and a month gone', () => {
+	it('refuses a changed byte in a full file, and a file gone', () => {
 		const changed = site([
-			['2026-10.jsonl', OCT.replace('"actor":1', '"actor":2')],
-			['2026-11.jsonl', NOV_MORE]
+			[FIRST, full.replace('"actor":1', '"actor":2')],
+			[SECOND, longer],
+			[THIRD, next]
 		]);
-		expect(checkSync(committed, changed)).toEqual([
-			"2026-10.jsonl, a month before the head's, changed"
+		expect(checkSync(committed, changed)).toEqual([`${FIRST}, a file before the head's, changed`]);
+		const added = site([
+			[FIRST, full + file(line(50_000))],
+			[SECOND, longer],
+			[THIRD, next]
 		]);
-		const gone = site([['2026-11.jsonl', NOV_MORE]]);
-		expect(checkSync(committed, gone)).toEqual(["2026-10.jsonl is gone from the site's export"]);
+		expect(checkSync(committed, added)).toEqual([`${FIRST}, a file before the head's, changed`]);
+		const gone = site([
+			[SECOND, longer],
+			[THIRD, next]
+		]);
+		expect(checkSync(committed, gone)).toEqual([`${FIRST} is gone from the site's export`]);
 	});
 
-	it('refuses the head event written differently, or moved to another month', () => {
-		const respaced = NOV.replace(`{"id":4,"at"`, `{"id":4, "at"`);
-		expect(
-			checkSync(
-				committed,
-				site(
-					[
-						['2026-10.jsonl', OCT],
-						['2026-11.jsonl', respaced]
-					],
-					4
-				)
-			)
-		).toContain('event 4 is written differently on the site');
-		const reordered = file(
-			line(3, '2026-11-02T00:00:00.000Z'),
-			line(4, '2026-11-20T00:00:00.000Z', hex(4)).replace('"actor":1', '"actor":3')
-		);
-		expect(
-			checkSync(
-				committed,
-				site(
-					[
-						['2026-10.jsonl', OCT],
-						['2026-11.jsonl', reordered]
-					],
-					4
-				)
-			)
-		).toEqual([
-			'event 4 is written differently on the site',
-			'2026-11.jsonl does not continue the committed file'
+	it('continues a committed log that ends with a full file in the next one', () => {
+		const whole: SyncSide = { head: head(50_000), events: new Map([[FIRST, full]]) };
+		expect(checkSync(whole, committed)).toEqual([]);
+		const changed = { ...committed, events: new Map(committed.events).set(FIRST, open) };
+		expect(checkSync(whole, changed)).toEqual([
+			`the committed head, event 50000, is not in the site's ${FIRST}`,
+			`${FIRST} does not continue the committed file`
 		]);
+	});
+
+	it('refuses the head event written differently, or moved to another file', () => {
+		const respaced = open.replace(`{"id":50002,"at"`, `{"id":50002, "at"`);
+		const other = open.replace(line(50_002), line(50_002).replace('"actor":1', '"actor":3'));
+		for (const text of [respaced, other]) {
+			const written = site(
+				[
+					[FIRST, full],
+					[SECOND, text]
+				],
+				50_002
+			);
+			expect(checkSync(committed, written)).toEqual([
+				'event 50002 is written differently on the site',
+				`${SECOND} does not continue the committed file`
+			]);
+		}
 		const moved = site([
-			['2026-10.jsonl', OCT],
-			['2026-11.jsonl', file(line(3, '2026-11-02T00:00:00.000Z'))],
-			['2026-12.jsonl', file(line(4, '2026-11-20T00:00:00.000Z')) + DEC]
+			[FIRST, full],
+			[SECOND, file(line(50_001))],
+			[THIRD, file(line(50_002)) + next]
 		]);
 		expect(checkSync(committed, moved)).toContain(
-			'event 4 moved from 2026-11.jsonl to 2026-12.jsonl'
+			`the committed head, event 50002, is not in the site's ${SECOND}`
 		);
+	});
+
+	it('refuses a committed copy that does not hold its own head', () => {
+		const short = { ...committed, events: new Map([[FIRST, full]]) };
+		expect(checkSync(short, committed)).toEqual([
+			`the committed head, event 50002, is not in the committed ${SECOND}`
+		]);
+		const past = { ...committed, events: new Map(committed.events).set(THIRD, next) };
+		expect(checkSync(past, past)).toEqual([`${THIRD} is after the committed head's file`]);
 	});
 
 	it('refuses a head that is not one', () => {
@@ -161,13 +182,15 @@ describe('scripts/check-sync.ts', () => {
 
 	it('passes an export that continues the log, and fails one that does not, saying why', () => {
 		const grown = site([
-			['2026-10.jsonl', OCT],
-			['2026-11.jsonl', NOV_MORE],
-			['2026-12.jsonl', DEC]
+			[FIRST, full],
+			[SECOND, longer],
+			[THIRD, next]
 		]);
 		expect(run(committed, grown).status).toBe(0);
-		const short = run(committed, site([['2026-10.jsonl', OCT]], 2));
+		const short = run(committed, site([[FIRST, full]], 50_000));
 		expect(short.status).toBe(1);
-		expect(short.said).toContain('::error::the site is at event 2, behind the committed event 4');
+		expect(short.said).toContain(
+			'::error::the site is at event 50000, behind the committed event 50002'
+		);
 	});
 });

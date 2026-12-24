@@ -188,6 +188,7 @@ async function compute(
 			const rest = { ...entry.word };
 			delete rest.replacedBy;
 			delete rest.review;
+			delete rest.variantOf;
 			doc = { ...rest, status: 'rejected', review: reviewFor('rejected', me.id, date) };
 		}
 		if (created && entry.word.status === 'rejected') {

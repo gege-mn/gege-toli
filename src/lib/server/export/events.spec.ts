@@ -17,7 +17,7 @@ describe('renderEvents', () => {
 				data: { kind: 'edit', proposal: { roman: 'aγula' } }
 			}
 		]);
-		const text = renderEvents([row]).get('2026-11.jsonl');
+		const text = renderEvents([row]).get('0000001.jsonl');
 		expect(text).toBe(
 			`{"id":1,"at":"${row.at}","actor":2,"type":"suggestion.open","word":7,"suggestion":3,` +
 				`"data":{"kind":"edit","proposal":{"roman":"aγula"}},"prev":"${'0'.repeat(64)}","hash":"${row.hash}"}\n`
@@ -29,28 +29,24 @@ describe('renderEvents', () => {
 		const rows = await chain([
 			{ type: 'word.import', word_id: 1, data: { doc: { id: 1, bichig } }, reason: `see ${bichig}` }
 		]);
-		const text = renderEvents(rows).get('2026-11.jsonl') ?? '';
+		const text = renderEvents(rows).get('0000001.jsonl') ?? '';
 		expect(text).toContain('\\u180E');
 		expect(text).not.toContain('\u180E');
 		const parsed = JSON.parse(text) as LogEvent;
 		expect(await eventHash(hashFields(parsed))).toBe(rows[0].hash);
-		expect(
-			(await checkEventFiles(renderEvents(rows), { contributors: new Set([1]) })).problems
-		).toEqual([]);
+		expect(checkEventFiles(renderEvents(rows), { contributors: new Set([1]) }).problems).toEqual(
+			[]
+		);
 	});
 
-	it('splits by the UTC month of each event, in id order', async () => {
-		const rows = await chain([
-			{ at: '2026-11-30T23:59:59.999Z' },
-			{ at: '2026-12-01T00:00:00.000Z' },
-			{ at: '2026-12-31T12:00:00.000Z' },
-			{ at: '2027-01-01T00:00:00.000Z' }
-		]);
+	it('puts fifty thousand events in a file, named for the first of them', async () => {
+		const rows = await chain([{}, { id: 50_000 }, {}, { id: 100_000 }, {}, { id: 1_234_567 }]);
 		const files = renderEvents(rows);
 		expect([...files].map(([name, text]) => [name, text.split('\n').length - 1])).toEqual([
-			['2026-11.jsonl', 1],
-			['2026-12.jsonl', 2],
-			['2027-01.jsonl', 1]
+			['0000001.jsonl', 2],
+			['0050001.jsonl', 2],
+			['0100001.jsonl', 1],
+			['1200001.jsonl', 1]
 		]);
 	});
 

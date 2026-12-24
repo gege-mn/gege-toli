@@ -266,6 +266,16 @@ describe('rollback', () => {
 		await chainOk(db);
 	});
 
+	it('rejects another spelling she made, which is then of no word', async () => {
+		const lead = await seed(db, word('aγula'));
+		const doc = word('aqula', { variantOf: lead });
+		const { id } = await changeEntry(db, { type: 'word.create', actor: EVE, doc }, t(1));
+		await rollback(db, as(ED), input, LATER);
+		const { variantOf, ...made } = await docOf(id);
+		expect(made).toMatchObject({ status: 'rejected', roman: 'aqula' });
+		expect(variantOf).toBeUndefined();
+	});
+
 	it('skips an entry she changed again after the window', async () => {
 		const e = await seed(db, word('aγula'));
 		await editEntry(

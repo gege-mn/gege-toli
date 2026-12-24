@@ -1,13 +1,27 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { searchText } from '../../search/keys.ts';
+import { toScript } from '../../bichig/roman.ts';
+import type { Definition } from '../../definitions.ts';
 import { loadWords } from '../../search/test/words.ts';
 import { formatWord, shardOf, type Word } from '../../words.ts';
 import { insertRows } from '../db.ts';
-import { keyRows, WORD_COLUMNS, wordRow } from '../entries.ts';
+import { DEFINITION_COLUMNS, definitionRows } from '../definitions.ts';
+import { KEY_COLUMNS, keyRows, TEXT_COLUMNS, textRow, WORD_COLUMNS, wordRow } from '../entries.ts';
 import { seed } from '../seed.ts';
 
 const contributors = join(import.meta.dirname, '../../../../data/contributors.jsonl');
+
+/** A made-up entry, spelled as its romanization says. */
+export const madeUp = (id: number, roman: string, over: Partial<Word> = {}): Word => ({
+	id,
+	lang: 'mn',
+	bichig: toScript(roman),
+	roman,
+	cyrillic: ['уул'],
+	kind: 'stem',
+	status: 'unreviewed',
+	...over
+});
 
 /** Real entries of data/: those numbered, and those with a Cyrillic spelling that `starts`. */
 export function realWords(ids: readonly number[], starts: readonly string[] = []): Word[] {
@@ -41,8 +55,8 @@ export async function seedReal(db: D1Database, ids: readonly number[], { people 
 /** Empties the tables the pages read. */
 export const clear = (db: D1Database) =>
 	db.batch(
-		['events', 'words', 'search_keys', 'search_text', 'users'].map((t) =>
-			db.prepare(`DELETE FROM ${t}`)
+		['events', 'words', 'search_keys', 'search_text', 'definitions', 'day_words', 'users'].map(
+			(t) => db.prepare(`DELETE FROM ${t}`)
 		)
 	);
 
@@ -64,12 +78,14 @@ export async function putWords(
 			WORD_COLUMNS,
 			words.map((w) => wordRow(w, 1, 1, at))
 		),
-		...insertRows(db, 'search_keys', ['key', 'word_id', 'rank'], words.flatMap(keyRows)),
-		...insertRows(
-			db,
-			'search_text',
-			['rowid', 'word_id', 'text'],
-			words.map((w) => [w.id, w.id, searchText(w)])
-		)
+		...insertRows(db, 'search_keys', KEY_COLUMNS, words.flatMap(keyRows)),
+		...insertRows(db, 'search_text', TEXT_COLUMNS, words.map(textRow))
 	]);
 }
+
+/** Writes definitions under the entries they define. */
+export const putDefinitions = (db: D1Database, definitions: readonly Definition[]) =>
+	batchInChunks(
+		db,
+		insertRows(db, 'definitions', DEFINITION_COLUMNS, definitions.flatMap(definitionRows))
+	);

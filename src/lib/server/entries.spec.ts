@@ -1,6 +1,7 @@
-import { toScript } from '@gege-mn/mongol-bichig';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import type { Word } from '../words';
+import { toScript } from '../bichig/roman';
+import { textNumber } from '../search/standing';
+import type { Names, Word } from '../words';
 import { all, first } from './db';
 import {
 	changeEntry,
@@ -40,6 +41,10 @@ const word = (roman: string, over: Partial<Word> = {}): WordInput => ({
 });
 const review = { by: 1, date: '2026-11-28', basis: 'reviewed' } as const;
 const create = (doc: WordInput) => changeEntry(db, { type: 'word.create', actor: 1, doc });
+const texts = async () =>
+	(await all<{ id: number }>(db, 'SELECT rowid AS id FROM search_text ORDER BY rowid')).map(
+		({ id }) => id
+	);
 const failure = async (p: Promise<unknown>) => {
 	try {
 		await p;
@@ -71,9 +76,7 @@ describe('changeEntry: create', () => {
 				{ key: 'агуулах', rank: 1 }
 			])
 		);
-		expect(await first(db, 'SELECT word_id, text FROM search_text WHERE rowid = 2')).toMatchObject({
-			word_id: 2
-		});
+		expect(await texts()).toEqual([1, 2].map((id) => textNumber({ id, ...word('aγula') })));
 		expect((await entriesByBichig(db, toScript('aγula'))).map((e) => e.word.id)).toEqual([1, 2]);
 	});
 
@@ -95,6 +98,27 @@ describe('changeEntry: create', () => {
 		expect(new Set(made.map((m) => m.id))).toEqual(new Set([1, 2, 3, 4, 5, 6]));
 		expect((await counts(db)).total).toBe(6);
 		expect((await verifyChain(db)).ok).toBe(true);
+	});
+
+	it('shelves an entry by what it names, and weighs a name by its bearers', async () => {
+		await create(word('aγula', { cyrillic: ['уул', 'агуул'] }));
+		await create(word('dalai', { cyrillic: ['Далай', 'Далаи'], names: ['person'], bearers: 1204 }));
+		await create(word('orqun', { cyrillic: ['Орхон'], names: ['aimag', 'soum', 'river'] }));
+		await create(word('yeke qural', { cyrillic: ['Их Хурал'], names: ['body'] }));
+		const rows = () => all(db, 'SELECT shelf, weight, needs_split FROM words ORDER BY id');
+		expect(await rows()).toEqual([
+			{ shelf: 'words', weight: 0, needs_split: 1 },
+			{ shelf: 'people', weight: 1204, needs_split: 0 },
+			{ shelf: 'places', weight: 0, needs_split: 0 },
+			{ shelf: 'bodies', weight: 0, needs_split: 0 }
+		]);
+		await changeEntry(db, {
+			type: 'word.edit',
+			actor: 1,
+			id: 2,
+			doc: word('dalai', { cyrillic: ['Далай'], names: ['lake'] })
+		});
+		expect((await rows())[1]).toEqual({ shelf: 'places', weight: 0, needs_split: 0 });
 	});
 
 	it('stores the doc in canonical field order', async () => {
@@ -167,6 +191,88 @@ describe('changeEntry: validation', () => {
 		expect((await create(word('aγola', { status: 'rejected', review }))).id).toBe(3);
 	});
 
+	const edit = (id: number, doc: WordInput) =>
+		changeEntry(db, { type: 'word.edit', actor: 1, id, doc });
+
+	it('refuses another spelling whose leading one cannot lead it', async () => {
+		await create(word('aγula'));
+		await create(word('aγola', { variantOf: 1 }));
+		await create(word('ger', { cyrillic: ['гэр'] }));
+		await create(word('ker', { status: 'rejected', review }));
+		const refused = async (variantOf: number) =>
+			(await failure(create(word('aγulan', { variantOf })))).problems;
+		expect(await refused(9)).toEqual(['variantOf 9, which does not exist']);
+		expect(await refused(2)).toEqual(['variantOf 2, which is not a leading spelling']);
+		expect(await refused(3)).toEqual(['variantOf 3, which is another word']);
+		expect(await refused(4)).toEqual(['variantOf 4, which is not a leading spelling']);
+	});
+
+	it('refuses a change that leaves a spelling without its leading one', async () => {
+		await create(word('aγula'));
+		await create(word('aγola', { variantOf: 1 }));
+		await create(word('aγulan'));
+		const refused = async (doc: WordInput) => (await failure(edit(1, doc))).problems;
+		expect(await refused(word('aγula', { status: 'rejected', review }))).toEqual([
+			'entry 2 is variantOf this one, which is not a leading spelling'
+		]);
+		expect(await refused(word('aγula', { variantOf: 3 }))).toEqual([
+			'entry 2 is variantOf this one, which is not a leading spelling'
+		]);
+		expect(await refused(word('aγula', { cyrillic: ['агуул'] }))).toEqual([
+			'entry 2 is variantOf this one, which is another word'
+		]);
+		expect((await edit(1, word('aγula', { cyrillic: ['агуул', 'уул'] }))).version).toBe(2);
+	});
+
+	it('refuses a place that lies in what is not one', async () => {
+		const orkhon = { cyrillic: ['Орхон'], names: ['aimag' as const] };
+		const inside = (within: number[]) =>
+			word('dalai', { cyrillic: ['Далай'], names: ['soum'], within });
+		await create(word('aγula'));
+		await create(word('orqun', orkhon));
+		expect((await failure(create(inside([1, 2, 8])))).problems).toEqual([
+			'within 1, which is not another place',
+			'within 8, which is not another place'
+		]);
+		await create(inside([2]));
+		expect((await failure(edit(3, inside([3])))).problems).toEqual([
+			'within 3, which is not another place'
+		]);
+		expect(
+			(await failure(edit(2, word('orqun', { cyrillic: ['Орхон'], names: ['person'] })))).problems
+		).toEqual(['entry 3 is within this one, which is no longer a place']);
+	});
+
+	it('lets an entry that names two places lie in itself, as the soum Булган does', async () => {
+		const bulgan = (names: Names[]) =>
+			word('bulaγan', { cyrillic: ['Булган'], names, within: [1] });
+		expect((await failure(create(bulgan(['soum'])))).problems).toEqual([
+			'within 1, which is not another place'
+		]);
+		expect((await create(bulgan(['aimag', 'soum']))).id).toBe(1);
+	});
+
+	const name = (roman: string, over: Partial<Word> = {}) =>
+		word(roman, { cyrillic: ['Гэр'], names: ['person'], ...over });
+	const ger = [{ roman: 'ger', bichig: toScript('ger') }];
+
+	it('holds a misspelling against the words of its own set only', async () => {
+		await create(name('ger'));
+		await create(word('aγula', { misspellings: ger }));
+		expect((await failure(create(name('gerel', { misspellings: ger })))).problems).toEqual([
+			'misspelling ger is entry 1'
+		]);
+	});
+
+	it('refuses a word spelled as a misspelling in its own set, also when a name becomes one', async () => {
+		await create(word('aγula', { misspellings: ger }));
+		await create(name('ger'));
+		expect((await failure(edit(2, word('ger')))).problems).toEqual([
+			'entry 1 lists this spelling as a misspelling'
+		]);
+		expect((await edit(2, name('ger', { bearers: 2 }))).version).toBe(2);
+	});
+
 	it('refuses to reject an entry that replaces another', async () => {
 		const target = await create(word('ger'));
 		await create(word('ker', { status: 'rejected', review, replacedBy: target.id }));
@@ -199,6 +305,9 @@ describe('changeEntry: edit', () => {
 		expect(await getEntry(db, 1)).toMatchObject({ version: 2, lastEvent: 2, needsSplit: false });
 		expect(await all(db, 'SELECT key FROM search_keys WHERE rank < 2 AND word_id = 1')).toEqual([
 			{ key: 'агуул' }
+		]);
+		expect(await texts()).toEqual([
+			textNumber({ id: 1, ...word('aγula', { status: 'proposed' }) })
 		]);
 		expect((await history(db, 1)).map((e) => e.type)).toEqual(['word.edit', 'word.create']);
 		expect(await counts(db)).toEqual({

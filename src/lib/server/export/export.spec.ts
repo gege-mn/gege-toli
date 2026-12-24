@@ -32,7 +32,7 @@ describe('a whole export', () => {
 		expect(problems).toEqual([]);
 		expect(checkWordFiles(shards, ids)).toEqual([]);
 
-		const log = await checkEventFiles(events, {
+		const log = checkEventFiles(events, {
 			contributors: ids,
 			words: new Set(words.map((w) => w.id))
 		});

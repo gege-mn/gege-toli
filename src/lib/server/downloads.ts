@@ -99,6 +99,7 @@ export interface ExportView {
 	head: string;
 	shards: FileLink[];
 	people: FileLink[];
+	/** The files of the event log, the newest first. */
 	months: FileLink[];
 }
 
@@ -118,7 +119,7 @@ export function exportView(head: Head | null): ExportView | null {
 		head: '/data/head.json',
 		shards: under('words/'),
 		people: head.files.filter((f) => f.name === 'contributors.jsonl').map(link),
-		// Newest month first: what a visitor coming back wants is at the top.
+		// Newest first: what a visitor coming back wants is at the top.
 		months: under('events/').reverse()
 	};
 }

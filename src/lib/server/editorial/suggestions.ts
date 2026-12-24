@@ -17,6 +17,7 @@ import {
 } from './common.ts';
 import {
 	diffProposal,
+	keepUnshown,
 	proposalOf,
 	readProposal,
 	sameProposal,
@@ -167,11 +168,12 @@ export function updateSuggestion(
 
 /**
  * The entry change a suggestion makes when it is applied: the proposal with `status` and a
- * review by `reviewBy`, against `version` of the entry.
+ * review by `reviewBy`, against `entry` as it now stands, which keeps what no form shows.
  */
 export function changeFor(
 	s: Suggestion,
-	o: { actor: number; status: Status; reviewBy: number; date: string; version?: number }
+	entry: Entry | null,
+	o: { actor: number; status: Status; reviewBy: number; date: string }
 ): Change {
 	const review = reviewFor(o.status, o.reviewBy, o.date);
 	const common = { actor: o.actor, reason: s.decision, suggestionId: s.id };
@@ -182,25 +184,20 @@ export function changeFor(
 			doc: wordOf(s.proposal as Proposal, o.status, review)
 		};
 	}
-	if (s.wordId === null) throw new Error(`suggestion ${s.id} has no entry`);
+	if (!entry) throw new Error(`suggestion ${s.id} has no entry`);
+	const against = { id: entry.word.id, expectedVersion: entry.version };
 	if (s.kind === 'split') {
 		const { keep, into } = s.proposal as SplitProposal;
 		return {
 			...common,
+			...against,
 			type: 'word.split',
-			id: s.wordId,
 			doc: wordOf(keep, o.status, review),
-			into: wordOf(into, o.status, review),
-			expectedVersion: o.version
+			into: wordOf(into, o.status, review)
 		};
 	}
-	return {
-		...common,
-		type: 'word.edit',
-		id: s.wordId,
-		doc: wordOf(s.proposal as Proposal, o.status, review),
-		expectedVersion: o.version
-	};
+	const proposal = keepUnshown(s.proposal as Proposal, entry.word);
+	return { ...common, ...against, type: 'word.edit', doc: wordOf(proposal, o.status, review) };
 }
 
 export interface OpenInput {
@@ -225,7 +222,7 @@ export async function openSuggestion(
 ): Promise<Suggestion> {
 	const evidence = text(input.evidence, LIMITS.evidence, 'evidence');
 	const comment = text(input.comment, LIMITS.comment, 'comment');
-	const { proposal, problems } = readProposal(input.proposal);
+	const { proposal: asked, problems } = readProposal(input.proposal);
 	if (problems.length > 0) throw new EditorialError('invalid', problems);
 	// Counted once, outside the transaction, which runs again on a lost race.
 	const who = await acting(db, user);
@@ -240,11 +237,14 @@ export async function openSuggestion(
 
 				const wordId = input.wordId ?? null;
 				let entry: Entry | null = null;
+				let proposal = asked;
 				if (wordId !== null) {
 					entry = await getEntry(db, wordId);
 					if (!entry) throw new EditorialError('not-found', [`entry ${wordId}`]);
+					const before = proposalOf(entry.word);
+					proposal = keepUnshown(asked, entry.word);
 					// The same words still ask for something of a rejected entry: to bring it back.
-					if (entry.word.status !== 'rejected' && sameProposal(proposalOf(entry.word), proposal)) {
+					if (entry.word.status !== 'rejected' && sameProposal(before, proposal)) {
 						throw new EditorialError('unchanged', ['the proposal is the entry as it stands']);
 					}
 					const open = await liveSuggestionOn(db, me.id, wordId);
@@ -497,7 +497,9 @@ export async function getSuggestion(
 	} else {
 		const p = s.proposal as Proposal;
 		diff = diffProposal(base ? proposalOf(base) : null, p);
-		if (stale && entry) current = diffProposal(proposalOf(entry.word), p);
+		if (stale && entry) {
+			current = diffProposal(proposalOf(entry.word), keepUnshown(p, entry.word));
+		}
 	}
 
 	const [votes, mine, comments, events] = await Promise.all([

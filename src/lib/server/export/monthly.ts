@@ -1,11 +1,10 @@
 import { contributorList } from './contributors.ts';
 import { CSV_HEADER, csvLine } from './csv.ts';
-import { publicEvent } from './events.ts';
 import { GzipWriter } from './gzip.ts';
 import { MANIFEST_KEY, SNAPSHOT_PREFIX } from './keys.ts';
 import { addSnapshot, parseManifest, renderManifest, type Snapshot } from './manifest.ts';
 import { deleteAll, listAll, R2FileWriter, readText, type Written } from './r2.ts';
-import { eventsTo, exportHead, Moved, readUsers, wordsAsOf } from './read.ts';
+import { exportHead, Moved, readUsers, wordsAsOf } from './read.ts';
 import { wordLine } from './shards.ts';
 import type { SqliteBuilder } from './sqlite.ts';
 import { renderSums } from './sums.ts';
@@ -111,11 +110,12 @@ export async function runSnapshot(
 }
 
 /**
- * The largest SQLite file the job builds. sql.js holds the file in memory and copies it to export
- * it, beside its own 21 MiB of WebAssembly memory, so the job needs a little over twice this
- * under a Worker's 128 MB; past it the snapshot goes out without its SQLite file, and says so.
+ * The largest SQLite file the job builds. The array it is written into is this large from the
+ * start (`openSqlite`), beside sql.js's own 21 MiB of WebAssembly memory and all else the job
+ * holds, under a Worker's 128 MB; past it the snapshot goes out without its SQLite file, and says
+ * so.
  */
-const SQLITE_BYTES = 40 * 1024 * 1024;
+const SQLITE_BYTES = 32 * 1024 * 1024;
 
 async function build(env: SnapshotEnv, options: SnapshotOptions, base: string, date: string) {
 	const { DB: db, FILES: bucket } = env;
@@ -137,7 +137,7 @@ async function build(env: SnapshotEnv, options: SnapshotOptions, base: string, d
 
 	// sql.js is half a megabyte of WebAssembly that only this job uses once a month.
 	const { openSqlite } = await import('./sqlite.ts');
-	let sqlite: SqliteBuilder | null = await openSqlite(options.wasm);
+	let sqlite: SqliteBuilder | null = await openSqlite(options.wasm, budget);
 	const missing: string[] = [];
 	const within = () => {
 		if (sqlite && sqlite.size() > budget) {
@@ -163,35 +163,21 @@ async function build(env: SnapshotEnv, options: SnapshotOptions, base: string, d
 		if (sqlite) {
 			const people = contributorList(await readUsers(db, options.pageSize));
 			sqlite.addContributors(people);
-			let events = 0;
-			for await (const rows of eventsTo(db, head, options.pageSize)) {
-				sqlite?.addEvents(rows.map(publicEvent));
-				within();
-				if (!sqlite) break;
-				events += rows.length;
-			}
-			// Checked again here: TypeScript cannot see `within` clear it.
-			const built = sqlite as SqliteBuilder | null;
-			if (built) {
-				const bytes = built.finish({
-					event: head.id,
-					hash: head.hash,
-					at: head.at ?? '',
-					date,
-					words,
-					contributors: people.length,
-					events,
-					license: 'CC BY 4.0'
-				});
-				// The file is the largest thing the job holds; the database behind it goes first.
-				built.close();
-				sqlite = null;
-				await sqliteGz.write(bytes);
-				await sqliteGz.close();
-				files.push(await sqliteFile.close());
-			}
-		}
-		if (!files.some((f) => f.key === sqliteFile.key)) {
+			const bytes = sqlite.finish({
+				event: head.id,
+				hash: head.hash,
+				at: head.at ?? '',
+				date,
+				words,
+				contributors: people.length,
+				license: 'CC BY 4.0'
+			});
+			sqlite.close();
+			sqlite = null;
+			await sqliteGz.write(bytes);
+			await sqliteGz.close();
+			files.push(await sqliteFile.close());
+		} else {
 			await sqliteGz.abort();
 			await sqliteFile.abort();
 		}

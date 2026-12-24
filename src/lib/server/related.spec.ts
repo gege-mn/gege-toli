@@ -1,0 +1,91 @@
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { Word } from '../words.ts';
+import { relatedTo } from './related.ts';
+import { freshDb } from './test/db.ts';
+import { madeUp, putDefinitions, putWords } from './test/words.ts';
+
+const review = { by: 1, date: '2026-11-28', basis: 'reviewed' } as const;
+const WORDS: Word[] = [
+	// хар: the colour, the verb, a name and a soum.
+	madeUp(1, 'qara', { cyrillic: ['хар'] }),
+	madeUp(2, 'qaraqu', { cyrillic: ['хар', 'харах'] }),
+	madeUp(3, 'qara', { cyrillic: ['Хар'], names: ['person'], bearers: 12 }),
+	madeUp(4, 'qaru', { cyrillic: ['Хар'], names: ['person'], bearers: 40 }),
+	madeUp(5, 'qar-a', { cyrillic: ['хар'], variantOf: 1 }),
+	madeUp(6, 'qari', { cyrillic: ['хар'], status: 'rejected', review, replacedBy: 1 }),
+	// Spelled as 1 is, but another word.
+	madeUp(7, 'qara', { cyrillic: ['хара'] }),
+	madeUp(8, 'aγula', { cyrillic: ['уул', 'хар'] }),
+	madeUp(10, 'dalai', { cyrillic: ['Франц'], names: ['country'], code: 'FR' }),
+	madeUp(11, 'dalai ulus', { cyrillic: ['Франц Улс'], names: ['country'], code: 'FR' }),
+	madeUp(20, 'orqun', { cyrillic: ['Орхон'], names: ['aimag'] }),
+	madeUp(21, 'selengge', { cyrillic: ['Сэлэнгэ'], names: ['aimag'] }),
+	madeUp(22, 'sum-a', { cyrillic: ['Өндөр'], names: ['soum'], within: [20, 21] }),
+	madeUp(23, 'sumu', { cyrillic: ['Жаргалант'], names: ['soum'], within: [20] }),
+	madeUp(24, 'sum', {
+		cyrillic: ['Алаг'],
+		names: ['soum'],
+		within: [20],
+		status: 'rejected',
+		review
+	}),
+	// One entry for the aimag and the soum in it.
+	madeUp(25, 'bulaγan', { cyrillic: ['Булган'], names: ['aimag', 'soum'], within: [25] }),
+	madeUp(26, 'mogod', { cyrillic: ['Могод'], names: ['soum'], within: [25] })
+];
+
+let db: D1Database;
+let dispose: () => Promise<void>;
+beforeAll(async () => {
+	({ db, dispose } = await freshDb());
+	await putWords(db, WORDS);
+	await putDefinitions(db, [
+		{ n: 1, cyrillic: ['хар'], words: [1], senses: [{ text: 'нүүрсний өнгө' }] },
+		{ n: 2, cyrillic: ['харах'], words: [2], senses: [{ text: 'нүдээр үзэх' }] }
+	]);
+});
+afterAll(() => dispose());
+
+const around = async (id: number) => {
+	const related = await relatedTo(
+		db,
+		WORDS.find((w) => w.id === id)!
+	);
+	return Object.fromEntries(
+		(Object.entries(related) as [string, { id: number }[]][])
+			.filter(([, list]) => list.length > 0)
+			.map(([key, list]) => [key, list.map((e) => e.id)])
+	);
+};
+
+describe('relatedTo', () => {
+	it('tells the words with the same headword apart from those only spelled the same', async () => {
+		expect(await around(1)).toEqual({ variants: [5], alike: [2, 4, 3], homographs: [7] });
+		const { alike, homographs } = await relatedTo(db, WORDS[1]);
+		expect(alike[0]).toMatchObject({ id: 1, cyrillic: ['хар'], gist: 'нүүрсний өнгө' });
+		expect(alike[2]).toEqual({
+			id: 4,
+			bichig: WORDS[3].bichig,
+			roman: 'qaru',
+			cyrillic: ['Хар'],
+			status: 'unreviewed',
+			names: ['person']
+		});
+		expect(homographs).toEqual([]);
+		expect(await around(7)).toEqual({ homographs: [1, 3] });
+		expect((await relatedTo(db, WORDS[6])).homographs[0].gist).toBe('нүүрсний өнгө');
+	});
+
+	it('knows a word’s other spellings from any of them, and not as other words', async () => {
+		expect(await around(5)).toEqual({ variants: [1], alike: [2, 4, 3] });
+		expect(await around(6)).toEqual({ alike: [2, 5, 4, 3] });
+	});
+
+	it('names a country’s other names, where a place lies, and what lies in it', async () => {
+		expect(await around(10)).toEqual({ sameCountry: [11] });
+		expect(await around(20)).toEqual({ inside: [23, 22] });
+		expect(await around(22)).toEqual({ places: [20, 21] });
+		expect(await around(25)).toEqual({ inside: [26] });
+		expect(await around(8)).toEqual({});
+	});
+});

@@ -13,6 +13,8 @@ const ORIGIN = 'https://toli.example';
 const words = realWords([26027, 3230, 4786, 10579, 11255, 31913]);
 const byId = new Map(words.map((w) => [w.id, w]));
 const doc = (id: number) => byId.get(id) as Word;
+/** No entry is numbered between these: the first word list ends at one, all since start at the other. */
+const GAP = [53_651, 100_001];
 
 let db: D1Database;
 let dispose: () => Promise<void>;
@@ -21,6 +23,10 @@ beforeAll(async () => {
 	await putWords(db, words);
 	// Far past the first sitemap, and later than the rest.
 	await putWords(db, [{ ...doc(26027), id: 2 * SITEMAP_ENTRIES + 7 }], '2026-11-28T09:00:00.000Z');
+	await putWords(
+		db,
+		GAP.map((id) => ({ ...doc(26027), id }))
+	);
 	await run(
 		db,
 		`INSERT INTO users (id, role, name, display, created_at) VALUES
@@ -102,7 +108,7 @@ describe('GET /changes.atom', () => {
 				actor: 2,
 				type: 'word.edit',
 				wordId: 10579,
-				data: { doc: doc(10579), version: 2 },
+				data: { doc: { ...doc(10579), cyrillic: ['найм, ес', 'найм'] }, version: 2 },
 				reason: 'a < b & "c"',
 				at: '2026-11-28T02:00:00.000Z'
 			},
@@ -122,7 +128,7 @@ describe('GET /changes.atom', () => {
 		expect(split).toContain('<title>Салгасан: сая · Split: say-a</title>');
 		expect(split).toContain(`Шинэ үг · New entry: ${ORIGIN}/w/60000`);
 		expect(split).toContain('<id>https://toli.example/log/5</id>');
-		expect(edit).toContain('<title>Зассан: найм · Edited: nai3ma</title>');
+		expect(edit).toContain('<title>Зассан: найм, ес; найм · Edited: nai3ma</title>');
 		expect(edit).toContain('Шалтгаан · Reason: a &lt; b &amp; &quot;c&quot;');
 		expect(edit).toContain('<author><name>№ 2</name><uri>https://toli.example/u/2</uri></author>');
 		expect(edit).toContain(doc(10579).bichig);
@@ -194,7 +200,7 @@ describe('GET /sitemap.xml', () => {
 		return { response, body: await response.text() };
 	};
 	const far = 2 * SITEMAP_ENTRIES + 7;
-	const live = [...words.filter((w) => w.status !== 'rejected').map((w) => w.id), far];
+	const live = [...words.filter((w) => w.status !== 'rejected').map((w) => w.id), far, ...GAP];
 	const pageOf = (id: number) => Math.floor((id - 1) / SITEMAP_ENTRIES) + 1;
 	const pages = [...new Set(live.map(pageOf))].sort((a, b) => a - b);
 	const locs = (body: string) => [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -207,6 +213,17 @@ describe('GET /sitemap.xml', () => {
 		expect(body).toContain(
 			`<sitemap><loc>${ORIGIN}/sitemap.xml?page=${pageOf(far)}</loc><lastmod>2026-11-28T09:00:00.000Z</lastmod></sitemap>`
 		);
+	});
+
+	it('passes over the numbers no entry has', async () => {
+		const { body } = await get('/sitemap.xml');
+		const [last, next] = GAP.map(pageOf);
+		const at = locs(body).indexOf(`${ORIGIN}/sitemap.xml?page=${last}`);
+		expect(at).toBeGreaterThan(0);
+		expect(locs(body).slice(at + 1)).toEqual([`${ORIGIN}/sitemap.xml?page=${next}`]);
+		for (const page of [last + 1, next - 1]) {
+			await expect(get(`/sitemap.xml?page=${page}`)).rejects.toMatchObject({ status: 404 });
+		}
 	});
 
 	it('lists every live entry in its three languages, bichig the default', async () => {

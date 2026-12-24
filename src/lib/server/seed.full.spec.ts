@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { all } from './db';
@@ -11,6 +11,8 @@ const root = join(import.meta.dirname, '../../..');
 const dir = join(root, 'data/words');
 const files = new Map(readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), 'utf8')]));
 const contributors = readFileSync(join(root, 'data/contributors.jsonl'), 'utf8');
+const defined = join(root, 'definitions/definitions.jsonl');
+const definitions = existsSync(defined) ? readFileSync(defined, 'utf8') : '';
 const lineCount = [...files.values()].reduce((n, t) => n + t.split('\n').length - 1, 0);
 
 let db: D1Database;
@@ -18,9 +20,9 @@ let dispose: () => Promise<void>;
 beforeAll(async () => ({ db, dispose } = await freshDb()));
 afterAll(() => dispose());
 
-describe('seeding the whole of data/', () => {
-	it('loads every entry with a chain that verifies end to end', { timeout: 120_000 }, async () => {
-		const result = await seed(files, contributors);
+describe('seeding the whole of data/ and definitions/', () => {
+	it('loads every entry with a chain that verifies end to end', { timeout: 300_000 }, async () => {
+		const result = await seed(files, contributors, definitions);
 		for (let i = 0; i < result.statements.length; i += 50) {
 			await db.batch(result.statements.slice(i, i + 50).map((s) => db.prepare(s)));
 		}
@@ -35,6 +37,9 @@ describe('seeding the whole of data/', () => {
 		expect(await all(db, 'SELECT COUNT(*) AS n FROM search_text')).toEqual([{ n: lineCount }]);
 		expect(await all(db, 'SELECT COUNT(DISTINCT word_id) AS n FROM search_keys')).toEqual([
 			{ n: lineCount }
+		]);
+		expect(await all(db, 'SELECT COUNT(DISTINCT n) AS n FROM definitions')).toEqual([
+			{ n: definitions.split('\n').filter((l) => l !== '' && !l.includes('"words":[]')).length }
 		]);
 		const byStatus = [...files.values()]
 			.flatMap((t) => t.trimEnd().split('\n'))

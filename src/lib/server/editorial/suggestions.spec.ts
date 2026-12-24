@@ -39,6 +39,13 @@ beforeAll(async () => ({ db, dispose } = await freshDb()));
 afterAll(() => dispose());
 beforeEach(() => reset(db));
 
+const person = word('dorji', {
+	cyrillic: ['Дорж'],
+	names: ['person'],
+	origin: ['bo'],
+	bearers: 93
+});
+
 describe('openSuggestion', () => {
 	it('opens a new entry with its event and no version', async () => {
 		const s = await openSuggestion(db, as(CARA), {
@@ -76,6 +83,31 @@ describe('openSuggestion', () => {
 		const [e] = (await eventsBySuggestion(db, s.id)).items;
 		expect(e.data).toEqual({ kind: 'edit', proposal: s.proposal, version: 1 });
 		expect(e.wordId).toBe(id);
+	});
+
+	it('keeps what no form shows as the entry has it, whatever the proposal says', async () => {
+		const id = await seed(db, person);
+		const s = await openSuggestion(db, as(CARA), {
+			wordId: id,
+			proposal: { ...proposal('dorji', { cyrillic: ['Дорж', 'Доржи'] }), names: ['person'] }
+		});
+		expect(s.proposal).toEqual({
+			...proposal('dorji', { cyrillic: ['Дорж', 'Доржи'] }),
+			names: ['person'],
+			origin: ['bo'],
+			bearers: 93
+		});
+		expect(Object.keys(s.proposal)).toEqual([
+			...['lang', 'bichig', 'roman', 'cyrillic', 'kind', 'names', 'origin', 'bearers']
+		]);
+		expect(
+			await fails(
+				openSuggestion(db, as(CARL), {
+					wordId: id,
+					proposal: { ...proposal('dorji', { cyrillic: ['Дорж'] }), names: ['person'], bearers: 1 }
+				})
+			)
+		).toMatchObject({ code: 'unchanged' });
 	});
 
 	it('refuses anyone not signed in, not ready, blocked or unknown', async () => {
@@ -119,17 +151,20 @@ describe('openSuggestion', () => {
 	it('refuses a proposal over the size limits as too large, before anything is written', async () => {
 		const many = <T>(n: number, f: (i: number) => T) => Array.from({ length: n }, (_, i) => f(i));
 		const cases: [Record<string, unknown>, string][] = [
-			[{ bichig: toScript('a'.repeat(65)) }, 'bichig is over 64 characters'],
-			[{ roman: 'a'.repeat(129) }, 'roman is over 128 characters'],
-			[{ cyrillic: ['у'.repeat(65)] }, 'cyrillic 1 is over 64 characters'],
-			[{ cyrillic: many(17, (i) => 'уул' + 'а'.repeat(i)) }, 'over 16 Cyrillic forms'],
+			[{ bichig: toScript('a'.repeat(201)) }, 'bichig is over 200 characters'],
+			[{ roman: 'a'.repeat(251) }, 'roman is over 250 characters'],
+			[{ cyrillic: ['у'.repeat(201)] }, 'cyrillic 1 is over 200 characters'],
+			[{ cyrillic: many(41, (i) => 'уул' + 'а'.repeat(i)) }, 'over 40 Cyrillic forms'],
+			[{ short: ['УИХ', 'У'.repeat(31)] }, 'short 2 is over 30 characters'],
+			[{ short: many(11, (i) => 'У'.repeat(i + 1)) }, 'over 10 abbreviations'],
+			[{ en: 'a'.repeat(201) }, 'en is over 200 characters'],
 			[
 				{ misspellings: many(33, (i) => ({ roman: 'a' + 'q'.repeat(i), bichig: 'x' })) },
 				'over 32 misspellings'
 			],
 			[
-				{ misspellings: [{ roman: 'aqula', bichig: toScript('a'.repeat(65)) }] },
-				'misspelling 1 bichig is over 64 characters'
+				{ misspellings: [{ roman: 'aqula', bichig: toScript('a'.repeat(201)) }] },
+				'misspelling 1 bichig is over 200 characters'
 			],
 			[{ pos: 'n'.repeat(33) }, 'pos is over 32 characters']
 		];
@@ -341,6 +376,19 @@ describe('getSuggestion', () => {
 		expect(view.diff.find((d) => d.field === 'cyrillic')).toMatchObject({ removed: ['уул'] });
 		expect(view.current?.find((d) => d.field === 'cyrillic')).toMatchObject({ removed: ['уулс'] });
 		expect((await getEntry(db, id))?.version).toBe(2);
+	});
+
+	it('shows a stale one without what it could not mean to change', async () => {
+		const id = await seed(db, person);
+		const s = await openSuggestion(db, as(CARA), {
+			wordId: id,
+			proposal: { ...proposal('dorji', { cyrillic: ['Дорж', 'Доржи'] }), names: ['person'] }
+		});
+		const doc = { ...person, bearers: 94 };
+		await changeEntry(db, { type: 'word.edit', actor: OWNER, id, doc });
+		const view = await getSuggestion(db, null, s.id);
+		const changed = view.current?.filter((d) => d.change !== 'same');
+		expect(changed?.map((d) => d.field)).toEqual(['cyrillic']);
 	});
 
 	it('refuses a suggestion that does not exist', async () => {

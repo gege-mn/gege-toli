@@ -32,6 +32,8 @@ export const xml = (text: string) =>
 const both = (message: (inputs: object, options: { locale: 'mn-MN' | 'en' }) => string) =>
 	[message({}, { locale: 'mn-MN' }), message({}, { locale: 'en' })] as [string, string];
 const joined = (pair: [string, string]) => pair.join(' · ');
+/** Its Cyrillic forms, a semicolon between two: a form may have a comma of its own. */
+const forms = (w: Word) => w.cyrillic.join('; ');
 const [siteMn, siteEn] = both(m.siteName);
 const [changesMn, changesEn] = both(m.changes_title);
 
@@ -83,7 +85,7 @@ function atomFeed(origin: string, items: readonly FeedItem[], updated: string): 
 		const w = data.doc;
 		const [mn, en] = ACTION[event.type] ?? [event.type, event.type];
 		const [statusMn, statusEn] = STATUS[w.status] ?? [w.status, w.status];
-		const lines = [w.bichig, `${w.cyrillic.join(', ')} · ${w.roman}`, `${statusMn} · ${statusEn}`];
+		const lines = [w.bichig, `${forms(w)} · ${w.roman}`, `${statusMn} · ${statusEn}`];
 		if (event.reason) lines.push(`${FEED_TEXT.reason}: ${event.reason}`);
 		if (data.into !== undefined) lines.push(`${FEED_TEXT.into}: ${origin}/w/${data.into}`);
 		const links = [LANGUAGES[1], LANGUAGES[2], LANGUAGES[0]]
@@ -95,7 +97,7 @@ function atomFeed(origin: string, items: readonly FeedItem[], updated: string): 
 		return [
 			'<entry>',
 			`<id>${xml(`${origin}/log/${event.id}`)}</id>`,
-			`<title>${xml(`${mn}: ${w.cyrillic.join(', ')} · ${en}: ${w.roman}`)}</title>`,
+			`<title>${xml(`${mn}: ${forms(w)} · ${en}: ${w.roman}`)}</title>`,
 			links,
 			`<updated>${xml(event.at)}</updated>`,
 			`<author><name>${xml(author)}</name><uri>${xml(`${origin}/u/${event.actor}`)}</uri></author>`,

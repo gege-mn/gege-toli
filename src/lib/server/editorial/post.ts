@@ -6,9 +6,10 @@ import { parseRoman } from '../../bichig/roman.ts';
 import type { Proposal } from '../../editorial/diff.ts';
 import { refusalErrors, type FieldErrors } from '../../editorial/errors.ts';
 import {
-	cleanCyrillic,
 	isKind,
+	isNames,
 	isPos,
+	oneLine,
 	proposalFrom,
 	type Spelling,
 	type WordForm
@@ -18,6 +19,10 @@ import { EditorialError } from './common.ts';
 
 const str = (v: FormDataEntryValue | null) => (typeof v === 'string' ? v : '');
 const strs = (data: FormData, name: string) => data.getAll(name).map(str);
+const lines = (data: FormData, name: string) =>
+	strs(data, name)
+		.map(oneLine)
+		.filter((s) => s !== '');
 
 export interface WordPost {
 	form: WordForm;
@@ -46,10 +51,15 @@ export function readWordPost(data: FormData): WordPost {
 	if (main === null) errors.bichig = 'required';
 	else if (main === 'unreadable') errors.bichig = 'unreadable';
 
-	const cyrillic = strs(data, 'cyrillic')
-		.map(cleanCyrillic)
-		.filter((c) => c !== '');
+	const cyrillic = lines(data, 'cyrillic');
 	if (cyrillic.length === 0) errors.cyrillic = 'required';
+
+	// A list with no rows posts nothing: the English name beside it tells that the form shows it.
+	const short = data.has('short') || data.has('en') ? lines(data, 'short') : undefined;
+	const en = data.has('en') ? oneLine(str(data.get('en'))) : undefined;
+	const namesValue = str(data.get('names'));
+	if (namesValue !== '' && !isNames(namesValue)) errors.names = 'choose';
+	const names = isNames(namesValue) ? namesValue : data.has('names') ? '' : undefined;
 
 	const kindValue = str(data.get('kind'));
 	if (!isKind(kindValue)) errors.kind = 'choose';
@@ -75,8 +85,11 @@ export function readWordPost(data: FormData): WordPost {
 			bichig: main && main !== 'unreadable' ? main.bichig : '',
 			roman: main && main !== 'unreadable' ? main.roman : str(data.get('roman')).trim(),
 			cyrillic: cyrillic.length > 0 ? cyrillic : [''],
+			short,
+			en,
 			kind: isKind(kindValue) ? kindValue : 'stem',
 			pos: isPos(posValue) ? posValue : '',
+			names,
 			misspellings,
 			unstableN: str(data.get('unstableN')) !== ''
 		},
@@ -91,7 +104,7 @@ export function readWordPost(data: FormData): WordPost {
  * romanization is kept as the entry has it: one bichig has several, and a form gives back one.
  */
 export function proposalOfPost(form: WordForm, base: Proposal | null): Proposal {
-	const p = proposalFrom(form);
+	const p = proposalFrom(form, base);
 	if (!base) return p;
 	const roman = new Map([
 		[base.bichig, base.roman],

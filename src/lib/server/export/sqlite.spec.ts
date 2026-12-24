@@ -5,12 +5,10 @@ import initSqlJs from 'sql.js/dist/sql-wasm-browser.js';
 import { describe, expect, it } from 'vitest';
 import type { Contributor } from '../../contributors';
 import type { Word } from '../../words';
-import { chain } from './chain.test-helper';
-import { publicEvent } from './events';
 
 const wasmPath = createRequire(import.meta.url).resolve('sql.js/dist/sql-wasm-browser.wasm');
 const wasm = await WebAssembly.compile(readFileSync(wasmPath));
-const { buildSqlite } = await import('./sqlite');
+const { buildSqlite, openSqlite } = await import('./sqlite');
 
 const words: Word[] = [
 	{
@@ -18,7 +16,7 @@ const words: Word[] = [
 		lang: 'mn',
 		bichig: toScript('aγula-yin'),
 		roman: 'aγula-yin',
-		cyrillic: ['уулын', 'уулийн'],
+		cyrillic: ['уулын', 'хад, уулийн'],
 		kind: 'form',
 		status: 'ruled',
 		misspellings: [{ roman: 'aγulayin', bichig: toScript('aγulayin') }],
@@ -34,6 +32,43 @@ const words: Word[] = [
 		pos: 'noun',
 		status: 'unreviewed',
 		unstableN: true
+	},
+	{
+		id: 100_001,
+		lang: 'mn',
+		bichig: toScript('mongγol'),
+		roman: 'mongγol',
+		cyrillic: ['Монгол Улс'],
+		short: ['МУ', 'БНМАУ'],
+		en: 'Mongolia',
+		kind: 'stem',
+		names: ['country'],
+		code: 'MN',
+		status: 'unreviewed'
+	},
+	{
+		id: 100_002,
+		lang: 'mn',
+		bichig: toScript('orqun'),
+		roman: 'orqun',
+		cyrillic: ['Орхон'],
+		kind: 'stem',
+		names: ['aimag', 'soum', 'river'],
+		within: [100_001, 100_003],
+		status: 'unreviewed'
+	},
+	{
+		id: 100_004,
+		lang: 'mn',
+		bichig: toScript('dorji'),
+		roman: 'dorji',
+		cyrillic: ['Дорж'],
+		kind: 'stem',
+		names: ['person'],
+		origin: ['sa', 'bo'],
+		bearers: 11_875,
+		status: 'unreviewed',
+		variantOf: 100_005
 	}
 ];
 const contributors: Contributor[] = [
@@ -48,60 +83,100 @@ const contributors: Contributor[] = [
 ];
 
 describe('buildSqlite', () => {
-	it('builds a file that opens and answers queries through its indexes', async () => {
-		const events = (
-			await chain([
-				{ type: 'word.import', word_id: 1, data: { doc: words[1] } },
-				{ type: 'word.import', word_id: 2, data: { doc: words[0] }, reason: 'first' }
-			])
-		).map(publicEvent);
+	it('builds a file that opens and answers queries', async () => {
 		const bytes = await buildSqlite(
-			{ words, contributors, events, meta: { event: 2, hash: events[1].hash, date: '2026-12-01' } },
+			{ words, contributors, meta: { event: 2, hash: 'a'.repeat(64), date: '2026-12-01' } },
 			wasm
 		);
 		expect(new TextDecoder().decode(bytes.slice(0, 15))).toBe('SQLite format 3');
 
 		const SQL = await initSqlJs();
 		const db = new SQL.Database(bytes);
-		const one = (sql: string, params: (string | number)[] = []) => db.exec(sql, params)[0]?.values;
+		const all = (sql: string, params: (string | number)[] = []) => db.exec(sql, params)[0]?.values;
 
-		expect(one('PRAGMA user_version')).toEqual([[1]]);
-		expect(one('SELECT value FROM meta WHERE key = ?', ['event'])).toEqual([['2']]);
+		expect(all('PRAGMA user_version')).toEqual([[1]]);
+		expect(all('PRAGMA integrity_check')).toEqual([['ok']]);
+		expect(all('SELECT value FROM meta WHERE key = ?', ['event'])).toEqual([['2']]);
 		expect(
-			one(
+			all(
 				`SELECT w.id, w.roman, w.unstable_n, w.review_by FROM cyrillic c JOIN words w ON w.id = c.word_id
 				 WHERE c.spelling = ?`,
-				['уулийн']
+				['хад, уулийн']
 			)
 		).toEqual([[2, 'aγula-yin', 0, 1]]);
-		expect(one('SELECT spelling FROM cyrillic WHERE word_id = 2 ORDER BY position')).toEqual([
+		expect(all('SELECT spelling FROM cyrillic WHERE word_id = 2 ORDER BY position')).toEqual([
 			['уулын'],
-			['уулийн']
+			['хад, уулийн']
 		]);
 		expect(
-			one('SELECT word_id FROM misspellings WHERE bichig = ?', [toScript('aγulayin')])
+			all('SELECT word_id FROM misspellings WHERE bichig = ?', [toScript('aγulayin')])
 		).toEqual([[2]]);
 		expect(
-			one('SELECT id, pos, unstable_n FROM words WHERE bichig = ?', [toScript('aγula')])
+			all('SELECT id, pos, unstable_n FROM words WHERE bichig = ?', [toScript('aγula')])
 		).toEqual([[1, 'noun', 1]]);
-		expect(one('SELECT bichig, cyrillic, latin FROM contributors ORDER BY id')).toEqual([
+		expect(all('SELECT bichig, cyrillic, latin FROM contributors ORDER BY id')).toEqual([
 			[`${toScript('bayatur')} ${toScript('dorji')}`, null, 'Baatar Dorj'],
 			[null, null, null]
 		]);
-		expect(one('SELECT word_id, reason, hash FROM events WHERE id = 2')).toEqual([
-			[2, 'first', events[1].hash]
-		]);
-		expect(JSON.parse(String(one('SELECT data FROM events WHERE id = 1')?.[0][0]))).toEqual({
-			doc: words[1]
-		});
-
-		const plan = one("EXPLAIN QUERY PLAN SELECT * FROM cyrillic WHERE spelling = 'уул'");
-		expect(String(plan)).toMatch(/cyrillic_spelling/);
 		db.close();
 	});
 
+	it('holds what a name says of itself, a list in a table of its own', async () => {
+		const SQL = await initSqlJs();
+		const db = new SQL.Database(await buildSqlite({ words, contributors }, wasm));
+		const all = (sql: string) => db.exec(sql)[0]?.values;
+
+		expect(
+			all('SELECT id, en, code, bearers, variant_of FROM words WHERE id > 100000 ORDER BY id')
+		).toEqual([
+			[100_001, 'Mongolia', 'MN', null, null],
+			[100_002, null, null, null, null],
+			[100_004, null, null, 11_875, 100_005]
+		]);
+		expect(all('SELECT word_id, spelling FROM short ORDER BY word_id, position')).toEqual([
+			[100_001, 'МУ'],
+			[100_001, 'БНМАУ']
+		]);
+		expect(all("SELECT word_id FROM names WHERE name_of = 'river'")).toEqual([[100_002]]);
+		expect(all('SELECT name_of FROM names WHERE word_id = 100002 ORDER BY 1')).toEqual([
+			['aimag'],
+			['river'],
+			['soum']
+		]);
+		expect(all('SELECT word_id, place_id FROM lies_in ORDER BY 2')).toEqual([
+			[100_002, 100_001],
+			[100_002, 100_003]
+		]);
+		expect(all('SELECT word_id, lang FROM origin ORDER BY word_id, position')).toEqual([
+			[100_004, 'sa'],
+			[100_004, 'bo']
+		]);
+		db.close();
+	});
+
+	it('writes the file in place, held once, and copies one that outgrows its room', async () => {
+		const SQL = await initSqlJs();
+		const many = Array.from({ length: 1500 }, (_, i) => ({ ...words[1], id: i + 1 }));
+		const built = async (room: number) => {
+			const builder = await openSqlite(wasm, room);
+			builder.addWords(many);
+			const file = builder.finish({ words: many.length });
+			builder.close();
+			const db = new SQL.Database(file);
+			expect(db.exec('PRAGMA integrity_check')[0].values).toEqual([['ok']]);
+			expect(db.exec('SELECT COUNT(*) FROM words')[0].values).toEqual([[many.length]]);
+			db.close();
+			return file;
+		};
+		const room = 1024 * 1024;
+		const inPlace = await built(room);
+		expect(inPlace.buffer.byteLength).toBe(room);
+		expect(inPlace.byteLength).toBeLessThan(room);
+		expect((await built(64 * 1024)).byteLength).toBe(inPlace.byteLength);
+	});
+
 	it('builds again in the same isolate', async () => {
-		const bytes = await buildSqlite({ words: [], contributors: [], events: [] }, wasm);
+		const bytes = await buildSqlite({ words: [], contributors: [] }, wasm);
 		expect(bytes.byteLength).toBeGreaterThan(0);
 	});
 });

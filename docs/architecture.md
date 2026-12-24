@@ -215,10 +215,11 @@ The texts, the downloads and the contributors:
   day, and how many of them are ruled or rejected now) and, for the person
   who made it, the import the dictionary began with; someone who has done
   nothing gets one empty line.
-- The seed's import is read as one thing, not as 53,643 changes:
+- The seed's import is read as one thing, not as a change to each entry:
   `foundation()` (`src/lib/server/history.ts`) takes the first and last
   `word.import` events from `events_type` (only the seed writes them, as
-  contiguous ids) and gives their count, the day and who made it.
+  contiguous ids) and gives their count, the day the last came in and who
+  made it.
   `Beginning.svelte` draws it as one line, "the dictionary began with N
   words", linking to those events in the log. `/changes` ends its list with
   it on its last page (all or entries); `/contributors` and `/u/[n]` count
@@ -257,13 +258,14 @@ cookie` either way; it is the one helper for this. `/account`,
 | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `/data/words/[shard].jsonl`  | last night's export, from R2                                                                              |
 | `/data/contributors.jsonl`   | last night's contributors                                                                                 |
-| `/data/events/[month].jsonl` | last night's event log, one file per month                                                                |
+| `/data/events/[first].jsonl` | last night's event log, 50,000 events a file, each named for its first event's number                     |
 | `/data/head.json`            | what that export holds, below                                                                             |
 | `/dl/[...path]`              | monthly snapshots from R2, `manifest.json` lists them; `/dl/<month>/<name>` is `snapshots/<month>/<name>` |
 | `/sitemap.xml`               | the sitemap index; `?page=n` the sitemaps, below                                                          |
 | `/robots.txt`                |                                                                                                           |
 | `/changes.atom`              | the latest changes to entries, in Cyrillic and English                                                    |
 | `/api/suggest?q=`            | suggestions as a query is typed, below                                                                    |
+| `/api/shelf?set=`            | words along a shelf, from an entry or the set's start, below                                              |
 | `/og/w/[id].png`             | an entry's share card, "Share cards" below                                                                |
 
 ## Data
@@ -497,20 +499,68 @@ CREATE INDEX words_replaced_by ON words (json_extract(doc, '$.replacedBy'))
   WHERE json_extract(doc, '$.replacedBy') IS NOT NULL;
 ```
 
-`0008_ordered.sql`, for home, the contributors' pages and the sitemap: the
-entries of a status, and those a person reviewed, in the order of their review
-from the index alone (home's latest rulings read six rows, not every ruled
-entry), and the sitemap index without reading every entry's text. It replaces
-`words_status` and `words_review_by`. `src/lib/server/plans.spec.ts` asks
-SQLite how it runs every query of the public pages, and fails on one that
+`0008_ordered.sql`, for the contributors' pages and the sitemap: the entries of
+a status, and those a person reviewed, in the order of their review from the
+index alone, and the sitemap index without reading every entry's text. It
+replaces `words_status` and `words_review_by`. `src/lib/server/plans.spec.ts`
+asks SQLite how it runs every query of the public pages, and fails on one that
 reads a large table row by row. What is left to read whole is counting:
-`counts` goes through `words_status` once for home, about and download.
+`counts` goes through `words_status` once for about and download, and
+`partCounts` through `words_tally` once for home.
 
 ```sql
 CREATE INDEX words_status ON words (status, json_extract(doc, '$.review.date'));
 CREATE INDEX words_review_by ON words (json_extract(doc, '$.review.by'), json_extract(doc, '$.review.date'))
   WHERE json_extract(doc, '$.review.by') IS NOT NULL;
 CREATE INDEX words_updated ON words (updated_at, status);
+```
+
+`0009_sets.sql`, for the parts of the dictionary (`src/lib/sets.ts`): ordinary
+words, people's names, places and state bodies, each a shelf of its own in the
+order of the script. `shelf` and `weight` are written with an entry, from its
+`doc` (`wordRow` in `entries.ts`), and a place or a name is found by what its
+entry says of itself. `search_keys` and `search_text` are made anew, with each
+entry's standing (see "Search"), and start empty: a database from before it is
+rebuilt with `pnpm run db:reset`. `definitions` and `day_words` are written by
+the seed alone. A definition is no part of the entry it stands under, so it has
+no events and is not in the export.
+
+```sql
+ALTER TABLE words ADD COLUMN shelf TEXT NOT NULL DEFAULT 'words'; -- words | people | places | bodies
+ALTER TABLE words ADD COLUMN weight INTEGER NOT NULL DEFAULT 0;   -- how many people bear a name, else 0
+CREATE INDEX words_shelf ON words (shelf, bichig);                -- then by id, as every index
+CREATE INDEX words_tally ON words (shelf, status);
+CREATE INDEX words_borne ON words (weight DESC) WHERE shelf = 'people';
+CREATE INDEX words_initial ON words (substr(json_extract(doc, '$.cyrillic[0]'), 1, 1), weight DESC)
+  WHERE shelf = 'people';
+CREATE INDEX words_variant_of ON words (json_extract(doc, '$.variantOf'))
+  WHERE json_extract(doc, '$.variantOf') IS NOT NULL;
+CREATE INDEX words_code ON words (json_extract(doc, '$.code'))
+  WHERE json_extract(doc, '$.code') IS NOT NULL;
+CREATE INDEX words_within ON words (id) WHERE json_extract(doc, '$.within') IS NOT NULL;
+CREATE INDEX words_short ON words (id) WHERE json_extract(doc, '$.short') IS NOT NULL;
+
+CREATE TABLE search_keys (                   -- folded keys, see "Search"
+  key      TEXT NOT NULL,
+  word_id  INTEGER NOT NULL,
+  rank     INTEGER NOT NULL,                 -- lower is a better match
+  standing INTEGER NOT NULL,                 -- src/lib/search/standing.ts
+  PRIMARY KEY (key, word_id, rank)
+) WITHOUT ROWID;
+CREATE INDEX search_keys_word ON search_keys (word_id);
+CREATE INDEX search_keys_short ON search_keys (key, standing) WHERE length(key) <= 6;
+CREATE VIRTUAL TABLE search_text USING fts5 (text, tokenize = 'trigram'); -- rowid: textNumber()
+
+CREATE TABLE definitions (                   -- a line of definitions.jsonl under each entry it defines
+  word_id INTEGER NOT NULL,
+  n       INTEGER NOT NULL,                  -- its number in the set
+  doc     TEXT NOT NULL,                     -- JSON.stringify(Definition) without `words`
+  PRIMARY KEY (word_id, n)
+) WITHOUT ROWID;
+CREATE TABLE day_words (                     -- the words fit to be the word of the day, in their order
+  n       INTEGER PRIMARY KEY,               -- from 0
+  word_id INTEGER NOT NULL
+);
 ```
 
 ### The event log
@@ -527,8 +577,7 @@ as UTF-8 (`src/lib/events/hash.ts`). `data` is the column's text, which is
 always `JSON.stringify` of the object (no spaces, invisible characters raw, not
 escaped), so the hash can be checked from the parsed object in an export file.
 The first event's `prev_hash` is 64 zeros. An append takes the later of now and
-the previous event's `at`, so times never go back and each month's file of the
-export continues the one before.
+the previous event's `at`, so times never go back.
 Appending reads the last hash and inserts with it in one `batch`; because
 `prev_hash` is unique, a concurrent append fails and is retried, so the chain
 never forks. `src/lib/server/events.ts` is the only code that writes events.
@@ -567,28 +616,41 @@ carried out the request. `rollback` has the person as `subject`; `events` are
 their word events it undid, `skipped` those it left (see "Editorial flow").
 
 The seed imports every entry of `data/words` as a `word.import` event by
-contributor 1 at `2026-11-27T00:00:00.000Z`, in file order (shards by name,
-lines in order; event _n_ is the _n_th line), with `data` `{"doc":<the line,
-parsed and re-serialized>}`, so anyone can rebuild the first 53,643 hashes from
-the repository and check them.
+contributor 1, with `data` `{"doc":<the line, parsed and re-serialized>}`:
+first the entries numbered up to 100,000, at `2026-11-27T00:00:00.000Z`, then
+the rest, at `2026-12-24T00:00:00.000Z` (`LISTS` in `seed.ts`), each list in
+file order (shards by name, lines in order). So anyone can rebuild the hashes of
+the imports from the repository and check them.
 
 `pnpm run db:reset` deletes the local database, applies the migrations and
-seeds it; `db:migrate` and `db:seed` do each step. The seed writes its SQL to
-`.wrangler/seed/` and runs it with `wrangler d1 execute`. Production is seeded
-once, on an empty migrated database, with `node scripts/seed.ts --remote`.
+seeds it; `db:migrate` and `db:seed` do each step. `writeSeed`
+(`src/lib/server/seed.ts`) gives the SQL a statement at a time: the
+contributors, the entries with their events and search rows, the definitions
+when `definitions/definitions.jsonl` is there, and the words fit to be the word
+of the day. The local database is written straight into its SQLite file, in one
+transaction, which takes 163,000 entries in under a minute and about 430 MB of
+memory. Production is seeded once, on an empty migrated database, with
+`node scripts/seed.ts --remote`: that writes the same SQL to `.wrangler/seed/`
+in files of 8 MB (`--sql` does only this) and runs each with `wrangler d1
+execute`.
 
 Votes and comments are public but are opinions, not changes; they are not in
 the chain.
 
-In the export and the repository, `data/events/<YYYY-MM>.jsonl` holds the events
-of one UTC month, one per line, in id order, under public names and in this
-field order: `id`, `at`, `actor`, `type`, `word` (`word_id`), `suggestion`
-(`suggestion_id`), `subject`, `data` (the parsed object), `reason`, `prev`
-(`prev_hash`), `hash`. Absent values are left out; invisible characters are
-`\uXXXX` escapes, as in the word files. `src/lib/events/check.ts` checks the
-files: canonical form, each event in its month's file, ids rising, every `prev`
-the hash before it across files, every hash recomputed, `actor`, `subject` and
-`word` resolving.
+In the export and the repository, `data/events/` holds the events 50,000 to a
+file, each file named for the number of its first in seven digits
+(`0000001.jsonl`, `0050001.jsonl`; `eventFile` in `src/lib/events/event.ts`). A
+full file never changes again, and only the last one grows. Files go by number
+and not by month so that none nears the 100 MB at which GitHub refuses one,
+however many entries come in at once: 163,000 are 70 MB of events, and a full
+file is about 22 MB. A line is one event, in id order, under public names and in
+this field order:
+`id`, `at`, `actor`, `type`, `word` (`word_id`), `suggestion` (`suggestion_id`),
+`subject`, `data` (the parsed object), `reason`, `prev` (`prev_hash`), `hash`.
+Absent values are left out; invisible characters are `\uXXXX` escapes, as in the
+word files. `src/lib/events/check.ts` checks the files: canonical form, each
+event in the file of its number, ids rising, every `prev` the hash before it
+across files, every hash recomputed, `actor`, `subject` and `word` resolving.
 
 ## Roles
 
@@ -774,54 +836,114 @@ exported: `safeNext`, `nextOf(url)` (the address's `redirectTo`, if safe),
 `src/lib/search/fold.ts` turns text into keys. A query is folded the same
 ways and matched against `search_keys` exactly, then by prefix, then
 (three characters or more) through `search_text`. Ranks, best first: Cyrillic
-headword; other Cyrillic spelling; bichig; romanization; misspelling (shown as
-"did you mean"); loose Cyrillic (ө→о, ү→у, й→и, ъ and ь dropped). Romanization
-folds γ→g, q→k, ǰ→j, č→c, š→s, ö→o, ü→u and drops FVS digits and hyphens;
-bichig folds away FVS, MVS and NNBSP. Latin typed for Cyrillic ("baatar") is
-transliterated to Cyrillic first. Ties go to `ruled`, then `proposed`, then
-the rest.
+headword; other Cyrillic spelling; abbreviation; bichig; romanization; English
+name; misspelling (shown as "did you mean"); loose Cyrillic (ө→о, ү→у, й→и, ъ
+and ь dropped). Cyrillic keeps only its letters, in lower case, so a phrase is
+found with its spaces or without, and `г.м.` as `гм`. Romanization folds γ→g,
+q→k, ǰ→j, č→c, š→s, ö→o, ü→u and drops FVS digits and hyphens; bichig folds
+away FVS, MVS and NNBSP. Latin typed for Cyrillic ("baatar") is transliterated
+to Cyrillic first.
+
+Entries matched equally well stand by their standing
+(`src/lib/search/standing.ts`), one number for each entry: ordinary words, then
+places, state bodies and people; people by how many bear the name; then `ruled`,
+`proposed` and the rest. So `бат` gives the word before the name, and
+`батмэнд`, which no word is written like, the name first.
 
 - `src/lib/search/keys.ts` writes an entry's keys (`searchKeys`, from
   `keyedForms`, which also says which part of the entry each key is) and its
   `search_text` (`searchText`), and plans a query (`planQuery`);
   `src/lib/search/latin.ts` reads Latin as Cyrillic; `src/lib/search/sql.ts`
   builds the statement, which `src/lib/server/search.ts` runs.
+- An English name's key has the prefix `=`, so that no English word meets a
+  romanization.
 - Bichig is keyed twice: as written (NNBSP read as MVS), and folded, with the
   prefix `~` so the two never meet. That way a query typed with a
   misspelling's exact FVS and MVS finds the misspelling ("did you mean"), not
   the word it folds to. Matches through a folded key (bichig without its FVS and MVS,
   romanization folded) come after every match of the query as typed, within a
   stage. A romanized query is also turned into script and matched as bichig.
-- A query is cut at 64 characters and looked up by at most 16 keys.
+- A query is cut at 100 characters (`MAX_QUERY`), longer than any entry, and
+  looked up by at most 16 keys.
 - The statement joins the query's keys, as a VALUES table, to `search_keys`:
   D1 refuses a compound SELECT of more than five terms, so it cannot be a
   UNION of one SELECT per key. It is at most four: exact, prefix, short
   prefix, substring.
 - A key of one or two characters matches by prefix only keys of at most six
-  (`search_keys_short`, a partial index), so that a first keystroke reads a
-  few thousand rows, not tens of thousands.
+  (`search_keys_short`, a partial index), so that a first keystroke reads at
+  most some ten thousand keys, not nearly sixty thousand.
+- A key's row holds its entry's standing, so the matches are put in order, and
+  cut to a page, before any entry is read. The rowid in `search_text` is the
+  standing and then the entry's number (`textNumber`): FTS5 gives rows in that
+  order, so the first 1,000 of a common trigram are the best, and a set's rows
+  lie together. Both are written again when an entry's status, bearers or set
+  change (`writeStatements`).
+- `SearchOptions.set` keeps to one set of the dictionary (`/search?in=people`).
+  `countSql` counts the matches in every set at once, whichever was asked for.
 - Within each stage, rejected entries come after live ones. A row's `score`
   says how it matched (`decodeScore`): stage, rank, folded or not, and which
   Latin reading.
-- `src/lib/server/search.ts` runs it: `search` gives a page of hits, each the
-  entry's number, bichig, romanization, Cyrillic, status and replacement,
-  with how it matched (the rank or `substring`, the stage, folded or not)
-  and the form it matched (a Cyrillic spelling, the bichig, the
-  romanization, or the misspelling, for "did you mean"), with `hasMore` and
-  `nextOffset`. `lookupSpelling` is `/s/[spelling]`: exact matches only, a
-  Cyrillic headword or spelling, a bichig spelling or misspelling as typed,
-  or a romanization turned into script and matched as bichig; one hit is the
-  redirect, several a list. A rejected hit whose replacement is also a hit is
-  not a choice of its own: `ийм` names the ruled `eimü` and the rejected
-  `iimü` that points to it, and goes to `eimü`, whose page lists `iimü` under
-  "Replaces".
+- Over 163,000 entries, on the local D1: a page of results with its counts
+  takes 3 to 8 ms, a suggestion at most about 12, for one letter; D1 counts up
+  to 26,000 rows read for one letter, under 8,000 for three or more.
+- `src/lib/server/search.ts` runs it: `search` gives a page of hits, each an
+  `EntrySummary` (`src/lib/ui/entry.ts`: number, bichig, romanization,
+  Cyrillic, status, replacement, and what it names, its abbreviations and
+  English name when it has them) with its `gist`, the first sense of its
+  definitions cut to about 80 characters, how it matched (the rank or
+  `substring`, the stage, folded or not) and the form it matched (a Cyrillic
+  spelling, an abbreviation, the bichig, the romanization, the English name, or
+  the misspelling, for "did you mean"), with `hasMore`, `nextOffset`, `total`
+  and `sets`, the matches in each set. `lookupSpelling` is `/s/[spelling]`:
+  exact matches only, a Cyrillic headword, spelling or abbreviation, a bichig
+  spelling or misspelling as typed, or a romanization turned into script and
+  matched as bichig; one hit is the redirect, several a list. A rejected hit
+  whose replacement is also a hit is not a choice of its own: `ийм` names the
+  ruled `eimü` and the rejected `iimü` that points to it, and goes to `eimü`,
+  whose page lists `iimü` under "Replaces".
 - `/api/suggest?q=` (`src/lib/server/suggest.ts`) gives at most ten live
-  entries, exact and prefix matches only, as
-  `{ items: [{ id, bichig, roman, cyrillic, match, text? }] }`, `cyrillic`
-  the headword and `text` the form matched when it is not. It is cached a
-  minute in the browser and five minutes in the data centre, through the
-  Cache API under the query lower-cased, since a Worker's responses are
-  not cached otherwise.
+  entries, exact and prefix matches only, as `{ items: [{ id, bichig, roman,
+cyrillic, match, text?, names?, short?, en?, gist? }] }`, `cyrillic`
+  the headword, `text` the form matched when it is not (`ХХК` for `match`
+  `short`), and `gist` cut to about 60 characters: one statement a keystroke.
+  It is cached a minute in the browser and five minutes in the data centre,
+  through the Cache API under the query lower-cased, since a Worker's responses
+  are not cached otherwise.
+
+### Shelves, definitions and lists
+
+- A shelf is a set's live entries in the order of the script, `(bichig, id)`,
+  read along `words_shelf` from an entry's place (`src/lib/server/shelf.ts`;
+  the shape is `Shelf` in `src/lib/shelf.ts`). `/api/shelf?set=people` gives the
+  start of one, `&after=<id>` or `&before=<id>` what follows or comes before an
+  entry, `&at=<id>` both sides with the entry among them, `at` its place in
+  `words`; `limit` is 40 unless given, 100 at most, on each side. A rejected
+  entry is not on the shelf (`at` is -1), but the shelf opens at its place all
+  the same. An unknown set or a malformed number is 400, an entry that is not
+  there 404. It is cached as the suggestions are.
+- `src/lib/server/definitions.ts` gives an entry's definitions in the order of
+  the set, and `gists`, what each of a list of entries means in a line.
+- `/w/[id]` loads, beside the entry and its history: `definitions`; `shelf`, 24
+  words on either side, a rejected entry's opened at the right spelling it leads
+  to; and from `related.ts` its `variants` (the other right spellings, through
+  `variantOf`), `sameCountry` (through `code`), `places` (what its `within`
+  names), `inside` (the places whose `within` names it), `alike` (another word
+  with the same headword, at most 12) and `homographs` (the same bichig, another
+  headword). An entry that lies in itself, one that is both an aimag and a soum
+  of it, is not listed on its own page.
+- `src/lib/server/lists.ts` reads the pages that list a part of the dictionary,
+  each through an index of its own: `countries` (one for each code, headed by its
+  lowest number, which is its everyday name), `aimags` with what lies in each,
+  `otherPlaces`, `bodies`, `abbreviations`, `popularNames`, `nameLetters` and
+  `namesFrom`; `partCounts` counts them for home, as those pages list them.
+- `/` loads `today`, the word of the day with its definitions and shelf, and
+  those counts (`src/lib/server/today.ts`). `day_words` lists the words fit to be
+  one: ordinary single words with a first sense of 15 to 140 characters that is
+  not marked old or coarse and does not only send the reader to another word;
+  the ruled ones, and those of the next standing too while there are fewer than
+  1,000. Each Ulaanbaatar day (`dayOf`) takes the next, so that none comes
+  twice until all have; a word rejected since the seed gives its day to one an
+  eighth of the list further on.
 
 ### The search pages
 
@@ -857,11 +979,9 @@ the rest.
   sized to fill its tile and its Cyrillic a caption column; the panel measures
   how far its tiles reach, since Chrome may keep a narrower width. It is
   `noindex`.
-- `/` shows `counts.words` (`counts()` in `entries.ts`: every entry but the
-  rejected ones, the one count every page shows, the about page's too), how
-  far they are reviewed, the latest site changes when there are any, and the
-  words ruled last (`recentlyRuled`, by the ruling's day), so it is never
-  empty beside the imported dictionary.
+- `/` shows the word of the day and how much each part of the dictionary holds
+  ("Shelves, definitions and lists" above): live entries only, as `counts()` in
+  `entries.ts` counts them for the about and download pages.
 - `/s/[spelling]` answers one entry with a 307 to `/w/[id]` in the language
   asked, several with a "which one?" list, none with a 404 from its own
   `+error.svelte`, which offers the search and a new word.
@@ -882,9 +1002,11 @@ the rest.
   by its contributor's name or number. Cached five minutes.
 - `/sitemap.xml` is an index of sitemaps, one per 2,000 entry numbers that
   hold a live entry, at `/sitemap.xml?page=n` (the same address, which the
-  language prefixes leave alone). Each lists every live entry's three
-  addresses, each with all three as `xhtml:link` alternates (`mn-Mong`,
-  `mn-MN`, `en`) and the bichig one as `x-default`.
+  language prefixes leave alone). No entry is numbered between 53,652 and
+  100,000, so the index passes over most of those and their addresses are 404.
+  Each lists every live entry's three addresses, each with all three as
+  `xhtml:link` alternates (`mn-Mong`, `mn-MN`, `en`) and the bichig one as
+  `x-default`.
 - `/robots.txt` keeps crawlers off the API and admin (in every language)
   and the export's files, and names the sitemap. It blocks no page that says
   `noindex` (search, accounts, sign-in, review, the suggest and split forms):
@@ -900,7 +1022,7 @@ text or bytes; the cron handler reads D1, calls them, and writes R2.
   after the auth cleanup): the export writes `export/` in R2 from D1 with
   paged queries (`wrangler d1 export` refuses databases with FTS5 tables):
   `words/<shard>.jsonl` (`shards.ts`), `contributors.jsonl`
-  (`contributors.ts`), `events/<YYYY-MM>.jsonl` (`events.ts`), `head.json`
+  (`contributors.ts`), `events/<first>.jsonl` (`events.ts`), `head.json`
   (`head.ts`). Each file is in the repository's canonical form, so the
   repository's `check:data` passes on it.
   - It is the state just after one event, the head it reads first (`read.ts`):
@@ -913,16 +1035,20 @@ text or bytes; the cron handler reads D1, calls them, and writes R2.
   - Every file goes up before `head.json`, which goes last, and only then are
     keys the new export no longer has deleted, so a head never names a file
     that is not there. A file larger than 8 MiB goes up as a multipart upload,
-    which no reader sees until it is complete; at most one part is held.
+    which no reader sees until it is complete. A file being written holds one
+    part of it at most, and at most two files are open at once: entries come in
+    the order of the script, so a letter's file is closed when the next begins,
+    and only `other.jsonl`, which has entries both before the letters and after
+    them, waits for the end.
   - Nothing is written when `export/head.json` already names the last event
     and its files are all there at their sizes, and contributors.jsonl is
     unchanged (a change of name or display is not an event). Nothing is
     written from an empty log either, so a site not yet seeded cannot empty
     the repository.
-  - Over the 53,643 seeded entries it reads D1 in about 60 queries of 2,000
-    rows, writes 30 files (29.9 MB) in 2 to 6 s, and peaks at about 49 MiB of
-    the isolate's memory (V8 heap and buffers, read through the inspector
-    under `wrangler dev`).
+  - Over 163,000 entries and as many events it reads D1 in about 170 queries of
+    2,000 rows, writes 37 files (100 MB) in 5 to 9 s, and peaks at about 81 MiB
+    of the isolate's memory, half of it garbage not yet collected (V8 heap and
+    buffers, read through the inspector under `wrangler dev`).
 - Contributors: `{ "id", "name" }` for those shown by name, `{ "id" }` for
   those shown by number or without a name yet; never an email. Only `id`,
   `name` and `display` of a user row are read. A number with no row is listed
@@ -949,30 +1075,38 @@ text or bytes; the cron handler reads D1, calls them, and writes R2.
     month already in it with its files at their sizes is left alone, so the
     job runs every night: on the 1st it takes the month, and if that night
     fails the next night takes it, dated that day.
-  - sql.js keeps the SQLite file in memory and copies it to export it, beside
-    its own 21 MiB of WebAssembly memory. Over the seed the file is 33 MiB and
-    the job peaks at about 94 MiB of the isolate's 128 MB, in 3 to 9 s. Past
-    `SQLITE_BYTES` (40 MiB) the snapshot goes out with the JSONL and CSV only,
-    the manifest says so by what it lists, and the cron fails that night so
-    the log shows it. The file grows with the log, about 0.5 KB an event, so
-    that budget is some 14,000 events away: before then the SQLite build must
-    move out of the Worker (a JavaScript VFS that holds each page once, or a
-    build in the sync workflow).
+  - The SQLite file is in memory until it is gzipped, so it has neither the
+    event log, which is in `/data/events/` and the repository, nor any index
+    beyond its keys: with both, this many entries took the job past 300 MiB.
+    sql.js writes it in place into an array of `SQLITE_BYTES` (32 MiB) made for
+    it (`openInPlace` in `sqlite.ts`): by itself it keeps moving the file to
+    larger arrays and copies it to export it, which alone put the job over the
+    isolate's 128 MB. Over the same 163,000 entries the file is 22 MiB and the
+    job peaks at about 105 MiB in 3 to 5 s, of which about 80 are in use: 21 are
+    sql.js's own WebAssembly memory, which the inspector does not count. Past
+    `SQLITE_BYTES` the snapshot goes out with the JSONL and CSV only, the
+    manifest says so by what it lists, and the cron fails that night so the log
+    shows it. An entry takes about 140 bytes of the file, so that is at about
+    240,000 entries: before then the SQLite build must move out of the Worker,
+    into the sync workflow.
 - CSV (`csv.ts`): RFC 4180 (CRLF, fields quoted only when they hold `"`, `,`,
   CR or LF), UTF-8 without a BOM, a header row, then one entry per row in
-  bichig then id order. Columns: `id`, `lang`, `bichig`, `roman`, `cyrillic`
-  (joined with `"; "`), `kind`, `pos`, `status`, `misspellings` (their bichig,
-  joined with `"; "`), `unstableN` (`true` or empty), `review_by`,
-  `review_date`, `review_basis`, `replacedBy`. Invisible characters are real
+  bichig then id order. Columns: `id`, `lang`, `bichig`, `roman`, `cyrillic`,
+  `short`, `en`, `kind`, `pos`, `names`, `code`, `within`, `origin`, `bearers`,
+  `status`, `misspellings` (their bichig), `unstableN` (`true` or empty),
+  `variantOf`, `review_by`, `review_date`, `review_basis`, `replacedBy`; the
+  items of a list are joined with `"; "`. Invisible characters are real
   characters, not escapes: the file is a download for matching text, never
   committed.
-- SQLite (`sqlite.ts`, sql.js): tables `meta (key, value)`, `words` (one row an
-  entry, `unstable_n` 0 or 1, `review_by`, `review_date`, `review_basis`,
-  `replaced_by`), `cyrillic (word_id, position, spelling)`, `misspellings
-(word_id, bichig, roman)`, `contributors (id, name JSON, bichig, cyrillic,
-latin full names)`, and `events` with the D1 columns; indexes on bichig,
-  roman, status, Cyrillic spelling, misspelling, and events by word, actor and
-  type. `PRAGMA user_version` is 1. The monthly job imports it with
+- SQLite (`sqlite.ts`, sql.js): tables `meta (key, value)`; `words`, one row an
+  entry with its single values (`en`, `code`, `bearers`, `unstable_n` 0 or 1,
+  `variant_of`, `review_by`, `review_date`, `review_basis`, `replaced_by`); one
+  for each list, keyed by entry: `cyrillic` and `short` (`word_id`, `position`,
+  `spelling`), `names` (`word_id`, `name_of`), `lies_in` (`word_id`, `place_id`:
+  the entry's `within`), `origin` (`word_id`, `position`, `lang`) and
+  `misspellings` (`word_id`, `bichig`, `roman`); and `contributors` (`id`,
+  `name` as JSON, and the full name in `bichig`, `cyrillic` and `latin`).
+  `PRAGMA user_version` is 1. The monthly job imports it with
   `await import()` only, and hands it sql.js's `dist/sql-wasm-browser.wasm` as a
   compiled `WebAssembly.Module` from a `.wasm` import, since a Worker cannot
   compile WebAssembly from bytes. sql.js costs about 57 KB of JavaScript and
@@ -989,10 +1123,10 @@ latin full names)`, and `events` with the D1 columns; indexes on bichig,
   `github-actions[bot]`.
 - The continuation check fails the run, naming each problem, unless the
   site's head event is at or after the committed one; the committed head's
-  event is in the site's event files with the same hash, in the same month's
-  file and written byte for byte the same; every committed month before that
+  event is in the site's event files with the same hash, in the file of its
+  number and written byte for byte the same; every committed file before that
   one is byte-identical on the site and none is missing; and the head's own
-  month starts with the committed file. So a site that rewrote, reordered or
+  file starts with the committed one. So a site that rewrote, reordered or
   cut short its log (a restore from an old backup, a bug, a hand on the
   database) cannot take the mirror with it: the run stops, and a person looks.
   With nothing committed yet (no head, or event 0) it takes the first export.
@@ -1034,15 +1168,28 @@ entry (compared in script: two romanizations of one bichig are one spelling;
 the same words on a rejected entry ask to bring it back). A person has at most
 one undecided suggestion per entry, and per bichig for new entries. Evidence
 and comments are up to 2000 characters, a decision's words up to 1000, and a
-proposal's bichig up to 64, its romanization 128, each Cyrillic form 64, with
-at most 16 Cyrillic forms and 32 misspellings (each misspelling's bichig and
-romanization as the word's), `lang`, `kind` and `pos` 32 (`LIMITS` in
-`editorial/common.ts`; the seed's longest are 21, 21, 17, 5 and 11). Anything
-over a limit is `too-large`, checked before the proposal is read further.
+proposal's bichig up to 200, its romanization 250, its English name and each
+Cyrillic form 200, each abbreviation 30, with at most 40 Cyrillic forms, 10
+abbreviations and 32 misspellings (each misspelling's bichig and romanization
+as the word's), `lang`, `kind` and `pos` 32 (`LIMITS` in `editorial/common.ts`,
+about twice the longest in the data: a court's name of over 80 letters, a
+person's name written 22 ways). Anything over a limit is `too-large`, checked
+before the proposal is read further.
 `openSuggestion`, `addComment` and `vote` each count against the person's
 limits (`limitUser`, `auth/limits.ts`) and refuse past them as `limited`; a
 suggestion is counted once its proposal reads cleanly, outside the
 transaction, so a retried race is not counted twice.
+
+No change loses what its form did not show. `code`, `within`, `origin`,
+`bearers` and `variantOf` come with the import and no page sets them, and of
+several `names` the form asks for the first: `keepUnshown`
+(`src/lib/editorial/diff.ts`) gives a proposal the entry's own, as far as what
+the proposal names can have them (an entry that becomes an ordinary word has no
+`within`, and only one that names several places lists itself there). It runs
+when a suggestion is written and again when it is applied, against the entry as
+it then stands, so that what changed there meanwhile stays. `names`, `short` and
+`en`, which a form may show, stay as the entry has them when a post does not
+carry them at all.
 
 States:
 
@@ -1096,7 +1243,16 @@ by that editor (`kind` `edit`, or `split` with `proposal` `{ keep, into }`),
 already accepted by them and `pending`: `suggestion.open` and
 `suggestion.accept { pending: true }` in one batch. A second editor's `agree`
 applies it as above. A split needs at least two Cyrillic headwords, gives each
-part some of them and none to both, and gives both parts one status.
+part some of them and none to both, and gives both parts one status. The part
+that stays keeps all else the entry says; the new one takes its `names`,
+`code`, `within`, `origin` and `unstableN` (`splitParts`), but not its
+abbreviations, English name or count of bearers, since nobody has said which
+part those belong to. A part of an entry that is `variantOf` another stays so
+while it shares a Cyrillic spelling with that one.
+
+Rejecting an entry, directly or by a rollback, takes its `variantOf` away. One
+that live entries are `variantOf`, or that rejected ones are `replacedBy`,
+cannot be rejected before those are changed.
 
 ### People
 
@@ -1173,6 +1329,15 @@ the history.
   the server reads with `parseRoman`; with JavaScript, ScriptInput posts the
   script itself (`bichig`, `misspelling`). Where a posted spelling is the
   entry's own, the entry's romanization is kept: one bichig has several.
+- The word form asks what the entry names (`names`: one kind, or none for an
+  ordinary word or phrase), its abbreviations (`short`, one input each) and its
+  English name (`en`) beside its spellings. A proper name keeps its Cyrillic as
+  typed, but for ', which becomes ’; anything else is lower-cased. Words stand
+  one space apart, and a comma against the word before it («жижиг, дунд
+  үйлдвэр» is one form, so a list of forms is never split or joined at commas:
+  the admin's form and the feed use line breaks and semicolons). A list with no
+  rows posts nothing, so `en`, which is always posted, tells the server that the
+  form shows `short` (`readWordPost` in `post.ts`).
 - The diff the suggestion page shows is computed by `getSuggestion`; the
   form's live preview runs the same `diffProposal`, which therefore lives in
   `src/lib/editorial/diff.ts` (re-exported by the server's `proposal.ts`).
@@ -1403,56 +1568,59 @@ Every module of `src/lib` is named below, by folder. Tests sit beside what
 they test; `*.full.spec.ts` run over all of `data/` (`test:seed`,
 `test:search`).
 
-| path                                     | what                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/hooks.server.ts`                    | the host check, the user from the session, `lang`, `dir` and `data-mode` on `<html>`, invisibles as escapes (`escapePage`), the language redirect, security headers                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `src/hooks.ts`                           | `reroute`: a language prefix off the path; the files that are the same in every language have no address under one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `src/app.html`, `app.d.ts`               | the page skeleton; `Locals` and `Platform`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `src/lib/words.ts`, `contributors.ts`    | the public formats (an entry, a contributor), their canonical form and their checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| `src/lib/session.ts`                     | `SessionUser`, the roles in order, `rank`, `atLeast`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `src/lib/people.ts`                      | a person's name in the page's script, with fallbacks; `numbered` (`№ n`); `givenName` for the account menu                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `src/lib/diff.ts`, `history.ts`          | an entry's changes field by field; the event views the history, changes and log pages are given                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `src/lib/events/`                        | `event.ts` the event types and the public line, `hash.ts` the chain's hash, `check.ts` the checker of `data/events`, `sync.ts` what the sync workflow checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `src/lib/search/`                        | `fold.ts` folding (shared with the browser), `keys.ts` an entry's search keys, `latin.ts` Latin-typed Cyrillic, `sql.ts` the search statement, `results.ts` the groups of a results page, `examples.ts` the home page's examples; `test/words.ts` reads `data/words` for tests (`loadWords`) and an in-memory search database                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `src/lib/bichig/`                        | `roman.ts` romanization, `codepoints.ts` code points, `findings.ts` the checks, `draft.ts` drafts from Cyrillic, `labels.ts` ScriptInput's words                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `src/lib/content/`                       | the long texts (`about`, `policy`, `terms`, `privacy`: Markdown in `.ts`), `markdown.ts` their renderer, `reasons.ts` rejection reasons, `glossary.ts` the terms (statuses, roles, kinds, parts of speech, bases); `index.ts` a text in a locale                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| `src/lib/shell/`                         | `locale.ts` the languages and their addresses (`localize`, `localizeAt`, `delocalize`), `text.ts` bichig interface text as romanization, `numbers.ts` counts, days and moments, `nav.ts` the places, `legal.ts` the legal pages, `site.ts` the site's address, `canvas.ts` the sideways canvas; the two shells, `TopBar`, `ToolTray`, `AccountMenu`, `LanguageMenu`, `LanguageOffer`                                                                                                                                                                                                                                                                                                                                                                                  |
-| `src/lib/ui/`                            | the components, each laid out in either mode; `words.ts` the `Label` they take (`say`, `spoken`), `format.ts` numbers, dates, sizes and their twins (`sayNumber`, `sayNumbered`, `sayDate`, …) and glossary labels (`termLabel`, `statusLabel`, `roleLabel`, `kindLabel`, `posLabel`), `events.ts` what each event and field is called, `entry.ts` an entry in a list, `html.ts` `escapeHtml` and invisibles as references, `icons.ts`, `card.ts` the share card, `submit.ts` focus after a refused form, `reach.ts` how far a form's columns reach, `validity.ts` what the browser finds wrong, `roles.ts` the colour of a role's badge, `pagination.ts`, `combobox.ts`, `spine.ts`, `script-labels.ts`; titem's `ToolHead`, `Selected`, `LinkCards`, `Stat`, `Menu` |
-| `src/lib/info/`                          | `TextPage.svelte`, the about, policy, terms and privacy pages' one layout                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `src/lib/account/`                       | `name.ts` and `NameFields.svelte` the name form and its preview, `passkeys.ts` and `PasskeyAction.svelte` the passkey ceremonies' browser side                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `src/lib/editorial/`                     | what the editorial pages share with the browser: `diff.ts` the proposal and its diff, `form.ts` the word form, `split.ts` a split, `errors.ts` field errors, `words.ts` reasons and suggestion states in words, `paths.ts` list addresses, `types.ts`; `WordForm`, `DiffView`, `EntrySummary`, `ItemList`, `SuggestionItem`, `SpellingInput`, `PageHead`, `Person`                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `src/lib/admin/`                         | the admin pages' components (`Confirm`, `FreeText`, `PersonName`, `Refusal`, `RequestItem`, `RoleBadge`, `RoleChangeItem`, `Section`, `Stat`), `labels.ts` threshold and refusal words, `problems.ts` a refusal's details, `steps.ts` each action's steps                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `src/lib/server/db.ts`                   | D1 helpers: typed queries, batches, paging                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `src/lib/server/events.ts`               | the event log: append, read, verify the chain; `WORD_CHANGES`, `WORD_EVENTS`, `typesIn`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `src/lib/server/entries.ts`              | read and change entries; `planEntryChanges` for other batches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `src/lib/server/seed.ts`                 | `data/` as SQL statements: entries, contributors, one import event each (`db:seed`, tests)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `src/lib/server/policy.ts`               | what each role may do, promotion thresholds, how fresh a passkey check must be                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `src/lib/server/guard.ts`                | signed in, ready, allowed, fresh passkey: one call at the top of a load or action                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `src/lib/server/params.ts`               | numbers from an address or a form: `positive`, `numberParam` (404 otherwise), `numberQuery`, `pageParam`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `src/lib/server/cache.ts`                | `Cache-Control`: `publicPage`, `privatePage`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `src/lib/server/headers.ts`              | the security headers every answer carries                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `src/lib/server/platform.ts`             | bindings and `ORIGIN` for routes, the data centre's cache                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `src/lib/server/account.ts`              | what the account forms read: the name without JavaScript, the sent-to cookie                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `src/lib/server/auth/`                   | `service.ts` sign-in links and sessions, `store.ts` their tables, `passkeys.ts` the ceremonies, `hook.ts` the user of a request, `cookies.ts`, `crypto.ts`, `csrf.ts` same-origin posts, `origin.ts` development or not, `email.ts`, `names.ts` checks on typed names, `limits.ts` rate limits, `turnstile.ts`, `mail.ts`, `next.ts` (`safeNext`), `cleanup.ts` the nightly cleanup                                                                                                                                                                                                                                                                                                                                                                                   |
-| `src/lib/server/editorial/`              | the editorial domain: `suggestions.ts`, `decisions.ts`, `discussion.ts` votes and comments, `direct.ts` an editor's own changes, `people.ts` role changes, `stats.ts` what promotion is judged on, `rollback.ts`, `proposal.ts`, `common.ts`; `pages.ts` and `post.ts` the editorial pages' reads and posts; `index.ts` what routes import; `test/` the fixtures' people and the page helper                                                                                                                                                                                                                                                                                                                                                                          |
-| `src/lib/server/admin/`                  | what the admin pages read and do: `people.ts`, `abilities.ts`, `entry.ts`, `rollback.ts`, `seal.ts` the rollback's seal, `recovery.ts` passkey resets and the legal-name check, `forms.ts` posted forms and refusals                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `src/lib/server/export/`                 | the nightly export (`run.ts`, `read.ts`, `shards.ts`, `events.ts`, `contributors.ts`, `head.ts`, `check.ts`, `keys.ts`, `serve.ts`) and the monthly snapshots (`monthly.ts`, `csv.ts`, `sqlite.ts`, `gzip.ts`, `sums.ts`, `manifest.ts`, `r2.ts`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `src/lib/server/search.ts`, `suggest.ts` | search and spelling lookups; suggestions as typed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `src/lib/server/card/`                   | entries' share cards: `serve.ts` draws once and keeps, `draw.ts` the picture, `harfbuzz.ts` the shaper, `render.ts` the PNG, `worker.ts` the wasm modules                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `src/lib/server/feeds.ts`                | the sitemap, robots.txt and the Atom feed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| `src/lib/server/history.ts`              | events as the history, changes and log pages show them                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| `src/lib/server/people.ts`               | contributors: names, counts, what each reviewed and did, role history                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `src/lib/server/texts.ts`                | the long texts for a page, with the live word count and links in its language                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `src/lib/server/downloads.ts`            | the snapshot manifest and the export head from R2, as the download page shows them                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `src/lib/server/test/`                   | `db.ts` (`freshDb`), `route.ts` (`routeEvent`, `answer`, `signedInAs`), `page.ts` (`pageEvent`), `words.ts` (`realWords`, `seedReal`, `putWords`), `people.ts` a small dictionary with people, `cookies.ts`, `authenticator.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `src/lib/testing/render.ts`              | `renderIn(locale, Component, props, page)`, `RAW_INVISIBLE`, heading and invisible checks; `ink.ts` what is wrong with a page's ink, and where a part's stands, in the browser                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `src/routes/`                            | pages, thin: they load through `src/lib/server` and render; `layout.css` the tokens; every route is in the tables above                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `worker/`                                | the Worker entry: SvelteKit's fetch plus `scheduled`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `scripts/`                               | `check-data.ts`, `check-sync.ts`, `seed.ts`, `owner.ts`, `owner-recover.ts`, `export-local.ts`, `bichig-messages.ts`, `draft-bichig.ts`, `draft-texts.ts`, `og-card.ts`, `paraglide.js`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| `migrations/`                            | D1 migrations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `schema/`                                | JSON Schemas of a `data/words` line and a `data/contributors.jsonl` line                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| `messages/`                              | interface text: `en.json`, `mn-MN.json`, and `mn-Mong.json` written from `text.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `static/`                                | `fonts/` (Commissioner, Noto Sans Mongolian, their licences), `og/` the share card, the favicons                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| path                                                | what                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/hooks.server.ts`                               | the host check, the user from the session, `lang`, `dir` and `data-mode` on `<html>`, invisibles as escapes (`escapePage`), the language redirect, security headers                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `src/hooks.ts`                                      | `reroute`: a language prefix off the path; the files that are the same in every language have no address under one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `src/app.html`, `app.d.ts`                          | the page skeleton; `Locals` and `Platform`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `src/lib/words.ts`, `contributors.ts`               | the public formats (an entry, a contributor), their canonical form and their checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `src/lib/sets.ts`, `shelf.ts`, `definitions.ts`     | the parts of the dictionary; a shelf as it is read; the format of `definitions/definitions.jsonl`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `src/lib/session.ts`                                | `SessionUser`, the roles in order, `rank`, `atLeast`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `src/lib/people.ts`                                 | a person's name in the page's script, with fallbacks; `numbered` (`№ n`); `givenName` for the account menu                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `src/lib/diff.ts`, `history.ts`                     | an entry's changes field by field; the event views the history, changes and log pages are given                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `src/lib/events/`                                   | `event.ts` the event types and the public line, `hash.ts` the chain's hash, `check.ts` the checker of `data/events`, `sync.ts` what the sync workflow checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `src/lib/search/`                                   | `fold.ts` folding (shared with the browser), `keys.ts` an entry's search keys, `standing.ts` the order of entries matched equally well, `latin.ts` Latin-typed Cyrillic, `sql.ts` the search statement, `results.ts` the groups of a results page, `examples.ts` the home page's examples; `test/words.ts` reads `data/words` for tests (`loadWords`) and an in-memory search database                                                                                                                                                                                                                                                                                                                                                                                |
+| `src/lib/bichig/`                                   | `roman.ts` romanization, `codepoints.ts` code points, `findings.ts` the checks, `draft.ts` drafts from Cyrillic, `labels.ts` ScriptInput's words                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `src/lib/content/`                                  | the long texts (`about`, `policy`, `terms`, `privacy`: Markdown in `.ts`), `markdown.ts` their renderer, `reasons.ts` rejection reasons, `glossary.ts` the terms (statuses, roles, kinds, parts of speech, bases); `index.ts` a text in a locale                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `src/lib/shell/`                                    | `locale.ts` the languages and their addresses (`localize`, `localizeAt`, `delocalize`), `text.ts` bichig interface text as romanization, `numbers.ts` counts, days and moments, `nav.ts` the places, `legal.ts` the legal pages, `site.ts` the site's address, `canvas.ts` the sideways canvas; the two shells, `TopBar`, `ToolTray`, `AccountMenu`, `LanguageMenu`, `LanguageOffer`                                                                                                                                                                                                                                                                                                                                                                                  |
+| `src/lib/ui/`                                       | the components, each laid out in either mode; `words.ts` the `Label` they take (`say`, `spoken`), `format.ts` numbers, dates, sizes and their twins (`sayNumber`, `sayNumbered`, `sayDate`, …) and glossary labels (`termLabel`, `statusLabel`, `roleLabel`, `kindLabel`, `posLabel`), `events.ts` what each event and field is called, `entry.ts` an entry in a list, `html.ts` `escapeHtml` and invisibles as references, `icons.ts`, `card.ts` the share card, `submit.ts` focus after a refused form, `reach.ts` how far a form's columns reach, `validity.ts` what the browser finds wrong, `roles.ts` the colour of a role's badge, `pagination.ts`, `combobox.ts`, `spine.ts`, `script-labels.ts`; titem's `ToolHead`, `Selected`, `LinkCards`, `Stat`, `Menu` |
+| `src/lib/info/`                                     | `TextPage.svelte`, the about, policy, terms and privacy pages' one layout                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `src/lib/account/`                                  | `name.ts` and `NameFields.svelte` the name form and its preview, `passkeys.ts` and `PasskeyAction.svelte` the passkey ceremonies' browser side                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `src/lib/editorial/`                                | what the editorial pages share with the browser: `diff.ts` the proposal and its diff, `form.ts` the word form, `split.ts` a split, `errors.ts` field errors, `words.ts` reasons and suggestion states in words, `paths.ts` list addresses, `types.ts`; `WordForm`, `DiffView`, `EntrySummary`, `ItemList`, `SuggestionItem`, `SpellingInput`, `PageHead`, `Person`                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `src/lib/admin/`                                    | the admin pages' components (`Confirm`, `FreeText`, `PersonName`, `Refusal`, `RequestItem`, `RoleBadge`, `RoleChangeItem`, `Section`, `Stat`), `labels.ts` threshold and refusal words, `problems.ts` a refusal's details, `steps.ts` each action's steps                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `src/lib/server/db.ts`                              | D1 helpers: typed queries, batches, paging                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `src/lib/server/events.ts`                          | the event log: append, read, verify the chain; `WORD_CHANGES`, `WORD_EVENTS`, `typesIn`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `src/lib/server/entries.ts`                         | read and change entries; `planEntryChanges` for other batches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `src/lib/server/seed.ts`                            | `data/` and `definitions/` as SQL statements: contributors, entries with one import event each, definitions, the words of the day (`db:seed`, tests)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `src/lib/server/shelf.ts`, `lists.ts`, `related.ts` | reading along a set in the order of the script; the lists of countries, places, state bodies, abbreviations and names; the entries around one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `src/lib/server/definitions.ts`, `today.ts`         | an entry's definitions and what it means in a line; the word of the day                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `src/lib/server/policy.ts`                          | what each role may do, promotion thresholds, how fresh a passkey check must be                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `src/lib/server/guard.ts`                           | signed in, ready, allowed, fresh passkey: one call at the top of a load or action                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `src/lib/server/params.ts`                          | numbers from an address or a form: `positive`, `numberParam` (404 otherwise), `numberQuery`, `pageParam`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `src/lib/server/cache.ts`                           | `Cache-Control`: `publicPage`, `privatePage`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `src/lib/server/headers.ts`                         | the security headers every answer carries                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `src/lib/server/platform.ts`                        | bindings and `ORIGIN` for routes, the data centre's cache                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `src/lib/server/account.ts`                         | what the account forms read: the name without JavaScript, the sent-to cookie                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `src/lib/server/auth/`                              | `service.ts` sign-in links and sessions, `store.ts` their tables, `passkeys.ts` the ceremonies, `hook.ts` the user of a request, `cookies.ts`, `crypto.ts`, `csrf.ts` same-origin posts, `origin.ts` development or not, `email.ts`, `names.ts` checks on typed names, `limits.ts` rate limits, `turnstile.ts`, `mail.ts`, `next.ts` (`safeNext`), `cleanup.ts` the nightly cleanup                                                                                                                                                                                                                                                                                                                                                                                   |
+| `src/lib/server/editorial/`                         | the editorial domain: `suggestions.ts`, `decisions.ts`, `discussion.ts` votes and comments, `direct.ts` an editor's own changes, `people.ts` role changes, `stats.ts` what promotion is judged on, `rollback.ts`, `proposal.ts`, `common.ts`; `pages.ts` and `post.ts` the editorial pages' reads and posts; `index.ts` what routes import; `test/` the fixtures' people and the page helper                                                                                                                                                                                                                                                                                                                                                                          |
+| `src/lib/server/admin/`                             | what the admin pages read and do: `people.ts`, `abilities.ts`, `entry.ts`, `rollback.ts`, `seal.ts` the rollback's seal, `recovery.ts` passkey resets and the legal-name check, `forms.ts` posted forms and refusals                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `src/lib/server/export/`                            | the nightly export (`run.ts`, `read.ts`, `shards.ts`, `events.ts`, `contributors.ts`, `head.ts`, `check.ts`, `keys.ts`, `serve.ts`) and the monthly snapshots (`monthly.ts`, `csv.ts`, `sqlite.ts`, `gzip.ts`, `sums.ts`, `manifest.ts`, `r2.ts`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `src/lib/server/search.ts`, `suggest.ts`            | search and spelling lookups; suggestions as typed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| `src/lib/server/card/`                              | entries' share cards: `serve.ts` draws once and keeps, `draw.ts` the picture, `harfbuzz.ts` the shaper, `render.ts` the PNG, `worker.ts` the wasm modules                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `src/lib/server/feeds.ts`                           | the sitemap, robots.txt and the Atom feed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `src/lib/server/history.ts`                         | events as the history, changes and log pages show them                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `src/lib/server/people.ts`                          | contributors: names, counts, what each reviewed and did, role history                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `src/lib/server/texts.ts`                           | the long texts for a page, with the live word count and links in its language                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `src/lib/server/downloads.ts`                       | the snapshot manifest and the export head from R2, as the download page shows them                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `src/lib/server/test/`                              | `db.ts` (`freshDb`), `route.ts` (`routeEvent`, `answer`, `signedInAs`), `page.ts` (`pageEvent`), `words.ts` (`realWords`, `seedReal`, `putWords`), `people.ts` a small dictionary with people, `cookies.ts`, `authenticator.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `src/lib/testing/render.ts`                         | `renderIn(locale, Component, props, page)`, `RAW_INVISIBLE`, heading and invisible checks; `ink.ts` what is wrong with a page's ink, and where a part's stands, in the browser                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `src/routes/`                                       | pages, thin: they load through `src/lib/server` and render; `layout.css` the tokens; every route is in the tables above                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `worker/`                                           | the Worker entry: SvelteKit's fetch plus `scheduled`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `scripts/`                                          | `check-data.ts`, `check-sync.ts`, `seed.ts`, `owner.ts`, `owner-recover.ts`, `export-local.ts`, `bichig-messages.ts`, `draft-bichig.ts`, `draft-texts.ts`, `og-card.ts`, `paraglide.js`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `migrations/`                                       | D1 migrations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `schema/`                                           | JSON Schemas of a `data/words` line and a `data/contributors.jsonl` line                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `messages/`                                         | interface text: `en.json`, `mn-MN.json`, and `mn-Mong.json` written from `text.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `static/`                                           | `fonts/` (Commissioner, Noto Sans Mongolian, their licences), `og/` the share card, the favicons                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 
 Server modules take the `D1Database` (and other bindings) as arguments, so
 tests can pass a local one. Routes get them through `bindings(event)`
@@ -1527,9 +1695,10 @@ release. In Vitest:
   (`freshDb()` in `src/lib/server/test/db.ts` gives a fresh, migrated,
   in-memory database; call it once per file in `beforeAll` and clear the
   tables a test uses in `beforeEach`).
-- `pnpm run test:seed` seeds the whole of `data/` into such a database and
-  verifies the chain and the counts, then exports it and checks the words and
-  contributors come back byte for byte; CI runs it after `pnpm run test`.
+- `pnpm run test:seed` seeds the whole of `data/` and `definitions/` into such a
+  database and verifies the chain and the counts, then exports it and checks the
+  words and contributors come back byte for byte; CI runs it after
+  `pnpm run test`.
   `freshDb()` also gives an empty in-memory R2 bucket as `files`.
 - `pnpm run test:search` seeds it too and measures search: 30 queries in
   each script, one- to three-letter worst cases, suggestions as typed, the

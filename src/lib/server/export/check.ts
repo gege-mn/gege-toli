@@ -27,13 +27,12 @@ export async function checkExport(files: ReadonlyMap<string, string>, head: stri
 		if (name.startsWith('events/')) events.set(name.slice('events/'.length), text);
 	}
 	const people = checkContributors(files.get('contributors.jsonl') ?? '');
-	const problems = [...people.problems, ...checkWordFiles(words, people.ids)];
 	const ids = new Set<number>();
 	for (const text of words.values()) {
 		for (const m of text.matchAll(/^\{"id":(\d+),/gm)) ids.add(Number(m[1]));
 	}
-	const log = await checkEventFiles(events, { contributors: people.ids, words: ids });
-	problems.push(...log.problems);
+	const log = checkEventFiles(events, { contributors: people.ids, words: ids });
+	const problems = [...people.problems, ...checkWordFiles(words, people.ids), ...log.problems];
 	if (head === null) problems.push('no head.json');
 	else {
 		const counts = { words: ids.size, contributors: people.ids.size, events: log.count };

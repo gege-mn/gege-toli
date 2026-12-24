@@ -1,5 +1,5 @@
 import type { SessionUser } from '../../session.ts';
-import type { Status } from '../../words.ts';
+import { canonicalWord, type Status, type Word } from '../../words.ts';
 import { getEntry, planEntryChanges, type Change, type Entry } from '../entries.ts';
 import { transact, type EventDraft, type StoredEvent } from '../events.ts';
 import { can, needsSecondEditor, type Action } from '../policy.ts';
@@ -53,7 +53,7 @@ async function direct(
 	id: number,
 	action: Extract<Action, 'edit-entry' | 'split-entry'>,
 	base: DirectBase,
-	build: (entry: Entry, me: SessionUser, date: string, reason: string) => Built,
+	build: (entry: Entry, me: SessionUser, date: string, reason: string) => Built | Promise<Built>,
 	options: Options
 ): Promise<Direct> {
 	const reason = required(base.reason, LIMITS.words, 'reason');
@@ -70,7 +70,7 @@ async function direct(
 						`entry ${id} is at version ${entry.version}, not ${base.version}`
 					]);
 				}
-				const built = build(entry, me, dateOf(nowOf(options)), reason);
+				const built = await build(entry, me, dateOf(nowOf(options)), reason);
 				const plan = await planEntryChanges(db, [built.change]);
 				if (!needsSecondEditor(entry.word.status, me)) {
 					const c = plan.changed[0];
@@ -129,8 +129,8 @@ async function direct(
 	return result;
 }
 
-const checked = (value: unknown, label = '') => {
-	const { proposal, problems } = readProposal(value);
+const checked = (value: unknown, label = '', entry?: Word) => {
+	const { proposal, problems } = readProposal(value, { entry });
 	if (problems.length > 0)
 		throw new EditorialError(
 			'invalid',
@@ -144,7 +144,8 @@ const EDIT_STATUSES: readonly string[] = ['ruled', 'proposed', 'unreviewed'];
 
 /**
  * Changes an entry's words and status at once. The editor's review is recorded unless it is
- * left unreviewed. A rejected entry edited this way comes back.
+ * left unreviewed. A rejected entry edited this way comes back. What the proposal does not say,
+ * the entry keeps (`readProposal`).
  */
 export function editEntry(
 	db: D1Database,
@@ -163,8 +164,9 @@ export function editEntry(
 			if (!EDIT_STATUSES.includes(input.status)) {
 				throw new EditorialError('invalid', ['the status is ruled, proposed or unreviewed']);
 			}
-			const proposal = checked(input.proposal);
-			if (sameProposal(proposalOf(entry.word), proposal) && entry.word.status === input.status) {
+			const before = proposalOf(entry.word);
+			const proposal = checked(input.proposal, '', entry.word);
+			if (sameProposal(before, proposal) && entry.word.status === input.status) {
 				throw new EditorialError('unchanged', ['the entry is already so']);
 			}
 			return {
@@ -266,6 +268,15 @@ export function rejectEntry(
 	);
 }
 
+/** A part of another spelling of `lead` is one itself while the two share a Cyrillic spelling. */
+const tiedTo = (lead: Word) => (part: Proposal) =>
+	proposalOf(
+		canonicalWord({
+			...(part as Word),
+			variantOf: lead.cyrillic.some((c) => part.cyrillic.includes(c)) ? lead.id : undefined
+		})
+	);
+
 /**
  * Splits an entry with several Cyrillic headwords in two: `keep` stays in the entry, `into`
  * becomes a new one, each with some of the headwords and none in both. Both take `status`,
@@ -284,7 +295,7 @@ export function splitEntry(
 		id,
 		'split-entry',
 		input,
-		(entry, me, date, reason) => {
+		async (entry, me, date, reason) => {
 			if (entry.word.status === 'rejected') {
 				throw new EditorialError('state', ['a rejected entry is not split']);
 			}
@@ -295,8 +306,10 @@ export function splitEntry(
 			if (!EDIT_STATUSES.includes(status)) {
 				throw new EditorialError('invalid', ['the status is ruled, proposed or unreviewed']);
 			}
-			const keep = checked(input.keep, 'keep: ');
-			const into = checked(input.into, 'into: ');
+			const parts = [checked(input.keep, 'keep: ', entry.word), checked(input.into, 'into: ')];
+			const { variantOf } = entry.word;
+			const lead = variantOf === undefined ? null : await getEntry(db, variantOf);
+			const [keep, into] = lead ? parts.map(tiedTo(lead.word)) : parts;
 			const both = keep.cyrillic.filter((c) => into.cyrillic.includes(c));
 			if (both.length > 0) {
 				throw new EditorialError('invalid', [`${both.join(', ')} is in both parts`]);

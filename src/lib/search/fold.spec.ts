@@ -1,5 +1,5 @@
-import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
+import { toScript } from '../bichig/roman.ts';
 import {
 	capQuery,
 	classify,
@@ -76,8 +76,14 @@ describe('foldCyrillic', () => {
 		expect(foldCyrillic('хұн')).toBe('хүн');
 	});
 
-	it('is the identity on every Cyrillic spelling in the data', () => {
-		for (const w of words) for (const c of w.cyrillic) expect(foldCyrillic(c)).toBe(c);
+	it('changes nothing in a word, and drops the capitals, spaces and marks of names and phrases', () => {
+		for (const w of words) {
+			for (const c of w.cyrillic) {
+				if (/^[а-яёөү]+$/u.test(c)) expect(foldCyrillic(c)).toBe(c);
+			}
+		}
+		expect(foldCyrillic('Баян-Өлгий')).toBe('баянөлгий');
+		expect(foldCyrillic('Улсын Их Хурал')).toBe('улсыниххурал');
 	});
 });
 
@@ -117,6 +123,12 @@ describe('foldRoman', () => {
 		expect(foldRoman('baghatur')).toBe(foldRoman('baγatur'));
 		expect(foldRoman('Öndür')).toBe('ondur');
 		expect(foldRoman('aērobikh')).toBe('aerobikh');
+	});
+
+	it('reads the letters of loanwords and of English without their marks', () => {
+		expect(foldRoman('žuurnal')).toBe('zuurnal');
+		expect(foldRoman('ḳino')).toBe('kino');
+		expect(foldRoman("Côte d'Ivoire")).toBe('cotediwoire');
 	});
 
 	it('drops FVS digits, hyphens and every other mark', () => {
@@ -166,8 +178,15 @@ describe('exactBichig', () => {
 		expect(exactBichig('᠑᠒')).toBe('᠑᠒');
 	});
 
-	it('is the identity on every entry in the data', () => {
-		for (const w of words) expect(exactBichig(w.bichig)).toBe(w.bichig);
+	it('changes nothing in a word, and joins a phrase the way it is typed', () => {
+		for (const w of words) {
+			if (/^[\u180B-\u180F\u1820-\u18AA]+$/u.test(w.bichig)) {
+				expect(exactBichig(w.bichig)).toBe(w.bichig);
+			}
+		}
+		expect(exactBichig(toScript('mongγol-un yeke qural'))).toBe(
+			exactBichig(toScript('mongγol-un-yeke-qural'))
+		);
 	});
 });
 
@@ -202,6 +221,14 @@ describe('capQuery', () => {
 	it('cuts a long query at MAX_QUERY characters', () => {
 		expect([...capQuery('а'.repeat(10_000))]).toHaveLength(MAX_QUERY);
 		expect(capQuery('гэр')).toBe('гэр');
+	});
+
+	it('leaves every entry whole, in each of its spellings', () => {
+		for (const w of words) {
+			for (const form of [...w.cyrillic, w.bichig, w.roman, w.en ?? '']) {
+				expect(capQuery(form)).toBe(form);
+			}
+		}
 	});
 
 	it('counts characters, not UTF-16 units', () => {

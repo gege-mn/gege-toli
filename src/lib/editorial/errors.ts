@@ -8,8 +8,11 @@ import type { Message } from '#lib/ui/words.ts';
 export type FieldName =
 	| 'bichig'
 	| 'cyrillic'
+	| 'short'
+	| 'en'
 	| 'kind'
 	| 'pos'
+	| 'names'
 	| 'misspellings'
 	| 'evidence'
 	| 'comment'
@@ -26,6 +29,11 @@ export const ERROR_KEYS = [
 	'roman',
 	'unreadable',
 	'cyrillic',
+	'proper',
+	'variant',
+	'short',
+	'english',
+	'held',
 	'choose',
 	'same',
 	'twice',
@@ -57,12 +65,19 @@ const PROBLEMS: [RegExp, FieldName, ErrorKey][] = [
 	[/bichig is not Mongolian script|missing bichig/, 'bichig', 'script'],
 	[/roman does not spell bichig|missing roman/, 'bichig', 'roman'],
 	[/lists this spelling as a misspelling/, 'bichig', 'isMisspelling'],
+	[/cyrillic must be distinct Cyrillic names/, 'cyrillic', 'proper'],
 	[/missing cyrillic|cyrillic must be/, 'cyrillic', 'cyrillic'],
+	[/variantOf .*, which is another word/, 'cyrillic', 'variant'],
+	[/short must be/, 'short', 'short'],
+	[/en is a name in English/, 'en', 'english'],
 	[/bad kind|missing kind/, 'kind', 'choose'],
 	[/bad pos/, 'pos', 'choose'],
+	[/names are of|a person or a body is not also/, 'names', 'choose'],
+	[/is within this one/, 'names', 'held'],
+	[/is (variantOf|replaced by) this one/, 'status', 'held'],
 	[/misspelling equal to the word/, 'misspellings', 'same'],
 	[/misspellings must be distinct/, 'misspellings', 'twice'],
-	[/misspelling \S+ is entry \d+/, 'misspellings', 'isWord'],
+	[/misspelling .+ is entry \d+/, 'misspellings', 'isWord'],
 	[/misspelling/, 'misspellings', 'roman'],
 	[/^evidence is over/, 'evidence', 'long'],
 	[/^comment is over/, 'comment', 'long'],
@@ -108,6 +123,11 @@ const MESSAGES: Record<ErrorKey, Message> = {
 	roman: m.ed_errRoman,
 	unreadable: m.ed_errUnreadable,
 	cyrillic: m.ed_errCyrillic,
+	proper: m.ed_errInvalid,
+	variant: m.ed_errInvalid,
+	short: m.ed_errInvalid,
+	english: m.ed_errInvalid,
+	held: m.ed_errInvalid,
 	choose: m.ed_errChoose,
 	same: m.ed_errSame,
 	twice: m.ed_errTwice,

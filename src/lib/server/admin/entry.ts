@@ -1,6 +1,7 @@
-import { toScript } from '@gege-mn/mongol-bichig';
+import { parseRoman } from '../../bichig/roman.ts';
+import { cleanCyrillic, cleanEnglish, isKind, isPos, oneLine } from '../../editorial/form.ts';
 import type { SessionUser } from '../../session.ts';
-import { KINDS, POS, type Kind, type Pos, type Word } from '../../words.ts';
+import type { Kind, Names, Pos, Word } from '../../words.ts';
 import { getEntry } from '../entries.ts';
 import { listSuggestions, type Proposal } from '../editorial/index.ts';
 import { needsSecondEditor } from '../policy.ts';
@@ -63,48 +64,49 @@ export function formOf(word: Word): Record<string, string> {
 	return {
 		roman: word.roman,
 		cyrillic: word.cyrillic.join('\n'),
+		short: (word.short ?? []).join('\n'),
+		en: word.en ?? '',
 		kind: word.kind,
 		pos: word.pos ?? '',
+		names: word.names?.[0] ?? '',
 		misspellings: (word.misspellings ?? []).map((m) => m.roman).join('\n'),
 		unstableN: word.unstableN ? 'on' : '',
 		status: word.status === 'rejected' ? 'proposed' : word.status
 	};
 }
 
-const lines = (text: string | undefined) =>
-	(text ?? '')
-		.split(/[\n,;]+/)
-		.map((s) => s.trim())
+/** One item a line, or between semicolons: a comma is part of an item. */
+const lines = (text = '') =>
+	text
+		.split(/[\n;]+/)
+		.map(oneLine)
 		.filter(Boolean);
 
 const spell = (roman: string): string | null => {
-	try {
-		const s = toScript(roman);
-		return s === '' ? null : s;
-	} catch {
-		return null;
-	}
+	const read = parseRoman(roman);
+	return read.ok && read.script !== '' ? read.script : null;
 };
 
 /**
  * The edit form back into a proposal: the romanization spells the bichig (so
  * no one types invisible characters into a form), one Cyrillic spelling a
- * line, misspellings as romanizations. The domain checks the rest.
+ * line, misspellings as romanizations. `names`, `short` and `en` are left out
+ * when the form does not have them, and undefined when they are empty. The
+ * domain checks the rest.
  */
 export function proposalFromForm(f: Record<string, string>): {
 	proposal: Proposal | null;
 	problems: string[];
 } {
 	const problems: string[] = [];
+	const proper = !!f.names;
 	const roman = (f.roman ?? '').trim();
 	const bichig = spell(roman);
 	if (!bichig) problems.push('the romanization does not spell a word');
-	const cyrillic = lines(f.cyrillic).map((c) => c.toLocaleLowerCase('mn'));
+	const cyrillic = lines(f.cyrillic).map((c) => cleanCyrillic(c, proper));
 	if (cyrillic.length === 0) problems.push('at least one Cyrillic spelling');
-	const kind = f.kind as Kind;
-	if (!(KINDS as readonly string[]).includes(kind)) problems.push('bad kind');
-	const pos = (f.pos ?? '') === '' ? undefined : (f.pos as Pos);
-	if (pos !== undefined && !(POS as readonly string[]).includes(pos)) problems.push('bad pos');
+	if (!isKind(f.kind)) problems.push('bad kind');
+	if (f.pos && !isPos(f.pos)) problems.push('bad pos');
 	const misspellings: { roman: string; bichig: string }[] = [];
 	for (const m of lines(f.misspellings)) {
 		const b = spell(m);
@@ -112,6 +114,7 @@ export function proposalFromForm(f: Record<string, string>): {
 		else if (!misspellings.some((x) => x.bichig === b)) misspellings.push({ roman: m, bichig: b });
 	}
 	misspellings.sort((a, b) => (a.bichig < b.bichig ? -1 : a.bichig > b.bichig ? 1 : 0));
+	const short = [...new Set(lines(f.short))];
 	if (problems.length > 0 || !bichig) return { proposal: null, problems };
 	return {
 		proposal: {
@@ -119,8 +122,11 @@ export function proposalFromForm(f: Record<string, string>): {
 			bichig,
 			roman,
 			cyrillic: [...new Set(cyrillic)],
-			kind,
-			...(pos ? { pos } : {}),
+			...('short' in f ? { short: short.length > 0 ? short : undefined } : {}),
+			...('en' in f ? { en: cleanEnglish(f.en) || undefined } : {}),
+			kind: f.kind as Kind,
+			...(f.pos ? { pos: f.pos as Pos } : {}),
+			...('names' in f ? { names: f.names ? [f.names as Names] : undefined } : {}),
 			...(misspellings.length > 0 ? { misspellings } : {}),
 			...(f.unstableN ? { unstableN: true as const } : {})
 		},

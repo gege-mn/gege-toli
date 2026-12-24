@@ -4,9 +4,10 @@ import { GET as suggestGET } from '../../routes/api/suggest/+server';
 import { MAX_OFFSET } from '../search/sql';
 import { all } from './db';
 import { lookupSpelling, search, type Hit } from './search';
-import { SUGGEST_CACHE, SUGGEST_LIMIT, type Suggestion } from './suggest';
+import { SUGGEST_CACHE, SUGGEST_LIMIT, suggestions, type Suggestion } from './suggest';
 import { freshDb } from './test/db';
-import { putWords, realWords } from './test/words';
+import type { Word } from '../words';
+import { madeUp, putDefinitions, putWords, realWords } from './test/words';
 
 const NNBSP = String.fromCodePoint(0x202f);
 
@@ -14,8 +15,28 @@ const IDS = [
 	26027, 12828, 24462, 22804, 3448, 6355, 31035, 237, 12821, 10579, 11255, 3230, 4786, 46540, 31913,
 	31916, 31911, 13194, 18615, 7927, 45314
 ];
-const words = realWords(IDS, ['баа', 'гэр']);
+// Two people, a country, a body and a term, which data/ may number otherwise.
+const NAMED: Word[] = [
+	madeUp(900_001, 'nara', { cyrillic: ['Нар'], names: ['person'], bearers: 12 }),
+	madeUp(900_002, 'narantuyaγ-a', { cyrillic: ['Нарантуяа'], names: ['person'], bearers: 9000 }),
+	madeUp(900_003, 'narantu ulus', {
+		cyrillic: ['Наран Улс'],
+		names: ['country'],
+		code: 'JP',
+		en: 'Japan'
+	}),
+	madeUp(900_004, 'naran-u yeke qural', {
+		cyrillic: ['Нарны Их Хурал'],
+		names: ['body'],
+		short: ['НИХ'],
+		en: 'State Great Sun'
+	}),
+	madeUp(900_005, 'naran-u kompani', { cyrillic: ['нарны компани'], short: ['ННК'] })
+];
+const words = [...realWords(IDS, ['баа', 'гэр']), ...NAMED];
 const byId = new Map(words.map((w) => [w.id, w]));
+const SENSE =
+	'манай гарагийн гэрэл дулааныг өгдөг, өглөө зүүнээс мандаж орой баруунд жаргадаг тэнгэрийн эрхэс';
 const bichigOf = (id: number) => byId.get(id)?.bichig ?? '';
 
 let db: D1Database;
@@ -23,6 +44,10 @@ let dispose: () => Promise<void>;
 beforeAll(async () => {
 	({ db, dispose } = await freshDb());
 	await putWords(db, words);
+	await putDefinitions(db, [
+		{ n: 1, cyrillic: ['нарны компани'], words: [900_005], senses: [{ text: SENSE }] },
+		{ n: 2, cyrillic: ['гэр'], words: [26027], senses: [{ text: '' }, { text: 'айлын байр' }] }
+	]);
 });
 afterAll(() => dispose());
 
@@ -120,6 +145,41 @@ describe('search on D1', () => {
 			field: 'bichig',
 			text: bichigOf(13194)
 		});
+	});
+
+	it('says what an entry names, is short for and is in English, and what it means', async () => {
+		expect(await top('НИХ')).toEqual({
+			id: 900_004,
+			bichig: bichigOf(900_004),
+			roman: 'naran-u yeke qural',
+			cyrillic: ['Нарны Их Хурал'],
+			status: 'unreviewed',
+			names: ['body'],
+			short: ['НИХ'],
+			en: 'State Great Sun',
+			match: { kind: 'short', stage: 'exact', folded: false, field: 'short', text: 'НИХ' }
+		});
+		expect(await top('japan')).toMatchObject({
+			id: 900_003,
+			match: { kind: 'en', field: 'en', text: 'Japan' }
+		});
+		expect((await find('great sun', 900_004))?.match).toMatchObject({
+			kind: 'substring',
+			field: 'en',
+			text: 'State Great Sun'
+		});
+		expect((await top('гэр'))?.gist).toBe('айлын байр');
+		expect((await top('ннк'))?.gist).toMatch(/^манай гарагийн .*[^,]…$/u);
+	});
+
+	it('counts the entries of each set, and searches one of them alone', async () => {
+		const all = await search(db, 'нар');
+		expect(all.sets).toMatchObject({ people: 2, places: 1, bodies: 1 });
+		expect(all.total).toBe(Object.values(all.sets).reduce((a, b) => a + b));
+		const people = await search(db, 'нар', { set: 'people' });
+		expect(people.hits.map((h) => h.id)).toEqual([900_001, 900_002]);
+		expect(people).toMatchObject({ total: 2, sets: all.sets, hasMore: false });
+		expect((await search(db, 'щщщщщ')).sets).toEqual({ words: 0, people: 0, places: 0, bodies: 0 });
 	});
 
 	it('lists homographs together, the rejected one after the live ones', async () => {
@@ -243,6 +303,21 @@ describe('lookupSpelling', () => {
 		expect((await lookupSpelling(db, bichigOf(10579))).redirect).toBe(10579);
 	});
 
+	it('names a person, a place or a body by its name, with its capitals and spaces', async () => {
+		for (const [q, id] of [
+			['Нарантуяа', 900_002],
+			['Наран Улс', 900_003],
+			['нарныиххурал', 900_004],
+			['naran-u yeke qural', 900_004],
+			['НИХ', 900_004],
+			[bichigOf(900_004), 900_004]
+		] as const) {
+			expect((await lookupSpelling(db, q)).redirect, q).toBe(id);
+		}
+		// An English name is not a spelling of the word.
+		expect((await lookupSpelling(db, 'Japan')).hits).toEqual([]);
+	});
+
 	it('lists every entry of a spelling that names several, rejected last', async () => {
 		const saya = await lookupSpelling(db, 'сая');
 		expect(saya.redirect).toBeNull();
@@ -302,8 +377,9 @@ describe('GET /api/suggest', () => {
 		expect(response.headers.get('content-type')).toMatch(/^application\/json/);
 		expect(body.items.length).toBe(SUGGEST_LIMIT);
 		for (const s of body.items) {
+			const more = ['text', 'gist'].filter((key) => key in s);
 			expect(Object.keys(s).sort()).toEqual(
-				['bichig', 'cyrillic', 'id', 'match', 'roman', ...('text' in s ? ['text'] : [])].sort()
+				['bichig', 'cyrillic', 'id', 'match', 'roman', ...more].sort()
 			);
 			expect(byId.get(s.id)?.status).not.toBe('rejected');
 		}
@@ -315,7 +391,8 @@ describe('GET /api/suggest', () => {
 			bichig: bichigOf(26027),
 			roman: 'ger',
 			cyrillic: 'гэр',
-			match: 'headword'
+			match: 'headword',
+			gist: 'айлын байр'
 		});
 		expect((await call('байваа')).body.items[0]).toMatchObject({
 			id: 12828,
@@ -328,6 +405,40 @@ describe('GET /api/suggest', () => {
 			match: 'misspelling',
 			text: toScript('naima')
 		});
+	});
+
+	it('names the abbreviation or the English name that was typed, and says what it means', async () => {
+		expect((await call('них')).body.items).toEqual([
+			{
+				id: 900_004,
+				bichig: bichigOf(900_004),
+				roman: 'naran-u yeke qural',
+				cyrillic: 'Нарны Их Хурал',
+				names: ['body'],
+				short: ['НИХ'],
+				en: 'State Great Sun',
+				match: 'short',
+				text: 'НИХ'
+			}
+		]);
+		expect((await call('jap')).body.items[0]).toMatchObject({ match: 'en', text: 'Japan' });
+		const [{ gist }] = (await call('ннк')).body.items;
+		expect(gist?.length).toBeLessThanOrEqual(61);
+		expect(gist?.endsWith('…')).toBe(true);
+		expect((await call('гэр')).body.items[0].gist).toBe('айлын байр');
+	});
+
+	it('is one statement a keystroke', async () => {
+		let asked = 0;
+		const counting = new Proxy(db, {
+			get(target, name) {
+				if (name === 'prepare') asked++;
+				const value = Reflect.get(target, name) as unknown;
+				return typeof value === 'function' ? (value.bind(target) as unknown) : value;
+			}
+		});
+		expect(await suggestions(counting, 'баа')).toHaveLength(SUGGEST_LIMIT);
+		expect(asked).toBe(1);
 	});
 
 	it('never searches inside words', async () => {

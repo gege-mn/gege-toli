@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkContributors } from '../src/lib/contributors.ts';
+import { checkDefinitions } from '../src/lib/definitions.ts';
 import { checkEventFiles } from '../src/lib/events/check.ts';
 import { checkHead } from '../src/lib/server/export/head.ts';
 import { checkWordFiles, hasRawInvisible } from '../src/lib/words.ts';
@@ -15,16 +16,18 @@ const files = read(join(data, 'words'));
 const contributorsText = readFileSync(join(data, 'contributors.jsonl'), 'utf8');
 const contributors = checkContributors(contributorsText);
 const problems = [...contributors.problems, ...checkWordFiles(files, contributors.ids)];
+// One at a time: a chain broken at its start has a problem a line, more than a call takes arguments.
+const report = (found: readonly string[]) => found.forEach((p) => problems.push(p));
 const wordIds = new Set<number>();
 for (const text of files.values()) {
 	for (const m of text.matchAll(/^\{"id":(\d+),/gm)) wordIds.add(Number(m[1]));
 }
 
-let events: Awaited<ReturnType<typeof checkEventFiles>> | null = null;
+let events: ReturnType<typeof checkEventFiles> | null = null;
 const eventFiles = existsSync(join(data, 'events')) ? read(join(data, 'events')) : null;
 if (eventFiles) {
-	events = await checkEventFiles(eventFiles, { contributors: contributors.ids, words: wordIds });
-	problems.push(...events.problems);
+	events = checkEventFiles(eventFiles, { contributors: contributors.ids, words: wordIds });
+	report(events.problems);
 }
 if (existsSync(join(data, 'head.json'))) {
 	const exported = new Map<string, string>([['contributors.jsonl', contributorsText]]);
@@ -36,7 +39,17 @@ if (existsSync(join(data, 'head.json'))) {
 		events: events?.count ?? 0
 	};
 	const head = readFileSync(join(data, 'head.json'), 'utf8');
-	problems.push(...(await checkHead(head, exported, counts, events?.last ?? null)));
+	report(await checkHead(head, exported, counts, events?.last ?? null));
+}
+
+const definitions = join(root, 'definitions/definitions.jsonl');
+if (existsSync(definitions)) {
+	const rejected = new Set<number>();
+	for (const text of files.values())
+		for (const m of text.matchAll(/^\{"id":(\d+),.*"status":"rejected"/gm))
+			rejected.add(Number(m[1]));
+	const live = new Set([...wordIds].filter((id) => !rejected.has(id)));
+	report(checkDefinitions(readFileSync(definitions, 'utf8'), live));
 }
 
 const tracked = execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: root })

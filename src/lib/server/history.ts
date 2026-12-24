@@ -209,7 +209,7 @@ export async function logPage(db: D1Database, before: number | null, limit = 50)
 export interface Foundation {
 	/** How many entries it brought in. */
 	count: number;
-	/** When, and who did it. */
+	/** When the last of them came in, and who did it. */
 	at: string;
 	actor: Person;
 	/** Its first and last events. */
@@ -219,8 +219,7 @@ export interface Foundation {
 
 /**
  * The import, read from its first and last events alone. Only the seed writes `word.import`, as
- * events 1 to n in file order, so the ids between them are all imports and no count need scan
- * them.
+ * events 1 to n, so the ids between them are all imports and no count need scan them.
  */
 export async function foundation(db: D1Database): Promise<Foundation | null> {
 	const edge = (order: 'ASC' | 'DESC') =>
@@ -233,7 +232,7 @@ export async function foundation(db: D1Database): Promise<Foundation | null> {
 	const by = await people(db, [start.actor]);
 	return {
 		count: end.id - start.id + 1,
-		at: start.at,
+		at: end.at,
 		actor: by[start.actor] ?? { id: start.actor, name: null },
 		first: start.id,
 		last: end.id
@@ -299,7 +298,7 @@ export async function logEvent(db: D1Database, id: number) {
 	const event = view(fromRow(row), undefined);
 	return {
 		event,
-		/** The line of `data/events/<YYYY-MM>.jsonl` that holds it. */
+		/** The line of `data/events` that holds it. */
 		line: formatEvent(publicEvent(row)),
 		/** Exactly what is hashed, invisible characters and all. */
 		input: hashInput(row),

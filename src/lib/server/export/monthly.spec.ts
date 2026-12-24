@@ -65,7 +65,6 @@ describe('runSnapshot', () => {
 		const sqlite = new SQL.Database(gunzipSync(await get(`${base}.sqlite.gz`)));
 		const one = (sql: string) => sqlite.exec(sql)[0]?.values;
 		expect(one('SELECT COUNT(*) FROM words')).toEqual([[all.length]]);
-		expect(one('SELECT COUNT(*) FROM events')).toEqual([[all.length]]);
 		expect(one('SELECT COUNT(*) FROM contributors')).toEqual([[1]]);
 		expect(one("SELECT value FROM meta WHERE key = 'date'")).toEqual([['2026-12-01']]);
 		expect(one("SELECT value FROM meta WHERE key = 'event'")).toEqual([[String(all.length)]]);
@@ -132,9 +131,9 @@ describe('runSnapshot', () => {
 	it('goes out without the SQLite file when it outgrows its budget, and says so', async () => {
 		const r = await runSnapshot(
 			{ DB: db, FILES: files },
-			{ wasm, now: on('2026-12-01'), sqliteBytes: 64 * 1024 }
+			{ wasm, now: on('2026-12-01'), sqliteBytes: 32 * 1024 }
 		);
-		expect(r.missing).toEqual(['gege-toli-2026-12-01.sqlite.gz: over 65536 bytes']);
+		expect(r.missing).toEqual(['gege-toli-2026-12-01.sqlite.gz: over 32768 bytes']);
 		expect(r.snapshot.files.map((f) => f.name)).toEqual([
 			'SHA256SUMS',
 			'gege-toli-2026-12-01.csv.gz',

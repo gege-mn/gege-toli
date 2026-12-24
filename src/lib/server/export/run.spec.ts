@@ -43,7 +43,7 @@ describe('runExport', () => {
 		expect(out.files.get('contributors.jsonl')).toBe(contributors);
 		expect([...out.files.keys()].filter((k) => k.startsWith('words/')).length).toBe(words.size);
 		expect([...out.files.keys()].filter((k) => k.startsWith('events/'))).toEqual([
-			'events/2026-11.jsonl'
+			'events/0000001.jsonl'
 		]);
 		expect(await checkExport(out.files, out.head)).toEqual([]);
 
@@ -78,6 +78,49 @@ describe('runExport', () => {
 		expect(await files.head('export/words/zz.jsonl')).toBeNull();
 	});
 
+	it('puts up each letter’s file when the next begins, and other.jsonl at the end', async () => {
+		const outside = [
+			{ id: 900_001, bichig: '\u1810' },
+			{ id: 900_002, bichig: '\u1843' }
+		].map((o) => ({ ...firstWord(), ...o }));
+		for (const w of outside) {
+			await exec(
+				db,
+				`INSERT INTO words (id, doc, bichig, status, needs_split, version, last_event, updated_at)
+				 VALUES (?, ?, ?, 'unreviewed', 0, 1, 1, '2026-11-28')`,
+				w.id,
+				JSON.stringify(w),
+				w.bichig
+			);
+		}
+		const { bucket, log } = recorded(files);
+		const reading = new Proxy(db, {
+			get(target, prop) {
+				if (prop !== 'prepare') return Reflect.get(target, prop) as unknown;
+				return (sql: string) => {
+					if (sql.includes('ORDER BY bichig')) log.push('read');
+					return target.prepare(sql);
+				};
+			}
+		});
+		await runExport({ DB: reading, FILES: bucket }, { now, pageSize: 10 });
+		const put = (file: string) => log.indexOf(`put export/words/${file}.jsonl`);
+		const letters = ['a', 'e', 'na', 'qa', 'cha'].map(put);
+		expect(letters).toEqual([...letters].sort((a, b) => a - b));
+		expect(log.slice(put('a'), put('e'))).toContain('read');
+		expect(put('qa')).toBeLessThan(log.lastIndexOf('read'));
+		expect(put('other')).toBeGreaterThan(log.lastIndexOf('read'));
+
+		const out = await readExport(files);
+		for (const [name, text] of words) expect(out.files.get(`words/${name}`)).toBe(text);
+		expect(
+			(out.files.get('words/other.jsonl') ?? '')
+				.trimEnd()
+				.split('\n')
+				.map((l) => (JSON.parse(l) as Word).id)
+		).toEqual([900_001, 900_002]);
+	});
+
 	it('skips when the head and the contributors are unchanged, and not otherwise', async () => {
 		await runExport({ DB: db, FILES: files }, { now });
 		const { bucket, log } = recorded(files);
@@ -99,7 +142,7 @@ describe('runExport', () => {
 		expect((await readExport(files)).files.get('words/qa.jsonl')).toBe(words.get('qa.jsonl'));
 	});
 
-	it('follows a change with its event, in the right month', async () => {
+	it('follows a change with its event, at the end of the log', async () => {
 		await runExport({ DB: db, FILES: files }, { now });
 		const word = firstWord();
 		const { id, event } = await changeEntry(db, {
@@ -114,8 +157,8 @@ describe('runExport', () => {
 		expect(await checkExport(out.files, out.head)).toEqual([]);
 		expect(out.files.get('words/a.jsonl')).toContain(`{"id":${id},`);
 		expect(out.files.get('words/a.jsonl')).toContain('"status":"ruled","review":{"by":1');
-		const month = out.files.get(`events/${eventFile(event.at)}`) ?? '';
-		expect(JSON.parse(month.trimEnd().split('\n').at(-1) ?? '')).toMatchObject({
+		const log = out.files.get(`events/${eventFile(event.id)}`) ?? '';
+		expect(JSON.parse(log.trimEnd().split('\n').at(-1) ?? '')).toMatchObject({
 			id: event.id,
 			type: 'word.edit',
 			word: word.id

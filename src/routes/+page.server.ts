@@ -1,46 +1,26 @@
-import { counts, recentlyRuled } from '#lib/server/entries.ts';
-import { recentWordChanges } from '#lib/server/events.ts';
+import { dayOf } from '#lib/day.ts';
 import { publicPage } from '#lib/server/cache.ts';
+import { definitionsOf } from '#lib/server/definitions.ts';
+import { partCounts } from '#lib/server/lists.ts';
 import { bindings } from '#lib/server/platform.ts';
-import { summary, type EntrySummary } from '#lib/ui/entry.ts';
-import type { Word } from '#lib/words.ts';
+import { shelfAround, SIDE } from '#lib/server/shelf.ts';
+import { wordOfDay } from '#lib/server/today.ts';
 import type { PageServerLoad } from './$types';
 
-/** How many of the latest changes the home page shows. */
-const RECENT = 4;
-/** How many of the words ruled last it shows. */
-const RULED = 6;
-
-interface RecentChange {
-	event: number;
-	at: string;
-	type: 'word.create' | 'word.edit' | 'word.split';
-	entry: EntrySummary;
+/** The word of the day, defined, and its place on the shelf. */
+async function wordOfToday(db: D1Database) {
+	const word = await wordOfDay(db, dayOf(new Date()));
+	if (!word) return null;
+	const [definitions, shelf] = await Promise.all([
+		definitionsOf(db, word.id),
+		shelfAround(db, word, SIDE, SIDE)
+	]);
+	return { word, definitions, shelf };
 }
 
 export const load: PageServerLoad = async (event) => {
 	const db = bindings(event).DB;
-	const [all, recent, ruled] = await Promise.all([
-		counts(db),
-		recentWordChanges(db, { limit: RECENT }),
-		recentlyRuled(db, RULED)
-	]);
+	const [today, counts] = await Promise.all([wordOfToday(db), partCounts(db)]);
 	publicPage(event, 60);
-	return {
-		// The words the dictionary holds (rejected entries are not words of it), and how far
-		// they are reviewed: the three add up to the first.
-		counts: {
-			words: all.words,
-			ruled: all.ruled,
-			proposed: all.proposed,
-			unreviewed: all.unreviewed
-		},
-		recent: recent.items.map((e): RecentChange => ({
-			event: e.id,
-			at: e.at,
-			type: e.type as RecentChange['type'],
-			entry: summary((e.data as { doc: Word }).doc)
-		})),
-		ruled: ruled.map((e) => ({ entry: summary(e.word), date: e.word.review?.date ?? '' }))
-	};
+	return { today, ...counts };
 };

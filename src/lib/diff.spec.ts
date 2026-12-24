@@ -103,6 +103,48 @@ describe('diffWords', () => {
 		});
 	});
 
+	it('shows what a name says of itself, its lists with what came and went', () => {
+		const before = word({ cyrillic: ['Орхон'], names: ['aimag', 'river'], within: [100_001] });
+		const after = word({
+			cyrillic: ['Орхон'],
+			short: ['ОА'],
+			en: 'Orkhon',
+			names: ['aimag', 'soum'],
+			within: [100_001, 100_007],
+			variantOf: 100_009
+		});
+		expect(diffWords(before, after)).toEqual([
+			{ field: 'short', from: [], to: ['ОА'], added: ['ОА'], removed: [] },
+			{ field: 'en', from: undefined, to: 'Orkhon' },
+			{
+				field: 'names',
+				from: ['aimag', 'river'],
+				to: ['aimag', 'soum'],
+				added: ['soum'],
+				removed: ['river']
+			},
+			{
+				field: 'within',
+				from: [100_001],
+				to: [100_001, 100_007],
+				added: [100_007],
+				removed: []
+			},
+			{ field: 'variantOf', from: undefined, to: 100_009 }
+		]);
+
+		const person = word({ cyrillic: ['Дорж'], names: ['person'], origin: ['bo'], bearers: 93 });
+		expect(diffWords(person, { ...person, origin: ['bo', 'sa'], bearers: 94 })).toEqual([
+			{ field: 'origin', from: ['bo'], to: ['bo', 'sa'], added: ['sa'], removed: [] },
+			{ field: 'bearers', from: 93, to: 94 }
+		]);
+		expect(diffWords(null, word({ names: ['country'], code: 'MN' }))).toContainEqual({
+			field: 'code',
+			from: undefined,
+			to: 'MN'
+		});
+	});
+
 	it('shows a rejection with what replaced it, and a flag taken away', () => {
 		const before = word({ unstableN: true });
 		const after = word({ status: 'rejected', review, replacedBy: 46541 });

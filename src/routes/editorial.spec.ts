@@ -22,7 +22,9 @@ import {
 	OWNER,
 	proposal,
 	reset,
-	REV
+	REV,
+	seed,
+	word
 } from '#lib/server/editorial/test/fixtures.ts';
 import { act, dataOf, load, seedReal, type Answer } from '#lib/server/editorial/test/route.ts';
 import { freshDb } from '#lib/server/test/db.ts';
@@ -196,6 +198,43 @@ describe('/w/[id]/suggest', () => {
 		expect((await loadSuggestion(db, n))?.proposal).toMatchObject({
 			roman: 'eimü',
 			misspellings: ijm.misspellings
+		});
+	});
+
+	it('takes the fields of a name, and keeps those its form does not have', async () => {
+		const place = await seed(db, word('bulγan', { cyrillic: ['Булган'], names: ['aimag'] }));
+		const river = { names: ['soum' as const, 'river' as const], within: [place], short: ['ОС'] };
+		const id = await seed(db, word('orqun', { cyrillic: ['Орхон'], en: 'Orkhon', ...river }));
+		const post = async (user: number, form: Record<string, string | string[]>) => {
+			const call = { db, path: `/w/${id}/suggest`, params: { id: String(id) }, user: as(user) };
+			const kept = { roman: 'orqun', kind: 'stem', evidence: 'A map.' };
+			return act(suggestPage, 'default', { ...call, form: { ...kept, ...form } });
+		};
+		const made = async (a: Promise<Answer>) =>
+			(await loadSuggestion(db, Number(/suggestions\/(\d+)/.exec(redirectTo(await a))?.[1])))
+				.proposal;
+
+		const spellings = { cyrillic: ['Орхон', ' Орхон  гол '] };
+		expect(await made(post(CARA, spellings))).toEqual({
+			...proposal('orqun', { cyrillic: ['Орхон', 'Орхон гол'], en: 'Orkhon' }),
+			...river
+		});
+		expect(
+			await made(post(CARL, { cyrillic: ['Орхон'], names: 'river', en: "Orkhon's River" }))
+		).toEqual({
+			...proposal('orqun', { cyrillic: ['Орхон'], en: 'Orkhon’s River' }),
+			names: ['river'],
+			within: [place]
+		});
+
+		const wrong = { cyrillic: ['орхон'], names: 'river', short: ['1'], en: 'Орхон' };
+		expect(failed(await post(REV, wrong)).errors).toEqual({
+			cyrillic: 'proper',
+			short: 'short',
+			en: 'english'
+		});
+		expect(failed(await post(REV, { cyrillic: ['Орхон'], names: 'sea' })).errors).toEqual({
+			names: 'choose'
 		});
 	});
 

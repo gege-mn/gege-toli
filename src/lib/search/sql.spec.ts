@@ -1,5 +1,6 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { setOf } from '../sets.ts';
 import type { Word } from '../words.ts';
 import { keyedForms, MAX_KEYS, planQuery, RANKS, type Rank } from './keys.ts';
 import {
@@ -17,6 +18,7 @@ import {
 	type Match,
 	type SearchRow
 } from './sql.ts';
+import { SET_ORDER } from './standing.ts';
 import { loadWords, searchDb, type SearchDb } from './test/words.ts';
 
 const MVS = String.fromCodePoint(0x180e);
@@ -120,8 +122,8 @@ describe('searchQuery, built', () => {
 		const exact = searchQuery('гэрээ', { prefix: false, substring: false });
 		expect(exact?.sql).not.toContain('key >=');
 		expect(exact?.sql).not.toContain('MATCH');
-		expect(searchQuery('гэрээ', { rejected: false })?.sql).toContain("w.status <> 'rejected'");
-		expect(searchQuery('гэрээ')?.sql).not.toContain("<> 'rejected'");
+		expect(searchQuery('гэрээ', { rejected: false })?.sql).toContain('WHERE NOT (');
+		expect(searchQuery('гэрээ')?.sql).not.toContain('WHERE NOT (');
 	});
 
 	it('searches substrings only from three characters', () => {
@@ -140,7 +142,7 @@ describe('searchQuery, built', () => {
 		expect(searchQuery('гэр', { offset: -1 })?.offset).toBe(0);
 		expect(searchQuery('гэр', { offset: 1e9 })?.offset).toBe(MAX_OFFSET);
 		expect(searchQuery('гэр', { offset: Infinity })?.offset).toBe(0);
-		expect(searchQuery('гэр', { limit: 5, offset: 10 })?.sql).toMatch(/LIMIT 6 OFFSET 10$/u);
+		expect(searchQuery('гэр', { limit: 5, offset: 10 })?.sql).toContain('LIMIT 6 OFFSET 10');
 	});
 });
 
@@ -164,8 +166,8 @@ describe('ftsMatch', () => {
 describe('decodeScore and page', () => {
 	it('reads back the stage, rank, tier and reading', () => {
 		expect(decodeScore(0)).toEqual({ stage: 'exact', rank: 'headword', tier: 0, alt: 0 });
-		expect(decodeScore(1132)).toEqual({ stage: 'prefix', rank: 'roman', tier: 1, alt: 2 });
-		expect(decodeScore(50)).toMatchObject({ rank: 'loose' });
+		expect(decodeScore(1142)).toEqual({ stage: 'prefix', rank: 'roman', tier: 1, alt: 2 });
+		expect(decodeScore(70)).toMatchObject({ rank: 'loose' });
 		expect(decodeScore(2000)).toEqual({ stage: 'substring', rank: null, tier: 0, alt: 0 });
 	});
 
@@ -178,7 +180,8 @@ describe('decodeScore and page', () => {
 
 describe('searchQuery against the data', () => {
 	let db: SearchDb;
-	const words = loadWords();
+	// People's names are most of the data, and are searched whole in search.full.spec.ts.
+	const words = loadWords().filter((w) => setOf(w) !== 'people');
 	const byId = new Map(words.map((w) => [w.id, w]));
 
 	beforeAll(() => {
@@ -188,7 +191,7 @@ describe('searchQuery against the data', () => {
 	const hits = (q: string, options?: Parameters<SearchDb['search']>[1]) =>
 		db
 			.search(q, options)
-			.rows.map((r) => ({ id: r.id, status: r.status, ...decodeScore(r.score) }));
+			.rows.map(({ id, score }) => ({ id, status: byId.get(id)?.status, ...decodeScore(score) }));
 	const ids = (q: string, options?: Parameters<SearchDb['search']>[1]) =>
 		hits(q, options).map((h) => h.id);
 	const top = (q: string) => hits(q)[0] as (Match & { id: number }) | undefined;
@@ -198,7 +201,8 @@ describe('searchQuery against the data', () => {
 		const count = (q: string, options?: Parameters<typeof searchQuery>[1]) => {
 			const query = searchQuery(q, options);
 			if (!query) return 0;
-			return (db.db.prepare(query.countSql).get(...query.params) as { n: number }).n;
+			const sets = db.db.prepare(query.countSql).all(...query.params) as { n: number }[];
+			return sets.reduce((sum, { n }) => sum + n, 0);
 		};
 		const all = (q: string, options?: Parameters<typeof searchQuery>[1]) =>
 			new Set(ids(q, { ...options, limit: MAX_LIMIT })).size;
@@ -271,7 +275,7 @@ describe('searchQuery against the data', () => {
 	});
 
 	it('leaves rejected entries out when asked', () => {
-		const rows = db.search('iimü', { rejected: false }).rows;
+		const rows = hits('iimü', { rejected: false });
 		expect(rows.length).toBeGreaterThan(0);
 		expect(rows.every((r) => r.status !== 'rejected')).toBe(true);
 	});
@@ -465,6 +469,97 @@ describe('searchQuery against the data', () => {
 				expect(h, m.roman).toMatchObject({ stage: 'exact', rank: 'misspelling', tier: 0 });
 			}
 		}
+	});
+});
+
+describe('searchQuery over words, places, bodies and people', () => {
+	const entry = (id: number, cyrillic: string, over: Partial<Word> = {}): Word => ({
+		id,
+		lang: 'mn',
+		bichig: toScript('ger'),
+		roman: 'ger',
+		cyrillic: [cyrillic],
+		kind: 'stem',
+		status: 'unreviewed',
+		...over
+	});
+	const person = (id: number, cyrillic: string, bearers: number) =>
+		entry(id, cyrillic, { names: ['person'], bearers });
+	const MANY = 1200;
+	const { db, search } = searchDb([
+		person(1, 'Бат', 5),
+		person(2, 'Батбаяр', 800),
+		person(3, 'Батаа', 900),
+		person(4, 'Батмэнд', 700),
+		entry(5, 'Батсүмбэр', { names: ['soum'], en: 'Batsümber' }),
+		entry(6, 'бат'),
+		entry(7, 'батлах'),
+		entry(8, 'Монгол Улсын Их Хурал', {
+			names: ['body'],
+			short: ['УИХ'],
+			en: 'State Great Khural'
+		}),
+		entry(9, 'Батлан хамгаалах яам', { names: ['body'], short: ['БХЯ'] }),
+		entry(10, 'яам'),
+		entry(11, 'гэх мэт', { short: ['г.м.'] }),
+		entry(12, 'нэмэгдсэн өртгийн албан татвар', { short: ['НӨАТ'], en: 'value added tax' }),
+		...Array.from({ length: MANY }, (_, i) => entry(100 + i, 'орой')),
+		entry(99, 'Цагаан орой', { names: ['mountain'] })
+	]);
+	const ids = (q: string, options?: Parameters<SearchDb['search']>[1]) =>
+		search(q, options).rows.map((r) => r.id);
+	const first = (q: string) => {
+		const [{ id, score }] = search(q).rows;
+		return { id, ...decodeScore(score) };
+	};
+	const bySet = (q: string) => {
+		const query = searchQuery(q);
+		const rows = db.prepare(query?.countSql ?? '').all(...(query?.params ?? []));
+		return Object.fromEntries(
+			(rows as { part: number; n: number }[]).map(({ part, n }) => [SET_ORDER[part], n])
+		);
+	};
+
+	it('puts words first at an equal match, then places, bodies and people, the most borne first', () => {
+		expect(ids('бат')).toEqual([6, 1, 7, 5, 9, 3, 2, 4]);
+		expect(ids('батм')).toEqual([4]);
+		expect(ids('батмэнд')).toEqual([4]);
+		expect(ids('batmend')).toEqual([4]);
+	});
+
+	it('finds an abbreviation however it is typed', () => {
+		for (const q of ['УИХ', 'уих', 'у.и.х.', 'uikh']) {
+			expect(first(q), q).toMatchObject({ id: 8, stage: 'exact', rank: 'short' });
+		}
+		for (const q of ['г.м.', 'гм', 'ГМ']) expect(first(q), q).toMatchObject({ id: 11 });
+		expect(first('ноат')).toMatchObject({ id: 12, stage: 'exact', rank: 'loose' });
+	});
+
+	it('finds an English name, and never as a romanization', () => {
+		expect(first('batsumber')).toMatchObject({ id: 5 });
+		expect(first('State Great Khural')).toMatchObject({ id: 8, stage: 'exact', rank: 'en' });
+		expect(first('value added')).toMatchObject({ id: 12, stage: 'prefix', rank: 'en' });
+		expect(ids('added tax')).toEqual([12]);
+	});
+
+	it('finds a phrase with its spaces or without, and by a later word of it', () => {
+		for (const q of ['Монгол Улсын Их Хурал', 'монголулсыниххурал']) {
+			expect(first(q), q).toMatchObject({ id: 8, stage: 'exact', rank: 'headword' });
+		}
+		expect(ids('их хурал')).toEqual([8]);
+		expect(ids('яам')).toEqual([10, 9]);
+	});
+
+	it('searches one set alone, and counts every set whichever was asked for', () => {
+		expect(ids('бат', { set: 'people' })).toEqual([1, 3, 2, 4]);
+		expect(ids('бат', { set: 'places' })).toEqual([5]);
+		expect(bySet('бат')).toEqual({ words: 2, places: 1, bodies: 1, people: 4 });
+		expect(searchQuery('бат', { set: 'people' })?.countSql).toBe(searchQuery('бат')?.countSql);
+	});
+
+	it('is not kept from a set by the many matches of another', () => {
+		expect(ids('рой', { set: 'places' })).toEqual([99]);
+		expect(bySet('рой')).toEqual({ words: 1000, places: 1 });
 	});
 });
 

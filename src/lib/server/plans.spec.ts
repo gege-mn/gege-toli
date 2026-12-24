@@ -1,11 +1,13 @@
 import { isRedirect } from '@sveltejs/kit';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { insertSuggestion } from './editorial/suggestions.ts';
+import { insertRows } from './db.ts';
 import { getEntry } from './entries.ts';
+import * as lists from './lists.ts';
 import { freshDb } from './test/db.ts';
 import { fakeFiles } from './test/page.ts';
 import { routeEvent } from './test/route.ts';
-import { seedReal } from './test/words.ts';
+import { madeUp, putDefinitions, putWords, seedReal } from './test/words.ts';
 
 // What each public page asks the database, and how SQLite finds it: a page
 // anyone may open never reads its way through the words, the log or the
@@ -16,6 +18,15 @@ let dispose: () => Promise<void>;
 beforeAll(async () => {
 	({ db, dispose } = await freshDb());
 	await seedReal(db, [3230, 4786, 46526, 46541, 1, 45355, 709]);
+	await putWords(db, [
+		madeUp(100001, 'dalai', { cyrillic: ['Далай'], names: ['person'], bearers: 40 }),
+		madeUp(100002, 'dalai', { cyrillic: ['Далай'], names: ['country'], code: 'FR' }),
+		madeUp(100003, 'dalai', { cyrillic: ['Далай'], names: ['city'], within: [100002] })
+	]);
+	await putDefinitions(db, [
+		{ n: 1, cyrillic: ['ийм'], words: [3230], senses: [{ text: 'энэ мэт' }] }
+	]);
+	await db.batch(insertRows(db, 'day_words', ['n', 'word_id'], [[0, 3230]]));
 	const entry = await getEntry(db, 3230);
 	const proposal = JSON.stringify(entry?.word);
 	await insertSuggestion(
@@ -42,9 +53,16 @@ const PAGES: { path: string; file: string; params?: Record<string, string> }[] =
 	{ path: `/search?q=${q('ᠡᠢ')}`, file: '/search/+page.server.ts' },
 	{ path: `/api/suggest?q=${q('ий')}`, file: '/api/suggest/+server.ts' },
 	{ path: '/api/suggest?q=eimu', file: '/api/suggest/+server.ts' },
+	{ path: '/api/shelf?set=words', file: '/api/shelf/+server.ts' },
+	{ path: '/api/shelf?set=words&at=3230', file: '/api/shelf/+server.ts' },
+	{ path: '/api/shelf?set=people&after=3230', file: '/api/shelf/+server.ts' },
+	{ path: '/api/shelf?set=words&before=3230', file: '/api/shelf/+server.ts' },
 	{ path: `/s/${q('ийм')}`, file: '/s/[spelling]/+page.server.ts', params: { spelling: 'ийм' } },
 	{ path: '/w/3230', file: '/w/[id]/+page.server.ts', params: { id: '3230' } },
 	{ path: '/w/4786', file: '/w/[id]/+page.server.ts', params: { id: '4786' } },
+	{ path: '/w/100001', file: '/w/[id]/+page.server.ts', params: { id: '100001' } },
+	{ path: '/w/100002', file: '/w/[id]/+page.server.ts', params: { id: '100002' } },
+	{ path: '/w/100003', file: '/w/[id]/+page.server.ts', params: { id: '100003' } },
 	{ path: '/w/3230/history', file: '/w/[id]/history/+page.server.ts', params: { id: '3230' } },
 	{ path: '/log', file: '/log/+page.server.ts' },
 	{ path: '/log?before=5', file: '/log/+page.server.ts' },
@@ -102,7 +120,11 @@ async function asked(path: string, file: string, params?: Record<string, string>
 	} catch (e) {
 		if (!isRedirect(e)) throw e;
 	}
-	return Promise.all(
+	return plans(sent);
+}
+
+const plans = (sent: ReturnType<typeof recorded>['sent']) =>
+	Promise.all(
 		sent.map(async ({ sql, params: bound }) => {
 			const { results } = await db
 				.prepare(`EXPLAIN QUERY PLAN ${sql}`)
@@ -111,10 +133,9 @@ async function asked(path: string, file: string, params?: Record<string, string>
 			return { sql: sql.replace(/\s+/g, ' '), plan: results.map((r) => r.detail) };
 		})
 	);
-}
 
 /** A whole table read row by row: not one of an index's rows, nor the one at its end. */
-const FULL = /^SCAN (words|events|search_keys|w|e|o|a|s)\b(?! USING )/;
+const FULL = /^SCAN (words|events|search_keys|definitions|day_words|w|e|o|a|s|d)\b(?! USING )/;
 const LAST_ONE = /ORDER BY id DESC LIMIT 1$/;
 
 describe('the queries of the public pages', () => {
@@ -126,16 +147,47 @@ describe('the queries of the public pages', () => {
 		expect(LOADS).toHaveProperty([`/src/routes${file}`]);
 	});
 
-	it('read the latest rulings, and a person’s, in order from the index', async () => {
-		const ordered = [
-			...(await asked('/', '/+page.server.ts')),
-			...(await asked('/u/1', '/u/[n]/+page.server.ts', { n: '1' }))
-		].filter(({ sql }) => /ORDER BY json_extract\(doc, '\$\.review\.date'\) DESC/.test(sql));
-		expect(ordered).toHaveLength(2);
-		for (const { sql, plan } of ordered) {
-			expect(plan, sql).toHaveLength(1);
-			expect(plan[0], sql).toMatch(/^SEARCH words USING INDEX words_(status|review_by) /);
+	it('read a shelf, and the names most people bear, in order from their indexes', async () => {
+		const shelves = (await asked('/api/shelf?set=words&at=3230', '/api/shelf/+server.ts')).filter(
+			({ sql }) => / ORDER BY bichig /.test(sql)
+		);
+		expect(shelves).toHaveLength(2);
+		for (const { sql, plan } of shelves)
+			expect(plan[0], sql).toMatch(
+				/^SEARCH words USING INDEX words_shelf \(shelf=\? AND bichig[<>]/
+			);
+		const { proxy, sent } = recorded(db);
+		await lists.popularNames(proxy, 5);
+		await lists.namesFrom(proxy, 'Д', null, 5);
+		const [popular, initial] = await plans(sent);
+		expect(popular.plan).toEqual(['SCAN words USING INDEX words_borne']);
+		expect(initial.plan).toEqual(['SEARCH words USING INDEX words_initial (<expr>=?)']);
+		for (const { sql, plan } of shelves) expect(plan.join(), sql).not.toContain('TEMP B-TREE');
+	});
+
+	it('read the parts of the dictionary from their indexes', async () => {
+		const { proxy, sent } = recorded(db);
+		await lists.countries(proxy);
+		await lists.aimags(proxy);
+		await lists.otherPlaces(proxy);
+		await lists.bodies(proxy);
+		await lists.abbreviations(proxy);
+		await lists.nameLetters(proxy);
+		await lists.namesFrom(proxy, 'Д', 100001, 5);
+		await lists.partCounts(proxy);
+		for (const { sql, plan } of await plans(sent)) {
+			for (const step of plan) expect(step, sql).not.toMatch(FULL);
 		}
+	});
+
+	it('read a person’s rulings in order from the index', async () => {
+		const ordered = (await asked('/u/1', '/u/[n]/+page.server.ts', { n: '1' })).filter(({ sql }) =>
+			/ORDER BY json_extract\(doc, '\$\.review\.date'\) DESC/.test(sql)
+		);
+		expect(ordered).toHaveLength(1);
+		const [{ sql, plan }] = ordered;
+		expect(plan, sql).toHaveLength(1);
+		expect(plan[0], sql).toMatch(/^SEARCH words USING INDEX words_review_by /);
 	});
 
 	it('read the sitemap’s index from an index alone', async () => {

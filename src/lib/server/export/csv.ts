@@ -7,11 +7,19 @@ export const CSV_COLUMNS = [
 	'bichig',
 	'roman',
 	'cyrillic',
+	'short',
+	'en',
 	'kind',
 	'pos',
+	'names',
+	'code',
+	'within',
+	'origin',
+	'bearers',
 	'status',
 	'misspellings',
 	'unstableN',
+	'variantOf',
 	'review_by',
 	'review_date',
 	'review_basis',
@@ -21,21 +29,32 @@ export const CSV_COLUMNS = [
 export const csvField = (value: string) =>
 	/[",\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value;
 
+const list = (values: readonly (string | number)[] = []) => values.join('; ');
+const number = (value: number | undefined) => (value === undefined ? '' : String(value));
+
 const row = (w: Word) => [
-	String(w.id),
+	number(w.id),
 	w.lang,
 	w.bichig,
 	w.roman,
-	w.cyrillic.join('; '),
+	list(w.cyrillic),
+	list(w.short),
+	w.en ?? '',
 	w.kind,
 	w.pos ?? '',
+	list(w.names),
+	w.code ?? '',
+	list(w.within),
+	list(w.origin),
+	number(w.bearers),
 	w.status,
-	(w.misspellings ?? []).map((m) => m.bichig).join('; '),
+	list(w.misspellings?.map((m) => m.bichig)),
 	w.unstableN ? 'true' : '',
-	w.review ? String(w.review.by) : '',
+	number(w.variantOf),
+	number(w.review?.by),
 	w.review?.date ?? '',
 	w.review?.basis ?? '',
-	w.replacedBy === undefined ? '' : String(w.replacedBy)
+	number(w.replacedBy)
 ];
 
 export const CSV_HEADER = CSV_COLUMNS.join(',') + '\r\n';

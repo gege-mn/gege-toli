@@ -1,9 +1,12 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { getEntry, history } from '../entries.ts';
+import { splitParts } from '../../editorial/split.ts';
+import type { Names } from '../../words.ts';
+import { changeEntry, getEntry, history } from '../entries.ts';
 import { eventsBySuggestion } from '../events.ts';
 import { freshDb } from '../test/db.ts';
 import { agree, reject } from './decisions.ts';
 import { editEntry, rejectEntry, ruleEntry, splitEntry } from './direct.ts';
+import { proposalOf } from './proposal.ts';
 import { getSuggestion, openSuggestion, withdrawSuggestion } from './suggestions.ts';
 import {
 	as,
@@ -106,6 +109,89 @@ describe('editEntry', () => {
 		).toEqual(['roman does not spell bichig']);
 		expect((await fails(editEntry(db, as(ED), 9, input))).code).toBe('not-found');
 		expect((await getEntry(db, id))?.version).toBe(1);
+	});
+});
+
+describe('the fields of a name', () => {
+	const orkhon = { cyrillic: ['Орхон'], names: ['aimag', 'river'] as Names[] };
+	/** Of one name twice, the second another spelling of the first and in an aimag. */
+	const places = async () => {
+		const inside = await seed(db, word('bulγan', { cyrillic: ['Булган'], names: ['aimag'] }));
+		const lead = await seed(db, word('orqon', orkhon));
+		const more = { short: ['ОА'], en: 'Orkhon', within: [inside], variantOf: lead };
+		const id = await seed(db, word('orqun', { ...orkhon, ...more }));
+		return { id, lead, more };
+	};
+	const base = { status: 'proposed', reason: 'r', version: 1 } as const;
+	const wordNow = async (id: number) => (await getEntry(db, id))!.word;
+
+	it('stay through an edit that does not say them, and go when it says they do', async () => {
+		const { id, more } = await places();
+		const typed = proposal('orqun', { cyrillic: ['Орхон', 'Орхон гол'] });
+		await editEntry(db, as(ED), id, { ...base, proposal: typed });
+		expect(await wordNow(id)).toMatchObject({ ...typed, ...more, names: orkhon.names });
+
+		const emptied = { ...typed, names: ['aimag'], short: undefined, en: undefined };
+		await editEntry(db, as(ED), id, { ...base, version: 2, proposal: emptied });
+		const { short, en, ...rest } = await wordNow(id);
+		expect([short, en]).toEqual([undefined, undefined]);
+		expect(rest).toMatchObject({ names: orkhon.names, within: more.within });
+
+		const person = { ...typed, names: ['person'] };
+		await editEntry(db, as(ED), id, { ...base, version: 3, proposal: person });
+		expect(await wordNow(id)).toMatchObject({ names: ['person'], variantOf: more.variantOf });
+		expect((await wordNow(id)).within).toBeUndefined();
+		await chainOk(db);
+	});
+
+	it('leave a place out of itself once it is no longer several', async () => {
+		const names = ['aimag', 'soum'] as Names[];
+		const id = await seed(db, word('bulγan', { cyrillic: ['Булган'], names }));
+		const { word: made } = (await getEntry(db, id))!;
+		const doc = { ...made, within: [id] };
+		await changeEntry(db, { type: 'word.edit', actor: ED, id, doc, reason: 'r' });
+		const typed = proposal('bulγan', { cyrillic: ['Булган'], names: ['aimag'], pos: 'noun' });
+		await editEntry(db, as(ED), id, { ...base, version: 2, proposal: typed });
+		expect(await wordNow(id)).toMatchObject({ names, within: [id], pos: 'noun' });
+		await editEntry(db, as(ED), id, {
+			...base,
+			version: 3,
+			proposal: { ...typed, names: ['soum'] }
+		});
+		expect(await wordNow(id)).toMatchObject({ names: ['soum'], pos: 'noun' });
+		expect((await wordNow(id)).within).toBeUndefined();
+	});
+
+	it('lose the leading spelling when the entry is rejected, at once or by two editors', async () => {
+		const { id, lead, more } = await places();
+		await rejectEntry(db, as(ED), id, { reason: 'dup', version: 1, replacedBy: lead });
+		expect(await wordNow(id)).toMatchObject({ status: 'rejected', within: more.within });
+		expect((await wordNow(id)).variantOf).toBeUndefined();
+
+		const ruled = { status: 'ruled', review: review(), variantOf: lead } as const;
+		const other = await seed(db, word('orqun', { ...orkhon, ...ruled }));
+		const out = await rejectEntry(db, as(ED), other, { reason: 'dup', version: 1 });
+		if (out.state !== 'pending') throw new Error(out.state);
+		await agree(db, as(EVE), out.suggestionId);
+		expect(await wordNow(other)).toMatchObject({ status: 'rejected', names: orkhon.names });
+		expect((await wordNow(other)).variantOf).toBeUndefined();
+	});
+
+	it('go to the parts of a split, the leading spelling to the part that is its word', async () => {
+		const { id, lead, more } = await places();
+		const two = proposal('orqun', { cyrillic: ['Орхон', 'Орхон гол'] });
+		await editEntry(db, as(ED), id, { ...base, proposal: two });
+		const pick = { move: ['Орхон'], moveMisspellings: [], kind: 'stem', pos: '' } as const;
+		const parts = splitParts(proposalOf(await wordNow(id)), pick);
+		const out = await splitEntry(db, as(ED), id, { ...base, ...parts, version: 2 });
+		if (out.state !== 'applied') throw new Error(out.state);
+		const { variantOf, ...kept } = await wordNow(id);
+		expect(variantOf).toBeUndefined();
+		expect(kept).toMatchObject({ cyrillic: ['Орхон гол'], names: orkhon.names, en: more.en });
+		const made = await wordNow(out.into!);
+		expect(made).toMatchObject({ cyrillic: ['Орхон'], names: orkhon.names, variantOf: lead });
+		expect(made).toMatchObject({ within: more.within });
+		await chainOk(db);
 	});
 });
 

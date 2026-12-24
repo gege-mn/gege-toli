@@ -16,7 +16,7 @@ export const EVENT_TYPES = [
 ] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
 
-/** One line of `data/events/<YYYY-MM>.jsonl`: an `events` row under its public names. */
+/** One line of a file of `data/events/`: an `events` row under its public names. */
 export interface LogEvent {
 	id: number;
 	at: string;
@@ -66,5 +66,12 @@ export const hashFields = (e: LogEvent): HashedFields => ({
 	reason: e.reason
 });
 
-/** The events file an event belongs in, by the UTC month of its time. */
-export const eventFile = (at: string) => `${at.slice(0, 7)}.jsonl`;
+/** About 22 MB at the 440 bytes an import takes: far under the 100 MB GitHub refuses. */
+export const EVENTS_PER_FILE = 50_000;
+
+/**
+ * The events file an event belongs in, named for the number of the first event it holds. A full
+ * file never changes again; only the last one grows.
+ */
+export const eventFile = (id: number) =>
+	`${String(id - ((id - 1) % EVENTS_PER_FILE)).padStart(7, '0')}.jsonl`;

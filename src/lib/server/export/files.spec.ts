@@ -65,7 +65,7 @@ describe('head', () => {
 	const files = new Map([
 		['words/a.jsonl', '{"id":1}\n'],
 		['contributors.jsonl', '{"id":1}\n'],
-		['events/2026-11.jsonl', '{}\n']
+		['events/0000001.jsonl', '{}\n']
 	]);
 	const last = { id: 3, hash: 'b'.repeat(64), at: '2026-11-27T00:00:00.000Z' };
 	const counts = { words: 1, contributors: 1, events: 3 };
@@ -76,7 +76,7 @@ describe('head', () => {
 		expect(head.event).toBe(3);
 		expect(head.files.map((f) => f.name)).toEqual([
 			'contributors.jsonl',
-			'events/2026-11.jsonl',
+			'events/0000001.jsonl',
 			'words/a.jsonl'
 		]);
 		expect(head.files[0]).toEqual(await fileSum('contributors.jsonl', '{"id":1}\n'));

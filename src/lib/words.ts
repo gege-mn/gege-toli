@@ -1,4 +1,5 @@
 import { toScript } from './bichig/roman.ts';
+import { setOf } from './sets.ts';
 
 const LANGS = ['mn'] as const;
 export const KINDS = ['stem', 'form'] as const;
@@ -115,8 +116,8 @@ const REQUIRED = ['id', 'lang', 'bichig', 'roman', 'cyrillic', 'kind', 'status']
 
 const INVISIBLE = /[\u180A-\u180F\u200B-\u200D\u202F\u2060\uFEFF]/gu;
 const SCRIPT = /^[\u1800-\u18AF]+(?: [\u1800-\u18AF]+)*$/u;
-const CYRILLIC = /^[а-яёөү]+(?:[- ][а-яёөү]+)*$/u;
-const PROPER = /^(?=.*[А-ЯЁӨҮ])[А-ЯЁӨҮа-яёөү]+(?:(?:-|, | )[А-ЯЁӨҮа-яёөү]+)*$/u;
+const CYRILLIC = /^[а-яёөү]+(?:(?:-|, | )[а-яёөү]+)*$/u;
+const PROPER = /^(?=.*[А-ЯЁӨҮ])[А-ЯЁӨҮа-яёөү]+(?:(?:-|’|, | )[А-ЯЁӨҮа-яёөү]+)*$/u;
 const SHORT = /^[А-ЯЁӨҮа-яёөү]+(?:(?:\. ?|[-/ ])[А-ЯЁӨҮа-яёөү]+)*\.?$/u;
 const ENGLISH = /^\p{Script=Latin}[\p{Script=Latin}\p{M}0-9 .,’()&/-]*$/u;
 const CODE = /^[A-Z]{2}$/;
@@ -360,7 +361,11 @@ export function checkWordFiles(
 			});
 	}
 
-	const live = new Set(words.filter((w) => w.status !== 'rejected').map((w) => w.bichig));
+	// A person's name may be spelled as an ordinary word may not be.
+	const spelling = (w: Word, bichig: string) => `${setOf(w)} ${bichig}`;
+	const live = new Set(
+		words.filter((w) => w.status !== 'rejected').map((w) => spelling(w, w.bichig))
+	);
 	for (const w of words) {
 		if (w.replacedBy !== undefined) {
 			const target = byId.get(w.replacedBy);
@@ -376,7 +381,9 @@ export function checkWordFiles(
 				out.push(`entry ${w.id}: variantOf an entry of another word`);
 		}
 		for (const place of w.within ?? []) {
-			if (place === w.id || !isPlace(byId.get(place)?.names))
+			// One entry names both Булган the aimag and the soum in it.
+			const itself = place === w.id && (w.names?.length ?? 0) < 2;
+			if (itself || !isPlace(byId.get(place)?.names))
 				out.push(`entry ${w.id}: within ${place}, which is not another place`);
 		}
 		if (w.review && !contributors.has(w.review.by)) {
@@ -385,7 +392,7 @@ export function checkWordFiles(
 			);
 		}
 		for (const m of w.misspellings ?? []) {
-			if (w.status !== 'rejected' && live.has(m.bichig)) {
+			if (w.status !== 'rejected' && live.has(spelling(w, m.bichig))) {
 				out.push(`entry ${w.id}: misspelling ${m.roman} is itself a word in the list`);
 			}
 		}

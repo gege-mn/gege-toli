@@ -67,6 +67,10 @@ describe('checkWordFiles', () => {
 			/not also something else/
 		);
 		expect(checkWordFiles(file({ ...name, bearers: 3 }), people)[0]).toMatch(/person/);
+		for (const ok of ['Кот д’Ивуар', 'Эрүүл мэнд, спортын хороо'])
+			expect(checkWordFiles(file({ ...name, cyrillic: [ok] }), people)).toEqual([]);
+		for (const no of ["Кот д'Ивуар", 'Кот ’Ивуар', 'Эрүүл мэнд,спорт', 'Эрүүл мэнд,'])
+			expect(checkWordFiles(file({ ...name, cyrillic: [no] }), people), no).toHaveLength(1);
 	});
 
 	it('takes a phrase and its abbreviation', () => {
@@ -78,6 +82,7 @@ describe('checkWordFiles', () => {
 			en: 'mountains and waters'
 		});
 		expect(checkWordFiles(file(phrase), people)).toEqual([]);
+		expect(checkWordFiles(file({ ...phrase, cyrillic: ['уул, ус'] }), people)).toEqual([]);
 		expect(checkWordFiles(file({ ...phrase, short: ['UU'] }), people)[0]).toMatch(/abbreviations/);
 	});
 

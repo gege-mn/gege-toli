@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { checkWordFiles, type Word } from '../../words';
-import { canonicalWord, renderShards, renderWordsJsonl } from './shards';
+import { renderShards, renderWordsJsonl, wordLine } from './shards';
 
 const dir = join(import.meta.dirname, '../../../../data/words');
 const files = new Map(
@@ -42,14 +42,15 @@ describe('renderShards', () => {
 		const { by, date, basis } = w.review;
 		scrambled.review = { basis, date, by };
 		scrambled.misspellings = w.misspellings.map((m) => ({ bichig: m.bichig, roman: m.roman }));
-		expect(JSON.stringify(canonicalWord(scrambled))).toBe(JSON.stringify(w));
+		expect(wordLine(scrambled)).toBe(wordLine(w));
+		expect(JSON.stringify(JSON.parse(wordLine(scrambled)))).toBe(JSON.stringify(w));
 		const out = renderShards([scrambled]);
 		expect(checkWordFiles(out, new Set([1]))).toEqual([]);
 	});
 
 	it('drops fields that are undefined', () => {
 		const w = { ...words[0], pos: undefined, replacedBy: undefined };
-		expect(Object.keys(canonicalWord(w))).not.toContain('pos');
+		expect(wordLine(w)).not.toContain('pos');
 	});
 
 	it('gives the snapshot one file in bichig order', () => {

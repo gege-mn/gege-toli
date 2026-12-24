@@ -65,6 +65,21 @@ describe('latinToCyrillic', () => {
 		expect(latinToCyrillic('bukhurkhuu')).toContain('бөхөрхөө');
 	});
 
+	it('reads a ө beside back vowels in a name made of two words', () => {
+		expect(first('munkhbat')).toBe('мунхбат');
+		expect(latinToCyrillic('munkhbat')).toContain('мөнхбат');
+		expect(latinToCyrillic('batmunkh')).toContain('батмөнх');
+		expect(latinToCyrillic('tumurbaatar')).toContain('төмөрбаатар');
+		expect(latinToCyrillic('munkhtuyaa')).toContain('мөнхтуяа');
+	});
+
+	it('reads "uu" as one long vowel', () => {
+		expect(latinToCyrillic('batsuuri')).toContain('батсуурь');
+		expect(latinToCyrillic('suuder').some((r) => /[уүө]{2}/u.test(r) && !/(.)\1/u.test(r))).toBe(
+			false
+		);
+	});
+
 	it('reads v as ү where it cannot be в', () => {
 		expect(first('khvn')).toBe('хүн');
 		expect(first('bvv')).toBe('бүү');
@@ -192,7 +207,7 @@ describe('latinToCyrillic over the data', () => {
 	it.each(STYLES)('finds headwords typed the %s way', (_, table, share) => {
 		let found = 0;
 		for (const c of headwords) {
-			const latin = [...c].map((ch) => table[ch] ?? ch).join('');
+			const latin = [...c.toLowerCase()].map((ch) => table[ch] ?? ch).join('');
 			const loose = foldLoose(c);
 			if (latinToCyrillic(latin).some((r) => r === c || foldLoose(r) === loose)) found++;
 		}
