@@ -4,7 +4,7 @@ export const terms: Record<'mn-MN' | 'en', Page> = {
 	'mn-MN': {
 		title: 'Оролцох, ашиглах нөхцөл',
 		description: 'Гэгэ толинд оролцох, толийн өгөгдлийг ашиглах нөхцөл.',
-		updated: '2026-11-28',
+		updated: '2026-12-24',
 		body: `Гэгэ толийг (toli.gege.mn) Монгол Улсад бүртгэлтэй «Лателиэр Гэгэ ХХК» ажиллуулдаг. Бүртгэл үүсгэж оролцвол энэ нөхцөлийг зөвшөөрсөнд тооцно. Өгөгдлийг ашиглахад доорх лиценз үйлчилнэ.
 
 ## Оруулсан зүйл тань
@@ -43,6 +43,8 @@ export const terms: Record<'mn-MN' | 'en', Page> = {
 
 > Gege Toli contributors, CC BY 4.0, <https://github.com/gege-mn/gege-toli>
 
+Үгийн утга энэ өгөгдөлд ордоггүй: [toli.query.mn](https://toli.query.mn/) сайтын тусдаа багц, [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) лицензтэй. Ижил нэртэй хүний тоо [Үндэсний Статистикийн Хорооных](https://www.1212.mn/), мөн CC BY 4.0 лицензтэй.
+
 Сайтын код MIT лицензтэй.
 
 ## Баталгаа
@@ -61,7 +63,7 @@ export const terms: Record<'mn-MN' | 'en', Page> = {
 	en: {
 		title: 'Terms of contribution and use',
 		description: 'The terms for contributing to Gege Toli and for using its data.',
-		updated: '2026-11-28',
+		updated: '2026-12-24',
 		body: `Gege Toli (toli.gege.mn) is run by L'Atelier Gege LLC, registered in Mongolia. By creating an account and contributing, you accept these terms. Using the data is covered by its licence, below.
 
 ## What you contribute
@@ -99,6 +101,8 @@ An editor may block an account that breaks these terms or the [editorial policy]
 The data is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit it as:
 
 > Gege Toli contributors, CC BY 4.0, <https://github.com/gege-mn/gege-toli>
+
+The meanings are not part of this data: they are a set of their own from [toli.query.mn](https://toli.query.mn/), under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). The counts of people by name are the [National Statistics Office's](https://www.1212.mn/), also under CC BY 4.0.
 
 The site's code is licensed under MIT.
 

@@ -81,90 +81,66 @@ describe('Latest', () => {
 describe('the keys of the combobox', () => {
 	const state = (over: Partial<ListState> = {}): ListState => ({
 		open: true,
-		active: -1,
+		active: 0,
 		count: 3,
 		...over
 	});
-	const after = (s: ListState, ...keys: string[]) =>
-		keys.reduce((cur, key) => {
-			const r = onKey(cur, key);
-			return 'state' in r ? r.state : cur;
-		}, s);
+	const press = (s: ListState, key: string, atEnd = true) => onKey(s, key, { atEnd });
 
-	it('open the list with ↓ on the first option and with ↑ on the last', () => {
-		expect(onKey(state({ open: false }), 'ArrowDown')).toEqual({
-			do: 'move',
-			state: state({ active: 0 })
-		});
-		expect(onKey(state({ open: false }), 'ArrowUp')).toEqual({
-			do: 'move',
-			state: state({ active: 2 })
-		});
-		// Alt+↓ opens it without choosing, Alt+↑ closes it.
-		expect(onKey(state({ open: false }), 'ArrowDown', true)).toMatchObject({
-			state: { open: true, active: -1 }
-		});
-		expect(onKey(state({ active: 1 }), 'ArrowUp', true)).toMatchObject({
-			do: 'close',
-			state: { open: false, active: -1 }
-		});
-	});
-
-	it('walk the options round, through the field', () => {
-		expect(after(state(), 'ArrowDown').active).toBe(0);
-		expect(after(state(), 'ArrowDown', 'ArrowDown', 'ArrowDown').active).toBe(2);
-		expect(after(state(), 'ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowDown').active).toBe(-1);
-		expect(after(state(), 'ArrowUp').active).toBe(2);
-		expect(after(state({ active: 0 }), 'ArrowUp').active).toBe(-1);
-	});
-
-	it('in a column, → and ← walk the options beside it, and ↓ ↑ stay in what is typed', () => {
-		const press = (s: ListState, key: string, atEnd = true) => onKey(s, key, false, { atEnd });
-		expect(press(state(), 'ArrowRight')).toMatchObject({ state: { active: 0 } });
-		expect(press(state({ active: 0 }), 'ArrowRight')).toMatchObject({ state: { active: 1 } });
-		expect(press(state({ active: 2 }), 'ArrowRight')).toMatchObject({ state: { active: -1 } });
-		expect(press(state({ active: 0 }), 'ArrowLeft')).toMatchObject({ state: { active: -1 } });
-		expect(press(state({ active: 1 }), 'ArrowDown')).toMatchObject({ state: { active: 2 } });
+	it('walk along the options with ↓ and ↑, no further than their ends', () => {
+		expect(press(state(), 'ArrowDown')).toEqual({ do: 'move', state: state({ active: 1 }) });
+		expect(press(state({ active: 2 }), 'ArrowDown')).toMatchObject({ state: { active: 2 } });
 		expect(press(state({ active: 1 }), 'ArrowUp')).toMatchObject({ state: { active: 0 } });
+		expect(press(state(), 'ArrowUp')).toMatchObject({ state: { active: 0 } });
+		expect(press(state({ open: false, active: -1 }), 'ArrowDown')).toMatchObject({
+			state: { open: true, active: 0 }
+		});
+	});
+
+	it('walk them with → from the end of what is typed, and ← on the way back', () => {
+		expect(press(state(), 'ArrowRight')).toMatchObject({ state: { active: 1 } });
+		expect(press(state(), 'ArrowRight', false)).toEqual({ do: 'none' });
+		expect(press(state({ active: 1 }), 'ArrowRight', false)).toMatchObject({
+			state: { active: 2 }
+		});
+		expect(press(state({ active: 2 }), 'ArrowLeft')).toMatchObject({ state: { active: 1 } });
 		expect(press(state(), 'ArrowLeft')).toEqual({ do: 'none' });
-		expect(press(state(), 'ArrowUp')).toEqual({ do: 'none' });
-		expect(press(state(), 'ArrowDown', false)).toEqual({ do: 'none' });
-		expect(press(state(), 'ArrowDown')).toMatchObject({ state: { active: 0 } });
-		expect(press(state({ open: false }), 'ArrowRight')).toEqual({ do: 'none' });
-		expect(press(state({ open: false }), 'ArrowDown')).toMatchObject({ state: { active: 0 } });
+		expect(press(state({ open: false, active: -1 }), 'ArrowRight')).toEqual({ do: 'none' });
 	});
 
 	it('do nothing with no options', () => {
-		for (const key of ['ArrowDown', 'ArrowUp', 'Enter']) {
-			expect(onKey(state({ count: 0, open: false }), key)).toEqual({ do: 'none' });
+		for (const key of ['ArrowDown', 'ArrowUp', 'ArrowRight', 'Enter']) {
+			expect(press(state({ count: 0, open: false, active: -1 }), key)).toEqual({ do: 'none' });
 		}
 	});
 
-	it('choose the option under the keyboard with Enter, or else let the form submit', () => {
-		expect(onKey(state({ active: 1 }), 'Enter')).toEqual({
+	it('choose the marked option with Enter, or else let the form submit', () => {
+		expect(press(state({ active: 1 }), 'Enter')).toEqual({
 			do: 'choose',
 			index: 1,
 			state: state({ open: false, active: -1 })
 		});
-		expect(onKey(state({ active: -1 }), 'Enter')).toEqual({ do: 'none' });
-		expect(onKey(state({ open: false, active: 1 }), 'Enter')).toEqual({ do: 'none' });
+		expect(press(state({ active: -1 }), 'Enter')).toEqual({ do: 'none' });
+		expect(press(state({ open: false, active: 1 }), 'Enter')).toEqual({ do: 'none' });
 	});
 
 	it('close the list with Escape, and empty the field with a second', () => {
-		const once = onKey(state({ active: 2 }), 'Escape');
-		expect(once).toEqual({ do: 'close', state: state({ open: false, active: -1 }) });
-		expect(onKey(state({ open: false }), 'Escape')).toMatchObject({ do: 'clear' });
+		expect(press(state({ active: 2 }), 'Escape')).toEqual({
+			do: 'close',
+			state: state({ open: false, active: -1 })
+		});
+		expect(press(state({ open: false }), 'Escape')).toMatchObject({ do: 'clear' });
 	});
 
 	it('leave every other key to the field', () => {
-		for (const key of ['a', 'Home', 'End', 'ArrowLeft', 'Tab', ' ']) {
-			expect(onKey(state({ active: 1 }), key)).toEqual({ do: 'none' });
+		for (const key of ['a', 'Home', 'End', 'Tab', ' ']) {
+			expect(press(state({ active: 1 }), key)).toEqual({ do: 'none' });
 		}
 	});
 
-	it('open on new options only while the field has focus, with none chosen', () => {
-		expect(withOptions(4, true)).toEqual({ open: true, active: -1, count: 4 });
-		expect(withOptions(4, false)).toEqual({ open: false, active: -1, count: 4 });
+	it('open on new options only while the field has focus, the first one marked', () => {
+		expect(withOptions(4, true)).toEqual({ open: true, active: 0, count: 4 });
+		expect(withOptions(4, false)).toEqual({ open: false, active: 0, count: 4 });
 		expect(withOptions(0, true)).toEqual({ open: false, active: -1, count: 0 });
 	});
 });

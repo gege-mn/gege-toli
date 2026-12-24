@@ -1,0 +1,190 @@
+import { expect, test, type Page } from '@playwright/test';
+import { LANGUAGES } from '../testing/ink.ts';
+import { settled } from '../testing/settle.ts';
+
+// What every page has, used as a reader does: the search and its matches, the bichig keyboard,
+// the shelf of words, the language switch; and that nothing moves as a page comes in.
+
+const PHONE = { width: 390, height: 844 };
+const DESKTOP = { width: 1440, height: 900 };
+const SIZES = [PHONE, DESKTOP];
+
+const inWindow = (page: Page, selector: string) =>
+	page.locator(selector).evaluateAll((all) =>
+		all.every((e) => {
+			const r = e.getBoundingClientRect();
+			return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight + 1;
+		})
+	);
+
+/** How far the current word stands from the middle of the shelf. */
+const offMiddle = (page: Page) =>
+	page.evaluate(() => {
+		const strip = document.querySelector('.shelf .strip')!.getBoundingClientRect();
+		const word = document.querySelector('.shelf [aria-current="page"]')!.getBoundingClientRect();
+		return Math.round((word.left + word.right) / 2 - (strip.left + strip.right) / 2);
+	});
+
+/** How much of the page has moved since it began to come in, as browsers score it. */
+const shifted = (page: Page) =>
+	page.evaluate(
+		() =>
+			new Promise<number>((done) => {
+				let sum = 0;
+				new PerformanceObserver((list) => {
+					for (const entry of list.getEntries())
+						sum += (entry as PerformanceEntry & { value: number }).value;
+				}).observe({ type: 'layout-shift', buffered: true });
+				setTimeout(() => done(sum), 100);
+			})
+	);
+
+test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: 'reduce' }));
+
+for (const language of LANGUAGES) {
+	const at = (path: string) => `${language.prefix}${path}` || '/';
+
+	for (const size of SIZES) {
+		test.describe(`${language.id} at ${size.width}×${size.height}`, () => {
+			test.use({ viewport: size });
+
+			for (const path of ['', '/w/12299', '/search?q=ном', '/names'])
+				test(`nothing moves as ${path || 'the home page'} comes in`, async ({ page }) => {
+					await page.goto(at(path));
+					await settled(page);
+					expect(await shifted(page)).toBeLessThan(0.01);
+				});
+
+			test('what matches stands on the shelf as one types, and the keys walk along it', async ({
+				page
+			}) => {
+				await page.goto(at('/about'));
+				await settled(page);
+				const field = page.getByRole('combobox');
+				await field.fill('ном');
+				const options = page.getByRole('option');
+				await expect(options.first()).toBeVisible();
+				await expect(options.first()).toHaveAttribute('aria-selected', 'true');
+				expect(await inWindow(page, '[role="option"][aria-selected="true"]')).toBe(true);
+				await field.press('ArrowRight');
+				await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
+				await field.press('ArrowLeft');
+				await field.press('Enter');
+				await expect(page).toHaveURL(new RegExp(`${language.prefix}/w/\\d+$`));
+				await expect(field).toHaveValue('ном');
+				await expect(page.getByRole('listbox')).toHaveCount(0);
+			});
+
+			test('the word of the page stands in the middle of its shelf', async ({ page }) => {
+				await page.goto(at('/w/12299'));
+				await settled(page);
+				expect(Math.abs(await offMiddle(page))).toBeLessThanOrEqual(2);
+				const next = page.locator('.shelf li:has([aria-current="page"]) + li a');
+				const href = await next.getAttribute('href');
+				await next.click();
+				await expect(page).toHaveURL(new RegExp(`${href}$`));
+				await expect(page.locator(`.shelf a[href="${href}"]`)).toHaveAttribute(
+					'aria-current',
+					'page'
+				);
+				await expect.poll(() => offMiddle(page).then(Math.abs)).toBeLessThanOrEqual(2);
+			});
+
+			test('the shelf goes on at both ends, and stays where it was', async ({ page }) => {
+				await page.goto(at('/w/12299'));
+				await settled(page);
+				const words = page.locator('.shelf li');
+				const before = await words.count();
+				const strip = page.locator('.shelf .strip');
+				await strip.evaluate((e) => e.scrollTo({ left: e.scrollWidth, behavior: 'instant' }));
+				await expect.poll(() => words.count()).toBeGreaterThan(before);
+				const after = await words.count();
+				await strip.evaluate((e) => e.scrollTo({ left: 0, behavior: 'instant' }));
+				await expect.poll(() => words.count()).toBeGreaterThan(after);
+				// The words that came in stand before what was seen, which has not moved.
+				await expect.poll(() => strip.evaluate((e) => e.scrollLeft)).toBeGreaterThan(400);
+			});
+
+			test('the bichig keyboard opens in the window and writes what is searched', async ({
+				page
+			}) => {
+				await page.goto(at('/about'));
+				await settled(page);
+				await page
+					.locator('header')
+					.getByRole('button', { name: /бичгээр|bichig/i })
+					.click();
+				const dialog = page.getByRole('dialog');
+				await expect(dialog).toBeVisible();
+				expect(await inWindow(page, 'dialog[open]')).toBe(true);
+				expect(
+					await inWindow(page, 'dialog[open] button[type="submit"], dialog[open] footer button')
+				).toBe(true);
+			});
+		});
+	}
+
+	test(`the keys walk along the shelf, one stop for all of it: ${language.id}`, async ({
+		page
+	}) => {
+		await page.goto(at('/w/12299'));
+		await settled(page);
+		await page.locator('.shelf [aria-current="page"]').focus();
+		const next = await page
+			.locator('.shelf li:has([aria-current="page"]) + li a')
+			.getAttribute('data-id');
+		await page.keyboard.press('ArrowRight');
+		await expect(page.locator(`.shelf a[data-id="${next}"]`)).toBeFocused();
+		await expect(page.locator('.shelf a[tabindex="0"]')).toHaveCount(1);
+	});
+
+	test(`the language switch leads to the same page: ${language.id}`, async ({ page }) => {
+		await page.goto(at('/w/12299'));
+		const open = page.locator('header button.open');
+		await open.click();
+		for (const other of LANGUAGES)
+			await expect(
+				page.locator(`header a[hreflang][href="${other.prefix}/w/12299"]`)
+			).toBeVisible();
+		await page.keyboard.press('Escape');
+		await expect(page.locator('header a[hreflang]').first()).toBeHidden();
+		await expect(open).toBeFocused();
+	});
+
+	test(`the first stop of the keyboard leads past the head: ${language.id}`, async ({ page }) => {
+		await page.goto(at('/about'));
+		await settled(page);
+		await page.keyboard.press('Tab');
+		await expect(page.locator('.skip')).toBeFocused();
+		await page.keyboard.press('Enter');
+		await expect(page.locator('main')).toBeFocused();
+	});
+}
+
+test('a browser that reads Cyrillic is offered it once, in the head, and nothing moves', async ({
+	browser
+}) => {
+	for (const width of [320, 390, 1280]) {
+		const context = await browser.newContext({
+			locale: 'mn-MN',
+			viewport: { width, height: 800 }
+		});
+		const page = await context.newPage();
+		await page.goto('/w/12299');
+		const offer = page.locator('.offer');
+		await expect(offer.locator('a')).toHaveAttribute('href', '/mn/w/12299');
+		expect(await shifted(page), String(width)).toBeLessThan(0.01);
+		const inside = await offer.evaluate((el) => {
+			const own = el.getBoundingClientRect();
+			const next = el.nextElementSibling!.getBoundingClientRect();
+			return own.left >= 0 && own.right <= next.left && next.right <= innerWidth;
+		});
+		expect(inside, String(width)).toBe(true);
+		await offer.locator('button').click();
+		await expect(offer).toHaveCount(0);
+		await page.reload();
+		await settled(page);
+		await expect(offer).toHaveCount(0);
+		await context.close();
+	}
+});

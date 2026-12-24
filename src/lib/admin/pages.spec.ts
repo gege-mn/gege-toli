@@ -1,9 +1,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { toScript } from '#lib/bichig/roman.ts';
 import type { Locale } from '#lib/paraglide/runtime.js';
 import { first } from '#lib/server/db.ts';
 import { getEntry } from '#lib/server/entries.ts';
 import {
 	addComment,
+	demote,
 	editEntry,
 	openRequests,
 	openSuggestion,
@@ -52,6 +54,7 @@ import {
 } from '../../routes/admin/rollback/+page.server.ts';
 import Rollback from '../../routes/admin/rollback/+page.svelte';
 import { adminEvent, type AdminRequest } from './admin-event.test-helper.ts';
+import { STEPS } from './steps.ts';
 import type { LayoutServerData as LayoutData } from '../../routes/admin/$types';
 import type { PageServerData as OverviewData } from '../../routes/admin/$types';
 import type { PageServerData as EntryData } from '../../routes/admin/entry/[id]/$types';
@@ -96,6 +99,39 @@ async function view(path: string, load: (e: never) => unknown, r: Req) {
 
 const roleOf = async (id: number) =>
 	(await first<{ role: string }>(db, 'SELECT role FROM users WHERE id = ?', id))?.role;
+
+const attribute = (tag: string, name: string) =>
+	unescaped(new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1] ?? '');
+const unescaped = (html: string) =>
+	html
+		.replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+		.replace(/&quot;/g, '"')
+		.replace(/&lt;/g, '<')
+		.replace(/&amp;/g, '&');
+
+/** What a browser without JavaScript would post of the page's form for `action`, untouched. */
+function posted(body: string, action: string): Record<string, string> {
+	const form = body
+		.split(/(?=<form )/)
+		.find((part) => part.startsWith('<form ') && attribute(part, 'action') === action)!
+		.split('</form>')[0];
+	const out: Record<string, string> = {};
+	for (const [tag, name] of form.matchAll(/<input [^>]*?\sname="([^"]+)"[^>]*>/g)) {
+		const picked = !/type="(?:checkbox|radio)"/.test(tag) || /\schecked/.test(tag);
+		if (picked) out[name] = attribute(tag, 'value') || (/type="checkbox"/.test(tag) ? 'on' : '');
+	}
+	for (const [, name, text] of form.matchAll(
+		/<textarea [^>]*?\sname="([^"]+)"[^>]*>([\s\S]*?)<\/textarea>/g
+	))
+		out[name] = unescaped(text);
+	for (const [, name, options] of form.matchAll(
+		/<select [^>]*?\sname="([^"]+)"[^>]*>([\s\S]*?)<\/select>/g
+	)) {
+		const chosen = /<option [^>]*\sselected[^>]*>/.exec(options);
+		if (chosen) out[name] = attribute(chosen[0], 'value');
+	}
+	return out;
+}
 
 /** Posts a form to an action, as `user`. */
 async function post(
@@ -659,6 +695,73 @@ describe('/admin/entry/[id]', () => {
 		expect((await load(id, as(ED))).entry.word.status).toBe('ruled');
 	});
 
+	it('gives an entry back as it is when its form is posted untouched', async () => {
+		const aimag = await seed(
+			db,
+			word('dorunaγobi', { cyrillic: ['Дорноговь'], names: ['aimag', 'place'], en: 'Dornogovi' })
+		);
+		const ids = [
+			await seed(
+				db,
+				word('usu', {
+					cyrillic: ['ус', 'жижиг, дунд ус'],
+					short: ['Ж.У'],
+					en: 'water',
+					pos: 'noun',
+					misspellings: [{ roman: 'uso', bichig: toScript('uso') }],
+					unstableN: true
+				})
+			),
+			await seed(
+				db,
+				word('sayinsangda', { cyrillic: ['Сайншанд'], names: ['soum'], within: [aimag] })
+			),
+			await seed(
+				db,
+				word('mongγul', {
+					roman: 'mongγul ulus',
+					bichig: toScript('mongγul ulus'),
+					cyrillic: ['Монгол Улс'],
+					names: ['country'],
+					code: 'MN',
+					short: ['МУ'],
+					en: 'Mongolia'
+				})
+			),
+			await seed(
+				db,
+				word('čečeg', {
+					cyrillic: ['Цэцэг'],
+					names: ['person'],
+					en: 'Tsetseg',
+					origin: ['mn'],
+					bearers: 12
+				})
+			),
+			aimag
+		];
+		for (const locale of LOCALES) {
+			for (const id of ids) {
+				const params = { id: String(id) };
+				const data = await view(`/admin/entry/${id}`, entryLoad, { user: as(ED), params, locale });
+				const { body } = renderIn(locale, Entry, { data, form: null } as never, {
+					path: `/admin/entry/${id}`
+				});
+				const fields = { ...posted(body, '?/edit'), reason: 'r' };
+				const { unstableN, short, en, ...always } = (data as EntryData).edit;
+				expect(fields, `${locale} ${id}`).toMatchObject({
+					...always,
+					...(unstableN ? { unstableN } : {}),
+					...(always.names === 'person' ? {} : { short, en })
+				});
+				expect(await act(id, 'edit', as(ED), fields), `${locale} ${id}`).toMatchObject({
+					kind: 'fail',
+					data: { code: 'unchanged' }
+				});
+			}
+		}
+	});
+
 	it('files a change to a ruled entry for a second editor, unless the owner makes it', async () => {
 		const id = await seed(db, word('aγula', { status: 'ruled', review: review() }));
 		const other = await seed(db, word('aγulan'));
@@ -754,7 +857,7 @@ describe('the pages, in each language', () => {
 				{ data: await pageOf(locale, '/admin', overviewLoad) } as never,
 				{ path: '/admin' }
 			);
-			check(locale, o.body, [say('Хүн', 'Хүн', 'People')]);
+			check(locale, o.body, [say('Хүмүүс', 'Хүмүүс', 'People')]);
 
 			const p = renderIn(
 				locale,
@@ -789,6 +892,46 @@ describe('the pages, in each language', () => {
 			);
 			check(locale, failed.body, ['typed', 'role="alert"']);
 		}
+	});
+
+	it('open the confirmation of every step offered, with its form where it stands', async () => {
+		await db
+			.prepare(
+				"INSERT INTO passkeys (id, user_id, public_key, counter, created_at) VALUES ('p5', 5, 'k', 0, '')"
+			)
+			.run();
+		const opened = async (user: SessionUser, n: number) => {
+			const path = `/admin/people/${n}`;
+			const params = { n: String(n) };
+			const steps: string[] = [];
+			for (const step of STEPS) {
+				const data = await pageOf('en', `${path}?do=${step}`, personLoad, params, user);
+				const { body } = renderIn('en', Person, { data, form: null } as never, { path });
+				const offered = (data as PersonData).step === step;
+				expect(body.includes(`action="?do=${step}&amp;/${step}"`), step).toBe(offered);
+				if (offered) steps.push(step);
+			}
+			return steps;
+		};
+		expect(await opened(as(OWNER), CARA)).toEqual([
+			'promote',
+			'block',
+			'setRole',
+			'clearPasskeys',
+			'verify'
+		]);
+		await db
+			.prepare("UPDATE users SET verified = '{}', blocked_at = '2026-11-28' WHERE id = ?")
+			.bind(CARA)
+			.run();
+		expect(await opened(as(OWNER), CARA)).toEqual([
+			'unblock',
+			'setRole',
+			'clearPasskeys',
+			'unverify'
+		]);
+		await demote(db, as(ED), EVE, { to: 'reviewer', reason: 'quiet' });
+		expect(await opened(as(OWNER), EVE)).toEqual(expect.arrayContaining(['agree', 'cancel']));
 	});
 
 	it('render the rollback’s dry run with its seal, and the entry’s forms', async () => {

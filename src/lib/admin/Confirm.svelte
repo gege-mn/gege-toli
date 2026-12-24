@@ -1,9 +1,7 @@
 <script lang="ts">
 	// The second step of every admin action, which works without JavaScript:
-	// the action's button opens this, which says what will happen, asks why,
-	// and posts. Going back is a link. It sits on a soft ground, red when the
-	// action is dangerous; across its parts go down, in the bichig site they
-	// stand in columns, left to right.
+	// the action's link or fold opens this, which says what will happen, asks
+	// why, and posts.
 	import type { Snippet } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
@@ -19,12 +17,14 @@
 	type Props = {
 		/** The form's action, `?…&/name`. */
 		action: string;
-		title: Label;
+		/** Its heading, where nothing around it (`{id}-title`) says it already. */
+		title?: Label;
 		/** What will happen, one point each. */
 		points: readonly Label[];
 		submit: Label;
 		tone?: 'primary' | 'danger';
-		cancel: string;
+		/** Back without doing it; a fold is closed instead. */
+		cancel?: string;
 		/** Hidden fields the action reads. */
 		hidden?: Record<string, string | number>;
 		/** Asks why, and requires it. */
@@ -59,105 +59,79 @@
 
 	const vertical = isVertical();
 
-	// Opened by an action's button (`?do=`), it may be screens away from it.
-	let section = $state<HTMLElement>();
+	// Opened by an action's link (`?do=`), it may be screens away from it.
+	let root = $state<HTMLElement>();
 	afterNavigate(({ type }) => {
-		if (section && type !== 'enter' && page.url.searchParams.has('do')) show(section);
+		if (root && type !== 'enter' && page.url.searchParams.has('do')) show(root);
 	});
 </script>
 
-<section
-	bind:this={section}
-	class={['confirm', tone, vertical ? 'cv' : 'ch']}
-	aria-labelledby="{id}-title"
+<svelte:element
+	this={title ? 'section' : 'div'}
+	bind:this={root}
+	class={['confirm', vertical ? 'v' : 'h']}
+	aria-labelledby={title ? `${id}-title` : undefined}
 >
-	<h2 id="{id}-title" class="title"><Text of={title} /></h2>
-	<ul class={['points', vertical && 'v']}>
-		{#each points as point, i (i)}<li><Text of={point} /></li>{/each}
-	</ul>
-	{#if failure}<Refusal code={failure.code} problems={failure.problems} />{/if}
-	<form method="POST" {action} class={['form', vertical && 'v']}>
-		{#each Object.entries(hidden) as [name, value] (name)}
-			<input type="hidden" {name} {value} />
-		{/each}
-		{@render fields?.()}
-		{#if reason}
-			<TextArea
-				label={m.admin_reason}
-				hint={reasonHint ?? m.admin_reasonHint}
-				name="reason"
-				required
-				error={failure?.problems.some((p) => p.startsWith('reason is required'))
-					? m.ed_errRequired
-					: undefined}
-				maxlength={1000}
-				rows={3}
-				value={values.reason ?? ''}
-				id="{id}-reason"
-			/>
-		{/if}
-		<div class="buttons">
-			<Button label={submit} type="submit" variant={tone} {disabled} />
-			<Button label={m.admin_cancel} href={cancel} variant="quiet" />
-		</div>
-	</form>
-</section>
+	{#if title}<h4 id="{id}-title"><Text of={title} /></h4>{/if}
+	<div class="inside">
+		<ul class="points">
+			{#each points as point (point)}<li><Text of={point} /></li>{/each}
+		</ul>
+		{#if failure}<Refusal code={failure.code} problems={failure.problems} />{/if}
+		<form method="POST" {action}>
+			{#each Object.entries(hidden) as [name, value] (name)}
+				<input type="hidden" {name} {value} />
+			{/each}
+			{@render fields?.()}
+			{#if reason}
+				<TextArea
+					label={m.admin_reason}
+					hint={reasonHint ?? m.admin_reasonHint}
+					name="reason"
+					required
+					error={failure?.problems.some((p) => p.startsWith('reason is required'))
+						? m.ed_errRequired
+						: undefined}
+					maxlength={1000}
+					rows={3}
+					value={values.reason ?? ''}
+					id="{id}-reason"
+				/>
+			{/if}
+			<div class="buttons">
+				<Button label={submit} type="submit" variant={tone} {disabled} />
+				{#if cancel}<Button label={m.admin_cancel} href={cancel} variant="quiet" />{/if}
+			</div>
+		</form>
+	</div>
+</svelte:element>
 
 <style>
 	.confirm {
-		display: flex;
-		gap: 1rem;
-		border-radius: 1.25rem;
-		background: color-mix(in srgb, var(--color-acc) 7%, transparent);
+		width: 100%;
+		max-width: 40rem;
 	}
 
-	.confirm.danger {
-		background: color-mix(in srgb, var(--color-danger) 7%, transparent);
-	}
-
-	.danger .title {
-		color: var(--color-danger);
-	}
-
-	.ch {
-		flex-direction: column;
-		padding: 1.25rem 1.375rem 1.375rem;
-	}
-
-	.cv {
-		flex: none;
-		flex-direction: row;
-		align-items: flex-start;
-		max-height: var(--room);
-		padding: 1.25rem 1rem;
-	}
-
-	/* The block's height is only a cap, so each column needs its own. */
-	.cv :global(.mongol),
-	.cv .form :global(.mongol) {
-		max-height: calc(var(--room) - 2.5rem);
-	}
-
-	.title {
+	h4 {
 		margin: 0;
 		font-size: 1.1875rem;
 		font-weight: 600;
+		line-height: 1.35;
+	}
+
+	.inside,
+	form {
+		display: grid;
+		gap: 1.25rem;
 	}
 
 	.points {
-		display: flex;
-		flex-direction: column;
+		display: grid;
 		gap: 0.375rem;
 		margin: 0;
-		padding-left: 1.25rem;
+		padding: 0;
 		line-height: 1.5;
-		list-style: disc;
-	}
-
-	.form {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
+		list-style: none;
 	}
 
 	.buttons {
@@ -166,32 +140,35 @@
 		gap: 0.5rem;
 	}
 
-	/* In columns: each point a column, the fields and the buttons after them. */
-	.points.v {
-		flex-direction: row;
+	.h {
+		display: grid;
 		gap: 0.75rem;
-		max-height: 100%;
-		padding: 0;
-		list-style: none;
 	}
 
-	.points.v :global(.mongol) {
-		--leading: 1.6;
-		max-height: calc(var(--room) - 2.5rem);
+	/* Its heading stands at the left of it all. */
+	section.v {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 1rem;
 	}
 
-	.form.v {
-		flex-direction: row;
-		align-items: flex-start;
-		max-height: 100%;
+	.v h4 {
+		font-size: 1.375rem;
 	}
 
-	.form.v .buttons {
-		flex-direction: row;
+	.v h4 :global(.mongol) {
+		--leading: 1.25;
 	}
 
-	.title :global(.mongol) {
-		--leading: 1.3;
-		max-height: 100%;
+	.v .points {
+		--down: 16rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1rem;
+		font-size: 1.1875rem;
+	}
+
+	.v .points :global(.mongol) {
+		--leading: 1.45;
 	}
 </style>

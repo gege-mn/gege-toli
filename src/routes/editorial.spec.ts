@@ -384,7 +384,7 @@ describe('/new', () => {
 		]);
 	});
 
-	it('renders in every language, telling that a draft is to be checked', async () => {
+	it('renders in every language, with the entries it may be and a way from Cyrillic', async () => {
 		const data = dataOf(await load(newPage, { db, path: '/new', user: as(CARA) }));
 		const form = {
 			checked: true,
@@ -405,7 +405,7 @@ describe('/new', () => {
 			expect(body).toContain('formaction="?/check"');
 			expect(body).toContain('action="?/send"');
 		}
-		expect(show('en', NewPage, data, '/new', '/new').body).toContain('the converter’s guess');
+		expect(show('en', NewPage, data, '/new', '/new').body).toContain('Write from Cyrillic');
 		expect(show('mn-Mong', NewPage, data, '/new', '/new', form).body).toContain('цаас');
 	});
 });
@@ -647,13 +647,14 @@ describe('/suggestions/[n]', () => {
 		expect(body).not.toContain('Pass to the editors');
 	});
 
-	it('gives an editor one decision form, turning it down from the same form', async () => {
+	it('gives an editor a way to agree and one to turn it down, each asking for its own box', async () => {
 		const s = await onTsaas();
 		const data = dataOf<Datas['one']>(await load(onePage, { db, ...at(s.id), user: as(ED) }));
 		const { body } = show('en', OnePage, data, `/suggestions/${s.id}`, '/suggestions/[n]');
-		expect(body.match(/name="confirm"/g)).toHaveLength(1);
+		expect(body.match(/name="confirm"/g)).toHaveLength(2);
 		expect(body).toContain('action="?/accept"');
-		expect(body).toContain('formaction="?/reject"');
+		expect(body).toContain('action="?/reject"');
+		expect(body).not.toContain('action="?/propose"');
 		expect(body).toContain('A reviewer checks the evidence');
 		expect(body).not.toMatch(/#\d+/);
 	});
@@ -776,27 +777,93 @@ describe('/review', () => {
 			await load(reviewPage, { db, path: '/review?tab=pending', user: as(ED) })
 		);
 		expect(ed.counts).toEqual({ open: 1, proposed: 0, pending: 0, split: 1 });
-		expect(ed.items).toEqual([]);
+		expect(ed).toMatchObject({ queue: [], at: null, suggestion: null, entry: null });
 		const eve = dataOf<Datas['review']>(
 			await load(reviewPage, { db, path: '/review?tab=pending', user: as(EVE) })
 		);
 		expect(eve.counts.pending).toBe(1);
-		expect(eve.items.map((i) => i.id)).toEqual([s.id]);
+		expect(eve.queue.map((one) => one.id)).toEqual([s.id]);
 		const split = dataOf<Datas['review']>(
 			await load(reviewPage, { db, path: '/review?tab=split', user: as(REV) })
 		);
-		expect(split.entries.map((e) => e.id)).toEqual([A]);
+		expect(split.queue.map((one) => one.id)).toEqual([A]);
+		expect(split).toMatchObject({ at: A, suggestion: null, entry: { word: { id: A } } });
 		expect(split.editor).toBe(false);
 	});
 
-	it('renders in every language, with counts and next steps', async () => {
-		await onTsaas();
+	/** Two that wait: the newest, and the one after it. */
+	async function two() {
+		const older = await onTsaas();
+		const newer = await openSuggestion(db, as(CARL), {
+			wordId: ABDAG,
+			proposal: { ...(await base(ABDAG)), pos: 'noun' },
+			evidence: 'x'
+		});
+		return [newer.id, older.id];
+	}
+
+	it('shows one at a time: the one asked for, or the first that waits', async () => {
+		const [first, second] = await two();
+		const at = async (query: string) =>
+			dataOf<Datas['review']>(
+				await load(reviewPage, { db, path: `/review${query}`, user: as(REV) })
+			);
+		const data = await at('');
+		expect(data).toMatchObject({ at: first, queue: [{ id: first }, { id: second }], next: null });
+		expect(data.suggestion?.offer).toMatchObject({ editor: false, may: { propose: true } });
+		expect(JSON.parse(JSON.stringify(data))).toEqual(data);
+		expect((await at(`?at=${second}`)).suggestion?.view.suggestion.id).toBe(second);
+		expect((await at('?at=999')).at).toBe(first);
+	});
+
+	it('decides the one it shows, and goes on to the one after it', async () => {
+		const [first, second] = await two();
+		const reject = (form: Record<string, string>, user = REV) =>
+			act(reviewPage, 'reject', { db, path: '/review', user: as(user), form });
+		const one = { n: String(first), next: String(second), code: 'spam' };
+		expect(await reject({ code: 'spam', confirm: '1' })).toEqual({ kind: 'error', status: 404 });
+		const unread = await reject(one);
+		expect(failed(unread).errors).toEqual({ confirm: 'confirm' });
+		expect(unread).toMatchObject({ data: { action: 'reject', n: first } });
+		expect(failed(await reject({ ...one, confirm: '1' }, CARA)).status).toBe(403);
+		expect(redirectTo(await reject({ ...one, confirm: '1' }))).toBe(
+			`/en/review?at=${second}&done=rejected`
+		);
+		expect((await loadSuggestion(db, first))?.state).toBe('rejected');
+		const last = await act(reviewPage, 'propose', {
+			db,
+			path: '/review?tab=open&before=99',
+			user: as(REV),
+			form: { n: String(second), confirm: '1' }
+		});
+		expect(redirectTo(last)).toBe('/en/review?before=99&done=proposed');
+	});
+
+	it('says why it was refused beside the one it is about, and on top of any other', async () => {
+		const [first, second] = await two();
+		const data = dataOf(await load(reviewPage, { db, path: '/review', user: as(REV) }));
+		const page = (form: unknown) => show('en', ReviewPage, data, '/review', '/review', form).body;
+		const asked = page({ action: 'reject', n: first, errors: { code: 'choose' } });
+		expect(asked).toMatch(/<details[^>]* open/);
+		const late = page({ action: 'reject', n: second, errors: { form: 'state' } });
+		expect(late).not.toMatch(/<details[^>]* open/);
+		expect(late).toContain('role="alert"');
+	});
+
+	it('renders in every language, with what can be done and the way to the next', async () => {
+		const [first, second] = await two();
 		const data = dataOf(await load(reviewPage, { db, path: '/review', user: as(ED) }));
 		for (const locale of LOCALES) {
 			const { body } = show(locale, ReviewPage, data, '/review', '/review');
-			expect(body).toContain(`/suggestions/`);
+			expect(body).toContain(`/suggestions/${first}#comments`);
+			expect(body).toContain(`action="?at=${first}&amp;/accept"`);
+			expect(body).toContain(`action="?at=${first}&amp;/reject"`);
+			expect(body).toContain(`name="n" value="${first}"`);
+			expect(body).toContain(`name="next" value="${second}"`);
 		}
-		expect(show('en', ReviewPage, data, '/review', '/review').body).toContain('Check it');
+		expect(show('en', ReviewPage, data, '/review', '/review').body).toMatch(
+			new RegExp(`href="/en/review\\?at=${second}" rel="next"`)
+		);
 		const split = dataOf(await load(reviewPage, { db, path: '/review?tab=split', user: as(ED) }));
 		expect(show('mn-Mong', ReviewPage, split, '/review', '/review').body).toContain(
 			`/w/${A}/split`
@@ -872,6 +939,13 @@ describe('/w/[id]/split', () => {
 		});
 		const stale = failed(await post({ move: ['аа'], reason: 'x', confirm: '1', version: '9' }));
 		expect(stale).toEqual({ status: 409, errors: { form: 'stale' } });
+	});
+
+	it('says of what moves why else the parts’ Cyrillic was refused', async () => {
+		await seed(db, word('ab-a', { cyrillic: ['аа'], variantOf: A }));
+		const form = { move: ['аа'], kind: 'stem', reason: 'Two words.', confirm: '1' };
+		const r = failed(await act(splitPage, 'split', { db, ...at(A), user: as(ED), form }));
+		expect(r.errors.parts).toBe('variant');
 	});
 
 	it('waits for a second editor on a ruled entry', async () => {

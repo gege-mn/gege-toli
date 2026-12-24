@@ -1,32 +1,33 @@
 <script lang="ts">
-	// One person, for editors: who they are, what they have done, how near the
-	// next role they stand, their role and block history, and what this editor
-	// may do about them. Each action opens its confirmation here (`?do=`),
-	// which says what will happen and asks why, and works without JavaScript.
+	// One person, for editors: who they are, what waits for a second editor, what this editor may do
+	// about them, how near the next role they stand, what they have done, and their role and block
+	// history. Each action opens its confirmation where it stands (`?do=`), which says what will
+	// happen and asks why, and works without JavaScript.
+	import Fold from '#lib/ui/Fold.svelte';
 	import Confirm from '#lib/admin/Confirm.svelte';
-	import Stats from '#lib/ui/Stats.svelte';
-	import EmptyState from '#lib/ui/EmptyState.svelte';
-	import Figure from '#lib/ui/Figure.svelte';
-	import { formatNumber, roleLabel, sayDate, sayFigures } from '#lib/ui/format.ts';
+	import { actionsOn, answersTo, type Confirmation } from '#lib/admin/confirmations.ts';
+	import Facts from '#lib/admin/Facts.svelte';
 	import FreeText from '#lib/admin/FreeText.svelte';
-	import { REQUEST, THRESHOLD, THRESHOLDS_FOR, type Threshold } from '#lib/admin/labels.ts';
-	import { numbered, spokenName } from '#lib/people.ts';
+	import { THRESHOLD, THRESHOLDS_FOR } from '#lib/admin/labels.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
 	import RequestItem from '#lib/admin/RequestItem.svelte';
-	import RoleBadge from '#lib/admin/RoleBadge.svelte';
 	import RoleChangeItem from '#lib/admin/RoleChangeItem.svelte';
-	import Section from '#lib/admin/Section.svelte';
+	import Rows from '#lib/admin/Rows.svelte';
 	import type { Outcome, Step } from '#lib/admin/steps.ts';
 	import { m } from '#lib/paraglide/messages.js';
+	import { numbered, spokenName } from '#lib/people.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
-	import Badge from '#lib/ui/Badge.svelte';
-	import Button from '#lib/ui/Button.svelte';
+	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { formatNumber, roleLabel, sayFigures } from '#lib/ui/format.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
+	import Part from '#lib/ui/Part.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import type { Label, Message } from '#lib/ui/words.ts';
+	import When from '#lib/ui/When.svelte';
+	import type { Message } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -38,8 +39,8 @@
 	const fresh = $derived(data.viewer.passkeyFresh && data.viewer.ready);
 	const here = $derived(localize(`/admin/people/${p.id}`));
 	const open = (step: Step) => `${here}?do=${step}`;
-	const post = (step: Step) => `?do=${step}&/${step}`;
-	const failed = (step: Step) => (form && form.form === step ? form : null);
+	const actions = $derived(actionsOn(can));
+	const answers = $derived(answersTo(can));
 
 	const DONE: Record<Outcome, Message> = {
 		promoted: m.admin_donePromoted,
@@ -57,665 +58,446 @@
 
 	const next = $derived(d.eligibility.next);
 	const unmet = $derived(d.eligibility.next === null ? [] : d.eligibility.unmet);
-	const thresholds = $derived<Threshold[]>(next ? THRESHOLDS_FOR[next] : []);
-
-	/** Second-editor points, when the step waits for one. */
-	const waits = (mode: 'direct' | 'request' | undefined): Label[] =>
-		mode === 'request' ? [m.admin_pointRequest] : [];
+	const work = $derived([
+		{ label: m.admin_statSuggested, count: d.stats.suggested },
+		...[
+			{ label: m.admin_statAccepted, count: d.stats.accepted },
+			{ label: m.admin_statRejected, count: d.stats.rejected },
+			{ label: m.admin_statWithdrawn, count: d.stats.withdrawn },
+			{ label: m.admin_statOpen, count: d.stats.open },
+			{ label: m.admin_statDecisions, count: d.stats.decisions },
+			{ label: m.admin_statVotes, count: d.stats.votes },
+			{ label: m.admin_statComments, count: d.stats.comments }
+		].filter((fact) => fact.count > 0)
+	]);
 
 	const title = $derived(p.name ? spokenName(p.name, p.id) : numbered(p.id));
 </script>
 
 <Seo title={m.seo_adminPersonTitle({ name: title })} path={`/admin/people/${p.id}`} index={false} />
 
-<div class={['page', vertical ? 'v' : 'h']}>
-	<header class="intro">
-		<h1><PersonName id={p.id} name={p.name} link={false} number /></h1>
-		<div class="badges">
-			<RoleBadge role={p.role} />
-			{#if p.blockedAt}<Badge label={m.admin_blocked} tone="danger" look="outline" />{/if}
-			{#if p.deleted}<Badge label={m.admin_deleted} tone="neutral" look="dashed" />{/if}
-			{#if p.display === 'numbered'}<Badge label={m.admin_shownByNumber} />{/if}
-			{#if p.verified}<Badge label={m.admin_nameChecked} tone="ok" icon="done" />{/if}
-			<span class="joined">
-				<Text of={m.admin_joined} />
-				<span class="figure"><Figure of={sayDate(p.createdAt)} /></span>
-			</span>
-		</div>
-		<div class="links">
-			<Button
-				label={m.admin_publicProfile}
-				href={localize(`/u/${p.id}`)}
-				size="sm"
-				variant="quiet"
-			/>
-			{#if can.rollback}
-				<Button
-					label={m.admin_rollbackThem}
-					href={localize(`/admin/rollback?of=${p.id}`)}
-					size="sm"
-					variant="quiet"
-					icon="changes"
+{#snippet confirm(it: Confirmation)}
+	{@const failed = form && form.form === it.step ? form : null}
+	<Confirm
+		id={it.step}
+		action="?do={it.step}&/{it.step}"
+		title={it.title}
+		points={it.points}
+		submit={it.submit}
+		tone={it.danger ? 'danger' : 'primary'}
+		cancel={here}
+		hidden={it.request === undefined ? {} : { request: it.request }}
+		reason={it.reason !== undefined}
+		reasonHint={it.reason?.hint}
+		disabled={!fresh || it.barred}
+		values={failed?.values}
+		failure={failed}
+	>
+		{#snippet fields()}
+			{#if it.roles}
+				<Select
+					label={it.roles.label}
+					name="to"
+					options={it.roles.options.map((role) => ({ value: role, label: roleLabel(role) }))}
+					value={it.roles.options.find((role) => role === failed?.values.to) ?? it.roles.options[0]}
 				/>
 			{/if}
+		{/snippet}
+	</Confirm>
+{/snippet}
+
+{#snippet by(label: Message, id: number)}
+	<span class="by">
+		<Text of={label} />
+		<PersonName {id} name={d.names[id]} />
+	</span>
+{/snippet}
+
+<div class={['about', vertical && 'v']}>
+	<header>
+		<h2><PersonName id={p.id} name={p.name} link={false} number /></h2>
+		<div class="facts">
+			<span class="role"><Text of={roleLabel(p.role)} /></span>
+			{#if p.deleted}<span><Text of={m.admin_deleted} /></span>{/if}
+			{#if p.verified}<span><Text of={m.admin_nameChecked} /></span>{/if}
+			{#if p.display === 'numbered'}<span><Text of={m.admin_shownByNumber} /></span>{/if}
+			<span class="fact"><Text of={m.admin_joined} /><When at={p.createdAt} /></span>
+			<span class="fact">
+				<Text of={m.admin_statPasskeys} /><span class="figure">{formatNumber(d.passkeys)}</span>
+			</span>
 		</div>
+		<p class="links">
+			<a href={localize(`/u/${p.id}`)}><Text of={m.admin_publicProfile} /></a>
+			{#if can.rollback}
+				<a href={localize(`/admin/rollback?of=${p.id}`)}><Text of={m.admin_rollbackThem} /></a>
+			{/if}
+		</p>
 	</header>
 
-	{#if data.done}
-		<Notice tone="success" text={DONE[data.done]} live />
-	{/if}
+	{#if data.done}<Notice tone="success" text={DONE[data.done]} live />{/if}
 
-	{#if data.step === 'promote' && can.promote}
-		{@const pr = can.promote}
-		<Confirm
-			id="promote"
-			action={post('promote')}
-			title={pr.to === 'editor' ? m.admin_promoteEditorTitle : m.admin_promoteReviewerTitle}
-			points={[
-				pr.to === 'editor' ? m.admin_pointEditor : m.admin_pointReviewer,
-				...waits(pr.mode),
-				m.admin_pointPublic,
-				...(pr.eligible ? [] : [m.admin_pointNotEligible])
-			]}
-			submit={pr.mode === 'request' ? m.admin_askSecond : m.admin_promote}
-			cancel={here}
-			disabled={!fresh || !pr.eligible}
-			values={failed('promote')?.values}
-			failure={failed('promote')}
-		/>
-	{:else if data.step === 'demote' && can.demote}
-		{@const dm = can.demote}
-		<Confirm
-			id="demote"
-			action={post('demote')}
-			title={m.admin_demoteTitle}
-			points={[m.admin_pointDemote, ...waits(dm.mode), m.admin_pointPublic]}
-			submit={dm.mode === 'request' ? m.admin_askSecond : m.admin_demote}
-			tone="danger"
-			cancel={here}
-			disabled={!fresh}
-			values={failed('demote')?.values}
-			failure={failed('demote')}
-		>
-			{#snippet fields()}
-				<Select
-					label={m.admin_demoteTo}
-					name="to"
-					options={dm.to.map((r) => ({ value: r, label: roleLabel(r) }))}
-					value={dm.to[dm.to.length - 1]}
-				/>
-			{/snippet}
-		</Confirm>
-	{:else if data.step === 'block' && can.block}
-		<Confirm
-			id="block"
-			action={post('block')}
-			title={m.admin_blockTitle}
-			points={[m.admin_pointBlock, ...waits(can.block.mode), m.admin_pointPrivate]}
-			submit={can.block.mode === 'request' ? m.admin_askSecond : m.admin_block}
-			tone="danger"
-			cancel={here}
-			reasonHint={m.admin_blockReasonHint}
-			disabled={!fresh}
-			values={failed('block')?.values}
-			failure={failed('block')}
-		/>
-	{:else if data.step === 'unblock' && can.unblock}
-		<Confirm
-			id="unblock"
-			action={post('unblock')}
-			title={m.admin_unblockTitle}
-			points={[m.admin_pointUnblock, ...waits(can.unblock.mode), m.admin_pointPrivate]}
-			submit={can.unblock.mode === 'request' ? m.admin_askSecond : m.admin_unblock}
-			cancel={here}
-			disabled={!fresh}
-			values={failed('unblock')?.values}
-			failure={failed('unblock')}
-		/>
-	{:else if data.step === 'setRole' && can.setRole}
-		{@const roles = can.setRole}
-		<Confirm
-			id="setRole"
-			action={post('setRole')}
-			title={m.admin_setRoleTitle}
-			points={[m.admin_pointSetRole, m.admin_pointPublic]}
-			submit={m.admin_setRole}
-			cancel={here}
-			disabled={!fresh}
-			values={failed('setRole')?.values}
-			failure={failed('setRole')}
-		>
-			{#snippet fields()}
-				<Select
-					label={m.admin_setRoleTo}
-					name="to"
-					options={roles.map((r) => ({ value: r, label: roleLabel(r) }))}
-					value={roles[0]}
-				/>
-			{/snippet}
-		</Confirm>
-	{:else if data.step === 'agree' && can.agree}
-		<Confirm
-			id="agree"
-			action={post('agree')}
-			title={m.admin_agreeTitle}
-			points={[REQUEST[can.agree.action], m.admin_pointAgree]}
-			submit={m.admin_agree}
-			cancel={here}
-			hidden={{ request: can.agree.id }}
-			reason={false}
-			disabled={!fresh}
-			failure={failed('agree')}
-		/>
-	{:else if data.step === 'cancel' && can.cancel}
-		<Confirm
-			id="cancel"
-			action={post('cancel')}
-			title={can.cancel.own ? m.admin_withdrawTitle : m.admin_declineTitle}
-			points={[REQUEST[can.cancel.request.action], m.admin_pointCancel]}
-			submit={can.cancel.own ? m.admin_withdraw : m.admin_decline}
-			tone="danger"
-			cancel={here}
-			hidden={{ request: can.cancel.request.id }}
-			reason={false}
-			disabled={!fresh}
-			failure={failed('cancel')}
-		/>
-	{:else if data.step === 'clearPasskeys' && can.clearPasskeys}
-		<Confirm
-			id="clearPasskeys"
-			action={post('clearPasskeys')}
-			title={m.admin_clearTitle}
-			points={[
-				m.admin_pointClear,
-				m.admin_pointClearAfter,
-				m.admin_pointClearWho,
-				m.admin_pointPrivate
-			]}
-			submit={m.admin_clear}
-			tone="danger"
-			cancel={here}
-			reasonHint={m.admin_clearReasonHint}
-			disabled={!fresh}
-			values={failed('clearPasskeys')?.values}
-			failure={failed('clearPasskeys')}
-		/>
-	{:else if data.step === 'verify' && can.verify}
-		<Confirm
-			id="verify"
-			action={post('verify')}
-			title={m.admin_verifyTitle}
-			points={[m.admin_pointVerify, m.admin_pointVerifyWhy]}
-			submit={m.admin_verify}
-			cancel={here}
-			reason={false}
-			disabled={!fresh}
-			failure={failed('verify')}
-		/>
-	{:else if data.step === 'unverify' && can.unverify}
-		<Confirm
-			id="unverify"
-			action={post('unverify')}
-			title={m.admin_unverifyTitle}
-			points={[m.admin_pointUnverify]}
-			submit={m.admin_unverify}
-			tone="danger"
-			cancel={here}
-			reason={false}
-			disabled={!fresh}
-			failure={failed('unverify')}
-		/>
-	{/if}
-
-	<Section id="actions" title={m.admin_actionsTitle}>
-		{#if d.request}
-			<div class="request">
-				<RequestItem request={d.request} names={d.names} subject={false} />
-				{#if can.agree || can.cancel}
-					<div class="answer">
-						{#if can.agree}<Button
-								label={m.admin_agree}
-								href={open('agree')}
-								variant="primary"
-								size="sm"
-							/>{/if}
-						{#if can.cancel}
-							<Button
-								label={can.cancel.own ? m.admin_withdraw : m.admin_decline}
-								href={open('cancel')}
-								size="sm"
-							/>
-						{/if}
+	{#if d.request}
+		<Part title={m.admin_waitingTitle} level={3}>
+			<RequestItem request={d.request} names={d.names} subject={false}>
+				{#if answers.length > 0}
+					<div class="answers">
+						{#each answers as it (it.step)}
+							{#if data.step === it.step}
+								{@render confirm(it)}
+							{:else}
+								<a href={open(it.step)}><Text of={it.submit} /></a>
+							{/if}
+						{/each}
 					</div>
 				{/if}
-			</div>
-		{/if}
-		{#if can.promote || can.demote || can.block || can.unblock || can.setRole || can.clearPasskeys || can.verify || can.unverify}
-			<div class="actions">
-				{#if can.promote}
-					<Button
-						label={can.promote.to === 'editor'
-							? m.admin_promoteEditorTitle
-							: m.admin_promoteReviewerTitle}
-						href={open('promote')}
-						icon="plus"
-						variant={can.promote.eligible ? 'primary' : 'secondary'}
-					/>
-				{/if}
-				{#if can.demote}<Button label={m.admin_demote} href={open('demote')} />{/if}
-				{#if can.setRole}<Button label={m.admin_setRole} href={open('setRole')} />{/if}
-				{#if can.verify}<Button label={m.admin_verify} href={open('verify')} icon="done" />{/if}
-				{#if can.unverify}<Button
-						label={m.admin_unverify}
-						href={open('unverify')}
-						variant="quiet"
-					/>{/if}
-				{#if can.unblock}<Button label={m.admin_unblock} href={open('unblock')} />{/if}
-				{#if can.block || can.clearPasskeys}
-					<span class="danger">
-						{#if can.block}<Button
-								label={m.admin_block}
-								href={open('block')}
-								variant="danger"
-							/>{/if}
-						{#if can.clearPasskeys}
-							<Button
-								label={m.admin_clear}
-								href={open('clearPasskeys')}
-								variant="danger"
-								icon="key"
-							/>
-						{/if}
-					</span>
-				{/if}
-			</div>
-		{:else if !can.agree && !can.cancel}
-			<EmptyState
-				quiet
-				title={m.admin_noActions}
-				text={p.id === data.viewer.id
-					? m.admin_noActionsSelf
-					: p.role === 'owner'
-						? m.admin_noActionsOwner
-						: undefined}
-				icon="info"
-			/>
-		{/if}
-	</Section>
+			</RequestItem>
+		</Part>
+	{/if}
 
 	{#if p.blockedAt}
-		<Section id="block" title={m.admin_blockedTitle} tone="wash">
-			<p class="line">
-				<Text of={m.admin_blockedSince} />
-				<span class="figure"><Figure of={sayDate(p.blockedAt)} /></span>
-			</p>
-			{#if p.blockedReason}<FreeText text={p.blockedReason} />{/if}
-			<p class="private"><Icon name="info" size={16} /><Text of={m.admin_reasonPrivate} /></p>
-		</Section>
+		<Part title={m.admin_blockedTitle} level={3}>
+			{#snippet aside()}<span class="dim"><When at={p.blockedAt!} /></span>{/snippet}
+			<div class="blocked">
+				{#if p.blockedReason}<p><FreeText text={p.blockedReason} /></p>{/if}
+				<p class="dim"><Text of={m.admin_reasonPrivate} /></p>
+			</div>
+		</Part>
+	{/if}
+
+	{#if actions.length > 0}
+		<Fold title={m.admin_actionsTitle} level={3} open={actions.some((it) => it.step === data.step)}>
+			<ul class="actions">
+				{#each actions as it (it.step)}
+					<li>
+						{#if data.step === it.step}
+							{@render confirm(it)}
+						{:else}
+							<a href={open(it.step)}><Text of={it.title} /></a>
+							<p><Text of={it.does} /></p>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		</Fold>
+	{:else if answers.length === 0}
+		<EmptyState
+			quiet
+			title={p.id === data.viewer.id
+				? m.admin_noActionsSelf
+				: p.role === 'owner'
+					? m.admin_noActionsOwner
+					: m.admin_noActions}
+		/>
 	{/if}
 
 	{#if next}
-		<Section
-			id="eligibility"
-			title={next === 'editor' ? m.admin_towardEditor : m.admin_towardReviewer}
-		>
-			<ul class="list thresholds">
-				{#each thresholds as t (t)}
+		<Part title={next === 'editor' ? m.admin_towardEditor : m.admin_towardReviewer} level={3}>
+			<ul class="thresholds">
+				{#each THRESHOLDS_FOR[next] as t (t)}
 					{@const met = !unmet.includes(t)}
-					{@const prog = data.progress?.[t]}
-					<li class={['threshold', met ? 'met' : 'unmet']}>
-						<Icon name={met ? 'done' : 'unreviewed'} size={18} />
+					{@const stands = data.progress?.[t]}
+					{@const unit = t === 'share' ? '%' : ''}
+					<li class={[met && 'met']}>
+						<span class="mark">
+							{#if met}<Icon name="done" size={18} />{/if}
+						</span>
 						<Text of={THRESHOLD[t]} />
-						{#if prog && t !== 'verified'}
-							{@const unit = t === 'share' ? '%' : ''}
-							<span class="figure">
-								<Figure
-									of={sayFigures(
-										() => `${formatNumber(prog.value)}${unit} / ${formatNumber(prog.target)}${unit}`
-									)}
-								/>
-							</span>
+						{#if stands && t !== 'verified'}
+							<Figure
+								of={sayFigures(
+									() =>
+										`${formatNumber(stands.value)}${unit} / ${formatNumber(stands.target)}${unit}`
+								)}
+							/>
 						{/if}
 						<span class="vh"><Text of={met ? m.admin_met : m.admin_unmet} /></span>
 					</li>
 				{/each}
 			</ul>
 			{#if d.eligibility.next !== null && d.eligibility.eligible}
-				<Badge label={m.admin_eligible} tone="ok" icon="done" />
+				<p class="ready"><Text of={m.admin_eligible} /></p>
 			{/if}
-		</Section>
+		</Part>
 	{/if}
 
-	<Section id="stats" title={m.admin_statsTitle}>
-		<Stats
-			class="work"
-			items={[
-				{ value: d.stats.suggested, label: m.admin_statSuggested },
-				{ value: d.stats.accepted, label: m.admin_statAccepted },
-				{ value: d.stats.rejected, label: m.admin_statRejected },
-				{ value: d.stats.withdrawn, label: m.admin_statWithdrawn },
-				{ value: d.stats.open, label: m.admin_statOpen },
-				{ value: d.stats.decisions, label: m.admin_statDecisions },
-				{ value: d.stats.votes, label: m.admin_statVotes },
-				{ value: d.stats.comments, label: m.admin_statComments },
-				{ value: d.passkeys, label: m.admin_statPasskeys }
-			]}
-		/>
-	</Section>
+	<Part title={m.admin_statsTitle} level={3}><Facts facts={work} /></Part>
 
-	<Section id="roles" title={m.admin_roleHistory} count={d.roles.length}>
+	<Part title={m.admin_roleHistory} level={3}>
 		{#if d.roles.length === 0}
-			<EmptyState quiet title={m.admin_roleHistoryEmpty} icon="changes" />
+			<EmptyState quiet title={m.admin_roleHistoryEmpty} />
 		{:else}
-			<ul class="list">
+			<Rows>
 				{#each d.roles as change (change.event)}
-					<li class="row"><RoleChangeItem {change} names={d.names} subject={false} /></li>
+					<li><RoleChangeItem {change} names={d.names} subject={false} /></li>
 				{/each}
-			</ul>
+			</Rows>
 		{/if}
-	</Section>
+	</Part>
 
 	{#if d.blocks.length > 0 || d.resets.length > 0}
-		<Section
-			id="private"
-			title={m.admin_privateHistory}
-			hint={m.admin_privateHistoryHint}
-			tone="wash"
-		>
-			<ul class="list">
+		<Part title={m.admin_privateHistory} level={3}>
+			<p class="hint dim"><Text of={m.admin_privateHistoryHint} /></p>
+			<Rows>
 				{#each d.blocks as b (`b${b.id}`)}
-					<li class="row">
-						<span class="figure date"><Figure of={sayDate(b.at)} /></span>
-						<Badge
-							label={b.action === 'block' ? m.admin_blocked : m.admin_unblocked}
-							tone={b.action === 'block' ? 'danger' : 'ok'}
-							look="outline"
-						/>
-						<span class="meta">
-							<Text of={m.admin_by} />
-							<PersonName id={b.actor} name={d.names[b.actor]} />
-							{#if b.first_by !== null}
-								<Text of={m.admin_askedBy} />
-								<PersonName id={b.first_by} name={d.names[b.first_by]} />
-							{/if}
-						</span>
-						{#if b.reason}<FreeText text={b.reason} />{/if}
+					<li class="past">
+						<span><Text of={b.action === 'block' ? m.admin_blocked : m.admin_unblocked} /></span>
+						<span class="dim"><When at={b.at} /></span>
+						{@render by(m.admin_by, b.actor)}
+						{#if b.first_by !== null}{@render by(m.admin_askedBy, b.first_by)}{/if}
+						{#if b.reason}<p><FreeText text={b.reason} /></p>{/if}
 					</li>
 				{/each}
 				{#each d.resets as r (`r${r.id}`)}
-					<li class="row">
-						<span class="figure date"><Figure of={sayDate(r.at)} /></span>
-						<Badge label={m.admin_passkeysCleared} tone="warn" icon="key" />
-						<span class="meta">
-							<Text of={m.admin_by} />
-							<PersonName id={r.actor} name={d.names[r.actor]} />
-						</span>
-						<FreeText text={r.reason} />
+					<li class="past">
+						<span><Text of={m.admin_passkeysCleared} /></span>
+						<span class="dim"><When at={r.at} /></span>
+						{@render by(m.admin_by, r.actor)}
+						<p><FreeText text={r.reason} /></p>
 					</li>
 				{/each}
-			</ul>
-		</Section>
+			</Rows>
+		</Part>
 	{/if}
 </div>
 
 <style>
-	.page {
-		display: flex;
-		gap: clamp(1.5rem, 3vw, 2.25rem);
-		min-width: 0;
+	.about,
+	header {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.5rem;
 	}
 
-	.intro {
-		display: flex;
-		gap: 0.625rem;
-	}
-
-	h1 {
-		margin: 0;
-		font-weight: 400;
-	}
-
-	.badges,
-	.links,
-	.actions,
-	.danger,
-	.answer {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
+	header {
 		gap: 0.5rem;
 	}
 
-	.joined,
-	.line,
-	.private {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
+	h2,
+	p {
 		margin: 0;
+	}
+
+	/* A name of seventeen letters stays whole on a phone. */
+	h2 {
+		font-size: clamp(1.25rem, 6.4vw, 2rem);
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1.2;
+		overflow-wrap: anywhere;
+	}
+
+	h2 :global(.beside) {
+		font-size: 0.625em;
+		letter-spacing: 0;
+	}
+
+	.dim,
+	.facts,
+	.by {
 		color: var(--color-dim);
+	}
+
+	.facts,
+	.fact,
+	.by,
+	.past {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 1.25rem;
+	}
+
+	.fact,
+	.by {
+		gap: 0.375rem;
+	}
+
+	.by {
 		font-size: 0.9375rem;
 	}
 
-	.list {
+	.role {
+		color: var(--color-ink);
+	}
+
+	.links,
+	.answers {
 		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.75rem;
+	}
+
+	.links a,
+	.answers a {
+		color: var(--color-dim);
+		font-weight: 550;
+		text-decoration: none;
+	}
+
+	.links {
+		padding-top: 0.5rem;
+	}
+
+	.answers a:first-child,
+	.actions a {
+		color: var(--color-acc);
+	}
+
+	:is(.links, .answers) a:hover {
+		color: var(--color-acc);
+	}
+
+	.blocked,
+	.actions,
+	.thresholds {
+		display: grid;
+		gap: 0.5rem;
+		max-width: 40rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.row {
+	.actions {
+		gap: 1.25rem;
+	}
+
+	.actions a {
+		font-weight: 550;
+		text-decoration: none;
+	}
+
+	.actions a:hover {
+		color: var(--color-ink);
+	}
+
+	.actions p {
+		color: var(--color-dim);
+		line-height: 1.5;
+	}
+
+	.thresholds li {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem 0.875rem;
+		gap: 0 0.625rem;
 	}
 
-	.date {
-		color: var(--color-dim);
-		font-size: 0.875rem;
-	}
-
-	.meta {
-		display: inline-flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.375rem;
-		color: var(--color-dim);
-		font-size: 0.9375rem;
-	}
-
-	.threshold {
+	.mark {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
-	}
-
-	.threshold.met :global(svg) {
+		width: 1.125rem;
 		color: var(--color-ok);
 	}
 
-	.threshold.unmet {
-		color: var(--color-dim);
+	.ready {
+		margin-top: 0.75rem;
+		color: var(--color-ok);
 	}
 
-	.threshold .figure {
-		color: var(--color-ink);
-		font-size: 0.9375rem;
+	.hint {
+		margin-bottom: 1rem;
 	}
 
-	/* The request that waits, with the answer to it beside it. */
-	.request {
+	.past p {
+		max-width: 40rem;
+		line-height: 1.5;
+	}
+
+	/* An open confirmation stands clear of what else can be done, in a line of its own. */
+	.answers > :global(.confirm) {
+		flex: 1 0 100%;
+		padding-block: 0.75rem;
+	}
+
+	.actions li:has(> :global(.confirm)) {
+		padding-block: 0.75rem;
+	}
+
+	/* In columns: the name, what is known of them and where to go, side by side. */
+	.v header {
 		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem 2rem;
+	}
+
+	.v h2 {
+		font-size: 2.25rem;
+	}
+
+	.v .facts,
+	.v .past {
 		align-items: flex-start;
 		gap: 0.75rem 1.25rem;
-		padding: 0.875rem 1rem;
-		border-radius: 1rem;
-		background: color-mix(in srgb, var(--color-warn) 9%, transparent);
+		font-size: 1.1875rem;
 	}
 
-	/* Across: down the page. */
-	.h {
+	.v :is(.fact, .by) {
 		flex-direction: column;
-	}
-
-	.h .intro {
-		flex-direction: column;
-	}
-
-	.h h1 {
-		font-weight: 600;
-		font-size: var(--text-2xl);
-		letter-spacing: -0.02em;
-		line-height: var(--text-2xl--line-height);
-	}
-
-	.h .joined {
-		margin-left: 0.25rem;
-	}
-
-	.h .list {
-		flex-direction: column;
-	}
-
-	.h .row {
-		padding: 0.75rem 0;
-		border-top: 1px solid var(--color-hairline);
-	}
-
-	.h .row:first-child {
-		padding-top: 0.25rem;
-		border-top: 0;
-	}
-
-	.h .thresholds {
-		gap: 0.5rem;
-	}
-
-	.h .request {
-		flex-wrap: wrap;
-		justify-content: space-between;
-	}
-
-	/* The dangerous ones at the far end of the row, set apart. */
-	.h .danger {
-		margin-left: auto;
-	}
-
-	@media (width < 40rem) {
-		.h .danger {
-			margin-left: 0;
-		}
-	}
-
-	/* In columns: who they are, then each part along the canvas. */
-	.v {
-		flex-direction: row;
-		align-items: flex-start;
-		height: 100%;
-	}
-
-	.v .intro,
-	.v .actions,
-	.v .list,
-	.v .thresholds {
-		flex: none;
-		flex-direction: row;
-		flex-wrap: nowrap;
-		align-items: flex-start;
-		max-height: var(--room);
-	}
-
-	.v h1 {
-		font-size: 1.75rem;
-	}
-
-	/* The name in one column where it can be, so that its number is under it. */
-	.v h1 :global(:is(.mongol, .script)) {
-		max-height: calc(var(--room) - 6rem);
-	}
-
-	.v .badges,
-	.v .links,
-	.v .danger,
-	.v .answer,
-	.v .joined,
-	.v .line,
-	.v .private,
-	.v .row,
-	.v .meta,
-	.v .threshold,
-	.v .request {
-		flex-direction: column;
-		flex-wrap: nowrap;
 		align-items: center;
-		max-height: 100%;
 	}
 
-	.v .request {
-		flex-direction: row;
-		align-items: flex-start;
+	.v :is(.links, .answers) {
+		gap: 1rem 1.25rem;
+		padding: 0;
+		font-size: 1.25rem;
 	}
 
-	/* A phone on its side: its number beside it, and the column is the name's. */
-	@media (height < 34rem) {
-		.v h1 :global(.person) {
-			flex-direction: row;
-			align-items: flex-start;
-		}
-
-		.v h1 :global(:is(.mongol, .script)) {
-			max-height: calc(var(--room) - 1rem);
-		}
-
-		.v .links {
-			flex-direction: row;
-			align-items: flex-start;
-		}
+	.v .blocked,
+	.v .thresholds {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.25rem;
+		font-size: 1.1875rem;
 	}
 
 	.v .actions {
+		--down: 16rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem 2.25rem;
+		max-width: none;
+		font-size: 1.1875rem;
+	}
+
+	.v .actions li:not(:has(> :global(.confirm))) {
+		display: flex;
+		gap: 0.625rem;
+	}
+
+	.v .actions a {
+		font-size: 1.25rem;
+	}
+
+	.v .actions li:has(> :global(.confirm)) {
+		flex-basis: 100%;
+		padding-block: 0;
+	}
+
+	.v .thresholds li {
+		flex-direction: column;
+		align-items: center;
 		gap: 0.5rem;
 	}
 
-	.v .danger {
-		flex-direction: row;
-		margin-left: 0.75rem;
-		padding-left: 0.75rem;
-		border-left: 1px solid var(--color-hairline);
+	.v .mark {
+		width: auto;
+		height: 1.125rem;
 	}
 
-	.v .row {
-		padding-left: 0.875rem;
-		border-left: 1px solid var(--color-hairline);
+	.v .past p {
+		font-size: 1rem;
 	}
 
-	.v .row:first-child {
-		padding-left: 0;
-		border-left: 0;
+	.v .hint {
+		--down: 14rem;
+		font-size: 1.1875rem;
 	}
 
-	.v .thresholds {
-		gap: 0.75rem;
+	.v :is(.facts, .links, .answers, .blocked, .thresholds, .past, .hint) :global(.mongol) {
+		--leading: 1.3;
 	}
 
-	.v :global(.mongol) {
+	.v .actions p :global(.mongol) {
 		--leading: 1.4;
-	}
-
-	.v .joined :global(.mongol),
-	.v .line :global(.mongol),
-	.v .private :global(.mongol),
-	.v .threshold :global(.mongol),
-	.v .meta :global(.mongol) {
-		max-height: 12rem;
-	}
-
-	/* Many badges, or a long line of facts, go on in the next column. */
-	.v .badges,
-	.v .meta {
-		flex-wrap: wrap;
-		align-content: flex-start;
-		max-height: calc(var(--room) - 4rem);
 	}
 </style>

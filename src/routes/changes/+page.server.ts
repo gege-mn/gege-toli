@@ -1,4 +1,5 @@
 import { publicPage } from '#lib/server/cache.ts';
+import { named } from '#lib/server/named.ts';
 import { positive } from '#lib/server/params.ts';
 import {
 	CHANGE_FILTERS,
@@ -22,20 +23,28 @@ export const load = (async (event) => {
 	const before = positive(event.url.searchParams.get('before'));
 	const db = bindings(event).DB;
 	publicPage(event, 30);
-	const changes = await recentChanges(db, { filter, before, limit: PAGE_SIZE });
+	const { events, next, ...found } = await recentChanges(db, { filter, before, limit: PAGE_SIZE });
 	// The import the dictionary began with closes the list of all changes, or of the entries',
 	// on its last page.
-	const closing = !changes.next && (filter === 'all' || filter === 'entries');
+	const closing = !next && (filter === 'all' || filter === 'entries');
 	const start = closing ? await foundation(db) : null;
 	// What it began with: how many of its entries are words, and the reviews they came with,
 	// the ones home lists as ruled lately before the site made any.
-	const [split, reviews] = start
-		? await Promise.all([foundingSplit(db, start), reviewsBefore(db, start)])
-		: [null, []];
+	const [split, reviews, more] = await Promise.all([
+		start ? foundingSplit(db, start) : null,
+		start ? reviewsBefore(db, start) : [],
+		named(
+			db,
+			events.flatMap((e) => e.changes ?? [])
+		)
+	]);
 	return {
 		filter,
 		before,
-		...changes,
+		events,
+		next,
+		people: { ...found.people, ...more.people },
+		entries: { ...found.entries, ...more.entries },
 		foundation: start && split ? { ...start, ...split } : null,
 		reviews
 	};

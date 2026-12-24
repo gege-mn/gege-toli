@@ -1,307 +1,270 @@
 <script lang="ts">
-	// One suggestion in a list, as titem's lists set a row: the word (its bichig and its
-	// Cyrillic), what kind of suggestion and its state, who made it and when, its votes and
-	// comments, and where to go next (`action`, for the review queue). Across, one row; in the
-	// bichig site, a strip of columns: the word, its Cyrillic, what it is, then who and when.
-	// The script is sized from its length; a long one makes its row taller, not too small to read.
+	// One suggestion in a list, a row of it: the word in script and in Cyrillic, what is proposed
+	// in a few words, who made it and when. The whole row leads to it. Its state is said only in a
+	// list that holds several.
 	import { m } from '#lib/paraglide/messages.js';
-	import type { SuggestionSummary } from '#lib/server/editorial/suggestions.ts';
+	import { facts } from '#lib/entry/facts.ts';
+	import type { Suggestion } from '#lib/server/editorial/suggestions.ts';
+	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
-	import Badge from '#lib/ui/Badge.svelte';
-	import Bichig from '#lib/ui/Bichig.svelte';
-	import Button from '#lib/ui/Button.svelte';
-	import Figure from '#lib/ui/Figure.svelte';
-	import { sayDate, sayNumber } from '#lib/ui/format.ts';
-	import Icon from '#lib/ui/Icon.svelte';
-	import { letterLength } from '#lib/ui/length.ts';
+	import Byline from '#lib/ui/Byline.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import { spoken, type Label } from '#lib/ui/words.ts';
-	import type { Proposal, SplitProposal } from './diff.ts';
-	import Person from './Person.svelte';
-	import type { PersonView } from './types.ts';
-	import { KIND_LABEL, STATE_LABEL, STATE_TONE } from './words.ts';
+	import { spoken } from '#lib/ui/words.ts';
+	import type { Word } from '#lib/words.ts';
+	import Compared from './Compared.svelte';
+	import { subjectOf } from './diff.ts';
+	import type { Changes, PersonView } from './types.ts';
+	import { FIELD_NAME, KIND_LABEL, STATE_LABEL, STATE_TONE } from './words.ts';
 
 	type Props = {
-		item: SuggestionSummary;
-		people: Record<number, PersonView>;
-		/** The next step for the one who reviews it. */
-		action?: Label;
+		item: Suggestion;
+		changes: Changes;
+		people: Readonly<Record<number, PersonView>>;
+		/** Says its state. */
+		state?: boolean;
 	};
 
-	let { item, people, action }: Props = $props();
+	let { item, changes, people, state = false }: Props = $props();
 
 	const vertical = isVertical();
-	const word = $derived(
-		item.kind === 'split' ? (item.proposal as SplitProposal).keep : (item.proposal as Proposal)
+	const word = $derived(subjectOf(item));
+	/** Of a new word, what it is; the romanization waits on its own page. */
+	const is = $derived(
+		item.kind === 'new' ? facts(word as Word).filter((fact) => fact.lang !== 'mn-Latn') : []
 	);
-	const href = $derived(localize(`/suggestions/${item.id}`));
-	const headword = $derived(word.cyrillic[0] ?? '');
-	const others = $derived(word.cyrillic.slice(1));
 </script>
 
-<li class={['item', vertical ? 'v' : 'h']} style:--length={letterLength(word.bichig)}>
-	<a class="word" {href}>
-		<span class="glyph">
-			<Bichig text={word.bichig} twin={headword} size="var(--glyph)" />
-		</span>
-		<span class="names">
-			<span class="headword" lang="mn-Cyrl" aria-hidden={vertical || undefined}>
-				{vertical ? word.cyrillic.join(', ') : headword}
-			</span>
-			{#if others.length > 0 && !vertical}<span class="others" lang="mn-Cyrl">
-					{others.join(', ')}
-				</span>{/if}
-		</span>
-	</a>
-	<span class="tags">
-		<span class="kind"><Text of={KIND_LABEL[item.kind]} /></span>
-		<Badge label={STATE_LABEL[item.state]} tone={STATE_TONE[item.state]} />
-	</span>
-	<span class="by">
-		<Person id={item.actor} {people} />
-		<time class="date figure" datetime={item.createdAt}>
-			<Figure of={sayDate(item.createdAt)} />
-		</time>
-	</span>
-	<span class="counts">
-		<!-- A span's aria-label is not read out: each count says what it counts in hidden words. -->
-		<span class={['count', item.up === 0 && 'zero']}>
-			<Icon name="chevron-up" size={15} />
-			<span class="vh">{spoken(m.ed_votesFor)}:</span>
-			<span class="figure"><Figure of={sayNumber(item.up)} /></span>
-		</span>
-		<span class={['count', item.down === 0 && 'zero']}>
-			<Icon name="chevron-down" size={15} />
-			<span class="vh">{spoken(m.ed_votesAgainst)}:</span>
-			<span class="figure"><Figure of={sayNumber(item.down)} /></span>
-		</span>
-		<span class={['count', item.comments === 0 && 'zero']}>
-			<Icon name="suggest" size={15} />
-			<span class="vh">{spoken(m.ed_comments)}:</span>
-			<span class="figure"><Figure of={sayNumber(item.comments)} /></span>
-		</span>
-	</span>
-	{#if action}
-		<Button label={action} {href} size="sm" variant="primary" />
-	{/if}
+<li class={['item', vertical ? 'v' : 'h']}>
+	<div class="script" aria-hidden="true">
+		{#if changes.was}<Compared before={changes.was} after={word} latin={false} />
+		{:else}<Spelling text={word.bichig} columns={2} />{/if}
+	</div>
+	<p class="kind"><Text of={KIND_LABEL[item.kind]} /></p>
+	<div class="what">
+		<a class="headword" href={localize(`/suggestions/${item.id}`)} lang="mn-Cyrl">
+			{word.cyrillic[0]}
+		</a>
+		{#if changes.added.length + changes.removed.length > 0}
+			<p class="words" lang="mn-Cyrl">
+				{#each changes.added as c (c)}
+					<ins>
+						{#if item.kind === 'edit'}<span class="vh">{spoken(m.history_added)}: </span>{/if}{c}
+					</ins>
+				{/each}
+				{#each changes.removed as c (c)}
+					<del><span class="vh">{spoken(m.history_removed)}: </span>{c}</del>
+				{/each}
+			</p>
+		{/if}
+		{#if is.length > 0 || changes.fields.length > 0 || changes.restores || changes.nothing}
+			<p class="fields">
+				{#each is as fact, i (i)}<span lang={fact.lang}>{fact.text}</span>{/each}
+				{#each changes.fields as field (field)}<span><Text of={FIELD_NAME[field]} /></span>{/each}
+				{#if changes.restores}<span><Text of={m.ed_restores} /></span>{/if}
+				{#if changes.nothing}<span><Text of={m.ed_changesNothing} /></span>{/if}
+			</p>
+		{/if}
+	</div>
+	<div class="by">
+		{#if state}
+			<span class={['state', STATE_TONE[item.state]]}><Text of={STATE_LABEL[item.state]} /></span>
+		{/if}
+		<Byline person={people[item.actor] ?? { id: item.actor, name: null }} at={item.createdAt} />
+	</div>
 </li>
 
 <style>
 	.item {
-		display: flex;
-		gap: 0.5rem 1rem;
+		--max: 1.75rem;
+		--room: 8.5rem;
+		--across: 5rem;
+		position: relative;
+		display: grid;
+		grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+		grid-template-areas: 'script kind by' 'script what by';
+		grid-template-rows: auto 1fr;
+		gap: 0.125rem 1.25rem;
+		align-items: start;
+		padding-block: 1.125rem;
+		border-top: 1px solid var(--color-hairline);
 	}
 
-	.word {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.875rem;
-		min-width: 0;
-		color: inherit;
-		text-decoration: none;
+	p {
+		margin: 0;
 	}
 
-	.glyph {
-		display: inline-flex;
-		justify-content: center;
-		flex: none;
-		width: 2.25rem;
+	/* The tails of the letters reach a little left of their column. */
+	.script {
+		grid-area: script;
+		min-height: 3.5rem;
+		padding-left: 0.375rem;
 		color: var(--color-ink);
 	}
 
-	.glyph :global(.bichig) {
-		line-height: 1.15;
-		white-space: nowrap;
+	.kind {
+		grid-area: kind;
+		color: var(--color-dim);
+		font-size: 0.9375rem;
 	}
 
-	.names {
-		display: flex;
-		flex-direction: column;
+	.what {
+		grid-area: what;
+		display: grid;
+		gap: 0.125rem;
 		min-width: 0;
 	}
 
 	.headword {
-		font-size: 1.0625rem;
+		color: var(--color-ink);
+		font-size: 1.375rem;
 		font-weight: 600;
-		line-height: 1.35;
-	}
-
-	.h .headword {
+		letter-spacing: -0.01em;
+		line-height: 1.3;
 		overflow-wrap: anywhere;
+		text-decoration: none;
 	}
 
-	.word:hover .headword {
+	/* The whole row is the link; the person's name in it stays one of its own. */
+	.headword::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.item:hover .headword {
 		color: var(--color-acc);
 	}
 
-	.others {
-		overflow: hidden;
+	.headword:focus-visible {
+		outline: none;
+	}
+
+	.headword:focus-visible::after {
+		outline: 2px solid var(--color-acc);
+		outline-offset: -2px;
+	}
+
+	.by :global(a) {
+		position: relative;
+	}
+
+	.words,
+	.fields {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.125rem 1rem;
+	}
+
+	.words {
+		font-size: 1.0625rem;
+		overflow-wrap: anywhere;
+	}
+
+	ins {
+		color: var(--color-acc);
+		text-decoration: none;
+	}
+
+	del,
+	.fields {
 		color: var(--color-dim);
-		font-size: 0.875rem;
-		text-overflow: ellipsis;
-		white-space: nowrap;
 	}
 
-	.tags,
-	.by,
-	.counts {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem 0.625rem;
-	}
-
-	.kind,
-	.date {
-		color: var(--color-dim);
-		font-size: 0.875rem;
-	}
-
-	.count {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.125rem;
-		color: var(--color-ink);
-		font-size: 0.875rem;
-	}
-
-	.count.zero {
-		color: var(--color-dim);
-		opacity: 0.7;
-	}
-
-	/* Across: a row of the list, its parts in columns of their own. */
-	.h {
-		--glyph: clamp(0.875rem, calc(3.25rem / var(--length)), 1.5rem);
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto auto auto;
-		align-items: center;
-		min-height: 3.75rem;
-		padding: 0.625rem 0.375rem;
-	}
-
-	.h:has(:global(.button)) {
-		grid-template-columns: minmax(0, 1fr) auto auto auto auto;
-	}
-
-	.h .tags {
+	.by {
+		grid-area: by;
+		display: flex;
+		flex-wrap: wrap;
 		justify-content: flex-end;
+		gap: 0.125rem 1.25rem;
+		max-width: 26rem;
+		font-size: 0.9375rem;
 	}
 
-	.h .by {
-		justify-content: flex-end;
-		min-width: 9rem;
+	.state {
+		color: var(--color-dim);
 	}
 
-	.h .glyph :global(.bichig) {
-		max-height: none;
+	.info {
+		color: var(--color-info);
 	}
 
-	/* Narrower: the word and its state on top, who, when and the counts under it. */
-	@media (width < 64rem) {
-		.h,
-		.h:has(:global(.button)) {
-			grid-template-columns: minmax(0, 1fr) auto;
-			gap: 0.375rem 0.75rem;
-		}
+	.warn {
+		color: var(--color-warn);
+	}
 
-		.h .word {
-			grid-row: span 2;
-		}
+	.ok {
+		color: var(--color-ok);
+	}
 
-		.h .tags,
-		.h .counts {
-			flex-wrap: wrap;
-			justify-content: flex-end;
+	.danger {
+		color: var(--color-danger);
+	}
+
+	/* What it is stands in a column before the word, who made it in columns after it. */
+	.v {
+		--down: 12rem;
+		--max: 2.25rem;
+		--room: 9rem;
+		--across: 5.5rem;
+		grid-template-columns: 6rem auto minmax(0, 1fr) auto;
+		grid-template-areas: 'script kind what by';
+		grid-template-rows: auto;
+		gap: 1rem;
+	}
+
+	.v .script {
+		min-height: 6rem;
+	}
+
+	.v .kind,
+	.v .fields {
+		font-size: 1.125rem;
+	}
+
+	.v .headword {
+		line-height: 1.2;
+	}
+
+	.v .what {
+		gap: 0.5rem;
+	}
+
+	.v :global(.mongol.text) {
+		--leading: 1.3;
+	}
+
+	.v .by {
+		flex-wrap: nowrap;
+		gap: 0.75rem;
+		font-size: 1.0625rem;
+	}
+
+	@media (width < 48rem) {
+		.h {
+			grid-template-columns: 4.5rem minmax(0, 1fr);
+			grid-template-areas: 'script kind' 'script what' 'script by';
+			grid-template-rows: auto auto 1fr;
+			column-gap: 1rem;
+			--across: 4.125rem;
 		}
 
 		.h .by {
-			display: none;
-		}
-
-		/* Under the word's letters, not under its script. */
-		.h :global(.button) {
-			grid-column: 1 / -1;
-			justify-self: start;
-			margin-left: 3.125rem;
-		}
-	}
-
-	/* A narrow phone: the word has the row, and its state goes under it. */
-	@media (width < 23rem) {
-		.h,
-		.h:has(:global(.button)) {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.h .word {
-			grid-row: auto;
-		}
-
-		.h .tags,
-		.h .counts {
 			justify-content: flex-start;
-			margin-left: 3.125rem;
+			max-width: none;
+			padding-top: 0.25rem;
 		}
-	}
 
-	/* In columns: a strip of the list, its parts in columns side by side. */
-	.v {
-		--glyph: clamp(1.125rem, calc((var(--row) - 2.5rem) / var(--length)), 1.75rem);
-		align-items: flex-start;
-		gap: 0.625rem;
-	}
+		.v {
+			--max: 1.875rem;
+			--across: 3.375rem;
+			grid-template-columns: 3.75rem auto minmax(0, 1fr);
+			grid-template-areas: 'script kind what' 'script by by';
+			grid-template-rows: auto 1fr;
+			gap: 1rem 0.75rem;
+		}
 
-	.v .word {
-		align-items: flex-start;
-		gap: 0.375rem;
-		max-height: 100%;
-	}
-
-	.v .glyph {
-		width: auto;
-	}
-
-	.v .names {
-		max-height: calc(var(--row) - 2rem);
-	}
-
-	/* Its other spellings, when there are more than the column holds, trail off. */
-	.v .headword {
-		max-height: 100%;
-		overflow: hidden;
-		font-size: 0.875rem;
-		font-weight: 500;
-		line-height: 1.5;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-		writing-mode: vertical-lr;
-	}
-
-	.v .tags,
-	.v .by {
-		flex-direction: column;
-		max-height: 100%;
-	}
-
-	.v .by :global(.mongol) {
-		--leading: 1.4;
-		max-height: 12rem;
-	}
-
-	.v .tags :global(.mongol) {
-		max-height: 12rem;
-	}
-
-	.v .counts {
-		flex-direction: column;
-		gap: 0.375rem;
-	}
-
-	.v .count {
-		flex-direction: column;
-	}
-
-	.v :global(.button) {
-		align-self: flex-start;
+		.v .by {
+			justify-content: flex-start;
+		}
 	}
 </style>

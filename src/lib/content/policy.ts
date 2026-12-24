@@ -4,12 +4,12 @@ export const policy: Record<'mn-MN' | 'en', Page> = {
 	'mn-MN': {
 		title: 'Редакцийн бодлого',
 		description: 'Үгийн бичлэгийг хэн, яаж шийддэг вэ?',
-		updated: '2026-11-28',
+		updated: '2026-12-24',
 		body: `Үгийн бичлэгийг хэн, яаж шийддгийг энд бичлээ. Дүрэм бүх хүнд, тэр дундаа редактор, эрхлэгчид адилхан үйлчилнэ.
 
 ## Толинд юу ордог вэ?
 
-Толинд үг бүр өөрийн дугаартай орно. Одоогоор зөвхөн монгол үг. Үгийн үндэс ч, нөхцөл дагавар залгасан хэлбэр ч тусдаа үг болж орж болно. Хэллэг, өгүүлбэр, өөр хэлний үг толинд орохгүй.
+Толинд үг бүр өөрийн дугаартай орно. Одоогоор зөвхөн монгол үг. Үгийн үндэс ч, нөхцөл дагавар залгасан хэлбэр ч тусдаа үг болж орж болно. Хэллэг, өгүүлбэр, өөр хэлний үг толинд орохгүй. Харин хүн, газар, төрийн байгууллагын нэр, түгээмэл товчлолын бүтэн бичлэг олон үгтэй байсан ч орно.
 
 ## Хэн шийддэг вэ?
 
@@ -91,12 +91,12 @@ export const policy: Record<'mn-MN' | 'en', Page> = {
 	en: {
 		title: 'Editorial policy',
 		description: 'Who decides how a word is spelled, and how they decide.',
-		updated: '2026-11-28',
+		updated: '2026-12-24',
 		body: `This page says who decides how a word is written, and how. The rules apply to everyone, editors and the owner included.
 
 ## What goes in
 
-Every word in the dictionary has its own number. For now the words are all Mongolian. A stem and a form with endings can each be a word of their own. Phrases, sentences and words of other languages are not entries.
+Every word in the dictionary has its own number. For now the words are all Mongolian. A stem and a form with endings can each be a word of their own. Phrases, sentences and words of other languages are not entries. The names of people, places and state bodies, and what common abbreviations are short for, are entries even when they are several words long.
 
 ## Who decides
 

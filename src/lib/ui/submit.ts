@@ -4,12 +4,12 @@ import { refreshAll } from '$app/navigation';
 
 // What comes of a form, put in front of the person: the first wrong field, or the
 // notice of what was done, in the window and focused, and no second sending by a
-// second press. On the bichig site it may be screens away sideways, where nothing
-// but this brings it.
+// second press. In a long form it may be screens away, where nothing but this brings it.
 
 const RESULT = '[data-result]';
 const WRONG = '[aria-invalid="true"], [data-wrong]';
-const TYPED = 'input[type="text"], textarea, select';
+// A field that is written in two ways keeps the one not in use off the keyboard's path.
+const TYPED = ':is(input[type="text"], textarea, select):not([tabindex="-1"])';
 const FOCUSABLE =
 	'input:not([type="hidden"]), textarea, select, button, a[href], [tabindex]:not([tabindex="-1"])';
 
@@ -30,7 +30,7 @@ function inSight(element: Element): boolean {
 	});
 }
 
-/** Brings an element into the window, both ways, and focuses it. */
+/** Brings an element into the window and focuses it. */
 export function show(element: HTMLElement, around: Element = element) {
 	if (!inSight(around)) {
 		const r = around.getBoundingClientRect();

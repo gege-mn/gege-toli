@@ -37,7 +37,8 @@ const edit = async () => {
 		actor: 1,
 		id: 3230,
 		doc: { ...entry.word, pos: 'pronoun', misspellings: entry.word.misspellings?.slice(0, 1) },
-		reason: 'Төлөөний үг'
+		reason: 'Төлөөний үг',
+		suggestionId: 6
 	});
 	await appendEvents(db, [
 		{
@@ -67,54 +68,55 @@ describe('load /w/[id]/history', () => {
 });
 
 describe('the history of an entry', () => {
-	it('tells each change in plain words, with who, when and why, and links its record in the log', async () => {
+	it('tells each change in plain words, with who, when and why, and leads to its record in the log', async () => {
 		await edit();
 		const { data } = await open('3230');
 		const { head, body } = show('en', data);
 		expect(head).toContain('<title>History of ийм (eimü) · Gege Toli</title>');
 		expect(head).toContain('<link rel="canonical" href="https://toli.gege.mn/en/w/3230/history"/>');
-		expect(body).toContain('<h1');
+		expect(body).toMatch(/<h1[^>]*>ийм<\/h1>/);
 		expect(body).toContain('Back to the entry');
 		expect(body).toContain('href="/en/w/3230"');
 		expect(body).toContain('Suggestion made');
 		expect(body).toContain('href="/en/suggestions/7"');
-		expect(body).toContain('Edited');
 		expect(body).toContain('Part of speech');
 		expect(body).toContain('Pronoun');
 		expect(body).toContain('Төлөөний үг');
 		expect(body).toContain('Removed misspellings');
 		expect(body).toContain('iimü');
-		expect(body).toContain('See it in the log');
-		for (const e of data.events) expect(body).toContain(`href="/en/log/${e.id}"`);
+		expect(body).toContain('href="/en/u/1"');
+		for (const e of data.events) {
+			expect(body).toContain(`href="/en/log/${e.id}"`);
+			expect(body).toContain(`datetime="${e.at}"`);
+		}
 		// Hashes are the log's to show; here they are noise.
 		expect(body).not.toContain(data.events[0].hash.slice(0, 12));
-		expect(body.indexOf('Suggestion made')).toBeLessThan(body.indexOf('Edited'));
-		// The first state is the word as it was, not a list of fields.
-		expect(body).toMatch(/class="snapshot[\s\S]*ᠡᠢᠮᠦ[\s\S]*ийм/);
-		expect(body).not.toContain('>Bichig<');
+		expect(body.indexOf('Suggestion made')).toBeLessThan(body.indexOf('Pronoun'));
 	});
 
-	it('says an import is an import into Gege Toli, and names no source', async () => {
+	it('folds what the entry was after each change under it', async () => {
+		await edit();
+		const { data } = await open('3230');
+		const states = data.events.map((e) => e.state?.map((s) => s.field));
+		expect(states[0], 'a suggestion changes nothing').toBeUndefined();
+		expect(states[1]).toContain('pos');
+		expect(states[2]).not.toContain('pos');
+		const { body } = show('en', data);
+		const folds = body.match(/<details[\s\S]*?<\/details>/g)!;
+		expect(folds).toHaveLength(2);
+		expect(folds[0]).toContain('As it was then');
+		expect(folds[0]).toContain('Pronoun');
+		expect(folds[1]).toContain('ᠡᠢᠮᠦ');
+		// Who had checked it by then, by name.
+		expect(folds[1]).toMatch(/Checked by[\s\S]*Batmend Ganbaatar/);
+	});
+
+	it('says an import is where the word came in, and names no source', async () => {
 		const { data } = await open('3230');
 		const { body } = show('en', data);
-		expect(body).toContain('Imported into Gege Toli');
+		expect(body).toContain('Imported');
 		expect(body).not.toMatch(/harvested|curated|third-party|licen[cs]e|tier/i);
-		expect(show('mn-MN', data).body).toContain('Гэгэ толинд оруулсан');
-	});
-
-	it('says who did it and when one way, and names a checker who brought the word in once', async () => {
-		const { data } = await open('3230');
-		const { body } = show('en', data);
-		// "name · date", as on /changes and /log.
-		expect(body).toMatch(
-			/class="byline[^"]*"[\s\S]*?Batmend Ganbaatar[\s\S]*?class="dot[^"]*"[^>]*>·<\/span>\s*<time/
-		);
-		// The importer checked it: "Checked · date", the name not said again.
-		const snapshot = body.slice(body.indexOf('class="snapshot'));
-		expect(snapshot).toContain('Checked');
-		expect(snapshot).not.toContain('Checked by');
-		expect(snapshot).not.toContain('Batmend Ganbaatar');
-		expect(show('mn-MN', data).body).toContain('Бүртгэлээс үзэх');
+		expect(show('mn-MN', data).body).toContain('Анх оруулсан');
 	});
 
 	it('is in bichig on the bichig site, with its twins, its numbers in Latin digits', async () => {
@@ -122,11 +124,9 @@ describe('the history of an entry', () => {
 		const { data } = await open('3230');
 		const { head, body } = show('mn-Mong', data);
 		expect(head).toContain('<title>ийм (eimü): өөрчлөлтийн түүх · Гэгэ толь</title>');
-		expect(body).toMatch(/class="history v[ "]/);
-		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Өөрчлөлтийн түүх</span>');
-		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Гэгэ толинд оруулсан</span>');
-		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Батмэнд Ганбаатар</span>');
-		expect(body).toMatch(/№ \d+/);
+		expect(body).toMatch(/class="events v[ "]/);
+		for (const twin of ['ийм', 'Өөрчлөлтийн түүх', 'Анх оруулсан', 'Батмэнд Ганбаатар'])
+			expect(body).toContain(`<span class="vh" lang="mn-Cyrl">${twin}</span>`);
 		expect(body).not.toMatch(/[\u1810-\u1819]/);
 		expect(body).toContain('href="/w/3230"');
 		expect(body).not.toMatch(RAW_INVISIBLE);
@@ -155,7 +155,7 @@ describe('the history of an entry', () => {
 		await edit();
 		const { data } = await open('3230');
 		const { body } = show('mn-Mong', data);
-		expect(body).toMatch(/<span class="figure[^"]*">№ \d+<\/span>/);
+		expect(body).toMatch(/<span class="figure[^"]*">№ 6<\/span>/);
 		expect(body).not.toMatch(/<span class="vh" lang="mn-Cyrl">№ \d+<\/span>/);
 	});
 });

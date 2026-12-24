@@ -86,14 +86,20 @@ describe('the recent changes', () => {
 		expect(body).toContain('Recent changes');
 		expect(body).toMatch(/href="\/en\/changes\?type=entries"/);
 		expect(body).toMatch(/aria-current="page"[^>]*>[\s\S]*?All/);
-		expect(body).toContain('Edited');
 		expect(body).toContain('href="/en/w/46526"');
 		expect(body).toContain('Part of speech');
+		expect(body).toContain('Pronoun');
+		expect(body).toContain('Төлөөний үг');
 		expect(body).toContain('href="/en/suggestions/7"');
 		expect(body).toContain('Role changed');
 		expect(body).toContain('Owner');
 		expect(body).toContain('href="/en/log"');
-		expect(body).not.toContain('Imported into Gege Toli');
+		expect(body).toContain('href="/changes.atom"');
+		// Roles are few people's concern: their list is there for who asks by its address.
+		expect(body).not.toContain('type=roles');
+		expect(show('en', (await open('?type=roles')).data).body).toMatch(
+			/type=roles"[^>]*aria-current="page"/
+		);
 	});
 
 	it('shows the import the dictionary began with as one line, and says nothing changed since', async () => {
@@ -101,17 +107,18 @@ describe('the recent changes', () => {
 		expect(data.events).toEqual([]);
 		expect(data.foundation).toMatchObject({ count: 3, actor: { id: 1 } });
 		const en = show('en', data).body;
-		expect(en).toContain('The dictionary began with 3 entries');
-		expect(en).toContain('Changes made since will show here.');
+		// Of the three one is a spelling marked wrong, which is no word.
+		expect(en).toContain('The dictionary began with 2 words');
+		expect(en).toContain('Changes made since then show here.');
 		expect(en).toContain(`href="/en/log?before=${data.foundation!.last + 1}"`);
 		expect(en).not.toContain('No changes yet');
-		expect(show('mn-MN', data).body).toContain('Толь 3 мөртэй эхэлсэн');
+		expect(show('mn-MN', data).body).toContain('Толь 2 үгтэй эхэлсэн');
 		expect(show('mn-Mong', data).body).toContain(
-			'<span class="vh" lang="mn-Cyrl">Толь 3 мөртэй эхэлсэн</span>'
+			'<span class="vh" lang="mn-Cyrl">Толь 2 үгтэй эхэлсэн</span>'
 		);
 	});
 
-	it('says how many of the entries it began with are words, and lists the reviews they came with', async () => {
+	it('counts the words it began with, not the wrong spellings, and lists the reviews they came with', async () => {
 		await clear(db);
 		await seedReal(db, [3230, 46526, 46541, 4786]);
 		const { data } = await open();
@@ -120,13 +127,11 @@ describe('the recent changes', () => {
 		expect(data.reviews.every((r) => r.date <= dayOf(data.foundation!.at))).toBe(true);
 		expect(data.reviews.reduce((n, r) => n + r.count, 0)).toBeGreaterThanOrEqual(2);
 		const en = show('en', data).body;
-		expect(en).toContain('Of these, 2 are words and 2 are spellings marked wrong.');
+		expect(en).toContain('The dictionary began with 2 words');
 		expect(en).toContain('Reviewed before the start');
 		expect(en).toMatch(/Reviewed \d+ entr(y|ies)/);
 		expect(en).toContain('href="/en/u/1"');
-		const mn = show('mn-MN', data).body;
-		expect(mn).toContain('Үүний 2 нь үг, 2 нь буруу гэж хассан хэлбэр.');
-		expect(mn).toContain('Эхлэхээс өмнө хянасан');
+		expect(show('mn-MN', data).body).toContain('Эхлэхээс өмнө хянасан');
 		const bichig = show('mn-Mong', data).body;
 		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Эхлэхээс өмнө хянасан</span>');
 		expect(bichig).not.toMatch(RAW_INVISIBLE);
@@ -165,7 +170,7 @@ describe('the recent changes', () => {
 		const { data } = await open();
 		const bichig = show('mn-Mong', data);
 		expect(bichig.head).toContain('<title>Сүүлийн өөрчлөлт · Гэгэ толь</title>');
-		expect(bichig.body).toMatch(/class="changes v[ "]/);
+		expect(bichig.body).toMatch(/class="events v[ "]/);
 		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Сүүлийн өөрчлөлт</span>');
 		expect(bichig.body).toContain('href="/changes?type=suggestions"');
 		expect(bichig.body).toContain('href="/w/46526"');
@@ -179,13 +184,13 @@ describe('the recent changes', () => {
 		}
 	});
 
-	it("goes down its headings one level at a time, each change under the page's h1", async () => {
+	it("goes down its headings one level at a time, each day under the page's h1", async () => {
 		await happen();
 		const { data } = await open();
 		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
 			const { body } = show(locale, data);
 			expect(skippedHeading(body), locale).toBeNull();
-			expect(body, locale).toMatch(/<h2 class="what/);
+			expect(body, locale).toMatch(/<h2[\s>]/);
 		}
 	});
 });

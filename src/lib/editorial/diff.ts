@@ -10,6 +10,10 @@ export interface SplitProposal {
 	into: Proposal;
 }
 
+/** The word a suggestion is about: what it proposes, or of a split what the entry keeps. */
+export const subjectOf = ({ proposal }: { proposal: Proposal | SplitProposal }): Proposal =>
+	'keep' in proposal ? proposal.keep : proposal;
+
 const PROPOSAL_FIELDS = FIELDS.filter(
 	(f): f is Exclude<typeof f, 'id' | 'status' | 'review'> =>
 		f !== 'id' && f !== 'status' && f !== 'review'
@@ -97,6 +101,15 @@ export type FieldDiff =
 	| ({ field: 'within' } & Lists<number>)
 	| ({ field: 'origin' } & Lists<Origin>)
 	| ({ field: 'misspellings' } & Lists<Misspelling>);
+
+/** The spelling as the entry has it, or as the suggestion does, with its romanization. */
+export function spellingIn(diff: readonly FieldDiff[], side: 'before' | 'after') {
+	const held = (field: 'bichig' | 'roman') => {
+		const d = diff.find((d) => d.field === field);
+		return d && !('added' in d) ? String(d[side] ?? '') : '';
+	};
+	return { bichig: held('bichig'), roman: held('roman') };
+}
 
 const changeOf = (had: boolean, has: boolean, same: boolean): DiffChange =>
 	!had ? 'added' : !has ? 'removed' : same ? 'same' : 'changed';

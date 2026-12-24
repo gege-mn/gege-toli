@@ -3,7 +3,8 @@ import { m } from '#lib/paraglide/messages.js';
 import { renderIn } from '#lib/testing/render.ts';
 import { formatDate, formatNumber } from './format.ts';
 import RadioGroup from './RadioGroup.svelte';
-import ScriptInput from './ScriptInput.svelte';
+import Segments from './Segments.svelte';
+import Select from './Select.svelte';
 import Turnstile from './Turnstile.svelte';
 
 const options = [
@@ -56,15 +57,47 @@ describe('Turnstile', () => {
 	});
 });
 
-describe('ScriptInput without JavaScript', () => {
-	it('posts its romanization under `romanName`, for the server to read', () => {
-		const { body } = renderIn('en', ScriptInput, {
-			name: 'bichig.given',
-			romanName: 'bichig.given.roman',
-			value: ''
-		});
-		expect(body).toContain('name="bichig.given.roman"');
-		expect(body).toMatch(/type="hidden" name="bichig.given"/);
+describe('Segments', () => {
+	const ways = [
+		{ value: 'word', label: m.ed_aWord },
+		{ value: 'name', label: m.ed_aName }
+	] as const;
+
+	it('is radios with the chosen one marked, which post only under a name', () => {
+		const { body } = renderIn('en', Segments, { options: ways, value: 'name', name: 'what' });
+		expect(body.match(/type="radio" name="what"/g)).toHaveLength(2);
+		expect(body).toMatch(/value="name"[^>]*checked/);
+		expect(body).not.toContain('form=');
+		const own = renderIn('en', Segments, { options: ways, value: 'word' }).body;
+		expect(own.match(/form="[^"]+-none"/g)).toHaveLength(2);
+	});
+
+	it('is named where nothing else says what is chosen', () => {
+		const { body } = renderIn('mn-Mong', Segments, { options: ways, label: m.ed_wordOrName });
+		expect(body).toContain('role="radiogroup" aria-label="Үг үү, нэр үү?"');
+		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Үг</span>');
+	});
+});
+
+describe('Select', () => {
+	const options = [
+		{ value: 'word', label: m.ed_aWord },
+		{ value: 'name', label: m.ed_aName }
+	] as const;
+
+	it('is the browser’s own across and radios on the bichig site, posting the same', () => {
+		const props = { label: m.ed_fieldKind, name: 'kind', options, value: 'word' as const };
+		const across = renderIn('mn-MN', Select, props).body;
+		expect(across).toMatch(/<select [^>]*name="kind"/);
+		expect(across).toMatch(/<option value="word" selected/);
+		const bichig = renderIn('mn-Mong', Select, props).body;
+		expect(bichig).not.toContain('<select');
+		expect(bichig).toMatch(/name="kind"[^>]*value="word"[^>]*checked/);
+	});
+
+	it('chooses nothing by itself', () => {
+		const { body } = renderIn('en', Select, { label: m.ed_fieldNames, name: 'names', options });
+		expect(body).toMatch(/<option value="" selected[^>]*disabled/);
 	});
 });
 

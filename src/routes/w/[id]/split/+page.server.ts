@@ -87,7 +87,8 @@ export const actions: Actions = {
 			if (!(e instanceof EditorialError)) throw e;
 			const r = refused(e, back);
 			// The domain names the parts' Cyrillic; on this page that is the choice of what moves.
-			if (r.data.errors.cyrillic) r.data.errors.parts = 'emptyPart';
+			const { cyrillic } = r.data.errors;
+			if (cyrillic) r.data.errors.parts = cyrillic === 'cyrillic' ? 'emptyPart' : cyrillic;
 			return r;
 		}
 		if (out.state === 'pending') {

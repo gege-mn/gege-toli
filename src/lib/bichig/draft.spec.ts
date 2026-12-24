@@ -25,8 +25,7 @@ describe('draftFromCyrillic', () => {
 	it('gives one reading of the whole when the converter splits the word', () => {
 		const list = draftFromCyrillic('мэдэхгүй');
 		expect(list).toHaveLength(1);
-		expect(list[0]?.script).toBe(toScript('medekü ügei'));
-		expect(list[0]?.roman).toBe('medekü ügei');
+		expect(list[0]).toMatchObject({ script: toScript('medekü ügei'), roman: 'medekü ügei' });
 	});
 
 	it('has nothing for no Cyrillic word', () => {

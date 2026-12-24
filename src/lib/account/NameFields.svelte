@@ -1,23 +1,19 @@
 <script lang="ts">
-	// The fields of a person's name, for the setup and the account page. Each
-	// part (given, middle, father's, family) is asked in the order people
-	// know it: in Cyrillic first, which may be left empty, then in bichig,
-	// which is required and can be written from that Cyrillic with one press,
-	// then in Latin letters. Beside them, the name as it will be shown. Across
-	// the parts stack down; on the bichig site each part stands along the
-	// canvas, its name a column and its fields after it.
-	import { NAME_PARTS, type NamePart } from '#lib/contributors.ts';
+	// The fields of a person's name, for the setup and the account page. Each part is asked in
+	// Cyrillic and Latin, which may be left empty, and in bichig, which is required and can be
+	// written from that Cyrillic with one press. The given name and the father's stand open; the
+	// middle and the family name, which few write, are folded. Under them, the name as it will be
+	// shown.
+	import type { NamePart } from '#lib/contributors.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
-	import Bichig from '#lib/ui/Bichig.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { sayNumbered } from '#lib/ui/format.ts';
-	import Icon from '#lib/ui/Icon.svelte';
 	import ScriptInput from '#lib/ui/ScriptInput.svelte';
 	import { lintLocale as scriptLintLocale } from '#lib/ui/script-labels.ts';
 	import Text from '#lib/ui/Text.svelte';
-	import { reach } from '#lib/ui/reach.ts';
 	import TextField from '#lib/ui/TextField.svelte';
+	import Fold from '#lib/ui/Fold.svelte';
 	import {
 		fieldError,
 		fullIn,
@@ -28,6 +24,7 @@
 		type NameError,
 		type NameValues
 	} from './name.ts';
+	import OwnName from './OwnName.svelte';
 
 	type Props = {
 		values: NameValues;
@@ -53,18 +50,14 @@
 
 	const labels = nameInputLabels(m.account_inBichig);
 	const lintLocale = scriptLintLocale();
-	const shownBichig = $derived(fullIn(fields, 'bichig'));
-	const shownCyrillic = $derived(fullIn(fields, 'cyrillic'));
-	const shownLatin = $derived(fullIn(fields, 'latin'));
 	/** What the server refused, or, where it said the parts differ, the part that is missing. */
 	const error = (field: keyof NameValues) =>
 		fieldError(errors, field) ??
 		(errors.some((e) => e.code === 'parts-differ') ? missingPart(fields, field) : undefined);
-	const middleOpen = $derived(
+	const inUse = (name: NamePart) =>
 		(['bichig', 'cyrillic', 'latin'] as const).some(
-			(s) => values[`${s}.middle`] !== '' || !!fieldError(errors, `${s}.middle`)
-		)
-	);
+			(s) => values[`${s}.${name}`] !== '' || !!fieldError(errors, `${s}.${name}`)
+		);
 </script>
 
 {#snippet text(script: 'cyrillic' | 'latin', name: NamePart)}
@@ -78,366 +71,163 @@
 		autocapitalize="words"
 		spellcheck="false"
 		maxlength={80}
-		optional
-		class="text-field"
 	/>
 {/snippet}
 
 {#snippet part(name: NamePart)}
-	{@const bichigError = error(`bichig.${name}`)}
-	<div class={['part', vertical && 'upright']} role="group" aria-labelledby="{id}-{name}">
-		<div class="part-head">
-			<svelte:element this={`h${level}`} id="{id}-{name}" class="part-name">
-				<Text of={PART_LABEL[name]} />
-				{#if name === 'middle'}<Text of={m.optional} class="optional" />{/if}
-			</svelte:element>
-			{#if name === 'father'}
-				<p class="part-hint"><Text of={m.account_fatherOrFamily} /></p>
-			{/if}
-		</div>
-		<div class="fields fields-down" {@attach reach}>
+	<div class="fields" role="group" aria-labelledby="{id}-{name}">
+		{#if name === 'father'}<p class="hint"><Text of={m.account_fatherOrFamily} /></p>{/if}
+		<div class="across">
 			{@render text('cyrillic', name)}
-			<div
-				class={['bichig-field', bichigError && 'invalid']}
-				data-wrong={bichigError ? '' : undefined}
-				data-scrolls
-			>
-				<ScriptInput
-					bind:value={fields[`bichig.${name}`]}
-					name="bichig.{name}"
-					romanName="bichig.{name}.roman"
-					cyrillic={fields[`cyrillic.${name}`]}
-					{labels}
-					{lintLocale}
-					level={level === 2 ? 3 : 4}
-				/>
-				{#if bichigError}
-					<p class="error" role="alert">
-						<Icon name="error" size={16} />
-						<Text of={bichigError} />
-					</p>
-				{/if}
-			</div>
 			{@render text('latin', name)}
 		</div>
+		<ScriptInput
+			bind:value={fields[`bichig.${name}`]}
+			name="bichig.{name}"
+			romanName="bichig.{name}.roman"
+			cyrillic={fields[`cyrillic.${name}`]}
+			error={error(`bichig.${name}`)}
+			{labels}
+			{lintLocale}
+			level={level === 2 ? 3 : 4}
+		/>
 	</div>
 {/snippet}
 
-<div class={['name-fields', vertical ? 'v' : 'h']}>
-	{#each NAME_PARTS as name (name)}
-		{#if name === 'middle'}
-			<details class="middle" open={middleOpen}>
-				<summary class="add">
-					<Icon name="plus" size={16} />
-					<Text of={m.account_addMiddle} />
-				</summary>
-				{@render part(name)}
-			</details>
-		{:else}
+{#snippet heading(at: string, label: (typeof PART_LABEL)[NamePart])}
+	<svelte:element this={`h${level}`} id="{id}-{at}"><Text of={label} /></svelte:element>
+{/snippet}
+
+<div class={['names', vertical ? 'v' : 'h']}>
+	<p class="hint"><Text of={m.account_nameRule} /></p>
+
+	{#each ['given', 'father'] as const as name (name)}
+		<div class="part">
+			{@render heading(name, PART_LABEL[name])}
 			{@render part(name)}
-		{/if}
+		</div>
 	{/each}
 
+	<div class="few">
+		{#each ['family', 'middle'] as const as name (name)}
+			<Fold title={PART_LABEL[name]} {level} id="{id}-{name}" open={inUse(name)}>
+				{@render part(name)}
+			</Fold>
+		{/each}
+	</div>
+
 	<!-- Not a live region: it would be read out again at every key typed. -->
-	<section class="preview" aria-labelledby="{id}-preview">
-		<svelte:element this={`h${level}`} id="{id}-preview" class="preview-title">
-			<Text of={m.account_preview} />
-		</svelte:element>
+	<section class="part preview" aria-labelledby="{id}-preview">
+		{@render heading('preview', m.account_preview)}
 		{#if display === 'numbered'}
-			<p class="number">
-				<span class="figure"><Figure of={sayNumbered(number)} /></span>
-			</p>
-		{:else if shownBichig === ''}
-			<p class="empty"><Text of={m.account_previewEmpty} /></p>
+			<p class="number"><Figure of={sayNumbered(number)} /></p>
+		{:else if fullIn(fields, 'bichig') === ''}
+			<p class="hint"><Text of={m.account_previewEmpty} /></p>
 		{:else}
-			<Bichig text={shownBichig} twin={shownCyrillic || undefined} size="lg" class="art" />
-			<!-- The Cyrillic is already the script's twin for screen readers. -->
-			{#if shownCyrillic || shownLatin}
-				<div class="captions">
-					{#if shownCyrillic}<p class="across" lang="mn-Cyrl" aria-hidden="true">
-							{shownCyrillic}
-						</p>{/if}
-					{#if shownLatin}<p class="across" lang="mn-Latn">{shownLatin}</p>{/if}
-				</div>
-			{/if}
+			<OwnName values={fields} />
 		{/if}
 	</section>
 </div>
 
 <style>
-	.name-fields {
-		display: flex;
-		gap: 1.5rem;
+	.names {
+		display: grid;
+		gap: 2rem;
+	}
+
+	h2,
+	h3,
+	p {
+		margin: 0;
+	}
+
+	h2,
+	h3 {
+		font-size: 1.5rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1.25;
+	}
+
+	h3 {
+		font-size: 1.1875rem;
+	}
+
+	.hint {
+		color: var(--color-dim);
+		line-height: 1.45;
+		text-wrap: pretty;
 	}
 
 	.part {
-		display: flex;
-		flex-direction: column;
-		gap: 0.875rem;
-		min-width: 0;
-	}
-
-	.part-head {
-		display: flex;
-		flex-direction: column;
-		gap: 0.25rem;
-	}
-
-	.part-name {
-		display: flex;
-		align-items: baseline;
-		gap: 0.5rem;
-		margin: 0;
-		font-size: 1.125rem;
-		font-weight: 600;
-	}
-
-	.part-name :global(.optional) {
-		color: var(--color-dim);
-		font-size: 0.8125rem;
-		font-weight: 400;
-	}
-
-	.part-hint {
-		margin: 0;
-		color: var(--color-dim);
-		font-size: 0.875rem;
-		line-height: 1.45;
-	}
-
-	.fields {
-		display: flex;
-		flex-direction: column;
+		display: grid;
 		gap: 1rem;
-		min-width: 0;
-	}
-
-	.bichig-field {
-		display: flex;
-		flex-direction: column;
-		gap: 0.375rem;
-		min-width: 0;
-	}
-
-	.bichig-field.invalid :global(.card) {
-		border-color: var(--color-danger);
-	}
-
-	.error {
-		display: flex;
-		align-items: flex-start;
-		gap: 0.375rem;
-		margin: 0;
-		color: var(--color-danger);
-		font-size: 0.875rem;
-	}
-
-	.add {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		min-height: 2.75rem;
-		padding: 0 1rem;
-		border: 1px dashed var(--color-edge);
-		border-radius: 0.875rem;
-		color: var(--color-acc);
-		font-weight: 500;
-		cursor: pointer;
-		list-style: none;
-	}
-
-	.add:hover {
-		border-color: var(--color-acc);
-	}
-
-	.add::-webkit-details-marker {
-		display: none;
-	}
-
-	.middle[open] > .add {
-		display: none;
-	}
-
-	.preview {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.75rem;
-		padding: 1.25rem;
-		border: 1px dashed var(--color-edge);
-		border-radius: 1.25rem;
-	}
-
-	.preview-title {
-		margin: 0;
-		color: var(--color-dim);
-		font-size: 0.875rem;
-		font-weight: 500;
-	}
-
-	.preview p {
-		margin: 0;
-	}
-
-	.preview :global(.art) {
-		max-height: 14rem;
-		color: var(--color-ink);
-	}
-
-	.captions {
-		display: flex;
-		flex-direction: column;
-		gap: 0.125rem;
-	}
-
-	.across {
-		font-size: 1.0625rem;
-	}
-
-	.across[lang='mn-Latn'] {
-		color: var(--color-dim);
-	}
-
-	.number {
-		font-size: 1.75rem;
-		font-weight: 300;
-	}
-
-	.empty {
-		color: var(--color-dim);
-	}
-
-	/* ---------- across: down the page, a line between the parts; the page
-	   may hold them in a card, so they are not cards themselves ---------- */
-
-	.h {
-		flex-direction: column;
-	}
-
-	.h .part {
 		padding-top: 1.5rem;
 		border-top: 1px solid var(--color-hairline);
 	}
 
-	/* ---------- in columns: each part along the canvas ---------- */
-
-	.v {
-		flex-direction: row;
-		align-items: stretch;
-		height: 100%;
+	.fields {
+		display: grid;
+		gap: 1.25rem;
+		min-width: 0;
 	}
 
-	/* Along the canvas nothing gives up its width: the canvas scrolls instead. */
-	.v > *,
-	.upright > *,
-	.upright .fields > *,
-	.upright .bichig-field > * {
-		flex-shrink: 0;
+	.across {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem 1.25rem;
 	}
 
-	.v .middle {
+	/* Side by side, until one is open. */
+	.few {
 		display: flex;
-		height: 100%;
+		flex-wrap: wrap;
+		gap: 0 1.5rem;
+		padding-top: 0.75rem;
+		border-top: 1px solid var(--color-hairline);
 	}
 
-	.v .middle[open] {
-		display: contents;
+	.few > :global([open]) {
+		flex-basis: 100%;
 	}
 
-	.v .add {
-		flex-direction: column;
-		align-self: flex-start;
-		padding: 1rem 0;
-		width: 2.75rem;
+	.number {
+		font-size: 1.5rem;
+		line-height: 1.3;
 	}
 
-	.upright {
-		flex-direction: row;
-		align-items: flex-start;
-		gap: 1rem;
-		height: 100%;
-		padding-right: 1.5rem;
-		border-right: 1px solid var(--color-hairline);
+	/* The part's name down its left, and its fields at the right. */
+	.v .part {
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 1.25rem;
 	}
 
-	.upright .part-head {
-		flex-direction: row;
-		gap: 0.5rem;
-		max-height: 100%;
+	/* The tails of the letters reach a little left of their column. */
+	.v :is(.part, .few) {
+		margin-left: -0.375rem;
+		padding-left: 0.375rem;
 	}
 
-	.upright .part-name,
-	.upright .part-hint {
-		flex-direction: column;
-		align-items: center;
-		max-height: 100%;
-		margin: 0;
-		font-size: 1.375rem;
-		font-weight: 400;
+	.v :is(h2, h3) :global(.mongol) {
+		--leading: 1.25;
 	}
 
-	.upright .part-hint {
-		font-size: 0.9375rem;
-	}
-
-	.v :global(.mongol) {
-		--leading: 1.5;
-		max-height: 100%;
-	}
-
-	.upright .fields {
-		flex-direction: row;
-		align-items: flex-start;
-		height: 100%;
-	}
-
-	.upright .bichig-field {
-		flex-direction: row;
-		height: 100%;
-	}
-
-	.upright .error {
-		flex-direction: column;
-		align-items: center;
-		max-height: 100%;
-	}
-
-	/* A tall window: a part's fields stand one over another beside its name. */
-	@media (height >= 40rem) {
-		.upright .fields {
-			--form-room: calc(var(--fields-room, var(--room)) - 12.5rem);
-			flex-flow: row wrap;
-			gap: 0.75rem;
-			height: var(--fields-room, var(--room));
-		}
-
-		.upright .bichig-field {
-			height: auto;
-		}
-	}
-
-	.v .preview {
-		flex-direction: row;
-		max-height: 100%;
-	}
-
-	.v .preview-title {
+	.v .hint {
+		--down: 9rem;
 		font-size: 1.0625rem;
-		font-weight: 400;
 	}
 
-	.v .preview :global(.art) {
-		max-height: 100%;
+	.v .hint :global(.mongol) {
+		--leading: 1.4;
 	}
 
-	.v .captions {
-		flex-direction: row;
-		max-height: 100%;
-	}
+	@media (width < 48rem) {
+		.across {
+			grid-template-columns: minmax(0, 1fr);
+		}
 
-	.v .across {
-		max-height: 100%;
-		writing-mode: vertical-lr;
-		white-space: nowrap;
+		.v .part {
+			gap: 0.875rem;
+		}
 	}
 </style>

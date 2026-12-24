@@ -1,7 +1,7 @@
 <script lang="ts">
-	// A button, or a link that looks like one (`href`). Across it holds a line;
-	// in the bichig site it stands upright, a tall rounded tab with its icon on
-	// top and its word in a column under it.
+	// A button, or a link that looks like one (`href`): the one thing a form or a page asks for.
+	// What can be done with a word is a plain link instead. On the bichig site it stands upright,
+	// its word in a column and its icon over it.
 	import type { HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Icon from './Icon.svelte';
@@ -99,7 +99,7 @@
 	.button {
 		--fg: var(--color-ink);
 		--bg: transparent;
-		--edge: var(--color-hairline);
+		--edge: var(--color-edge);
 		display: inline-flex;
 		flex: none;
 		align-items: center;
@@ -149,10 +149,10 @@
 
 	.quiet {
 		--edge: transparent;
+		--fg: var(--color-dim);
 	}
 
 	.quiet:hover:not(:disabled, [aria-disabled='true']) {
-		--bg: var(--color-wash);
 		--edge: transparent;
 	}
 
@@ -215,8 +215,8 @@
 	.upright {
 		flex-direction: column;
 		gap: 0.625rem;
-		padding: 1rem 0.625rem;
-		font-size: 1.0625rem;
+		padding: 0.875rem 0.625rem;
+		font-size: 1.1875rem;
 		font-weight: 400;
 		line-height: 1.4;
 	}

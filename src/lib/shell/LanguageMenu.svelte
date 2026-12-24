@@ -1,9 +1,9 @@
 <script lang="ts">
-	// The switch between the three languages: a short code on its button, the
-	// same in every language (ᠮᠣ, MN, EN), and each language's full name as
-	// what a screen reader says. Its entries are real links to the same page in
-	// each language, loaded in full, since the language changes the whole page
-	// and its mode; choosing one remembers it.
+	// The switch between the site's languages: a globe and the short name of this one, the same in
+	// every language (ᠮᠣ, MN, EN), which opens the three. They are real links to the same page in
+	// each, loaded in full, since the language changes the whole page and its mode; going to one
+	// remembers it. A popover, so it opens without scripts too, takes the keyboard, and closes at
+	// Esc or a press beside it.
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -36,40 +36,39 @@
 	popovertarget="{id}-menu"
 	aria-label="{spoken(m.language)}: {named(current)}"
 >
-	<Icon name="language" size={18} class="globe" />
+	<Icon name="language" size={18} />
 	<span class={[isBichig(current) && 'mongol']} aria-hidden="true">{SHORT[current]}</span>
 </button>
 
-<div id="{id}-menu" class="menu" popover>
-	<ul>
-		{#each locales as locale (locale)}
-			<li>
-				<a
-					href={localize(here, locale)}
-					hreflang={locale}
-					lang={isBichig(locale) ? 'mn-Cyrl' : locale}
-					aria-current={locale === current ? 'true' : undefined}
-					aria-label={named(locale)}
-					title={isBichig(locale) || vertical ? undefined : named(locale)}
-					data-sveltekit-reload
-					onclick={() => remember(locale)}
+<ul id="{id}-menu" class="menu" aria-label={spoken(m.language)} popover>
+	{#each locales as locale (locale)}
+		<li>
+			<a
+				href={localize(here, locale)}
+				hreflang={locale}
+				lang={isBichig(locale) ? 'mn-Cyrl' : locale}
+				aria-current={locale === current ? 'true' : undefined}
+				aria-label={named(locale)}
+				title={isBichig(locale) || vertical ? undefined : named(locale)}
+				data-sveltekit-reload
+				onclick={() => remember(locale)}
+			>
+				<span
+					class={[isBichig(locale) && 'mongol']}
+					lang={isBichig(locale) ? 'mn-Mong' : undefined}
+					aria-hidden="true"
 				>
-					<span
-						class={[isBichig(locale) && 'mongol']}
-						lang={isBichig(locale) ? 'mn-Mong' : undefined}
-						aria-hidden="true"
-					>
-						{SHORT[locale]}
-					</span>
-					{#if locale === current}<Icon name="done" size={18} />{/if}
-				</a>
-			</li>
-		{/each}
-	</ul>
-</div>
+					{SHORT[locale]}
+				</span>
+				{#if locale === current}<Icon name="done" size={18} />{/if}
+			</a>
+		</li>
+	{/each}
+</ul>
 
 <style>
 	.open {
+		anchor-name: --language;
 		display: inline-flex;
 		flex: none;
 		align-items: center;
@@ -94,23 +93,18 @@
 		border-radius: 999px;
 	}
 
-	/* The code stands in its column, beside the globe. */
 	.upright {
 		padding-block: 0.5rem;
-		white-space: normal;
 	}
 
 	.upright .mongol {
 		--leading: 1.3;
-		max-height: 2.875rem;
 		font-size: 0.875rem;
 	}
 
-	/* Hung under the bar at the right, where the button is in every mode. */
 	.menu {
-		position: fixed;
-		inset-block: calc(var(--bar) - 0.25rem) auto;
-		inset-inline: auto max(var(--space), env(safe-area-inset-right, 0px));
+		position: absolute;
+		inset: calc(var(--head) - 0.5rem) var(--gutter) auto auto;
 		min-width: 8rem;
 		margin: 0;
 		padding: 0.375rem;
@@ -118,15 +112,19 @@
 		border-radius: 1rem;
 		background: var(--color-paper);
 		color: var(--color-ink);
+		list-style: none;
 	}
 
-	ul {
-		display: flex;
-		flex-direction: column;
+	.menu:popover-open {
+		display: grid;
 		gap: 0.125rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
+	}
+
+	@supports (top: anchor(bottom)) {
+		.menu {
+			position-anchor: --language;
+			inset: calc(anchor(bottom) + 0.25rem) anchor(right) auto auto;
+		}
 	}
 
 	a {
@@ -158,15 +156,7 @@
 
 	a .mongol {
 		--leading: 1.4;
-		max-height: 6rem;
 		font-size: 1rem;
 		font-weight: 400;
-	}
-
-	/* Room for the offer beside it on the narrowest phones; the code says it. */
-	@media (width < 26rem) {
-		:global(header:has(.offer)) .open :global(.globe) {
-			display: none;
-		}
 	}
 </style>

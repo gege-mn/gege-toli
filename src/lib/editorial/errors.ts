@@ -59,6 +59,14 @@ export type ErrorKey = (typeof ERROR_KEYS)[number];
 
 export type FieldErrors = Partial<Record<FieldName, ErrorKey>>;
 
+/** What a post about a suggestion is answered with when it is refused. */
+export interface Refused {
+	action?: string;
+	/** The suggestion's number. */
+	n?: number;
+	errors?: FieldErrors;
+}
+
 /** Each problem the domain or the format names, by what it says, and the field it is about. */
 const PROBLEMS: [RegExp, FieldName, ErrorKey][] = [
 	[/in both parts/, 'parts', 'both'],
@@ -123,11 +131,11 @@ const MESSAGES: Record<ErrorKey, Message> = {
 	roman: m.ed_errRoman,
 	unreadable: m.ed_errUnreadable,
 	cyrillic: m.ed_errCyrillic,
-	proper: m.ed_errInvalid,
-	variant: m.ed_errInvalid,
-	short: m.ed_errInvalid,
-	english: m.ed_errInvalid,
-	held: m.ed_errInvalid,
+	proper: m.ed_errProper,
+	variant: m.ed_errVariant,
+	short: m.ed_errShort,
+	english: m.ed_errEnglish,
+	held: m.ed_errHeld,
 	choose: m.ed_errChoose,
 	same: m.ed_errSame,
 	twice: m.ed_errTwice,

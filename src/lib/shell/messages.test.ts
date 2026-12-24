@@ -24,8 +24,8 @@ const INVISIBLE = /[\u180A-\u180F\u200B-\u200F\u202F\u2060-\u206F\uFEFF]/;
 /** What search engines read: Cyrillic and Latin in every language, written by hand. */
 const isSeo = (key: string) => key.startsWith('seo');
 
-/** Said only in the offered language, over the bichig site, never in bichig. */
-const HORIZONTAL_ONLY = ['offerText', 'offerSwitch', 'offerDismiss'];
+/** The offer of a visitor's own language, made in it, and the name of whom the site credits. */
+const HORIZONTAL_ONLY = ['offerText', 'offerSwitch', 'offerDismiss', 'foot_statistics'];
 /**
  * What ScriptInput only says aloud (accessible names, which are Cyrillic on
  * the bichig site), and what it shows from the linter and the converter under
@@ -42,8 +42,9 @@ const SCRIPT_INPUT_ACROSS = [
 	'marks',
 	'markJoin',
 	'markForm',
-	'previewAlt',
-	'previewEmpty',
+	'moreKeys',
+	'space',
+	'erase',
 	'error',
 	'warning',
 	'info',
@@ -68,11 +69,9 @@ const PARAMS: Record<string, string[]> = {
 	seo_adminPersonTitle: ['name'],
 	seo_adminEntryTitle: ['id'],
 	info_updated: ['date'],
-	info_dlTaken: ['date'],
-	info_dlAllCount: ['count'],
 	info_dlFirst: ['date'],
-	info_dlSnapshotFiles: ['date'],
 	info_dlExported: ['date'],
+	info_dlMeanings: ['site'],
 	info_joined: ['date'],
 	seoInfoPersonNumbered: ['n'],
 	seo_wordTitle: ['cyrillic', 'roman'],
@@ -84,20 +83,26 @@ const PARAMS: Record<string, string[]> = {
 	word_cpFvs: ['n'],
 	search_suggestCount: ['count'],
 	changes_began: ['count'],
-	log_count: ['count'],
+	log_checkHint: ['size'],
+	log_checkOk: ['count'],
+	log_checkBroken: ['n'],
 	info_reviewedCount: ['count'],
 	info_reviewedOne: ['count'],
-	changes_beganSplit: ['words', 'rejected'],
 	info_importedCount: ['count'],
 	search_found: ['count'],
 	search_none: ['q'],
 	search_nearHint: ['q'],
 	search_wordCount: ['count'],
+	entry_morePhrases: ['count'],
+	entry_moreMeanings: ['count'],
+	entry_bearers: ['count'],
+	places_soums: ['count'],
+	places_districts: ['count'],
 	spelling_whichHint: ['count'],
+	ed_shortHint: ['example'],
 	scriptInput_romanError: ['char', 'position'],
 	scriptInput_helperKey: ['key'],
 	scriptInput_helperFvs: ['key', 'selector'],
-	scriptInput_previewAlt: ['roman'],
 	scriptInput_outsideScript: ['cp'],
 	scriptInput_noRomanization: ['cp'],
 	scriptInput_fixRemove: ['from'],
@@ -145,8 +150,9 @@ describe('the bichig messages (mn-Mong)', () => {
 	});
 
 	it('set -тай/-тэй apart by MVS, but in words ruled or written whole', () => {
-		// хэрэгтэй is ruled whole (entry 20956); the others are not a stem with it.
-		const whole = ['qereγtei', 'tabtai', 'töstei'].map(phrase);
+		// хэрэгтэй is ruled whole (entry 20956) and холбоотой is written so (22221); the others are
+		// not a stem with it.
+		const whole = ['qereγtei', 'qolbuγatai', 'tabtai', 'töstei'].map(phrase);
 		for (const key of keys) {
 			for (const [word] of bichigMessages[key].matchAll(/[\u180B-\u180F\u1820-\u1842]+/g)) {
 				if (whole.includes(word)) continue;

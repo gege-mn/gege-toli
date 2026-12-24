@@ -1,11 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { m } from '#lib/paraglide/messages.js';
 import { renderIn, snippet } from '#lib/testing/render.ts';
-import { STATUSES } from '#lib/words.ts';
-import Badge from './Badge.svelte';
 import Bichig from './Bichig.svelte';
 import Button from './Button.svelte';
-import Card from './Card.svelte';
 import Checkbox from './Checkbox.svelte';
 import Dialog from './Dialog.svelte';
 import { statusLabel } from './format.ts';
@@ -16,7 +13,6 @@ import Notice from './Notice.svelte';
 import Pagination from './Pagination.svelte';
 import { pageItems } from './pagination.ts';
 import Select from './Select.svelte';
-import StatusBadge from './StatusBadge.svelte';
 import TextArea from './TextArea.svelte';
 import TextField from './TextField.svelte';
 import Text from './Text.svelte';
@@ -175,57 +171,8 @@ describe('the form controls', () => {
 	});
 });
 
-describe('the status of an entry', () => {
-	it('has a colour, a shape and a word of its own for each status', () => {
-		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
-			const looks = STATUSES.map((status) => renderIn(locale, StatusBadge, { status }).body);
-			expect(
-				new Set(
-					looks.map((b) =>
-						b
-							.match(/class="badge (\w+) (\w+)/)
-							?.slice(1)
-							.join()
-					)
-				)
-			).toHaveProperty('size', 4);
-			expect(new Set(looks.map((b) => b.match(/<svg[\s\S]*?<\/svg>/)?.[0]))).toHaveProperty(
-				'size',
-				4
-			);
-		}
-		const en = STATUSES.map((status) => renderIn('en', StatusBadge, { status }).body);
-		expect(en.map((b) => b.replace(/<[^>]+>/g, '').trim())).toEqual([
-			'Ruled',
-			'Proposed',
-			'Unreviewed',
-			'Rejected'
-		]);
-		const v = renderIn('mn-Mong', StatusBadge, { status: 'ruled' }).body;
-		expect(v).toContain('Шийдсэн');
-		expect(v).toContain('upright');
-	});
-
-	it('is a badge that can carry a count, upright in either mode', () => {
-		const { body } = renderIn('mn-Mong', Badge, {
-			label: m.navSuggestions,
-			tone: 'accent',
-			count: 12
-		});
-		expect(body).toContain('<span class="count figure');
-		expect(body).toContain('>12</span>');
-	});
-});
-
-describe('the surfaces', () => {
-	it('make a card a link when it has an address', () => {
-		const card = renderIn('en', Card, { href: '/en/w/5', children: snippet('<p>x</p>') }).body;
-		expect(card).toMatch(/<a class="card plain pad-md link[^"]*" href="\/en\/w\/5"/);
-		const plain = renderIn('mn-Mong', Card, { as: 'section', children: snippet('<p>x</p>') }).body;
-		expect(plain).toMatch(/^<section class="card plain pad-md upright/);
-	});
-
-	it('name a dialog by its title, with a button that closes it', () => {
+describe('a dialog', () => {
+	it('is named by its title, with a button that closes it', () => {
 		const { body } = renderIn('en', Dialog, { title: 'Delete it?', children: snippet('<p>x</p>') });
 		expect(body).toMatch(/<dialog [^>]*aria-labelledby="([^"]+)-title"/);
 		expect(body).toMatch(/<h2 id="[^"]+-title"[^>]*>Delete it\?<\/h2>/);
@@ -259,14 +206,11 @@ describe('the surfaces', () => {
 		expect(body).toContain('href="/en/new"');
 	});
 
-	it('are one quiet line when asked, with no frame', () => {
-		const props = { title: m.close, text: m.footerData, icon: 'done' as const, quiet: true };
-		const en = renderIn('en', EmptyState, props).body;
-		expect(en).toMatch(/^<p class="quiet/);
-		expect(en).not.toContain('class="empty');
-		expect(en).toContain('Close');
-		expect(en).toContain('Data');
-		expect(renderIn('mn-Mong', EmptyState, props).body).toContain('quiet-v');
+	it('are one dim line when asked', () => {
+		const props = { title: m.close, text: m.footerData, quiet: true };
+		expect(renderIn('en', EmptyState, props).body).toMatch(/^<div class="empty h quiet/);
+		expect(renderIn('mn-Mong', EmptyState, props).body).toMatch(/^<div class="empty v quiet/);
+		expect(renderIn('en', EmptyState, { title: m.close }).body).not.toContain('quiet');
 	});
 });
 
@@ -308,28 +252,5 @@ describe('the icons', () => {
 			expect(body, name).toContain('aria-hidden="true"');
 			expect(body, name).toMatch(/<path d="[Mm]/);
 		}
-	});
-});
-
-describe('the quiet select', () => {
-	const options = [
-		{ value: 'a', label: m.close },
-		{ value: 'b', label: m.footerData }
-	] as const;
-
-	it('sets its choices on no ground in the bichig site, and is the plain select across', () => {
-		const v = renderIn('mn-Mong', Select, {
-			label: m.close,
-			options,
-			value: 'a',
-			quiet: true
-		}).body;
-		expect(v).toMatch(/class="choices[^"]* quiet/);
-		expect(renderIn('mn-Mong', Select, { label: m.close, options, value: 'a' }).body).not.toMatch(
-			/class="choices[^"]* quiet/
-		);
-		expect(
-			renderIn('en', Select, { label: m.close, options, value: 'a', quiet: true }).body
-		).toContain('<select');
 	});
 });

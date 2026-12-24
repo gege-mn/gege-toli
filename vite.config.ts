@@ -75,10 +75,14 @@ export default defineConfig({
 			optimizeDeps: {
 				exclude: ['@sveltejs/kit'],
 				include: [
+					'@gege-mn/gege-linter',
+					'@gege-mn/mongol-bichig',
 					'@gege-mn/ray',
+					'@gege-mn/typepad',
+					'@gege-mn/typepad/dom',
 					'@gege-mn/vertical-ui',
 					'@gege-mn/vertical-ui/debug',
-					'@gege-mn/mongol-bichig',
+					'@simplewebauthn/browser',
 					'@simplewebauthn/server'
 				]
 			}

@@ -11,7 +11,7 @@ export interface Faces {
 		glyphs: number[];
 	};
 	headword: TextFace;
-	lines: { name: Line; tagline: Line; host: Line };
+	lines: { name: Line; host: Line };
 }
 
 export interface TextFace {

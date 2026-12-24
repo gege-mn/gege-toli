@@ -1,49 +1,116 @@
-// How long a spelling runs down its column, in em, so a page can set it as
-// large as its column allows: guessed from its letters, then measured in the
-// face once it has loaded. A column of script is a line of writing turned on
-// its side, so its length is the width a canvas measures across.
+import LENGTHS from './lengths.json' with { type: 'json' };
 
-const FACE = 'Noto Sans Mongolian';
-const PROBE = 100;
-// The hyphen is drawn as the face's own (Bichig.svelte), so it is measured as that.
-const drawn = (spelling: string) => spelling.replaceAll('-', '\u1806');
-const SHOWN = /[^\u180A-\u180F\u200B-\u200D\u202F]/gu;
+// How long bichig runs down its column, in em, known from its letters alone, so that a word is
+// set at its size in the first paint and never changes it. The lengths are those of Noto Sans
+// Mongolian, worked out by scripts/letter-lengths.ts; a word is within a tenth of its drawn
+// length nineteen times in twenty.
 
-/** A guess from the letters alone, never short. */
-export const estimateLength = (spelling: string) =>
-	Math.max(1, (drawn(spelling).match(SHOWN)?.length ?? 1) * 0.62);
+const VOWELS = '\u1820\u1821\u1822\u1823\u1824\u1825\u1826\u1827';
+const isLetter = (char: string) => char >= '\u1820' && char <= '\u18AA';
+const isSelector = (char: string | undefined) => /[\u180B-\u180D\u180F]/.test(char ?? '');
+/** Ö and ü, which have a tooth more in the first syllable. */
+const isFront = (char: string) => char === '\u1825' || char === '\u1826';
+/** A letter the table lacks. */
+const OTHERWISE = 0.55;
 
-let context: CanvasRenderingContext2D | null | undefined;
-
-/** The length shaped in the face; the guess where it cannot be measured. */
-export async function measureLength(spelling: string): Promise<number> {
-	const text = drawn(spelling);
-	try {
-		const font = `${PROBE}px "${FACE}"`;
-		const faces = await document.fonts.load(font, text);
-		context ??= document.createElement('canvas').getContext('2d');
-		if (!faces.length || !context) return estimateLength(spelling);
-		context.font = font;
-		const width = context.measureText(text).width;
-		return width > 0 ? width / PROBE : estimateLength(spelling);
-	} catch {
-		return estimateLength(spelling);
+/**
+ * Each letter of a text by its code and its place: alone (`a`), last (`f`), first (`i`) or
+ * between (`m`), the last two by what follows them, a vowel or a consonant, since a letter is
+ * drawn otherwise before each; then the selector on it, if any. Ö and ü of a first syllable are
+ * marked (`1`). A mark, a hyphen or a space is its code alone.
+ */
+export function placesOf(text: string): string[] {
+	const chars: { char: string; selector: string }[] = [];
+	for (const char of text) {
+		const last = chars.at(-1);
+		if (last && isSelector(char)) last.selector = String((char.codePointAt(0) ?? 0) - 0x180a);
+		else chars.push({ char, selector: '' });
 	}
+	let first = true;
+	return chars.map(({ char, selector }, i) => {
+		let code = (char.codePointAt(0) ?? 0).toString(16);
+		if (!isLetter(char)) {
+			first = true;
+			return char === '-' ? '1806' : code;
+		}
+		if (first && isFront(char)) code += '1';
+		if (VOWELS.includes(char)) first = false;
+		const before = isLetter(chars[i - 1]?.char ?? '');
+		const next = chars[i + 1]?.char ?? '';
+		if (!isLetter(next)) return code + (before ? 'f' : 'a') + selector;
+		return code + (before ? 'm' : 'i') + (VOWELS.includes(next) ? 'v' : 'c') + selector;
+	});
+}
+
+const lengths: Record<string, number | undefined> = LENGTHS;
+/** A letter's length; one the table has not with its selector is taken without it. */
+const lengthAt = (place: string) =>
+	lengths[place] ?? lengths[place.replace(/\d$/, '')] ?? OTHERWISE;
+
+/** How long a spelling runs, in em. */
+export const lengthOf = (text: string): number =>
+	Math.max(
+		0.9,
+		placesOf(text).reduce((sum, place) => sum + lengthAt(place), 0)
+	);
+
+/** A phrase as the columns it is set in, and how long the longest runs, in em. */
+export interface Columns {
+	lines: string[];
+	length: number;
 }
 
 /**
- * How tall a word stands in a list, in em, from its letters (U+1820–U+18AA,
- * not the invisible selectors after them): about half an em a letter in Noto
- * Sans Mongolian, measured, and a little for its ends. Enough to size a row's
- * script before the face has loaded, without measuring each word.
+ * A phrase in as many columns as given at most, the words shared out so that the longest column
+ * is as short as it can be.
  */
-export const letterLength = (spelling: string) =>
-	Math.max(
-		1,
-		[...spelling].filter((c) => {
-			const n = c.codePointAt(0) ?? 0;
-			return n >= 0x1820 && n <= 0x18aa;
-		}).length
-	) *
-		0.48 +
-	0.3;
+export function columnsOf(text: string, most: number, long = lengthOf): Columns {
+	const words = text.split(' ');
+	const whole = (part: readonly string[]) => long(part.join(' '));
+	let best: Columns = { lines: [text], length: whole(words) };
+	const share = (from: number, left: number, lines: string[], longest: number) => {
+		if (longest >= best.length) return;
+		if (from === words.length) {
+			best = { lines, length: longest };
+			return;
+		}
+		if (left === 0) return;
+		for (let to = from + 1; to <= words.length; to++) {
+			const line = words.slice(from, to);
+			share(to, left - 1, [...lines, line.join(' ')], Math.max(longest, whole(line)));
+		}
+	};
+	if (words.length > 1) share(0, Math.min(most, words.length), [], 0);
+	return best;
+}
+
+/**
+ * How far the columns of a text have to run, in em, for it to stand in no more of them than it
+ * does where one may run `far`: a box round text that wraps is as long as the text could have
+ * been, so a box that is to end where its columns end is given this length.
+ */
+export function evenLength(text: string, far: number): number {
+	const words = text.split(' ').map(lengthOf);
+	const space = lengthAt('20');
+	const columns = (room: number) => {
+		let count = 1;
+		let run = 0;
+		for (const word of words) {
+			if (run > 0 && run + space + word > room) {
+				count++;
+				run = word;
+			} else run += (run > 0 ? space : 0) + word;
+		}
+		return count;
+	};
+	const most = columns(far);
+	let short = Math.max(...words);
+	let long = Math.max(short, far);
+	if (columns(short) <= most) return short;
+	while (long - short > 0.05) {
+		const middle = (short + long) / 2;
+		if (columns(middle) <= most) long = middle;
+		else short = middle;
+	}
+	return long;
+}

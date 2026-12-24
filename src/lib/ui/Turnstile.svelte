@@ -38,8 +38,8 @@
 
 	// A blocked or stalled script calls neither back, and the form would wait
 	// for good; the built-in browsers of apps and slow mobile networks do this
-	// most (titem's experience). So each try has a time limit, and a failed
-	// try is made once more before the visitor is told.
+	// most. So each try has a time limit, and a failed try is made once more
+	// before the visitor is told.
 	function within(wait: number): Promise<TurnstileApi> {
 		let timer: ReturnType<typeof setTimeout> | undefined;
 		const late = new Promise<never>((_, reject) => {
@@ -60,10 +60,10 @@
 
 <script lang="ts">
 	// Cloudflare's check that a visitor is a person, for a form that anyone can
-	// send. It puts its token in the form as `cf-turnstile-response`. Its box is
-	// drawn across in both modes, in its compact, nearly square shape on the
-	// bichig site, where it stands among columns. Without JavaScript it cannot
-	// run, and says so.
+	// send. It puts its token in the form as `cf-turnstile-response`. Its words
+	// run across in both modes, in its nearly square shape on the bichig site,
+	// where it stands beside columns. Without JavaScript it cannot run, and
+	// says so.
 	import type { Attachment } from 'svelte/attachments';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
@@ -150,8 +150,8 @@
 
 <style>
 	.turnstile {
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		justify-items: start;
 		gap: 0.5rem;
 	}
 
@@ -171,34 +171,37 @@
 		display: none;
 	}
 
-	.failed {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.5rem;
-		max-width: 300px;
+	@media (scripting: none) {
+		.box {
+			display: none;
+		}
 	}
 
-	.upright .failed {
-		flex-direction: row;
-		max-width: none;
-		max-height: 100%;
+	.failed {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.25rem 0.5rem;
+		max-width: 26rem;
 	}
 
 	.off {
 		margin: 0;
 		color: var(--color-danger);
 		font-size: 0.9375rem;
+		line-height: 1.45;
 	}
 
-	.upright {
-		flex-direction: row;
+	.upright .failed {
 		align-items: flex-start;
-		max-height: 100%;
 	}
 
-	.turnstile.upright :global(.mongol) {
-		--leading: 1.5;
-		max-height: calc(var(--form-room, var(--room, 100vh)) - 1rem);
+	.upright .off {
+		--down: 13rem;
+		font-size: 1.0625rem;
+	}
+
+	.upright .off :global(.mongol) {
+		--leading: 1.45;
 	}
 </style>

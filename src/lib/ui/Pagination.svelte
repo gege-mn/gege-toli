@@ -1,7 +1,6 @@
 <script lang="ts">
-	// Pages of a list, as links, so each page has its own address. Across they
-	// run in a row; in the bichig site down a column, the earlier pages above,
-	// their numbers lying on their side in it as every number does.
+	// The pages of a list as links, each with an address of its own, in a row under it. On the
+	// bichig site the numbers lie on their side, as every number does.
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import { numeral } from './format.ts';
@@ -30,12 +29,12 @@
 	<nav class={['pagination', vertical && 'upright', className]} aria-label={spoken(label)}>
 		{#if page > 1}
 			<a class="step" href={href(page - 1)} rel="prev">
-				<Icon name={vertical ? 'chevron-up' : 'chevron-left'} size={18} />
+				<Icon name="chevron-left" size={18} />
 				<Text of={m.previous} centre class="word" />
 			</a>
 		{:else}
 			<span class="step" aria-hidden="true">
-				<Icon name={vertical ? 'chevron-up' : 'chevron-left'} size={18} />
+				<Icon name="chevron-left" size={18} />
 				<Text of={m.previous} centre class="word" />
 			</span>
 		{/if}
@@ -68,30 +67,31 @@
 		{#if page < pages}
 			<a class="step" href={href(page + 1)} rel="next">
 				<Text of={m.next} centre class="word" />
-				<Icon name={vertical ? 'chevron-down' : 'chevron-right'} size={18} />
+				<Icon name="chevron-right" size={18} />
 			</a>
 		{:else}
 			<span class="step" aria-hidden="true">
 				<Text of={m.next} centre class="word" />
-				<Icon name={vertical ? 'chevron-down' : 'chevron-right'} size={18} />
+				<Icon name="chevron-right" size={18} />
 			</span>
 		{/if}
 	</nav>
 {/if}
 
 <style>
-	.pagination {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: center;
-		gap: 0.25rem;
-	}
-
+	.pagination,
 	ol {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.25rem;
+		align-items: center;
+		gap: 0.125rem;
+	}
+
+	.pagination {
+		margin-left: -0.75rem;
+	}
+
+	ol {
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -103,89 +103,64 @@
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.375rem;
+		gap: 0.25rem;
 		min-width: 2.75rem;
 		min-height: 2.75rem;
 		padding: 0.375rem 0.75rem;
-		border-radius: var(--radius-sm);
-		color: var(--color-ink);
-		font-size: 0.9375rem;
+		color: var(--color-dim);
+		font-size: 1rem;
 		font-variant-numeric: tabular-nums;
 		font-weight: 500;
 		text-decoration: none;
 	}
 
 	a:hover {
-		background: var(--color-wash);
 		color: var(--color-acc);
 	}
 
-	a:focus-visible {
-		border-radius: var(--radius-sm);
+	span.step {
+		opacity: 0.4;
 	}
 
-	span.step {
-		color: var(--color-dim);
-		opacity: 0.5;
+	.number {
+		position: relative;
 	}
 
 	.number[aria-current] {
-		background: var(--color-acc-fill);
-		color: var(--color-on-acc);
+		color: var(--color-ink);
+	}
+
+	.number[aria-current]::after {
+		content: '';
+		position: absolute;
+		right: 0.75rem;
+		bottom: 0.375rem;
+		left: 0.75rem;
+		height: 2px;
+		background: var(--color-acc);
 	}
 
 	.gap {
 		min-width: 1.5rem;
 		padding-inline: 0;
-		color: var(--color-dim);
-	}
-
-	/* Down a column, as wide as the column of its words: what is pressed is
-	   as wide as a finger, what is drawn is not. A column too long for the
-	   window goes on in the next one, beside it, rather than off the bottom;
-	   the height is the window's, since the page around it has none of its own
-	   to give. */
-	.upright,
-	.upright ol {
-		flex-direction: column;
-		flex-wrap: wrap;
-		align-content: flex-start;
-		max-height: calc(var(--room) - 2rem);
-	}
-
-	.upright .step,
-	.upright .number,
-	.upright .gap {
-		position: relative;
-		width: 1.875rem;
-		min-width: 0;
-		min-height: 2.25rem;
-		padding: 0.5rem 0;
-		font-weight: 400;
 	}
 
 	.upright .step {
-		flex-direction: column;
-		padding: 0.625rem 0;
-	}
-
-	.upright a::after {
-		content: '';
-		position: absolute;
-		inset: -0.125rem -0.4375rem;
-	}
-
-	.upright :global(.word) {
-		--leading: 1.4;
+		padding-inline: 0.375rem;
+		font-size: 1.1875rem;
 	}
 
 	.upright .number,
 	.upright .gap {
+		min-width: 2.25rem;
+		padding: 0.5rem 0.375rem;
 		writing-mode: vertical-lr;
 		text-orientation: mixed;
 	}
 
-	.upright .gap {
-		min-height: 1.5rem;
+	.upright .number[aria-current]::after {
+		inset: 0.625rem auto 0.625rem 0.125rem;
+		width: 2px;
+		height: auto;
 	}
 </style>

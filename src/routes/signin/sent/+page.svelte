@@ -1,15 +1,13 @@
 <script lang="ts">
 	// After a link was asked for: where it went, how long it works, and what
 	// to do if it does not come.
+	import Fold from '#lib/ui/Fold.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
-	import Button from '#lib/ui/Button.svelte';
-	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
+	import Page from '#lib/ui/Page.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
-	import Stage from '#lib/ui/Stage.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -24,52 +22,35 @@
 
 <Seo title={m.seoAccountSentTitle()} path="/signin/sent" index={false} />
 
-<section class={['sent', vertical ? 'v' : 'h']}>
-	<span class="tile"><Icon name="mail" size={28} /></span>
-	<ToolHead
-		heading={m.account_sentTitle}
-		about={data.email ? m.account_sentLead : m.account_sentLeadAnon}
-	>
+<Page title={m.account_sentTitle} narrow>
+	<div class={['sent', vertical ? 'v' : 'h']}>
 		{#if data.email}<p class="address" lang="en">{data.email}</p>{/if}
+		<p><Text of={data.email ? m.account_sentLead : m.account_sentLeadAnon} /></p>
 		<p class="dim"><Text of={m.account_linkOnce} /></p>
-	</ToolHead>
-	<div class="missing">
-		<h2><Text of={m.account_sentMissing} /></h2>
-		<p class="dim"><Text of={m.account_sentMissingText} /></p>
-		<div class="again"><Button href={again} icon="arrow-left" label={m.account_newLink} /></div>
+		<Fold title={m.account_sentMissing}>
+			<p><Text of={m.account_sentMissingText} /></p>
+			<a href={again}><Text of={m.account_newLink} /></a>
+		</Fold>
 	</div>
 	{#if data.dev}<Notice tone="warning" text={m.account_sentDev} />{/if}
-	<Stage />
-</section>
+</Page>
 
 <style>
 	.sent {
-		display: flex;
+		display: grid;
+		justify-items: start;
+		gap: 0.375rem;
+		line-height: 1.5;
 	}
 
-	h2,
 	p {
 		margin: 0;
-	}
-
-	.tile {
-		display: grid;
-		flex: none;
-		place-items: center;
-		width: 3.75rem;
-		height: 3.75rem;
-		border-radius: 1.125rem;
-		background: var(--color-acc-fill);
-		color: var(--color-on-acc);
-	}
-
-	.missing {
-		display: flex;
-		gap: 0.75rem;
+		text-wrap: pretty;
 	}
 
 	.address {
-		color: var(--color-ink);
+		margin-bottom: 0.25rem;
+		font-size: 1.25rem;
 		font-weight: 600;
 		overflow-wrap: anywhere;
 	}
@@ -78,62 +59,33 @@
 		color: var(--color-dim);
 	}
 
-	h2 {
-		font-size: 1.0625rem;
-		font-weight: 600;
+	a {
+		display: inline-block;
+		margin-top: 0.75rem;
+		color: var(--color-acc);
+		font-weight: 550;
+		text-decoration: none;
 	}
 
-	/* Across: one column down the page. */
-	.h {
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 1.5rem;
-		max-width: 32rem;
+	a:hover {
+		color: var(--color-ink);
 	}
 
-	.h .address {
-		font-size: 1.125rem;
-	}
-
-	.h .missing {
-		flex-direction: column;
-		align-items: flex-start;
-		align-self: stretch;
-		padding-top: 1.5rem;
-		border-top: 1px solid var(--color-hairline);
-		line-height: 1.5;
-	}
-
-	/* In columns, from the left, each part pinned to the top; the address,
-	   which is Latin, lies on its side. */
+	/* The address across, and what is said of it in the columns under it. */
 	.v {
-		flex: 1;
+		--down: 16rem;
+		display: flex;
+		flex-wrap: wrap;
 		align-items: flex-start;
-		gap: clamp(1.25rem, 3vw, 2rem);
-		height: 100%;
+		gap: 1rem 1.5rem;
+		font-size: 1.1875rem;
 	}
 
 	.v .address {
-		max-height: var(--room);
-		writing-mode: vertical-lr;
-		white-space: nowrap;
-	}
-
-	.v .missing {
-		align-items: flex-start;
-		max-height: 100%;
-		padding-left: clamp(1.25rem, 3vw, 2rem);
-		border-left: 1px solid var(--color-hairline);
-		font-size: 1.0625rem;
-	}
-
-	.v h2 {
-		font-size: 1.25rem;
-		font-weight: 400;
+		flex-basis: 100%;
 	}
 
 	.v :global(.mongol) {
-		--leading: 1.5;
-		max-height: var(--room);
+		--leading: 1.45;
 	}
 </style>

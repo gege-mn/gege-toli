@@ -17,8 +17,8 @@ copy of the same name.
 
 What the face does not have: no ASCII, digits, Cyrillic, «» or hyphen. A
 hyphen inside a bichig word is drawn as U+1806 (`src/lib/ui/Bichig.svelte`),
-quotation marks are 《》, and numbers stand upright in their own
-horizontal box.
+quotation marks are 《》, and numbers are Commissioner's, lying on their side as
+the words do.
 
 ## Commissioner 5.3.0
 
@@ -29,6 +29,11 @@ weight axis in four subsets (latin, latin-ext, cyrillic, cyrillic-ext; Ө and
 `@fontsource-variable/commissioner` 5.3.0. Licence: `OFL-Commissioner.txt`.
 The browser fetches only the subsets a page uses (`unicode-range` in
 `src/routes/layout.css`).
+
+Until they come, Arial, Roboto or Liberation Sans stands in, drawn in
+Commissioner's proportions (`Commissioner Stand-in` in the same file), so that
+nothing on the page moves when they do. Its numbers were measured on the texts of
+`/about`; a new face needs its own.
 
 ## Replacing a file
 

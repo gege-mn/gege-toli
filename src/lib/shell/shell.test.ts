@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { givenName, numbered } from '#lib/people.ts';
 import { atLeast, type SessionUser } from '#lib/session.ts';
-import { renderIn, snippet } from '#lib/testing/render.ts';
+import { renderIn, snippet, strayInvisibles } from '#lib/testing/render.ts';
 import ErrorPage from '../../routes/+error.svelte';
-import HorizontalShell from './HorizontalShell.svelte';
 import LanguageMenu from './LanguageMenu.svelte';
 import LanguageOffer from './LanguageOffer.svelte';
-import { PLACES, placeOf } from './nav.ts';
-import VerticalShell from './VerticalShell.svelte';
+import { locales, localize } from './locale.ts';
+import { PARTS, SITE_PAGES } from './nav.ts';
+import Shell from './Shell.svelte';
 
 const children = snippet('<p>page</p>');
 
@@ -26,123 +26,87 @@ const person = (over: Partial<SessionUser> = {}): SessionUser => ({
 });
 
 const links = (html: string) => [...html.matchAll(/href="([^"]*)"/g)].map((match) => match[1]);
+const between = (html: string, from: string, to: string) =>
+	html.slice(html.indexOf(from), html.indexOf(to));
 
-describe('the bichig shell', () => {
-	const { body } = renderIn('mn-Mong', VerticalShell, { user: null, children });
-
-	it('stands only the mark and the name in the rail, the bar above the canvas', () => {
-		const rail = body.slice(body.indexOf('<div class="rail'), body.indexOf('<div class="body'));
-		expect(rail).toContain('aria-label="Нүүр хуудас"');
-		expect(links(rail)).toEqual(['/']);
-		expect(body).toContain('<header class="top end-only');
-		expect(body).toContain('<div class="canvas');
-		expect(body).toContain('<main id="main" tabindex="-1"');
+describe('every page', () => {
+	it.each(locales)('has the name, the search and the languages at its head in %s', (locale) => {
+		const { body } = renderIn(locale, Shell, { user: null, children });
+		const head = between(body, '<header', '<main');
+		expect(links(head)[0]).toBe(localize('/', locale));
+		expect(head).toContain(`action="${localize('/search', locale)}" method="get"`);
+		expect(head.match(/hreflang=/g)).toHaveLength(3);
 		expect(body).toContain('<p>page</p>');
-		expect(body.indexOf('class="top')).toBeLessThan(body.indexOf('class="canvas'));
-	});
-
-	it('leads to every place from the tool bar, named in Cyrillic, with no tooltip over bichig', () => {
-		const tray = body.slice(body.indexOf('<nav class="tray'));
-		for (const name of ['Хайх', 'Өөрчлөлт', 'Оролцогчид', 'Татах', 'Тухай']) {
-			expect(tray).toContain(`aria-label="${name}"`);
-		}
-		expect(links(tray)).toEqual(['/', '/changes', '/contributors', '/download', '/about']);
-		expect(tray).not.toContain('title=');
-		expect(links(body)).toContain('/signin');
-		// Screen readers are given no bichig: every bichig word is hidden behind its twin.
-		const columns = [...body.matchAll(/<span class="[^"]*\bmongol\b[^"]*"([^>]*)>/g)];
-		expect(columns.length).toBeGreaterThan(8);
-		for (const [span, rest] of columns) expect(rest, span).toContain('aria-hidden="true"');
-	});
-
-	it('ends the canvas with the licences, the code and the rules', () => {
-		expect(body).toContain('<footer class="end');
-		expect(body).toContain('href="https://creativecommons.org/licenses/by/4.0/"');
-		expect(body).toContain('>CC BY 4.0<');
-		expect(body).toContain('href="https://github.com/gege-mn/gege-toli/blob/main/LICENSE"');
-		expect(body).toContain('href="https://github.com/gege-mn/gege-toli"');
-		for (const path of ['/about', '/policy', '/terms', '/privacy'])
-			expect(links(body)).toContain(path);
-	});
-
-	it('has a skip link to the page', () => {
 		expect(body).toMatch(/<a class="skip[^"]*" href="#main">/);
-		expect(body).toContain('Агуулга руу очих');
+	});
+
+	it.each(locales)('leads to every part and page from its foot in %s', (locale) => {
+		const { body } = renderIn(locale, Shell, { user: null, children });
+		const foot = body.slice(body.indexOf('<footer'));
+		for (const { path } of [...PARTS, ...SITE_PAGES])
+			expect(links(foot), path).toContain(localize(path, locale));
+		expect(links(foot)).toContain(localize('/signin', locale));
+		expect(links(foot)).toContain('https://github.com/gege-mn/gege-toli');
+	});
+
+	it('names at its foot whose the words, the meanings and the counts are', () => {
+		const { body } = renderIn('en', Shell, { user: null, children });
+		const foot = body.slice(body.indexOf('<footer'));
+		for (const credit of [
+			'>CC BY 4.0<',
+			'>toli.query.mn<',
+			'>CC BY-NC-SA 3.0<',
+			'>National Statistics Office of Mongolia<',
+			'>MIT<'
+		])
+			expect(foot).toContain(credit);
+	});
+
+	it('gives screen readers no bichig, but its Cyrillic', () => {
+		const { body } = renderIn('mn-Mong', Shell, { user: null, children });
+		const columns = [...body.matchAll(/<span class="[^"]*\bmongol\b[^"]*"([^>]*)>/g)];
+		expect(columns.length).toBeGreaterThan(15);
+		for (const [span, rest] of columns) expect(rest, span).toContain('aria-hidden="true"');
+		expect(strayInvisibles(body)).toEqual([]);
+	});
+
+	it('keeps the query in the field on the search page, and the headword on a word', () => {
+		const search = renderIn(
+			'en',
+			Shell,
+			{ user: null, children },
+			{ path: '/search', routeId: '/search', data: { q: 'гэр' } }
+		).body;
+		expect(search).toContain('value="гэр"');
+		const word = renderIn(
+			'en',
+			Shell,
+			{ user: null, children },
+			{ path: '/w/5', routeId: '/w/[id]', data: { word: { cyrillic: ['ном'] } } }
+		).body;
+		expect(word).toContain('value="ном"');
 	});
 });
 
-describe('the shell across', () => {
-	it('puts the brand, the account and the language in a bar, the places at the foot', () => {
-		const { body } = renderIn(
-			'en',
-			HorizontalShell,
-			{ user: null, children },
-			{ path: '/about', routeId: '/about' }
-		);
-		expect(body).toContain('<header class="top');
-		expect(body).toContain('<nav class="tray');
-		expect(body).toContain('aria-label="Main"');
-		expect(links(body)).toEqual(
-			expect.arrayContaining([
-				'/en',
-				'/en/changes',
-				'/en/contributors',
-				'/en/download',
-				'/en/about'
-			])
-		);
-		expect(body).toMatch(/href="\/en\/about" aria-current="page"/);
-		expect(body).toMatch(/<a class="work[^"]*" href="\/en\/signin"/);
-		expect(body).toContain('Sign in');
-		expect(body).toContain('<footer class="foot');
-		expect(body).toContain('Gege Toli');
-		// The bar is the head, the tool bar comes after the page and its foot.
-		expect(body.indexOf('<header class="top')).toBeLessThan(body.indexOf('<main'));
-		expect(body.indexOf('<footer')).toBeLessThan(body.indexOf('<nav class="tray'));
+describe('someone signed in', () => {
+	it('has a menu that grows with their role, and no link to sign in', () => {
+		const as = (role: SessionUser['role']) =>
+			renderIn('en', Shell, { user: person({ role }), children }).body;
+		const contributor = as('contributor');
+		expect(contributor).toContain('href="/en/account"');
+		expect(contributor).not.toContain('href="/en/signin"');
+		expect(contributor).not.toContain('href="/en/review"');
+		expect(contributor).toMatch(/<form method="POST" action="\/en\/signout"/);
+		expect(as('reviewer')).toContain('href="/en/review"');
+		expect(as('reviewer')).not.toContain('href="/en/admin"');
+		for (const role of ['editor', 'owner'] as const) expect(as(role)).toContain('href="/en/admin"');
 	});
 
-	it("shows the person's name, never in a box, and a menu that grows with their role", () => {
-		const contributor = renderIn('mn-MN', HorizontalShell, { user: person(), children }).body;
-		expect(contributor).toContain('aria-label="Бүртгэл: Бат"');
-		expect(contributor).toContain('href="/mn/account"');
-		expect(contributor).not.toContain('href="/mn/review"');
-		expect(contributor).not.toContain('href="/mn/admin"');
-		expect(contributor).toMatch(/<form method="POST" action="\/mn\/signout"/);
-		expect(contributor).toContain('Гарах');
-
-		const reviewer = renderIn('en', HorizontalShell, {
-			user: person({ role: 'reviewer' }),
-			children
-		}).body;
-		expect(reviewer).toContain('>Bat<');
-		expect(reviewer).toContain('href="/en/review"');
-		expect(reviewer).not.toContain('href="/en/admin"');
-
-		for (const role of ['editor', 'owner'] as const) {
-			const html = renderIn('en', HorizontalShell, { user: person({ role }), children }).body;
-			expect(html).toContain('href="/en/review"');
-			expect(html).toContain('href="/en/admin"');
-		}
-	});
-
-	it('shows a person who chose it by their number only', () => {
-		const { body } = renderIn('en', HorizontalShell, {
-			user: person({ display: 'numbered' }),
-			children
-		});
+	it('is shown by number if they chose it', () => {
+		const user = person({ display: 'numbered' });
+		const { body } = renderIn('en', Shell, { user, children });
 		expect(body).toContain('№ 12');
 		expect(body).not.toContain('Bat');
-		const v = renderIn('mn-Mong', VerticalShell, {
-			user: person({ display: 'numbered' }),
-			children
-		}).body;
-		expect(v).toContain('aria-label="Бүртгэл: № 12"');
-	});
-
-	it('shows the bichig name in the menu on the bichig site, read out in Cyrillic', () => {
-		const { body } = renderIn('mn-Mong', VerticalShell, { user: person(), children });
-		expect(body).toContain('ᠪᠠᠲᠤ');
-		expect(body).toContain('aria-label="Бүртгэл: Бат"');
 	});
 });
 
@@ -165,57 +129,19 @@ describe('the account', () => {
 	});
 });
 
-describe('the places of the site', () => {
-	it('each own their routes', () => {
-		expect(PLACES.map((place) => place.id)).toEqual([
-			'search',
-			'changes',
-			'contributors',
-			'download',
-			'about'
-		]);
-		const of = (id: string | null) => placeOf(id)?.id;
-		expect(of('/')).toBe('search');
-		expect(of('/search')).toBe('search');
-		expect(of('/w/[id]')).toBe('search');
-		expect(of('/w/[id]/history')).toBe('search');
-		expect(of('/s/[spelling]')).toBe('search');
-		expect(of('/suggestions/[n]')).toBe('changes');
-		expect(of('/review')).toBe('changes');
-		expect(of('/log/[n]')).toBe('changes');
-		expect(of('/contributors')).toBe('contributors');
-		expect(of('/u/[n]')).toBe('contributors');
-		expect(of('/download')).toBe('download');
-		expect(of('/policy')).toBe('about');
-		expect(of('/signin')).toBeUndefined();
-		expect(of('/account')).toBeUndefined();
-		expect(of(null)).toBeUndefined();
-	});
-});
-
 describe('the language switch', () => {
-	it('links the same page in every language, loaded in full', () => {
+	it('link the same page in each, loaded in full', () => {
 		const { body } = renderIn('en', LanguageMenu, {}, { path: '/w/5', routeId: '/w/[id]' });
-		expect(body).toMatch(/href="\/w\/5" hreflang="mn-Mong"[^>]*aria-label="Mongol bichig"/);
-		expect(body).toContain('href="/mn/w/5" hreflang="mn-MN"');
-		expect(body).toMatch(/href="\/en\/w\/5" hreflang="en"[^>]*aria-current="true"/);
+		expect(links(body)).toEqual(['/w/5', '/mn/w/5', '/en/w/5']);
+		expect(body).toMatch(/hreflang="en"[^>]*aria-current="true"/);
 		expect(body.match(/data-sveltekit-reload/g)).toHaveLength(3);
-		expect(body).toContain('aria-label="Language: English"');
-		// Short codes only, the same in every language.
-		expect(body).toMatch(/>\s*EN\s*</);
-		expect(body).toMatch(/>\s*MN\s*</);
-		expect(body).not.toContain('>English<');
+		expect(body).toContain('aria-label="Mongol bichig"');
+		expect(body).toMatch(/<button[^>]*aria-label="Language: English"/);
 	});
 
-	it('never links off the site from a doubled slash', () => {
+	it('never link off the site from a doubled slash', () => {
 		const { body } = renderIn('en', LanguageMenu, {}, { path: '//evil.com', routeId: null });
 		expect(links(body).every((href) => !href.startsWith('//'))).toBe(true);
-	});
-
-	it('is named in Cyrillic on the bichig site', () => {
-		const { body } = renderIn('mn-Mong', LanguageMenu, {});
-		expect(body).toContain('aria-label="Хэл: Монгол бичиг"');
-		expect(body).toContain('\u182E\u1823');
 	});
 
 	it('offers nothing while the page is drawn on the server, the same for every visitor', () => {
@@ -237,7 +163,6 @@ describe('the pages of the shell', () => {
 				{},
 				{ status: 404, routeId: null, error: { message: 'Not Found' } }
 			);
-			expect(body, locale).toContain('404');
 			expect(body, locale).toContain(expected[locale]);
 			expect(head, locale).toContain('noindex');
 		}

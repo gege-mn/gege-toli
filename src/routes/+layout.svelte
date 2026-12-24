@@ -5,9 +5,8 @@
 	import { dev } from '$app/env';
 	import { afterNavigate } from '$app/navigation';
 	import { page } from '$app/state';
-	import HorizontalShell from '#lib/shell/HorizontalShell.svelte';
-	import { getLocale, isBichig, isVertical } from '#lib/shell/locale.ts';
-	import VerticalShell from '#lib/shell/VerticalShell.svelte';
+	import { getLocale, isBichig } from '#lib/shell/locale.ts';
+	import Shell from '#lib/shell/Shell.svelte';
 	import { measureSpine } from '#lib/ui/spine.ts';
 	import { guardSubmits, landOnArrival } from '#lib/ui/submit.ts';
 	import type { LayoutProps } from './$types';
@@ -41,8 +40,4 @@
 	});
 </script>
 
-{#if isVertical(locale)}
-	<VerticalShell user={data.user}>{@render children()}</VerticalShell>
-{:else}
-	<HorizontalShell user={data.user}>{@render children()}</HorizontalShell>
-{/if}
+<Shell user={data.user}>{@render children()}</Shell>

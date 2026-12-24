@@ -1,9 +1,7 @@
 <script lang="ts">
-	// The frame of a form control: its label, a hint and an error, tied to the
-	// control for screen readers. Across, they stack above and under it; in the
-	// bichig site the label stands in a column before the control and the hint
-	// and the error after it, or under it where it is one flat box and the
-	// window is tall (`flat`). Used by TextField, TextArea, Select and the like.
+	// The frame of a form control: its label, a hint and an error, tied to the control for screen
+	// readers. Across they stand over and under it; on the bichig site the label stands in a column
+	// at its left, and the hint and the error in short columns under it.
 	import type { Snippet } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
@@ -22,9 +20,9 @@
 		optional?: boolean;
 		/** A set of choices (radios, checkboxes): a fieldset with a legend. */
 		group?: boolean;
-		/** One flat box to type in: in the bichig site its notes stand under it. */
-		flat?: boolean;
 		children: Snippet<[{ describedby: string | undefined; invalid: boolean }]>;
+		/** What can be done with it, after its hint: a list's next field. */
+		after?: Snippet;
 		class?: string;
 	};
 
@@ -35,8 +33,8 @@
 		error,
 		optional = false,
 		group = false,
-		flat = false,
 		children,
+		after,
 		class: className
 	}: Props = $props();
 
@@ -51,16 +49,22 @@
 	{#if optional}<Text of={m.optional} class="optional" />{/if}
 {/snippet}
 
-{#snippet notes()}
-	{#if hint || error}
-		<div class="notes">
-			{#if hint}<p id="{id}-hint" class="hint"><Text of={hint} /></p>{/if}
-			{#if error}
-				<p id="{id}-error" class="error">
-					<Icon name="error" size={16} />
-					<Text of={error} />
-				</p>
+{#snippet rest()}
+	<div class="control">{@render children({ describedby, invalid: !!error })}</div>
+	{#if hint || error || after}
+		<div class="under">
+			{#if hint || error}
+				<div class="notes">
+					{#if hint}<p id="{id}-hint" class="hint"><Text of={hint} /></p>{/if}
+					{#if error}
+						<p id="{id}-error" class="error">
+							<Icon name="error" size={18} />
+							<Text of={error} />
+						</p>
+					{/if}
+				</div>
 			{/if}
+			{@render after?.()}
 		</div>
 	{/if}
 {/snippet}
@@ -72,22 +76,20 @@
 		data-wrong={error ? '' : undefined}
 	>
 		<legend class="label">{@render title()}</legend>
-		<div class="control">{@render children({ describedby, invalid: !!error })}</div>
-		{@render notes()}
+		{@render rest()}
 	</fieldset>
 {:else}
-	<div class={['field', vertical && 'upright', flat && 'flat', className]}>
+	<div class={['field', vertical && 'upright', className]}>
 		<label class="label" for={id}>{@render title()}</label>
-		<div class="control">{@render children({ describedby, invalid: !!error })}</div>
-		{@render notes()}
+		{@render rest()}
 	</div>
 {/if}
 
 <style>
 	.field {
-		display: flex;
-		flex-direction: column;
+		display: grid;
 		gap: 0.375rem;
+		align-content: start;
 		min-width: 0;
 		margin: 0;
 		padding: 0;
@@ -96,43 +98,49 @@
 
 	.label {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0.5rem;
+		gap: 0 0.5rem;
 		padding: 0;
-		color: var(--color-ink);
 		font-size: 0.9375rem;
 		font-weight: 500;
+		line-height: 1.45;
 	}
 
-	/* A legend stands outside its fieldset's flex, so the gap passes it by. */
-	.field:not(.upright) > legend {
-		margin-bottom: 0.375rem;
+	/* A legend is laid out with the rest of its fieldset only once it floats. */
+	legend {
+		float: left;
 	}
 
 	.label :global(.optional) {
 		color: var(--color-dim);
-		font-size: 0.8125rem;
+		font-size: 0.875rem;
 		font-weight: 400;
 	}
 
 	.control {
-		display: flex;
 		min-width: 0;
 	}
 
+	/* What is wrong stands where the hint stood, so nothing under the field moves. */
 	.notes {
-		display: contents;
+		display: grid;
 	}
 
-	.hint,
-	.error {
+	.notes p {
+		grid-area: 1 / 1;
 		margin: 0;
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
 		line-height: 1.45;
+		text-wrap: pretty;
 	}
 
 	.hint {
 		color: var(--color-dim);
+	}
+
+	.notes:has(.error) .hint {
+		visibility: hidden;
 	}
 
 	.error {
@@ -146,94 +154,41 @@
 		margin-top: 0.125rem;
 	}
 
-	/* In columns: the label, the control, then the notes, left to right. */
 	.upright {
-		flex-direction: row;
-		align-items: flex-start;
-		gap: 0.75rem;
-		max-height: 100%;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 0.5rem 0.75rem;
 	}
 
 	.upright .label {
-		flex-direction: column;
-		align-items: center;
-		gap: 0.375rem;
+		--down: 9rem;
+		grid-row: 1 / span 2;
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		align-self: start;
+		gap: 0.125rem;
+		font-size: 1.1875rem;
+	}
+
+	.upright .label :global(.mongol) {
+		--leading: 1.3;
+	}
+
+	.upright .label :global(.optional) {
+		font-size: 1rem;
+	}
+
+	.upright .under {
+		--down: 7.5rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.25rem;
+	}
+
+	.upright .notes p {
 		font-size: 1.0625rem;
-		font-weight: 400;
 	}
 
-	/* The field's own height is not fixed, so a percentage caps nothing: the
-	   canvas's room does, less the most a field starts below the bar. It
-	   outranks a page's cap for all its columns, which knows nothing of where
-	   a field starts. A form that gives each field less says so in `--form-room`. */
-	.field.upright :global(.mongol) {
-		--leading: 1.5;
-		max-height: calc(var(--form-room, calc(var(--room, 100vh) - 3.5rem)));
-	}
-
-	.upright .hint,
-	.upright .error {
-		flex-direction: column;
-		align-items: center;
-		max-height: 100%;
-		font-size: 0.9375rem;
-	}
-
-	/* What is wrong stands next to what it is about, the hint after it. */
-	.upright .error {
-		order: 1;
-	}
-
-	.upright .hint {
-		order: 2;
-	}
-
-	.upright .error :global(svg) {
-		margin: 0;
-	}
-
-	@media (height >= 40rem) {
-		.flat.upright {
-			display: grid;
-			grid-template-columns: auto auto;
-			gap: 0.75rem;
-		}
-
-		/* What may be left empty is said beside the name, not under it: the box
-		   next to them is one line tall. */
-		.flat.upright .label {
-			flex-direction: row;
-			grid-row: 1 / span 2;
-			align-items: flex-start;
-			gap: 0.125rem;
-		}
-
-		.flat.upright .control {
-			align-self: start;
-		}
-
-		.flat.upright .notes {
-			display: flex;
-			grid-column: 2;
-			align-items: flex-start;
-			gap: 0.5rem;
-		}
-
-		/* The whole box fits in a phone beside its label. */
-		@media (width < 40rem) {
-			.flat.upright .control {
-				max-width: calc(100vw - var(--rail, 0px) - 7rem);
-			}
-		}
-
-		/* Under the box, and what a form has over both. */
-		.flat.upright .notes :global(.mongol) {
-			max-height: calc(var(--form-room, calc(var(--room, 100vh) - 3rem)) - 8rem);
-		}
-	}
-
-	/* A legend will not sit in a flex row; this one does as it is told. */
-	fieldset.upright > legend {
-		float: left;
+	.upright .notes :global(.mongol) {
+		--leading: 1.4;
 	}
 </style>

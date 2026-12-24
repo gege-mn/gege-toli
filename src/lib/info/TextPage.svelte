@@ -1,37 +1,37 @@
 <script lang="ts">
-	// One of the site's own texts: about, the editorial policy, the terms,
-	// privacy. Across: the heading, the day it last changed, the text set for
-	// reading, and beside it on a wide screen the contents of a long text. On the bichig canvas the whole text
-	// is bichig, set in the script's own columns after the heading; its
-	// Cyrillic, which it was drafted from, is there for screen readers.
-	import type { RenderedPage } from '#lib/content/index.ts';
+	// One of the site's own texts: about, the editorial policy, the terms, privacy. Its title and
+	// the day it last changed, what it says before its first section, and its sections as parts of
+	// the page. Across, a long one has the list of them beside it where the window has room.
+	import type { RenderedPage, Section } from '#lib/content/index.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { getLocale, isBichig, isVertical } from '#lib/shell/locale.ts';
 	import { sayFormatted } from '#lib/ui/format.ts';
+	import Page from '#lib/ui/Page.svelte';
+	import Part from '#lib/ui/Part.svelte';
 	import Prose from '#lib/ui/Prose.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import ToolHead from '#lib/ui/ToolHead.svelte';
-	import type { Message } from '#lib/ui/words.ts';
+	import { spoken, type Message, type Words } from '#lib/ui/words.ts';
 
 	type Props = {
-		text: RenderedPage & { twin?: string };
+		text: RenderedPage;
 		/** The route, as bichig has it. */
 		path: string;
 		/** Its title, as an interface message: the bichig site shows it in the script. */
 		title: Message;
-		/** A table of contents of its sections, beside the text on a wide screen. */
-		toc?: boolean;
 	};
 
-	let { text, path, title, toc = false }: Props = $props();
+	let { text, path, title }: Props = $props();
 
-	const vertical = isVertical();
+	/** With as many sections as this a text is long. */
+	const LONG = 6;
+
 	const locale = getLocale();
-	const id = $props.id();
-	const sections = $derived(text.headings.filter((h) => h.level === 2));
-	const contents = $derived(toc && sections.length > 1);
+	const vertical = isVertical();
+	const listed = $derived(!vertical && text.sections.length >= LONG);
 	const updated = $derived(sayFormatted(m.info_updated, { date: { date: text.updated } }));
+	const titled = ({ title: shown, twin }: Section): Words =>
+		twin === undefined ? shown : { text: shown, twin };
 </script>
 
 <Seo
@@ -49,159 +49,86 @@
 	}}
 />
 
-{#snippet day()}
-	<p class="updated"><time datetime={text.updated}><Text of={updated} /></time></p>
-{/snippet}
-
-{#if vertical}
-	<article class="v" aria-labelledby="{id}-title">
-		<div id="{id}-title" class="title">
-			<ToolHead heading={title}>{@render day()}</ToolHead>
-		</div>
-		<Prose html={text.html} columns aria-hidden class="text" />
-		{#if text.twin}
-			<!-- eslint-disable-next-line svelte/no-at-html-tags -- the site's own Markdown, escaped by its renderer -->
-			<div class="vh" lang="mn-Cyrl">{@html text.twin}</div>
+<Page {title}>
+	{#snippet head()}
+		<p class="updated"><time datetime={text.updated}><Text of={updated} /></time></p>
+	{/snippet}
+	<div class={[vertical ? 'v' : 'h', listed && 'listed']}>
+		{#if listed}
+			<nav aria-label={spoken(m.info_contents)}>
+				<ol>
+					{#each text.sections as section (section.id)}
+						<li><a href="#{section.id}">{section.title}</a></li>
+					{/each}
+				</ol>
+			</nav>
 		{/if}
-	</article>
-{:else}
-	<article class={['h', contents && 'wide']} aria-labelledby="{id}-title">
-		<div id="{id}-title" class="title">
-			<ToolHead heading={text.title}>{@render day()}</ToolHead>
-		</div>
-		{#if contents}
-			<div class="side">
-				<nav class="toc" aria-labelledby="{id}-toc">
-					<h2 id="{id}-toc">{m.info_contents()}</h2>
-					<ol>
-						{#each sections as section (section.id)}
-							<li><a href="#{section.id}">{section.text}</a></li>
-						{/each}
-					</ol>
-				</nav>
-			</div>
-		{/if}
-		<Prose html={text.html} class="text" />
-	</article>
-{/if}
+		<article>
+			<Prose html={text.intro} />
+			{#each text.sections as section (section.id)}
+				<Part id={section.id} title={titled(section)}><Prose html={section.html} /></Part>
+			{/each}
+		</article>
+	</div>
+</Page>
 
 <style>
-	p {
-		margin: 0;
-	}
-
 	.updated {
+		margin: 0;
 		color: var(--color-dim);
-		font-size: 0.875rem;
-	}
-
-	/* Across: a reading column, and beside it on a wide screen the contents, held while the text scrolls. */
-	.h {
-		display: grid;
-		grid-template-columns: minmax(0, 40rem);
-		gap: 2rem;
-	}
-
-	.side {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-
-	.toc {
-		padding: 1rem 1.25rem;
-		border-radius: 1.25rem;
-		box-shadow: inset 0 0 0 1px var(--color-hairline);
 		font-size: 0.9375rem;
 	}
 
-	.toc h2 {
-		margin: 0 0 0.625rem;
-		color: var(--color-dim);
-		font-size: 0.875rem;
-		font-weight: 500;
+	article {
+		display: grid;
+		gap: 3rem;
+		min-width: 0;
 	}
 
-	.toc ol {
-		display: flex;
-		flex-direction: column;
-		gap: 0.125rem;
+	.h article {
+		max-width: 40rem;
+	}
+
+	nav {
+		display: none;
+	}
+
+	@media (width >= 64rem) {
+		.listed {
+			display: grid;
+			grid-template-columns: minmax(0, 40rem) minmax(0, 18rem);
+			gap: clamp(3rem, 8vw, 7rem);
+		}
+
+		.listed article {
+			grid-area: 1 / 1;
+		}
+
+		nav {
+			position: sticky;
+			top: 2rem;
+			display: block;
+			grid-area: 1 / 2;
+			align-self: start;
+		}
+	}
+
+	ol {
+		display: grid;
+		gap: 0.625rem;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	.toc a {
-		display: block;
-		padding: 0.3125rem 0.625rem;
-		margin-inline: -0.625rem;
-		border-radius: 0.625rem;
-		color: var(--color-ink);
-		text-decoration: none;
+	nav a {
+		color: var(--color-dim);
+		font-size: 0.9375rem;
 		line-height: 1.4;
+		text-decoration: none;
 	}
 
-	.toc a:hover {
-		background: var(--color-wash);
+	nav a:hover {
 		color: var(--color-acc);
-	}
-
-	/* On a phone the contents would push the text a screen down: the text's
-	   own headings are enough there. */
-	@media (width < 64rem) {
-		.toc {
-			display: none;
-		}
-	}
-
-	@media (width >= 64rem) {
-		.wide {
-			grid-template-columns: minmax(0, 40rem) minmax(15rem, 19rem);
-			column-gap: clamp(2.5rem, 6vw, 6rem);
-		}
-
-		.wide .title {
-			grid-column: 1;
-		}
-
-		.side {
-			position: sticky;
-			top: 1.5rem;
-			grid-column: 2;
-			grid-row: 1 / span 2;
-			align-self: start;
-			max-height: calc(100dvh - var(--tray) - 3rem);
-			overflow-y: auto;
-		}
-
-		.wide :global(.text) {
-			grid-column: 1;
-			grid-row: 2;
-		}
-	}
-
-	/* On the canvas, from the left: the heading and its lines, then the text's
-	   own columns. */
-	.v {
-		display: flex;
-		align-items: flex-start;
-		gap: clamp(1.5rem, 3vw, 2.5rem);
-		height: 100%;
-	}
-
-	.v .title {
-		display: flex;
-		height: 100%;
-	}
-
-	.v .updated :global(.mongol) {
-		--leading: 1.5;
-		max-height: 100%;
-	}
-
-	/* Physical sides: the text box is itself vertical, where inline-start is its top. */
-	.v :global(.text) {
-		padding-left: clamp(1.25rem, 2.5vw, 2rem);
-		border-left: 1px solid var(--color-hairline);
 	}
 </style>

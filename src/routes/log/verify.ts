@@ -1,5 +1,16 @@
 /** What is hashed, in order, joined by newlines: the event's fields under their names in the files. */
-export const FIELDS = 'prev\nid\nat\nactor\ntype\nword\nsuggestion\nsubject\ndata\nreason';
+export const FIELDS = [
+	'prev',
+	'id',
+	'at',
+	'actor',
+	'type',
+	'word',
+	'suggestion',
+	'subject',
+	'data',
+	'reason'
+] as const;
 
 /** Checks every hash of `data/events` and the head in `data/head.json`; the tests run it. */
 export const VERIFY = String.raw`// node verify.mjs, in a copy of the repository

@@ -1,45 +1,30 @@
-import type { Hit, MatchKind } from '../server/search.ts';
+import type { Hit } from '../server/search.ts';
 
-/** The groups of a results page, in the order they are shown. */
-export const GROUPS = ['headword', 'spelling', 'bichig', 'roman', 'loose', 'substring'] as const;
-export type Group = (typeof GROUPS)[number];
+/** The most entries shown large; a query that names more is a list like any other. */
+const LARGE = 6;
 
-export interface Grouped {
-	/** The live entries a misspelling the query was belongs to: "did you mean". */
-	didYouMean: Hit[];
-	/** Each group's entries, those that share the form matched (homographs) side by side. */
-	groups: { kind: Group; rows: Hit[][] }[];
-	/** Rejected entries, whatever matched them, last. */
+export interface Sorted {
+	/** The entries a misspelling the query was belongs to: "did you mean". */
+	meant: Hit[];
+	/** The entries written just as asked, in any script. */
+	exact: Hit[];
+	/** The rest: those that begin so, sound so or have it inside. */
+	others: Hit[];
+	/** Rejected spellings, whatever matched them. */
 	rejected: Hit[];
 }
 
-const groupOf = (kind: MatchKind): Group | 'misspelling' =>
-	kind === 'short' ? 'spelling' : kind === 'en' ? 'roman' : kind;
+const asAsked = ({ match }: Hit) =>
+	match.stage === 'exact' && !match.folded && !['loose', 'substring'].includes(match.kind);
 
 /** Sorts a page of hits for showing, keeping the server's order within each part. */
-export function groupHits(hits: readonly Hit[]): Grouped {
-	const didYouMean: Hit[] = [];
-	const rejected: Hit[] = [];
-	const byGroup = new Map<Group, Map<string, Hit[]>>();
+export function sortHits(hits: readonly Hit[]): Sorted {
+	const out: Sorted = { meant: [], exact: [], others: [], rejected: [] };
 	for (const hit of hits) {
-		if (hit.status === 'rejected') {
-			rejected.push(hit);
-			continue;
-		}
-		const group = groupOf(hit.match.kind);
-		if (group === 'misspelling') {
-			didYouMean.push(hit);
-			continue;
-		}
-		const rows = byGroup.get(group) ?? new Map<string, Hit[]>();
-		byGroup.set(group, rows);
-		// Entries that share a spelling are separate entries of one form: one row.
-		const key = hit.match.field === 'bichig' ? hit.bichig : hit.match.text.toLowerCase();
-		rows.set(key, [...(rows.get(key) ?? []), hit]);
+		if (hit.status === 'rejected') out.rejected.push(hit);
+		else if (hit.match.kind === 'misspelling') out.meant.push(hit);
+		else if (asAsked(hit) && out.exact.length < LARGE) out.exact.push(hit);
+		else out.others.push(hit);
 	}
-	const groups = GROUPS.filter((g) => byGroup.has(g)).map((kind) => ({
-		kind,
-		rows: [...(byGroup.get(kind)?.values() ?? [])]
-	}));
-	return { didYouMean, groups, rejected };
+	return out;
 }

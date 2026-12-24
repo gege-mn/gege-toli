@@ -18,9 +18,9 @@ describe('TabLinks', () => {
 		expect(body).toContain('1,200');
 	});
 
-	it('stands upright in the bichig site, its count in Latin digits, a Cyrillic name to read out', () => {
+	it('stands in columns on the bichig site, its count in Latin digits, a Cyrillic name to read out', () => {
 		const { body } = renderIn('mn-Mong', TabLinks, { label: m.ed_tabs, tabs });
-		expect(body).toContain('class="tabs upright');
+		expect(body).toContain('class="tabs v');
 		expect(body).toContain('aria-label="Ямар санал"');
 		expect(body).toContain(formatNumber(1200));
 		expect(formatNumber(1200)).toBe('1,200');

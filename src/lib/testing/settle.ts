@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 
 // `document.fonts.ready` is already resolved where no face has begun to load
 // yet, and a page on a slow machine is hydrated after its load event: either
-// may still move what is measured, by a few pixels or by a whole column.
+// may still move what is measured.
 
 /**
  * Waits until a page is hydrated, its faces are in and its layout has stood
@@ -14,15 +14,14 @@ export async function settled(page: Page): Promise<void> {
 	await page.evaluate(async () => {
 		const STILL = 250;
 		const layout = () => {
-			const canvas = document.querySelector('.canvas') ?? document.documentElement;
+			const page = document.documentElement;
 			const last = document.querySelector('footer')?.getBoundingClientRect();
 			return [
 				document.fonts.status,
 				document.querySelectorAll('body *').length,
-				canvas.scrollWidth,
-				canvas.scrollHeight,
-				canvas.scrollLeft,
-				canvas.scrollTop,
+				page.scrollWidth,
+				page.scrollHeight,
+				page.scrollTop,
 				last?.left,
 				last?.top
 			].join(' ');

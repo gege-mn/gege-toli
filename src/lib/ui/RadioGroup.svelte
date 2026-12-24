@@ -1,8 +1,7 @@
 <script lang="ts" generics="T extends string">
-	// One choice from a few, each with the words that explain it: a fieldset of
-	// radios, laid out as cards. Across they stack down the page; in the bichig
-	// site they stand side by side, each a column with its circle at the top.
-	// Plain radios, so the choice posts with the form without JavaScript.
+	// One choice from a few, each with the words that explain it: a fieldset of radios, a line each
+	// across, and on the bichig site a column each, side by side, its circle at the head. Plain
+	// radios, so the choice posts with the form without JavaScript.
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Field from './Field.svelte';
 	import Text from './Text.svelte';
@@ -67,33 +66,16 @@
 
 <style>
 	.choices {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		width: 100%;
+		display: grid;
 	}
 
 	.choice {
 		display: flex;
 		align-items: flex-start;
-		gap: 0.75rem;
-		padding: 0.875rem 1rem;
-		border: 1px solid var(--color-hairline);
-		border-radius: var(--radius-md);
-		background: var(--color-sheet);
+		gap: 0.625rem;
+		padding-block: 0.625rem;
+		line-height: 1.45;
 		cursor: pointer;
-		transition:
-			border-color 0.15s,
-			background-color 0.15s;
-	}
-
-	.choice:hover {
-		border-color: color-mix(in srgb, var(--color-ink) 35%, transparent);
-	}
-
-	.choice:has(input:checked) {
-		border-color: var(--color-acc);
-		background: color-mix(in srgb, var(--color-acc) 6%, var(--color-sheet));
 	}
 
 	.choice:has(input:disabled) {
@@ -101,74 +83,70 @@
 		cursor: default;
 	}
 
-	.invalid .choice {
-		border-color: var(--color-danger);
-	}
-
 	input {
+		appearance: none;
 		flex: none;
 		width: 1.25rem;
 		height: 1.25rem;
 		margin: 0.125rem 0 0;
-		accent-color: var(--color-acc-fill);
+		border: 1px solid var(--color-edge);
+		border-radius: 50%;
+		background: none;
 		cursor: inherit;
+	}
+
+	.choice:hover input:not(:disabled) {
+		border-color: var(--color-ink);
+	}
+
+	.invalid input {
+		border-color: var(--color-danger);
+	}
+
+	input:checked {
+		border: 0.375rem solid var(--color-acc-fill);
 	}
 
 	input:focus-visible {
 		outline-offset: 2px;
-		border-radius: 999px;
+		border-radius: 50%;
 	}
 
 	.words {
-		display: flex;
-		flex-direction: column;
-		gap: 0.25rem;
+		display: grid;
+		gap: 0.125rem;
 		min-width: 0;
-	}
-
-	.name {
-		font-size: 1rem;
-		font-weight: 500;
 	}
 
 	.hint {
 		color: var(--color-dim);
-		font-size: 0.875rem;
-		line-height: 1.45;
+		font-size: 0.9375rem;
 	}
 
-	/* In columns: the cards side by side, each read from its circle down. */
 	.upright {
-		flex-direction: row;
-		align-items: stretch;
-		width: auto;
-		max-height: 100%;
+		--down: 11rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1rem 1.5rem;
 	}
 
 	.upright .choice {
 		flex-direction: column;
-		align-items: center;
-		padding: 1rem 0.75rem;
+		min-width: 2.75rem;
+		padding: 0;
 	}
 
 	.upright .words {
-		flex-direction: row;
-		align-items: flex-start;
-		gap: 0.5rem;
+		display: flex;
+		gap: 0.25rem;
+		font-size: 1.1875rem;
 	}
 
-	.upright .name {
-		font-weight: 400;
-		font-size: 1.0625rem;
+	.upright .words :global(.mongol) {
+		--leading: 1.35;
 	}
 
 	.upright .hint {
-		font-size: 0.9375rem;
-	}
-
-	/* Under its circle and inside its card. */
-	.choices.upright .choice :global(.mongol) {
-		--leading: 1.5;
-		max-height: calc(var(--form-room, var(--room, 100vh)) - 5.5rem);
+		font-size: 1.0625rem;
 	}
 </style>

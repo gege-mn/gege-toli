@@ -1,5 +1,5 @@
 import type { Role } from '../session.ts';
-import type { Basis, Kind, Pos, Status } from '../words.ts';
+import type { Basis, Kind, Names, Pos, Status } from '../words.ts';
 import type { TextLocale } from './types.ts';
 
 export interface Term {
@@ -185,3 +185,22 @@ export const GLOSSARY = {
 	kind: KIND_TERMS,
 	pos: POS_TERMS
 } as const;
+
+const named = (mn: string, en: string, roman: string) => ({ label: { 'mn-MN': mn, en }, roman });
+
+/** What a proper name names, as it stands beside the name. */
+export const NAME_TERMS: Readonly<Record<Names, Pick<Term, 'label' | 'roman'>>> = {
+	person: named('хүний нэр', 'personal name', 'kümün-ü ner-e'),
+	country: named('улс', 'country', 'ulus'),
+	capital: named('нийслэл', 'capital', 'neislel'),
+	city: named('хот', 'town', 'qota'),
+	aimag: named('аймаг', 'aimag', 'aimaγ'),
+	district: named('дүүрэг', 'district', 'deγürγe'),
+	soum: named('сум', 'soum', 'sumu'),
+	region: named('нутаг', 'region', 'nutuγ'),
+	mountain: named('уул', 'mountain', 'aγula'),
+	river: named('гол', 'river', 'γool'),
+	lake: named('нуур', 'lake', 'naγur'),
+	place: named('газар', 'place', 'γaǰar'),
+	body: named('байгууллага', 'organization', 'baiγululγ-a')
+};

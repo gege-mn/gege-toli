@@ -6,4 +6,4 @@
 	let { data }: PageProps = $props();
 </script>
 
-<TextPage text={data.text} path="/policy" title={m.info_policyTitle} toc />
+<TextPage text={data.text} path="/policy" title={m.info_policyTitle} />

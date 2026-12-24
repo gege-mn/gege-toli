@@ -3,7 +3,7 @@ import { getLocale, type Locale } from './locale.ts';
 
 // Every language writes Latin digits, the bichig site too, beside the script:
 // in a column they lie on their side with the words around them (owner,
-// 2026-11-28; titem writes its counts the same way).
+// 2026-11-28).
 const COUNT = new Intl.NumberFormat('en-US');
 
 /** A count, grouped by commas in every language: 53,643. */
@@ -13,7 +13,7 @@ export function countFormat(): (n: number) => string {
 	return formatCount;
 }
 
-// titem writes English days the same way, short and in American order.
+// Short and in American order.
 const ENGLISH_DATE = new Intl.DateTimeFormat('en-US', {
 	dateStyle: 'medium',
 	timeZone: 'UTC'

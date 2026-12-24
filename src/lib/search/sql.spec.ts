@@ -227,7 +227,8 @@ describe('searchQuery against the data', () => {
 		expect(ids('өвөл').slice(0, 2)).toEqual([3448, 6355]);
 		expect(hits('өвөл')[1]).toMatchObject({ stage: 'exact', rank: 'loose' });
 		expect(ids('овол').slice(0, 2)).toEqual([6355, 3448]);
-		expect(ids('хүн').slice(0, 2)).toEqual([24462, 22804]);
+		expect(ids('хүн')[0]).toBe(24462);
+		expect(hits('хүн').find((hit) => hit.id === 22804)).toMatchObject({ rank: 'loose' });
 		expect(top('хун')).toMatchObject({ id: 22804, rank: 'headword' });
 		expect(ids('хун')).toContain(24462);
 	});

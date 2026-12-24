@@ -1,46 +1,48 @@
 <script lang="ts">
-	// The person's own account: who they are here (number and role), their
-	// name and how it is shown, their passkeys, signing out, and deleting the
-	// account. Each part is its own form, so each works without JavaScript;
-	// only passkeys need it, as the browser's passkey prompt does.
-	import { untrack } from 'svelte';
+	// The person's own account: their name and how it is shown, their passkeys, what they have
+	// done, signing out, and deleting the account. Each part is its own form, so each works without
+	// JavaScript; only passkeys need it, as the browser's passkey prompt does.
+	import { onMount, untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { refreshAll } from '$app/navigation';
+	import Fold from '#lib/ui/Fold.svelte';
 	import NameFields from '#lib/account/NameFields.svelte';
-	import { fullIn, nameError } from '#lib/account/name.ts';
+	import { nameError } from '#lib/account/name.ts';
+	import OwnName from '#lib/account/OwnName.svelte';
 	import PasskeyAction from '#lib/account/PasskeyAction.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
-	import Badge from '#lib/ui/Badge.svelte';
-	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
-	import Card from '#lib/ui/Card.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
-	import Icon from '#lib/ui/Icon.svelte';
-	import { roleLabel, sayDate, sayNumeral } from '#lib/ui/format.ts';
+	import { roleLabel, sayNumbered } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
+	import Page from '#lib/ui/Page.svelte';
+	import Part from '#lib/ui/Part.svelte';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
-	import { ROLE_TONE } from '#lib/ui/roles.ts';
 	import Seo from '#lib/ui/Seo.svelte';
 	import { sent } from '#lib/ui/submit.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
+	import When from '#lib/ui/When.svelte';
 	import type { Message } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 	import { DISPLAY_OPTIONS } from './display.ts';
 
 	let { data, form }: PageProps = $props();
 
-	const vertical = isVertical();
+	const mode = isVertical() ? 'v' : 'h';
 
 	let display = $state(untrack(() => data.display));
 	let busy = $state<string | null>(null);
+	let js = $state(false);
+	onMount(() => (js = true));
 
-	// The part that asked for the passkey goes once it is confirmed; this says that it was.
-	let confirmed = $state(false);
-	const checked = async () => {
-		confirmed = true;
+	// What the passkey prompt did, and in which part: the form that asked may be gone once it is done.
+	// It and a form's answer are never both shown, only the later of the two.
+	let done = $state<{ part: 'call' | 'passkeys'; text: Message }>();
+	const did = async (part: 'call' | 'passkeys', text: Message) => {
+		done = { part, text };
 		await refreshAll();
 	};
 
@@ -51,278 +53,281 @@
 			before: () => void (busy = part),
 			after: ({ result, formElement }) => {
 				busy = null;
+				done = undefined;
 				if (result.type !== 'failure') formElement.closest('details')?.removeAttribute('open');
 			}
 		});
 
 	const nameForm = $derived(form?.form === 'name' ? form : null);
 	const nameErrors = $derived((nameForm && 'errors' in nameForm && nameForm.errors) || []);
-	const shown = $derived({
-		bichig: fullIn(data.values, 'bichig'),
-		cyrillic: fullIn(data.values, 'cyrillic'),
-		latin: fullIn(data.values, 'latin')
-	});
-	/** The name form stays open while it has something to say. */
-	const editing = $derived(nameErrors.length > 0 || shown.bichig === '');
+	const named = $derived(data.values['bichig.given'] !== '');
+	const saved = $derived(
+		!done && (form?.form === 'name' || form?.form === 'display') && 'saved' in form
+	);
 	/** The page asks for a check at its head; the passkeys' own part then does not ask again. */
 	const called = $derived((data.editor || data.check) && !data.passkeyFresh);
 	const hasPasskeys = $derived(data.passkeys.length > 0);
 	// Adding or removing a passkey on an account that has one needs one confirmed first.
 	const mayChange = $derived(!hasPasskeys || data.passkeyRecent);
+	const passkeys = $derived(!done && form?.form === 'passkeys' ? form : null);
 	const passkeyProblem = $derived(
-		form?.form === 'passkeys' && 'code' in form
-			? form.code === 'passkey-needed'
+		passkeys && 'code' in passkeys
+			? passkeys.code === 'passkey-needed'
 				? m.account_passkeyChangeFirst
 				: m.account_passkeyFailed
 			: undefined
 	);
 	const DELETE_PROBLEM: Record<string, Message> = {
-		unsure: m.account_deleteSureRequired,
 		owner: m.account_deleteOwner,
 		'passkey-needed': m.account_deletePasskeyFirst
 	};
-	const deleteProblem = $derived(
-		form?.form === 'delete' && 'code' in form && form.code ? DELETE_PROBLEM[form.code] : undefined
-	);
+	const refusal = $derived(form?.form === 'delete' && 'code' in form ? form.code : undefined);
 </script>
 
 <Seo title={m.seoAccountTitle()} path="/account" index={false} />
 
-<div class={['account', vertical ? 'v' : 'h']}>
-	<header class="head">
-		<h1><Text of={m.account} /></h1>
-		{#if shown.bichig}
-			<div class="me">
-				<Bichig text={shown.bichig} twin={shown.cyrillic || undefined} size="xl" class="me-art" />
-				{#if shown.cyrillic || shown.latin}
-					<div class="me-captions" aria-hidden={shown.cyrillic ? 'true' : undefined}>
-						{#if shown.cyrillic}<p lang="mn-Cyrl">{shown.cyrillic}</p>{/if}
-						{#if shown.latin}<p class="dim" lang="mn-Latn">{shown.latin}</p>{/if}
-					</div>
-				{/if}
-			</div>
-		{/if}
-		<dl class="who">
-			<div>
-				<dt><Text of={m.account_number} /></dt>
-				<dd><span class="number figure"><Figure of={sayNumeral(data.number)} /></span></dd>
-			</div>
-			<div>
-				<dt><Text of={m.account_role} /></dt>
-				<dd><Badge label={roleLabel(data.role)} tone={ROLE_TONE[data.role]} icon="user" /></dd>
-			</div>
-		</dl>
-	</header>
+<Page title={m.account} narrow>
+	{#if done?.part === 'call'}<Notice tone="success" live text={done.text} />{/if}
 
 	{#if called}
-		<Card as="section" tone="accent" class="part" aria-labelledby="editor-title">
-			<h2 id="editor-title"><Text of={m.account_editorTitle} /></h2>
-			<p><Text of={hasPasskeys ? m.account_editorStale : m.account_editorNone} /></p>
-			{#if hasPasskeys}
-				<PasskeyAction
-					kind="confirm"
-					auto={data.check}
-					ondone={() => (data.redirectTo ? location.assign(data.redirectTo) : checked())}
-				/>
-			{:else}
-				<Button label={m.account_passkeyAdd} href="#passkeys-title" icon="key" variant="primary" />
-			{/if}
-		</Card>
-	{/if}
-
-	{#if confirmed && !called}
-		<Notice tone="success" live text={m.account_passkeyConfirmed} />
-	{/if}
-
-	<Card as="section" class="part" aria-labelledby="name-title">
-		<h2 id="name-title"><Text of={m.account_nameTitle} /></h2>
-		{#if nameForm && 'saved' in nameForm}
-			<Notice tone="success" live text={m.account_saved} />
-		{/if}
-		<details class="edit" open={editing}>
-			<summary class="edit-open">
-				<Icon name="edit" size={16} /><Text of={m.account_nameEdit} />
-			</summary>
-			<form method="POST" action="?/name" class="stack" use:enhance={keep('name')}>
-				{#if nameErrors.length > 0}
-					<Notice tone="error" text={nameError(nameErrors) ?? m.account_errorForm} />
+		<Part title={m.account_editorTitle} id="editor-title">
+			<div class={['stack', mode]}>
+				<p><Text of={hasPasskeys ? m.account_editorStale : m.account_editorNone} /></p>
+				{#if hasPasskeys}
+					<PasskeyAction
+						kind="confirm"
+						auto={data.check}
+						ondone={() =>
+							data.redirectTo
+								? location.assign(data.redirectTo)
+								: did('call', m.account_passkeyConfirmed)}
+					/>
+				{:else}
+					<PasskeyAction kind="add" ondone={() => did('call', m.account_passkeyAdded)} />
 				{/if}
-				<NameFields
-					values={(nameForm && 'values' in nameForm && nameForm.values) || data.values}
-					errors={nameErrors}
-					display={data.display}
-					number={data.number}
+			</div>
+		</Part>
+	{/if}
+
+	<Part title={m.account_nameTitle}>
+		<div class={['stack', mode]}>
+			{#if saved}<Notice tone="success" live text={m.account_saved} />{/if}
+			{#if named}<OwnName values={data.values} />{/if}
+			<p class={['who dim', mode]}>
+				<Figure of={sayNumbered(data.number)} />
+				<Text of={roleLabel(data.role)} />
+			</p>
+			<div class={['folds', mode]}>
+				<Fold title={m.account_nameEdit} open={nameErrors.length > 0 || !named}>
+					<form method="POST" action="?/name" class={['stack', mode]} use:enhance={keep('name')}>
+						{#if nameErrors.length > 0}
+							<Notice tone="error" text={nameError(nameErrors) ?? m.account_errorForm} />
+						{/if}
+						<NameFields
+							values={(nameForm && 'values' in nameForm && nameForm.values) || data.values}
+							errors={nameErrors}
+							display={data.display}
+							number={data.number}
+						/>
+						<Button type="submit" variant="primary" label={m.account_save} busy={busy === 'name'} />
+					</form>
+				</Fold>
+				<Fold
+					title={m.account_display}
+					now={data.display === 'named' ? m.account_displayNamed : m.account_displayNumbered}
+				>
+					<form
+						method="POST"
+						action="?/display"
+						class={['stack', mode]}
+						use:enhance={keep('display')}
+					>
+						<RadioGroup
+							label={m.account_display}
+							name="display"
+							bind:value={display}
+							hint={m.account_displaySwitch}
+							options={DISPLAY_OPTIONS}
+							class="asked"
+						/>
+						<Button type="submit" label={m.account_save} busy={busy === 'display'} />
+					</form>
+				</Fold>
+			</div>
+		</div>
+	</Part>
+
+	<Part title={m.account_passkeys} id="passkeys-title">
+		<div class={['stack', mode]}>
+			<p class="dim"><Text of={m.account_passkeysLead} /></p>
+			{#if done?.part === 'passkeys'}<Notice tone="success" live text={done.text} />{/if}
+			{#if passkeyProblem}
+				<Notice tone="error" text={passkeyProblem} />
+			{:else if passkeys}
+				<Notice
+					tone="success"
+					live
+					text={'removed' in passkeys ? m.account_passkeyRemoved : m.account_saved}
 				/>
-				<Button type="submit" variant="primary" label={m.account_save} busy={busy === 'name'} />
-			</form>
-		</details>
-	</Card>
-
-	<Card as="section" class="part" aria-labelledby="display-title">
-		<h2 id="display-title"><Text of={m.account_display} /></h2>
-		<form method="POST" action="?/display" class="stack" use:enhance={keep('display')}>
-			<RadioGroup
-				label={m.account_display}
-				name="display"
-				bind:value={display}
-				hint={m.account_displaySwitch}
-				options={DISPLAY_OPTIONS}
-				class="bare"
-			/>
-			{#if form?.form === 'display' && 'saved' in form}
-				<Notice tone="success" live text={m.account_saved} />
 			{/if}
-			<Button type="submit" label={m.account_save} busy={busy === 'display'} />
-		</form>
-	</Card>
-
-	<Card as="section" class="part" aria-labelledby="passkeys-title">
-		<h2 id="passkeys-title"><Text of={m.account_passkeys} /></h2>
-		<p class="dim"><Text of={m.account_passkeysLead} /></p>
-		{#if form?.form === 'passkeys' && 'renamed' in form}
-			<Notice tone="success" live text={m.account_saved} />
-		{:else if form?.form === 'passkeys' && 'removed' in form}
-			<Notice tone="success" live text={m.account_passkeyRemoved} />
-		{:else if passkeyProblem}
-			<Notice tone="error" text={passkeyProblem} />
-		{/if}
-		{#if hasPasskeys}
-			<ul class="passkeys">
-				{#each data.passkeys as passkey (passkey.id)}
-					<li class="passkey">
-						<p class="passkey-name">
-							{#if passkey.name}<span>{passkey.name}</span>{:else}<Text
-									of={m.account_passkeyUnnamed}
-								/>{/if}
-						</p>
-						<dl class="dates">
-							<div>
-								<dt><Text of={m.account_passkeyCreated} /></dt>
-								<dd class="figure"><Figure of={sayDate(passkey.createdAt)} /></dd>
+			{#if hasPasskeys}
+				<ul>
+					{#each data.passkeys as passkey (passkey.id)}
+						<li class={['stack', mode]}>
+							<p class="passkey">
+								{#if passkey.name}{passkey.name}{:else}<Text of={m.account_passkeyUnnamed} />{/if}
+							</p>
+							<p class={['dates dim', mode]}>
+								<span><Text of={m.account_passkeyCreated} /> <When at={passkey.createdAt} /></span>
+								<span>
+									{#if passkey.usedAt}
+										<Text of={m.account_passkeyUsed} /> <When at={passkey.usedAt} />
+									{:else}
+										<Text of={m.account_passkeyNeverUsed} />
+									{/if}
+								</span>
+							</p>
+							<div class={['folds', mode]}>
+								<Fold title={m.account_passkeyRename}>
+									<form
+										method="POST"
+										action="?/rename"
+										class={['stack', mode]}
+										use:enhance={keep('rename')}
+									>
+										<input type="hidden" name="id" value={passkey.id} />
+										<TextField
+											label={m.account_passkeyName}
+											name="name"
+											value={passkey.name ?? ''}
+											maxlength={60}
+											autocomplete="off"
+											class="short"
+										/>
+										<Button type="submit" label={m.account_save} />
+									</form>
+								</Fold>
+								<Fold title={m.account_passkeyRemove}>
+									<form
+										method="POST"
+										action="?/remove"
+										class={['stack', mode]}
+										use:enhance={keep('remove')}
+									>
+										<input type="hidden" name="id" value={passkey.id} />
+										<p><Text of={m.account_passkeyRemoveAsk} /></p>
+										<Button
+											type="submit"
+											variant="danger"
+											label={m.account_passkeyRemove}
+											disabled={!data.passkeyRecent}
+										/>
+									</form>
+								</Fold>
 							</div>
-							<div>
-								<dt><Text of={m.account_passkeyUsed} /></dt>
-								<dd>
-									{#if passkey.usedAt}<span class="figure">
-											<Figure of={sayDate(passkey.usedAt)} />
-										</span>{:else}<Text of={m.account_passkeyNeverUsed} />{/if}
-								</dd>
-							</div>
-						</dl>
-						<details class="more">
-							<summary><Text of={m.account_passkeyRename} /></summary>
-							<form method="POST" action="?/rename" class="row" use:enhance={keep('rename')}>
-								<input type="hidden" name="id" value={passkey.id} />
-								<TextField
-									label={m.account_passkeyName}
-									name="name"
-									value={passkey.name ?? ''}
-									maxlength={60}
-									autocomplete="off"
-								/>
-								<Button type="submit" size="sm" label={m.account_save} />
-							</form>
-						</details>
-						<details class="more">
-							<summary><Text of={m.account_passkeyRemove} /></summary>
-							<form method="POST" action="?/remove" class="row" use:enhance={keep('remove')}>
-								<input type="hidden" name="id" value={passkey.id} />
-								<p><Text of={m.account_passkeyRemoveAsk} /></p>
-								<Button
-									type="submit"
-									size="sm"
-									variant="danger"
-									label={m.account_passkeyRemove}
-									disabled={!data.passkeyRecent}
-								/>
-							</form>
-						</details>
-					</li>
-				{/each}
-			</ul>
-		{:else}
-			<p class="dim"><Text of={m.account_passkeysNone} /></p>
-		{/if}
-		{#if mayChange}
-			<PasskeyAction kind="add" variant="secondary" ondone={refreshAll} />
-		{:else}
-			<p class="dim"><Text of={m.account_passkeyChangeFirst} /></p>
-			{#if !called}<PasskeyAction kind="confirm" variant="secondary" ondone={checked} />{/if}
-		{/if}
-	</Card>
+						</li>
+					{/each}
+				</ul>
+			{:else}
+				<p class="dim"><Text of={m.account_passkeysNone} /></p>
+			{/if}
+			{#if !mayChange}
+				<p class="dim"><Text of={m.account_passkeyChangeFirst} /></p>
+				{#if !called}
+					<PasskeyAction
+						kind="confirm"
+						variant="secondary"
+						ondone={() => did('passkeys', m.account_passkeyConfirmed)}
+					/>
+				{/if}
+			{:else if hasPasskeys || !called}
+				<Fold title={m.account_passkeyAdd}>
+					<PasskeyAction
+						kind="add"
+						variant="secondary"
+						ondone={() => did('passkeys', m.account_passkeyAdded)}
+					/>
+				</Fold>
+			{/if}
+		</div>
+	</Part>
 
-	<Card as="section" class="part" aria-labelledby="signout-title">
-		<h2 id="signout-title"><Text of={m.signOut} /></h2>
-		<div class="row">
+	<Part title={m.info_work}>
+		<p class="links">
+			<a href={localize(`/u/${data.number}`)}><Text of={m.info_changes} /></a>
+			<a href={localize(`/suggestions?person=${data.number}`)}><Text of={m.navSuggestions} /></a>
+		</p>
+	</Part>
+
+	<Part title={m.account_sessions}>
+		<div class="buttons">
 			<form method="POST" action={localize('/signout')}>
-				<Button type="submit" icon="signout" label={m.signOut} />
+				<Button type="submit" label={m.signOut} />
 			</form>
 			<form method="POST" action="?/everywhere">
-				<Button type="submit" icon="signout" label={m.account_signOutAll} />
+				<Button type="submit" label={m.account_signOutAll} />
 			</form>
 		</div>
-		<p class="dim"><Text of={m.account_signOutAllHint} /></p>
-	</Card>
+	</Part>
 
-	<section class="part danger-zone" aria-labelledby="delete-title">
+	<Fold title={m.account_delete} level={2} open={form?.form === 'delete'}>
 		{#if data.role === 'owner'}
-			<h2 id="delete-title"><Text of={m.account_delete} /></h2>
 			<p class="dim"><Text of={m.account_deleteOwner} /></p>
 		{:else}
-			<details class="leave" open={form?.form === 'delete'}>
-				<summary><h2 id="delete-title"><Text of={m.account_delete} /></h2></summary>
-				<div class="leaving">
-					<ul class="facts">
-						<li><Text of={m.account_deleteGoes} /></li>
-						<li><Text of={m.account_deleteStays} /></li>
-						<li><Text of={m.account_deleteAgain} /></li>
-					</ul>
-					<form method="POST" action="?/delete" class="stack" use:enhance={keep('delete')}>
-						<Checkbox
-							label={m.account_deleteSure}
-							name="sure"
-							value="yes"
-							error={form?.form === 'delete' && 'code' in form && form.code === 'unsure'
-								? m.account_deleteSureRequired
-								: undefined}
-							required
-						/>
-						{#if deleteProblem && !(form?.form === 'delete' && 'code' in form && form.code === 'unsure')}
-							<Notice tone="error" text={deleteProblem} />
-						{/if}
-						{#if hasPasskeys && !data.passkeyRecent}
-							<p class="dim"><Text of={m.account_deletePasskeyFirst} /></p>
-						{/if}
-						<Button
-							type="submit"
-							variant="danger"
-							label={m.account_delete}
-							busy={busy === 'delete'}
-							disabled={hasPasskeys && !data.passkeyRecent}
-						/>
-					</form>
+			<form
+				method="POST"
+				action="?/delete"
+				novalidate={js}
+				class={['stack', mode]}
+				use:enhance={keep('delete')}
+			>
+				<div class={['facts', mode]}>
+					<p><Text of={m.account_deleteGoes} /></p>
+					<p><Text of={m.account_deleteStays} /></p>
+					<p><Text of={m.account_deleteAgain} /></p>
 				</div>
-			</details>
+				<Checkbox
+					label={m.account_deleteSure}
+					name="sure"
+					value="yes"
+					error={refusal === 'unsure' ? m.account_deleteSureRequired : undefined}
+					required
+				/>
+				{#if refusal && refusal in DELETE_PROBLEM}
+					<Notice tone="error" text={DELETE_PROBLEM[refusal]} />
+				{:else if hasPasskeys && !data.passkeyRecent}
+					<p class="dim"><Text of={m.account_deletePasskeyFirst} /></p>
+				{/if}
+				<Button
+					type="submit"
+					variant="danger"
+					label={m.account_delete}
+					busy={busy === 'delete'}
+					disabled={hasPasskeys && !data.passkeyRecent}
+				/>
+			</form>
 		{/if}
-	</section>
-</div>
+	</Fold>
+</Page>
 
 <style>
-	.account {
-		display: flex;
+	.stack {
+		display: grid;
+		gap: 1.25rem;
+		line-height: 1.5;
 	}
 
-	h1,
-	h2,
-	p,
-	dl,
-	dd {
+	.stack > :global(.button) {
+		justify-self: start;
+	}
+
+	.stack > :global(.short) {
+		max-width: 26rem;
+	}
+
+	p {
 		margin: 0;
-	}
-
-	h2 {
-		font-size: 1.125rem;
-		font-weight: 600;
+		text-wrap: pretty;
 	}
 
 	.dim {
@@ -331,190 +336,26 @@
 
 	.who {
 		display: flex;
-		gap: 1.5rem;
+		gap: 0.625rem;
 	}
 
-	.who > div {
-		display: flex;
-		flex-direction: column;
-		gap: 0.25rem;
-	}
-
-	dt {
-		color: var(--color-dim);
-		font-size: 0.875rem;
-	}
-
-	.number {
-		font-size: 1.5rem;
-		font-weight: 300;
-		line-height: 1.2;
-	}
-
-	.stack {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 1rem;
-	}
-
-	.stack > :global(*:not(.button)) {
-		align-self: stretch;
-	}
-
-	.row {
+	/* Side by side, until one is open. */
+	.folds {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: flex-end;
-		gap: 0.75rem;
+		gap: 0 1.5rem;
 	}
 
-	.row form {
-		margin: 0;
+	.folds > :global([open]) {
+		flex-basis: 100%;
 	}
 
-	.passkeys {
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
+	/* The fold's own line has asked it. */
+	.stack > :global(.asked) {
+		grid-template-columns: minmax(0, 1fr);
 	}
 
-	.passkey {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		padding: 0.875rem 0 0;
-		border-top: 1px solid var(--color-hairline);
-	}
-
-	.passkey-name {
-		font-weight: 600;
-	}
-
-	.dates {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem 1.5rem;
-		font-size: 0.875rem;
-	}
-
-	.dates div {
-		display: flex;
-		gap: 0.375rem;
-	}
-
-	.more summary {
-		display: inline-flex;
-		min-height: 2.25rem;
-		align-items: center;
-		color: var(--color-acc);
-		font-size: 0.9375rem;
-		font-weight: 500;
-		cursor: pointer;
-	}
-
-	.more[open] summary {
-		margin-bottom: 0.5rem;
-	}
-
-	.facts {
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
-		margin: 0;
-		padding: 0 0 0 1.25rem;
-		line-height: 1.5;
-		list-style: disc;
-	}
-
-	.me {
-		display: flex;
-		align-items: flex-start;
-		gap: 1rem;
-	}
-
-	.me :global(.me-art) {
-		max-height: 12rem;
-		color: var(--color-ink);
-	}
-
-	.me-captions {
-		display: flex;
-		flex-direction: column;
-		min-width: 0;
-		overflow-wrap: break-word;
-		gap: 0.125rem;
-		font-size: 1.125rem;
-	}
-
-	.edit-open,
-	.leave summary {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.5rem;
-		min-height: 2.75rem;
-		cursor: pointer;
-		list-style: none;
-	}
-
-	.edit-open {
-		padding: 0 1rem;
-		border: 1px solid var(--color-edge);
-		border-radius: 0.875rem;
-		color: var(--color-ink);
-		font-weight: 500;
-	}
-
-	.edit-open:hover {
-		border-color: var(--color-acc);
-		color: var(--color-acc);
-	}
-
-	.edit[open] > .edit-open {
-		display: none;
-	}
-
-	.edit-open::-webkit-details-marker,
-	.leave summary::-webkit-details-marker {
-		display: none;
-	}
-
-	.leave summary h2 {
-		color: var(--color-danger);
-		font-size: 1rem;
-		font-weight: 500;
-	}
-
-	.leave summary::after {
-		content: '';
-		width: 0.5rem;
-		height: 0.5rem;
-		border-right: 1.5px solid var(--color-danger);
-		border-bottom: 1.5px solid var(--color-danger);
-		transform: rotate(45deg) translateY(-2px);
-	}
-
-	.leave[open] summary {
-		margin-bottom: 0.75rem;
-	}
-
-	.danger-zone {
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-		padding: 0 0.25rem;
-	}
-
-	.leaving {
-		display: flex;
-		flex-direction: column;
-		gap: 0.75rem;
-	}
-
-	.account :global(.bare > .label) {
+	.stack > :global(.asked > .label) {
 		position: absolute;
 		width: 1px;
 		height: 1px;
@@ -522,150 +363,90 @@
 		clip-path: inset(50%);
 	}
 
-	/* Across: the parts down the page. */
-	.h {
-		flex-direction: column;
-		gap: 1.5rem;
-		max-width: 46rem;
-		padding-top: clamp(1rem, 4vh, 3rem);
-	}
-
-	.h .head {
-		display: flex;
-		flex-direction: column;
-		gap: 1.25rem;
-	}
-
-	/* The passkey's two actions side by side; one opened takes the whole row. */
-	.h .passkey {
-		flex-flow: row wrap;
-		column-gap: 1.25rem;
-	}
-
-	.h .passkey > :not(.more),
-	.h .more[open] {
-		flex-basis: 100%;
-	}
-
-	/* A name too long to stand beside the script goes under it, whole. */
-	.h .me {
-		flex-wrap: wrap;
-		padding: 1.25rem 1.5rem;
-		border: 1px solid var(--color-hairline);
-		border-radius: 1.25rem;
-		background: color-mix(in srgb, var(--color-paper) 96%, var(--color-acc));
-	}
-
-	.h h1 {
-		font-size: clamp(1.75rem, 4vw, 2.25rem);
-		font-weight: 600;
-		letter-spacing: -0.02em;
-		line-height: 1.15;
-	}
-
-	/* In columns: each part a box along the canvas, read from its title. */
-	.v {
-		align-items: stretch;
-		gap: clamp(1.25rem, 3vw, 2rem);
-		height: 100%;
-	}
-
-	.v .head {
-		display: flex;
-		gap: 1.25rem;
-		padding-top: clamp(0.5rem, 3vh, 2rem);
-	}
-
-	.v h1 {
-		font-size: clamp(1.875rem, min(4vw, 6vh), 2.75rem);
-		font-weight: 400;
-	}
-
-	.v h2 {
-		font-size: 1.25rem;
-		font-weight: 400;
-	}
-
-	.v :global(.mongol) {
-		--leading: 1.5;
-		max-height: calc(var(--room) - 2rem);
-	}
-
-	.v .who {
-		flex-direction: column;
-	}
-
-	.v .me,
-	.v .me-captions,
-	.v .edit[open],
-	.v .leave[open],
-	.v .leaving {
-		display: flex;
-		flex-direction: row;
-		align-items: flex-start;
-		gap: 1rem;
-		max-height: 100%;
-	}
-
-	.v .me-captions p {
-		writing-mode: vertical-lr;
-		white-space: nowrap;
-	}
-
-	/* In its card. */
-	.v .edit {
-		--fields-room: calc(var(--room) - 4.5rem);
-	}
-
-	.v .edit-open,
-	.v .leave summary {
-		flex-direction: column;
-		padding: 1rem 0;
-		width: 2.75rem;
-	}
-
-	.v .danger-zone {
-		flex-direction: row;
-	}
-
-	.v .passkey {
-		padding: 0 0 0 0.875rem;
-		border-top: 0;
-		border-left: 1px solid var(--color-hairline);
-	}
-
-	.v .who > div,
-	.v .dates div {
-		flex-direction: row;
-		align-items: flex-start;
-	}
-
-	.v .stack,
-	.v .facts,
-	.v .passkeys,
-	.v .passkey,
-	.v .dates {
-		flex-direction: row;
-		align-items: flex-start;
-		max-height: 100%;
-	}
-
-	.v .stack > :global(*:not(.button)) {
-		align-self: auto;
-	}
-
-	.v .facts {
+	ul {
+		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 
-	/* Inside its card, under its circle. */
-	.v :global(.bare .choices .choice .mongol) {
-		max-height: calc(var(--room) - 8.5rem);
+	li {
+		gap: 0.25rem;
+		padding-block: 1rem 0.25rem;
+		border-top: 1px solid var(--color-hairline);
 	}
 
-	.v .row {
-		flex-wrap: nowrap;
+	.passkey {
+		font-weight: 600;
+		overflow-wrap: anywhere;
+	}
+
+	.dates {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.25rem;
+		font-size: 0.9375rem;
+	}
+
+	.links {
+		display: flex;
+		gap: 1.5rem;
+	}
+
+	a {
+		color: var(--color-dim);
+		font-weight: 550;
+		text-decoration: none;
+	}
+
+	a:first-child {
+		color: var(--color-acc);
+	}
+
+	a:hover {
+		color: var(--color-ink);
+	}
+
+	.buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.facts {
+		display: grid;
+		gap: 0.75rem;
+	}
+
+	/* Everything of a part side by side, columns after columns; what is filled in has its own row. */
+	.stack.v,
+	.facts.v {
+		--down: 15rem;
+		display: flex;
+		flex-wrap: wrap;
 		align-items: flex-start;
+		gap: 1.25rem 1.5rem;
+	}
+
+	.stack.v > :global(:is(.notice, .field, .names, form, ul)),
+	.v > .passkey {
+		flex-basis: 100%;
+	}
+
+	.folds.v {
+		display: contents;
+	}
+
+	p :global(.mongol) {
+		--leading: 1.4;
+		font-size: 1.1875rem;
+	}
+
+	/* A number or a day and its word are one column. */
+	.who.v,
+	.dates.v span {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5rem;
 	}
 </style>

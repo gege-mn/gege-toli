@@ -78,15 +78,10 @@ for (const [name, t] of [
 		});
 
 		for (const text of TEXT) {
-			it(`sets ${text} text at 4.5:1 or better on every surface and on its own soft badge`, () => {
+			it(`sets ${text} text at 4.5:1 or better on every surface`, () => {
 				const ink = solid(text);
 				for (const [surface, under] of Object.entries(surfaces)) {
 					expect(ratio(ink, under), `${text} on ${surface}`).toBeGreaterThanOrEqual(4.5);
-				}
-				// Badge.svelte: the tone at 11% over the surface, the tone as the text.
-				for (const [surface, under] of Object.entries({ paper, sheet })) {
-					const badge = mix(ink, 0.11, under);
-					expect(ratio(ink, badge), `${text} badge on ${surface}`).toBeGreaterThanOrEqual(4.5);
 				}
 			});
 		}

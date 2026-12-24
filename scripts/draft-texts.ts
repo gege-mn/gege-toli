@@ -4,14 +4,13 @@
 //
 //   pnpm run draft:texts
 //
-// A draft for the owner to read, as titem's legal pages were (its commit
-// 310e5e7): the converter's best reading of every word, mended only
-// mechanically. The Markdown is kept as it is (headings, lists, links, Latin
-// names, numbers); only the words between are converted, and the sentence
-// marks become the script's own. Words that are Cyrillic by nature (a
-// Cyrillic example of what to type) stay Cyrillic. Each page records a hash of
-// the Cyrillic it was drafted from: `content.spec.ts` fails once that Cyrillic
-// changes, so the draft is made again rather than left to drift.
+// A draft for the owner to read: the converter's best reading of every word, and the
+// words it reads wrong as `MENDED` below writes them. The Markdown is kept as it is
+// (headings, lists, links, Latin names, numbers); only the words between are
+// converted, and the sentence marks become the script's own. Words that are Cyrillic
+// by nature (an abbreviation) stay Cyrillic. Each page records a hash of the Cyrillic
+// it was drafted from: `content.spec.ts` fails once that Cyrillic changes, so the
+// draft is made again rather than left to drift.
 
 import { createHash } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
@@ -28,7 +27,7 @@ const SCRIPT = /[ᠠ-᢯]/;
 /** The sentence marks after a bichig word, as the interface's `phrase()` writes them. */
 function marks(text: string): string {
 	return text
-		.replace(/([ᠠ-᢯\u180E*»)])([.,?:])(?=[\s*)]|$)/gu, (_, before: string, mark: string) => {
+		.replace(/([ᠠ-᢯\u180E*»)`])([.,?:])(?=[\s*)]|$)/gu, (_, before: string, mark: string) => {
 			const to: Record<string, string> = { '.': '᠃', ',': '᠂', '?': '？', ':': '᠄' };
 			return before + to[mark];
 		})
@@ -56,26 +55,170 @@ function words(text: string, keep: readonly string[]): string {
 	return parts.join('');
 }
 
-// -тай/-тэй stands apart by MVS, as in the interface (src/lib/shell/text.ts). The converter sets
-// it so itself but in these words, which its dictionary has whole.
-const APART = [
-	['aldatai', 'aldaγ-a-tai'],
-	['duγartai-ban', 'd1uγar-tai-ban'],
-	['ličenǰtei-ben', 'licēn1z-tei-ben'],
-	['qüčintei', 'küčün-tei'],
-	['ömnüqtei-ben', 'emüneki-tei-ben']
-].map(([from, to]) => [toScript(from), toScript(to)] as const);
+// The words of these texts the converter only guesses at, or reads as another word: as the
+// dictionary spells them, a ruled spelling first, or else its stem with the ending. вэ is written
+// bui and хэрэгтэй whole (entry 20956), as the owner ruled; -тай/-тэй otherwise stands apart by
+// MVS, as in the interface (src/lib/shell/text.ts).
+const MENDED: Readonly<Record<string, string>> = {
+	аас: 'ača',
+	авбал: 'abubal',
+	аваарай: 'abuγarai',
+	ажиллуулдаг: 'aǰillaγuldaγ',
+	алдаа: 'aldaγ-a',
+	алдаатай: 'aldaγ-a-tai',
+	багтсан: 'baγtaγsan',
+	байршуулдаг: 'bairisiγuldaγ',
+	баталсан: 'batulaγsan',
+	бичдэгийг: 'bičideg-i',
+	бичигддэг: 'bičigdedeg',
+	бичлээ: 'bičil-e',
+	бичлэгтэйгээ: 'bičilge-tei-ben',
+	бичсэнийг: 'bičigsen-i',
+	бичсэнээр: 'bičigsen-iyer',
+	бичээгүй: 'bičig-e ügei',
+	бичээрэй: 'bičigerei',
+	бодлогыг: 'bodulγ-a-yi',
+	болгоорой: 'bolγaγarai',
+	больж: 'boliǰu',
+	больсон: 'boliγsan',
+	бусдынх: 'busud-un-ki',
+	вэ: 'bui',
+	гараагүй: 'γaruγ-a ügei',
+	давхардсан: 'dabqurdaγsan',
+	дугаартайгаа: 'd1uγar-tai-ban',
+	дурдаагүй: 'duraduγ-a ügei',
+	дурдаж: 'duradču',
+	дээрх: 'deger-e-ki',
+	жагсаана: 'ǰiγsaγan-a',
+	заавал: 'ǰabal',
+	заримдаа: 'ǰarimdaγan',
+	зөвшөөрөөгүй: 'ǰöbsiyereg-e ügei',
+	зөвшөөрсөнд: 'ǰöbsiyeregsen-dü',
+	зөвшөөрч: 'ǰöbsiyereǰü',
+	'и-мэйл': 'imeil',
+	'и-мэйлээ': 'imeil-iyen',
+	'и-мэйлээр': 'imeil-iyer',
+	'и-мэйлээрээ': 'imeil-iyer-iyen',
+	ингэж: 'inggiǰü',
+	ихэнхдээ: 'yekengki-degen',
+	латин: 'latin',
+	латинаар: 'latin-iyar',
+	лицензтэйгээ: 'licēn1z-tei-ben',
+	лицензтэйгээр: 'licēn1z-tei-ber',
+	маргаарай: 'marγuγarai',
+	маягтыг: 'mayiγtu-yi',
+	нэвтэрмэгц: 'nebteremegče',
+	нэвтэрнэ: 'nebteren-e',
+	нэвтэрсэн: 'nebteregsen',
+	нэвтэрч: 'nebtereǰü',
+	олсон: 'oluγsan',
+	ордог: 'orodaγ',
+	ордоггүй: 'orodaγ ügei',
+	оролцвол: 'orulčabal',
+	оролцогчдынх: 'orulčaγčid-un-ki',
+	орсон: 'oroγsan',
+	орчихсон: 'oručiqaγsan',
+	очоод: 'očiγad',
+	өмнөхтэйгөө: 'emüneki-tei-ben',
+	өөрийнх: 'öber-ün-ki',
+	өөрт: 'öber-tü',
+	өөрчилж: 'ögerečileǰü',
+	өөрчилнө: 'ögerečilen-e',
+	өөрчилснийг: 'ögerečilegsen-i',
+	өөрчлөгдвөл: 'ögerečilegdebel',
+	редакцийн: 'rēdakhci-yin',
+	редактортой: 'rēdakht1or-tai',
+	редакторын: 'rēdakht1or-un',
+	сайтынх: 'saitu-yin-ki',
+	салгасныг: 'salγaγsan-i',
+	саналынх: 'sanal-un-ki',
+	сервер: 'sērwēr',
+	скрипт: 'skript1',
+	солигдвол: 'soliγdabal',
+	солигдсон: 'soliγdaγsan',
+	сольж: 'soliǰu',
+	сольсон: 'soliγsan',
+	сонгож: 'songγoǰu',
+	сонгосон: 'songγoγsan',
+	тайлбарт: 'tailburi-du',
+	тавигдана: 'talbiγdan-a',
+	тавьж: 'talbiǰu',
+	томоохон: 'tomuqan',
+	тулд: 'tulada',
+	тусалсан: 'tusalaγsan',
+	тэгвэл: 'tegebel',
+	тэдгээр: 'tedeger',
+	тэдгээрийг: 'tedeger-i',
+	төгөлдөр: 'tegülder',
+	уншаарай: 'ungsiγarai',
+	үйлчилнэ: 'üilečilen-e',
+	хаяг: 'qayiγ',
+	хаягийг: 'qayiγ-i',
+	хаягийн: 'qayiγ-un',
+	хадгалагдана: 'qadaγalaγdan-a',
+	хадгалдгийг: 'qadaγaladaγ-i',
+	хадгалсаар: 'qadaγalaγsaγar',
+	хамгаалаарай: 'qamaγalaγarai',
+	хараарай: 'qaraγarai',
+	харснаа: 'qaraγsan-iyan',
+	холбогдож: 'qolbuγdaǰu',
+	хорооных: 'qoriyan-u-ki',
+	хоёулангийнх: 'qoyaγulan-u-ki',
+	хөтөлнө: 'kötülün-e',
+	хувийг: 'qubi-yi',
+	хувийн: 'qubi-yin',
+	хувилбарт: 'qubilburi-du',
+	хуулбарт: 'qaγulburi-du',
+	хуулийн: 'qauli-yin',
+	хүчин: 'küčün',
+	хүчингүй: 'küčün ügei',
+	хүчинтэй: 'küčün-tei',
+	хэдийн: 'kedüin',
+	хэллэг: 'kelelge',
+	хэлний: 'kelen-ü',
+	хэлээрэй: 'kelegerei',
+	хэнийх: 'ken-ü-ki',
+	хэнийхийг: 'ken-ü-ki-yi',
+	хэрэгтэй: 'keregtei',
+	хянаагүй: 'qinaγ-a ügei',
+	чадах: 'čidaqu',
+	чадна: 'čidan-a',
+	шалгаарай: 'silγaγarai',
+	шийддэгийг: 'siiddeg-i',
+	шийддгийг: 'siiddeg-i',
+	шийдэж: 'siidčü',
+	шийдээгүй: 'siidüg-e ügei',
+	шинэчлэгдэж: 'sinečilegdeǰü',
+	шинэчлэгдэнэ: 'sinečilegden-e',
+	шинэчилнэ: 'sinečilen-e',
+	шифрлэсэн: 'šifrlegsen',
+	ын: 'un',
+	эсвэл: 'esebel',
+	ээс: 'eče'
+};
 
-// Ruled whole (entry 20956), where the converter sets the ending apart.
-const RULED = [['qereγ-tei', 'qereγtei']].map(
-	([from, to]) => [toScript(from), toScript(to)] as const
-);
+const OPTIONS = { stylisticSuffixes: 'joined', validate: wellFormed } as const;
+const LETTER = '\\u1820-\\u18AA\\u180B-\\u180D\\u180F';
+
+/** What the converter makes of each word above, whole, with what it should be; the longest first. */
+const MENDS = Object.entries(MENDED)
+	.map(([cyrillic, roman]) => ({
+		from: convert(cyrillic, OPTIONS),
+		to: roman.split(' ').map(toScript).join(' ')
+	}))
+	.sort((a, b) => b.from.length - a.from.length)
+	.map(({ from, to }) => ({
+		from: new RegExp(`(?<![${LETTER}\\u180E])${from}(?![${LETTER}])`, 'gu'),
+		to
+	}));
 
 function convertRun(text: string): string {
 	if (!/[Ѐ-ӿ]/.test(text)) return text;
-	const script = convert(text, { stylisticSuffixes: 'joined', validate: wellFormed });
-	const apart = [...APART, ...RULED].reduce((out, [from, to]) => out.replaceAll(from, to), script);
-	return applyFixes(apart, lint(apart));
+	const script = MENDS.reduce(
+		(out, { from, to }) => out.replace(from, () => to),
+		convert(text, OPTIONS)
+	);
+	return applyFixes(script, lint(script));
 }
 
 // What must not pass through the converter: link targets, autolinks, bare
@@ -124,10 +267,10 @@ const entries = BICHIG_PAGES.map((name) => {
 
 const out = `// The bichig of the site's own texts, drafted from their Cyrillic by
 // \`pnpm run draft:texts\` (scripts/draft-texts.ts) with the house converter
-// and mended only mechanically. NOT YET REVIEWED: the owner reads it before it
-// is called right. \`from\` is a hash of the Cyrillic it was drafted from; when
-// that changes, the test fails and the draft is made again. Edit by hand only
-// to mend a word the owner has read, and say so in the commit.
+// and the words mended there. NOT YET REVIEWED: the owner reads it before it is
+// called right. \`from\` is a hash of the Cyrillic it was drafted from; when that
+// changes, the test fails and the draft is made again. A word is mended in the
+// script's table, never here, where the next draft would lose it.
 
 export const BICHIG: Readonly<Record<string, { from: string; body: string }>> = {
 ${entries.join(',\n')}

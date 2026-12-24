@@ -58,17 +58,94 @@ const ROMAN = {
 	footerData: 'öggügdel', // Өгөгдөл
 	footerCode: 'khod1', // Код
 	footerSource: 'eke khod1', // Эх код
-	footerFree: 'toli-yi ner-e-yi ni duraduγad ken-čü čilüγe-tei asiγlaǰu bolun-a.', // Толийг нэрийг нь дурдаад хэн ч чөлөөтэй ашиглаж болно.
 	termsTitle: 'nöküčel', // Нөхцөл
 	privacyTitle: 'niγučalal', // Нууцлал
 	policyTitle: 'rēdakhci-yin bodulγ-a', // Редакцийн бодлого
+
+	// The shelf, the search over it, the foot of the page
+	shelf_label: 'qaǰaγu-yin üges', // Хажуугийн үгс
+	search_placeholder: 'üge qaiqu', // Үг хайх
+	search_all: 'büqü ilereče', // Бүх илэрц
+	foot_parts: 'toli-yin keseg-üd', // Толийн хэсгүүд
+	foot_site: 'saitu-yin qaγudasu-nuγud', // Сайтын хуудсууд
+	foot_words: 'üge-yin sang', // Үгийн сан
+	foot_meanings: 'udq-a, tailburi', // Утга, тайлбар
+	foot_counts: 'ner-e-yin toγ-a', // Нэрийн тоо
+	part_all: 'toli-yin keseg-üd', // Толийн хэсгүүд
+	part_names: 'kümün-ü ner-e', // Хүний нэр
+	part_countries: 'ulus orun', // Улс орон
+	part_places: 'γaǰar nutuγ', // Газар нутаг
+	part_bodies: 'törü-yin baiγululγ-a', // Төрийн байгууллага
+	part_abbreviations: 'tobčilal', // Товчлол
+	home_today: 'önüdür-ün üge', // Өнөөдрийн үг
+	entry_details: 'delgerenggüi', // Дэлгэрэнгүй
+	entry_morePhrases: 'öger-e {count} kelelge', // Өөр {count} хэллэг
+	entry_moreMeanings: 'öger-e {count} udq-a', // Өөр {count} утга
+	entry_bearers: '{count} kümün', // {count} хүн
+	entry_variants: 'basa ingǰü bičideg', // Бас ингэж бичдэг
+	entry_sameCountry: 'ene ulus-un öger-e ner-e', // Энэ улсын өөр нэр
+	entry_inside: 'qariy-a nutuγ', // Харьяа нутаг
+	set_all: 'bügüde', // Бүгд
+	set_words: 'üge', // Үг
+	set_places: 'γaǰar-un ner-e', // Газрын нэр
+	names_letters: 'eken-ü üsüg-iyer', // Эхний үсгээр
+	places_aimags: 'neislel, aimaγ', // Нийслэл, аймаг
+	places_soums: '{count} sumu', // {count} сум
+	places_districts: '{count} degürge', // {count} дүүрэг
+	account_firstTerms: 'angq-a nebterekü-dü-ben nöküčel-i ǰöbsiyeren-e.', // Анх нэвтрэхдээ нөхцөлийг зөвшөөрнө.
+	ed_fieldShort: 'tobčilal', // Товчлол
+	ed_fieldEn: 'angγli ner-e', // Англи нэр
+	ed_fieldNames: 'yaγun-u ner-e', // Юуны нэр
+	ed_fieldCode: 'ulus-un kod', // Улсын код
+	ed_fieldWithin: 'qamiγ-a baidaγ', // Хаана байдаг
+	ed_fieldOrigin: 'γarul', // Гарал
+	ed_fieldBearers: 'ene ner-e-tei kümün', // Энэ нэртэй хүн
+	ed_fieldVariantOf: 'ündüsün bičilge', // Үндсэн бичлэг
+	ed_changesNothing: 'yaγu-ču öγerečilekü ügei', // Юу ч өөрчлөхгүй
+	ed_restores: 'küčün ügei boluγsan üge-yi sergügen-e', // Хүчингүй болсон үгийг сэргээнэ
+	ed_wordsAdd: 'tailburi bičikü', // Тайлбар бичих
+	account_nameRule: 'mongγul bičig-iyer ǰabal bičin-e, khirill, latin-iyar bičikü ni tan-u dur-a.', // Монгол бичгээр заавал бичнэ, кирилл, латинаар бичих нь таны дур.
+	account_sessions: 'nebterelte', // Нэвтрэлт
+	log_checkHint: 'kötüči tan-u {size} fayil tataγad qesi büri-yi daqin bodun-a.', // Хөтөч тань {size} файл татаад хэш бүрийг дахин бодно.
+	log_checkNone: 'silγaqu fayil qaraqan alaγ-a.', // Шалгах файл хараахан алга.
+	log_checking: 'silγaǰu bain-a', // Шалгаж байна
+	log_stop: 'ǰoγsuγaqu', // Зогсоох
+	log_checkOk: '{count} ögerečilelte bügüde taγaraǰu bain-a.', // {count} өөрчлөлт бүгд таарч байна.
+	log_checkBroken: '{n} ögerečilelte taγaraqu ügei bain-a.', // {n} өөрчлөлт таарахгүй байна.
+	log_checkFailed: 'fayil-i tataǰu čidaγsan ügei. daqin oruldun-a uu.', // Файлыг татаж чадсангүй. Дахин оролдоно уу.
+	history_state: 'tere üy-e-yin baidal', // Тэр үеийн байдал
+	info_dlCounts: 'iǰil ner-e-tei kümün-ü toγ-a-yi asiγlabal eke surbulǰi-yi ni basa duradaγarai.', // Ижил нэртэй хүний тоог ашиглавал эх сурвалжийг нь бас дурдаарай:
+	info_dlMeanings:
+		'üge-yin udq-a edeger fail-du oruγ-a ügei. {site} saitu-yin-qi, tus-tu-ban fail-tai, licēn1z ni-ču öger-e. ner-e-yi ni duradču, aralǰiyan-ača öger-e ǰorilγ-a-bar, iǰil licēn1z-tei-ber l asiγlan-a.', // Үгийн утга эдгээр файлд ороогүй. {site} сайтынх, тусдаа файлтай, лиценз нь ч өөр: нэрийг нь дурдаж, арилжаанаас өөр зорилгоор, ижил лицензтэйгээр л ашиглана.
+	info_dlOlder: 'emüneki sara-nuγud', // Өмнөх сарууд
+	info_dlFields: 'talabur-ud', // Талбарууд
+	info_dlId: 'd1uγar', // Дугаар
+	ed_wordOrName: 'üge üü, ner-e üü?', // Үг үү, нэр үү?
+	ed_aWord: 'üge', // Үг
+	ed_aName: 'kümün, γaǰar, baiγululγ-a-yin ner-e', // Хүн, газар, байгууллагын нэр
+	ed_namesNone: 'ner-e bisi', // Нэр биш
+	ed_errProper: 'ner-e büri-yi khirill-iyer, tomu üsüg-iyer ekileǰü, nigen l udaγ-a bičin-e üü.', // Нэр бүрийг кириллээр, том үсгээр эхэлж, нэг л удаа бичнэ үү.
+	ed_errVariant:
+		'tolin-du ene üge-yin öger-e bičilge bui. qoyaγula-du ni baiγ-a khirill bičilge-yi qeb-iyer üledegen-e üü.', // Толинд энэ үгийн өөр бичлэг бий. Хоёуланд нь байгаа кирилл бичлэгийг хэвээр үлдээнэ үү.
+	ed_errShort: 'tobčilal büri-yi khirill üsüg-iyer, nigen l udaγ-a bičin-e üü.', // Товчлол бүрийг кирилл үсгээр, нэг л удаа бичнэ үү.
+	ed_errEnglish: 'latin üsüg-iyer bičin-e üü, ǰišiy-e ni Ulaanbaatar.', // Латин үсгээр бичнэ үү, жишээ нь Ulaanbaatar.
+	ed_errHeld:
+		'toli-yin öger-e üge egün-tei qolbuγatai bain-a. ekileged tere üge-yi ögerečilen-e üü.', // Толины өөр үг үүнтэй холбоотой байна. Эхлээд тэр үгийг өөрчилнө үү.
+	ed_addShort: 'tobčilal nemekü', // Товчлол нэмэх
+	ed_shortHint: 'talabur büri-tü nigen tobčilal, ǰišiy-e ni {example}.', // Талбар бүрт нэг товчлол, жишээ нь {example}.
+	ed_enHint: 'ǰöbqen γaǰar, baiγululγ-a, ner-e tomiyan-du bičin-e.', // Зөвхөн газар, байгууллага, нэр томьёонд бичнэ.
+	admin_fieldShortHint: 'mör büri-tü nigen tobčilal.', // Мөр бүрт нэг товчлол.
+	ed_fewHave: 'tobčilal, angγli ner-e, buruγu bičilge', // Товчлол, англи нэр, буруу бичлэг
+	ed_moveHint: 'songγuγ-a ügei ni ene ügen-dü üleden-e.', // Сонгоогүй нь энэ үгэнд үлдэнэ.
+	ed_splitKind: 'sin-e üge-yin törül', // Шинэ үгийн төрөл
+	ed_splitConfirm: 'qoyar üge-yi silγaγsan', // Хоёр үгийг шалгасан
+	info_roleTools: 'erqe, qoriγ', // Эрх, хориг
 
 	// Errors
 	pageNotFound: 'qaγudasu oldaγsan ügei', // Хуудас олдсонгүй
 	notFoundHint: 'qayaγ-iyan silγaγarai.', // Хаягаа шалгаарай.
 	pageError: 'qaγudasu-yi negegejü čidaγsan ügei', // Хуудсыг нээж чадсангүй
 	errorHint: 'daqin orulduγarai.', // Дахин оролдоорой.
-	errorSearch: 'esebel üge-ben qaiǰu üǰegerei.', // Эсвэл үгээ хайж үзээрэй.
 	errorReload: 'daqin ačiyalaqu', // Дахин ачаалах
 	pageForbidden: 'ene qaγudasun-du erke tani kürkü ügei', // Энэ хуудсанд эрх тань хүрэхгүй
 	forbiddenHint:
@@ -97,11 +174,8 @@ const ROMAN = {
 	admin_passkeyText:
 		'ende öγerečilelte büri-tü seγül-ün 12 čaγ-tu batulaγaǰiγuluγsan tülqiγür qereγtei. tüngγüiγ-iyer ǰöbqen qaraǰu bolun-a.', // Энд өөрчлөлт бүрт сүүлийн 12 цагт баталгаажуулсан түлхүүр хэрэгтэй. Түүнгүйгээр зөвхөн харж болно.
 	admin_passkeyAction: 'tülqiγür-iyer batulaγaǰiγulqu', // Түлхүүрээр баталгаажуулах
-	admin_overviewLead: 'qümüs, teden-ü erqe, tan-i qüliyeǰü bui aǰil.', // Хүмүүс, тэдний эрх, таныг хүлээж буй ажил.
 	admin_peopleTitle: 'qümüs', // Хүмүүс
-	admin_statPeople: 'qümün', // Хүн
 	admin_statBlocked: 'qoriγlaγsan', // Хориглосон
-	admin_statRequests: 'neγeγelte-tei qüselte', // Нээлттэй хүсэлт
 	admin_awaitingTitle: 'tan-i qüliyeǰü bain-a', // Таныг хүлээж байна
 	admin_awaitingHint:
 		'öγer-e rēdakht1ur qüseγsen. qoyar-daqi rēdakht1ur ǰöbsiyereqü qürtel-e yaγu-ču öγerečileγdeqü üγei.', // Өөр редактор хүссэн. Хоёр дахь редактор зөвшөөрөх хүртэл юу ч өөрчлөгдөхгүй.
@@ -164,7 +238,6 @@ const ROMAN = {
 	admin_filterBlocked: 'qoriγlaγsan', // Хориглосон
 	admin_filterNotBlocked: 'qoriγlaγ-a ügei', // Хориглоогүй
 	admin_search: 'qaiqu', // Хайх
-	admin_resultsTitle: 'olduγsan', // Олдсон
 	admin_peopleEmpty: 'büridqeγülüγsen qümün alaγ-a', // Бүртгүүлсэн хүн алга
 	admin_peopleNone: 'toqiraqu qümün alaγ-a', // Тохирох хүн алга
 	admin_peopleNoneHint: 'd1uγar-iyar, esbel ner-e-yin čöγeγen üsüγ-iyer qaiγad üǰegerei.', // Дугаараар, эсвэл нэрийн цөөн үсгээр хайгаад үзээрэй.
@@ -202,20 +275,16 @@ const ROMAN = {
 		'šaγardalγ-a-yi bürin qangγaγ-a üγei tula erqe-yi ni aqiγulǰu bolqu üγei.', // Шаардлагыг бүрэн хангаагүй тул эрхийг нь ахиулж болохгүй.
 	admin_promote: 'erqe aqiγulqu', // Эрх ахиулах
 	admin_askSecond: 'qoyar-daqi rēdakht1ur-ača qüseqü', // Хоёр дахь редактороос хүсэх
-	admin_demoteTitle: 'erqe baγuraγulqu', // Эрх бууруулах
 	admin_pointDemote: 'erqe-ber-iyen qideγ baiγsan ǰüil-iyen siγud qiǰü čadaqu üγei bolun-a.', // Эрхээрээ хийдэг байсан зүйлээ шууд хийж чадахгүй болно.
 	admin_demoteTo: 'sin-e erqe', // Шинэ эрх
 	admin_demote: 'erqe baγuraγulqu', // Эрх бууруулах
-	admin_blockTitle: 'qoriγlaqu', // Хориглох
 	admin_pointBlock: 'saitu-du yaγu-ču qiǰü čadaqu üγei, büqü töqüγeremǰi-eče γarun-a.', // Сайтад юу ч хийж чадахгүй, бүх төхөөрөмжөөс гарна.
 	admin_pointPrivate:
 		'ene neite-dü qaraγdaqu üγei, büridqel-dü oruqu üγei. siltaγan-i ni ǰöbqen rēdakht1ur-nar qaran-a.', // Энэ нийтэд харагдахгүй, бүртгэлд орохгүй. Шалтгааныг нь зөвхөн редакторууд харна.
 	admin_blockReasonHint: 'niγuča ǰöbqen rēdakht1ur-nar qaran-a. 1000 temdeγ-tü qürtel-e.', // Нууц: зөвхөн редакторууд харна. 1000 тэмдэгт хүртэл.
 	admin_block: 'qoriγlaqu', // Хориглох
-	admin_unblockTitle: 'qoriγ čučalaqu', // Хориг цуцлах
 	admin_pointUnblock: 'daqin nebterüǰü, orulčaǰu bolun-a.', // Дахин нэвтэрч, оролцож болно.
 	admin_unblock: 'qoriγ čučalaqu', // Хориг цуцлах
-	admin_setRoleTitle: 'erqe toγtaγaqu', // Эрх тогтоох
 	admin_pointSetRole: 'ǰöbqen erqileγči-yin erqe šaγardalγ-a, qoyar-daqi rēdakht1ur qereγ üγei.', // Зөвхөн эрхлэгчийн эрх: шаардлага, хоёр дахь редактор хэрэггүй.
 	admin_setRoleTo: 'erqe', // Эрх
 	admin_setRole: 'erqe toγtaγaqu', // Эрх тогтоох
@@ -246,7 +315,6 @@ const ROMAN = {
 	admin_noActionsSelf: 'ene bol ta. öber-ün-iyen erqe-yi öγerečilen bolqu üγei.', // Энэ бол та. Өөрийнхөө эрхийг өөрчилж болохгүй.
 	admin_noActionsOwner: 'erqileγči-yin erqe-yi qen-čü öγerečilen bolqu üγei.', // Эрхлэгчийн эрхийг хэн ч өөрчилж болохгүй.
 	admin_blockedTitle: 'qoriγlaγsan', // Хориглосон
-	admin_blockedSince: 'qoriγlaγsan edür', // Хориглосон өдөр
 	admin_reasonPrivate: 'siltaγan-i ǰöbqen rēdakht1ur-nar qaran-a.', // Шалтгааныг зөвхөн редакторууд харна.
 	admin_towardReviewer: 'qinaγči bolqu-du', // Хянагч болоход
 	admin_towardEditor: 'rēdakht1ur bolqu-du', // Редактор болоход
@@ -314,7 +382,6 @@ const ROMAN = {
 	admin_rollbackPointReason: 'bučaγalta-yin bičiqü öγerečilelte büri-tü siltaγan qamtu orun-a.', // Буцаалтын бичих өөрчлөлт бүрт шалтгаан хамт орно.
 	admin_rollbackCode: 'sanal-ača tataγalǰaqu siltaγan', // Саналаас татгалзах шалтгаан
 	admin_rollbackRun: 'bučaγaqu', // Буцаах
-	admin_rollbackDoneTitle: 'bučaγal-a', // Буцаалаа
 	admin_rollbackDone: 'öγerečilelte-nüγüd-i bučaγal-a.', // Өөрчлөлтүүдийг буцаалаа.
 	admin_rollbackEvent: 'büridqel-dü qaraqu', // Бүртгэлд харах
 	admin_rollbackEntriesChanged: 'öγerečilegsen üγe', // Өөрчилсөн үг
@@ -322,7 +389,6 @@ const ROMAN = {
 	admin_rollbackEventsUndone: 'bučaγaγsan öγerečilelte', // Буцаасан өөрчлөлт
 	admin_rollbackEventsSkipped: 'üledeγeγsen öγerečilelte', // Үлдээсэн өөрчлөлт
 	admin_rollbackAnother: 'öγer-e bučaγalta', // Өөр буцаалт
-	admin_entryHeading: 'üγe', // Үг
 	admin_version: 'qubilburi', // Хувилбар
 	admin_reviewedBy: 'qinaγsan', // Хянасан:
 	admin_replacedBy: 'orun-a ni oruγsan üge', // Оронд нь орсон үг:
@@ -339,10 +405,6 @@ const ROMAN = {
 	admin_waitingHint: 'öγer-e rēdakht1ur sanal-un qaγudasun-du ǰöbsiyerečü bolun-a.', // Өөр редактор саналын хуудсанд зөвшөөрч болно.
 	admin_acceptedBy: 'küliyen abuγsan', // Хүлээн авсан:
 	admin_editTitle: 'ǰasaqu', // Засах
-	admin_editHint: 'üγe, tölüb-i qamtu ǰasan-a.', // Үг, төлвийг хамт засна.
-	admin_fieldRoman: 'γaliγ', // Галиг
-	admin_fieldRomanHint:
-		'mongγul bičiγ γaliγ-ača γarun-a. üsüg-ün öger-e qelberi-yi cifr-iyer, tasurqai a, e-yin emüneqi ǰai-yi ǰiruγasu-bar bičin-e.', // Монгол бичиг галигаас гарна. Үсгийн өөр хэлбэрийг цифрээр, тасархай а, э-гийн өмнөх зайг зураасаар бичнэ.
 	admin_fieldCyrillic: 'khirill', // Кирилл
 	admin_fieldCyrillicHint: 'mör büri-tü niγen bičilγe. eqin-ü ni toluγai üγe.', // Мөр бүрт нэг бичлэг. Эхнийх нь толгой үг.
 	admin_fieldKind: 'törül', // Төрөл
@@ -366,8 +428,6 @@ const ROMAN = {
 	admin_pointReject:
 		'küčün ügei üγe tolin-du üledeǰü, orun-a ni oruγsan üγe baibal teγün uruγu ǰiγan-a.', // Хүчингүй үг толинд үлдэж, оронд нь орсон үг байвал түүн рүү заана.
 	admin_reject: 'küčün ügei bolγaqu', // Хүчингүй болгох
-	admin_splitTitle: 'salγaqu', // Салгах
-	admin_splitHint: 'qedü qedün khirill toluγai üγe-tei tula qedü qedün üγe baiǰu bolun-a.', // Хэд хэдэн кирилл толгой үгтэй тул хэд хэдэн үг байж болно.
 	admin_split: 'üγe-yi salγaqu', // Үгийг салгах
 
 	// The pages about the site, the downloads and the contributors
@@ -378,49 +438,34 @@ const ROMAN = {
 	info_updated: 'sinečilegsen {date}', // Шинэчилсэн {date}
 	info_contents: 'γarčiγ', // Гарчиг
 	info_dlTitle: 'tataǰu abqu', // Татаж авах
-	info_dlLead:
-		'toli-yin bügüde öggügdel-i üne ügei tataǰu, ner-e-yi ni durdaγad čilüge-tei asiγlaγarai.', // Толийн бүх өгөгдлийг үнэгүй татаж, нэрийг нь дурдаад чөлөөтэй ашиглаарай.
-	info_dlAllTitle: 'büqü üge niγen dor-a', // Бүх үг нэг дор
-	info_dlAllCount: '{count} üge. mongγul bičig, khirill bičilγe, γalig, tügemel aldaγ-a.', // {count} үг: монгол бичиг, кирилл бичлэг, галиг, түгээмэл алдаа.
-	info_dlZipHint:
-		'GitHub deger-e-ki toli-yin qabtasu-yi bütün-iyer ni niγen ZIP fayil-iyar tatan-a.', // GitHub дээрх толийн хавтсыг бүтнээр нь нэг ZIP файлаар татна.
+	info_dlLead: 'toli-yin büqü üge, ner-e nige fail-du. sara büri-yin eken-dü sinečiledeg.', // Толийн бүх үг, нэр нэг файлд. Сар бүрийн эхэнд шинэчилдэг.
 	info_dlBrowse: 'GitHub deger-e üǰekü', // GitHub дээр үзэх
-	info_dlFirst:
-		'edür büri ulaγanbaγatur-un čaγ-iyar 11 čaγ-tu šinečileǰü, sar-a büri-yin qaγulbur-i {date} edür-eče ende γarγan-a.', // Өдөр бүр Улаанбаатарын цагаар 11:00-д шинэчилж, сар бүрийн хуулбарыг {date} өдрөөс энд гаргана.
-	info_dlSnapshotFiles: 'sar-a-yin qaγulbur {date}', // Сарын хуулбар, {date}
-	info_dlFormats: 'ali kelberi-yi songγuqu bui?', // Аль хэлбэрийг сонгох вэ?
-	info_dlCsvTitle: 'qüsnegt', // Хүснэгт
+	info_dlFirst: 'eken-ü fail {date} edür γarun-a. tere kürtel-e GitHub deger-e-eče tataγarai.', // Эхний файл {date} өдөр гарна. Тэр хүртэл GitHub дээрээс татаарай.
+	info_dlCsvTitle: 'küsünügtü', // Хүснэгт
 	info_dlCsvLine: 'Excel, Google Sheets deger-e negegeǰü, üges-i erembeleǰü siγün-e.', // Excel, Google Sheets дээр нээж, үгсийг эрэмбэлж шүүнэ.
 	info_dlSqliteTitle: 'öggügdel-ün sang', // Өгөгдлийн сан
-	info_dlSqliteLine: 'niγen fayil. qaiγulta kiǰü, toγalaqu-du amur.', // Нэг файл. Хайлт хийж, тоолоход амар.
-	info_dlJsonlTitle: 'mör büri niγen üge', // Мөр бүр нэг үг
-	info_dlJsonlLine: 'büqü talbur-tai ni. GitHub deger-e-ki fayil-ud-ču eimü.', // Бүх талбартай нь. GitHub дээрх файлууд ч ийм.
-	info_dlCredit: 'ner-e-yi ni durdaγarai', // Нэрийг нь дурдаарай
+	info_dlSqliteLine: 'qaiǰu, siγüǰü, toγalaqu-du amur.', // Хайж, шүүж, тоолоход амар.
+	info_dlJsonlTitle: 'mör büri nige üge', // Мөр бүр нэг үг
+	info_dlJsonlLine: 'proγramm-du ungsiγulqu-du amur.', // Програмд уншуулахад амар.
+	info_dlCredit: 'ner-e-yi ni duradaγarai', // Нэрийг нь дурдаарай
 	info_dlCreditLead:
-		'toli-yi qaγulǰu, ögerečileǰü, arilǰiy-a-du-ču asiγlaǰu bolun-a. niγen l nöküčel-tei, ene mör-i qamtu bičin-e üü.', // Толийг хуулж, өөрчилж, арилжаанд ч ашиглаж болно. Нэг л нөхцөлтэй: энэ мөрийг хамт бичнэ үү.
+		'fail-ud-i qaγulǰu, ögerečileǰü, aralǰiyan-du-ču asiγlaǰu bolun-a. nige l nöküčel-tei, ene mör-i qamtu bičin-e üü.', // Файлуудыг хуулж, өөрчилж, арилжаанд ч ашиглаж болно. Нэг л нөхцөлтэй: энэ мөрийг хамт бичнэ үү.
 	info_dlCopyCredit: 'mör-i qaγulqu', // Мөрийг хуулах
-	info_dlDev: 'kögǰigülügčid-tü', // Хөгжүүлэгчдэд
-	info_dlDevLead:
-		'fayil büri-yin SHA 256, edür büri-yin γarγalta, ögerečilelte-yin büridkel, talbur-un tailburi.', // Файл бүрийн SHA-256, өдөр бүрийн гаргалт, өөрчлөлтийн бүртгэл, талбарын тайлбар.
 	info_dlClone: 'Git asiγlan qaγulqu', // Git ашиглан хуулах
-	info_dlTaken: 'abuγsan edür {date}', // Авсан өдөр: {date}
-	info_dlCheck: 'tataγsan fayil-iyan silγaqu', // Татсан файлаа шалгах
+	info_dlCheck: 'tataγsan fail-iyan silγaqu', // Татсан файлаа шалгах
 	info_dlCheckLead:
-		'fayil-iyan SHA256SUMS fayil-tai nigen qabtasu-du kigeged ene tusiyal-i aǰillaγulun-a.', // Файлаа SHA256SUMS файлтай нэг хавтсанд хийгээд энэ тушаалыг ажиллуулна:
-	info_dlCheckOk: 'OK γarbal fayil bürin bütün.', // OK гарвал файл бүрэн бүтэн.
-	info_dlToday: 'edür büri-yin γarγalta', // Өдөр бүрийн гаргалт
+		'fail-iyan SHA256SUMS fail-tai nige qabtasu-du kigeged ene tusiyal-i aǰillaγulun-a.', // Файлаа SHA256SUMS файлтай нэг хавтсанд хийгээд энэ тушаалыг ажиллуулна:
+	info_dlCheckOk: 'OK γarbal fail bürin bütün.', // OK гарвал файл бүрэн бүтэн.
+	info_dlToday: 'edür büri-yin fail', // Өдөр бүрийн файл
 	info_dlTodayLead:
-		'edür büri ulaγanbaγatur-un čaγ-iyar 11 čaγ-tu sin-e-ber γarγadaγ. šaqaγ-a ügei, GitHub deger-e-ki öggügdel-ün qabtasu-tai yaγ adali fayil.', // Өдөр бүр Улаанбаатарын цагаар 11:00-д шинээр гаргадаг. Шахаагүй, GitHub дээрх data хавтсан дахь файлтай яг ижил.
-	info_dlHead: 'segül-ün ögerečilelte, toγ-a, fayil büri-yin kemǰiy-e, SHA 256', // Сүүлийн өөрчлөлт, тоо, файл бүрийн хэмжээ, SHA-256
+		'edür büri ulaγanbaγatur-un čaγ-iyar 11 čaγ-tu sin-e-ber γarγadaγ. siqaγ-a ügei, GitHub deger-e-ki öggügdel-ün qabtasu-tai yaγ adali fail.', // Өдөр бүр Улаанбаатарын цагаар 11:00-д шинээр гаргадаг. Шахаагүй, GitHub дээрх data хавтсан дахь файлтай яг ижил.
+	info_dlHead: 'segül-ün ögerečilelte, toγ-a, fail büri-yin kemǰiy-e, SHA 256', // Сүүлийн өөрчлөлт, тоо, файл бүрийн хэмжээ, SHA-256
 	info_dlEvents: 'ögerečilelte-yin büridkel', // Өөрчлөлтийн бүртгэл
 	info_dlExported: 'γarγaγsan {date}', // Гаргасан: {date}
-	info_dlNoExport: 'önüdür-ün γarγalta qaraqan γaraγ-a ügei', // Өнөөдрийн гаргалт хараахан гараагүй
-	info_dlNoExportHint: 'tere kürtel-e GitHub deger-e-eče tataγarai.', // Тэр хүртэл GitHub-аас татаарай.
-	info_dlZip: 'ZIP fayil tataqu', // ZIP файл татах
-	info_dlReadme: 'README ungsiqu', // README унших
+	info_dlZip: 'ZIP fail tataqu', // ZIP файл татах
+	info_dlReadme: 'talabur büri-yin bütün tailburi', // Талбар бүрийн бүтэн тайлбар
 	info_peopleTitle: 'orulčaγčid', // Оролцогчид
 	info_peopleLead: 'toli-yi bütügeǰü bui kümüs. kümün büri-yin kigsen aǰil neite-dü ile.', // Толийг бүтээж буй хүмүүс. Хүн бүрийн хийсэн ажил нийтэд ил.
-	info_peopleOrder: 'küliyen abuγsan sanal, qinaγsan üge-yin toγ-a-bar ǰiγsaγaγsan.', // Хүлээн авсан санал, хянасан үгийн тоогоор жагсаасан.
 	info_accepted: 'küliyen abuγsan sanal', // Хүлээн авсан санал
 	info_reviews: 'qinaγsan üge', // Хянасан үг
 	info_changes: 'ögerečilelte', // Өөрчлөлт
@@ -428,69 +473,38 @@ const ROMAN = {
 	info_noPeople: 'orulčaγči qaraqan alaγ-a', // Оролцогч хараахан алга
 	info_noPeopleHint: 'üge, ǰasabur sanal bolγaγsan kümün ende γarun-a.', // Үг, засвар санал болгосон хүн энд гарна.
 	info_roleHistory: 'erke-yin teüke', // Эрхийн түүх
-	info_changedBy: 'ögerečilegsen', // Өөрчилсөн
 	info_numberedNote: 'ner-e-ben bisi, dugar-iyan qaruγulqu-yi songγuγsan.', // Нэрээ биш, дугаараа харуулахыг сонгосон.
-	info_scriptCyrillic: 'khirill', // Кирилл
-	info_scriptLatin: 'latin', // Латин
-	info_noReviews: 'qinaγsan üge alaγ-a', // Хянасан үг алга
 	info_noWork: 'ögerečilelte qaraqan alaγ-a', // Өөрчлөлт хараахан алга
-	info_suggestion: 'sanal', // Санал
 	info_work: 'kigsen aǰil', // Хийсэн ажил
 	info_reviewedCount: '{count} üge qinaγsan', // {count} үг хянасан
 	info_reviewedOne: '{count} üge qinaγsan', // {count} үг хянасан
 	info_importedCount: '{count} mör oruγuluγsan', // {count} мөр оруулсан
 	info_imported: 'oruγuluγsan üge', // Оруулсан үг
 	// An entry: /w/[id]
-	word_romanization: 'γaliγ', // Галиг
-	word_spellings: 'khirill bičilge', // Кирилл бичлэг
-	word_actions: 'üiledül', // Үйлдэл (read out)
 	word_suggest: 'ǰasaburi sanal bolγaqu', // Засвар санал болгох
 	word_history: 'teüke', // Түүх
 	word_copyBichig: 'bičig-i qaγulqu', // Бичгийг хуулах
 	word_copyRoman: 'γaliγ-i qaγulqu', // Галигийг хуулах
 	word_copied: 'qaγulul-a', // Хууллаа
 	word_misspellings: 'eyin endegürejü bičikü ni elbeg', // Ингэж андуурч бичих нь элбэг
-	word_review: 'qinalta', // Хяналт
-	word_reviewedBy: 'qinaγsan', // Хянасан
-	word_reviewedOn: 'ongnaγ-a', // Огноо
-	word_basis: 'ündüsülel', // Үндэслэл
 	word_homographs: 'adali bičilge-tei öger-e üge', // Ижил бичлэгтэй өөр үг
-	word_splitTitle: 'qedün üge bayiǰu maγad', // Хэд хэдэн үг байж магадгүй
-	word_splitText: 'ende nige-eče olan khirill üge bui. tusγai salγaqu keregtei bayiǰu maγad.', // Энд нэгээс олон кирилл үг бий. Тусад нь салгах хэрэгтэй байж магадгүй.
-	word_rejectedTitle: 'ene bičilge küčün ügei boluγsan', // Энэ бичлэг хүчингүй болсон
-	word_replacedBy: 'orun-a ni oruγsan üge', // Оронд нь орсон үг
-	word_onward: 'tere ni basa solibai', // Тэр нь бас солигдсон
-	word_replaces: 'ene üge-ber soliγsan bičilge', // Энэ үгээр сольсон бичлэг
-	word_replacesHint: 'küčün ügei boluγsan, orun-a ni ene üge oruγsan.', // Хүчингүй болсон, оронд нь энэ үг орсон.
 	word_unstableText: 'üge-yin ečüs-ün n ǰarim nökür-ün emün-e l γarun-a.', // Үгийн эцсийн н зарим нөхцөлийн өмнө л гарна.
 	word_cite: 'isi tataqu', // Иш татах
 	word_citeAuthors: 'gege toli-yin orulčaγčid', // Гэгэ толийн оролцогчид
-	word_citeHint: 'ene qayiγ keziy-e-čü ögerečilegdekü ügei.', // Энэ хаяг хэзээ ч өөрчлөгдөхгүй.
-	word_codePoints: 'temdeg-ün khod1', // Тэмдэгтийн код
-	word_codePointsHint: 'ene bičilge yamar temdeg-üd-eče bürildügsen ni.', // Энэ бичлэг ямар тэмдэгтүүдээс бүрдсэн нь.
-	word_updated: 'següle-dü ögerečilegsen', // Сүүлд өөрчилсөн
 	word_copy: 'qaγulqu', // Хуулах
-	word_also: 'mön', // Мөн
 	word_saidRuled: 'rēdakht1ur silγaǰu batulaγsan.', // Редактор шалгаж баталсан.
 	word_saidRuledByRule: 'rēdakht1ur neyitelig dürim-iyer batulaγsan.', // Редактор нийтлэг дүрмээр баталсан.
 	word_saidProposed: 'kümün silγaγsan, rēdakht1ur qaraqan batulaγ-a ügei.', // Хүн шалгасан, редактор хараахан батлаагүй.
 	word_saidUnreviewed: 'qaraqan ken-čü silγaγ-a ügei. yekengki-dü-ben ǰöb-čü batalγ-a ügei.', // Хараахан хэн ч шалгаагүй. Ихэнхдээ зөв ч баталгаагүй.
 	word_saidRejected: 'buruγu γeǰü qasuγsan bičilge.', // Буруу гэж хассан бичлэг.
-	word_wrongTitle: 'ene bičilge buruγu', // Энэ бичлэг буруу
 	word_rightOne: 'ǰöb ni', // Зөв нь
 	word_wrong: 'buruγu', // Буруу
-	word_right: 'ǰöb', // Зөв
 	word_letters: 'üsüg üsüg-iyer ni', // Үсэг үсгээр нь
-	word_latin: 'latin üsüg-iyer', // Латин үсгээр
 	word_cpMvs: 'egesig tusγaγarlaγči', // эгшиг тусгаарлагч
 	word_cpFvs: 'qelberi songγuγči {n}', // хэлбэр сонгогч {n}
 	word_cpNnbsp: 'narin ǰai', // нарийн зай
-	word_kindStem: 'nöküčel, daγaburi ǰalγaγ-a ügei üge', // Нөхцөл, дагавар залгаагүй үг
-	word_kindForm: 'nöküčel, daγaburi ǰalγaγsan qelberi', // Нөхцөл, дагавар залгасан хэлбэр
 
 	// The history of an entry: /w/[id]/history
-	word_fix: 'ǰasaqu', // Засах
-	word_split: 'salγaqu', // Салгах
 	word_goRight: 'ǰöb üge-dür očiqu', // Зөв үг рүү очих
 	word_openSuggestions: 'küliyegdeǰü bui sanal', // Хүлээгдэж буй санал
 	history_title: 'ögerečilelte-yin teüke', // Өөрчлөлтийн түүх
@@ -501,35 +515,20 @@ const ROMAN = {
 	history_added: 'nemegsen', // Нэмсэн
 	history_removed: 'qasuγsan', // Хассан
 	history_none: 'baiqu ügei', // Байхгүй
-	history_yes: 'tiimü', // Тийм
 	history_splitInto: 'sin-e üge', // Шинэ үг
 	history_splitFrom: 'salγaγsan üge', // Салгасан үг
 	history_event: 'ögerečilelte', // Өөрчлөлт
 	history_hash: 'qesi', // Хэш
-	history_prevHash: 'emüneki qesi', // Өмнөх хэш
-	history_fieldBichig: 'mongγul bičig', // Монгол бичиг
-	history_fieldRoman: 'γaliγ', // Галиг
-	history_fieldLang: 'kele', // Хэл
-	history_fieldCyrillic: 'khirill', // Кирилл
-	history_fieldKind: 'törül', // Төрөл
-	history_fieldPos: 'üges-ün aimaγ', // Үгсийн аймаг
-	history_fieldStatus: 'tölüb', // Төлөв
-	history_fieldMisspellings: 'buruγu bičilge', // Буруу бичлэг
-	history_fieldUnstableN: 'toγtaburi ügei n', // Тогтворгүй н
-	history_fieldReview: 'qinalta', // Хяналт
-	history_fieldReplacedBy: 'orun-a ni oruγsan üge', // Оронд нь орсон үг
 	history_bichigChanged: 'bičilge-yi ögerečilegsen', // Бичлэгийг өөрчилсөн
 	history_romanChanged: 'latin bičilge-yi ögerečilegsen', // Латин бичлэгийг өөрчилсөн
 	history_cyrillicChanged: 'khirill üge-yi ögerečilegsen', // Кирилл үгийг өөрчилсөн
 	history_cyrillicAdded: 'khirill üge nemegsen', // Кирилл үг нэмсэн
 	history_cyrillicRemoved: 'khirill üge qasuγsan', // Кирилл үг хассан
-	history_statusChanged: 'tölüb-i ögerečilegsen', // Төлөвийг өөрчилсөн
 	history_misspellingsAdded: 'buruγu bičilge nemegsen', // Буруу бичлэг нэмсэн
 	history_misspellingsRemoved: 'buruγu bičilge qasuγsan', // Буруу бичлэг хассан
 	history_reviewed: 'silγaγsan', // Шалгасан
 	history_reviewRemoved: 'silγalta-yi qasuγsan', // Шалгалтыг хассан
 	history_checked: 'silγaγsan', // Шалгасан
-	history_inLog: 'büridkel-eče üǰekü', // Бүртгэлээс үзэх
 
 	// Recent changes: /changes
 	changes_title: 'següle-yin ögerečilelte', // Сүүлийн өөрчлөлт
@@ -545,16 +544,11 @@ const ROMAN = {
 	changes_newest: 'qamuγ-un sin-e', // Хамгийн шинэ
 	changes_feed: 'Atom subaγ-iyar daγaqu', // Atom сувгаар дагах
 	changes_log: 'bügüde büridkel', // Бүх бүртгэл
-	changes_changed: 'ögerečilegsen', // Өөрчилсөн
-	changes_began: 'toli {count} mör-tei ekilegsen', // Толь {count} мөртэй эхэлсэн
-	changes_beganSplit: 'egün-ü {words} ni üge, {rejected} ni buruγu γeǰü qasuγsan kelberi.', // Үүний {words} нь үг, {rejected} нь буруу гэж хассан хэлбэр.
-	changes_beganSee: 'büridkel-eče üǰekü', // Бүртгэлээс үзэх
-	changes_since:
-		'emün-e ni qinaǰu siidügsen üges kebeber-iyen oruγsan. tegün-eče qoyisi kigsen ögerečilelte ende γarun-a.', // Өмнө нь хянаж шийдсэн үгс хэвээрээ орсон. Түүнээс хойш хийсэн өөрчлөлт энд гарна.
+	changes_began: 'toli {count} üge-tei ekilegsen', // Толь {count} үгтэй эхэлсэн
+	changes_since: 'tegün-eče qoyisi kigsen ögerečilelte ende γarun-a.', // Түүнээс хойш хийсэн өөрчлөлт энд гарна.
 	changes_reviewsTitle: 'ekilekü-eče emün-e qinaγsan', // Эхлэхээс өмнө хянасан
 
 	// The event log: /log, /log/[n]
-	log_typeImport: 'gege toli-dur oruγuluγsan', // Гэгэ толинд оруулсан
 	log_typeCreate: 'sin-e üge nemegsen', // Шинэ үг нэмсэн
 	log_typeEdit: 'ǰasaγsan', // Зассан
 	log_typeSplit: 'salγaγsan', // Салгасан
@@ -567,35 +561,27 @@ const ROMAN = {
 	log_typeRollback: 'ögerečilelte-yi bučaγaγsan', // Өөрчлөлтийг буцаасан
 	log_title: 'ögerečilelte-yin büridkel', // Өөрчлөлтийн бүртгэл
 	log_lead:
-		'toli-dur oruγsan ögerečilelte büri ende daraγalal-iyar-iyan üleden-e. ken-ču öber-iyen silγaǰu bolun-a.', // Толинд орсон өөрчлөлт бүр энд дарааллаараа үлдэнэ. Хэн ч өөрөө шалгаж болно.
-	log_number: 'd1uγar', // Дугаар
-	log_time: 'čaγ', // Цаг
-	log_type: 'törül', // Төрөл
+		'ögerečilelte büri emüneki-yin-iyen qesi-yi qadaγaladaγ. nige-yi ni qoǰim ǰasabal, qasubal daraγaki ni taγaraqu-ban bolin-a.', // Өөрчлөлт бүр өмнөхийнхөө хэшийг хадгалдаг. Нэгийг нь хожим засвал, хасвал дараагийнх нь таарахаа болино.
+	log_number: 'ögerečilelte-yin toγ-a', // Өөрчлөлтийн дугаар
+	log_time: 'keǰiy-e', // Хэзээ
 	log_actor: 'ken', // Хэн
-	log_head: 'següle-yin ögerečilelte', // Сүүлийн өөрчлөлт
-	log_jump: 'ögerečilelte-dür očiqu', // Өөрчлөлт рүү очих
+	log_head: 'següle-yin qesi', // Сүүлийн хэш
 	log_go: 'očiqu', // Очих
-	log_older: 'emüneki ögerečilelte', // Өмнөх өөрчлөлт
-	log_newest: 'qamuγ-un sin-e', // Хамгийн шинэ
-	log_verifyTitle: 'γinǰi-yi öber-iyen silγaqu', // Гинжийг өөрөө шалгах
+	log_verifyTitle: 'öber-iyen silγaqu', // Өөрөө шалгах
 	log_verifyFiles:
-		'ögerečilelte-yi sar-a büri-ber ni nige fayil-du, següle-yin qesi-yi tusγai fayil-du qadaγaladaγ.', // Өөрчлөлтийг сар бүрээр нь нэг файлд, сүүлийн хэшийг тусдаа файлд хадгалдаг.
+		'nige fayil-du 50 mingγan ögerečilelte baγtan-a. fayil-un ner-e ni eken-ü ögerečilelte-yin toγ-a. següle-yin qesi tusγai fayil-du bui.', // Нэг файлд 50 мянган өөрчлөлт багтана. Файлын нэр нь эхний өөрчлөлтийнх нь дугаар. Сүүлийн хэш тусдаа файлд бий.
 	log_verifyHow:
 		'ögerečilelte büri-yin talbur-ud-i sin-e mör-iyer ǰalγaǰu SHA 256 toγačan-a. γaruγsan qesi ni tere ögerečilelte-yin qesi, daraγaki-yin emüneki qesi.', // Өөрчлөлт бүрийн талбаруудыг шинэ мөрөөр залгаад SHA-256 тооцно. Гарсан хэш нь тэр өөрчлөлтийн хэш, дараагийнхын өмнөх хэш.
 	log_example: 'ǰiši-e khod1', // Жишээ код
 	log_line: 'fayil-du bičigdegsen-iyer-iyen', // Файлд бичигдсэнээрээ
 	log_hashed: 'qesilegsen bičig', // Хэшлэсэн текст
 	log_hashedHint: 'ülü üǰegdekü temdeg-i khod1-iyar ni qaraγuluγsan.', // Үл үзэгдэх тэмдэгтийг кодоор нь харуулсан.
-	log_matches: 'qesi taγaraǰu bain-a', // Хэш таарч байна
 	log_mismatch: 'qesi taγaraqu ügei bain-a', // Хэш таарахгүй байна
-	log_linked: 'emüneki ögerečilelte-tei-ben qolbuγdaγsan', // Өмнөх өөрчлөлттэйгээ холбогдсон
 	log_unlinked: 'emüneki ögerečilelte-tei-ben qolbuγdaγ-a ügei', // Өмнөх өөрчлөлттэйгээ холбогдоогүй
 	log_first: 'ekin-ü ögerečilelte', // Эхний өөрчлөлт
 	log_download: 'yaγ ene bičig-i tataqu', // Яг энэ текстийг татах
 	log_subject: 'ken-ü tuqai', // Хэний тухай
 	log_entry: 'üge', // Үг
-	log_count: '{count} ögerečilelte', // {count} өөрчлөлт
-	log_newestFirst: 'sin-e ni eke-dü-ben', // Шинэ нь эхэндээ
 	log_check: 'büridkel-i silγaqu', // Бүртгэлийг шалгах
 	log_intact: 'qesi ni büridkel-tei taγaraǰu bain-a', // Хэш нь бүртгэлтэй таарч байна
 	log_raw: 'tüqei öggügdel, qesi', // Түүхий өгөгдөл, хэш
@@ -610,33 +596,14 @@ const ROMAN = {
 	search_suggestions: 'toqiraqu üge', // Тохирох үг
 	search_suggestCount: 'toqiraqu üge {count}', // Тохирох үг: {count}
 	search_suggestNone: 'toqiraqu üge alaγ-a', // Тохирох үг алга
-	search_examples: 'ǰišiy-e ni', // Жишээ нь
-	search_recent: 'segül-ün öγerečilelte', // Сүүлийн өөрчлөлт
-	search_recentAll: 'bügüde öγerečilelte', // Бүх өөрчлөлт
-	search_paths: 'busu', // Бусад
-	search_pathSuggestions: 'sin-e üge, ǰasabur sanal bolγaqu', // Шинэ үг, засвар санал болгох
-	search_pathDownload: 'toli-yi bütün-iyer ni tataqu', // Толийг бүтнээр нь татах
-	search_pathAbout: 'toli-yin tuqai', // Толийн тухай
 	search_didYouMean: 'egün-i qaiγsan uu?', // Үүнийг хайсан уу?
-	search_misspelling: 'buruγu bičilge', // Буруу бичлэг
-	search_groupHeadword: 'taγaraγsan üge', // Таарсан үг
-	search_groupSpelling: 'öger-e bičilge', // Өөр бичлэг
-	search_groupBichig: 'mongγul bičig-iyer', // Монгол бичгээр
-	search_groupRoman: 'latin üsüg-iyer', // Латин үсгээр
-	search_groupLoose: 'töstei üge', // Төстэй үг
-	search_groupSubstring: 'öger-e üge-yin dotur-a', // Өөр үгийн дотор
 	search_groupRejected: 'küčün ügei üge', // Хүчингүй үг
-	search_replacedBy: 'orun-a ni oruγsan üge', // Оронд нь орсон үг
 	search_noneHint:
 		'bičilge-ben silγaγad daqin qaiγarai. toli-du ügei üge bol nemekü-yi sanal bolγaǰu bolun-a.', // Бичлэгээ шалгаад дахин хайгаарай. Толинд байхгүй үг бол нэмэхийг санал болгож болно.
 	search_noneNew: 'sin-e üge sanal bolγaqu', // Шинэ үг санал болгох
-	search_wordCount: '{count} üge', // {count} үг
-	search_ruled: 'segül-dü siidügsen üge', // Сүүлд шийдсэн үг
 	search_nearHint: '{q} geǰü ekiledeg üge', // «{q}» гэж эхэлдэг үг
-	search_near: 'oiralčaγ-a üge', // Ойролцоо үг
 	search_none: '{q} gegsen üge oldaγsan ügei', // «{q}» гэсэн үг олдсонгүй
 	search_found: '{count} üge oldaba', // {count} үг олдлоо
-	spelling_which: 'ali üge bui?', // Аль үг вэ?
 	spelling_whichHint: 'ingǰü bičideg {count} üge bain-a.', // Ингэж бичдэг {count} үг байна.
 	spelling_noneTitle: 'eimü bičilge-tei üge alaγ-a', // Ийм бичлэгтэй үг алга
 	spelling_noneHint: 'qaiγad üǰegerei, esebel sin-e üge sanal bolγaγarai.', // Хайгаад үзээрэй, эсвэл шинэ үг санал болгоорой.
@@ -650,15 +617,12 @@ const ROMAN = {
 		'ene bičilge-yi γaliγ-iyar bičiqü arγ-a ügei bain-a. ǰasaqu tobči-yi darun-a uu, esebel daqin bičin-e üü.', // Энэ бичлэгийг галигаар бичих аргагүй байна. Засах товчийг дарна уу, эсвэл дахин бичнэ үү.
 	scriptInput_romanError: '{char} γedeg üsüg γaliγ-tu ügei. bairilal ni {position}.', // {char} гэдэг үсэг галигт байхгүй. Байрлал нь {position}.
 	scriptInput_keyboardInput: 'mongγul bičig', // Монгол бичиг
-	scriptInput_keyboardHint:
-		'tobči büri γar deger-e-ki orun-iyar-iyan bičin-e. ǰiruγasu daγaburi ǰalγan-a.', // Товч бүр гар дээрх байрлалаараа бичнэ. Зураас дагавар залгана.
+	scriptInput_keyboardHint: 'khompyü1t1ēr-un γar-iyar-ču bičiǰü bolun-a, üsüg-ün bairilal ni iǰil.', // Компьютерын гараар ч бичиж болно, үсгийн байрлал нь ижил.
 	scriptInput_layout: 'γar-un bairilal', // Гарын байрлал
 	scriptInput_layoutStandard: 'st1andart', // Стандарт
 	scriptInput_layoutLatin: 'lat1in', // Латин
 	scriptInput_layoutMonkhgal: 'möngkegal', // Мөнхгал
 	scriptInput_layoutSystem: 'öber-ün γar', // Өөрийн гар
-	scriptInput_preview: 'bičigsen ni', // Бичсэн нь
-	scriptInput_romanization: 'γaliγ', // Галиг
 	scriptInput_codePoints: 'temdeg-tü-yin kod', // Тэмдэгтийн код
 	scriptInput_checks: 'silγalta', // Шалгалт
 	scriptInput_clean: 'aldaγ-a oldaγsan ügei.', // Алдаа олдсонгүй.
@@ -667,7 +631,6 @@ const ROMAN = {
 	scriptInput_fixAll: 'bügüde-yi ǰasaqu', // Бүгдийг засах
 	scriptInput_draft: 'kirill-eče qörbegülkü', // Кириллээс хөрвүүлэх
 	scriptInput_draftInput: 'kirill üge', // Кирилл үг
-	scriptInput_draftButton: 'qörbegülkü', // Хөрвүүлэх
 	scriptInput_draftWaiting: 'eqileγed kirill-iyer bičin-e üü.', // Эхлээд кириллээр бичнэ үү.
 	scriptInput_drafting: 'qörbegülǰü bain-a', // Хөрвүүлж байна…
 	scriptInput_draftNone: 'ene üge-yi qörbegülǰü čidaγsan ügei. γaliγ-iyar bičin-e üü.', // Энэ үгийг хөрвүүлж чадсангүй. Галигаар бичнэ үү.
@@ -683,8 +646,8 @@ const ROMAN = {
 	// Signing in and the account (account_…)
 	account_signInLead: 'imeil-iyer tani nebterekü qolbuγasu ilegen-e. niγuča üge kereg ügei.', // И-мэйлээр тань нэвтрэх холбоос илгээнэ. Нууц үг хэрэггүй.
 	account_email: 'imeil qayaγ', // И-мэйл хаяг
-	account_emailHint: 'angq-a nebterebel orulčaγči bolun-a. qayaγ-i tan-u ken-dü-čü qaraγulqu ügei.', // Анх нэвтэрвэл оролцогч болно. Хаягийг тань хэнд ч харуулахгүй.
-	account_sendLink: 'qolbuγasu ilegekü', // Холбоос илгээх
+	account_emailHint: 'qayaγ-i tan-u ken-dü-čü qaraγulqu ügei.', // Хаягийг тань хэнд ч харуулахгүй.
+	account_sendLink: 'nebterekü qolbuγasu abqu', // Нэвтрэх холбоос авах
 	account_errorEmail: 'imeil qayaγ buruγu bain-a. silγaγad daqin bičin-e üü.', // И-мэйл хаяг буруу байна. Шалгаад дахин бичнэ үү.
 	account_errorLimited: 'kete olan udaγ-a qolbuγasu küsel-e. tür küliyeged daqin oruldun-a uu.', // Хэт олон удаа холбоос хүслээ. Түр хүлээгээд дахин оролдоно уу.
 	account_errorTurnstile: 'kümün esekü-yi silγaǰu čidaγsan ügei. daqin oruldun-a uu.', // Хүн эсэхийг шалгаж чадсангүй. Дахин оролдоно уу.
@@ -710,21 +673,18 @@ const ROMAN = {
 	account_sentDev:
 		'kögǰigülülte-yin γorim-du ǰakidal yabuγulqu ügei. qolbuγasu terminal-du γarun-a.', // Хөгжүүлэлтийн горимд захидал явуулахгүй. Холбоос терминалд гарна.
 	account_verifyTitle: 'gege toli-du nebterekü', // Гэгэ толинд нэвтрэх
-	account_verifyLead: 'tobči-yi daruǰu nebteren-e üü.', // Товчийг дарж нэвтэрнэ үү.
 	account_linkBad: 'ene qolbuγasu aǰillaqu ügei bain-a', // Энэ холбоос ажиллахгүй байна
 	account_linkBadText:
 		'qolbuγasu 15 minut-un dotur-a γaγča l udaγ-a aǰilladaγ. sin-e qolbuγasu abarai.', // Холбоос 15 минутын дотор ганц л удаа ажилладаг. Шинэ холбоос аваарай.
 	account_blocked: 'ene büridkel-i qoriγlaγsan tula nebterejü čidaqu ügei.', // Энэ бүртгэлийг хориглосон тул нэвтэрч чадахгүй.
 	account_setupTitle: 'gege toli-du tabtai moril', // Гэгэ толинд тавтай морил
-	account_setupLead:
-		'oruγuluγsan ǰüil büri-dü ner-e tan-u qaraγdan-a. ner-e-ben mongγul bičig-iyer ǰabal bičin-e, khirill, latin-iyar bičikü ni tan-u dur-a.', // Оруулсан зүйл бүрд нэр тань харагдана. Нэрээ монгол бичгээр заавал бичнэ, кирилл, латинаар бичих нь таны дур.
+	account_setupLead: 'oruγuluγsan ǰüil büri-dü ner-e tan-u qaraγdan-a.', // Оруулсан зүйл бүрд нэр тань харагдана.
 	account_partGiven: 'ner-e', // Нэр
 	account_partMiddle: 'dumda ner-e', // Дунд нэр
 	account_partFather: 'ečige-yin ner-e', // Эцгийн нэр
 	account_partFamily: 'uruγ-un obuγ', // Ургийн овог
 	account_fatherOrFamily:
 		'ečige-yin ner-e, uruγ-un obuγ-un ali nige-yi esebel qoyaγula-yi ni bičin-e.', // Эцгийн нэр, ургийн овгийн аль нэгийг эсвэл хоёуланг нь бичнэ.
-	account_addMiddle: 'dumda ner-e nemekü', // Дунд нэр нэмэх
 	account_inBichig: 'mongγul bičig-iyer', // Монгол бичгээр
 	account_inCyrillic: 'khirill-iyer', // Кириллээр
 	account_inLatin: 'latin-iyar', // Латинаар
@@ -746,8 +706,6 @@ const ROMAN = {
 		'oruγuluγsan bükü ǰüil-iyen ken bükün-dü CC BY 4.0 licēn1z-iyer olγun-a. egün-i bučaγaǰu abqu arγ-a ügei.', // Оруулсан бүх зүйлээ хэн бүхэнд CC BY 4.0 лицензээр олгоно. Үүнийг буцааж авах аргагүй.
 	account_termsHistory:
 		'ögerečilelte, sanal, demǰilge, sedkigdel büri neite-dü ile, teüke-dü üleden-e.', // Өөрчлөлт, санал, дэмжлэг, сэтгэгдэл бүр нийтэд ил, түүхэнд үлдэнэ.
-	account_termsShown:
-		'oruγuluγsan ǰüil büri-dü ner-e tan-u qaraγdan-a. d1uγar-iyar-iyan qaraγdaqu-yi songγuǰu, küsegsen üy-e-dü-ben bučaγaǰu soliǰu bolun-a.', // Оруулсан зүйл бүрд нэр тань харагдана. Дугаараараа харагдахыг сонгож, хүссэн үедээ буцааж сольж болно.
 	account_termsRead: 'nöküčel-i bütün-iyer ungsiqu', // Нөхцөлийг бүтнээр унших
 	account_termsAccept:
 		'oruγuluγsan ǰüil mani CC BY 4.0 licēn1z-tei, bučaγaǰu abqu arγ-a ügei-yi oilaγal-a. ner-e mani, esebel songγubal, d1uγar mani qaraγdan-a.', // Оруулсан зүйл маань CC BY 4.0 лицензтэй, буцааж авах аргагүйг ойлголоо. Нэр маань, эсвэл сонговол дугаар маань харагдана.
@@ -764,8 +722,6 @@ const ROMAN = {
 	account_setupSave: 'qadaγalaγad ürgülǰilegülkü', // Хадгалаад үргэлжлүүлэх
 	account_nameTitle: 'ner-e', // Нэр
 	account_nameEdit: 'ner-e ǰasaqu', // Нэр засах
-	account_number: 'orulčaγči-yin toγ-a', // Оролцогчийн дугаар
-	account_role: 'erke', // Эрх
 	account_save: 'qadaγalaqu', // Хадгалах
 	account_saved: 'qadaγalal-a.', // Хадгаллаа.
 	account_passkeys: 'nebterekü tülkigür', // Нэвтрэх түлхүүр
@@ -797,7 +753,6 @@ const ROMAN = {
 	account_editorStale:
 		'tülkigür-iyer-iyen batulaγaǰiγulun-a uu. batulaγaǰiγululta 12 čaγ küčün-tei.', // Түлхүүрээрээ баталгаажуулна уу. Баталгаажуулалт 12 цаг хүчинтэй.
 	account_signOutAll: 'bükü töküγerümǰi-eče γarqu', // Бүх төхөөрөмжөөс гарах
-	account_signOutAllHint: 'ene bolun busud bükü töküγerümǰi-eče γarun-a.', // Энэ болон бусад бүх төхөөрөмжөөс гарна.
 	account_delete: 'büridkel-iyen usadqaqu', // Бүртгэлээ устгах
 	account_deleteGoes: 'imeil qayaγ, nebterelte, tülkigür, nebterekü qolbuγasu tan-u ustan-a.', // И-мэйл хаяг, нэвтрэлт, түлхүүр, нэвтрэх холбоос тань устна.
 	account_deleteStays:
@@ -811,9 +766,8 @@ const ROMAN = {
 	// The editorial pages (ed_…)
 	ed_fieldBichig: 'mongγul bičiγ', // Монгол бичиг
 	ed_fieldRoman: 'γaliγ', // Галиг
-	ed_romanHint: 'üγe-ben songγudaγ γaliγ-iyar bičin-e üü. daγaburi-yi ǰiruγasu-bar ǰalγan-a.', // Үгээ сонгодог галигаар бичнэ үү. Дагаврыг зураасаар залгана.
 	ed_fieldCyrillic: 'khirill bičilγe', // Кирилл бичлэг
-	ed_cyrillicHint: 'eqniiqü ni toluγai üγe. talabur büri-tü niγen üγe.', // Эхнийх нь толгой үг. Талбар бүрт нэг үг.
+	ed_cyrillicHint: 'talabur büri-tü nigen bičilge. eqniiqü ni toluγai üge.', // Талбар бүрт нэг бичлэг. Эхнийх нь толгой үг.
 	ed_addCyrillic: 'bičilγe nemeqü', // Бичлэг нэмэх
 	ed_remove: 'qasuqu', // Хасах
 	ed_moveUp: 'deγeγsi ǰögegeqü', // Дээш зөөх
@@ -828,7 +782,7 @@ const ROMAN = {
 	ed_unstableNHint: 'ečüs-ün n ni γarču, gegdeǰü baidaγ, ǰisiy-e ni usu, usun.', // Эцсийн н нь гарч, гээгдэж байдаг, жишээ нь ус, усан.
 	ed_fieldEvidence: 'qamiγ-a bičigsen-i qaraγsan bui?', // Хаана бичсэнийг харсан бэ?
 	ed_evidenceHint:
-		'nom, sonin, sambar-a, wēb qaγudasu geged ner-e-yi ni bičigerei. on, qayaγ ni baibal bür sain. rēdakht1ur silγan-a. notalaγ-a ügei bičilge-yi abqu ügei.', // Ном, сонин, самбар, вэб хуудас гээд нэрийг нь бичээрэй. Он, хаяг нь байвал бүр сайн. Редактор шалгана. Нотолгоогүй бичлэгийг авахгүй.
+		'nom, sonin, sambar-a, wēb qaγudasu geged ner-e-yi ni bičigerei. on, qayaγ ni baibal bür sain.', // Ном, сонин, самбар, вэб хуудас гээд нэрийг нь бичээрэй. Он, хаяг нь байвал бүр сайн.
 	ed_fieldComment: 'tailburi', // Тайлбар
 	ed_commentHint: 'qinaγči-du medeqü qereγtei öγer-e ǰüil.', // Хянагчид мэдэх хэрэгтэй өөр зүйл.
 	ed_preview: 'tan-u öγerečilelte', // Таны өөрчлөлт
@@ -840,14 +794,12 @@ const ROMAN = {
 	ed_yes: 'teimü', // Тийм
 	ed_no: 'üγei', // Үгүй
 	ed_fieldReplacedBy: 'orun-du ni', // Оронд нь
-	ed_langMn: 'mongγul', // Монгол
 	ed_fieldStatus: 'tölüb', // Төлөв
 	ed_suggestTitle: 'ǰasaburi sanal bolγaqu', // Засвар санал болгох
 	ed_suggestLead:
 		'buruγu ǰüil-i ǰasaγad qamiγ-a bičigsen-i qaraγsan-iyan kelegerei. sanal büri-yi qinaγči, rēdakht1ur ungsin-a.', // Буруу зүйлийг засаад хаана бичсэнийг харснаа хэлээрэй. Санал бүрийг хянагч, редактор уншина.
 	ed_suggestDescription:
 		'mongγul bičig-ün neγeγelte-tei toli gege toli-yin üγen-dü ǰasaburi sanal bolγaqu.', // Монгол бичгийн нээлттэй толь Гэгэ толийн үгэнд засвар санал болгох.
-	ed_entryNow: 'odu-yin baidal', // Одоогийн байдал
 	ed_yourOpen: 'ene üγen-dü tan-u siidügdegsen ügei sanal bain-a.', // Энэ үгэнд таны шийдэгдээгүй санал байна.
 	ed_openIt: 'negegekü', // Нээх
 	ed_ruledNote: 'ene üγe-yi siidügsen. qoyar rēdakht1ur ǰöbsiyerebel l öγerečilegden-e.', // Энэ үгийг шийдсэн. Хоёр редактор зөвшөөрвөл л өөрчлөгдөнө.
@@ -857,13 +809,8 @@ const ROMAN = {
 	ed_newLead:
 		'tolin-du qaraqan baiqu ügei üγe-yi nemen-e. eqileged qaiǰu üǰegerei, öger-e bičilge-ber baiǰu maγad ügei.', // Толинд хараахан байхгүй үгийг нэмнэ. Эхлээд хайж үзээрэй, өөр бичлэгээр байж магадгүй.
 	ed_newDescription: 'mongγul bičig-ün neγeγelte-tei toli gege tolin-du sin-e üγe sanal bolγaqu.', // Монгол бичгийн нээлттэй толь Гэгэ толинд шинэ үг санал болгох.
-	ed_draftNotice:
-		'khirill-eče γarγaγsan noγuraγ bol qörbüleγči-yin taγamaγ, olanki ni aldaγ-a-tai. üsüg büri-yi silγaǰu ǰasaγarai.', // Кириллээс гаргасан ноорог бол хөрвүүлэгчийн таамаг, ихэнхдээ алдаатай. Үсэг бүрийг шалгаж засаарай.
 	ed_dupTitle: 'tolin-du ali qedü-yin bain-a', // Толинд аль хэдийн байна
-	ed_dupText:
-		'edeger üγe iǰil bičig esebel khirill-tei. tan-u üγe teden-ü niγen bol tegün-dü ǰasaburi sanal bolγaγarai.', // Эдгээр үг ижил бичиг эсвэл кириллтэй. Таны үг тэдний нэг бол түүнд засвар санал болгоорой.
-	ed_dupBichig: 'iǰil bičiγ', // Ижил бичиг
-	ed_dupCyrillic: 'iǰil khirill', // Ижил кирилл
+	ed_dupText: 'tan-u üge eden-ü nigen bol tere ügen-dü ǰasaburi sanal bolγaγarai.', // Таны үг эдний нэг бол тэр үгэнд засвар санал болгоорой.
 	ed_dupNone: 'eimü bičiγ, khirill-tei üγe tolin-du alaγ-a.', // Ийм бичиг, кириллтэй үг толинд алга.
 	ed_check: 'toli-ača silγaqu', // Толиос шалгах
 	ed_listDescription:
@@ -873,7 +820,6 @@ const ROMAN = {
 	ed_tabs: 'yamar sanal', // Ямар санал
 	ed_stateOpen: 'neγeγelte-tei', // Нээлттэй
 	ed_stateProposed: 'debsiγülüγsen', // Дэвшүүлсэн
-	ed_statePending: 'qoyar-daqi rēdakht1ur-i qüliyeǰü bui', // Хоёр дахь редакторыг хүлээж буй
 	ed_stateAccepted: 'küliyen abuγsan', // Хүлээн авсан
 	ed_stateRejected: 'tataγalǰaγsan', // Татгалзсан
 	ed_stateWithdrawn: 'bučaγaǰu abuγsan', // Буцааж авсан
@@ -881,9 +827,6 @@ const ROMAN = {
 	ed_kindNew: 'sin-e üγe', // Шинэ үг
 	ed_kindEdit: 'ǰasaburi', // Засвар
 	ed_kindSplit: 'salγalta', // Салгалт
-	ed_filterEntry: 'üγe-yin toγ-a', // Үгийн дугаар
-	ed_filterPerson: 'orulčaγči-yin toγ-a', // Оролцогчийн дугаар
-	ed_filter: 'siγüqü', // Шүүх
 	ed_filterClear: 'bügüde-yi qaraγulqu', // Бүгдийг харуулах
 	ed_listEmpty: 'ende sanal alaγ-a', // Энд санал алга
 	ed_listEmptyHint: 'sin-e üγe, esebel mededeg üγen-dü-ben ǰasaburi sanal bolγaγarai.', // Шинэ үг, эсвэл мэддэг үгэндээ засвар санал болгоорой.
@@ -893,7 +836,6 @@ const ROMAN = {
 	ed_newest: 'qamuγ-un sin-e', // Хамгийн шинэ
 	ed_oneDescription:
 		'gege tolin-du ireγsen sanal, öγerečilelte, notalaγ-a, demǰilγe, sedqiγdel, siidbüri.', // Гэгэ толинд ирсэн санал: өөрчлөлт, нотолгоо, дэмжлэг, сэтгэгдэл, шийдвэр.
-	ed_change: 'öγerečilelte', // Өөрчлөлт
 	ed_staleTitle: 'sanal bičigsen-eče qoisi üγe öγerečilegdegsen', // Санал бичснээс хойш үг өөрчлөгдсөн
 	ed_staleText: 'siidekü-eče-ben emün-e odu-yin üγe-tei daqin qaričaγuluγarai.', // Шийдэхээсээ өмнө одоогийн үгтэй дахин харьцуулаарай.
 	ed_againstThen: 'tuqai-yin üy-e-yin üγe-tei', // Тухайн үеийн үгтэй
@@ -903,14 +845,12 @@ const ROMAN = {
 	ed_evidence: 'notalaγ-a', // Нотолгоо
 	ed_noEvidence: 'durdaγ-a ügei', // Дурдаагүй
 	ed_author: 'sanal bolγaγsan', // Санал болгосон
-	ed_votes: 'demǰilγe', // Дэмжлэг
 	ed_voteFor: 'demǰiqü', // Дэмжих
 	ed_voteAgainst: 'eserγüčeqü', // Эсэргүүцэх
 	ed_voteTakeBack: 'songγulta-ban boliqu', // Сонголтоо болих
 	ed_ownNoVote: 'öber-ün sanal-iyan demǰiqü üγei.', // Өөрийн саналаа дэмжихгүй.
 	ed_signInToJoin: 'nebterbel demǰiǰü, sedqiγdel bičiǰü bolun-a.', // Нэвтэрвэл дэмжиж, сэтгэгдэл бичиж болно.
 	ed_comments: 'sedqiγdel', // Сэтгэгдэл
-	ed_commentsEmpty: 'sedqiγdel alaγ-a.', // Сэтгэгдэл алга.
 	ed_commentAdd: 'sedqiγdel bičiqü', // Сэтгэгдэл бичих
 	ed_commentSend: 'ileγeqü', // Илгээх
 	ed_hide: 'niγuqu', // Нуух
@@ -921,16 +861,12 @@ const ROMAN = {
 	ed_secondBy: 'ǰöbsiyereγsen', // Зөвшөөрсөн
 	ed_acceptedAs: 'üγe-yin tölüb', // Үгийн төлөв
 	ed_reason: 'siltaγan', // Шалтгаан
-	ed_pendingNote:
-		'rēdakht1ur küliyen abuγsan. qoyar-daqi rēdakht1ur ǰöbsiyerebel üγe öγerečilegden-e.', // Редактор хүлээн авсан. Хоёр дахь редактор зөвшөөрвөл үг өөрчлөгдөнө.
 	ed_events: 'büridkel-dü', // Бүртгэлд
 	ed_evOpen: 'negegegsen', // Нээсэн
 	ed_evWord: 'üγe öγerečileγdeγsen', // Үг өөрчлөгдсөн
-	ed_actions: 'qiǰü bolqu ǰüil', // Хийж болох зүйл
 	ed_withdraw: 'bučaγaǰu abqu', // Буцааж авах
 	ed_withdrawHint: 'bučaγaǰu abuγsan sanal-i daqin negegekü ügei.', // Буцааж авсан саналыг дахин нээхгүй.
 	ed_markProposed: 'rēdakht1ur-tü debsiγülqü', // Редакторт дэвшүүлэх
-	ed_markProposedHint: 'notalaγ-a-yi silγaγsan-u daraγ-a debsigülün-e.', // Нотолгоог шалгасны дараа дэвшүүлнэ.
 	ed_reject: 'tataγalǰaqu', // Татгалзах
 	ed_accept: 'küliyen abqu', // Хүлээн авах
 	ed_agree: 'qoyar-daqi rēdakht1ur-iyar ǰöbsiyerekü', // Хоёр дахь редактороор зөвшөөрөх
@@ -956,8 +892,6 @@ const ROMAN = {
 	ed_tabSplit: 'qedüi qedün üγe baiǰu maγad ügei', // Хэд хэдэн үг байж магадгүй
 	ed_splitHint:
 		'edeger üγe qedüi qedün khirill toluγai üγe-tei. öger-e öger-e üγe bol salγaǰu, niγen üγe bol siidügerei.', // Эдгээр үг хэд хэдэн кирилл толгой үгтэй. Өөр өөр үг бол салгаж, нэг үг бол шийдээрэй.
-	ed_actCheck: 'silγaqu', // Шалгах
-	ed_actDecide: 'siidqü', // Шийдэх
 	ed_queueEmpty: 'qüliyeǰü bui ǰüil alaγ-a', // Хүлээж буй зүйл алга
 	ed_queueEmptyHint: 'ende baiγsan bükün-i üǰegsen.', // Энд байсан бүхнийг үзсэн.
 	ed_splitTitle: 'üγe-yi salγaqu', // Үгийг салгах
@@ -979,8 +913,7 @@ const ROMAN = {
 	ed_errScript: 'üγe-yi mongγul bičiγ-iyer bičin-e üü.', // Үгийг монгол бичгээр бичнэ үү.
 	ed_errRoman: 'γaliγ ni ene bičiγ-tei taγaraqu üγei bain-a.', // Галиг нь энэ бичигтэй таарахгүй байна.
 	ed_errUnreadable: 'ene songγudaγ γaliγ bisi bain-a. üsüγ-iyen silγan-a uu.', // Энэ сонгодог галиг биш байна. Үсгээ шалгана уу.
-	ed_errCyrillic:
-		'bičilγe büri-yi niγen udaγ-a, khirill ǰiǰiγ üsüγ-iyer, talabur-tu niγen üγe bičin-e üü.', // Бичлэг бүрийг нэг удаа, кирилл жижиг үсгээр, талбарт нэг үг бичнэ үү.
+	ed_errCyrillic: 'bičilge büri-yi khirill-iyer, ǰiǰig üsüg-iyer, nigen l udaγ-a bičin-e üü.', // Бичлэг бүрийг кириллээр, жижиг үсгээр, нэг л удаа бичнэ үү.
 	ed_errChoose: 'ǰiγsaγalta-ača niγen-i songγun-a uu.', // Жагсаалтаас нэгийг сонгоно уу.
 	ed_errSame: 'buruγu bičilge ni üγe öber-iyen baiǰu bolqu ügei.', // Буруу бичлэг нь үг өөрөө байж болохгүй.
 	ed_errTwice: 'buruγu bičilγe büri-yi niγen l udaγ-a bičin-e.', // Буруу бичлэг бүрийг нэг л удаа бичнэ.
@@ -1011,10 +944,7 @@ const ROMAN = {
 	ed_tabPending: 'ǰöbsiyerel qüliyeǰü bui', // Зөвшөөрөл хүлээж буй
 	ed_forWord: 'ene üγe-yin sanal', // Энэ үгийн санал
 	ed_byPerson: 'ene kümün-ü sanal', // Энэ хүний санал
-	ed_decideTitle: 'tan-u siidbüri', // Таны шийдвэр
-	ed_rejectReason: 'tataγalǰaqu bol siltaγan', // Татгалзах бол шалтгаан
 	ed_acceptAs: 'küliyen abubal üγe-yin tölüb', // Хүлээн авбал үгийн төлөв
-	ed_willAdd: 'nemeγdeqü üγe', // Нэмэгдэх үг
 	ed_kindStemHint: 'nöküčel, daγaburi ǰalγaγ-a ügei üγe, ǰišiy-e ni usu', // Нөхцөл, дагавар залгаагүй үг, жишээ нь ус
 	ed_kindFormHint: 'nöküčel, daγaburi-tai qelberi, ǰišiy-e ni usun-du', // Нөхцөл, дагавартай хэлбэр, жишээ нь усанд
 	ed_errDraft: 'eqileγed bičilγe-ben silγaǰu batulaγaǰiγulun-a uu.' // Эхлээд бичлэгээ шалгаж баталгаажуулна уу.

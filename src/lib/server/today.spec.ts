@@ -13,15 +13,16 @@ const defined = (n: number, sense: Sense, words = [n]): Definition => ({
 	words,
 	senses: [sense]
 });
-const GOOD = 'газрын гадаргаас өндөрт өргөгдсөн газар';
+const TEXT = 'газрын гадаргаас өндөрт өргөгдсөн газар';
+const GOOD: Sense = { text: TEXT, examples: ['уулын бэл'] };
 const chosen = (word: Partial<Word>, sense: Sense) =>
 	dayWords([madeUp(1, 'aγula', word)], new Map([[1, [defined(1, sense)]]])).length === 1;
 
 describe('dayWords', () => {
 	it('takes an ordinary single word that a line defines', () => {
-		expect(chosen({}, { text: GOOD })).toBe(true);
-		expect(chosen({}, { text: GOOD, tags: ['ургамал'] })).toBe(true);
-		expect(chosen({ status: 'ruled', review }, { text: GOOD })).toBe(true);
+		expect(chosen({}, GOOD)).toBe(true);
+		expect(chosen({}, { ...GOOD, tags: ['ургамал'] })).toBe(true);
+		expect(chosen({ status: 'ruled', review }, GOOD)).toBe(true);
 	});
 
 	it.each<[string, Partial<Word>]>([
@@ -30,25 +31,36 @@ describe('dayWords', () => {
 		['a form of a word', { kind: 'form' }],
 		['another spelling of a word', { variantOf: 9 }],
 		['a rejected spelling', { status: 'rejected', review }]
-	])('leaves out %s', (_, word) => expect(chosen(word, { text: GOOD })).toBe(false));
+	])('leaves out %s', (_, word) => expect(chosen(word, GOOD)).toBe(false));
 
-	it.each<[string, Sense]>([
+	it.each<[string, Partial<Sense>]>([
 		['short', { text: 'өндөр газар' }],
-		['long', { text: `${GOOD}; `.repeat(4) }],
-		['of an old word', { text: GOOD, tags: ['хуучирсан'] }],
-		['of a word for mocking', { text: GOOD, tags: ['ургамал', 'шоодсон'] }],
+		['long', { text: `${TEXT}; `.repeat(4) }],
+		['without an example', { examples: undefined }],
+		['of an old word', { tags: ['хуучирсан'] }],
+		['of a word for mocking', { tags: ['ургамал', 'шоодсон'] }],
+		['that tells the word by itself', { text: 'хад чулуутай уулархаг газар' }],
 		['that names a form of another word', { text: 'авирахын үйлдүүлэх хэв, авируулах' }],
 		['that names what another word does', { text: 'аадгар юмны үргэлжлэн хөдлөх' }],
+		['that names its opposite', { text: 'тал хөндий гэдгийн эсрэг утга' }],
 		['that sends the reader on', { text: 'өндөр газрыг үзнэ үү' }]
 	])('leaves out a word whose first sense is one %s', (_, sense) =>
-		expect(chosen({}, sense)).toBe(false)
+		expect(chosen({}, { ...GOOD, ...sense })).toBe(false)
 	);
+
+	it('leaves out a word told by the one it is made from', () => {
+		const told = (cyrillic: string, text: string) =>
+			chosen({ cyrillic: [cyrillic] }, { ...GOOD, text });
+		expect(told('солиутах', 'солиу байдалтай болох')).toBe(false);
+		expect(told('сулдах', 'хэтэрхий сул болох нь')).toBe(false);
+		expect(told('нуур', 'байгальд тогтсон усны нэг')).toBe(true);
+	});
 
 	it('takes ruled words alone once there are enough of them', () => {
 		const words = Array.from({ length: 1100 }, (_, i) =>
 			madeUp(i + 1, 'aγula', i < 1050 ? { status: 'ruled', review } : {})
 		);
-		const definitions = new Map(words.map((w) => [w.id, [defined(w.id, { text: GOOD })]]));
+		const definitions = new Map(words.map((w) => [w.id, [defined(w.id, GOOD)]]));
 		const ruled = dayWords(words, definitions);
 		expect(ruled).toHaveLength(1050);
 		expect(Math.max(...ruled)).toBe(1050);

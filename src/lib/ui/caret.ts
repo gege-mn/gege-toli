@@ -12,7 +12,11 @@ export function nextStop(text: string, at: number, forward: boolean): number {
 }
 
 /** Moves the caret of a field a letter on or back, as its arrow keys would along a line. */
-export function moveCaret(input: HTMLInputElement, forward: boolean, extend: boolean) {
+export function moveCaret(
+	input: HTMLInputElement | HTMLTextAreaElement,
+	forward: boolean,
+	extend: boolean
+) {
 	const start = input.selectionStart ?? 0;
 	const end = input.selectionEnd ?? 0;
 	if (!extend && start !== end) {

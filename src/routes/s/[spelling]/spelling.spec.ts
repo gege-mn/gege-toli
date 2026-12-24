@@ -1,5 +1,6 @@
 import { isHttpError, isRedirect } from '@sveltejs/kit';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { Locale } from '#lib/paraglide/runtime.js';
 import type { Hit } from '#lib/server/search.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import { putWords, realWords } from '#lib/server/test/words.ts';
@@ -99,62 +100,41 @@ describe('/s/[spelling]', () => {
 				{ data: { ...data, user: null }, params: { spelling: 'сая' }, form: null } as never,
 				{ path: '/s/сая', routeId: '/s/[spelling]' }
 			);
-			// The spelling is the title, and how many words it names is said under it.
-			expect(body, locale).toMatch(/<h1[^>]*>[^]*сая[^]*<\/h1>/);
-			expect(body, locale).toContain(count);
-			expect(body, locale).not.toMatch(/Аль үг вэ|Which one/);
+			expect(body, locale).toMatch(new RegExp(`<h1[^>]*>[^]*${count}[^]*</h1>`));
 			for (const id of [31913, 31916, 31911])
 				expect(body, locale).toContain(`href="${prefix}/w/${id}"`);
 			expect(head, locale).toContain('<meta name="robots" content="noindex"');
 			expect(head, locale).toContain('<title>сая · ');
 			expect(strayInvisibles(body), locale).toEqual([]);
-			if (locale === 'mn-Mong') {
-				// On the bichig site the title is the script, read out as what was typed.
-				expect(body).toMatch(
-					/<h1[^>]*><span class="forms[^]*<span class="vh" lang="mn-Cyrl">сая<\/span><\/h1>/
-				);
-				// The ways its words are written, not the one rejected.
-				const forms = body.match(/<span class="forms[^]*?<\/span><\/span>/)?.[0] ?? '';
-				expect(forms.match(/class="mongol bichig/g)?.length).toBe(2);
-			}
 		}
 	});
 
-	it('offers search and a new word for a spelling no entry has', () => {
-		for (const [locale, prefix, title] of [
-			['mn-Mong', '', 'Ийм бичлэгтэй үг алга'],
-			['mn-MN', '/mn', 'Ийм бичлэгтэй үг алга'],
-			['en', '/en', 'No entry is spelled this way']
-		] as const) {
-			const { head, body } = renderIn(
+	it('offers a new word for a spelling no entry has', () => {
+		const show = (locale: Locale, status: number) =>
+			renderIn(
 				locale,
 				ErrorPage,
 				{},
 				{
 					path: '/s/щщщ',
 					routeId: '/s/[spelling]',
-					status: 404,
+					status,
 					error: { message: 'x' },
 					params: { spelling: 'щщщ' }
 				}
 			);
+		for (const [locale, prefix, title] of [
+			['mn-Mong', '', 'Ийм бичлэгтэй үг алга'],
+			['mn-MN', '/mn', 'Ийм бичлэгтэй үг алга'],
+			['en', '/en', 'No entry is spelled this way']
+		] as const) {
+			const { head, body } = show(locale, 404);
 			expect(body, locale).toContain(title);
-			expect(body, locale).toContain(`action="${prefix}/search"`);
-			expect(body, locale).toContain('value="щщщ"');
+			expect(body, locale).toContain('>щщщ</p>');
 			expect(body, locale).toContain(`href="${prefix}/new"`);
 			expect(head, locale).toContain('<meta name="robots" content="noindex"');
 		}
-		const broken = renderIn(
-			'en',
-			ErrorPage,
-			{},
-			{
-				status: 500,
-				routeId: '/s/[spelling]',
-				error: { message: 'x' },
-				params: { spelling: 'x' }
-			}
-		).body;
+		const broken = show('en', 500).body;
 		expect(broken).toContain('This page could not be opened');
 		expect(broken).not.toContain('href="/en/new"');
 	});

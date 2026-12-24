@@ -227,6 +227,10 @@ async function refused(button: Locator): Promise<void> {
 	await button.click();
 }
 
+/** Opens the fold that something waits under, as a person does. */
+const unfold = (page: Page, what: string) =>
+	page.locator(`main details:not([open]):has(${what}) > summary`).click();
+
 /** The element is in the window with nothing over it, and focus is in it. */
 async function lands(page: Page, on: Locator): Promise<void> {
 	await expect(on.first()).toBeVisible();
@@ -288,7 +292,7 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 		id: 'a new entry, refused empty, then sent',
 		run: async ({ page, open }) => {
 			await open('/new', person('contributor'));
-			const send = page.locator('main .word-form button[type="submit"]').last();
+			const send = page.locator('main form:has([name="evidence"]) button[type="submit"]').last();
 			await press(page, send);
 			await lands(page, page.locator('main input[name="cyrillic"]').first());
 			// All that is wrong is said at once, so one refusal is enough.
@@ -315,7 +319,7 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 		run: async ({ page, open }) => {
 			await open(`/w/${word().id}/suggest`, person('contributor'));
 			await page.locator('main textarea[name="evidence"]').fill('Толь бичиг');
-			const send = page.locator('main .word-form button[type="submit"]').last();
+			const send = page.locator('main form:has([name="evidence"]) button[type="submit"]').last();
 			await press(page, send);
 			await lands(page, error(page));
 			await page.locator('main input[name="cyrillic"]').first().fill('туршилтхан');
@@ -325,17 +329,15 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 		}
 	},
 	{
-		id: 'a split, looked at, refused, then done',
+		id: 'a split, refused, then done',
 		run: async ({ page, open }) => {
 			await open(`/w/${word(2).id}/split`, person('editor'));
-			const form = page.locator('main form.form');
-			await press(page, form.locator('button[formaction="?/preview"]'));
-			await lands(page, form.locator('.both'));
+			const form = page.locator('main form[action="?/split"]');
 			await form.locator('textarea[name="reason"]').fill('Хоёр үг');
 			await form.locator('input[name="confirm"]').evaluate((e: HTMLElement) => e.click());
 			const go = form.locator('button[type="submit"]').last();
 			await press(page, go);
-			await lands(page, form.locator('#move, .field:has(input[name="move"])').first());
+			await lands(page, form.locator('.field:has(input[name="move"])').first());
 			await form
 				.locator('input[name="move"]')
 				.last()
@@ -350,9 +352,9 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 		id: 'accepting, refused unticked, then done',
 		run: async ({ page, open }) => {
 			await open(`/suggestions/${suggestion(person('contributor'))}`, person('editor'));
-			const decide = page.locator('main .decide form');
-			const accept = decide.locator('button[type="submit"]').first();
-			await press(page, accept);
+			const decide = page.locator('main form[action$="/accept"]');
+			const accept = decide.locator('button[type="submit"]');
+			await refused(accept);
 			await lands(page, decide.locator('.checkbox:has(input[name="confirm"])'));
 			await decide.locator('input[name="confirm"]').evaluate((e: HTMLElement) => e.click());
 			await press(page, accept);
@@ -365,8 +367,9 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 		id: 'rejecting, refused without a reason, then done',
 		run: async ({ page, open }) => {
 			await open(`/suggestions/${suggestion(person('contributor'))}`, person('editor'));
-			const decide = page.locator('main .decide form');
-			const reject = decide.locator('button[type="submit"]').last();
+			const decide = page.locator('main form[action$="/reject"]');
+			await unfold(page, 'form[action$="/reject"]');
+			const reject = decide.locator('button[type="submit"]');
 			await press(page, reject);
 			await lands(page, decide.locator('.field:has([name="code"])'));
 			await expect(decide.locator('[id$="-error"]')).toHaveCount(2);
@@ -390,7 +393,8 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			const author = person('contributor');
 			const n = suggestion(author);
 			await open(`/suggestions/${n}`, author);
-			const withdraw = page.locator('main .withdraw form');
+			const withdraw = page.locator('main form[action$="/withdraw"]');
+			await unfold(page, 'form[action$="/withdraw"]');
 			await refused(withdraw.locator('button[type="submit"]'));
 			await lands(page, withdraw.locator('.checkbox'));
 			await withdraw.locator('input[name="confirm"]').evaluate((e: HTMLElement) => e.click());
@@ -400,9 +404,9 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await expect(withdraw).toHaveCount(0);
 
 			await open(`/suggestions/${suggestion(person('contributor'))}`, person('reviewer'));
-			const decide = page.locator('main .decide form');
+			const decide = page.locator('main form[action$="/propose"]');
 			await decide.locator('input[name="confirm"]').evaluate((e: HTMLElement) => e.click());
-			await press(page, decide.locator('button[type="submit"]').first());
+			await press(page, decide.locator('button[type="submit"]'));
 			await expect(page).toHaveURL(/done=proposed/);
 			await lands(page, success(page));
 		}
@@ -413,9 +417,9 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			const first = person('editor');
 			const n = suggestion(person('contributor'), { state: 'pending', decidedBy: first });
 			await open(`/suggestions/${n}`, person('editor'));
-			const decide = page.locator('main .decide form');
+			const decide = page.locator('main form[action$="/agree"]');
 			await decide.locator('input[name="confirm"]').evaluate((e: HTMLElement) => e.click());
-			await press(page, decide.locator('button[type="submit"]').first());
+			await press(page, decide.locator('button[type="submit"]'));
 			await expect(page).toHaveURL(/done=accepted/);
 			await lands(page, success(page));
 		}
@@ -426,7 +430,7 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			const n = suggestion(person('contributor'));
 			comment(n, person('contributor'));
 			await open(`/suggestions/${n}`, person('contributor'));
-			const form = page.locator('main .comments > form');
+			const form = page.locator('main form[action$="/comment"]');
 			await refused(form.locator('button[type="submit"]'));
 			await lands(page, form.locator('.field'));
 			await form.locator('textarea').fill('Энэ зөв.');
@@ -435,7 +439,7 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await expect(page.locator('main .thread > li')).toHaveCount(2);
 			await expect(form.locator('textarea')).toHaveValue('');
 
-			const vote = page.locator('main .vote button').first();
+			const vote = page.locator('main form[action$="/vote"] button').first();
 			await press(page, vote);
 			await expect(vote).toHaveAttribute('aria-pressed', 'true');
 			await lands(page, vote);
@@ -453,10 +457,10 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await lands(page, item.locator('.field'));
 			await item.locator('input[name="reason"]').fill('Зар');
 			await press(page, item.locator('button[type="submit"]'));
-			await expect(item).toHaveClass(/hidden/);
+			await expect(item.locator('input[name="hidden"]')).toHaveValue('0');
 			await lands(page, item);
 			await press(page, item.locator('button[type="submit"]'));
-			await expect(item).not.toHaveClass(/hidden/);
+			await expect(item.locator('input[name="hidden"]')).toHaveValue('1');
 			await lands(page, item);
 		}
 	},
@@ -464,8 +468,8 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 		id: 'the name and how it is shown',
 		run: async ({ page, open }) => {
 			await open('/account', person('contributor'));
-			const edit = page.locator('main details.edit');
-			await edit.locator('summary.edit-open').click();
+			await unfold(page, 'form[action="?/name"]');
+			const edit = page.locator('main form[action="?/name"]');
 			const family = edit.locator('input[name="cyrillic.family"]');
 			await family.fill('');
 			await press(page, edit.locator('button[type="submit"]').last());
@@ -473,15 +477,17 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await family.fill('Боржигид');
 			await press(page, edit.locator('button[type="submit"]').last());
 			await lands(page, success(page));
-			await expect(edit).not.toHaveAttribute('open');
+			await expect(edit).toBeHidden();
 
+			await unfold(page, 'form[action="?/display"]');
 			const display = page.locator('main form[action="?/display"]');
 			await display
 				.locator('input[name="display"]')
 				.last()
 				.evaluate((e: HTMLElement) => e.click());
 			await press(page, display.locator('button[type="submit"]'));
-			await lands(page, display.locator('.notice.success'));
+			await lands(page, success(page));
+			await expect(display).toBeHidden();
 		}
 	},
 	{
@@ -491,16 +497,17 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			passkey(me);
 			passkey(me);
 			await open('/account', me);
-			const key = page.locator('main .passkey').first();
-			await key.locator('summary').first().click();
+			const keys = page.locator('main li:has(form[action="?/rename"])');
+			const key = keys.first();
+			await key.locator('details:has(form[action="?/rename"]) > summary').click();
 			await key.locator('input[name="name"]').fill('Утас');
 			await press(page, key.locator('form[action="?/rename"] button[type="submit"]'));
 			await lands(page, success(page));
 			await expect(key.locator('details[open]')).toHaveCount(0);
-			await key.locator('summary').last().click();
+			await key.locator('details:has(form[action="?/remove"]) > summary').click();
 			await press(page, key.locator('form[action="?/remove"] button[type="submit"]'));
 			await lands(page, success(page));
-			await expect(page.locator('main .passkey')).toHaveCount(1);
+			await expect(keys).toHaveCount(1);
 		}
 	},
 	{
@@ -519,9 +526,9 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 				}
 			});
 			await open('/account', person('contributor', { fresh: true }));
-			const add = page.locator('main form.passkey-action').last();
-			await add.locator('button[type="submit"]').click();
-			await expect(page.locator('main .passkey')).toHaveCount(1);
+			await unfold(page, 'input[name="passkey-name"]');
+			await page.locator('main form:has(input[name="passkey-name"]) button[type="submit"]').click();
+			await expect(page.locator('main li:has(form[action="?/rename"])')).toHaveCount(1);
 			await settled(page);
 			await lands(page, success(page));
 		}
@@ -530,9 +537,9 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 		id: 'deleting the account',
 		run: async ({ page, open }) => {
 			await open('/account', person('contributor'));
-			const leave = page.locator('main details.leave');
-			await leave.locator('summary').click();
-			await refused(leave.locator('button[type="submit"]'));
+			await unfold(page, 'form[action="?/delete"]');
+			const leave = page.locator('main form[action="?/delete"]');
+			await press(page, leave.locator('button[type="submit"]'));
 			await lands(page, leave.locator('.checkbox'));
 			await leave.locator('input[name="sure"]').evaluate((e: HTMLElement) => e.click());
 			await press(page, leave.locator('button[type="submit"]'));
@@ -546,13 +553,14 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await open('/account/setup', person('contributor', { setUp: false }));
 			const form = page.locator('main form.setup');
 			await press(page, form.locator('button[type="submit"]').last());
-			await lands(page, form.locator('.bichig-field.invalid .entry').first());
+			await lands(page, form.locator('.script-input').first());
 			await typeBichig(page, 'test');
-			await typeBichig(page, 'batu', 2);
+			await typeBichig(page, 'batu', 1);
 			await form.locator('input[name="terms"]').evaluate((e: HTMLElement) => e.click());
 			await press(page, form.locator('button[type="submit"]').last());
 			await expect(page).not.toHaveURL(/setup/);
-			await lands(page, page.locator('main h1'));
+			// Home, whose heading is there for those who listen.
+			await expect(page.locator('main h1').first()).toBeFocused();
 		}
 	},
 	{
@@ -571,7 +579,8 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			const who = person('contributor');
 			const me = person('editor');
 			await open(`/admin/people/${who.id}`, me);
-			await page.locator(`main a[href$="?do=block"]`).click();
+			await unfold(page, 'a[href$="?do=block"]');
+			await page.locator('main a[href$="?do=block"]').click();
 			const confirm = page.locator('main .confirm');
 			await lands(page, confirm);
 			await refused(confirm.locator('button[type="submit"]'));
@@ -584,7 +593,8 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 
 			const reader = person('contributor');
 			await open(`/admin/people/${reader.id}`, me);
-			await page.locator(`main a[href$="?do=verify"]`).click();
+			await unfold(page, 'a[href$="?do=verify"]');
+			await page.locator('main a[href$="?do=verify"]').click();
 			await lands(page, confirm);
 			await press(page, confirm.locator('button[type="submit"]'));
 			await expect(page).toHaveURL(/done=verified/);
@@ -592,7 +602,8 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 
 			const reviewer = person('reviewer');
 			await open(`/admin/people/${reviewer.id}`, me);
-			await page.locator(`main a[href$="?do=demote"]`).click();
+			await unfold(page, 'a[href$="?do=demote"]');
+			await page.locator('main a[href$="?do=demote"]').click();
 			await lands(page, confirm);
 			await confirm.locator('textarea').fill('Өөрөө хүссэн');
 			await press(page, confirm.locator('button[type="submit"]'));
@@ -605,6 +616,7 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 		run: async ({ page, open }) => {
 			const row = word();
 			await open(`/admin/entry/${row.id}`, person('editor'));
+			await unfold(page, 'form[action="?/edit"]');
 			const edit = page.locator('main form[action="?/edit"]');
 			await edit.locator('[name="cyrillic"]').fill('туршилт');
 			await refused(edit.locator('button[type="submit"]'));
@@ -615,12 +627,14 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await lands(page, success(page));
 			await expect(edit.locator('[name="reason"]')).toHaveValue('');
 
+			await unfold(page, 'form[action="?/rule"]');
 			const rule = page.locator('main form[action="?/rule"]');
 			await rule.locator('textarea').fill('Зөв');
 			await press(page, rule.locator('button[type="submit"]'));
 			await lands(page, success(page));
 
 			await open(`/admin/entry/${word().id}`, person('editor'));
+			await unfold(page, 'form[action="?/reject"]');
 			const reject = page.locator('main form[action="?/reject"]');
 			await reject.locator('textarea').fill('Буруу');
 			await press(page, reject.locator('button[type="submit"]'));
@@ -632,6 +646,7 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 		run: async ({ page, open }) => {
 			const author = person('editor');
 			await open(`/admin/entry/${word().id}`, author);
+			await unfold(page, 'form[action="?/edit"]');
 			const edit = page.locator('main form[action="?/edit"]');
 			await edit.locator('[name="cyrillic"]').fill('туршилт');
 			await edit.locator('[name="reason"]').fill('Засвар');

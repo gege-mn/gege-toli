@@ -55,12 +55,12 @@
 		display: flex;
 		align-items: flex-start;
 		gap: 0.75rem;
-		padding: 0.875rem 1rem;
-		border: 1px solid color-mix(in srgb, var(--tone) 30%, transparent);
-		border-radius: var(--radius-md);
-		background: color-mix(in srgb, var(--tone) 7%, var(--color-paper));
+		width: fit-content;
+		max-width: 44rem;
+		padding: 0.25rem 0 0.25rem 1rem;
+		border-left: 3px solid var(--tone);
 		color: var(--color-ink);
-		font-size: 0.9375rem;
+		font-size: 1rem;
 		line-height: 1.5;
 	}
 
@@ -77,7 +77,8 @@
 	}
 
 	.notice > :global(svg) {
-		margin-top: 0.0625rem;
+		flex: none;
+		margin-top: 0.125rem;
 		color: var(--tone);
 	}
 
@@ -91,11 +92,7 @@
 	/* A button is as wide as its words, not as the notice. */
 	.body > :global(.button) {
 		align-self: flex-start;
-		margin-top: 0.375rem;
-	}
-
-	.upright .body > :global(.button) {
-		margin-top: 0;
+		margin-top: 0.5rem;
 	}
 
 	p {
@@ -106,35 +103,24 @@
 		font-weight: 600;
 	}
 
-	/* In columns: the icon at the top left, the words in columns after it. */
-	.upright {
-		flex-direction: column;
-		align-items: center;
-		align-self: flex-start;
-		max-height: 100%;
-		padding: 1rem 0.75rem;
-		font-size: 1rem;
+	/* On the bichig site its columns stand side by side after the icon. */
+	.upright .body {
+		flex-flow: row wrap;
+		align-items: flex-start;
+		gap: 0.5rem 0.75rem;
 	}
 
-	.upright .body {
-		flex-direction: row;
-		gap: 0.5rem;
-		max-height: 100%;
+	.upright .body > :global(.button) {
+		margin-top: 0;
 	}
 
 	.upright .title {
-		font-weight: 400;
 		color: var(--tone);
+		font-weight: 400;
 	}
 
-	/* Under its icon and padding, and often under a field's label too, where
-	   a percentage has no height to resolve against. */
-	.notice.upright :global(.mongol) {
-		--leading: 1.6;
-		max-height: calc(var(--form-room, var(--room, 100vh)) - 7rem);
-	}
-
-	.upright > :global(svg) {
-		margin: 0;
+	.upright :global(.mongol) {
+		--leading: 1.45;
+		font-size: 1.125rem;
 	}
 </style>

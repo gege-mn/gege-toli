@@ -14,11 +14,6 @@ export async function liveWords(db: D1Database): Promise<number> {
 	return (await counts(db)).words;
 }
 
-export interface LoadedText extends RenderedPage {
-	/** On the bichig site, the Cyrillic it was drafted from, for screen readers. */
-	twin?: string;
-}
-
 /**
  * One of the site's texts for the page at `pathname`: in English for `/en`, in
  * Cyrillic for `/mn`, and in bichig (a draft, with its Cyrillic beside it) on
@@ -28,7 +23,7 @@ export function loadText(
 	name: PageName,
 	pathname: string,
 	values: { words?: number } = {}
-): LoadedText {
+): RenderedPage {
 	const locale = localeOfPath(pathname);
 	const filled: Record<string, string> = {};
 	if (values.words !== undefined) filled.words = formatCount(values.words);

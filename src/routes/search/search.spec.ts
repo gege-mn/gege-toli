@@ -5,6 +5,7 @@ import { MAX_QUERY } from '#lib/search/fold.ts';
 import type { Results } from '#lib/server/search.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import { putWords, realWords } from '#lib/server/test/words.ts';
+import type { WordSet } from '#lib/sets.ts';
 import { renderIn, strayInvisibles } from '#lib/testing/render.ts';
 import { load } from './+page.server';
 import SearchPage from './+page.svelte';
@@ -25,6 +26,8 @@ afterAll(() => dispose());
 type Event = Parameters<typeof load>[0];
 type Data = {
 	q: string;
+	set: WordSet | null;
+	sets: Record<WordSet, number> | null;
 	results: Results | null;
 	near: { q: string; hits: Results['hits'] } | null;
 };
@@ -107,21 +110,18 @@ describe('the search page load', () => {
 });
 
 describe('the search page', () => {
-	const page = async (locale: Locale, query: string) => {
-		const { data } = await call(query);
-		return renderIn(
+	const show = (locale: Locale, data: Data) =>
+		renderIn(
 			locale,
 			SearchPage,
 			{ data: { ...data, user: null }, params: {}, form: null } as never,
-			{ path: `/search${query}`, routeId: '/search' }
+			{ path: `/search${q(data.q)}`, routeId: '/search' }
 		);
-	};
+	const page = async (locale: Locale, query: string) => show(locale, (await call(query)).data);
 
-	it('keeps the query in the field, and keeps the page out of search engines', async () => {
+	it('keeps itself out of search engines, named by the query', async () => {
 		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
 			const { head, body } = await page(locale, q('сая'));
-			expect(body, locale).toContain('name="q"');
-			expect(body, locale).toContain('value="сая"');
 			expect(head, locale).toContain('<meta name="robots" content="noindex"');
 			expect(head, locale).not.toContain('rel="canonical"');
 			expect(head, locale).toContain('<title>сая · ');
@@ -129,32 +129,28 @@ describe('the search page', () => {
 		}
 	});
 
-	it('says how many it found for what, and puts rejected ones last', async () => {
+	it('says how many it found, the words written as asked large and rejected ones last', async () => {
 		const { body } = await page('en', q('сая'));
-		expect(body).toMatch(/«сая»<\/span>\s*<span class="count[^"]*">3 found<\/span>/);
-		expect(body).toContain('Matches');
-		const rejected = body.indexOf('Rejected entries');
-		expect(rejected).toBeGreaterThan(body.indexOf('Matches'));
-		expect(body.indexOf('href="/en/w/31911"')).toBeGreaterThan(rejected);
-		expect(body).toContain('href="/en/w/31916"');
-		expect(body).toContain('Replaced by');
+		expect(body).toMatch(/<h1[^>]*>\s*3 found\s*<\/h1>/);
+		const [large, ...rest] = body.split('Rejected entries');
+		expect(rest).toHaveLength(1);
+		for (const id of [31913, 31916]) expect(large).toContain(`href="/en/w/${id}"`);
+		expect(large).not.toContain('href="/en/w/31911"');
+		expect(rest[0]).toContain('href="/en/w/31911"');
 	});
 
-	it('asks "did you mean" for a misspelling, and shows what was typed struck out', async () => {
+	it('asks "did you mean" for a misspelling', async () => {
 		const { body } = await page('mn-MN', q('iimü'));
 		const mean = body.indexOf('Үүнийг хайсан уу?');
 		expect(mean).toBeGreaterThan(-1);
 		expect(body.indexOf('href="/mn/w/3230"')).toBeGreaterThan(mean);
-		expect(body).toMatch(/<s lang="mn-Latn"[^>]*>iimü<\/s>/);
-		expect(body).toContain('Буруу бичлэг');
 	});
 
-	it('says what found nothing, and offers a new word and words to try', async () => {
+	it('says what found nothing, and offers a new word', async () => {
 		const { body } = await page('en', q('щщщщщ'));
 		expect(body).toContain('Nothing found for “щщщщщ”');
 		expect(body).toContain('Check the spelling and try again.');
 		expect(body).toContain('href="/en/new"');
-		expect(body).toContain(`href="/en/search?q=${encodeURIComponent('гэр')}"`);
 		const mn = (await page('mn-MN', q('щщщщщ'))).body;
 		expect(mn).toContain('«щщщщщ» гэсэн үг олдсонгүй');
 		expect(mn).toContain('href="/mn/new"');
@@ -166,44 +162,42 @@ describe('the search page', () => {
 		expect(data.near?.q).toBe('сая');
 		expect(data.near?.hits.map((h) => h.id)).toContain(31913);
 		expect(data.near?.hits.every((h) => h.status !== 'rejected')).toBe(true);
-		const { body } = await page('en', q('саяхчщ'));
-		expect(body).toContain('Close matches');
+		const { body } = show('en', data);
 		expect(body).toContain('Words that start with “сая”');
+		expect(body).toContain('href="/en/w/31913"');
 		expect((await call(q('щщщщщ'))).data.near).toBeNull();
 	});
 
 	it('counts what it found, past the page it shows', async () => {
 		const { data } = await call(q('сая'));
 		expect(data.results?.total).toBe(3);
+		expect(data.results?.nextOffset).toBeNull();
 		expect((await call(q('щщщщщ'))).data.results?.total).toBe(0);
+		expect(show('en', data).body).not.toContain('offset=');
+		const long = { ...data, results: { ...data.results!, total: 130 } };
+		expect(show('en', long).body).toMatch(/href="\/en\/search\?q=[^"]*offset=60"/);
 	});
 
-	it('prompts for a query with examples when there is none', async () => {
+	it('has the parts of the dictionary as tabs once more than one has any', async () => {
+		const { data } = await call(q('сая'));
+		expect(show('en', data).body).not.toContain('in=people');
+		const sets = { words: 3, people: 2, places: 0, bodies: 0 };
+		const { body } = show('en', { ...data, sets });
+		expect(body).toMatch(/aria-current="page"[^>]*>\s*All/);
+		expect(body).toContain('in=people"');
+		expect(body).not.toContain('in=places"');
+	});
+
+	it('says what can be searched for when nothing is asked', async () => {
 		const { body } = await page('en', '');
 		expect(body).toContain('Search in Cyrillic, Latin or bichig.');
-		expect(body).toContain(`href="/en/search?q=${encodeURIComponent('гэр')}"`);
-		expect(body).toContain('autofocus');
 	});
 
-	it('lays the bichig site out in columns, every word with its Cyrillic twin', async () => {
+	it('says everything in bichig on the bichig site, with its Cyrillic twin', async () => {
 		const { body } = await page('mn-Mong', q('сая'));
-		expect(body).toMatch(/class="search-page v/);
-		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Таарсан үг</span>');
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">3 үг олдлоо</span>');
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Хүчингүй үг</span>');
 		expect(body).toContain('href="/w/31913"');
-		const columns = [...body.matchAll(/<span class="[^"]*\bmongol\b[^"]*"([^>]*)>/g)];
-		expect(columns.length).toBeGreaterThan(5);
-		for (const [span, rest] of columns) {
-			// Interface words hide behind their twin; an entry's bichig sits in a hidden wrapper.
-			if (!rest.includes('aria-hidden="true"')) expect(body, span).toContain(span);
-		}
-	});
-
-	it('offers the next page when there is one', async () => {
-		const { data } = await call(q('сая'));
-		expect(data.results?.nextOffset).toBeNull();
-		const { body } = await page('en', q('сая'));
-		expect(body).not.toContain('rel="next"');
+		expect(body).not.toMatch(/[\u1810-\u1819]/);
 	});
 });

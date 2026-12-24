@@ -43,6 +43,35 @@
 	unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
 }
 
+/* What stands in for Commissioner until it comes: a face the system has, in its
+   proportions, so that no line is higher, breaks elsewhere or moves when it does.
+   Commissioner is 1.017em over the baseline and 0.206em under it, as wide as
+   Arial and Roboto are, and 0.94 of them in bold. */
+@font-face {
+	font-family: 'Commissioner Stand-in';
+	font-weight: 100 599;
+	src:
+		local('Arial'), local('ArialMT'), local('Roboto'), local('Roboto-Regular'),
+		local('Liberation Sans'), local('LiberationSans');
+	ascent-override: 101.7%;
+	descent-override: 20.6%;
+	line-gap-override: 0%;
+	unicode-range: U+0020-052F, U+2010-2027, U+2030-205E, U+2116;
+}
+
+@font-face {
+	font-family: 'Commissioner Stand-in';
+	font-weight: 600 900;
+	src:
+		local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold'),
+		local('Liberation Sans Bold'), local('LiberationSans-Bold');
+	size-adjust: 94%;
+	ascent-override: 108.2%;
+	descent-override: 21.9%;
+	line-gap-override: 0%;
+	unicode-range: U+0020-052F, U+2010-2027, U+2030-205E, U+2116;
+}
+
 /* Mongolian script: Noto Sans Mongolian 3.103, self-hosted and pinned, since
    system copies are older and shape differently. `block`, not `swap`: the
    words are what every page is about, and a first paint in another face is
@@ -58,16 +87,16 @@
    family. Day here; night follows the system's dark setting, below. `static`
    because components use these from their own style blocks, which Tailwind
    cannot see. Day and night, every text colour (ink, dim, acc and the four
-   tones) is 4.5:1 or better on paper, sheet, wash over either, and a soft
-   badge of its own tone; text on a fill (on-acc, on-bar) is 4.5:1 on it; and
-   a field's edge and the focus ring are 3:1 on paper and sheet.
-   src/lib/ui/contrast.test.ts computes every pair from this file. */
+   tones) is 4.5:1 or better on paper, sheet and wash over either; text on a
+   fill (on-acc, on-bar) is 4.5:1 on it; and a field's edge and the focus ring
+   are 3:1 on paper and sheet. src/lib/ui/contrast.test.ts computes every pair
+   from this file. */
 @theme static {
 	--color-paper: #f5f2ea;
 	--color-ink: #14110d;
 	--color-acc: #6d28d9;
 	--color-dim: #6a6355;
-	/* A raised surface: cards, menus, dialogs. */
+	/* A raised surface: menus. */
 	--color-sheet: #fbf9f4;
 
 	/* The only separator in the system. There are no soft shadows on the page. */
@@ -93,30 +122,14 @@
 	/* Each face lacks what the other has: Noto has no Latin or Cyrillic,
 	   Commissioner no Mongolian digits or script. Each falls back to the
 	   other before any system face, which may have neither (Android). */
-	--font-mongol: 'Noto Sans Mongolian', 'Commissioner', sans-serif;
-	--font-sans: 'Commissioner', 'Noto Sans Mongolian', system-ui, sans-serif;
+	--font-mongol: 'Noto Sans Mongolian', 'Commissioner', 'Commissioner Stand-in', sans-serif;
+	--font-sans:
+		'Commissioner', 'Commissioner Stand-in', 'Noto Sans Mongolian', system-ui, sans-serif;
 	--font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-	/* The type scale, across the page. Bichig sets its own sizes in columns. */
-	--text-xs: 0.75rem;
-	--text-xs--line-height: 1.4;
-	--text-sm: 0.875rem;
-	--text-sm--line-height: 1.45;
-	--text-base: 1rem;
-	--text-base--line-height: 1.55;
-	--text-lg: 1.125rem;
-	--text-lg--line-height: 1.5;
-	--text-xl: 1.375rem;
-	--text-xl--line-height: 1.35;
-	--text-2xl: clamp(1.625rem, 3vw, 2rem);
-	--text-2xl--line-height: 1.2;
-	--text-display: clamp(2rem, 5vw, 3.5rem);
-	--text-display--line-height: 1.1;
-
-	--radius-sm: 0.625rem;
-	--radius-md: 0.875rem;
-	--radius-lg: 1.25rem;
-	--radius-xl: 1.75rem;
+	--radius-sm: 0.375rem;
+	--radius-md: 0.5rem;
+	--radius-lg: 0.75rem;
 
 	--ease-reveal: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
@@ -125,23 +138,30 @@
 	:root {
 		color-scheme: light dark;
 
-		/* Space around a page and between its parts. */
-		--space: clamp(1rem, 3vw, 2rem);
-		/* The bar at the head of every page. */
-		--bar: calc(3.75rem + env(safe-area-inset-top, 0px));
-		/* The tool bar floats over the foot of every page: the room a page
-		   leaves at its foot so that nothing ends under it. */
-		--tray: calc(5.5rem + env(safe-area-inset-bottom, 0px));
-		/* The column down the left edge that the vertical site's mark and name
-		   stand in; none across. */
-		--rail: 0px;
-		/* The widest a horizontal page runs. */
-		--page: 76rem;
+		/* The page's edge on either side. */
+		--gutter: clamp(1rem, 3.35vw, 3rem);
+		/* The head of every page: the mark, the search field, the languages. */
+		--head: 5.25rem;
+		/* The shelf at the foot: how tall it is, and how wide a word on it. */
+		--shelf: 14.75rem;
+		--column: 4.25rem;
+		/* The widest a page runs. */
+		--page: 84rem;
+		/* How far down a column of the interface's bichig runs before it goes on in the next. */
+		--down: min(26rem, calc(100dvh - 4rem));
 		/* Noto Sans Mongolian 3.103 hangs its spine 0.181em left of the middle
 		   of a column (`@gege-mn/vertical-ui`). Seeded for the first paint;
 		   measureSpine() in +layout.svelte measures it once the face loads. */
 		--vui-spine: -0.181em;
 		--vui-font-mongolian: var(--font-mongol);
+	}
+
+	@media (width < 48rem) {
+		:root {
+			--head: 7.5rem;
+			--shelf: 13.5rem;
+			--down: 18rem;
+		}
 	}
 
 	/* Night: warm near-black, not black; warm off-white text, not white. */
@@ -165,50 +185,6 @@
 			--color-on-bar: #e8e1d2;
 			--color-scrim: #000000a6;
 		}
-	}
-
-	html[data-mode='vertical'] {
-		--tray: calc(5rem + env(safe-area-inset-bottom, 0px));
-		--rail: calc(4.5rem + env(safe-area-inset-left, 0px));
-		/* The height a column of the page has, between the top bar and the
-		   room left for the tool bar: the longest a column of words may run
-		   where a percentage has nothing definite to resolve against. */
-		--room: calc(100dvh - var(--bar) - var(--tray) - 0.25rem);
-	}
-
-	@media (width < 40rem) {
-		:root {
-			--tray: calc(5rem + env(safe-area-inset-bottom, 0px));
-		}
-
-		html[data-mode='vertical'] {
-			--bar: calc(3.5rem + env(safe-area-inset-top, 0px));
-			--tray: calc(4.5rem + env(safe-area-inset-bottom, 0px));
-			--rail: calc(3.5rem + env(safe-area-inset-left, 0px));
-		}
-	}
-
-	/* A window too short to stand a page in: the tool bar stands in the rail
-	   (`ToolTray`), so the foot of the page keeps only a margin. */
-	@media (height < 34rem) {
-		html[data-mode='vertical'] {
-			--tray: calc(0.75rem + env(safe-area-inset-bottom, 0px));
-		}
-	}
-
-	/* The vertical site: the canvas scrolls, not the document. The horizontal
-	   one is an ordinary page that scrolls down. */
-	html[data-mode='vertical'],
-	html[data-mode='vertical'] body {
-		height: 100%;
-		overflow: hidden;
-		overscroll-behavior: none;
-	}
-
-	/* `hidden` would still be scrolled by what is brought into view in the canvas,
-	   past the rail the canvas keeps clear of. */
-	html[data-mode='vertical'] body {
-		overflow: clip;
 	}
 
 	html {
@@ -275,147 +251,23 @@
 		white-space: nowrap;
 	}
 
+	/* `mixed` would stand № upright beside its digits. */
 	[data-mode='vertical'] .figure {
 		writing-mode: vertical-lr;
-		text-orientation: mixed;
+		text-orientation: sideways;
 	}
 
-	/* What a person wrote, in Cyrillic or Latin, more than a line of it: on the
-	   bichig site it is turned on its side as a page is turned, so its lines
-	   follow one another to the left and read on with the head tilted. Written
-	   in bichig, its columns run to the right, as bichig does. */
+	/* What a person wrote, more than a line of it: Cyrillic and Latin across in either mode, as
+	   the meanings are; bichig in its columns. */
 	.quoted {
 		white-space: pre-line;
 		overflow-wrap: anywhere;
 	}
 
-	[data-mode='vertical'] .quoted {
-		writing-mode: vertical-rl;
-	}
-
-	[data-mode='vertical'] .quoted:lang(mn-Mong) {
+	.quoted:lang(mn-Mong) {
+		max-height: var(--down);
 		writing-mode: vertical-lr;
-	}
-
-	/* A form's fields in a tall bichig window: down a column and on into the
-	   next. Written in columns itself, so it is as wide as they come to, which
-	   a wrapping column in a page written across is not. */
-	@media (height >= 40rem) {
-		[data-mode='vertical'] .fields-down {
-			display: flex;
-			flex-flow: row wrap;
-			flex: none;
-			align-content: flex-start;
-			align-items: flex-start;
-			gap: 1.5rem;
-			height: var(--fields-room, var(--room));
-			max-height: none;
-			writing-mode: vertical-lr;
-		}
-
-		[data-mode='vertical'] .fields-down > * {
-			flex: none;
-			max-height: var(--fields-room, var(--room));
-			writing-mode: horizontal-tb;
-		}
-	}
-
-	/* A button holds one column of script, so it stands upright: a tall
-	   rounded tab, a thumb wide. Written across in the horizontal site. */
-	.pill {
-		display: inline-flex;
-		flex: none;
-		align-items: center;
-		justify-content: center;
-		min-width: 2.75rem;
-		min-height: 2.75rem;
-		padding: 1rem 0.625rem;
-		border: 1px solid var(--color-hairline);
-		border-radius: 0.875rem;
-		color: var(--color-ink);
-		font-size: 1.0625rem;
-		line-height: 1.4;
-		text-decoration: none;
-		white-space: nowrap;
-		cursor: pointer;
-		transition:
-			background-color 0.18s,
-			border-color 0.18s,
-			color 0.18s,
-			opacity 0.18s;
-	}
-
-	.pill:hover:not(:disabled) {
-		border-color: var(--color-acc);
-		color: var(--color-acc);
-	}
-
-	.pill-solid {
-		border-color: transparent;
-		background: var(--color-acc-fill);
-		color: var(--color-on-acc);
-	}
-
-	.pill-solid:hover:not(:disabled) {
-		border-color: transparent;
-		background: var(--color-bar);
-		color: var(--color-on-bar);
-	}
-
-	.pill:disabled {
-		opacity: 0.45;
-		cursor: default;
-	}
-
-	.pill:focus-visible {
-		border-radius: 0.875rem;
-	}
-
-	/* In the horizontal site a button holds a line of text. */
-	[data-mode='horizontal'] .pill {
-		gap: 0.5rem;
-		padding: 0.5rem 1.125rem;
-		font-size: 1rem;
-		font-weight: 500;
-	}
-
-	/* A small square button with an icon, in a card. */
-	.tool-button {
-		display: inline-grid;
-		flex: none;
-		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
-		border-radius: 0.75rem;
-		color: var(--color-ink);
-		cursor: pointer;
-		transition: background-color 0.15s;
-	}
-
-	.tool-button:hover:not(:disabled) {
-		background: var(--color-wash);
-	}
-
-	.tool-button:disabled {
-		opacity: 0.35;
-		cursor: default;
-	}
-
-	.tool-button:focus-visible {
-		border-radius: 0.75rem;
-	}
-
-	/* The dotted canvas a spelling is drawn on, as a design tool draws its
-	   page. */
-	.dotted {
-		border-radius: 1.75rem;
-		background-color: color-mix(in srgb, var(--color-ink) 4%, var(--color-paper));
-		background-image: radial-gradient(
-			circle at 1px 1px,
-			color-mix(in srgb, var(--color-ink) 16%, transparent) 1px,
-			transparent 0
-		);
-		background-size: 18px 18px;
+		font-family: var(--font-mongol);
 	}
 }
 

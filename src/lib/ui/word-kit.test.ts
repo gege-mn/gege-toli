@@ -1,27 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import { diffWords } from '#lib/diff.ts';
-import type { EventView } from '#lib/history.ts';
 import { m } from '#lib/paraglide/messages.js';
 import { realWords } from '#lib/server/test/words.ts';
 import { RAW_INVISIBLE } from '#lib/testing/render.ts';
 import { renderIn } from '#lib/testing/render.ts';
-import CopyButton from './CopyButton.svelte';
-import EntryCard from './EntryCard.svelte';
-import Beginning from './Beginning.svelte';
-import EventCard from './EventCard.svelte';
+import Copy from './Copy.svelte';
 import EventList from './EventList.svelte';
+import type { ListedEvent } from './events.ts';
 import FieldChanges from './FieldChanges.svelte';
 import { clock, day, moment, numeral } from './format.ts';
-import Hash from './Hash.svelte';
 import { escapePage, escapeScripts, pieces, scriptHtml } from './html.ts';
 import Byline from './Byline.svelte';
 import PersonName from './PersonName.svelte';
-import Segments from './Segments.svelte';
 import When from './When.svelte';
 
-const words = realWords([3230, 46526]);
-const eimu = words.find((w) => w.id === 3230)!;
-const chimai = words.find((w) => w.id === 46526)!;
+const [eimu] = realWords([3230]);
 const MVS = String.fromCodePoint(0x180e);
 const NAMED = {
 	id: 1,
@@ -31,14 +24,6 @@ const NAMED = {
 		latin: { given: 'Batmend', father: 'Ganbaatar' }
 	}
 };
-const HASH = 'ab'.repeat(32);
-const link = (w: typeof eimu) => ({
-	id: w.id,
-	bichig: w.bichig,
-	roman: w.roman,
-	cyrillic: w.cyrillic,
-	status: w.status
-});
 
 describe('scriptHtml and pieces', () => {
 	it('escape markup and write invisible characters as references', () => {
@@ -147,247 +132,168 @@ describe('Byline', () => {
 	});
 });
 
-describe('EntryCard', () => {
-	it('links an entry with its bichig, Cyrillic and romanization', () => {
-		const en = renderIn('en', EntryCard, { entry: link(eimu) }).body;
-		expect(en).toContain('href="/en/w/3230"');
-		expect(en).toContain('ᠡᠢᠮᠦ');
-		expect(en).toContain('ийм');
-		expect(en).toContain('eimü');
-		const bichig = renderIn('mn-Mong', EntryCard, { entry: link(chimai) }).body;
-		expect(bichig).toContain('href="/w/46526"');
-		expect(bichig).toContain('&#x180E;');
-		expect(bichig).not.toMatch(RAW_INVISIBLE);
-		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">чамайгаа</span>');
-	});
-});
-
-describe('Hash', () => {
-	it('shows the first characters and keeps the whole hash a click away', () => {
-		const { body } = renderIn('en', Hash, { hash: HASH, label: m.history_hash });
-		expect(body).toContain('<details');
-		expect(body).toContain('aria-label="Hash: abababababab"');
-		expect(body).toContain(HASH);
-		expect(renderIn('mn-Mong', Hash, { hash: HASH, label: m.history_hash }).body).toContain(
-			'aria-label="Хэш: abababababab"'
-		);
-	});
-});
-
-describe('Segments', () => {
-	const items = [
-		{ value: 'all', label: m.changes_all, href: '/changes' },
-		{ value: 'roles', label: m.changes_roles, href: '/changes?type=roles' }
-	] as const;
-
-	it('links each view and marks the one shown', () => {
-		const en = renderIn('en', Segments, { label: m.changes_filter, items, value: 'roles' }).body;
-		expect(en).toContain('<nav');
-		expect(en).toContain('aria-label="Show"');
-		expect(en).toMatch(/href="\/changes\?type=roles" aria-current="page"/);
-		expect(en).not.toMatch(/href="\/changes" aria-current/);
-		const bichig = renderIn('mn-Mong', Segments, { label: m.changes_filter, items, value: 'all' });
-		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Эрх</span>');
-	});
-});
-
-describe('CopyButton', () => {
-	it('is not in the page until it can copy, so the text stays the thing to select', () => {
-		expect(
-			renderIn('en', CopyButton, { text: 'eimü', label: m.word_copyRoman }).body
-		).not.toContain('<button');
+describe('Copy', () => {
+	it('cannot be pressed until it can copy, and says what it copies', () => {
+		const { body } = renderIn('mn-Mong', Copy, { text: 'eimü', what: m.word_copyRoman });
+		expect(body).toMatch(/<button[^>]* disabled[^>]* aria-label="Галигийг хуулах"/);
+		expect(body).toContain('role="status"></span>');
 	});
 });
 
 describe('FieldChanges', () => {
-	it('lists what changed, old and new, and what was added and taken away', () => {
+	const read = (html: string) =>
+		html
+			.replace(/<[^>]*>/g, ' ')
+			.replace(/\s+/g, ' ')
+			.replaceAll(' ,', ',');
+
+	it('says each change in plain words, what was before what is', () => {
 		const after = {
 			...eimu,
+			bichig: 'ᠢᠢᠮᠦ',
+			roman: 'iimü',
 			pos: 'pronoun' as const,
 			cyrillic: [...eimu.cyrillic, 'иймэрхүү'],
 			misspellings: eimu.misspellings?.slice(0, 1),
 			status: 'rejected' as const,
 			replacedBy: 4786
 		};
-		const changes = diffWords(eimu, after);
-		const en = renderIn('en', FieldChanges, { changes, people: { 1: NAMED } }).body;
-		expect(en).toContain('<ul class="changes');
-		expect(en).toContain('Part of speech');
-		expect(en).toContain('Pronoun');
-		expect(en).toContain('Added Cyrillic forms');
-		expect(en).toContain('иймэрхүү');
-		expect(en).toContain('Removed misspellings');
-		expect(en).toContain('iimü');
-		expect(en).toContain('Changed the status');
-		expect(en).toContain('Rejected');
-		expect(en).toContain('href="/en/w/4786"');
-		// What it was comes before what it became.
-		expect(en.indexOf('Ruled')).toBeLessThan(en.indexOf('Rejected'));
-		const bichig = renderIn('mn-Mong', FieldChanges, { changes }).body;
+		const props = { changes: diffWords(eimu, after), people: { 1: NAMED } };
+		const en = read(renderIn('en', FieldChanges, props).body);
+		expect(en).toMatch(/Changed the spelling .*Before: eimü.*After: iimü/);
+		expect(en).toMatch(/Part of speech Pronoun/);
+		expect(en).toMatch(/Added Cyrillic forms иймэрхүү/);
+		expect(en).toMatch(/Status Before: Ruled After: Rejected/);
+		expect(en).toMatch(/Removed misspellings .*iimü/);
+		expect(renderIn('en', FieldChanges, props).body).toContain('href="/en/w/4786"');
+		const bichig = renderIn('mn-Mong', FieldChanges, props).body;
 		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Үгсийн аймаг</span>');
 		expect(bichig).not.toMatch(RAW_INVISIBLE);
 	});
 
-	it('shows a first state, review and all', () => {
-		const en = renderIn('en', FieldChanges, {
-			changes: diffWords(null, eimu),
-			people: { 1: NAMED }
-		}).body;
-		expect(en).toContain('Bichig');
+	it('says what a name names, where it lies and what it comes from, the places by name', () => {
+		const name = { ...eimu, misspellings: undefined, review: undefined };
+		const changes = diffWords(name, {
+			...name,
+			short: ['УБ'],
+			en: 'Ulaanbaatar',
+			names: ['capital', 'city'],
+			code: 'MN',
+			within: [104, 999],
+			origin: ['mn', 'bo'],
+			bearers: 12044,
+			variantOf: 105
+		});
+		const place = (id: number, cyrillic: string) => ({
+			id,
+			bichig: eimu.bichig,
+			roman: eimu.roman,
+			cyrillic: [cyrillic],
+			status: 'ruled' as const
+		});
+		const entries = { 104: place(104, 'Төв аймаг'), 105: place(105, 'ийм') };
+		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
+			const { body } = renderIn(locale, FieldChanges, { changes, entries });
+			const said = read(body);
+			for (const value of ['УБ', 'Ulaanbaatar', 'MN', 'Төв аймаг', '№ 999', '12,044', 'ийм'])
+				expect(said, locale).toContain(value);
+			expect(said, locale).not.toContain('undefined');
+			expect(body.match(/<li/g), locale).toHaveLength(changes.length);
+		}
+		expect(read(renderIn('mn-MN', FieldChanges, { changes, entries }).body)).toMatch(
+			/монгол, төвөд/
+		);
+	});
+
+	it('gives an entry as it was, field by field, checked by whom and when', () => {
+		const props = { changes: diffWords(null, eimu), state: true, people: { 1: NAMED } };
+		const en = read(renderIn('en', FieldChanges, props).body);
 		expect(en).toContain('ᠡᠢᠮᠦ');
-		expect(en).toContain('Checked by');
+		expect(en).toMatch(/Checked by Batmend Ganbaatar · Nov 27, 2026/);
+		expect(en).toMatch(/wrong: eyimü/i);
 		expect(en).not.toContain('Language');
-		expect(en).toContain('Batmend Ganbaatar');
-		expect(en).toContain('Nov 27, 2026');
-	});
-});
-
-describe('EventCard', () => {
-	const event: EventView = {
-		id: 12,
-		at: '2026-11-27T09:05:00.000Z',
-		type: 'word.edit',
-		actor: 1,
-		wordId: 3230,
-		suggestionId: 7,
-		subject: null,
-		reason: 'Төлөөний үг',
-		prevHash: 'cd'.repeat(32),
-		hash: HASH,
-		changes: diffWords(eimu, { ...eimu, pos: 'pronoun' })
-	};
-	const props = { event, people: { 1: NAMED }, entries: { 3230: link(eimu) } };
-
-	it('says what happened, when, by whom and why, and where it sits in the log', () => {
-		const en = renderIn('en', EventCard, props).body;
-		expect(en).toContain('<li');
-		expect(en).toContain('Edited');
-		expect(en).toContain('Nov 27, 2026, 17:05');
-		expect(en).toContain('Batmend Ganbaatar');
-		expect(en).toContain('Төлөөний үг');
-		expect(en).toContain('href="/en/suggestions/7"');
-		expect(en).toContain('href="/en/log/12"');
-		expect(en).toContain('Pronoun');
-		expect(en).not.toContain('href="/en/w/3230"');
-		expect(en).toContain(HASH.slice(0, 12));
-	});
-
-	it('keeps its hash out of a summary unless asked for it', () => {
-		expect(renderIn('en', EventCard, { ...props, detail: 'summary' }).body).not.toContain(
-			HASH.slice(0, 12)
-		);
-		expect(
-			renderIn('en', EventCard, { ...props, detail: 'summary', showHash: true }).body
-		).toContain(HASH.slice(0, 12));
-		expect(renderIn('en', EventCard, { ...props, showHash: false }).body).not.toContain(
-			HASH.slice(0, 12)
-		);
-	});
-
-	it('names the entry and the fields in a summary', () => {
-		const en = renderIn('en', EventCard, { ...props, detail: 'summary' }).body;
-		expect(en).toContain('href="/en/w/3230"');
-		expect(en).toContain('Changed');
-		expect(en).toContain('Part of speech');
-		expect(en).not.toContain('Pronoun');
-	});
-
-	it('shows a role change, and stands in columns on the bichig site', () => {
-		const role: EventView = {
-			...event,
-			type: 'role.change',
-			wordId: null,
-			suggestionId: null,
-			subject: 2,
-			reason: null,
-			changes: undefined,
-			role: { from: 'contributor', to: 'reviewer' }
-		};
-		const en = renderIn('en', EventCard, { ...props, event: role }).body;
-		expect(en).toContain('Role changed');
-		expect(en).toContain('№ 2');
-		expect(en).toContain('Reviewer');
-		const bichig = renderIn('mn-Mong', EventCard, { ...props, event: role }).body;
-		expect(bichig).toMatch(/class="[^"]*event v/);
-		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Эрх өөрчилсөн</span>');
-		expect(bichig).not.toContain('upright-number');
-		expect(bichig).not.toMatch(RAW_INVISIBLE);
 	});
 });
 
 describe('EventList', () => {
-	const events = [
+	const events: ListedEvent[] = [
 		{
-			id: 53643,
-			at: '2026-11-27T00:00:00.000Z',
-			type: 'word.import' as const,
+			id: 53645,
+			at: '2026-11-28T09:05:00.000Z',
+			type: 'role.change',
 			actor: NAMED,
-			entry: { id: 3230, bichig: eimu.bichig, cyrillic: 'ийм' },
-			hash: HASH
+			person: { id: 2, name: null },
+			role: { from: 'contributor', to: 'reviewer' }
 		},
 		{
 			id: 53644,
-			at: '2026-11-28T09:05:00.000Z',
-			type: 'role.change' as const,
+			at: '2026-11-27T10:00:00.000Z',
+			type: 'word.edit',
 			actor: NAMED,
-			person: { id: 2, name: null },
-			role: { from: 'contributor' as const, to: 'reviewer' as const }
+			entry: { id: 3230, bichig: eimu.bichig, cyrillic: 'ийм' },
+			changes: diffWords(eimu, { ...eimu, pos: 'pronoun' }),
+			suggestion: 7,
+			reason: 'Төлөөний үг'
+		},
+		{
+			id: 53643,
+			at: '2026-11-27T00:00:00.000Z',
+			type: 'word.import',
+			actor: NAMED,
+			entry: { id: 3230, bichig: eimu.bichig, cyrillic: 'ийм' }
 		}
 	];
+	const show = (locale: 'mn-Mong' | 'mn-MN' | 'en', props = {}) =>
+		renderIn(locale, EventList, { events, label: m.log_title, ...props }).body;
 
-	it('says in plain words what happened to which word, who did it and when', () => {
-		const en = renderIn('en', EventList, { events, label: m.log_title }).body;
-		expect(en).toMatch(/<ol class="events h[ "]/);
-		expect(en).toContain('href="/en/w/3230"');
-		expect(en).toContain('ийм');
-		expect(en).toContain('Imported');
-		expect(en).toContain('Batmend Ganbaatar');
-		expect(en).toContain('Nov 27, 2026, 08:00');
-		expect(en).toContain('href="/en/log/53643"');
-		expect(en).toContain(HASH.slice(0, 12));
-		expect(en).not.toContain(HASH);
-		expect(en).toContain('Role changed');
-		expect(en).toContain('Reviewer');
+	it('says under each day what was done to which word, by whom and when', () => {
+		const en = show('en');
+		expect([...en.matchAll(/<h3[^>]*>([^<]*)<\/h3>/g)].map((h) => h[1].trim())).toEqual([
+			'Nov 28, 2026',
+			'Nov 27, 2026'
+		]);
+		expect(en.match(/<li/g)!.length).toBeGreaterThanOrEqual(events.length);
+		for (const said of ['Role changed', 'Reviewer', 'ийм', 'Imported', 'Pronoun', 'Төлөөний үг'])
+			expect(en).toContain(said);
+		// An edit's changes say it; what an edit is called would say it twice.
+		expect(en).not.toContain('Edited');
+		for (const to of ['/en/w/3230', '/en/u/1', '/en/u/2', '/en/suggestions/7', '/en/log/53643'])
+			expect(en).toContain(`href="${to}"`);
+		expect(en).toMatch(/datetime="2026-11-27T00:00:00\.000Z"/);
+		expect(en).toContain('08:00');
+	});
+
+	it('gives the numbers of the log where they are asked for', () => {
+		expect(show('en', { numbered: true })).toMatch(/href="\/en\/log\/53643"[^>]*>53643</);
+		expect(show('en')).not.toContain('>53643<');
+	});
+
+	it('leaves out the word where the page is about it, and gives what it was after each', () => {
+		const about = { bichig: eimu.bichig, roman: eimu.roman };
+		const state = diffWords(null, eimu);
+		const one = show('en', { about, events: [{ ...events[2], state }] });
+		expect(one).not.toContain('href="/en/w/3230"');
+		expect(one).toMatch(/<details[\s\S]*As it was then[\s\S]*eimü[\s\S]*<\/details>/);
+		// A person's own page lists their roles without naming them.
+		const roles = [{ ...events[0], person: undefined }];
+		expect(show('en', { events: roles })).not.toContain('class="subject');
+		expect(show('en', { events: [events[0]] })).toContain('class="subject');
+	});
+
+	it('leads to the older ones and the newest', () => {
+		const paged = show('en', { older: '/en/changes?before=5', newest: '/en/changes' });
+		expect(paged).toMatch(/href="\/en\/changes\?before=5" rel="next"/);
+		expect(paged).toContain('href="/en/changes"');
+		expect(show('en')).not.toContain('<nav');
 	});
 
 	it('stands in columns on the bichig site, the word in bichig, the numbers in Latin digits', () => {
-		const bichig = renderIn('mn-Mong', EventList, { events, label: m.log_title }).body;
-		expect(bichig).toMatch(/<ol class="events v[ "]/);
+		const bichig = show('mn-Mong');
+		expect(bichig).toMatch(/class="events v[ "]/);
 		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Анх оруулсан</span>');
 		expect(bichig).toContain('lang="mn-Mong"');
-		expect(bichig).toContain('2026.11.27 08:00');
+		expect(bichig).toContain('2026.11.27');
 		expect(bichig).not.toMatch(/[\u1810-\u1819]/);
 		expect(bichig).not.toMatch(RAW_INVISIBLE);
-	});
-});
-
-describe('Beginning', () => {
-	const of = { count: 53643, at: '2026-11-27T00:00:00.000Z', actor: NAMED, first: 1, last: 53643 };
-
-	it('reads the import as one line: how many words, when, by whom, and where to see them', () => {
-		const en = renderIn('en', Beginning, { of }).body;
-		expect(en).toContain('The dictionary began with 53,643 entries');
-		expect(en).toContain('Nov 27, 2026');
-		expect(en).toContain('href="/en/u/1"');
-		expect(en).toContain('href="/en/log?before=53644"');
-		expect(renderIn('mn-MN', Beginning, { of }).body).toContain('Толь 53,643 мөртэй эхэлсэн');
-		const bichig = renderIn('mn-Mong', Beginning, { of, as: 'li' }).body;
-		expect(bichig).toMatch(/<li class="beginning v[ "]/);
-		expect(bichig).toContain('<span class="vh" lang="mn-Cyrl">Толь 53,643 мөртэй эхэлсэн</span>');
-		expect(bichig).not.toMatch(RAW_INVISIBLE);
-		expect(en).not.toContain('class="split');
-	});
-
-	it('says how many of the entries are words when some are rejected spellings', () => {
-		const split = { ...of, words: 53599, rejected: 44 };
-		expect(renderIn('en', Beginning, { of: split }).body).toContain(
-			'Of these, 53,599 are words and 44 are spellings marked wrong.'
-		);
-		expect(renderIn('mn-MN', Beginning, { of: split }).body).toContain(
-			'Үүний 53,599 нь үг, 44 нь буруу гэж хассан хэлбэр.'
-		);
-		expect(renderIn('mn-Mong', Beginning, { of: split }).body).toContain(
-			'<span class="vh" lang="mn-Cyrl">Үүний 53,599 нь үг, 44 нь буруу гэж хассан хэлбэр.</span>'
-		);
 	});
 });

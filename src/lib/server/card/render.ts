@@ -1,16 +1,11 @@
 import { initWasm, Resvg } from '@resvg/resvg-wasm';
-import { drawCard } from './draw.ts';
+import { drawCard, type CardWord } from './draw.ts';
 import type { Faces } from './faces.ts';
-import { shaper, type Shaped } from './harfbuzz.ts';
+import { shaper } from './harfbuzz.ts';
 
 export interface Modules {
 	resvg: WebAssembly.Module;
 	harfbuzz: WebAssembly.Module;
-}
-
-export interface CardWord {
-	bichig: string;
-	cyrillic: string;
 }
 
 export interface Renderer {
@@ -36,11 +31,9 @@ export async function renderer(modules: Modules, faces: Faces): Promise<Renderer
 	const [shape] = await Promise.all([shaper(modules.harfbuzz, font), startResvg(modules.resvg)]);
 	return {
 		version: faces.version,
-		png: ({ bichig, cyrillic }) => {
-			const shaped: Shaped = shape(drawn(bichig));
-			const resvg = new Resvg(drawCard({ cyrillic, shaped }, faces), {
-				font: { loadSystemFonts: false }
-			});
+		png: (word) => {
+			const svg = drawCard({ ...word, bichig: drawn(word.bichig) }, faces, shape);
+			const resvg = new Resvg(svg, { font: { loadSystemFonts: false } });
 			try {
 				const image = resvg.render();
 				try {

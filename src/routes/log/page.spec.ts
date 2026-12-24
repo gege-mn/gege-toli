@@ -4,12 +4,14 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { eventFile } from '#lib/events/event.ts';
 import { GENESIS } from '#lib/events/hash.ts';
 import { all, run } from '#lib/server/db.ts';
+import { changeEntry, getEntry } from '#lib/server/entries.ts';
 import { COLUMNS } from '#lib/server/events.ts';
 import { renderEvents, type EventRow } from '#lib/server/export/events.ts';
 import { freshDb } from '#lib/server/test/db.ts';
-import { pageEvent } from '#lib/server/test/page.ts';
+import { fakeFiles, pageEvent } from '#lib/server/test/page.ts';
 import { answer } from '#lib/server/test/route.ts';
 import { RAW_INVISIBLE } from '#lib/testing/render.ts';
 import { clear, seedReal } from '#lib/server/test/words.ts';
@@ -32,8 +34,8 @@ beforeEach(async () => {
 
 type List = Awaited<ReturnType<typeof load>>;
 type Single = Awaited<ReturnType<typeof loadOne>>;
-const list = async (query = '') => {
-	const { event, headers } = pageEvent(`/log${query}`, { db });
+const list = async (query = '', files?: R2Bucket) => {
+	const { event, headers } = pageEvent(`/log${query}`, { db, files });
 	return { data: await load(event), headers };
 };
 const one = async (n: string) => {
@@ -67,6 +69,17 @@ describe('load /log', () => {
 		expect(older.events.map((e) => e.id)).toEqual(data.events.slice(1).map((e) => e.id));
 	});
 
+	it('says how much there is to download to check it, nothing before the first export', async () => {
+		expect((await list()).data.bytes).toBe(0);
+		const files = [
+			{ name: 'words/a.jsonl', bytes: 5 },
+			{ name: 'events/0000001.jsonl', bytes: 2000 },
+			{ name: 'events/0050001.jsonl', bytes: 1000 }
+		];
+		const published = fakeFiles({ 'export/head.json': JSON.stringify({ event: 3, files }) });
+		expect((await list('', published)).data.bytes).toBe(3000);
+	});
+
 	it('takes the "go to an event" form to that event', async () => {
 		expect(await answer(() => list('?event=2'))).toMatchObject({ status: 303, location: '/log/2' });
 		expect(await answer(() => list('?event=%202%20'))).toMatchObject({ location: '/log/2' });
@@ -94,39 +107,51 @@ describe('load /log/[n]', () => {
 });
 
 describe('the log', () => {
-	it('lists the events in plain words, their hashes small, and how to check them folded', async () => {
+	it('lists the events in plain words under their numbers, and how to check them by hand folded', async () => {
 		const { data } = await list();
 		const { head, body } = showList('en', data);
 		expect(head).toContain('<title>Event log · Gege Toli</title>');
-		expect(body).toMatch(/<ol class="events h[ "]/);
-		expect(body).toContain('3 events');
-		expect(body).toContain('Newest first');
+		expect(body).toMatch(/class="events h[^"]* counted/);
 		expect(body).toContain('Imported');
 		expect(body).toContain('href="/en/w/3230"');
 		expect(body).toContain('href="/en/u/1"');
 		expect(body.replace(/<[^>]*>/g, ''), 'no machine times in what is read').not.toMatch(
 			/\d{4}-\d{2}-\d{2}T/
 		);
-		expect(body).toContain('<details class="check');
-		expect(body).toContain(data.events[0].hash.slice(0, 12));
-		expect(body).toContain(`href="/en/log/${data.events[0].id}"`);
+		for (const { id } of data.events)
+			expect(body).toMatch(new RegExp(`href="/en/log/${id}"[^>]*>${id}<`));
 		expect(body).toContain('action="/en/log"');
-		expect(body).toContain('Check the chain yourself');
-		expect(body).toContain('data/head.json');
-		expect(body).toContain('createHash');
+		const byHand = body.slice(body.indexOf('<details'), body.indexOf('</details>'));
+		expect(byHand).toContain('Check it yourself');
+		expect(byHand).toContain(data.head.hash);
+		expect(byHand).toContain('data/head.json');
+		expect(byHand).toMatch(/href="[^"]*\/data\/events"/);
+		expect(byHand).toContain('createHash');
+	});
+
+	it('offers the check once there is something published to check', async () => {
+		const button = (body: string) => /<button[^>]*>\s*Check the log/.exec(body)![0];
+		const { data } = await list();
+		const none = showList('en', data).body;
+		expect(none).toContain('There are no files to check yet.');
+		expect(button(none)).toContain('disabled');
+		const some = showList('en', { ...data, bytes: 71_000_000 }).body;
+		expect(some).toMatch(/Your browser downloads 71\.0 MB of files/);
+		// The check is the page's own work, so its button waits for the page to run.
+		expect(button(some)).toContain('disabled');
+		expect(showList('en', { ...data, before: 3 }).body).not.toContain('Check the log');
 	});
 
 	it('runs as columns on the bichig site, in Cyrillic on the Cyrillic site', async () => {
 		const { data } = await list();
 		const bichig = showList('mn-Mong', data);
 		expect(bichig.head).toContain('<title>Өөрчлөлтийн бүртгэл · Гэгэ толь</title>');
-		expect(bichig.body).toMatch(/class="log v[ "]/);
-		expect(bichig.body).toContain('class="chain');
+		expect(bichig.body).toMatch(/class="events v[^"]* counted/);
 		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Өөрчлөлтийн бүртгэл</span>');
 		expect(bichig.body).toContain('<span class="vh" lang="mn-Cyrl">Анх оруулсан</span>');
-		expect(bichig.body).toMatch(/class="n figure[^"]*"[^>]*>[\s\S]*?<\/span>\s*\d+\s*<\/a>/);
+		expect(bichig.body).toMatch(/class="number[^"]*" href="\/log\/\d+"[^>]*>\d+<\/a>/);
 		expect(bichig.body).not.toMatch(/[\u1810-\u1819]/);
-		expect(showList('mn-MN', data).body).toContain('Гинжийг өөрөө шалгах');
+		expect(showList('mn-MN', data).body).toContain('Бүртгэлийг шалгах');
 		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
 			const { head, body } = showList(locale, data);
 			expect(body, locale).not.toMatch(RAW_INVISIBLE);
@@ -148,13 +173,17 @@ describe('one event of the log', () => {
 		const { head, body } = showOne('en', data);
 		expect(head).toContain(`<title>Event ${n} · Gege Toli</title>`);
 		expect(body).toContain(data.prevId === null ? 'The first event' : 'Its hash matches the log');
-		expect(body).toContain('<details class="raw');
+		// The record itself is for whoever checks: under one line.
+		const raw = body.slice(body.indexOf('<details'), body.indexOf('</details>'));
+		expect(raw).toContain('The raw record and its hash');
+		expect(body.indexOf(data.event.hash)).toBeGreaterThan(body.indexOf('<details'));
 		expect(body).toContain('href="/en/u/1"');
 		expect(data.linkMatches).toBe(true);
-		expect(body).toMatch(/<mark[^>]*>\\u180E<\/mark>/);
-		expect(body).toContain(data.event.hash);
-		expect(body).toContain(`data/events/${data.event.at.slice(0, 7)}.jsonl`);
-		expect(body).toContain('download="event-');
+		expect(raw).toMatch(/<mark[^>]*>\\u180E<\/mark>/);
+		expect(raw).toContain('Invisible characters are shown by their code.');
+		expect(raw).toContain(data.event.hash);
+		expect(raw).toContain(`data/events/${eventFile(n)}`);
+		expect(raw).toContain('download="event-');
 		expect(body).toContain('href="/en/w/46526"');
 		expect(body).toContain(`href="/en/log/${data.nextId}"`);
 		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
@@ -164,9 +193,27 @@ describe('one event of the log', () => {
 		}
 		const bichig = showOne('mn-Mong', data).body;
 		expect(bichig).toContain(
-			`<span class="vh" lang="mn-Cyrl">${data.prevId === null ? 'Эхний өөрчлөлт' : 'Бүртгэлтэйгээ таарч байна'}</span>`
+			`<span class="vh" lang="mn-Cyrl">${data.prevId === null ? 'Эхний өөрчлөлт' : 'Хэш нь бүртгэлтэй таарч байна'}</span>`
 		);
 		expect(showOne('mn-MN', data).body).toContain('Хэшлэсэн текст');
+	});
+
+	it('tells what it did to its entry: all of it at first, afterwards what changed', async () => {
+		const first = (await one(String(await mvsEvent()))).data;
+		expect(first.changes.map((change) => change.field)).toContain('bichig');
+		const said = showOne('en', first).body;
+		expect(said).toContain('As it was then');
+		// The spelling that took this one's place, and who checked it, are named.
+		expect(first.entries[46541].cyrillic).toEqual(['чамайгаа']);
+		expect(said).toContain('href="/en/w/46541"');
+		expect(said).toContain('Batmend Ganbaatar');
+		const entry = (await getEntry(db, 3230))!;
+		const doc = { ...entry.word, pos: 'pronoun' as const };
+		await changeEntry(db, { type: 'word.edit', actor: 1, id: 3230, doc });
+		const last = (await list()).data.events[0].id;
+		const { data } = await one(String(last));
+		expect(data.changes.map((change) => change.field)).toEqual(['pos']);
+		expect(showOne('en', data).body).toContain('Pronoun');
 	});
 
 	it('says when an event was changed after it was written', async () => {
@@ -215,7 +262,11 @@ describe('the sample that checks the chain', () => {
 			);
 			writeFileSync(join(dir, 'verify.mjs'), VERIFY);
 			const run = () =>
-				execFileSync(process.execPath, ['verify.mjs'], { cwd: dir, encoding: 'utf8' });
+				execFileSync(process.execPath, ['verify.mjs'], {
+					cwd: dir,
+					encoding: 'utf8',
+					stdio: 'pipe'
+				});
 			expect(run().trim()).toBe(`ok: ${last.id} events`);
 			const [name, text] = [...renderEvents(rows)][0];
 			writeFileSync(join(dir, 'data/events', name), text.replace('"actor":1', '"actor":2'));
@@ -223,6 +274,6 @@ describe('the sample that checks the chain', () => {
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}
-		expect(FIELDS.split('\n')).toHaveLength(10);
+		expect(FIELDS).toHaveLength(10);
 	});
 });

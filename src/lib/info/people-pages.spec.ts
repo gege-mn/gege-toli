@@ -110,7 +110,7 @@ describe('/u/[n]', () => {
 		expect(body).toContain('Suggestion accepted');
 		expect(body).toContain('href="/en/suggestions/1"');
 		expect(body).toContain('href="/en/u/3"');
-		expect(body).toMatch(/class="what[^"]*">(<!--[^>]*-->)?\s*Edited\b/);
+		expect(body).toMatch(/class="did[^"]*">\s*Edited\b/);
 		expect(head).toContain('<title>Batmend Ganbaatar · Gege Toli</title>');
 		expect(head).toContain('<link rel="canonical" href="https://toli.gege.mn/en/u/1"/>');
 	});
@@ -177,7 +177,7 @@ describe('/u/[n]', () => {
 	it('says so once when someone has not reviewed or changed anything', async () => {
 		const { body } = await profile('en', '4');
 		expect(body).toContain(m.info_noWork({}, { locale: 'en' }));
-		expect(body).not.toContain(m.info_noReviews({}, { locale: 'en' }));
+		expect(body).not.toContain('Reviewed entries');
 		expect(body).not.toContain('class="tally');
 	});
 

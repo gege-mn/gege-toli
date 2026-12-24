@@ -1,10 +1,10 @@
 <script lang="ts">
-	// Adding a passkey (with a name for it) or confirming one, with what came
-	// of it. Both need JavaScript, as the browser's passkey prompt does: the
-	// button wakes once the page runs, and says so where it cannot.
+	// Adding a passkey (with a name for it) or confirming one, and what went wrong with it; that it
+	// was done is said by the page, which may not show this any more by then. Both need JavaScript,
+	// as the browser's passkey prompt does: the button wakes once the page runs, and says so where
+	// it cannot.
 	import { onMount } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
-	import { isVertical } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
@@ -14,8 +14,8 @@
 
 	type Props = {
 		kind: 'add' | 'confirm';
-		/** After it worked: reload what the page shows. */
-		ondone?: () => unknown;
+		/** After it worked: says so, and reloads what the page shows. */
+		ondone: () => unknown;
 		variant?: 'primary' | 'secondary';
 		/** Opens the browser's prompt as soon as the page runs, as when an editor action sent the person here. */
 		auto?: boolean;
@@ -23,7 +23,6 @@
 
 	let { kind, ondone, variant = 'primary', auto = false }: Props = $props();
 
-	const vertical = isVertical();
 	let running = $state(false);
 	let busy = $state(false);
 	let name = $state('');
@@ -54,13 +53,13 @@
 		outcome = result;
 		if (result.ok) {
 			name = '';
-			await ondone?.();
+			await ondone();
 		}
 		await land(form, result.ok);
 	}
 </script>
 
-<form bind:this={form} class={['passkey-action', vertical && 'upright']} onsubmit={(e) => run(e)}>
+<form bind:this={form} onsubmit={(e) => run(e)}>
 	{#if kind === 'add'}
 		<TextField
 			label={m.account_passkeyName}
@@ -74,7 +73,6 @@
 	{/if}
 	<Button
 		type="submit"
-		icon="key"
 		label={kind === 'add' ? m.account_passkeyAdd : m.account_passkeyConfirm}
 		{variant}
 		{busy}
@@ -82,13 +80,7 @@
 	/>
 	{#if busy}
 		<Notice live text={m.account_passkeyWaiting} />
-	{:else if outcome?.ok}
-		<Notice
-			tone="success"
-			live
-			text={kind === 'add' ? m.account_passkeyAdded : m.account_passkeyConfirmed}
-		/>
-	{:else if outcome}
+	{:else if outcome && !outcome.ok}
 		<Notice tone="error" text={FAILED[outcome.reason]} />
 	{/if}
 	<noscript>
@@ -97,15 +89,13 @@
 </form>
 
 <style>
-	.passkey-action {
-		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.75rem;
+	form {
+		display: grid;
+		gap: 1.25rem;
+		max-width: 26rem;
 	}
 
-	.upright {
-		flex-direction: row;
-		max-height: 100%;
+	form > :global(.button) {
+		justify-self: start;
 	}
 </style>

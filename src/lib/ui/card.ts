@@ -1,5 +1,5 @@
 /** The site's share card, 1200 x 630 PNG, drawn by scripts/og-card.ts. A new drawing takes a new name. */
-export const CARD = '/og/toli-1.png';
+export const CARD = '/og/toli-2.png';
 
 /**
  * The share card of one entry (src/lib/server/card/). Its address changes with the entry, since

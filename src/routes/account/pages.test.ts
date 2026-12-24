@@ -22,8 +22,11 @@ function looksRight(locale: Locale, body: string) {
 	if (locale === 'mn-Mong') {
 		// The spans that hold the words; a column made of spans (the bichig field's) holds none itself.
 		const columns = [...body.matchAll(/<span class="[^"]*\bmongol\b[^"]*"([^>]*)>([^<]+)</g)];
-		expect(columns.length).toBeGreaterThan(2);
-		for (const [span, attrs] of columns) expect(attrs, span).toContain('aria-hidden="true"');
+		expect(columns.length).toBeGreaterThan(1);
+		for (const [span, attrs] of columns) {
+			// A number or a day is read as it stands.
+			if (!attrs.includes('lang="und-Latn"')) expect(attrs, span).toContain('aria-hidden="true"');
+		}
 		expect(body).toContain('lang="mn-Cyrl"');
 	}
 	const outside = body.replace(/<span class="[^"]*\bmongol\b[^"]*"[^>]*>[^<]*</g, '');
@@ -32,8 +35,32 @@ function looksRight(locale: Locale, body: string) {
 
 const page = (data: object, form: object | null = null) => ({ data, form, params: {} }) as never;
 
+const KEY = { id: 'k1', name: null, createdAt: '2026-11-27T10:00:00.000Z', usedAt: null };
+
 describe.each(locales)('the account pages in %s', (locale) => {
 	const vertical = locale === 'mn-Mong';
+	const account = (data: object, form: object | null = null) =>
+		renderIn(
+			locale,
+			AccountPage,
+			page(
+				{
+					number: 40,
+					role: 'contributor',
+					display: 'named',
+					values: nameValues(NAME),
+					passkeys: [],
+					passkeyFresh: false,
+					passkeyRecent: false,
+					editor: false,
+					check: false,
+					redirectTo: null,
+					...data
+				},
+				form
+			),
+			{ path: '/account', routeId: '/account' }
+		).body;
 
 	it('ask for an address and the Turnstile check, in columns on the bichig site', () => {
 		const { body, head } = renderIn(
@@ -111,9 +138,10 @@ describe.each(locales)('the account pages in %s', (locale) => {
 			{ path: '/account/setup', routeId: '/account/setup' }
 		);
 		looksRight(locale, body);
-		for (const field of ['bichig.given', 'cyrillic.given', 'latin.father', 'bichig.family'])
+		for (const field of ['bichig.given.roman', 'cyrillic.given', 'latin.father', 'cyrillic.family'])
 			expect(body).toContain(`name="${field}"`);
-		expect(body).toContain('name="bichig.given.roman"');
+		// Without JavaScript only the romanization posts: the script's own field could not follow it.
+		expect(body).not.toContain('name="bichig.given"');
 		expect(body).toContain('type="radio"');
 		expect(body).toContain('name="terms"');
 		expect(body).toMatch(/href="[^"]*\/terms"/);
@@ -155,28 +183,19 @@ describe.each(locales)('the account pages in %s', (locale) => {
 		expect(body).toContain('role="alert"');
 	});
 
-	it('show the account: number, role, passkeys, sign out and delete', () => {
-		const { body } = renderIn(
-			locale,
-			AccountPage,
-			page({
-				number: 1,
-				role: 'owner',
-				display: 'named',
-				values: nameValues(NAME),
-				passkeys: [
-					{ id: 'k1', name: 'Laptop', createdAt: '2026-11-27T10:00:00.000Z', usedAt: null }
-				],
-				passkeyFresh: false,
-				passkeyRecent: false,
-				editor: true,
-				check: false,
-				redirectTo: null
-			}),
-			{ path: '/account', routeId: '/account' }
-		);
+	it('show the account: name, number, passkeys, what was done, signing out', () => {
+		const body = account({
+			number: 1,
+			role: 'owner',
+			editor: true,
+			passkeys: [{ id: 'k1', name: 'Laptop', createdAt: '2026-11-27T10:00:00.000Z', usedAt: null }]
+		});
 		looksRight(locale, body);
-		expect(body).toMatch(/>\s*1\s*</);
+		expect(skippedHeading(body)).toBeNull();
+		expect(body).toContain('Баяр Дорж');
+		expect(body).toContain('№ 1<');
+		expect(body).toMatch(/href="[^"]*\/u\/1"/);
+		expect(body).toMatch(/href="[^"]*\/suggestions\?person=1"/);
 		expect(body).toContain('Laptop');
 		expect(body).toContain(locale === 'en' ? 'Nov 27, 2026' : '2026.11.27');
 		expect(body).toMatch(/action="[^"]*\/signout"/);
@@ -186,24 +205,44 @@ describe.each(locales)('the account pages in %s', (locale) => {
 		expect(body).not.toContain('action="?/delete"');
 	});
 
-	it('let a contributor delete their account, saying what stays', () => {
-		const { body } = renderIn(
-			locale,
-			AccountPage,
-			page({
-				number: 40,
-				role: 'contributor',
-				display: 'numbered',
-				values: nameValues(NAME),
-				passkeys: [],
-				passkeyFresh: false,
-				passkeyRecent: false,
-				editor: false,
-				check: false,
-				redirectTo: null
-			}),
-			{ path: '/account', routeId: '/account' }
+	it('ask an editor for a passkey at the head: to add one, then to confirm it', () => {
+		const none = account({ role: 'editor', editor: true });
+		expect(none).toContain('id="editor-title"');
+		expect(none.match(/name="passkey-name"/g)).toHaveLength(1);
+		const added = account({ role: 'editor', editor: true, passkeys: [KEY] });
+		expect(added).toContain('id="editor-title"');
+		expect(added).not.toContain('name="passkey-name"');
+		const confirmed = account({
+			role: 'editor',
+			editor: true,
+			passkeys: [KEY],
+			passkeyFresh: true,
+			passkeyRecent: true
+		});
+		expect(confirmed).not.toContain('id="editor-title"');
+		expect(confirmed.match(/name="passkey-name"/g)).toHaveLength(1);
+	});
+
+	it('keep a refused name open, with what was typed and what is wrong', () => {
+		const closed = account({});
+		expect(closed).not.toMatch(/<details[^>]* open/);
+		const body = account(
+			{},
+			{
+				form: 'name',
+				values: { ...nameValues(NAME), 'latin.family': 'borjigin' },
+				errors: [{ code: 'script', field: 'latin.family' }]
+			}
 		);
+		// The form, and in it the family name, which is folded while nothing is in it.
+		expect(body.match(/<details[^>]* open/g)).toHaveLength(2);
+		expect(body).toContain('value="borjigin"');
+		expect(body).toContain('role="alert"');
+		expect(skippedHeading(body)).toBeNull();
+	});
+
+	it('let a contributor delete their account, saying what stays', () => {
+		const body = account({ display: 'numbered' });
 		expect(body).toContain('action="?/delete"');
 		expect(body).toContain('name="sure"');
 		expect(body).not.toContain('id="editor-title"');
@@ -220,7 +259,7 @@ describe.each(locales)('the account pages in %s', (locale) => {
 		expect(skippedHeading(setup)).toBeNull();
 		// The preview is not a live region: it would be read out at every key typed.
 		expect(setup).not.toContain('aria-live="polite"><h');
-		expect(setup).toMatch(/<section class="preview[^"]*" aria-labelledby="[^"]*">/);
+		expect(setup).toMatch(/<section class="[^"]*\bpreview\b[^"]*" aria-labelledby="[^"]*">/);
 		expect(setup).toContain('№ 12');
 	});
 });

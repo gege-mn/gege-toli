@@ -1,95 +1,104 @@
 <script lang="ts">
-	// A request that waits for a second editor: what it asks, about whom, who
-	// asked and when, and why.
+	// A request that waits for a second editor: about whom, what it asks, who
+	// asked and when, and why; then what can be done with it.
+	import type { Snippet } from 'svelte';
 	import type { Contributor } from '#lib/contributors.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { RoleRequest } from '#lib/server/editorial/people.ts';
 	import { isVertical } from '#lib/shell/locale.ts';
-	import Badge from '#lib/ui/Badge.svelte';
-	import Figure from '#lib/ui/Figure.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import { sayDate } from '#lib/ui/format.ts';
+	import When from '#lib/ui/When.svelte';
 	import FreeText from './FreeText.svelte';
 	import { REQUEST } from './labels.ts';
 	import PersonName from './PersonName.svelte';
+	import RoleStep from './RoleStep.svelte';
 
 	type Props = {
 		request: RoleRequest;
 		names: Record<number, Contributor['name'] | null>;
 		/** Name the person it is about: off on that person's own page. */
 		subject?: boolean;
+		children?: Snippet;
 	};
 
-	let { request, names, subject = true }: Props = $props();
+	let { request, names, subject = true, children }: Props = $props();
 
 	const vertical = isVertical();
 </script>
 
-<div class={['item', vertical && 'v']}>
-	<span class="what">
-		<Badge label={REQUEST[request.action]} tone="warn" icon="review" />
+<div class={['request', vertical ? 'v' : 'h']}>
+	<p class="what">
 		{#if subject}<PersonName id={request.subject} name={names[request.subject]} />{/if}
-	</span>
-	<span class="meta">
-		<Text of={m.admin_askedBy} />
-		<PersonName id={request.firstBy} name={names[request.firstBy]} />
-		<span class="figure date"><Figure of={sayDate(request.createdAt)} /></span>
-	</span>
-	{#if request.reason}<FreeText text={request.reason} />{/if}
+		<span><Text of={REQUEST[request.action]} /></span>
+		{#if request.action === 'demote' && request.toRole}
+			<span class="dim"><RoleStep from={request.fromRole} to={request.toRole} /></span>
+		{/if}
+	</p>
+	<p class="asked dim">
+		<span class="by">
+			<Text of={m.admin_askedBy} />
+			<PersonName id={request.firstBy} name={names[request.firstBy]} />
+		</span>
+		<When at={request.createdAt} />
+	</p>
+	{#if request.reason}<p class="why"><FreeText text={request.reason} /></p>{/if}
+	{@render children?.()}
 </div>
 
 <style>
-	.item {
+	p {
+		margin: 0;
+	}
+
+	.dim {
+		color: var(--color-dim);
+	}
+
+	.what,
+	.asked,
+	.by {
 		display: flex;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.375rem;
-		min-width: 0;
-	}
-
-	.what {
-		display: inline-flex;
 		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.375rem 0.625rem;
-		font-size: 1.0625rem;
+		align-items: baseline;
+		gap: 0.25rem 0.75rem;
 	}
 
-	.item > :global(q) {
-		color: var(--color-ink);
+	.by {
+		gap: 0.375rem;
+	}
+
+	.asked {
 		font-size: 0.9375rem;
+	}
+
+	.why {
+		max-width: 40rem;
 		line-height: 1.5;
 	}
 
-	.meta {
-		display: inline-flex;
-		flex-wrap: wrap;
-		align-items: baseline;
+	.h {
+		display: grid;
 		gap: 0.375rem;
-		color: var(--color-dim);
-		font-size: 0.9375rem;
-	}
-
-	.date {
-		color: var(--color-dim);
 	}
 
 	.v {
-		flex-direction: row;
-		gap: 0.625rem;
-		max-height: 100%;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.25rem;
 	}
 
 	.v .what,
-	.v .meta {
+	.v .asked {
+		align-items: flex-start;
+		font-size: 1.1875rem;
+	}
+
+	.v .by {
 		flex-direction: column;
-		flex-wrap: nowrap;
 		align-items: center;
-		max-height: 100%;
 	}
 
 	.v :global(.mongol) {
-		--leading: 1.4;
-		max-height: 12rem;
+		--leading: 1.3;
 	}
 </style>

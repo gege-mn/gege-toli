@@ -43,7 +43,7 @@
 	let own = $state<Label>();
 </script>
 
-<Field {id} {label} {hint} error={error ?? own} {optional} flat={!bichig} class={className}>
+<Field {id} {label} {hint} error={error ?? own} {optional} class={className}>
 	{#snippet children({ describedby, invalid })}
 		<textarea
 			{...rest}
@@ -63,29 +63,30 @@
 
 <style>
 	.area {
+		display: block;
 		width: 100%;
-		min-width: min(16rem, 100%);
-		padding: 0.625rem 0.875rem;
+		min-width: min(14rem, 100%);
+		padding: 0.5rem 0.75rem;
 		border: 1px solid var(--color-edge);
-		border-radius: var(--radius-md);
-		background: var(--color-sheet);
+		border-radius: var(--radius-sm);
+		background: none;
 		color: var(--color-ink);
 		font: inherit;
-		font-size: 1rem;
+		font-size: 1.0625rem;
 		line-height: 1.5;
 		resize: vertical;
-		transition: border-color 0.18s;
+		transition: border-color 0.15s;
 	}
 
 	/* The gap between columns. Set here, not through `--leading`: this block is
 	   not layered, so its line-height above would win over the utility's. */
 	.area.mongol {
-		line-height: 1.9;
 		min-width: 6rem;
-		max-height: 100%;
-		padding: 0.875rem 0.625rem;
+		max-width: 100%;
+		padding: 0.75rem 0.5rem;
 		font-family: var(--font-mongol);
-		font-size: 1.125rem;
+		font-size: 1.25rem;
+		line-height: 1.6;
 		resize: horizontal;
 	}
 
@@ -95,16 +96,16 @@
 	}
 
 	.area:hover {
-		border-color: color-mix(in srgb, var(--color-ink) 75%, transparent);
-	}
-
-	.area:focus-visible {
-		border-color: var(--color-acc);
-		outline-offset: 0;
-		border-radius: var(--radius-md);
+		border-color: var(--color-ink);
 	}
 
 	.area[aria-invalid='true'] {
 		border-color: var(--color-danger);
+	}
+
+	.area:focus-visible {
+		border-color: var(--color-acc);
+		outline: 1px solid var(--color-acc);
+		outline-offset: 0;
 	}
 </style>

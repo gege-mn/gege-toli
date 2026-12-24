@@ -11,10 +11,19 @@ const STANDING: readonly Status[] = ['ruled', 'proposed', 'unreviewed'];
 
 /** Marks of a word that is out of use, or not one for company. */
 const UNFIT_TAG = /^(хууч|шоод|доромж|хараал|бүдүүлэг)/u;
-/** A sense that sends the reader to another word: «ааглахын үйлдүүлэх хэв», «шаргаах II». */
+/** A sense that sends the reader to another word: «ааглахын үйлдүүлэх хэв», «шаргаах II», «дотоод гэдгийн эсрэг утга». */
 const REFERS =
-	/(?<!\p{L})(үйлд\p{L}+ хэв|(үйлийн|үгийн|гэсний|гэдгийн) нэр|үзнэ үү|[IVX]+[\s.,;)]*$|(байн|үргэлжлэн) хөдлөх)/u;
+	/(?<!\p{L})(үйлд\p{L}+ хэв|(үйлийн|үгийн|гэсний|гэдгийн) нэр|үзнэ үү|[IVX]+[\s.,;)]*$|(байн|үргэлжлэн) хөдлөх|гэд(гийн|эгтэй)|эс(рэг утга|эргүүцэл))/u;
 const UNFIT_TEXT = /бэлэг эрхтэн|бэлгийн|өтгөн гадагш|шээс|садар|янхан|хараалын/u;
+
+/** Whether a word is told by itself: «солиутах», «солиу байдалтай болох». */
+function toldByKin(headword: string, text: string): boolean {
+	const stem = headword.slice(0, Math.max(3, Math.min(4, headword.length - 2)));
+	return text
+		.toLowerCase()
+		.split(/\P{L}+/u)
+		.some((word) => word.startsWith(stem) || (word.length >= 3 && headword.startsWith(word)));
+}
 
 function fits(word: Word, definitions: readonly Definition[] | undefined): boolean {
 	const sense = definitions?.[0]?.senses[0];
@@ -26,6 +35,8 @@ function fits(word: Word, definitions: readonly Definition[] | undefined): boole
 		/^\p{L}{3,}$/u.test(word.cyrillic[0]) &&
 		sense.text.length >= 15 &&
 		sense.text.length <= 140 &&
+		sense.examples !== undefined &&
+		!toldByKin(word.cyrillic[0], sense.text) &&
 		!sense.tags?.some((t) => UNFIT_TAG.test(t)) &&
 		!REFERS.test(sense.text) &&
 		!UNFIT_TEXT.test(sense.text)

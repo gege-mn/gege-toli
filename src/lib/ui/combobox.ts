@@ -79,7 +79,7 @@ export class Latest<T> {
 
 export interface ListState {
 	open: boolean;
-	/** The option under the keyboard, or -1 for none (the field itself). */
+	/** The marked option, or -1 while there is none. */
 	active: number;
 	count: number;
 }
@@ -95,58 +95,44 @@ export type KeyResult =
 	| { do: 'clear'; state: ListState };
 
 const closed = (s: ListState): ListState => ({ ...s, open: false, active: -1 });
+const at = (s: ListState, active: number): KeyResult => ({
+	do: 'move',
+	state: { ...s, open: true, active: Math.max(0, Math.min(active, s.count - 1)) }
+});
 
 /**
- * A key in the field, as the ARIA combobox pattern has it: ↓ and ↑ open the list
- * and walk it, round from the last option to the first and through the field;
- * Enter takes the option under the keyboard, or else submits the form; Escape
- * closes the list, and a second Escape empties the field. In a field that stands in
- * a column (`column`), with its options to the right of it, → and ← walk them, and ↓
- * and ↑ move in what is typed, until an option is under the keyboard or the caret is
- * at the end of it, from where ↓ goes on into the list.
+ * A key in the field, whose options stand in a row under it, the first one marked as soon as
+ * there are any (ARIA's list autocomplete with automatic selection). ↓ and ↑ walk along them;
+ * so do → once the caret is at the end of what is typed, and ← on the way back, but ← on the
+ * first moves in the text. Enter takes the marked one, or else submits the form; Escape closes
+ * the list, and a second one empties the field.
  */
-export function onKey(
-	state: ListState,
-	key: string,
-	alt = false,
-	column?: { atEnd: boolean }
-): KeyResult {
+export function onKey(state: ListState, key: string, { atEnd }: { atEnd: boolean }): KeyResult {
 	const { open, active, count } = state;
-	if (column && !alt) {
-		const walking = open && active >= 0;
-		if (key === 'ArrowRight') return open ? onKey(state, 'ArrowDown') : { do: 'none' };
-		if (key === 'ArrowLeft') return walking ? onKey(state, 'ArrowUp') : { do: 'none' };
-		if (key === 'ArrowDown' && !walking && !column.atEnd) return { do: 'none' };
-		if (key === 'ArrowUp' && !walking) return { do: 'none' };
-	}
 	switch (key) {
-		case 'ArrowDown': {
+		case 'ArrowRight':
+			return open && count > 0 && (atEnd || active > 0) ? at(state, active + 1) : { do: 'none' };
+		case 'ArrowLeft':
+			return open && active > 0 ? at(state, active - 1) : { do: 'none' };
+		case 'ArrowDown':
 			if (count === 0) return { do: 'none' };
-			if (!open) return { do: 'move', state: { ...state, open: true, active: alt ? -1 : 0 } };
-			return { do: 'move', state: { ...state, active: active + 1 >= count ? -1 : active + 1 } };
-		}
-		case 'ArrowUp': {
-			if (count === 0) return { do: 'none' };
-			if (!open) return { do: 'move', state: { ...state, open: true, active: count - 1 } };
-			if (alt) return { do: 'close', state: closed(state) };
-			return { do: 'move', state: { ...state, active: active <= -1 ? count - 1 : active - 1 } };
-		}
+			return at(state, open ? active + 1 : 0);
+		case 'ArrowUp':
+			return open && count > 0 ? at(state, active - 1) : { do: 'none' };
 		case 'Enter':
-			if (open && active >= 0 && active < count) {
-				return { do: 'choose', index: active, state: closed(state) };
-			}
-			return { do: 'none' };
+			return open && active >= 0 && active < count
+				? { do: 'choose', index: active, state: closed(state) }
+				: { do: 'none' };
 		case 'Escape':
-			if (open) return { do: 'close', state: closed(state) };
-			return { do: 'clear', state: closed(state) };
+			return { do: open ? 'close' : 'clear', state: closed(state) };
 		default:
 			return { do: 'none' };
 	}
 }
 
-/** The state after the list is given new options: open if there are any, nothing under the keyboard. */
+/** The state after the list is given new options: open if there are any, the first one marked. */
 export const withOptions = (count: number, focused: boolean): ListState => ({
 	open: focused && count > 0,
-	active: -1,
+	active: count > 0 ? 0 : -1,
 	count
 });

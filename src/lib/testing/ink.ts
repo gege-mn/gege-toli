@@ -36,6 +36,13 @@ export const PAGES: {
 	{ id: 'search, short words', path: '/search?q=ийм' },
 	{ id: 'search, long words', path: '/search?q=халдваргүйжүүл' },
 	{ id: 'search, nothing found', path: '/search?q=щщщщ' },
+	{ id: 'search, people', path: '/search?q=бат-эрдэнэ&in=people' },
+	{ id: 'names', path: '/names' },
+	{ id: 'names, one letter', path: '/names?letter=Ч' },
+	{ id: 'countries', path: '/countries' },
+	{ id: 'places', path: '/places' },
+	{ id: 'bodies', path: '/bodies' },
+	{ id: 'abbreviations', path: '/abbreviations' },
 	{ id: 'spelling', path: '/s/аа' },
 	{ id: 'spelling, long', path: '/s/шударгадуулах' },
 	{ id: 'spelling, none', path: '/s/щщщщ', status: 404 },
@@ -45,6 +52,11 @@ export const PAGES: {
 	{ id: 'entry, misspelt', path: '/w/10583' },
 	{ id: 'entry, long', path: `/w/${LONG}` },
 	{ id: 'entry, longest', path: `/w/${LONGEST}` },
+	{ id: 'entry, longest phrase', path: '/w/108308' },
+	{ id: 'entry, many meanings', path: '/w/6633' },
+	{ id: 'person, longest', path: '/w/137505' },
+	{ id: 'country, longest', path: '/w/109221' },
+	{ id: 'body, longest', path: '/w/109617' },
 	{ id: 'history', path: '/w/3230/history' },
 	{ id: 'history, long', path: `/w/${LONG}/history` },
 	{ id: 'changes', path: '/changes' },
@@ -116,7 +128,7 @@ export async function signIn(context: BrowserContext, baseURL: string, seeded: S
 	]);
 }
 
-/** Text with a digit in it that does not lie on its side with the column. */
+/** Numbers standing one digit over another in a column of bichig, where they should lie on their side. */
 export const uprightDigits = (page: Page): Promise<string[]> =>
 	page.evaluate(() => {
 		const found = new Set<string>();
@@ -125,35 +137,20 @@ export const uprightDigits = (page: Page): Promise<string[]> =>
 			const e = walker.currentNode.parentElement;
 			const text = walker.currentNode.textContent ?? '';
 			if (!e || !/[0-9᠐-᠙]/.test(text)) continue;
-			if (e.closest('script, style, noscript, template, option, textarea')) continue;
+			if (e.closest('script, style, noscript, template, option, textarea, .vh')) continue;
 			if (!e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
 			const s = getComputedStyle(e);
-			if (s.clipPath === 'inset(50%)' || e.closest('.vh')) continue;
-			if (
-				!s.writingMode.startsWith('vertical') ||
-				s.textOrientation === 'upright' ||
-				s.textCombineUpright !== 'none'
-			)
+			const upright = s.textOrientation === 'upright' || s.textCombineUpright !== 'none';
+			if (/[᠐-᠙]/.test(text) || (s.writingMode.startsWith('vertical') && upright))
 				found.add(`"${text.trim().slice(0, 32)}" in ${e.tagName.toLowerCase()}.${e.className}`);
 		}
 		return [...found];
 	});
 
-export type Box = { left: number; top: number; right: number; bottom: number };
-
 /** What is wrong with the page's ink, said in words; nothing when every word is in its place. */
-export const problems = async (page: Page) => (await inked(page, {})).problems;
-
-/**
- * What is wrong with the page's ink, and where the ink of some of its parts
- * stands, each part the first that matches its selector; null where it has none.
- */
-export function inked<K extends string>(
-	page: Page,
-	parts: Record<K, string>
-): Promise<{ problems: string[]; ink: Record<K, Box | null> }> {
+export function problems(page: Page): Promise<string[]> {
 	return page.evaluate(
-		({ SLACK, parts }) => {
+		({ SLACK }) => {
 			type Box = { left: number; top: number; right: number; bottom: number };
 			type Ink = {
 				what: string;
@@ -222,18 +219,23 @@ export function inked<K extends string>(
 						s[`border${side}Style`] !== 'none' &&
 						!transparent(s[`border${side}Color`])
 				);
-			const isCanvas = (e: Element) => e.matches('.canvas');
 
 			const found: string[] = [];
 			const inks: Ink[] = [];
 
+			const stays = (from: Element) => {
+				for (let e: Element | null = from; e && e !== document.body; e = e.parentElement)
+					if (/sticky|fixed/.test(style(e).position)) return e;
+				return null;
+			};
+
 			/** Walks out from a piece of ink: in each box it is in, cut by none, seen where it shows. */
 			function place(what: string, node: Node, start: Element, ink: Box, icon: boolean) {
 				const layer =
-					// Open over the page, on a ground of its own.
+					// Open over the page, or staying in the window as it scrolls: on a ground of its own.
 					start.closest('dialog[open], [popover], [role="listbox"]') ??
-					start.closest('main, footer.end, footer')?.closest('main, footer.end, .canvas, footer') ??
-					start.closest('header, nav, .rail, dialog, [popover]') ??
+					stays(start) ??
+					start.closest('main, body > header, footer') ??
 					document.body;
 				const seen = { ...ink };
 				const full = { ...ink };
@@ -250,7 +252,7 @@ export function inked<K extends string>(
 					}
 					const r = e.getBoundingClientRect();
 					const inline = s.display === 'inline';
-					const page = e.matches('main, .shell, .body:not(dialog *), .canvas, footer');
+					const page = e.matches('main, .shell, footer');
 					if (!inline && !page && !gone) {
 						const box = {
 							left: r.left + parseFloat(s.borderLeftWidth),
@@ -274,7 +276,7 @@ export function inked<K extends string>(
 							!ellipsis &&
 							!scrolls(s.overflowX) &&
 							!scrolls(s.overflowY) &&
-							(drawn(s) || e.matches('li, tr, button, summary'))
+							drawn(s)
 						) {
 							found.push(
 								`${what} ${at(seen)} leaves ${label(e)} ${at(box)} by ${Math.round(out)}px`
@@ -314,14 +316,6 @@ export function inked<K extends string>(
 					if (s.position === 'absolute' || s.position === 'fixed') {
 						floating = true;
 						contained = false;
-					}
-					if (isCanvas(e)) {
-						// The page scrolls sideways here; down it only in a short window.
-						if (s.overflowY === 'hidden' && contained && seen.bottom > r.bottom + SLACK)
-							found.push(
-								`${what} ${at(seen)} runs past the canvas, cut at ${Math.round(r.bottom)}`
-							);
-						break;
 					}
 				}
 				inks.push({
@@ -426,31 +420,15 @@ export function inked<K extends string>(
 				}
 			}
 
-			const across = document.documentElement.dataset.mode !== 'vertical';
-			if (across) {
-				for (const ink of inks) {
-					if (ink.icon || ink.layer.matches('header, nav, .rail')) continue;
-					if (ink.seen.right > innerWidth + SLACK || ink.seen.left < -SLACK)
-						found.push(`${ink.what} ${at(ink.seen)} runs off the window`);
-				}
+			for (const ink of inks) {
+				if (ink.icon) continue;
+				if (ink.seen.right > innerWidth + SLACK || ink.seen.left < -SLACK)
+					found.push(`${ink.what} ${at(ink.seen)} runs off the window`);
 			}
-			const ink = {} as Record<K, Box | null>;
-			for (const [name, selector] of Object.entries(parts as Record<K, string>) as [K, string][]) {
-				const part = document.querySelector(selector);
-				const boxes = part
-					? inks.filter((i) => !i.icon && part.contains(i.element)).map((i) => i.full)
-					: [];
-				ink[name] = boxes.length
-					? {
-							left: Math.min(...boxes.map((b) => b.left)),
-							top: Math.min(...boxes.map((b) => b.top)),
-							right: Math.max(...boxes.map((b) => b.right)),
-							bottom: Math.max(...boxes.map((b) => b.bottom))
-						}
-					: null;
-			}
-			return { problems: [...new Set(found)], ink };
+			const wide = document.documentElement.scrollWidth - innerWidth;
+			if (wide > 0) found.push(`the page is ${wide}px wider than the window`);
+			return [...new Set(found)];
 		},
-		{ SLACK, parts }
+		{ SLACK }
 	);
 }

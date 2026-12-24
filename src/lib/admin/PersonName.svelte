@@ -23,50 +23,52 @@
 	const vertical = isVertical();
 </script>
 
-{#snippet inside()}
-	{#if name}<Name person={{ id, name }} class="script" />{/if}
-	{#if !name || number}<span class="number"><Figure of={sayNumbered(id)} /></span>{/if}
-{/snippet}
-
-{#if link}
-	<a class={['person', vertical && 'v', className]} href={localize(`/admin/people/${id}`)}>
-		{@render inside()}
-	</a>
-{:else}
-	<span class={['person', vertical && 'v', className]}>{@render inside()}</span>
-{/if}
+<svelte:element
+	this={link ? 'a' : 'span'}
+	class={['person', vertical && 'v', className]}
+	href={link ? localize(`/admin/people/${id}`) : undefined}
+>
+	{#if name}<Name person={{ id, name }} />{/if}
+	{#if !name || number}
+		<span class={['number', name && 'beside']}><Figure of={sayNumbered(id)} /></span>
+	{/if}
+</svelte:element>
 
 <style>
 	.person {
 		display: inline-flex;
 		align-items: baseline;
-		gap: 0.375rem;
-		color: inherit;
-	}
-
-	a.person {
+		gap: 0.375em;
+		color: var(--color-ink);
 		text-decoration: none;
 	}
 
-	a.person:hover :global(.script) {
+	a.person {
+		font-weight: 500;
+	}
+
+	a.person:hover {
 		color: var(--color-acc);
 	}
 
 	.number {
-		color: var(--color-dim);
-		font-size: 0.875em;
-		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
 	}
 
-	/* In a column: the name down, the number standing under it. */
+	.beside {
+		color: var(--color-dim);
+		font-size: 0.75em;
+		font-weight: 400;
+	}
+
+	/* In a column: the name down, the number on its side under it. */
 	.v {
 		flex-direction: column;
 		align-items: center;
-		max-height: 100%;
 	}
 
-	.v :global(.script) {
-		max-height: 12rem;
+	.v :global(.mongol) {
+		--leading: 1.3;
+		max-height: var(--down);
 	}
 </style>

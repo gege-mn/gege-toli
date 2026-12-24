@@ -6,6 +6,7 @@ import { m } from '#lib/paraglide/messages.js';
 import { isBichig, SPOKEN } from '#lib/shell/locale.ts';
 import { termLabel, termMeaning } from '#lib/ui/format.ts';
 import type { Message, Words } from '#lib/ui/words.ts';
+import type { FieldDiff } from './diff.ts';
 
 export function reasonWords(code: string | null): Words | null {
 	const r = REASONS.find((r) => r.code === code);
@@ -20,7 +21,7 @@ export const reasonMeaning = (code: string): string | null => {
 export const STATE_LABEL: Record<string, Message> = {
 	open: m.ed_stateOpen,
 	proposed: m.ed_stateProposed,
-	pending: m.ed_statePending,
+	pending: m.ed_tabPending,
 	accepted: m.ed_stateAccepted,
 	rejected: m.ed_stateRejected,
 	withdrawn: m.ed_stateWithdrawn
@@ -49,6 +50,27 @@ export const KIND_LABEL: Record<string, Message> = {
 	new: m.ed_kindNew,
 	edit: m.ed_kindEdit,
 	split: m.ed_kindSplit
+};
+
+/** What each field of an entry is called where a suggestion changes it. */
+export const FIELD_NAME: Record<FieldDiff['field'], Message> = {
+	lang: m.language,
+	bichig: m.ed_fieldBichig,
+	roman: m.ed_fieldRoman,
+	cyrillic: m.ed_fieldCyrillic,
+	short: m.ed_fieldShort,
+	en: m.ed_fieldEn,
+	kind: m.ed_fieldKind,
+	pos: m.ed_fieldPos,
+	names: m.ed_fieldNames,
+	code: m.ed_fieldCode,
+	within: m.ed_fieldWithin,
+	origin: m.ed_fieldOrigin,
+	bearers: m.ed_fieldBearers,
+	misspellings: m.ed_fieldMisspellings,
+	unstableN: m.ed_fieldUnstableN,
+	variantOf: m.ed_fieldVariantOf,
+	replacedBy: m.ed_fieldReplacedBy
 };
 
 /** A message for search engines and shared links: Cyrillic on the bichig site. */

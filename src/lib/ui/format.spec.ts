@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { formatDate, formatNumber, roleLabel, statusLabel } from './format';
 
 describe('numbers and dates', () => {
-	it('are Latin digits in every language, grouped by commas as titem groups them', () => {
+	it('are Latin digits in every language, grouped by commas', () => {
 		expect(formatNumber(53643)).toBe('53,643');
 		expect(formatNumber(7)).toBe('7');
 		expect(formatNumber(1234567)).toBe('1,234,567');

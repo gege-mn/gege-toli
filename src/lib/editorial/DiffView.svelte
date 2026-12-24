@@ -1,281 +1,224 @@
 <script lang="ts">
-	// What a suggestion changes in an entry, field by field: what it was and what it becomes,
-	// lists with what is added and removed. Fields it leaves as they are are not shown, nor the
-	// language and the romanization, which follow from the rest. A new word (`fresh`) has no
-	// before: its fields are listed as they will be. Across, one row a field; in the bichig
-	// site, one column a field, read from the left.
+	// What a suggestion changes in an entry, field by field: in a list what it adds and what it
+	// takes out, elsewhere what was and what it becomes. What it leaves as it is is not shown, nor
+	// the language and the romanization, which follow from the rest. With nothing before it
+	// (`fresh`) its fields are listed as they will be.
 	import { m } from '#lib/paraglide/messages.js';
-	import { isVertical, localize } from '#lib/shell/locale.ts';
-	import Bichig from '#lib/ui/Bichig.svelte';
-	import Figure from '#lib/ui/Figure.svelte';
-	import { kindLabel, posLabel, sayNumbered } from '#lib/ui/format.ts';
+	import { numbered } from '#lib/people.ts';
+	import Spelling from '#lib/shelf/Spelling.svelte';
+	import { localize } from '#lib/shell/locale.ts';
+	import { formatNumber, kindLabel, nameLabel, posLabel } from '#lib/ui/format.ts';
+	import { langOf } from '#lib/ui/html.ts';
+	import Misspellings from '#lib/ui/Misspellings.svelte';
+	import Part from '#lib/ui/Part.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import type { Label, Message } from '#lib/ui/words.ts';
-	import type { Kind, Pos } from '#lib/words.ts';
-	import type { FieldDiff } from './diff.ts';
+	import { spoken, type Label } from '#lib/ui/words.ts';
+	import type { Kind, Names, Pos } from '#lib/words.ts';
+	import Compared from './Compared.svelte';
+	import { spellingIn, type FieldDiff } from './diff.ts';
+	import Line from './Line.svelte';
+	import { FIELD_NAME } from './words.ts';
+
+	type Field = FieldDiff['field'];
+	type Value = string | number | boolean;
 
 	type Props = {
 		diff: readonly FieldDiff[];
-		/** Its heading, if it has one. */
 		title?: Label;
-		/** Shown when nothing changes. */
+		/** Said when nothing changes. */
 		empty?: Label;
-		/** A new word: what it will hold, with no before. */
+		/** A new word: what it will hold, with nothing before. */
 		fresh?: boolean;
+		/** Fields the page shows elsewhere. */
+		skip?: readonly Field[];
 		class?: string;
 	};
 
-	let { diff, title, empty = m.ed_previewEmpty, fresh = false, class: className }: Props = $props();
+	let {
+		diff,
+		title,
+		empty = m.ed_previewEmpty,
+		fresh = false,
+		skip = [],
+		class: className
+	}: Props = $props();
 
-	const vertical = isVertical();
-	const headingId = $props.id();
-	const HIDDEN = new Set(['lang', 'roman']);
 	const filled = (d: FieldDiff) =>
 		Array.isArray(d.after) ? d.after.length > 0 : d.after !== undefined && d.after !== '';
 	const changed = $derived(
-		diff.filter((d) => d.change !== 'same' && !HIDDEN.has(d.field) && (!fresh || filled(d)))
+		diff.filter(
+			(d) =>
+				d.change !== 'same' &&
+				d.field !== 'lang' &&
+				d.field !== 'roman' &&
+				!skip.includes(d.field) &&
+				(!fresh || filled(d))
+		)
 	);
+	const before = $derived(spellingIn(diff, 'before'));
+	const after = $derived(spellingIn(diff, 'after'));
 
-	const FIELD: Record<FieldDiff['field'], Message> = {
-		lang: m.language,
-		bichig: m.ed_fieldBichig,
-		roman: m.ed_fieldRoman,
-		cyrillic: m.ed_fieldCyrillic,
-		kind: m.ed_fieldKind,
-		pos: m.ed_fieldPos,
-		misspellings: m.ed_fieldMisspellings,
-		unstableN: m.ed_fieldUnstableN,
-		replacedBy: m.ed_fieldReplacedBy
-	};
+	/** The first of a list leads it: a list with another first, or only another order, is shown whole. */
+	const reordered = (d: { before: readonly unknown[]; after: readonly unknown[] }) =>
+		d.before.length > 0 && d.after.length > 0 && d.before[0] !== d.after[0];
+	const NONE: Partial<Record<Field, Value>> = { unstableN: false };
 </script>
 
-{#snippet value(field: FieldDiff['field'], v: string | number | boolean | undefined)}
-	{#if v === undefined}<span class="none">—</span>
-	{:else if field === 'bichig'}<Bichig text={String(v)} size="lg" />
-	{:else if field === 'roman'}<code class="side" lang="mn-Latn">{v}</code>
-	{:else if field === 'kind'}<Text of={kindLabel(v as Kind)} />
-	{:else if field === 'pos'}<Text of={posLabel(v as Pos)} />
-	{:else if field === 'unstableN'}<Text of={v ? m.ed_yes : m.ed_no} />
-	{:else if field === 'lang'}<Text of={m.ed_langMn} />
-	{:else if field === 'replacedBy'}<a class="figure" href={localize(`/w/${v}`)}>
-			<Figure of={sayNumbered(Number(v))} />
-		</a>
-	{:else}<span class="side">{v}</span>{/if}
+{#snippet one(field: Field, value: Value)}
+	{#if field === 'kind'}<Text of={kindLabel(value as Kind)} />
+	{:else if field === 'pos'}<Text of={posLabel(value as Pos)} />
+	{:else if field === 'names'}<Text of={nameLabel(value as Names)} />
+	{:else if field === 'unstableN'}<Text of={value ? m.ed_yes : m.ed_no} />
+	{:else if field === 'bearers'}{formatNumber(Number(value))}
+	{:else if field === 'within' || field === 'variantOf' || field === 'replacedBy'}
+		<a href={localize(`/w/${value}`)}>{numbered(Number(value))}</a>
+	{:else}<span lang={field === 'en' ? 'en' : langOf(String(value))}>{value}</span>{/if}
 {/snippet}
 
-<section
-	class={['diff', vertical ? 'v' : 'h', className]}
-	aria-labelledby={title ? headingId : undefined}
->
-	{#if title}<h2 id={headingId} class="title"><Text of={title} /></h2>{/if}
-	{#if changed.length === 0}
-		<p class="empty"><Text of={empty} /></p>
-	{:else}
-		<ul class="fields">
-			{#each changed as d (d.field)}
-				<li class={['field', d.change]}>
-					<span class="name"><Text of={FIELD[d.field]} /></span>
-					{#if d.field === 'cyrillic'}
-						<ul class="list side" lang="mn-Cyrl">
-							{#each d.after as c, i (c)}
-								<li class={[d.added.includes(c) && 'added', i === 0 && 'headword']}>
-									{#if d.added.includes(c) && !fresh}<ins>{c}</ins>{:else}{c}{/if}
-								</li>
-							{/each}
-							{#each d.removed as c (c)}<li class="removed"><del>{c}</del></li>{/each}
-						</ul>
-					{:else if d.field === 'misspellings'}
-						<ul class="list">
-							{#each d.after as s (s.bichig)}
-								{@const added = d.added.some((a) => a.bichig === s.bichig)}
-								<li class={[added && !fresh && 'added']}>
-									<Bichig text={s.bichig} twin={s.roman} twinLang="mn-Latn" />
-								</li>
-							{/each}
-							{#each d.removed as s (s.bichig)}
-								<li class="removed">
-									<del><Bichig text={s.bichig} twin={s.roman} twinLang="mn-Latn" /></del>
-								</li>
-							{/each}
-						</ul>
-					{:else if fresh}
-						<span class="now">{@render value(d.field, d.after)}</span>
-					{:else}
-						<span class="was">
-							<span class="tag"><Text of={m.ed_before} /></span>
-							<del>{@render value(d.field, d.before)}</del>
-						</span>
-						<span class="now">
-							<span class="tag"><Text of={m.ed_after} /></span>
-							<ins>{@render value(d.field, d.after)}</ins>
-						</span>
+{#snippet added(field: Field, value: Value)}
+	<ins><span class="vh">{spoken(m.history_added)}: </span>{@render one(field, value)}</ins>
+{/snippet}
+
+{#snippet removed(field: Field, value: Value)}
+	<del><span class="vh">{spoken(m.history_removed)}: </span>{@render one(field, value)}</del>
+{/snippet}
+
+{#snippet lines()}
+	<dl class="lines">
+		{#each changed as d (d.field)}
+			<Line label={FIELD_NAME[d.field]}>
+				{#if d.field === 'misspellings'}
+					{#if fresh || d.added.length > 0}
+						<Misspellings wrong={fresh ? d.after : d.added} right={after} />
 					{/if}
-				</li>
-			{/each}
-		</ul>
-	{/if}
-</section>
+					{#if !fresh && d.removed.length > 0}
+						<del class="whole">
+							<Text of={m.history_removed} />
+							<Misspellings wrong={d.removed} right={after} />
+						</del>
+					{/if}
+				{:else if d.field === 'bichig'}
+					<div class="script">
+						{#if fresh || d.before === undefined}
+							<span class="vh" lang="mn-Latn">{after.roman}</span>
+							<div aria-hidden="true"><Spelling text={after.bichig} columns={4} /></div>
+						{:else}
+							<Compared {before} {after} columns={3} />
+						{/if}
+					</div>
+				{:else if 'added' in d}
+					{#if fresh}
+						<p class="list">
+							{#each d.after as v (v)}<span>{@render one(d.field, v)}</span>{/each}
+						</p>
+					{:else}
+						{#if reordered(d)}
+							<p class="list was">
+								<span class="vh">{spoken(m.ed_before)}: </span>
+								{#each d.before as v (v)}<span>{@render one(d.field, v)}</span>{/each}
+							</p>
+							<p class="list">
+								<span class="vh">{spoken(m.ed_after)}: </span>
+								{#each d.after as v (v)}
+									{#if (d.added as Value[]).includes(v)}{@render added(d.field, v)}
+									{:else}<span>{@render one(d.field, v)}</span>{/if}
+								{/each}
+							</p>
+						{:else}
+							<p class="list">
+								{#each d.added as v (v)}{@render added(d.field, v)}{/each}
+								{#each d.removed as v (v)}{@render removed(d.field, v)}{/each}
+							</p>
+						{/if}
+					{/if}
+				{:else}
+					{@const was = d.before ?? NONE[d.field]}
+					{@const now = d.after ?? NONE[d.field]}
+					<p class="list">
+						{#if fresh && now !== undefined}<span>{@render one(d.field, now)}</span>
+						{:else}
+							{#if was !== undefined}{@render removed(d.field, was)}{/if}
+							{#if now !== undefined}{@render added(d.field, now)}{/if}
+						{/if}
+					</p>
+				{/if}
+			</Line>
+		{/each}
+	</dl>
+{/snippet}
+
+{#snippet all()}
+	{#if changed.length > 0}{@render lines()}
+	{:else}<p class="empty"><Text of={empty} /></p>{/if}
+{/snippet}
+
+<div class={['diff', className]}>
+	{#if title}<Part {title} small>{@render all()}</Part>{:else}{@render all()}{/if}
+</div>
 
 <style>
 	.diff {
-		display: flex;
-		gap: 0.75rem;
 		min-width: 0;
 	}
 
-	.title {
+	.lines {
+		display: grid;
+		gap: 0.875rem;
 		margin: 0;
-		font-size: 1rem;
-		font-weight: 600;
+	}
+
+	p {
+		margin: 0;
 	}
 
 	.empty {
-		margin: 0;
 		color: var(--color-dim);
 	}
 
-	.fields,
+	.empty :global(.mongol) {
+		--leading: 1.35;
+		font-size: 1.125rem;
+	}
+
 	.list {
 		display: flex;
-		gap: 0.5rem 1rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.field {
-		display: flex;
-		align-items: flex-start;
-		gap: 0.5rem 1rem;
-		padding: 0.625rem 0.75rem;
-		border-radius: var(--radius-sm);
-		background: var(--color-wash);
-	}
-
-	.name {
-		color: var(--color-dim);
-		font-size: 0.875rem;
-		font-weight: 500;
+		flex-wrap: wrap;
+		gap: 0.125rem 1rem;
+		overflow-wrap: anywhere;
 	}
 
 	.was,
-	.now {
-		display: flex;
-		align-items: flex-start;
-		gap: 0.375rem;
-	}
-
-	.tag {
-		color: var(--color-dim);
-		font-size: 0.75rem;
-	}
-
-	ins,
 	del {
-		text-decoration: none;
+		color: var(--color-dim);
 	}
 
 	ins {
-		color: var(--color-ok);
+		color: var(--color-acc);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.25em;
 	}
 
 	del {
-		color: var(--color-danger);
-	}
-
-	.removed del {
 		text-decoration: line-through;
 		text-decoration-thickness: 1px;
 	}
 
-	.headword {
-		font-weight: 600;
-	}
-
-	.list li.added :global(.mongol) {
-		color: var(--color-ok);
-	}
-
-	.list li.removed :global(.mongol) {
-		color: var(--color-danger);
-		opacity: 0.75;
-	}
-
-	.list li {
-		display: flex;
-		align-items: flex-start;
-		gap: 0.375rem;
-	}
-
-	.none {
-		color: var(--color-dim);
-	}
-
-	/* Across: a row a field, its name first. */
-	.h {
-		flex-direction: column;
-	}
-
-	.h .fields {
-		flex-direction: column;
-	}
-
-	.h .field {
+	.whole {
 		display: grid;
-		grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr) minmax(0, 1fr);
+		gap: 0.5rem;
+		margin-top: 1rem;
+		font-size: 0.9375rem;
+		text-decoration: none;
 	}
 
-	.h .field:has(.list) {
-		grid-template-columns: minmax(8rem, max-content) minmax(0, 1fr);
+	.whole:first-child {
+		margin-top: 0;
 	}
 
-	.h .list {
-		flex-wrap: wrap;
-	}
-
-	/* A phone: the field's name above, then before and after side by side. */
-	@media (width < 36rem) {
-		.h .field,
-		.h .field:has(.list) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-		}
-
-		.h .name {
-			grid-column: 1 / -1;
-		}
-
-		.h .field:has(.list) > :not(.name) {
-			grid-column: 1 / -1;
-		}
-	}
-
-	/* In columns: a column a field, read from the left. */
-	.v {
-		flex-direction: row;
-		align-items: flex-start;
-		max-height: 100%;
-	}
-
-	.v .fields,
-	.v .field,
-	.v .was,
-	.v .now {
-		flex-direction: row;
-		max-height: 100%;
-	}
-
-	.v .list {
-		flex-direction: column;
-		max-height: 100%;
-		flex-wrap: wrap;
-	}
-
-	.v .side {
-		writing-mode: vertical-lr;
-	}
-
-	.v :global(.mongol) {
-		--leading: 1.4;
-		max-height: 100%;
+	.script {
+		--max: 2.25rem;
+		--room: 10rem;
+		--across: 14rem;
 	}
 </style>

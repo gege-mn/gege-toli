@@ -46,7 +46,7 @@ describe('what a page tells search engines', () => {
 		expect(head).toContain(
 			'<meta property="og:url" content="http://localhost:4173/mn/suggestions"/>'
 		);
-		expect(head).toContain('content="http://localhost:4173/og/toli-1.png"');
+		expect(head).toContain(`content="http://localhost:4173${CARD}"`);
 		expect(head).not.toContain('toli.gege.mn');
 	});
 

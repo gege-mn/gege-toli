@@ -5,13 +5,11 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import type { RoleChange } from '#lib/server/admin/people.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
-	import Figure from '#lib/ui/Figure.svelte';
-	import Icon from '#lib/ui/Icon.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import { sayDate } from '#lib/ui/format.ts';
+	import When from '#lib/ui/When.svelte';
 	import FreeText from './FreeText.svelte';
 	import PersonName from './PersonName.svelte';
-	import RoleBadge from './RoleBadge.svelte';
+	import RoleStep from './RoleStep.svelte';
 
 	type Props = {
 		change: RoleChange;
@@ -24,71 +22,72 @@
 	const vertical = isVertical();
 </script>
 
-<div class={['item', vertical && 'v']}>
-	<a class="figure date" href={localize(`/log/${change.event}`)}>
-		<Figure of={sayDate(change.at)} />
-	</a>
+{#snippet by(label: typeof m.admin_by, id: number)}
+	<span class="by">
+		<Text of={label} />
+		<PersonName {id} name={names[id]} />
+	</span>
+{/snippet}
+
+<div class={['change', vertical && 'v']}>
 	{#if subject}<PersonName id={change.subject} name={names[change.subject]} />{/if}
-	<span class="roles">
-		<RoleBadge role={change.from} />
-		<Icon name={vertical ? 'chevron-down' : 'arrow-right'} size={16} />
-		<RoleBadge role={change.to} />
-	</span>
-	<span class="meta">
-		<Text of={m.admin_by} />
-		<PersonName id={change.actor} name={names[change.actor]} />
-		{#if change.first !== null}
-			<Text of={m.admin_askedBy} />
-			<PersonName id={change.first} name={names[change.first]} />
-		{/if}
-	</span>
-	{#if change.reason}<FreeText text={change.reason} />{/if}
+	<RoleStep from={change.from} to={change.to} />
+	<a class="when" href={localize(`/log/${change.event}`)}><When at={change.at} /></a>
+	{@render by(m.admin_by, change.actor)}
+	{#if change.first !== null}{@render by(m.admin_askedBy, change.first)}{/if}
+	{#if change.reason}<p class="why"><FreeText text={change.reason} /></p>{/if}
 </div>
 
 <style>
-	.item {
+	.change {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem 0.875rem;
+		align-items: baseline;
+		gap: 0.25rem 1rem;
 	}
 
-	.date {
-		color: var(--color-dim);
-		font-size: 0.875rem;
-		text-decoration: none;
-	}
-
-	.date:hover {
-		color: var(--color-acc);
-	}
-
-	.roles,
-	.meta {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.375rem;
-	}
-
-	.meta {
-		flex-wrap: wrap;
+	.when,
+	.by {
 		color: var(--color-dim);
 		font-size: 0.9375rem;
 	}
 
-	.v {
-		flex-wrap: nowrap;
-		align-items: flex-start;
+	.when {
+		text-decoration: none;
 	}
 
-	.v .roles,
-	.v .meta {
+	.when:hover {
+		color: var(--color-acc);
+	}
+
+	.by {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 0.375rem;
+	}
+
+	.why {
+		max-width: 40rem;
+		margin: 0;
+		line-height: 1.5;
+	}
+
+	.v {
+		align-items: flex-start;
+		gap: 0.75rem 1.25rem;
+		font-size: 1.1875rem;
+	}
+
+	.v .by {
 		flex-direction: column;
-		flex-wrap: nowrap;
+		align-items: center;
+	}
+
+	.v .why {
+		font-size: 1rem;
 	}
 
 	.v :global(.mongol) {
-		--leading: 1.4;
-		max-height: 12rem;
+		--leading: 1.3;
 	}
 </style>

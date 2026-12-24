@@ -1,29 +1,41 @@
-// The share card of one word, as SVG: its spelling standing in a violet
-// panel, its Cyrillic beside it, and under that whose dictionary it is, in the
-// house colours and type of the site's own card (scripts/og-card.ts).
+// The share card of one word, as SVG, laid out as its page is: the word standing large at the
+// left on bare paper, what it is in Cyrillic beside it, and at the foot, under the shelf's edge,
+// whose dictionary it is. The site's own card (scripts/og-card.ts) is drawn by it too.
 
+import { MARK, MARK_SIDE } from '#lib/shell/mark.ts';
+import { columnsOf } from '#lib/ui/length.ts';
 import type { Faces, Line, TextFace } from './faces.ts';
 import type { Shaped } from './harfbuzz.ts';
 
 export const WIDTH = 1200;
 export const HEIGHT = 630;
 
-// The day palette of src/routes/layout.css; draw.spec.ts holds the two together.
+/** The day palette of src/routes/layout.css; card.spec.ts holds the two together. */
 export const PALETTE = {
 	paper: '#f5f2ea',
 	ink: '#14110d',
 	dim: '#6a6355',
-	acc: '#6d28d9',
-	'acc-fill': '#6d28d9',
-	'on-acc': '#f5f2ea'
+	acc: '#6d28d9'
 };
+const EDGE = '#d8d2c4';
 
-const PANEL = 380;
 const MARGIN = 72;
-const SCRIPT_MAX = 150;
-const LEFT = PANEL + MARGIN;
+/** The shelf's edge. */
+const FOOT = 516;
+const SCRIPT = { max: 150, long: FOOT - 2 * 48, wide: 380, columns: 4 };
+/** How far one column of a phrase stands from the next, in em. */
+const LEADING = 1.2;
+const LEFT = MARGIN + SCRIPT.wide + 48;
 const ROOM = WIDTH - LEFT - MARGIN;
-const HEADWORD_MAX = 124;
+const HEADWORD = { max: 116, lines: 4, leading: 1.12 };
+const NOTE = 40;
+
+export interface CardWord {
+	bichig: string;
+	cyrillic: string;
+	/** What it is, in a word or two under it. */
+	note?: string;
+}
 
 const fixed = (n: number) => +n.toFixed(3);
 
@@ -45,27 +57,39 @@ class Box {
 	}
 }
 
-/** The spelling, turned a quarter clockwise, its ink in the middle of the panel. */
-function script(shaped: Shaped, face: Faces['mongolian']): string {
+/** The spelling in as many columns as let it be largest, its ink in the middle of its room. */
+function script(bichig: string, face: Faces['mongolian'], shape: (text: string) => Shaped): string {
+	const long = (text: string) => shape(text).advance / face.upem;
+	const words = bichig.split(' ').length;
+	let best = { lines: [bichig], size: 0 };
+	for (let n = 1; n <= Math.min(SCRIPT.columns, words); n++) {
+		const { lines, length } = columnsOf(bichig, n, long);
+		const size = Math.min(SCRIPT.max, SCRIPT.long / length, SCRIPT.wide / (n * LEADING));
+		if (size > best.size) best = { lines, size };
+	}
 	const box = new Box();
 	let paths = '';
-	for (const { glyph, x, y } of shaped.glyphs) {
-		// Glyph 0 is the box of a character the face has not got.
-		if (glyph === 0) throw new Error('a letter Noto Sans Mongolian has not got');
-		const d = face.outlines[face.glyphs[glyph]];
-		if (!d) continue;
-		box.add(d, x, y);
-		paths += `<path transform="translate(${x} ${y})" d="${d}"/>`;
-	}
+	best.lines.forEach((line, column) => {
+		// The first column stands at the left: up, once the line is turned a quarter clockwise.
+		const up = column * LEADING * face.upem;
+		for (const { glyph, x, y } of shape(line).glyphs) {
+			// Glyph 0 is the box of a character the face has not got.
+			if (glyph === 0) throw new Error('a letter Noto Sans Mongolian has not got');
+			const d = face.outlines[face.glyphs[glyph]];
+			if (!d) continue;
+			box.add(d, x, y + up);
+			paths += `<path transform="translate(${x} ${fixed(y + up)})" d="${d}"/>`;
+		}
+	});
 	if (!paths) throw new Error('nothing to draw');
 	const k = Math.min(
-		SCRIPT_MAX / face.upem,
-		(HEIGHT - 2 * MARGIN) / (box.right - box.left),
-		(PANEL - 2 * MARGIN) / (box.high - box.low)
+		best.size / face.upem,
+		SCRIPT.long / (box.right - box.left),
+		SCRIPT.wide / (box.high - box.low)
 	);
 	// A quarter turn takes the line's y-up (x, y) to the picture's (y, x).
-	const x = PANEL / 2 - ((box.high + box.low) / 2) * k;
-	const y = HEIGHT / 2 - ((box.left + box.right) / 2) * k;
+	const x = MARGIN + SCRIPT.wide / 2 - ((box.high + box.low) / 2) * k;
+	const y = FOOT / 2 - ((box.left + box.right) / 2) * k;
 	return `<g transform="matrix(0 ${fixed(k)} ${fixed(k)} 0 ${fixed(x)} ${fixed(y)})">${paths}</g>`;
 }
 
@@ -82,53 +106,68 @@ function set(text: string, face: TextFace): Line {
 	return { d, width, upem: face.upem };
 }
 
-/** In one line, or in two at the hyphen or space nearest the middle when that lets it be larger. */
+const sizeOf = (lines: Line[], max: number) =>
+	Math.min(max, ...lines.map((line) => (ROOM * line.upem) / line.width));
+
+/** In as few lines, broken at spaces and hyphens, as let it be largest. */
 function headword(text: string, face: TextFace): Line[] {
-	const whole = [set(text, face)];
-	if (sizeOf(whole) === HEADWORD_MAX) return whole;
-	const breaks = [...text.matchAll(/[- ]/g)].map((match) => match.index);
-	if (breaks.length === 0) return whole;
-	const at = breaks.reduce((a, b) =>
-		Math.abs(b - text.length / 2) < Math.abs(a - text.length / 2) ? b : a
-	);
-	const lines = [text.slice(0, at + 1).trimEnd(), text.slice(at + 1)].map((part) =>
-		set(part, face)
-	);
-	return sizeOf(lines) > sizeOf(whole) ? lines : whole;
+	const parts = text.match(/[^- ]+[- ]?/g) ?? [text];
+	let best = [set(text, face)];
+	for (let n = 2; n <= Math.min(HEADWORD.lines, parts.length); n++) {
+		// The parts shared out so that the longest line is as short as it can be.
+		const { lines } = columnsOf(parts.map((_, i) => i).join(' '), n, (line) =>
+			line.split(' ').reduce((sum, i) => sum + set(parts[+i], face).width / face.upem, 0)
+		);
+		const drawn = lines.map((line) =>
+			set(
+				line
+					.split(' ')
+					.map((i) => parts[+i])
+					.join('')
+					.trimEnd(),
+				face
+			)
+		);
+		if (sizeOf(drawn, HEADWORD.max) > sizeOf(best, HEADWORD.max) * 1.05) best = drawn;
+	}
+	return best;
 }
 
-const sizeOf = (lines: Line[]) =>
-	Math.min(HEADWORD_MAX, ...lines.map((line) => (ROOM * line.upem) / line.width));
-
-const draw = (line: Line, size: number, baseline: number, colour: string) => {
+const draw = (line: Line, size: number, x: number, baseline: number, colour: string) => {
 	const k = fixed(size / line.upem);
 	const body = line.d.startsWith('<') ? line.d : `<path d="${line.d}"/>`;
-	return `<g fill="${colour}" transform="matrix(${k} 0 0 ${-k} ${LEFT} ${fixed(baseline)})">${body}</g>`;
+	return `<g fill="${colour}" transform="matrix(${k} 0 0 ${-k} ${fixed(x)} ${fixed(baseline)})">${body}</g>`;
 };
 
 export function drawCard(
-	word: { cyrillic: string; shaped: Shaped },
-	{ mongolian, headword: face, lines }: Faces
+	{ bichig, cyrillic, note }: CardWord,
+	{ mongolian, headword: face, lines }: Faces,
+	shape: (text: string) => Shaped
 ): string {
 	const c = PALETTE;
-	const own = headword(word.cyrillic, face);
-	const size = sizeOf(own);
-	const top = MARGIN + 84;
-	// The word stands between the mark and the three lines at the foot.
-	const block = size * (0.72 + 1.06 * (own.length - 1));
-	const first = top + (HEIGHT - 236 - top - block) / 2 + size * 0.72;
-	const words = own.map((line, i) => draw(line, size, first + i * size * 1.06, c.ink)).join('\n');
+	const own = headword(cyrillic, face);
+	const size = sizeOf(own, HEADWORD.max);
+	const under = note === undefined ? undefined : set(note, face);
+	const noteSize = under && sizeOf([under], NOTE);
+	const pitch = size * HEADWORD.leading;
+	const block = size * 0.72 + pitch * (own.length - 1) + (under ? 36 + NOTE * 0.72 : 0);
+	const first = (FOOT - block) / 2 + size * 0.72;
+	const words = own.map((line, i) => draw(line, size, LEFT, first + i * pitch, c.ink));
+	if (under && noteSize)
+		words.push(
+			draw(under, noteSize, LEFT, first + (own.length - 1) * pitch + 36 + NOTE * 0.72, c.dim)
+		);
+	const foot = HEIGHT - 44;
+	const host = 30;
+	const mark = 40;
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
 <rect width="${WIDTH}" height="${HEIGHT}" fill="${c.paper}"/>
-<rect width="${PANEL}" height="${HEIGHT}" fill="${c['acc-fill']}"/>
-<g fill="${c['on-acc']}">${script(word.shaped, mongolian)}</g>
-<g transform="translate(${WIDTH - MARGIN - 84} ${MARGIN}) scale(${84 / 32})">
-<rect width="32" height="32" rx="9" fill="${c['acc-fill']}"/>
-<path d="M17 6.5v17.5c0 1.9-1.3 2.9-3.4 2.6M17 10.5h-4.5M17 15.5h-4.5M17 20.5h-3" fill="none" stroke="${c['on-acc']}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-${words}
-${draw(lines.name, 44, HEIGHT - MARGIN - 106, c.ink)}
-${draw(lines.tagline, 34, HEIGHT - MARGIN - 54, c.dim)}
-${draw(lines.host, 32, HEIGHT - MARGIN, c.acc)}
+<g fill="${c.ink}">${script(bichig, mongolian, shape)}</g>
+${words.join('\n')}
+<rect y="${FOOT}" width="${WIDTH}" height="2" fill="${EDGE}"/>
+<rect x="${LEFT}" y="${FOOT - 2}" width="96" height="6" fill="${c.acc}"/>
+<path fill="${c.ink}" transform="translate(${LEFT} ${foot - 34}) scale(${fixed(mark / MARK_SIDE)})" d="${MARK}"/>
+${draw(lines.name, 40, LEFT + mark + 18, foot, c.ink)}
+${draw(lines.host, host, WIDTH - MARGIN - (lines.host.width * host) / lines.host.upem, foot, c.dim)}
 </svg>`;
 }

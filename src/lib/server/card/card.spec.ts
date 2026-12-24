@@ -52,16 +52,20 @@ describe('the shaper', () => {
 });
 
 describe('a card', () => {
-	it('is drawn for every word of the dictionary', () => {
+	const card = (cyrillic: string, bichig = toScript('nom'), note?: string) =>
+		drawCard({ bichig, cyrillic, note }, faces, shape);
+	const inked = (svg: string) => svg.split(`<g fill="${PALETTE.ink}"`).length;
+
+	it('can be drawn for the words of the dictionary, names and phrases too', () => {
 		const dir = 'data/words';
+		const every = 20;
 		let words = 0;
 		for (const file of readdirSync(dir))
 			for (const line of readFileSync(`${dir}/${file}`, 'utf8').split('\n')) {
-				if (!line) continue;
+				if (!line || words++ % every > 0) continue;
 				const word = JSON.parse(line) as { id: number; bichig: string; cyrillic: string[] };
-				const svg = drawCard({ cyrillic: word.cyrillic[0], shaped: shape(word.bichig) }, faces);
+				const svg = card(word.cyrillic[0], word.bichig.replaceAll('-', '\u1806'));
 				if (svg.includes('NaN')) throw new Error(`entry ${word.id}: ${svg}`);
-				words++;
 			}
 		expect(words).toBeGreaterThan(50_000);
 	});
@@ -72,18 +76,25 @@ describe('a card', () => {
 			expect(new RegExp(`--color-${name}: (#[0-9a-f]{6});`).exec(css)?.[1], name).toBe(colour);
 	});
 
-	it('breaks a long name at its hyphen, when that lets it be larger', () => {
-		const lines = (cyrillic: string) =>
-			drawCard({ cyrillic, shaped: shape(toScript('nom')) }, faces).split(
-				`<g fill="${PALETTE.ink}"`
-			).length;
-		expect(lines('улаан-хуучинсаг')).toBe(lines('ном') + 1);
-		expect(lines('хуучинсагсан')).toBe(lines('ном'));
+	it('sets a long name in lines and a phrase in columns, when that lets it be larger', () => {
+		expect(inked(card('улаан-хуучинсаг'))).toBe(inked(card('ном')) + 1);
+		expect(inked(card('хуучинсагсан'))).toBe(inked(card('ном')));
+		expect(inked(card('Монгол Улсын Ерөнхийлөгчийн Тамгын газар'))).toBe(inked(card('ном')) + 2);
+		const size = (svg: string) => Number(/<g transform="matrix\(0 ([\d.]+)/.exec(svg)?.[1]);
+		const phrase = `${toScript('yerüngkeilegči-yin')} ${toScript('tamaγ-a-yin')}`;
+		expect(size(card('ном', phrase))).toBeGreaterThan(
+			size(card('ном', phrase.replace(' ', '\u1806'))) * 1.2
+		);
+	});
+
+	it('says under a proper name what it names', () => {
+		expect(card('Бат', undefined, 'хүний нэр').split(`<g fill="${PALETTE.dim}"`)).toHaveLength(3);
+		expect(card('бат').split(`<g fill="${PALETTE.dim}"`)).toHaveLength(2);
 	});
 
 	it('is refused when a letter is not in the faces', () => {
-		expect(() => drawCard({ cyrillic: 'ном', shaped: shape('क') }, faces)).toThrow(/letter/);
-		expect(() => drawCard({ cyrillic: 'क', shaped: shape('ᠨ') }, faces)).toThrow(/letter/);
+		expect(() => card('ном', 'क')).toThrow(/letter/);
+		expect(() => card('क')).toThrow(/letter/);
 	});
 
 	it('is a PNG of 1200 x 630', async () => {

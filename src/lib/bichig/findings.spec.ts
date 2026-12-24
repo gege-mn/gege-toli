@@ -37,6 +37,12 @@ describe('findings', () => {
 		expect(findings(nom + ' ')[0]?.cp).toBe(0x20);
 	});
 
+	it('takes one space between two words, and no other', () => {
+		expect(findings(`${nom} ${nom}`)).toEqual([]);
+		expect(brief(`${nom}  ${nom}`)).toEqual([['outside-script', 'error', 4, 5, '']]);
+		expect(brief(` ${nom}`)).toEqual([['outside-script', 'error', 0, 1, '']]);
+	});
+
 	it('localizes the linter’s messages', () => {
 		const en = findings(toScript('aa'), 'en')[0]?.message;
 		const mn = findings(toScript('aa'), 'mn')[0]?.message;

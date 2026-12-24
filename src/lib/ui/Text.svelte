@@ -39,5 +39,6 @@
 <style>
 	.text {
 		display: inline-block;
+		max-height: var(--down);
 	}
 </style>

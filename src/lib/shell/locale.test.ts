@@ -125,7 +125,6 @@ describe('the remembered language', () => {
 describe('the short names of the language switch', () => {
 	it('are one for each language, and bichig is mo in the script', () => {
 		expect(Object.keys(SHORT).sort()).toEqual([...locales].sort());
-		expect([...SHORT['mn-Mong']].map((char) => char.codePointAt(0))).toEqual([0x182e, 0x1823]);
 		expect(SHORT['mn-Mong']).toBe(toScript('mo'));
 		expect(lint(SHORT['mn-Mong'])).toEqual([]);
 	});

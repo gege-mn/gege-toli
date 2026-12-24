@@ -21,21 +21,25 @@ export type Finding = {
 };
 
 const SCRIPT_BLOCK = (cp: number) => cp >= 0x1800 && cp <= 0x18af;
-// Removing these from a single word never changes a letter.
+// Removing these from a spelling never changes a letter.
 const REMOVABLE = /[\p{Z}\p{Cf}\t\n\r]/u;
+/** A plain space keeps the words of a phrase apart: the first of any between two of them. */
+const partsWords = (chars: readonly string[], i: number) =>
+	chars[i] === ' ' && i > 0 && chars[i - 1] !== ' ' && chars.slice(i).some((ch) => ch !== ' ');
 
 /**
  * What stands between `script` and a dictionary spelling: the linter's
  * findings, and every code point the word list cannot hold (outside
- * U+1800–18AF, or without a romanization). A lint finding over such a code
- * point is raised to an error, since the value cannot be stored until it is
- * fixed.
+ * U+1800–18AF, but for the space between two words, or without a
+ * romanization). A lint finding over such a code point is raised to an error,
+ * since the value cannot be stored until it is fixed.
  */
 export function findings(script: string, locale: Locale = 'en'): Finding[] {
 	const chars = [...script];
 	const blocked = new Map<number, FindingRule>();
 	chars.forEach((ch, i) => {
 		const cp = ch.codePointAt(0) ?? 0;
+		if (partsWords(chars, i)) return;
 		if (!SCRIPT_BLOCK(cp)) blocked.set(i, 'outside-script');
 		else if (!romanizable(ch)) blocked.set(i, 'no-romanization');
 	});

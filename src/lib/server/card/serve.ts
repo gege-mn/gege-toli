@@ -6,13 +6,15 @@
 // drawn just now, gets the site's card for a few minutes.
 
 import { CARD } from '#lib/ui/card.ts';
+import { nameText } from '#lib/ui/format.ts';
 import { getEntry } from '../entries.ts';
 import { bindings, later } from '../platform.ts';
+import type { CardWord } from './draw.ts';
 import type { Faces } from './faces.ts';
-import type { CardWord, Renderer } from './render.ts';
+import type { Renderer } from './render.ts';
 
 /** Raise when draw.ts draws differently, so that kept cards are drawn again. */
-const LOOK = 1;
+const LOOK = 2;
 const DAY = 86_400;
 const BRIEFLY = 300;
 
@@ -75,7 +77,11 @@ export async function card(
 		// A spelling rejected as wrong is not shown about as a word.
 		if (!word || word.status === 'rejected') return await siteCard(event);
 
-		const drawn: CardWord = { bichig: word.bichig, cyrillic: word.cyrillic[0] };
+		const drawn: CardWord = {
+			bichig: word.bichig,
+			cyrillic: word.cyrillic[0],
+			note: word.names && nameText(word.names[0], 'mn-MN')
+		};
 		const set = await loadFaces();
 		const key = `cards/${LOOK}/${await digest(JSON.stringify([set.version, drawn]))}.png`;
 		const kept = await FILES.get(key);

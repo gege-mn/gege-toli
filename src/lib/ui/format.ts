@@ -4,6 +4,7 @@
 
 import {
 	KIND_TERMS,
+	NAME_TERMS,
 	POS_TERMS,
 	ROLE_TERMS,
 	STATUS_TERMS,
@@ -14,7 +15,7 @@ import { numbered } from '#lib/people.ts';
 import { getLocale, isBichig, SPOKEN, type Locale } from '#lib/shell/locale.ts';
 import { formatClock, formatCount, formatDay, formatMoment } from '#lib/shell/numbers.ts';
 import { phrase } from '#lib/shell/text.ts';
-import type { Kind, Pos, Status } from '#lib/words.ts';
+import type { Kind, Names, Pos, Status } from '#lib/words.ts';
 import type { Words } from './words.ts';
 
 /** A count, `53,643`, the same in every language. */
@@ -116,3 +117,11 @@ export const kindLabel = (kind: Kind, locale: Locale = getLocale()) =>
 
 export const posLabel = (pos: Pos, locale: Locale = getLocale()) =>
 	termLabel(POS_TERMS[pos], locale);
+
+/** What a proper name names, to show. */
+export const nameLabel = (name: Names, locale: Locale = getLocale()) =>
+	termLabel(NAME_TERMS[name], locale);
+
+/** The same as plain text written across, which on the bichig site is Cyrillic. */
+export const nameText = (name: Names, locale: Locale = getLocale()) =>
+	NAME_TERMS[name].label[locale === 'en' ? 'en' : 'mn-MN'];

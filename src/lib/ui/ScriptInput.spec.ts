@@ -1,119 +1,132 @@
-import { toScript } from '@gege-mn/mongol-bichig';
-import { render } from 'svelte/server';
+import type { ComponentProps } from 'svelte';
 import { describe, expect, it } from 'vitest';
+import type { Locale } from '#lib/paraglide/runtime.js';
+import { renderIn } from '#lib/testing/render.ts';
+import { toScript } from '../bichig/roman.ts';
 import ScriptInput from './ScriptInput.svelte';
 
-type Props = NonNullable<Parameters<typeof render<typeof ScriptInput>>[1]>['props'];
-
-// Without the scoping classes and hydration markers, so the tests read like the markup.
-const html = (props: Props = {}) =>
-	render(ScriptInput, { props })
-		.body.replace(/<!--.*?-->/g, '')
-		.replace(/ class="svelte-[a-z0-9]+"/g, '')
+// Without the scoping classes, so the tests read like the markup.
+const html = (props: ComponentProps<typeof ScriptInput> = {}, locale: Locale = 'en') =>
+	renderIn(locale, ScriptInput, props)
+		.body.replace(/ class="svelte-[a-z0-9]+"/g, '')
 		.replace(/ svelte-[a-z0-9]+(?=")/g, '');
 
+const wordOf = (out: string) => /<textarea[^>]*>([^<]*)<\/textarea>/.exec(out)?.[1];
+const statusOf = (out: string) => /class="status (\w+)"/.exec(out)?.[1];
+const ger = toScript('ger');
+
 describe('ScriptInput', () => {
-	it('renders an empty romanization field with its helper keys', () => {
+	it('starts empty, in romanization, with the letters a Latin keyboard lacks', () => {
 		const out = html();
-		expect(out).toContain('<legend class="legend">Spelling in bichig</legend>');
-		expect(out).toMatch(/<label class="label" for="[^"]+-roman">Romanization<\/label>/);
+		expect(out).toContain('<legend>Spelling in bichig</legend>');
+		expect(out).toMatch(/<input [^>]*aria-label="Romanization"/);
 		expect(out).toContain('aria-label="Insert γ"');
-		expect(out).toContain('aria-label="Insert 1: variant selector FVS1"');
-		expect(out).toContain('aria-label="Insert a hyphen: suffix connector (MVS)"');
-		expect(out).toContain('aria-label="Nothing typed yet."');
+		expect(wordOf(out)).toBe('');
+		expect(statusOf(out)).toBe('none');
 		expect(out).not.toContain('type="hidden"');
-		// The connector and the selectors wait behind one key, so the row fits a phone.
-		expect(out).toMatch(/aria-expanded="false" aria-controls="[^"]+-marks"/);
 	});
 
-	it('draws the value vertically with its romanization as the text alternative', () => {
-		const value = toScript('aγula');
-		const out = html({ value });
-		expect(out).toContain('role="img" aria-label="Bichig: aγula"');
-		expect(out).toMatch(
-			new RegExp(`<span class="bichig[^"]*" lang="mn-Mong" aria-hidden="true">${value}</span>`)
-		);
+	it('does not post which way it is written in', () => {
+		const radios = html().match(/<input type="radio"[^>]*>/g) ?? [];
+		expect(radios).toHaveLength(2);
+		for (const radio of radios) expect(radio).toMatch(/form="[^"]+-none"/);
+	});
+
+	it('shows the word in its column and its romanization in the field', () => {
+		const out = html({ value: toScript('aγula') });
+		expect(wordOf(out)).toBe(toScript('aγula'));
 		expect(out).toContain('value="aγula"');
+		expect(statusOf(out)).toBe('ok');
 		for (const hex of ['U+1820', 'U+182D', 'U+1824', 'U+182F']) expect(out).toContain(hex);
-		expect(out).toContain('No problems found.');
+	});
+
+	it('keeps the romanization it is given for a word that has several', () => {
+		expect(html({ value: toScript('bolqu'), roman: 'bolqu' })).toContain('value="bolqu"');
+		expect(html({ value: toScript('bolqu'), roman: 'bolγu' })).toContain('value="bolγu"');
+	});
+
+	it('says where a romanization stops being one', () => {
+		const out = html({ roman: 'q!!' });
+		expect(out).toMatch(/<input [^>]*value="q!!"[^>]*aria-invalid="true"/);
+		expect(statusOf(out)).toBe('bad');
 	});
 
 	it('offers the linter’s fix and names invisible characters instead of showing them', () => {
-		const value = toScript('nom') + '\u202F' + toScript('un');
-		const out = html({ value });
-		expect(out).toContain('Fix: U+202F NNBSP → U+180E MVS');
-		expect(out).toContain('<strong>Error</strong>');
-		const cells = out.slice(out.indexOf('class="cells"'), out.indexOf('</ol>'));
-		expect(cells).not.toMatch(/[\u180A-\u180F\u200B-\u200D\u202F]/u);
-		expect(cells).toContain('NNBSP');
-		expect(out).toContain('has no romanization yet');
+		const out = html({ value: toScript('nom') + '\u202F' + toScript('un') });
+		expect(statusOf(out)).toBe('bad');
+		expect(out).toContain('U+202F NNBSP → U+180E MVS');
+		const under = out.slice(out.indexOf('<details'));
+		expect(under).toContain('NNBSP');
+		expect(under.replace(/<span class="[^"]*mongol[^"]*"[^>]*>[^<]*<\/span>/g, '')).not.toMatch(
+			/[\u180A-\u180F\u200B-\u200D\u202F]/u
+		);
+	});
+
+	it('takes the space of a phrase, and finds one after its end', () => {
+		const phrase = toScript('mongγul bičig');
+		expect(statusOf(html({ value: phrase }))).toBe('ok');
+		const out = html({ value: phrase + ' ' });
+		expect(statusOf(out)).toBe('bad');
+		expect(out).toContain('remove U+0020 space');
+	});
+
+	it('says why it was refused, unless it sees for itself what is wrong', () => {
+		expect(html({ value: ger, error: 'It is there already.' })).toContain('It is there already.');
+		expect(html({ value: '', error: 'Fill this in.' })).toContain('Fill this in.');
+		const wrong = html({ value: ger + ' ', error: 'Confirm it first.' });
+		expect(statusOf(wrong)).toBe('bad');
+		expect(wrong).not.toContain('Confirm it first.');
 	});
 
 	it('takes every visible string from labels', () => {
-		const out = html({
-			labels: { label: 'Монгол бичгээр', previewEmpty: 'Хоосон', draft: 'Кириллээс' }
-		});
-		expect(out).toContain('<legend class="legend">Монгол бичгээр</legend>');
-		expect(out).toContain('Хоосон');
+		const out = html({ labels: { label: 'Монгол бичгээр', draft: 'Кириллээс' } });
+		expect(out).toContain('<legend>Монгол бичгээр</legend>');
 		expect(out).toContain('Кириллээс');
 		expect(out).toContain('Insert γ');
 	});
 
-	it('stands its words in columns when they are bichig, and keeps its accessible names', () => {
-		const out = html({
-			labels: {
-				label: `${toScript('mongγul')} ${toScript('bičig')}`,
-				romanInput: toScript('γaliγ'),
-				twin: { romanInput: 'Галиг' }
-			}
-		});
-		expect(out).toContain('class="script-input up"');
-		expect(out).toMatch(/<legend class="legend vh">[^<]+<\/legend>/);
-		expect(out).toMatch(/<p class="legend mongol" aria-hidden="true">/);
-		expect(out).toMatch(
-			/<label class="label mongol" for="[^"]+"><span lang="mn-Mong" aria-hidden="true">\s*[^<\s]+\s*<\/span>\s*<span class="vh" lang="mn-Cyrl">Галиг<\/span>/
+	it('stands its words in columns on the bichig site, and is read out in Cyrillic', () => {
+		const out = html(
+			{ labels: { romanInput: toScript('γaliγ'), twin: { romanInput: 'Галиг' } } },
+			'mn-Mong'
 		);
-		expect(out).toContain('aria-label="Insert γ"');
+		expect(out).toContain('class="script-input field v"');
+		expect(out).toMatch(/<input [^>]*aria-label="Галиг"/);
 	});
 
-	it('renders the keyboard mode with its layouts', () => {
-		const out = html({ mode: 'keyboard', value: toScript('ger'), layoutId: 'latin' });
-		expect(out).toMatch(/<input[^>]+class="script"[^>]+lang="mn-Mong"/);
-		expect(out).toContain(`value="${toScript('ger')}"`);
+	it('draws the keyboard, with its layouts under Details', () => {
+		const out = html({ mode: 'keyboard', value: ger, layoutId: 'latin' });
 		expect(out).toContain('<option value="standard"');
 		expect(out).toContain('<option value="system"');
 		expect(out).not.toContain('value="todo"');
 		expect(out).not.toContain('aria-label="Insert γ"');
+		expect(out).toContain('aria-label="Erase the letter before"');
 	});
 
-	it('posts the value under a name and prefills the draft', () => {
-		const value = toScript('ger');
-		const out = html({ value, name: 'bichig', cyrillic: 'гэр' });
-		expect(out).toContain(`<input type="hidden" name="bichig" value="${value}"`);
+	it('posts the word under a name, and drafts from the page’s Cyrillic', () => {
+		const out = html({ value: ger, name: 'bichig', cyrillic: 'гэр' });
+		expect(out).toContain(`<input type="hidden" name="bichig" value="${ger}"`);
 		// The Cyrillic it starts from is on the button; there is no second field for it.
 		expect(out).toMatch(/<span class="from" lang="mn-Cyrl">гэр<\/span>/);
-		expect(html({ value })).toMatch(/<input[^>]+lang="mn-Cyrl"/);
+		expect(out).not.toMatch(/<input[^>]+lang="mn-Cyrl"/);
+		expect(html({ value: ger })).toMatch(/<input[^>]+lang="mn-Cyrl"/);
+	});
+
+	it('posts the romanization alone until scripts run, where it has a name for it', () => {
+		const out = html({ value: ger, name: 'bichig', romanName: 'roman' });
+		expect(out).toMatch(/<input [^>]*name="roman"[^>]*value="ger"/);
+		expect(out).not.toContain('type="hidden"');
 	});
 
 	it('says to write the Cyrillic first while there is none to draft from', () => {
 		const empty = html({ cyrillic: '' });
-		expect(empty).toMatch(
-			/<button type="button" class="act draw" disabled="" aria-describedby="([^"]+)-draft-waiting"/
-		);
+		expect(empty).toMatch(/class="act draw" disabled="" aria-describedby="[^"]+-waiting"/);
 		expect(empty).toContain('Write the Cyrillic first.');
-		const ready = html({ cyrillic: 'гэр' });
-		expect(ready).not.toContain('Write the Cyrillic first.');
-		expect(ready).not.toContain('draft-waiting');
+		expect(html({ cyrillic: 'гэр' })).not.toContain('Write the Cyrillic first.');
 	});
 
 	it('leaves the draft out on request', () => {
 		expect(html({ draft: false })).not.toContain('Write from Cyrillic');
 		expect(html()).toContain('Write from Cyrillic');
-	});
-
-	it('names a stray character it cannot romanize', () => {
-		const out = html({ value: toScript('ger') + ' ' });
-		expect(out).toContain('U+0020 space is not Mongolian script');
-		expect(out).toContain('Fix: remove U+0020 space');
 	});
 });

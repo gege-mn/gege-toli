@@ -1,31 +1,33 @@
 <script lang="ts">
-	// The form of a suggestion, in the order a person thinks of a word: its Cyrillic spellings
-	// (the headword first), its bichig (drafted from the first Cyrillic for a new word), kind,
-	// part of speech and unstable н, misspellings, where the spelling was seen, and a comment,
-	// with what it changes drawn as it is typed. It posts without JavaScript too: the
-	// spellings are then typed as romanization, and the lists have spare rows to fill.
+	// The form of a suggestion, in the order a person thinks of a word: whether it is a word or a
+	// name, its Cyrillic spellings (the headword first), its bichig (for a new word, from the first
+	// Cyrillic if wanted), then only what such a word has, with what few have under one line; where
+	// it was seen written; and, of an entry, what the form changes. It posts without JavaScript
+	// too: the bichig is then typed as romanization, and the lists have spare fields.
 	import type { Snippet } from 'svelte';
 	import { onMount, untrack } from 'svelte';
 	import { enhance } from '$app/forms';
+	import Fold from '#lib/ui/Fold.svelte';
 	import { m } from '#lib/paraglide/messages.js';
-	import { isVertical } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
-	import Field from '#lib/ui/Field.svelte';
-	import { kindLabel, posLabel } from '#lib/ui/format.ts';
+	import { kindLabel, nameLabel, posLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
-	import { reach } from '#lib/ui/reach.ts';
-	import { sent } from '#lib/ui/submit.ts';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
+	import Segments from '#lib/ui/Segments.svelte';
 	import Select from '#lib/ui/Select.svelte';
+	import { sent } from '#lib/ui/submit.ts';
 	import TextArea from '#lib/ui/TextArea.svelte';
-	import { spoken, type Label } from '#lib/ui/words.ts';
-	import { KINDS, POS, type Kind, type Pos } from '#lib/words.ts';
+	import TextField from '#lib/ui/TextField.svelte';
+	import { say, type Label } from '#lib/ui/words.ts';
+	import { KINDS, NAMES, POS, type Kind, type Names, type Pos } from '#lib/words.ts';
 	import { diffProposal, type Proposal } from './diff.ts';
 	import DiffView from './DiffView.svelte';
-	import { errorText, type ErrorKey, type FieldErrors } from './errors.ts';
-	import { proposalFrom, type WordForm } from './form.ts';
+	import { errorText, type FieldErrors } from './errors.ts';
+	import { emptyForm, formOf, proposalFrom, type WordForm } from './form.ts';
+	import MisspellingRows from './MisspellingRows.svelte';
 	import SpellingInput from './SpellingInput.svelte';
+	import TextRows from './TextRows.svelte';
 
 	type Props = {
 		/** The entry as it stands; null for a new one. */
@@ -35,15 +37,15 @@
 		evidence?: string;
 		comment?: string;
 		errors?: FieldErrors;
-		/** Offer a draft from Cyrillic (a new word). */
+		/** Offer to write the bichig from Cyrillic (a new word). */
 		draft?: boolean;
 		submit: Label;
-		/** The form's action, such as `?/check`; the page's default when absent. */
+		/** The form's action, such as `?/send`; the page's default when absent. */
 		action?: string;
 		/** Told the proposal as it changes, for the page's own checks. */
 		onchange?: (proposal: Proposal) => void;
-		/** More inside the form, before the button: hidden fields, another button. */
-		extra?: Snippet;
+		/** What the page says of the spelling, under it. */
+		found?: Snippet;
 	};
 
 	let {
@@ -56,53 +58,99 @@
 		submit,
 		action,
 		onchange,
-		extra
+		found
 	}: Props = $props();
-
-	const vertical = isVertical();
 
 	let js = $state(false);
 	onMount(() => (js = true));
 
-	let next = 0;
-	const key = () => next++;
+	const rows = (list: readonly string[] = []) =>
+		(list.length > 0 ? list : ['']).map((text) => ({ text }));
 
 	// The fields keep what is typed; a failed post without JavaScript starts again from `start`.
 	const first = untrack(() => start);
+	let what = $state<'word' | 'name'>(first.names ? 'name' : 'word');
+	let names = $state<Names | undefined>(first.names || undefined);
+	let cyrillic = $state(rows(first.cyrillic));
 	let bichig = $state(first.bichig);
 	let roman = $state(first.roman);
 	let bichigValid = $state(false);
-	let cyrillic = $state(first.cyrillic.map((text) => ({ key: key(), text })));
 	let kind = $state<Kind>(first.kind);
 	let pos = $state<Pos | ''>(first.pos);
-	let misspellings = $state(
-		first.misspellings.map((s) => ({ key: key(), bichig: s.bichig, roman: s.roman, valid: true }))
-	);
 	let unstableN = $state(first.unstableN);
-	let checked = $state<ErrorKey | undefined>(undefined);
+	let short = $state(rows(first.short));
+	let en = $state(first.en ?? '');
+	let misspellings = $state(first.misspellings.map((s) => ({ ...s })));
+	let misspelling = $state({ bichig: '', roman: '' });
+	let seen = $state(untrack(() => evidence));
+	let note = $state(untrack(() => comment));
 
-	const proposal = $derived(
-		proposalFrom({
-			bichig,
-			roman,
-			cyrillic: cyrillic.map((c) => c.text),
-			kind,
-			pos,
-			misspellings: misspellings.map(({ bichig, roman }) => ({ bichig, roman })),
-			unstableN
-		})
-	);
-	const diff = $derived(diffProposal(base, proposal));
+	/** Until it is said what a name is of, and for a person's, it has no abbreviation or English. */
+	const more = $derived(what === 'word' || (names !== undefined && names !== 'person'));
 
-	$effect(() => {
-		if (onchange) onchange(proposal);
+	// What is not asked of a name, and of a person's, stays as an entry that is one has it.
+	const kept = (is: (names: Proposal['names']) => boolean) =>
+		untrack(() => (base && is(base.names) ? formOf(base) : emptyForm()));
+	const asName = kept((names) => names !== undefined);
+	const asPerson = kept((names) => names?.[0] === 'person');
+
+	const written = $derived<WordForm>({
+		bichig,
+		roman,
+		cyrillic: cyrillic.map((row) => row.text),
+		short: more ? short.map((row) => row.text) : asPerson.short,
+		en: more ? en : asPerson.en,
+		kind: what === 'name' ? asName.kind : kind,
+		pos: what === 'name' ? asName.pos : pos,
+		names: what === 'name' ? (names ?? '') : '',
+		misspellings: [...misspellings, misspelling],
+		unstableN: what === 'name' ? asName.unstableN : unstableN
 	});
+	const proposal = $derived(proposalFrom(written, base));
 
-	function move(i: number, by: -1 | 1) {
-		const j = i + by;
-		if (j < 0 || j >= cyrillic.length) return;
-		[cyrillic[i], cyrillic[j]] = [cyrillic[j], cyrillic[i]];
+	$effect(() => onchange?.(proposal));
+
+	/** A name is written with a capital, which an ordinary word was not. */
+	function named(now: 'word' | 'name') {
+		if (now === 'word') return;
+		for (const row of cyrillic) {
+			row.text = row.text.charAt(0).toLocaleUpperCase('mn') + row.text.slice(1);
+		}
 	}
+
+	// What the page itself sees is missing: said once it has been asked to go, until it is there.
+	const missing = $derived<FieldErrors>({
+		...(what === 'name' && names === undefined ? { names: 'choose' as const } : {}),
+		...(bichig !== '' && !bichigValid ? { bichig: 'draft' as const } : {})
+	});
+	let asked = $state(false);
+
+	// What a field was refused for is said until something else is put in it.
+	const fields = $derived<Record<string, unknown>>({ ...written, evidence: seen, comment: note });
+	const refused = $derived({ errors, of: untrack(() => $state.snapshot(fields)) });
+	const stands = ([field]: [string, unknown]) =>
+		JSON.stringify(fields[field]) === JSON.stringify(refused.of[field]);
+	const wrong = $derived<FieldErrors>({
+		...Object.fromEntries(Object.entries(refused.errors).filter(stands)),
+		...(asked ? missing : {})
+	});
+	const err = (field: keyof FieldErrors) => errorText(wrong[field]);
+	/** A word has no field of what it names for the error of one that was a name. */
+	const top = $derived(err('form') ?? (what === 'word' ? err('names') : undefined));
+
+	function complete(): boolean {
+		asked = true;
+		return Object.keys(missing).length === 0;
+	}
+
+	const folded = untrack(
+		() =>
+			misspellings.length > 0 ||
+			(what === 'word' && (first.short?.length || first.en)) ||
+			errors.misspellings ||
+			errors.short ||
+			errors.en
+	);
 
 	const KIND_HINT = { stem: m.ed_kindStemHint, form: m.ed_kindFormHint } as const;
 	const kinds = KINDS.map((k) => ({ value: k, label: kindLabel(k), hint: KIND_HINT[k] }));
@@ -110,385 +158,175 @@
 		{ value: '' as const, label: m.ed_posNone },
 		...POS.map((p) => ({ value: p, label: posLabel(p) }))
 	];
-
-	const err = (key: ErrorKey | undefined) => errorText(key);
-	const bichigError = $derived(err(checked ?? errors.bichig));
+	const things = NAMES.map((n) => ({ value: n, label: nameLabel(n) }));
 </script>
 
-<form
-	method="POST"
-	{action}
-	class={['word-form', vertical ? 'v fields-down' : 'h']}
-	{@attach reach}
-	novalidate={js}
-	use:enhance={sent({
-		before: () => {
-			checked = bichig !== '' && !bichigValid ? 'draft' : undefined;
-			return checked === undefined;
-		}
-	})}
->
-	{#if errors.form}<Notice tone="error" text={err(errors.form)} />{/if}
+{#snippet others()}
+	<TextRows
+		label={m.ed_fieldShort}
+		name="short"
+		bind:rows={short}
+		add={m.ed_addShort}
+		hint={say(m.ed_shortHint, { example: 'УИХ' })}
+		error={err('short')}
+	/>
+	<TextField
+		label={m.ed_fieldEn}
+		name="en"
+		bind:value={en}
+		lang="en"
+		autocomplete="off"
+		hint={what === 'word' ? m.ed_enHint : undefined}
+		error={err('en')}
+	/>
+{/snippet}
 
-	<div class="group">
-		<Field
-			id="cyrillic"
-			label={m.ed_fieldCyrillic}
-			hint={m.ed_cyrillicHint}
-			error={err(errors.cyrillic)}
-			group
-		>
-			{#snippet children({ describedby, invalid })}
-				<div class="list-field">
-					<ol class="rows">
-						{#each cyrillic as row, i (row.key)}
-							<li class="row">
-								<input
-									class="text"
-									name="cyrillic"
-									lang="mn-Cyrl"
-									autocomplete="off"
-									aria-label={spoken(m.ed_fieldCyrillic)}
-									aria-describedby={describedby}
-									aria-invalid={invalid || undefined}
-									bind:value={row.text}
-								/>
-								{#if js && cyrillic.length > 1}
-									<Button
-										label={m.ed_moveUp}
-										icon="chevron-up"
-										iconOnly
-										size="sm"
-										variant="quiet"
-										disabled={i === 0}
-										onclick={() => move(i, -1)}
-									/>
-									<Button
-										label={m.ed_moveDown}
-										icon="chevron-down"
-										iconOnly
-										size="sm"
-										variant="quiet"
-										disabled={i === cyrillic.length - 1}
-										onclick={() => move(i, 1)}
-									/>
-									<Button
-										label={m.ed_remove}
-										icon="close"
-										iconOnly
-										size="sm"
-										variant="quiet"
-										onclick={() => cyrillic.splice(i, 1)}
-									/>
-								{/if}
-							</li>
-						{/each}
-						{#if !js}
-							{#each [0, 1] as spare (spare)}
-								<li class="row">
-									<input
-										class="text"
-										name="cyrillic"
-										lang="mn-Cyrl"
-										autocomplete="off"
-										aria-label={spoken(m.ed_fieldCyrillic)}
-									/>
-								</li>
-							{/each}
-						{/if}
-					</ol>
-					{#if js}
-						<Button
-							label={m.ed_addCyrillic}
-							icon="plus"
-							size="sm"
-							onclick={() => cyrillic.push({ key: key(), text: '' })}
-						/>
-					{/if}
-				</div>
-			{/snippet}
-		</Field>
-	</div>
+<form method="POST" {action} novalidate={js} use:enhance={sent({ before: complete })}>
+	{#if top}<Notice tone="error" text={top} />{/if}
 
-	<div class="group spelling">
-		<SpellingInput
-			bind:value={bichig}
-			bind:roman
-			bind:valid={bichigValid}
-			name="bichig"
-			romanName="roman"
-			label={m.ed_fieldBichig}
-			legend={spoken(m.ed_fieldBichig)}
-			{draft}
-			cyrillic={cyrillic[0]?.text ?? ''}
-			error={bichigError}
+	<div class="what">
+		<Segments
+			label={m.ed_wordOrName}
+			options={[
+				{ value: 'word', label: m.ed_aWord },
+				{ value: 'name', label: m.ed_aName }
+			]}
+			bind:value={what}
+			onchange={named}
 		/>
-		{#if draft}<Notice tone="warning" text={m.ed_draftNotice} class="draft" />{/if}
 	</div>
+	{#if what === 'name'}
+		<Select
+			label={m.ed_fieldNames}
+			name="names"
+			options={things}
+			bind:value={names}
+			error={err('names')}
+		/>
+		<input type="hidden" name="kind" value={written.kind} />
+		<input type="hidden" name="pos" value={written.pos} />
+		{#if written.unstableN}<input type="hidden" name="unstableN" value="1" />{/if}
+	{:else}
+		{#if js}<input type="hidden" name="names" value="" />{/if}
+		<noscript>
+			<Select
+				label={m.ed_fieldNames}
+				name="names"
+				options={[{ value: '', label: m.ed_namesNone }, ...things]}
+				value=""
+			/>
+		</noscript>
+	{/if}
 
-	<div class="group choices">
+	<TextRows
+		label={m.ed_fieldCyrillic}
+		name="cyrillic"
+		bind:rows={cyrillic}
+		add={m.ed_addCyrillic}
+		ordered
+		hint={m.ed_cyrillicHint}
+		error={err('cyrillic')}
+	/>
+
+	<SpellingInput
+		bind:value={bichig}
+		bind:roman
+		bind:valid={bichigValid}
+		name="bichig"
+		romanName="roman"
+		label={m.ed_fieldBichig}
+		{draft}
+		cyrillic={cyrillic[0]?.text ?? ''}
+		error={err('bichig')}
+	/>
+	{@render found?.()}
+
+	{#if what === 'word'}
 		<RadioGroup
 			label={m.ed_fieldKind}
 			name="kind"
 			options={kinds}
 			bind:value={kind}
-			error={err(errors.kind)}
-			class="kinds"
+			error={err('kind')}
 		/>
 		<Select
 			label={m.ed_fieldPos}
 			name="pos"
 			options={poses}
 			bind:value={pos}
-			error={err(errors.pos)}
+			error={err('pos')}
 			optional
 		/>
 		<Checkbox
 			label={m.ed_fieldUnstableN}
 			name="unstableN"
+			value="1"
 			hint={m.ed_unstableNHint}
 			bind:checked={unstableN}
 		/>
-	</div>
+	{:else if more}
+		{@render others()}
+	{/if}
+	{#if !more}
+		{#each written.short as abbreviation (abbreviation)}
+			<input type="hidden" name="short" value={abbreviation} />
+		{/each}
+		<input type="hidden" name="en" value={written.en} />
+	{/if}
 
-	<div class="group">
-		<Field
-			id="misspellings"
-			label={m.ed_fieldMisspellings}
-			hint={m.ed_misspellingsHint}
-			error={err(errors.misspellings)}
-			optional
-			group
-		>
-			<div class="list-field">
-				{#if misspellings.length > 0 || !js}<ol class="rows">
-						{#each misspellings as row, i (row.key)}
-							<li class="row misspelling">
-								<SpellingInput
-									bind:value={row.bichig}
-									bind:roman={row.roman}
-									bind:valid={row.valid}
-									name="misspelling"
-									romanName="misspellingRoman"
-									label={m.ed_fieldMisspellings}
-									legend={spoken(m.ed_fieldMisspellings)}
-									optional
-								/>
-								{#if js}
-									<Button
-										label={m.ed_remove}
-										icon="close"
-										iconOnly
-										size="sm"
-										variant="quiet"
-										onclick={() => misspellings.splice(i, 1)}
-									/>
-								{/if}
-							</li>
-						{/each}
-						{#if !js}
-							<li class="row misspelling">
-								<SpellingInput
-									name="misspelling"
-									romanName="misspellingRoman"
-									label={m.ed_fieldMisspellings}
-									optional
-								/>
-							</li>
-						{/if}
-					</ol>{/if}
-				{#if js}
-					<Button
-						label={m.ed_addMisspelling}
-						icon="plus"
-						size="sm"
-						onclick={() => misspellings.push({ key: key(), bichig: '', roman: '', valid: false })}
-					/>
-				{/if}
-			</div>
-		</Field>
-	</div>
+	<Fold title={what === 'word' ? m.ed_fewHave : m.ed_fieldMisspellings} open={!!folded}>
+		<div class="few">
+			{#if what === 'word'}{@render others()}{/if}
+			<MisspellingRows
+				bind:list={misspellings}
+				bind:typed={misspelling}
+				error={err('misspellings')}
+			/>
+		</div>
+	</Fold>
 
-	<div class="group texts">
-		<TextArea
-			label={m.ed_fieldEvidence}
-			name="evidence"
-			value={evidence}
-			hint={m.ed_evidenceHint}
-			error={err(errors.evidence)}
-			required
-			rows={3}
-			maxlength={2000}
-		/>
+	<TextArea
+		label={m.ed_fieldEvidence}
+		name="evidence"
+		bind:value={seen}
+		hint={m.ed_evidenceHint}
+		error={err('evidence')}
+		required
+		rows={3}
+		maxlength={2000}
+	/>
+	<Fold title={m.ed_wordsAdd} open={comment !== '' || !!errors.comment}>
 		<TextArea
 			label={m.ed_fieldComment}
 			name="comment"
-			value={comment}
+			bind:value={note}
 			hint={m.ed_commentHint}
-			error={err(errors.comment)}
-			optional
+			error={err('comment')}
 			rows={3}
 			maxlength={2000}
 		/>
-	</div>
+	</Fold>
 
-	<div class="group preview" aria-live="polite">
-		<DiffView {diff} title={base === null ? m.ed_willAdd : m.ed_preview} fresh={base === null} />
-	</div>
+	{#if base}<DiffView diff={diffProposal(base, proposal)} title={m.ed_preview} />{/if}
 
-	<div class="group submit">
-		{@render extra?.()}
-		<Button label={submit} type="submit" variant="primary" icon="suggest" />
-	</div>
+	<div class="send"><Button label={submit} type="submit" variant="primary" /></div>
 </form>
 
 <style>
-	.word-form {
-		display: flex;
-		gap: 1.5rem;
-	}
-
-	.group {
-		display: flex;
-		gap: 1rem;
+	form,
+	.few {
+		display: grid;
+		gap: 1.75rem;
 		min-width: 0;
 	}
 
-	.rows {
-		display: flex;
-		gap: 0.5rem;
-		width: 100%;
-		margin: 0 0 0.5rem;
-		padding: 0;
-		list-style: none;
+	.what {
+		--down: 11rem;
 	}
 
-	/* The whole width of the field, so a row's input is as wide as it may be
-	   and the add button starts under the rows, not after them. */
-	.list-field {
-		display: flex;
-		flex: 1;
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 0.25rem;
-		min-width: 0;
-	}
-
-	.row {
-		display: flex;
-		align-items: center;
-		gap: 0.25rem;
-		width: 100%;
-	}
-
-	.misspelling {
-		align-items: flex-start;
-	}
-
-	.text {
-		flex: 1 1 auto;
-		width: min(22rem, 100%);
-		max-width: 22rem;
-		min-height: 2.875rem;
-		padding: 0.625rem 0.875rem;
-		border: 1px solid var(--color-edge);
-		border-radius: var(--radius-md);
-		background: var(--color-sheet);
-		color: var(--color-ink);
-		font: inherit;
-		font-size: 1rem;
-	}
-
-	.text:focus-visible {
-		border-color: var(--color-acc);
-		outline-offset: 0;
-		border-radius: var(--radius-md);
-	}
-
-	.text[aria-invalid='true'] {
-		border-color: var(--color-danger);
-	}
-
-	/* Across: down the page, one part under another. */
-	.h {
-		flex-direction: column;
-		max-width: 46rem;
-	}
-
-	.h .group {
-		flex-direction: column;
-	}
-
-	.h .choices {
-		flex-direction: row;
-		flex-wrap: wrap;
-		align-items: flex-start;
-	}
-
-	.h .rows {
-		flex-direction: column;
-	}
-
-	.h .preview {
-		padding: 1rem;
-		border: 1px solid var(--color-hairline);
-		border-radius: var(--radius-lg);
-	}
-
-	.h .submit {
-		flex-direction: row;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-	}
-
-	/* In columns: each part a column or a few, read from the left. */
-	.v {
-		flex-direction: row;
-		align-items: flex-start;
-		height: 100%;
-	}
-
-	.v .group {
-		flex-direction: row;
-		align-items: flex-start;
-		max-height: 100%;
-	}
-
-	.v .rows {
-		flex-direction: column;
-	}
-
-	.v .submit {
-		flex-direction: column;
-	}
-
-	/* On the narrowest phone the box leaves room for what is wrong beside it. */
-	@media (width < 22.5rem) {
-		.v .row:only-child .text[name='cyrillic'] {
-			max-width: 9.5rem;
-		}
-	}
-
-	/* A tall window: the groups' fields run down a column and on into the next. */
-	@media (height >= 40rem) {
-		.v > :global(*),
-		.v .group > :global(*) {
-			flex: none;
-			max-height: var(--room);
-			writing-mode: horizontal-tb;
-		}
-
-		/* Each field is half a column at most, so that two stand in one. */
-		.v :is(.choices, .texts, .spelling) {
-			display: contents;
-		}
-
-		.v .group {
-			--form-room: calc(var(--room) / 2 - 0.875rem);
-		}
-
-		.v .group > :global(.spelling) {
-			--form-room: var(--room);
+	@media (scripting: none) {
+		.what {
+			display: none;
 		}
 	}
 </style>

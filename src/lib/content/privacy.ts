@@ -4,8 +4,10 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 	'mn-MN': {
 		title: 'Нууцлалын бодлого',
 		description: 'Гэгэ толь таны тухай юу хадгалдаг, яагаад, хэр удаан.',
-		updated: '2026-11-28',
+		updated: '2026-12-24',
 		body: `Гэгэ толийг «Лателиэр Гэгэ ХХК» ажиллуулдаг. Сайт таны тухай юу хадгалдаг, яагаад, хэр удаан хадгалдгийг энд бичлээ. Толийг уншиж, хайхад бүртгэл хэрэггүй, таны тухай юу ч хадгалахгүй.
+
+Толинд байгаа хүний нэр бол нэрсийн жагсаалт болохоос хүмүүсийн жагсаалт биш: аль нэр хэнийх болохыг хаана ч бичээгүй.
 
 ## Бүртгэлтэй бол
 
@@ -69,8 +71,10 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 	en: {
 		title: 'Privacy',
 		description: 'What Gege Toli keeps about you, why, and for how long.',
-		updated: '2026-11-28',
+		updated: '2026-12-24',
 		body: `Gege Toli is run by L'Atelier Gege LLC. This page says what the site keeps about you, why, and for how long. Reading and searching the dictionary needs no account, and nothing about you is kept.
+
+The personal names in the dictionary are a list of names, not of people: nothing in it says who bears them.
 
 ## If you have an account
 

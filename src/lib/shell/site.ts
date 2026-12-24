@@ -1,4 +1,5 @@
 import { page } from '$app/state';
+import { getLocale } from './locale.ts';
 
 /**
  * The site's one address, for canonical links and what is shared: `ORIGIN`,
@@ -15,3 +16,22 @@ export const DATA_LICENCE = {
 	href: 'https://creativecommons.org/licenses/by/4.0/'
 };
 export const CODE_LICENCE = { name: 'MIT', href: `${REPOSITORY}/blob/main/LICENSE` };
+
+const BY_NC_SA = {
+	name: 'CC BY-NC-SA 3.0',
+	href: 'https://creativecommons.org/licenses/by-nc-sa/3.0/'
+};
+
+/** Whose the meanings are: a set of their own, apart from the data. */
+export const MEANINGS = {
+	name: 'toli.query.mn',
+	href: 'https://toli.query.mn/',
+	licence: BY_NC_SA
+};
+
+/** Whose the counts of people by name are; the office's name is written in the page's letters. */
+export const COUNTS = {
+	href: 'https://www.1212.mn/',
+	licence: DATA_LICENCE,
+	locale: () => (getLocale() === 'en' ? ('en' as const) : ('mn-MN' as const))
+};

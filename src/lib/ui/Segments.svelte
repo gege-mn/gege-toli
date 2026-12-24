@@ -1,89 +1,134 @@
 <script lang="ts" generics="T extends string">
-	// A choice between views of one list, each its own address: links that look
-	// like tabs, so the choice works without JavaScript and can be shared.
-	// Across they run in a row; in the bichig site they stand in a column.
+	// One choice from a few, all of them in sight: radios that look as the tabs of a list do, the
+	// chosen one with a line under it, and on the bichig site, where they are columns, at its left.
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Text from './Text.svelte';
 	import { spoken, type Label } from './words.ts';
 
 	type Props = {
-		/** What the choice is (read out). */
-		label: Label;
-		items: readonly { value: T; label: Label; href: string }[];
-		value: T;
-		class?: string;
+		options: readonly { value: T; label: Label }[];
+		value?: T;
+		/** What is chosen (read out), where no legend says it. */
+		label?: Label;
+		/** What it posts under; without a name it posts nothing. */
+		name?: string;
+		required?: boolean;
+		disabled?: boolean;
+		onchange?: (value: T, event: Event & { currentTarget: HTMLInputElement }) => void;
+		id?: string;
 	};
 
-	let { label, items, value, class: className }: Props = $props();
+	let {
+		options,
+		value = $bindable(),
+		label,
+		name,
+		required = false,
+		disabled = false,
+		onchange,
+		id
+	}: Props = $props();
 
+	const own = $props.id();
 	const vertical = isVertical();
 </script>
 
-<nav class={['segments', vertical && 'upright', className]} aria-label={spoken(label)}>
-	{#each items as item (item.value)}
-		<a href={item.href} aria-current={item.value === value ? 'page' : undefined}>
-			<Text of={item.label} centre />
-		</a>
+<div
+	{id}
+	class={['segments', vertical ? 'v' : 'h']}
+	role={label ? 'radiogroup' : undefined}
+	aria-label={label && spoken(label)}
+>
+	{#each options as option (option.value)}
+		<label class={[value === option.value && 'on']}>
+			<!-- form points at no form, so the form around it does not post a choice with no name -->
+			<input
+				type="radio"
+				name={name ?? own}
+				form={name ? undefined : `${own}-none`}
+				value={option.value}
+				bind:group={value}
+				{required}
+				{disabled}
+				onchange={(event) => onchange?.(option.value, event)}
+			/>
+			<Text of={option.label} centre />
+		</label>
 	{/each}
-</nav>
+</div>
 
 <style>
 	.segments {
-		display: inline-flex;
-		flex: none;
+		display: flex;
 		flex-wrap: wrap;
-		gap: 0.25rem;
-		padding: 0.25rem;
-		border-radius: var(--radius-md);
-		background: var(--color-wash);
+		gap: 0.25rem 1.5rem;
 	}
 
-	a {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-height: 2.5rem;
-		padding: 0.375rem 0.875rem;
-		border-radius: var(--radius-sm);
+	label {
+		position: relative;
+		isolation: isolate;
+		padding-block: 0.375rem;
+		border-bottom: 2px solid transparent;
 		color: var(--color-dim);
-		font-size: 0.9375rem;
 		font-weight: 500;
-		text-decoration: none;
-		white-space: nowrap;
-		transition:
-			background-color 0.15s,
-			color 0.15s;
 	}
 
-	a:hover {
+	label:not(.on):hover {
+		color: var(--color-acc);
+	}
+
+	.on {
+		border-color: var(--color-acc);
 		color: var(--color-ink);
 	}
 
-	a[aria-current] {
-		background: var(--color-paper);
-		box-shadow: inset 0 0 0 1px var(--color-hairline);
-		color: var(--color-ink);
+	/* The radio lies over all of its words, and taller, for a finger; its dot is not drawn. */
+	input {
+		position: absolute;
+		z-index: 1;
+		inset: -0.25rem 0;
+		margin: 0;
+		opacity: 0;
+		cursor: pointer;
 	}
 
-	a:focus-visible {
-		border-radius: var(--radius-sm);
+	label:has(input:focus-visible) {
+		outline: 2px solid var(--color-acc);
+		outline-offset: 2px;
 	}
 
-	.upright {
-		flex-direction: column;
-		flex-wrap: nowrap;
-		align-self: flex-start;
-		max-height: 100%;
+	label:has(input:disabled) {
+		opacity: 0.45;
 	}
 
-	.upright a {
-		min-width: 2.75rem;
-		padding: 0.875rem 0.5rem;
-		font-size: 1.0625rem;
+	input:disabled {
+		cursor: default;
+	}
+
+	.v {
+		align-items: flex-start;
+		gap: 0.75rem 0.25rem;
+	}
+
+	.v label {
+		min-width: 2.5rem;
+		min-height: 2.75rem;
+		padding: 0 0.375rem 0 0.5rem;
+		border-bottom: 0;
+		border-left: 2px solid transparent;
+		font-size: 1.1875rem;
 		font-weight: 400;
 	}
 
-	.upright :global(.mongol) {
-		--leading: 1.4;
+	.v .on {
+		border-color: var(--color-acc);
+	}
+
+	.v input {
+		inset: 0;
+	}
+
+	.v :global(.mongol) {
+		--leading: 1.3;
 	}
 </style>

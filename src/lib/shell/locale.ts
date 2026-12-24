@@ -29,9 +29,9 @@ export const PREFIX: Readonly<Record<Locale, string>> = {
 };
 
 /**
- * How the language switch names each language: a short code, the same in
- * every language. Bichig's is mo, the first syllable of mongγul, in the
- * script. The full name (`languageName`) is the accessible name.
+ * How the language switch names each language: a short code, the same in every language. Bichig's
+ * is the first syllable of mongγul in the script. The full name (`languageName`) is the
+ * accessible name.
  */
 export const SHORT: Readonly<Record<Locale, string>> = {
 	'mn-Mong': '\u182E\u1823',

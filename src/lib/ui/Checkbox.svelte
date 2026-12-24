@@ -1,6 +1,5 @@
 <script lang="ts">
-	// A yes or no. Its box comes first, then its words: beside it across, under
-	// it in a column in the bichig site.
+	// A yes or no: its box, then its words, beside it across and down under it on the bichig site.
 	import type { HTMLInputAttributes } from 'svelte/elements';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Icon from './Icon.svelte';
@@ -61,7 +60,12 @@
 	<span class="words">
 		<label for={id}><Text of={label} /></label>
 		{#if hint}<span id="{id}-hint" class="hint"><Text of={hint} /></span>{/if}
-		{#if problem}<span id="{id}-error" class="error"><Text of={problem} /></span>{/if}
+		{#if problem}
+			<span id="{id}-error" class="error">
+				<Icon name="error" size={18} />
+				<Text of={problem} />
+			</span>
+		{/if}
 	</span>
 </div>
 
@@ -69,7 +73,7 @@
 	.checkbox {
 		display: flex;
 		align-items: flex-start;
-		gap: 0.75rem;
+		gap: 0.625rem;
 	}
 
 	.box {
@@ -77,35 +81,32 @@
 		display: grid;
 		flex: none;
 		place-items: center;
-		width: 1.375rem;
-		height: 1.375rem;
-		margin-top: 0.0625rem;
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-top: 0.125rem;
 	}
 
 	input {
 		position: absolute;
 		inset: 0;
 		margin: 0;
-		border: 1.5px solid var(--color-edge);
-		border-radius: 0.375rem;
-		background: var(--color-sheet);
+		border: 1px solid var(--color-edge);
+		border-radius: 0.25rem;
+		background: none;
 		appearance: none;
 		cursor: pointer;
-		transition:
-			background-color 0.15s,
-			border-color 0.15s;
 	}
 
 	/* A touch target as large as a finger, without moving anything. */
 	.box::after {
 		content: '';
 		position: absolute;
-		inset: -0.6875rem;
+		inset: -0.75rem;
 		cursor: pointer;
 	}
 
 	.box:hover input:not(:disabled) {
-		border-color: var(--color-acc);
+		border-color: var(--color-ink);
 	}
 
 	input:checked {
@@ -113,13 +114,12 @@
 		background: var(--color-acc-fill);
 	}
 
-	input:focus-visible {
-		outline-offset: 2px;
-		border-radius: 0.375rem;
-	}
-
 	input[aria-invalid='true'] {
 		border-color: var(--color-danger);
+	}
+
+	input:focus-visible {
+		outline-offset: 2px;
 	}
 
 	input:disabled {
@@ -132,7 +132,6 @@
 		color: var(--color-on-acc);
 		opacity: 0;
 		pointer-events: none;
-		transition: opacity 0.15s;
 	}
 
 	input:checked + :global(svg) {
@@ -140,44 +139,51 @@
 	}
 
 	.words {
-		display: flex;
-		flex-direction: column;
+		display: grid;
 		gap: 0.25rem;
 		min-width: 0;
+		line-height: 1.45;
 	}
 
 	.words label {
 		cursor: pointer;
-		font-size: 1rem;
-		line-height: 1.45;
 	}
 
 	.hint {
 		color: var(--color-dim);
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
 	}
 
 	.error {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.375rem;
 		color: var(--color-danger);
-		font-size: 0.875rem;
+		font-size: 0.9375rem;
 	}
 
-	/* In columns: the box at the top, the words down under it. */
+	.error :global(svg) {
+		margin-top: 0.125rem;
+	}
+
 	.upright {
 		flex-direction: column;
-		align-items: center;
-		max-height: 100%;
 	}
 
 	.upright .words {
-		flex-direction: row;
-		align-items: flex-start;
-		gap: 0.5rem;
+		--down: 14rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 0.5rem;
+		font-size: 1.1875rem;
 	}
 
-	/* The box above it, and what a form has over both. */
-	.checkbox.upright :global(.mongol) {
-		--leading: 1.5;
-		max-height: calc(var(--form-room, var(--room, 100vh)) - 6rem);
+	.upright .words :global(.mongol) {
+		--leading: 1.35;
+	}
+
+	.upright :is(.hint, .error) {
+		--down: 12.5rem;
+		font-size: 1.0625rem;
 	}
 </style>

@@ -4,16 +4,14 @@
 	// account; a first sign-in makes one.
 	import { enhance } from '$app/forms';
 	import { m } from '#lib/paraglide/messages.js';
-	import { getLocale, isVertical } from '#lib/shell/locale.ts';
+	import { getLocale, isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
-	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
-	import { reach } from '#lib/ui/reach.ts';
-	import { sent } from '#lib/ui/submit.ts';
+	import Page from '#lib/ui/Page.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
-	import Stage from '#lib/ui/Stage.svelte';
+	import { sent } from '#lib/ui/submit.ts';
+	import Text from '#lib/ui/Text.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
-	import ToolHead from '#lib/ui/ToolHead.svelte';
 	import Turnstile from '#lib/ui/Turnstile.svelte';
 	import type { Message } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
@@ -42,10 +40,7 @@
 	index={false}
 />
 
-<section class={['signin', vertical ? 'v' : 'h']}>
-	<span class="tile"><Icon name="mail" size={28} /></span>
-	<ToolHead heading={m.signIn} about={m.account_signInLead} />
-
+<Page title={m.signIn} narrow>
 	{#if data.deleted}
 		<Notice tone="success" live text={m.account_deleted} />
 	{:else if data.signedIn}
@@ -54,8 +49,7 @@
 
 	<form
 		method="POST"
-		class="form fields-down"
-		{@attach reach}
+		class={['signin', vertical ? 'v' : 'h']}
 		use:enhance={sent({
 			keep: true,
 			before: () => void (sending = true),
@@ -68,7 +62,6 @@
 		{#if data.redirectTo}<input type="hidden" name="redirectTo" value={data.redirectTo} />{/if}
 		<TextField
 			label={m.account_email}
-			hint={m.account_emailHint}
 			name="email"
 			type="email"
 			value={form?.email ?? ''}
@@ -81,119 +74,80 @@
 			lang="en"
 			required
 		/>
-		<Turnstile
-			bind:this={turnstile}
-			siteKey={data.siteKey}
-			label={m.account_check}
-			noScript={m.account_needsScript}
-			language={locale === 'en' ? 'en' : 'auto'}
-		/>
 		{#if problem}<Notice tone="error" text={problem} />{/if}
-		<Button type="submit" variant="primary" icon="mail" label={m.account_sendLink} busy={sending} />
+		<div class="send">
+			<Turnstile
+				bind:this={turnstile}
+				siteKey={data.siteKey}
+				label={m.account_check}
+				noScript={m.account_needsScript}
+				language={locale === 'en' ? 'en' : 'auto'}
+			/>
+			<Button type="submit" variant="primary" label={m.account_sendLink} busy={sending} />
+		</div>
+		<p class="terms">
+			<Text of={m.account_emailHint} />
+			<a href={localize('/terms')}><Text of={m.account_firstTerms} /></a>
+		</p>
 	</form>
-	<Stage />
-</section>
+</Page>
 
 <style>
 	.signin {
-		display: flex;
-	}
-
-	/* titem's tile: what the page is for, before its words. */
-	.tile {
 		display: grid;
-		flex: none;
-		place-items: center;
-		width: 3.75rem;
-		height: 3.75rem;
-		border-radius: 1.125rem;
-		background: var(--color-acc-fill);
-		color: var(--color-on-acc);
-	}
-
-	.form {
-		display: flex;
 		gap: 1.25rem;
 	}
 
-	/* Across: one narrow column, down the page. */
-	.h {
-		flex-direction: column;
-		align-items: flex-start;
-		gap: 1.5rem;
-		max-width: 30rem;
+	.signin > :global(.field) {
+		max-width: 26rem;
 	}
 
-	.h .form {
-		flex-direction: column;
-		align-items: stretch;
-		align-self: stretch;
+	.send {
+		display: grid;
+		justify-items: start;
+		gap: 1.25rem;
 	}
 
-	.h .form > :global(.button) {
-		align-self: flex-start;
+	.terms {
+		margin: 0;
+		color: var(--color-dim);
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		text-wrap: pretty;
 	}
 
-	/* A phone on its side: the address on the first screen, clear of the tray. */
-	@media (height < 34rem) {
-		.h {
-			gap: 0.75rem;
-		}
-
-		.h .tile {
-			display: none;
-		}
+	a {
+		color: inherit;
+		font-weight: 550;
+		text-decoration: none;
 	}
 
-	/* In columns, from the left: the tile, what this is, then the form, each
-	   part pinned to the top; the address field and the check lie flat. */
+	a:hover {
+		color: var(--color-acc);
+	}
+
+	/* Under the address, from the left: the check, the button, and the terms where they fit. */
 	.v {
-		flex: 1;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.75rem 1.5rem;
+	}
+
+	.v > :global(:is(.field, .notice)) {
+		flex-basis: 100%;
+	}
+
+	.v .send {
+		display: flex;
 		align-items: flex-start;
-		gap: clamp(1.25rem, 3vw, 2rem);
-		height: 100%;
 	}
 
-	.v .form {
-		align-items: flex-start;
-		max-height: 100%;
+	.v .terms {
+		--down: 13rem;
+		font-size: 1.0625rem;
 	}
 
-	@media (height >= 40rem) {
-		.v .form {
-			--form-room: calc(var(--room) / 2);
-		}
-	}
-
-	/* A phone held upright: the heading, then the whole field beside it, and
-	   what it is about after the form. */
-	@media (width < 40rem) and (height >= 40rem) {
-		.v .tile {
-			display: none;
-		}
-
-		.v :global(.head) {
-			display: contents;
-		}
-
-		.v :global(.about) {
-			order: 1;
-		}
-
-		.v .form :global(.control) {
-			max-width: calc(100vw - var(--rail) - 2 * var(--space) - 8rem);
-		}
-	}
-
-	/* Each column ends above the tool bar. */
-	.v :global(.mongol) {
-		max-height: var(--room);
-	}
-
-	/* A small phone: the form starts whole on the next screen. */
-	@media (width < 40rem) and (34rem <= height < 40rem) {
-		.v :global(.head) {
-			min-width: calc(100vw - var(--rail) - var(--space) - 5rem);
-		}
+	.v .terms :global(.mongol) {
+		--leading: 1.45;
 	}
 </style>

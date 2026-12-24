@@ -16,6 +16,11 @@ export type ScriptInputLabels = {
 	helperKey: (key: RomanKey) => string;
 	/** The button that shows the suffix connector and the variant selectors (read out only). */
 	marks: string;
+	/** The key that shows the letters of loanwords and the variant selectors (read out only). */
+	moreKeys: string;
+	/** The space bar and the backspace of the drawn keyboard (read out only). */
+	space: string;
+	erase: string;
 	/** The caption under the suffix connector's key. */
 	markJoin: string;
 	/** The caption under a variant selector's key. */
@@ -30,10 +35,6 @@ export type ScriptInputLabels = {
 	layout: string;
 	layoutSystem: string;
 	layoutName: (id: string, name: string) => string;
-	preview: string;
-	previewAlt: (roman: string) => string;
-	previewEmpty: string;
-	romanization: string;
 	codePoints: string;
 	checks: string;
 	clean: string;
@@ -46,8 +47,7 @@ export type ScriptInputLabels = {
 	fixRemove: (from: string) => string;
 	draft: string;
 	draftInput: string;
-	draftButton: string;
-	/** Under the draft button while there is no Cyrillic to draft from. */
+	/** Under the draft while there is no Cyrillic to make it from. */
 	draftWaiting: string;
 	drafting: string;
 	draftNone: string;
@@ -61,6 +61,11 @@ export type ScriptInputLabels = {
 	/** Where the words shown are bichig: their Cyrillic, which screen readers are given. */
 	twin?: Partial<Omit<ScriptInputLabels, 'twin'>>;
 };
+
+/** The labels that are words alone, with nothing to be put into them. */
+export type PlainLabel = {
+	[K in keyof ScriptInputLabels]-?: ScriptInputLabels[K] extends string ? K : never;
+}[keyof ScriptInputLabels];
 
 const SELECTOR: Record<string, string> = { '1': 'FVS1', '2': 'FVS2', '3': 'FVS3', '4': 'FVS4' };
 
@@ -81,6 +86,9 @@ export const DEFAULT_LABELS: ScriptInputLabels = {
 				? `Insert ${key}: variant selector ${SELECTOR[key]}`
 				: `Insert ${key}`,
 	marks: 'Suffix connector and variant forms',
+	moreKeys: 'Letters of loanwords and variant forms',
+	space: 'Space',
+	erase: 'Erase the letter before',
 	markJoin: 'suffix',
 	markForm: 'form',
 	marksHint:
@@ -88,15 +96,10 @@ export const DEFAULT_LABELS: ScriptInputLabels = {
 	problem: 'Something in this spelling is wrong.',
 	details: 'Details',
 	keyboardInput: 'Bichig',
-	keyboardHint:
-		'Keys type by their place on the keyboard. The hyphen key types the suffix connector (MVS).',
+	keyboardHint: 'A real keyboard types it too, each letter in the same place.',
 	layout: 'Keyboard layout',
 	layoutSystem: 'My own keyboard',
 	layoutName: (_id, name) => name,
-	preview: 'As written',
-	previewAlt: (roman) => `Bichig: ${roman}`,
-	previewEmpty: 'Nothing typed yet.',
-	romanization: 'Romanization',
 	codePoints: 'Code points',
 	checks: 'Checks',
 	clean: 'No problems found.',
@@ -109,7 +112,6 @@ export const DEFAULT_LABELS: ScriptInputLabels = {
 	fixRemove: (from) => `remove ${from}`,
 	draft: 'Write from Cyrillic',
 	draftInput: 'Cyrillic word',
-	draftButton: 'Draft',
 	draftWaiting: 'Write the Cyrillic first.',
 	drafting: 'Drafting…',
 	draftNone: 'No draft for this word.',

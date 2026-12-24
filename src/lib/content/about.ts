@@ -3,95 +3,94 @@ import type { Page } from './types.ts';
 export const about: Record<'mn-MN' | 'en', Page> = {
 	'mn-MN': {
 		title: 'Гэгэ толийн тухай',
-		description: 'Монгол бичгийн нээлттэй толь: юу багтсан, яаж хайх, яаж хувь нэмэр оруулах.',
-		updated: '2026-11-28',
-		body: `Гэгэ толь бол монгол бичгийн нээлттэй толь. Одоогоор {words} үгтэй. Үг бүрийн монгол бичиг, кирилл бичлэг, латин галиг, хүмүүсийн түгээмэл алддаг бичлэгийг оруулсан. Утгын тайлбар хараахан алга: толь үгийг яаж бичихийг харуулна, юу гэсэн үг болохыг хэлэхгүй.
+		description:
+			'Монгол бичгийн нээлттэй толь: юу багтсан, хэн хянаж засдаг, юуг нь яаж ашиглаж болох вэ.',
+		updated: '2026-12-24',
+		body: `Гэгэ толь бол монгол бичгийн нээлттэй толь. Үг, нэрийг монгол бичгээр яаж бичдэгийг кирилл бичлэг, латин галигтай нь харуулна. Кирилл, галиг, монгол бичгээр хайж болно. Одоогоор {words} үг, нэр бий.
+
+## Юу багтсан бэ?
+
+- **Үг**: хүмүүсийн түгээмэл алддаг бичлэгийг нь хамт харуулна. Олон үгийн утга, жишээ ч бий.
+- **Хүний нэр**: 100 мянга гаруй нэр. Ийм нэртэй хэдэн хүн байгааг ч харуулна.
+- **Газрын нэр**: дэлхийн улс орон, Монголын аймаг, сум, дүүрэг, хот, уул, гол, нуур.
+- **Төрийн байгууллага**: Улсын Их Хурал, яам, агентлаг, шүүх.
+- **Товчлол**: ХХК, НӨАТ гэх мэт түгээмэл товчлол, бүтэн бичлэгтэйгээ.
 
 ## Үгэнд хэр итгэх вэ?
 
 Үг бүр дөрвөн төлвийн нэгтэй.
 
-- **Шийдсэн**: редактор шийдсэн. Өөр нэг редактор зөвшөөрч, шинэ шийдвэр гарвал л өөрчлөгдөнө.
+- **Шийдсэн**: редактор шалгаж баталсан. Өөр нэг редактор зөвшөөрч, шинэ шийдвэр гарвал л өөрчлөгдөнө.
 - **Хянасан**: хүн шалгасан, редакторын шийдвэрийг хүлээж байна.
 - **Хянаагүй**: хараахан хэн ч шалгаагүй. Ихэнхдээ зөв байдаг ч баталсан бичлэг биш, сайн таамаг гэж л хараарай.
-- **Хүчингүй**: буруу гэж шийдсэн бичлэг. Хуучин холбоос ажилласаар байг гэж үлдээсэн, оронд нь орсон үгийг заана.
+- **Хүчингүй**: буруу гэж шийдсэн бичлэг. Оронд нь орсон үгийг заана.
 
-## Яаж хайх вэ?
+## Хэн засаж болох вэ?
 
-Үгээ кирилл, монгол бичиг, латин галигийн аль нэгээр нь бичээд хайна. Кирилл үгийг латин үсгээр бичсэн ч олдоно: *baatar* гэвэл «баатар» гарна. Ө, ү, й үсгийг андуурсан ч гайгүй: яг таарах үг олдохгүй бол ойролцоо бичлэгээр хайна. Түгээмэл буруу бичлэгээр хайвал зөв үгийг нь санал болгоно.
+Хэн ч засвар, шинэ үг санал болгож болно. И-мэйлээрээ [нэвтрээд](/signin) үгийн хуудаснаас нь засвар, эсвэл [шинэ үг](/new) санал болгоорой. Үгийг хаана бичсэн байхыг харснаа заавал дурдана: ном, сонин, хаягийн самбар гэх мэт.
 
-Ижил бичигддэг үгс тус тусдаа, өөр өөрийн дугаартай. Ийм бичлэгээр хайвал алийг нь хайж байгааг тань асууна.
+Санал бүрийг хянагч, редактор уншиж, редактор шийднэ. [Саналуудыг](/suggestions) хэн ч харж, дэмжиж эсвэл эсэргүүцэж, сэтгэгдэл бичиж болно. Яаж шийддэгийг [редакцийн бодлогоос](/policy) уншаарай.
 
-## Үг, засвар санал болгох
+Өөрчлөлт бүр хийсэн хүнийхээ нэр, эсвэл дугаартай [өөрчлөлтийн бүртгэлд](/log) үлдэнэ. Нууцаар юу ч өөрчлөхгүй. Бүртгэлийг хэн ч татаж аваад шалгаж болно.
 
-И-мэйл хаягаараа [нэвтэрнэ](/signin): сайт танд нэвтрэх холбоос илгээнэ, нууц үг хэрэггүй. Анх нэвтрэхдээ нэрээ бичиж, [нөхцөлийг](/terms) зөвшөөрнө. Дараа нь аль ч үгийн хуудаснаас засвар санал болгож, эсвэл [шинэ үг санал болгож](/new) болно.
+## Юу нь хэнийх вэ?
 
-Үгийг хаана бичсэн байхыг харснаа заавал дурдаарай: ном, сонин, хаягийн самбар, захидал гэх мэт. Санал бүрийг хянагч, редактор уншина. [Саналуудыг](/suggestions) хэн ч харж, дэмжиж эсвэл эсэргүүцэж, сэтгэгдэл бичиж болно. Санал яаж шийдвэр болдгийг [редакцийн бодлогоос](/policy) уншаарай.
+- **Толийн өгөгдөл** оролцогчдынх. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) лицензтэй: нэрийг нь дурдсан л бол хуулж, өөрчилж, арилжааны зорилгоор ч ашиглаж болно.
+- **Үгийн утга** [toli.query.mn](https://toli.query.mn/) сайтынх. Толийн өгөгдөлд ордоггүй, энд засдаггүй тусдаа багц, [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) лицензтэй: нэрийг нь дурдаж, арилжаанаас өөр зорилгоор, ижил лицензтэйгээр л ашиглана.
+- **Ижил нэртэй хүний тоо** [Үндэсний Статистикийн Хорооных](https://www.1212.mn/), мөн CC BY 4.0 лицензтэй.
+- **Сайтын код** [GitHub дээр](https://github.com/gege-mn/gege-toli) нээлттэй, MIT лицензтэй.
 
-## Өөрчлөлт бүр ил
-
-Өөрчлөлт бүрд хийсэн хүний нэрийг, эсвэл тэр хүн хүсвэл дугаарыг нь тэмдэглэж, үгийн түүхэнд үлдээнэ. Нууцаар юу ч өөрчлөхгүй.
-
-Бүх өөрчлөлт нэг [өөрчлөлтийн бүртгэлд](/log) дарааллаараа орно. Өөрчлөлт бүрт өмнөхийнх нь хэш бий, тиймээс хуучин өөрчлөлтийг засвал түүнээс хойших бүх хэш таарахаа болино. Бүртгэлийг хэн ч татаж аваад, эхний өөрчлөлтөөс нь эхлэн шалгаж болно.
-
-## Татаж авах
-
-[Татаж авах хуудсанд](/download) өнөөдрийн өгөгдөл, сар бүрийн 1-нд авсан хуулбар JSONL, CSV, SQLite хэлбэрээр бий. Өгөгдлийг өдөр бүр GitHub руу хуулдаг: [github.com/gege-mn/gege-toli](https://github.com/gege-mn/gege-toli).
-
-## Лиценз
-
-Толь [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) лицензтэй: нэрийг нь дурдсан л бол хуулж, өөрчилж, арилжааны зорилгоор ч ашиглаж болно. Ингэж дурдана уу:
+Толийг дурдахдаа ингэж бичнэ үү:
 
 > Gege Toli contributors, CC BY 4.0, <https://github.com/gege-mn/gege-toli>
 
-Сайтын код ч нээлттэй, MIT лицензтэй, мөн GitHub дээр бий.
+Бүх файлыг [татаж авах хуудаснаас](/download) аваарай.
 `
 	},
 	en: {
 		title: 'About Gege Toli',
 		description:
-			'An open dictionary of Mongol bichig: what it holds, how to search it, and how to help.',
-		updated: '2026-11-28',
-		body: `Gege Toli is an open dictionary of Mongol bichig, the traditional Mongolian script. It holds {words} words, each with its spelling in bichig, its Cyrillic spellings, its romanization and the misspellings people commonly type. It has no definitions yet: it tells you how a word is written, not what it means.
+			'The open dictionary of Mongol bichig: what it holds, who checks and changes it, and how you may use it.',
+		updated: '2026-12-24',
+		body: `Gege Toli is an open dictionary of Mongol bichig, the traditional Mongolian script. It shows how words and names are written in bichig, beside their Cyrillic spelling and their romanization, and you can search it in any of the three. It now holds {words} words and names.
+
+## What it holds
+
+- **Words**: with the misspellings people commonly type. Many also have their meanings, with examples.
+- **Personal names**: over 100,000 of them, with how many people bear each.
+- **Places**: the countries of the world, and Mongolia's aimags, soums, districts, towns, mountains, rivers and lakes.
+- **State bodies**: parliament, the ministries, agencies and courts.
+- **Abbreviations**: common ones such as ХХК and НӨАТ, with what they are short for.
 
 ## How far to trust a word
 
 Every entry has one of four statuses.
 
-- **Ruled**: an editor decided it. It changes only by a newer ruling, with a second editor's agreement.
+- **Ruled**: an editor checked it and confirmed it. It changes only by a newer ruling, with a second editor's agreement.
 - **Proposed**: a person checked it, and it is waiting for an editor.
 - **Unreviewed**: nobody has checked it yet. It is usually right; treat it as a good guess, not an authority.
-- **Rejected**: a spelling ruled wrong. It is kept so that old links still work, and it points to the word that replaced it.
+- **Rejected**: a spelling ruled wrong. It points to the word that replaced it.
 
-## Searching
+## Who may change it
 
-Type a word in Cyrillic, in bichig or in romanization. Cyrillic typed in Latin letters works too: *baatar* finds баатар. You need not get ө, ү or й right: if nothing matches exactly, the search tries looser spellings, and a common misspelling leads you to the right word.
+Anyone may suggest a fix or a new word. [Sign in](/signin) with your email address, then suggest a fix on the word's own page, or [a new word](/new). Always say where you have seen it written: a book, a newspaper, a sign.
 
-Words that are spelled alike are separate entries, each with its own number. When you search for such a spelling, the site asks which one you mean.
+Reviewers and editors read every suggestion, and an editor decides. Anyone can see the [suggestions](/suggestions), vote on them and comment. The [editorial policy](/policy) says how they are decided.
 
-## Suggesting a word or a fix
+Every change stays in the [log](/log) with the name of the person who made it, or their number if they prefer. Nothing is changed quietly, and anyone can download the log and check it.
 
-[Sign in](/signin) with your email address: the site sends you a link, and there is no password. The first time, you write your name and accept the [terms](/terms). Then you can suggest a change on any word's page, or [suggest a new word](/new).
+## Whose it is
 
-Always say where you have seen the word written: a book, a newspaper, a sign, a letter. Reviewers and editors read every suggestion. Anyone can see the [suggestions](/suggestions), vote on them and comment. The [editorial policy](/policy) says how a suggestion becomes a ruling.
+- **The dictionary's data** is its contributors'. Under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) you may copy it, change it and use it for anything, commercial use included, as long as you credit it.
+- **The meanings** are from [toli.query.mn](https://toli.query.mn/). They are a set of their own, not part of the dictionary's data and not edited here, under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/): use them with credit, not commercially, and under the same licence.
+- **The counts of people by name** are the [National Statistics Office's](https://www.1212.mn/), also under CC BY 4.0.
+- **The site's code** is open [on GitHub](https://github.com/gege-mn/gege-toli), under the MIT licence.
 
-## Every change is public
-
-Every change is credited to the person who made it, by name, or by number if they prefer, and stays in the word's history. Nothing is changed quietly.
-
-All changes go into one [log](/log), in order. Each change carries the hash of the one before it, so altering an old change would break every hash after it. Anyone can download the log and check it, starting from the first change.
-
-## Downloads
-
-The [downloads page](/download) has today's export and a snapshot taken on the 1st of every month, as JSONL, CSV and SQLite. Every night the data is also copied to GitHub: [github.com/gege-mn/gege-toli](https://github.com/gege-mn/gege-toli).
-
-## Licence
-
-The dictionary is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may copy it, change it and use it for anything, commercial use included, as long as you credit it. Write:
+To credit the dictionary, write:
 
 > Gege Toli contributors, CC BY 4.0, <https://github.com/gege-mn/gege-toli>
 
-The site's code is open too, under the MIT licence, also on GitHub.
+All the files are on the [downloads page](/download).
 `
 	}
 };

@@ -1,30 +1,28 @@
 <script lang="ts">
-	// An editor's own changes to an entry, without a suggestion: edit its words
-	// and status, rule it, reject it (perhaps for the entry that replaces it),
-	// or split it. Each carries a reason and the version looked at. On a ruled
-	// entry, by anyone but the owner, nothing changes at once: the change is
-	// filed as accepted by this editor and waits for a second.
+	// An editor's own changes to an entry, without a suggestion: edit its words and status, rule
+	// it, reject it (perhaps for the entry that replaces it), or split it. Each is folded under what
+	// it does, and carries a reason and the version looked at. On a ruled entry, by anyone but the
+	// owner, nothing changes at once: the change is filed as accepted by this editor and waits for
+	// a second.
+	import Fold from '#lib/ui/Fold.svelte';
 	import Confirm from '#lib/admin/Confirm.svelte';
-	import Figure from '#lib/ui/Figure.svelte';
-	import { kindLabel, posLabel, sayDate, sayNumbered, statusLabel } from '#lib/ui/format.ts';
+	import EntryForm from '#lib/admin/EntryForm.svelte';
 	import PersonName from '#lib/admin/PersonName.svelte';
-	import Refusal from '#lib/admin/Refusal.svelte';
-	import Section from '#lib/admin/Section.svelte';
+	import Rows from '#lib/admin/Rows.svelte';
+	import LargeWord from '#lib/editorial/LargeWord.svelte';
+	import { facts } from '#lib/entry/facts.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
-	import { KINDS, POS } from '#lib/words.ts';
-	import Badge from '#lib/ui/Badge.svelte';
-	import Bichig from '#lib/ui/Bichig.svelte';
 	import Button from '#lib/ui/Button.svelte';
-	import Checkbox from '#lib/ui/Checkbox.svelte';
-	import { letterLength } from '#lib/ui/length.ts';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { sayDate, sayNumber, sayNumbered, statusLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
-	import Select from '#lib/ui/Select.svelte';
+	import Part from '#lib/ui/Part.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
-	import StatusBadge from '#lib/ui/StatusBadge.svelte';
 	import Text from '#lib/ui/Text.svelte';
-	import TextArea from '#lib/ui/TextArea.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
+	import When from '#lib/ui/When.svelte';
+	import type { Message } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -34,359 +32,282 @@
 	const w = $derived(e.word);
 	const fresh = $derived(data.viewer.passkeyFresh && data.viewer.ready);
 	const failed = (name: string) => (form && form.form === name ? form : null);
-	const edit = $derived(failed('edit')?.values ?? data.edit);
+	// A box left empty posts nothing, nor does a field the form did not show.
+	const edit = $derived(
+		failed('edit') ? { ...data.edit, unstableN: '', ...failed('edit')!.values } : data.edit
+	);
 	const ruled = $derived(w.status === 'ruled');
 	const splittable = $derived(w.cyrillic.length >= 2 && w.status !== 'rejected');
-
-	const STATUS_OPTIONS = (['ruled', 'proposed', 'unreviewed'] as const).map((value) => ({
-		value,
-		label: statusLabel(value)
-	}));
-	const kinds = KINDS.map((k) => ({ value: k, label: kindLabel(k) }));
-	const poses = [
-		{ value: '' as const, label: m.admin_posNone },
-		...POS.map((p) => ({ value: p, label: posLabel(p) }))
-	];
+	// Letters drawn alike are told apart by the romanization, on the bichig site too.
+	const line = $derived([...(vertical ? [{ text: w.roman, lang: 'mn-Latn' }] : []), ...facts(w)]);
 </script>
 
 <Seo title={m.seo_adminEntryTitle({ id: w.id })} path={`/admin/entry/${w.id}`} index={false} />
 
-<div class={['page', vertical ? 'v' : 'h']}>
-	<header class="intro">
-		<h1 style:--length={letterLength(w.bichig)}>
-			<Bichig text={w.bichig} twin={w.cyrillic.join(', ')} size="var(--glyph)" />
-			<span class="vh"><Text of={m.admin_entryHeading} /></span>
-		</h1>
-		<p class="forms">
-			<span lang="mn-Latn" class="roman">{w.roman}</span>
-			{#if !vertical}<span lang="mn-Cyrl">{w.cyrillic.join(', ')}</span>{/if}
-		</p>
-		<div class="badges">
-			<StatusBadge status={w.status} />
-			<Badge label={m.admin_version} count={e.version} />
-			<span class="figure number"><Figure of={sayNumbered(w.id)} /></span>
-		</div>
-		{#if w.review}
-			<p class="line">
-				<Text of={m.admin_reviewedBy} />
-				<PersonName id={w.review.by} name={e.names[w.review.by]} />
-				<span class="figure"><Figure of={sayDate(w.review.date)} /></span>
-			</p>
-		{/if}
-		{#if w.replacedBy !== undefined}
-			<p class="line">
-				<Text of={m.admin_replacedBy} />
-				<a class="figure" href={localize(`/w/${w.replacedBy}`)}>
-					<Figure of={sayNumbered(w.replacedBy)} />
-				</a>
-			</p>
-		{/if}
-		<div class="links">
-			<Button label={m.admin_entryPublic} href={localize(`/w/${w.id}`)} size="sm" variant="quiet" />
-			<Button
-				label={m.admin_entryHistory}
-				href={localize(`/w/${w.id}/history`)}
-				size="sm"
-				variant="quiet"
-				icon="changes"
-			/>
-		</div>
-	</header>
+{#snippet by(label: Message, id: number)}
+	<span class={['by', vertical && 'down']}>
+		<Text of={label} />
+		<PersonName {id} name={e.names[id]} />
+	</span>
+{/snippet}
 
-	{#if data.done === 'applied'}
-		<Notice tone="success" text={m.admin_entryApplied} live />
-	{:else if data.done === 'pending'}
-		<Notice tone="success" text={m.admin_entryPending} live>
-			{#if data.suggestion}
-				<Button
-					label={m.admin_entryOpenSuggestion}
-					href={localize(`/suggestions/${data.suggestion}`)}
-					size="sm"
-				/>
+<LargeWord word={w} level={2} facts={line} wrong={w.status === 'rejected'}>
+	{#snippet over()}
+		<span><Text of={statusLabel(w.status)} /></span>
+		<Figure of={sayNumbered(w.id)} />
+		<span class={['by', vertical && 'down']}>
+			<Text of={m.admin_version} />
+			<Figure of={sayNumber(e.version)} />
+		</span>
+	{/snippet}
+
+	<div class={['entry', vertical && 'v']}>
+		<div class="known">
+			{#if w.review}
+				<p>
+					{@render by(m.admin_reviewedBy, w.review.by)}
+					<Figure of={sayDate(w.review.date)} />
+				</p>
 			{/if}
-		</Notice>
-	{/if}
+			{#if w.replacedBy !== undefined}
+				<p class={['by', vertical && 'down']}>
+					<Text of={m.admin_replacedBy} />
+					<a href={localize(`/w/${w.replacedBy}`)}><Figure of={sayNumbered(w.replacedBy)} /></a>
+				</p>
+			{/if}
+			<p class="links">
+				<a href={localize(`/w/${w.id}`)}><Text of={m.admin_entryPublic} /></a>
+				<a href={localize(`/w/${w.id}/history`)}><Text of={m.admin_entryHistory} /></a>
+			</p>
+		</div>
 
-	{#if ruled && e.needsSecond}
-		<Notice tone="warning" title={m.admin_secondTitle} text={m.admin_secondText} />
-	{:else if ruled}
-		<Notice tone="info" text={m.admin_secondOwner} />
-	{/if}
+		{#if data.done === 'applied'}
+			<Notice tone="success" text={m.admin_entryApplied} live />
+		{:else if data.done === 'pending'}
+			<Notice tone="success" text={m.admin_entryPending} live>
+				{#if data.suggestion}
+					<Button
+						label={m.admin_entryOpenSuggestion}
+						href={localize(`/suggestions/${data.suggestion}`)}
+					/>
+				{/if}
+			</Notice>
+		{/if}
 
-	{#if e.waiting.length > 0}
-		<Section
-			id="waiting"
-			title={m.admin_waitingTitle}
-			hint={m.admin_waitingHint}
-			count={e.waiting.length}
-			tone="accent"
-		>
-			<ul class="list">
-				{#each e.waiting as s (s.id)}
-					<li class="row">
-						<a class="figure" href={localize(`/suggestions/${s.id}`)}>
-							<Figure of={sayNumbered(s.id)} />
-						</a>
-						{#if s.by !== null}
-							<span class="line">
-								<Text of={m.admin_acceptedBy} /><PersonName id={s.by} name={e.names[s.by]} />
-							</span>
-						{/if}
-						<span class="figure dim"><Figure of={sayDate(s.at)} /></span>
-						<Button label={m.admin_open} href={localize(`/suggestions/${s.id}`)} size="sm" />
-					</li>
-				{/each}
-			</ul>
-		</Section>
-	{/if}
+		{#if ruled && e.needsSecond}
+			<Notice tone="warning" title={m.admin_secondTitle} text={m.admin_secondText} />
+		{:else if ruled}
+			<Notice tone="info" text={m.admin_secondOwner} />
+		{/if}
 
-	<Section id="edit" title={m.admin_editTitle} hint={m.admin_editHint}>
-		{#if failed('edit')}<Refusal
-				code={failed('edit')!.code}
-				problems={failed('edit')!.problems}
-			/>{/if}
-		<form method="POST" action="?/edit" class="form">
-			<input type="hidden" name="version" value={e.version} />
-			<TextField
-				label={m.admin_fieldRoman}
-				hint={m.admin_fieldRomanHint}
-				name="roman"
-				value={edit.roman}
-				required
-				lang="mn-Latn"
-				autocomplete="off"
-				spellcheck="false"
-			/>
-			<TextArea
-				label={m.admin_fieldCyrillic}
-				hint={m.admin_fieldCyrillicHint}
-				name="cyrillic"
-				value={edit.cyrillic}
-				rows={2}
-				required
-				lang="mn-Cyrl"
-			/>
-			<Select
-				label={m.admin_fieldKind}
-				name="kind"
-				options={kinds}
-				value={edit.kind as (typeof KINDS)[number]}
-			/>
-			<Select label={m.admin_fieldPos} name="pos" options={poses} value={edit.pos ?? ''} />
-			<TextArea
-				label={m.admin_fieldMisspellings}
-				hint={m.admin_fieldMisspellingsHint}
-				name="misspellings"
-				value={edit.misspellings}
-				rows={2}
-				optional
-				lang="mn-Latn"
-			/>
-			<Checkbox
-				label={m.admin_fieldUnstableN}
-				hint={m.admin_fieldUnstableNHint}
-				name="unstableN"
-				checked={edit.unstableN === 'on'}
-			/>
-			<Select
-				label={m.admin_fieldStatus}
-				name="status"
-				options={STATUS_OPTIONS}
-				value={edit.status as 'ruled' | 'proposed' | 'unreviewed'}
-			/>
-			<TextArea
-				label={m.admin_reason}
-				hint={m.admin_reasonHint}
-				name="reason"
-				value={edit.reason ?? ''}
-				rows={2}
-				required
-				maxlength={1000}
-			/>
-			<Button
-				label={e.needsSecond ? m.admin_fileForSecond : m.admin_save}
-				type="submit"
-				variant="primary"
-				disabled={!fresh}
-			/>
-		</form>
-	</Section>
+		{#if e.waiting.length > 0}
+			<Part title={m.admin_waitingTitle} level={3}>
+				<p class="hint"><Text of={m.admin_waitingHint} /></p>
+				<Rows>
+					{#each e.waiting as s (s.id)}
+						<li class="waiting">
+							<a href={localize(`/suggestions/${s.id}`)}><Figure of={sayNumbered(s.id)} /></a>
+							{#if s.by !== null}{@render by(m.admin_acceptedBy, s.by)}{/if}
+							<span class="dim"><When at={s.at} /></span>
+						</li>
+					{/each}
+				</Rows>
+			</Part>
+		{/if}
 
-	{#if w.status !== 'ruled' && w.status !== 'rejected'}
-		<Confirm
-			id="rule"
-			action="?/rule"
-			title={m.admin_ruleTitle}
-			points={[m.admin_pointRule]}
-			submit={m.admin_rule}
-			cancel={localize(`/w/${w.id}`)}
-			hidden={{ version: e.version }}
-			disabled={!fresh}
-			values={failed('rule')?.values}
-			failure={failed('rule')}
-		/>
-	{/if}
+		<div class="actions">
+			<Fold title={m.admin_editTitle} level={3} id="edit-title" open={!!failed('edit')}>
+				<!-- The fields go with the version they were read at. -->
+				{#key `${w.id} ${e.version}`}
+					<EntryForm
+						values={edit}
+						version={e.version}
+						failure={failed('edit')}
+						submit={e.needsSecond ? m.admin_fileForSecond : m.admin_save}
+						disabled={!fresh}
+						labelledby="edit-title"
+					/>
+				{/key}
+			</Fold>
 
-	<Confirm
-		id="reject"
-		action="?/reject"
-		title={m.admin_rejectTitle}
-		points={[m.admin_pointReject, ...(e.needsSecond ? [m.admin_pointRequest] : [])]}
-		submit={e.needsSecond ? m.admin_fileForSecond : m.admin_reject}
-		tone="danger"
-		cancel={localize(`/w/${w.id}`)}
-		hidden={{ version: e.version }}
-		disabled={!fresh}
-		values={failed('reject')?.values}
-		failure={failed('reject')}
-	>
-		{#snippet fields()}
-			<TextField
-				label={m.admin_fieldReplacedBy}
-				hint={m.admin_fieldReplacedByHint}
-				name="replacedBy"
-				type="number"
-				min="1"
-				inputmode="numeric"
-				optional
-				value={failed('reject')?.values.replacedBy ??
-					(w.replacedBy !== undefined ? String(w.replacedBy) : '')}
-			/>
-		{/snippet}
-	</Confirm>
+			{#if w.status !== 'ruled' && w.status !== 'rejected'}
+				<Fold title={m.admin_ruleTitle} level={3} id="rule-title" open={!!failed('rule')}>
+					<Confirm
+						id="rule"
+						action="?/rule"
+						points={[m.admin_pointRule]}
+						submit={m.admin_rule}
+						hidden={{ version: e.version }}
+						disabled={!fresh}
+						values={failed('rule')?.values}
+						failure={failed('rule')}
+					/>
+				</Fold>
+			{/if}
 
-	{#if splittable}
-		<Section id="split" title={m.admin_splitTitle} hint={m.admin_splitHint}>
-			<Button label={m.admin_split} href={localize(`/w/${w.id}/split`)} />
-		</Section>
-	{/if}
-</div>
+			<Fold title={m.admin_rejectTitle} level={3} id="reject-title" open={!!failed('reject')}>
+				<Confirm
+					id="reject"
+					action="?/reject"
+					points={[m.admin_pointReject, ...(e.needsSecond ? [m.admin_pointRequest] : [])]}
+					submit={e.needsSecond ? m.admin_fileForSecond : m.admin_reject}
+					tone="danger"
+					hidden={{ version: e.version }}
+					disabled={!fresh}
+					values={failed('reject')?.values}
+					failure={failed('reject')}
+				>
+					{#snippet fields()}
+						<TextField
+							label={m.admin_fieldReplacedBy}
+							hint={m.admin_fieldReplacedByHint}
+							name="replacedBy"
+							type="number"
+							min="1"
+							inputmode="numeric"
+							optional
+							value={failed('reject')?.values.replacedBy ??
+								(w.replacedBy !== undefined ? String(w.replacedBy) : '')}
+						/>
+					{/snippet}
+				</Confirm>
+			</Fold>
+
+			{#if splittable}
+				<a class="split" href={localize(`/w/${w.id}/split`)}><Text of={m.admin_split} /></a>
+			{/if}
+		</div>
+	</div>
+</LargeWord>
 
 <style>
-	.page {
-		display: flex;
-		gap: clamp(1.25rem, 3vw, 2rem);
+	.entry {
+		display: grid;
+		gap: 2rem;
 	}
 
-	.intro {
-		display: flex;
-		flex-direction: column;
-		gap: 0.625rem;
-	}
-
-	h1 {
-		--glyph: 2.5rem;
+	p {
 		margin: 0;
 	}
 
-	.forms,
-	.line {
+	.known {
+		display: grid;
+		gap: 0.375rem;
+	}
+
+	.known > p,
+	.waiting,
+	.by {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		gap: 0.375rem 0.75rem;
-		margin: 0;
-	}
-
-	.roman,
-	.dim,
-	.number,
-	.line {
+		gap: 0.25rem 0.75rem;
 		color: var(--color-dim);
 	}
 
-	.badges,
-	.links {
+	.by {
+		display: inline-flex;
+		gap: 0.375rem;
+	}
+
+	.known > .links {
+		gap: 0.5rem 1.75rem;
+		padding-top: 0.5rem;
+	}
+
+	a {
+		color: var(--color-ink);
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	a:hover {
+		color: var(--color-acc);
+	}
+
+	.links a,
+	.split {
+		color: var(--color-dim);
+		font-weight: 550;
+	}
+
+	.hint {
+		margin-bottom: 1rem;
+	}
+
+	.hint,
+	.dim {
+		color: var(--color-dim);
+	}
+
+	.actions {
+		display: grid;
+		justify-items: start;
+	}
+
+	.actions > :global(.fold[open]) {
+		width: 100%;
+	}
+
+	.split {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.75rem;
+	}
+
+	.split:hover,
+	.links a:hover {
+		color: var(--color-acc);
+	}
+
+	/* In columns: what can be done stands side by side, and what is opened under it all. */
+	.v .known {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem;
+		gap: 0.75rem 1.25rem;
+		font-size: 1.1875rem;
 	}
 
-	.form {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		max-width: 36rem;
+	.v .known > p:not(.down),
+	.v .waiting {
+		align-items: flex-start;
+		gap: 0.75rem 1.25rem;
 	}
 
-	.form > :global(.button) {
-		align-self: flex-start;
-	}
-
-	.list {
-		display: flex;
-		flex-direction: column;
-		margin: 0;
+	.v .known > .links {
 		padding: 0;
-		list-style: none;
 	}
 
-	.row {
+	.v .waiting {
+		font-size: 1.1875rem;
+	}
+
+	.down,
+	.v .known > .down {
+		flex-flow: column nowrap;
+		align-items: center;
+		gap: 0.375rem;
+	}
+
+	.v .hint {
+		--down: 14rem;
+		font-size: 1.1875rem;
+	}
+
+	.v .actions {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.5rem 1rem;
-		padding: 0.625rem 0;
-		border-top: 1px solid var(--color-hairline);
-	}
-
-	.row:first-child {
-		border-top: 0;
-	}
-
-	.h {
-		flex-direction: column;
-	}
-
-	/* In columns: the entry, then each form as tall as the canvas. */
-	.v {
-		flex-direction: row;
 		align-items: flex-start;
-		height: 100%;
+		gap: 1rem 1.5rem;
 	}
 
-	.v .intro,
-	.v .badges,
-	.v .links,
-	.v .form,
-	.v .list {
-		flex-direction: row;
-		flex-wrap: nowrap;
+	.v .split {
 		align-items: flex-start;
-		max-height: 100%;
+		min-width: 1.75rem;
+		font-size: 1.1875rem;
 	}
 
-	/* As large as the column holds whole. */
-	.v h1 {
-		--glyph: clamp(1.25rem, calc((var(--room) - 1rem) / var(--length)), 2.5rem);
-	}
-
-	.v h1 :global(.bichig) {
-		white-space: nowrap;
-	}
-
-	.v .form {
-		max-width: none;
-	}
-
-	.v .forms,
-	.v .line,
-	.v .row,
-	.v .badges,
-	.v .links {
-		flex-direction: column;
-		flex-wrap: nowrap;
-		align-items: center;
-		max-height: 100%;
-	}
-
-	.v .roman {
-		writing-mode: vertical-lr;
-	}
-
-	.v :global(.mongol) {
-		--leading: 1.4;
-		max-height: calc(var(--room) - 2rem);
+	.v :is(.known, .waiting, .hint, .split) :global(.mongol) {
+		--leading: 1.3;
 	}
 </style>

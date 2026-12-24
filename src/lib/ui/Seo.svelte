@@ -3,7 +3,9 @@
 	// description (Cyrillic and Latin on the bichig site, since that is what
 	// people search with, from the `seo...` messages), its one proper address
 	// in its own language, and the same page in the others, with bichig, the
-	// site as it first opens, for everyone else. Every page renders one.
+	// site as it first opens, for everyone else. Every page renders one, and no other file has
+	// a `<svelte:head>`: next to a snippet named `head`, as pages have, the bundler of Workers
+	// takes the one for the other, and the page answers 500 in production alone.
 	import { m } from '#lib/paraglide/messages.js';
 	import {
 		baseLocale,
@@ -40,6 +42,8 @@
 		index?: boolean;
 		bare?: boolean;
 		type?: 'website' | 'article' | 'profile';
+		/** The path of the Atom feed of what the page lists. */
+		feed?: string;
 		/** Structured data (schema.org), written into the page as JSON-LD. */
 		data?: Record<string, unknown>;
 	};
@@ -54,6 +58,7 @@
 		index = true,
 		bare = false,
 		type = 'website',
+		feed,
 		data
 	}: Props = $props();
 
@@ -86,6 +91,9 @@
 			<link rel="alternate" hreflang={other} href={address(other)} />
 		{/each}
 		<link rel="alternate" hreflang="x-default" href={address(baseLocale)} />
+	{/if}
+	{#if feed}
+		<link rel="alternate" type="application/atom+xml" {title} href={ORIGIN + feed} />
 	{/if}
 	{#if isBichig(locale)}
 		<!-- eslint-disable svelte/no-at-html-tags -- escaped by scriptHtml -->

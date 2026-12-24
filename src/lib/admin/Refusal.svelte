@@ -17,25 +17,25 @@
 
 <Notice tone="error" text={label}>
 	{#if details.length > 0}
-		<ul class={['detail', vertical && 'v']}>
+		<ul class={[vertical && 'v']}>
 			{#each details as detail, i (i)}<li><Text of={detail} /></li>{/each}
 		</ul>
 	{/if}
 </Notice>
 
 <style>
-	.detail {
-		margin: 0.25rem 0 0;
-		padding-left: 1.125rem;
+	ul {
+		display: grid;
+		gap: 0.25rem;
+		margin: 0;
+		padding: 0;
 		color: var(--color-dim);
-		font-size: 0.875rem;
+		list-style: none;
 	}
 
 	.v {
 		display: flex;
-		gap: 0.5rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
+		flex-wrap: wrap;
+		gap: 0.5rem 0.75rem;
 	}
 </style>

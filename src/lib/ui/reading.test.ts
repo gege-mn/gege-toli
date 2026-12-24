@@ -1,7 +1,7 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
 import { m } from '#lib/paraglide/messages.js';
-import { inLocale, renderIn, snippet } from '#lib/testing/render.ts';
+import { inLocale, renderIn } from '#lib/testing/render.ts';
 import { formatBytes, formatDate, formatNumber, sayFormatted, sayNumber } from './format.ts';
 import PersonName from './PersonName.svelte';
 import Prose from './Prose.svelte';
@@ -34,23 +34,12 @@ describe('numbers, days and sizes', () => {
 });
 
 describe('Prose', () => {
-	const html = '<h2 id="a">A</h2>\n<p>Text</p>\n<ul>\n<li>one</li>\n</ul>';
+	const html = '<p>Text</p>\n<ul>\n<li>one</li>\n</ul>';
 
-	it('sets the text for reading across', () => {
-		const { body } = renderIn('en', Prose, { html });
-		expect(body).toMatch(/^<div class="prose[^"]*">/);
-		expect(body).toContain(html);
-		expect(body).not.toContain('upright');
-	});
-
-	it('lets the text flow in columns on the bichig canvas, in its own language', () => {
-		const { body } = renderIn('mn-Mong', Prose, {
-			html,
-			lang: 'mn-Cyrl',
-			children: snippet('<p class="first">Гарчиг</p>')
-		});
-		expect(body).toMatch(/class="prose[^"]* upright[^"]*" lang="mn-Cyrl"/);
-		expect(body.indexOf('first')).toBeLessThan(body.indexOf('<h2'));
+	it('sets a text as it is given, across or in columns by the page’s language', () => {
+		expect(renderIn('en', Prose, { html }).body).toMatch(/^<div class="prose h[^"]*">/);
+		expect(renderIn('en', Prose, { html }).body).toContain(html);
+		expect(renderIn('mn-Mong', Prose, { html }).body).toMatch(/^<div class="prose v[^"]*">/);
 	});
 });
 

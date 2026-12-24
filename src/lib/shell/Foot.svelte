@@ -1,0 +1,184 @@
+<script lang="ts">
+	// What closes every page: the parts of the dictionary, the pages of the site, and whose the
+	// words, the meanings and the counts are. On the bichig site the links stand as columns; the
+	// names of licences and of those credited stay in the letters they are written in.
+	import { m } from '#lib/paraglide/messages.js';
+	import type { SessionUser } from '#lib/session.ts';
+	import Text from '#lib/ui/Text.svelte';
+	import { spoken, type Message } from '#lib/ui/words.ts';
+	import { isVertical, localize } from './locale.ts';
+	import { PARTS, SITE_PAGES } from './nav.ts';
+	import { CODE_LICENCE, COUNTS, DATA_LICENCE, MEANINGS, REPOSITORY } from './site.ts';
+
+	type Props = { user: SessionUser | null };
+
+	let { user }: Props = $props();
+
+	const vertical = isVertical();
+</script>
+
+{#snippet list(label: Message, links: readonly { path: string; label: Message }[])}
+	<nav aria-label={spoken(label)}>
+		<ul>
+			{#each links as link (link.path)}
+				<li><a href={localize(link.path)}><Text of={link.label} /></a></li>
+			{/each}
+			{@render extra(label)}
+		</ul>
+	</nav>
+{/snippet}
+
+{#snippet extra(label: Message)}
+	{#if label === m.foot_site}
+		<li><a href={REPOSITORY}><Text of={m.footerSource} /></a></li>
+		{#if !user}<li><a href={localize('/signin')}><Text of={m.signIn} /></a></li>{/if}
+	{/if}
+{/snippet}
+
+<footer class={['foot', vertical ? 'v' : 'h']}>
+	{@render list(m.foot_parts, PARTS)}
+	{@render list(m.foot_site, SITE_PAGES)}
+	<ul class="credits">
+		<li>
+			<span class="what"><Text of={m.foot_words} /></span>
+			<a href={DATA_LICENCE.href} rel="license" lang="en">{DATA_LICENCE.name}</a>
+		</li>
+		<li>
+			<span class="what"><Text of={m.foot_meanings} /></span>
+			<span>
+				<a href={MEANINGS.href} lang="en">{MEANINGS.name}</a>,
+				<a href={MEANINGS.licence.href} rel="license" lang="en">{MEANINGS.licence.name}</a>
+			</span>
+		</li>
+		<li>
+			<span class="what"><Text of={m.foot_counts} /></span>
+			<span>
+				<a href={COUNTS.href}>{m.foot_statistics({}, { locale: COUNTS.locale() })}</a>,
+				<a href={COUNTS.licence.href} rel="license" lang="en">{COUNTS.licence.name}</a>
+			</span>
+		</li>
+		<li>
+			<span class="what"><Text of={m.footerCode} /></span>
+			<a href={CODE_LICENCE.href} lang="en">{CODE_LICENCE.name}</a>
+		</li>
+	</ul>
+</footer>
+
+<style>
+	.foot {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1.6fr);
+		gap: 2.5rem clamp(2rem, 5vw, 5rem);
+		padding: 2.5rem var(--gutter) max(3rem, env(safe-area-inset-bottom, 0px));
+		border-top: 1px solid var(--color-hairline);
+		color: var(--color-dim);
+		font-size: 0.9375rem;
+		line-height: 1.4;
+	}
+
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	a:hover {
+		color: var(--color-acc);
+	}
+
+	.h nav a {
+		display: inline-block;
+		padding-block: 0.3125rem;
+		color: var(--color-ink);
+	}
+
+	.h nav a:hover {
+		color: var(--color-acc);
+	}
+
+	.h nav:nth-child(2) ul {
+		columns: 2;
+	}
+
+	.credits {
+		display: grid;
+		align-content: start;
+		gap: 0.625rem;
+		font-size: 0.875rem;
+	}
+
+	.h .credits li {
+		display: grid;
+		grid-template-columns: 7rem minmax(0, 1fr);
+		gap: 0.75rem;
+	}
+
+	/* Links as columns, in rows as wide as the page. */
+	.v {
+		grid-template-columns: auto auto minmax(16rem, 1fr);
+	}
+
+	.v nav ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.5rem 0.75rem;
+	}
+
+	.v nav a {
+		display: block;
+		min-width: 1.75rem;
+		color: var(--color-ink);
+		font-size: 1.0625rem;
+	}
+
+	.v nav a:hover {
+		color: var(--color-acc);
+	}
+
+	.v :global(.mongol) {
+		--leading: 1.4;
+		white-space: nowrap;
+	}
+
+	.credits a[rel='license'] {
+		white-space: nowrap;
+	}
+
+	.v .credits {
+		display: flex;
+		flex-wrap: wrap;
+		align-content: start;
+		gap: 1.5rem 2rem;
+	}
+
+	.v .credits li {
+		display: flex;
+		gap: 0.5rem;
+		max-width: 16rem;
+	}
+
+	@media (width < 64rem) {
+		.foot {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+		}
+
+		.credits {
+			grid-column: 1 / -1;
+		}
+
+		.v {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (width < 30rem) {
+		.h nav:nth-child(2) ul {
+			columns: 1;
+		}
+	}
+</style>

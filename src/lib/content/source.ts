@@ -17,10 +17,9 @@ const CYRILLIC = { about, policy, terms, privacy };
 export const bichigSource = (name: BichigPage) =>
 	CYRILLIC[name]['mn-MN'].body.replace('{reasons}', () => reasonsMarkdown('mn-MN'));
 
-/**
- * What stays Cyrillic in the bichig: examples of what a visitor types, which
- * are Cyrillic whatever script the page is in.
- */
+/** What stays Cyrillic in the bichig: abbreviations, which are Cyrillic whatever script the page is in. */
 export const KEEP_CYRILLIC: Partial<Record<BichigPage, readonly string[]>> = {
-	about: ['«баатар»', 'Ө, ү, й']
+	about: ['ХХК, НӨАТ'],
+	terms: ['ХХК'],
+	privacy: ['ХХК']
 };

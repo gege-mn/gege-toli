@@ -2,13 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { m } from '#lib/paraglide/messages.js';
 import FreeText from '#lib/admin/FreeText.svelte';
 import { inLocale, renderIn, skippedHeading } from '#lib/testing/render.ts';
-import Badge from './Badge.svelte';
 import Bichig from './Bichig.svelte';
 import Button from './Button.svelte';
 import Checkbox from './Checkbox.svelte';
 import Figure from './Figure.svelte';
 import { formatNumber, sayDate, sayFigures, sayNumber, sayNumbered, sayNumeral } from './format.ts';
-import Gloss from './Gloss.svelte';
 import { langOf } from './html.ts';
 import Pagination from './Pagination.svelte';
 import TabLinks from './TabLinks.svelte';
@@ -45,9 +43,7 @@ describe('numbers, for screen readers', () => {
 		expect(sayDate('2026-11-28')).toBe('2026.11.28');
 	});
 
-	it('in a badge, a tab and the pages of a list, lie in the column on the bichig site', () => {
-		const badge = renderIn('mn-Mong', Badge, { label: m.admin_version, count: 12 }).body;
-		expect(badge).toMatch(/>12</);
+	it('in a tab and the pages of a list, lie in the column on the bichig site', () => {
 		const tabs = renderIn('mn-Mong', TabLinks, {
 			label: m.ed_tabs,
 			tabs: [{ href: '/review', label: m.ed_stateOpen, count: 1200 }]
@@ -60,7 +56,7 @@ describe('numbers, for screen readers', () => {
 		}).body;
 		expect(pages).toMatch(/>\s*3\s*<\/a>/);
 		expect(pages).toMatch(/aria-label="[^"]*3[^"]*"/);
-		for (const html of [badge, tabs, pages]) {
+		for (const html of [tabs, pages]) {
 			expect(html).not.toMatch(MONGOLIAN_DIGIT);
 			expect(html).not.toContain('upright-number');
 		}
@@ -82,16 +78,6 @@ describe('the language of what is read out', () => {
 		expect(renderIn('mn-Mong', Text, { of: 'Батболд' }).body).toContain('lang="mn-Cyrl"');
 		expect(renderIn('mn-Mong', FreeText, { text: 'Төлөөний үг' }).body).toContain('lang="mn-Cyrl"');
 		expect(renderIn('en', FreeText, { text: 'typo' }).body).toContain('lang="und-Latn"');
-	});
-});
-
-describe('Gloss', () => {
-	it('is the Cyrillic beside the script on the bichig site only, hidden from screen readers', () => {
-		const { body } = renderIn('mn-Mong', Gloss, { of: m.siteDescription });
-		expect(body).toContain('lang="mn-Cyrl" aria-hidden="true"');
-		expect(body).toContain('Монгол бичгийн нээлттэй толь');
-		expect(renderIn('mn-MN', Gloss, { of: m.siteDescription }).body).toBe('');
-		expect(renderIn('en', Gloss, { of: m.siteDescription }).body).toBe('');
 	});
 });
 

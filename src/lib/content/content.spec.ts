@@ -16,10 +16,12 @@ import {
 	renderBichig,
 	renderPage,
 	TEXT_LOCALES,
-	textLocale
+	textLocale,
+	type RenderedPage
 } from './index';
+import { anchor } from './markdown';
 import { REASON_CODES, REASONS, reasonsMarkdown } from './reasons';
-import { bichigSource } from './source';
+import { bichigSource, KEEP_CYRILLIC } from './source';
 import { SENT_COOKIE } from '../server/account';
 import { CHALLENGE_COOKIE, SESSION_COOKIE } from '../server/auth/cookies';
 import { LOCALE_COOKIE } from '../shell/locale';
@@ -44,6 +46,8 @@ const ROUTES = [
 
 const CYRILLIC = /[а-яёөү]/i;
 const values = { words: '53 599' };
+const htmlOf = ({ intro, sections }: RenderedPage) =>
+	[intro, ...sections.map(({ html }) => html)].join('\n');
 
 // Every word of a romanized phrase must turn into script.
 const romanizes = (roman: string) =>
@@ -133,17 +137,17 @@ describe('pages', () => {
 	it('fills placeholders, and refuses to render one left empty', () => {
 		const page = renderPage('about', 'en', { words: '53,599' });
 		expect(page.title).toBe('About Gege Toli');
-		expect(page.html).toContain('It holds 53,599 words');
-		expect(page.html).not.toMatch(/\{\w+\}/);
+		expect(page.intro).toContain('It now holds 53,599 words');
+		expect(htmlOf(page)).not.toMatch(/\{\w+\}/);
 		expect(() => renderPage('about', 'mn-MN')).toThrow(/words/);
-		expect(renderPage('about', 'en', { words: '<b>*1*</b>' }).html).toContain(
+		expect(renderPage('about', 'en', { words: '<b>*1*</b>' }).intro).toContain(
 			'&lt;b&gt;*1*&lt;/b&gt;'
 		);
 	});
 
 	it('lists the rejection reasons in the policy', () => {
 		for (const locale of TEXT_LOCALES) {
-			const html = renderPage('policy', locale).html;
+			const html = htmlOf(renderPage('policy', locale));
 			for (const r of REASONS) expect(html).toContain(`<strong>${r.label[locale]}</strong>`);
 			expect(pageMarkdown('policy', locale)).toContain(reasonsMarkdown(locale));
 		}
@@ -152,10 +156,20 @@ describe('pages', () => {
 	it('renders every page without raw HTML from the text', () => {
 		for (const name of PAGE_NAMES) {
 			for (const locale of TEXT_LOCALES) {
-				const { html } = renderPage(name, locale, values, { href: (u) => `/en${u}` });
-				expect(html).not.toMatch(/<(?!\/?(?:h[2-6]|p|ul|ol|li|strong|em|code|a|blockquote|hr)\b)/);
+				const html = htmlOf(renderPage(name, locale, values, { href: (u) => `/en${u}` }));
+				expect(html).not.toMatch(/<(?!\/?(?:p|ul|ol|li|strong|em|code|a|blockquote)\b)/);
 				expect(html).not.toMatch(/href="\/(?!en\/)/);
 			}
+		}
+	});
+
+	it('gives a section one address in every language, its English heading', () => {
+		for (const name of PAGE_NAMES) {
+			const ids = renderPage(name, 'en', values).sections.map(({ id }) => id);
+			expect(new Set(ids).size, name).toBe(ids.length);
+			expect(ids).toEqual(renderPage(name, 'en', values).sections.map((s) => anchor(s.title)));
+			expect(renderPage(name, 'mn-MN', values).sections.map(({ id }) => id)).toEqual(ids);
+			expect(renderBichig(name, values).sections.map(({ id }) => id)).toEqual(ids);
 		}
 	});
 
@@ -183,8 +197,8 @@ describe('bichig texts', () => {
 		for (const name of BICHIG_PAGES) {
 			const body = BICHIG[name].body;
 			expect(body).toMatch(/[\u1820-\u18AF]/);
-			const cyrillic = body.replace(/《баатар》|Ө, ү, й/g, '').match(/[\u0400-\u04FF]+/g);
-			expect(cyrillic, name).toBeNull();
+			const converted = (KEEP_CYRILLIC[name] ?? []).reduce((b, kept) => b.replace(kept, ''), body);
+			expect(converted.match(/[\u0400-\u04FF]+/g), name).toBeNull();
 			expect(body).not.toMatch(/[\u1810-\u1819]/);
 			expect(body).not.toMatch(/\u202F/);
 		}
@@ -214,14 +228,31 @@ describe('bichig texts', () => {
 		for (const name of BICHIG_PAGES) {
 			const cyrillic = renderPage(name, 'mn-MN', values);
 			const bichig = renderBichig(name, values);
-			expect(bichig.headings.length, name).toBe(cyrillic.headings.length);
+			expect(bichig.title).toBe(cyrillic.title);
+			expect(bichig.sections.map(({ twin }) => twin)).toEqual(
+				cyrillic.sections.map(({ title }) => title)
+			);
 			expect(linksIn(BICHIG[name].body).map((l) => l.url)).toEqual(
 				linksIn(bichigSource(name)).map((l) => l.url)
 			);
-			expect(bichig.twin).toBe(cyrillic.html);
-			expect(bichig.title).toBe(cyrillic.title);
 		}
-		expect(renderBichig('about', { words: '53,599' }).html).toContain('53,599');
+		expect(renderBichig('about', { words: '53,599' }).intro).toContain('53,599');
+	});
+
+	it('is read out in Cyrillic, each paragraph, item and link once', () => {
+		const shown = /<span aria-hidden="true">([^]*?)<\/span>(?=<span class="vh")/g;
+		for (const name of BICHIG_PAGES) {
+			const html = htmlOf(renderBichig(name, values));
+			for (const [, run] of html.matchAll(shown)) {
+				expect(run, name).toMatch(/[\u1820-\u18AF]/);
+				expect(run, name).not.toContain('<a ');
+			}
+			const heard = html
+				.replace(shown, '')
+				.replace(/<span class="vh" lang="mn-Cyrl">([^]*?)<\/span>/g, '$1')
+				.replace(/ style="--long: \d+"/g, '');
+			expect(heard, name).toBe(htmlOf(renderPage(name, 'mn-MN', values)));
+		}
 	});
 });
 

@@ -7,7 +7,7 @@ describe('numbers', () => {
 		expect(formatCount(7.9)).toBe('7');
 	});
 
-	it('writes an English day short, as titem does', () => {
+	it('writes an English day short, in American order', () => {
 		expect(formatDay('2026-11-27', 'en')).toBe('Nov 27, 2026');
 		expect(formatDay('2026-12-01', 'en')).toBe('Dec 1, 2026');
 	});

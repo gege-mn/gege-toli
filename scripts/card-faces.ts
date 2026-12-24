@@ -95,7 +95,7 @@ function subsetOf(char: string): number {
 /** A word's letters one by one, with the kerning between those of one subset. */
 function textFace(weight: number): TextFace {
 	const letters = [...'абвгдеёжзийклмноөпрстуүфхцчшщъыьэюя'];
-	const chars = [...letters, ...letters.map((l) => l.toUpperCase()), '-', ' '];
+	const chars = [...letters, ...letters.map((l) => l.toUpperCase()), ...'-,\u2019 '];
 	const faces = commissioner.map((f) => f.getVariation({ wght: weight }));
 	const glyphs: TextFace['glyphs'] = {};
 	const kerning: TextFace['kerning'] = {};
@@ -149,7 +149,6 @@ export function cardFaces(): Faces {
 		headword: textFace(600),
 		lines: {
 			name: line(messages.siteName, 600),
-			tagline: line(messages.siteDescription, 400),
 			host: line(HOST, 500)
 		}
 	};
