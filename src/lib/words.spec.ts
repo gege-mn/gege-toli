@@ -1,6 +1,6 @@
-import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
-import { checkWordFiles, formatWord, type Word } from './words';
+import { toScript } from './bichig/roman';
+import { canonicalWord, checkWordFiles, formatWord, type Word } from './words';
 
 const word = (over: Partial<Word> = {}): Word => ({
 	id: 1,
@@ -13,7 +13,8 @@ const word = (over: Partial<Word> = {}): Word => ({
 	...over
 });
 const people = new Set([1]);
-const file = (...words: Word[]) => new Map([['a.jsonl', words.map(formatWord).join('\n') + '\n']]);
+const line = (w: Word) => formatWord(canonicalWord(w)) + '\n';
+const file = (...words: Word[]) => new Map([['a.jsonl', words.map(line).join('')]]);
 
 describe('checkWordFiles', () => {
 	it('accepts a well-formed file', () => {
@@ -47,5 +48,64 @@ describe('checkWordFiles', () => {
 		expect(checkWordFiles(file(word({ status: 'ruled', review })), people)).toEqual([
 			'entry 1: reviewed by contributor 2, who is not in contributors.jsonl'
 		]);
+	});
+
+	it('keeps capitals and spaces for a proper name only', () => {
+		const name = word({
+			bichig: toScript('bayan=öndür'),
+			roman: 'bayan=öndür',
+			cyrillic: ['Баян-Өндөр'],
+			names: ['soum']
+		});
+		const file = (w: Word) => new Map([['ba.jsonl', line(w)]]);
+		expect(checkWordFiles(file(name), people)).toEqual([]);
+		expect(checkWordFiles(file({ ...name, names: undefined }), people)[0]).toMatch(/lowercase/);
+		expect(checkWordFiles(file({ ...name, cyrillic: ['баян-өндөр'] }), people)[0]).toMatch(
+			/capitals/
+		);
+		expect(checkWordFiles(file({ ...name, names: ['person', 'soum'] }), people)[0]).toMatch(
+			/not also something else/
+		);
+		expect(checkWordFiles(file({ ...name, bearers: 3 }), people)[0]).toMatch(/person/);
+	});
+
+	it('takes a phrase and its abbreviation', () => {
+		const phrase = word({
+			bichig: toScript('aγula usu'),
+			roman: 'aγula usu',
+			cyrillic: ['уул ус'],
+			short: ['УУ'],
+			en: 'mountains and waters'
+		});
+		expect(checkWordFiles(file(phrase), people)).toEqual([]);
+		expect(checkWordFiles(file({ ...phrase, short: ['UU'] }), people)[0]).toMatch(/abbreviations/);
+	});
+
+	it('ties a variant to the leading spelling of the same word', () => {
+		const lead = word();
+		const other = word({ id: 2, bichig: toScript('aγulan'), roman: 'aγulan', variantOf: 1 });
+		expect(checkWordFiles(file(lead, other), people)).toEqual([]);
+		expect(checkWordFiles(file(lead, { ...other, cyrillic: ['ус'] }), people)).toContain(
+			'entry 2: variantOf an entry of another word'
+		);
+		expect(checkWordFiles(file({ ...lead, variantOf: 2 }, other), people)[0]).toMatch(
+			/not a leading spelling/
+		);
+	});
+
+	it('puts a place only in places', () => {
+		const aimag = word({ cyrillic: ['Уул'], names: ['aimag'] });
+		const soum = word({
+			id: 2,
+			bichig: toScript('aγulan'),
+			roman: 'aγulan',
+			cyrillic: ['Уулан'],
+			names: ['soum'],
+			within: [1]
+		});
+		expect(checkWordFiles(file(aimag, soum), people)).toEqual([]);
+		expect(checkWordFiles(file(word(), soum), people)).toContain(
+			'entry 2: within 1, which is not another place'
+		);
 	});
 });

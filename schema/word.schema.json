@@ -2,7 +2,7 @@
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
 	"$id": "https://github.com/gege-mn/gege-toli/schema/word.schema.json",
 	"title": "Gege Toli word",
-	"description": "One line of data/words/<letter>.jsonl: one entry, a word in one language.",
+	"description": "One line of data/words/<letter>.jsonl: one entry, a word, a phrase or a name in one language.",
 	"type": "object",
 	"additionalProperties": false,
 	"required": ["id", "lang", "bichig", "roman", "cyrillic", "kind", "status"],
@@ -18,11 +18,13 @@
 		},
 		"bichig": {
 			"type": "string",
-			"pattern": "^[\\u1800-\\u18AF]+$"
+			"pattern": "^[\\u1800-\\u18AF]+(?: [\\u1800-\\u18AF]+)*$",
+			"description": "The spelling, U+180E before a suffix set apart, U+1806 for a hyphen, a space between the words of a phrase."
 		},
 		"roman": {
 			"type": "string",
-			"minLength": 1
+			"minLength": 1,
+			"description": "The romanization that spells bichig exactly."
 		},
 		"cyrillic": {
 			"type": "array",
@@ -30,8 +32,24 @@
 			"uniqueItems": true,
 			"items": {
 				"type": "string",
-				"pattern": "^[а-яёөү]+(?:-[а-яёөү]+)*$"
-			}
+				"pattern": "^[А-ЯЁӨҮа-яёөү]+(?:(?:-|, | )[А-ЯЁӨҮа-яёөү]+)*$"
+			},
+			"description": "The Cyrillic spellings, the headword first. Lower case, except in a proper name."
+		},
+		"short": {
+			"type": "array",
+			"minItems": 1,
+			"uniqueItems": true,
+			"items": {
+				"type": "string",
+				"pattern": "^[А-ЯЁӨҮа-яёөү]+(?:(?:\\. ?|[-/ ])[А-ЯЁӨҮа-яёөү]+)*\\.?$"
+			},
+			"description": "Its abbreviations in Cyrillic."
+		},
+		"en": {
+			"type": "string",
+			"minLength": 1,
+			"description": "Its name in English, for a place, a state body or a term."
 		},
 		"kind": {
 			"enum": ["stem", "form"]
@@ -50,6 +68,58 @@
 				"interjection"
 			]
 		},
+		"names": {
+			"type": "array",
+			"minItems": 1,
+			"uniqueItems": true,
+			"items": {
+				"enum": [
+					"person",
+					"country",
+					"capital",
+					"city",
+					"aimag",
+					"district",
+					"soum",
+					"region",
+					"mountain",
+					"river",
+					"lake",
+					"place",
+					"body"
+				]
+			},
+			"description": "On a proper name: what it is the name of. Absent on an ordinary word or phrase."
+		},
+		"code": {
+			"type": "string",
+			"pattern": "^[A-Z]{2}$",
+			"description": "A country's ISO 3166-1 alpha-2 code. Entries that share one name the same country."
+		},
+		"within": {
+			"type": "array",
+			"minItems": 1,
+			"uniqueItems": true,
+			"items": {
+				"type": "integer",
+				"minimum": 1
+			},
+			"description": "On a place: the ids of the places it lies in, ascending."
+		},
+		"origin": {
+			"type": "array",
+			"minItems": 1,
+			"uniqueItems": true,
+			"items": {
+				"enum": ["mn", "bo", "sa", "kk", "mnc", "zh", "ru", "fa", "ar", "el", "la", "sog", "trk"]
+			},
+			"description": "On a person's name: the languages it comes from (BCP 47)."
+		},
+		"bearers": {
+			"type": "integer",
+			"minimum": 1,
+			"description": "On a person's name: how many people in Mongolia bear it, by the National Statistics Office (1212.mn, CC BY 4.0)."
+		},
 		"status": {
 			"enum": ["ruled", "proposed", "unreviewed", "rejected"]
 		},
@@ -67,13 +137,18 @@
 					},
 					"bichig": {
 						"type": "string",
-						"pattern": "^[\\u1800-\\u18AF]+$"
+						"pattern": "^[\\u1800-\\u18AF]+(?: [\\u1800-\\u18AF]+)*$"
 					}
 				}
 			}
 		},
 		"unstableN": {
 			"const": true
+		},
+		"variantOf": {
+			"type": "integer",
+			"minimum": 1,
+			"description": "On another right spelling of a word: the id of the entry of its leading spelling."
 		},
 		"review": {
 			"type": "object",

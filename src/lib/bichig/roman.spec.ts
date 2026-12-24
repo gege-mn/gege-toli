@@ -1,6 +1,5 @@
-import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
-import { insertAt, parseRoman, romanizable, romanize } from './roman';
+import { insertAt, parseRoman, romanizable, romanize, toScript } from './roman';
 
 describe('parseRoman', () => {
 	it('turns romanization into script', () => {
@@ -16,8 +15,17 @@ describe('parseRoman', () => {
 	});
 
 	it('says where it stopped', () => {
-		expect(parseRoman('aqh')).toEqual({ ok: false, offset: 2, char: 'h' });
-		expect(parseRoman('a ula')).toEqual({ ok: false, offset: 1, char: ' ' });
+		expect(parseRoman('aqx')).toEqual({ ok: false, offset: 2, char: 'x' });
+		expect(parseRoman('lham;')).toEqual({ ok: false, offset: 4, char: ';' });
+	});
+
+	it('writes the letters of names and loanwords, and phrases', () => {
+		const cps = (roman: string) => [...toScript(roman)].map((c) => c.codePointAt(0));
+		expect(cps('lham')).toEqual([0x1840, 0x1820, 0x182e]);
+		expect(cps('l.ham')).toEqual([0x182f, 0x183e, 0x1820, 0x182e]);
+		expect(cps('khoh')).toEqual([0x183b, 0x1823, 0x183e]);
+		expect(cps('žoḳi')).toEqual([0x183f, 0x1823, 0x183a, 0x1822]);
+		expect(cps('a, a a')).toEqual([0x1820, 0x1802, 0x20, 0x1820, 0x20, 0x1820]);
 	});
 });
 
@@ -45,6 +53,17 @@ describe('romanize', () => {
 		expect(roundTrip('š.i')).toBe('š.i');
 	});
 
+	it('reads each word of a phrase by its own harmony', () => {
+		expect(roundTrip('kiǰaγar ügei')).toBe('qiǰaγar ügei');
+		expect(roundTrip('mongγul bangkhi')).toBe('mongγul bangkhi');
+	});
+
+	it('keeps the letters of names apart', () => {
+		expect(roundTrip('lhaγbasü1rüng')).toBe('lhaγbasü1rüng');
+		expect(roundTrip('al.hamdu')).toBe('al.hamdu');
+		expect(roundTrip('ek.hem')).toBe('ek.hem');
+	});
+
 	it('keeps NA GA apart from ANG', () => {
 		const back = roundTrip('eǰen.güiregsen');
 		expect(back).toBe('eǰen.güiregsen');
@@ -55,7 +74,6 @@ describe('romanize', () => {
 		expect(romanize('')).toBe('');
 		expect(romanize('᠐')).toBeNull();
 		expect(romanize(toScript('nom') + '\u202F' + toScript('un'))).toBeNull();
-		expect(romanize(toScript('nom') + ' ')).toBeNull();
 		expect(romanize('ᡃ')).toBeNull();
 		expect(romanizable('ᠠ')).toBe(true);
 		expect(romanizable('\u180E')).toBe(true);

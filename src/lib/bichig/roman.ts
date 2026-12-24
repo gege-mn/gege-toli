@@ -1,7 +1,56 @@
-import { fromScript, harmonyOf, RomanizationError, toScript } from '@gege-mn/mongol-bichig';
+import {
+	fromScript,
+	harmonyOf,
+	RomanizationError,
+	toScript as lettersToScript
+} from '@gege-mn/mongol-bichig';
 
 const NA = 0x1828;
 const GA = 0x182d;
+
+/**
+ * What the library's romanization leaves out and names, loanwords and phrases need, by how it is
+ * written here: лх, foreign h, ж of loanwords, the foreign k that is not `kh`, the Ali Gali n,
+ * the comma, and the space between words. A `.` keeps apart two letters that would read as one
+ * (`l.h`), as it does in the library (`n.g`).
+ */
+const EXTRA: Record<string, string> = {
+	lh: '\u1840',
+	h: '\u183E',
+	ž: '\u183F',
+	ḳ: '\u183A',
+	ñ: '\u188A',
+	',': '\u1802',
+	' ': ' '
+};
+const WRITTEN = new Map(Object.entries(EXTRA).map(([roman, script]) => [script, roman]));
+const PIECES = /lh|(?<!k)h|[žḳñ, ]|(?:kh|(?!lh)[^hžḳñ, ])+/gu;
+
+/** A romanization as script. Throws `RomanizationError` at the first letter it cannot read. */
+export function toScript(roman: string): string {
+	const text = roman.normalize('NFC');
+	let out = '';
+	let end = 0;
+	for (const { 0: piece, index } of text.matchAll(PIECES)) {
+		if (index !== end) break;
+		end = index + piece.length;
+		const extra = EXTRA[piece];
+		if (extra !== undefined) {
+			out += extra;
+			continue;
+		}
+		try {
+			out += lettersToScript(piece);
+		} catch (e) {
+			if (!(e instanceof RomanizationError)) throw e;
+			throw new RomanizationError(e.message, text, index + e.offset);
+		}
+	}
+	if (end < text.length) {
+		throw new RomanizationError(`Unmapped character at offset ${end}`, text, end);
+	}
+	return out;
+}
 
 export type Parsed = { ok: true; script: string } | { ok: false; offset: number; char: string };
 
@@ -14,26 +63,41 @@ export function parseRoman(roman: string): Parsed {
 	}
 }
 
-/**
- * The romanization of a script string, chosen by its vowel harmony, that
- * `toScript` turns back into exactly the same string; `null` when there is
- * none (a digit, a Todo letter, a space).
- */
-export function romanize(script: string): string | null {
-	if (script === '') return '';
-	const harmony = harmonyOf(script);
-	const cps = [...script];
+/** One word's romanization, its letters read by the word's own vowel harmony. */
+function romanizeWord(word: string): string {
+	const harmony = harmonyOf(word);
 	// fromScript writes NA GA as `ng`, which toScript reads as the ANG ligature.
 	const parts: string[] = [];
-	let from = 0;
-	for (let i = 1; i < cps.length; i++) {
-		if (cps[i - 1]?.codePointAt(0) === NA && cps[i]?.codePointAt(0) === GA) {
-			parts.push(fromScript(cps.slice(from, i).join(''), harmony));
-			from = i;
+	let run = '';
+	let last = 0;
+	const flush = () => {
+		if (run !== '') parts.push(fromScript(run, harmony));
+		run = '';
+	};
+	let out = '';
+	for (const ch of word) {
+		const cp = ch.codePointAt(0) ?? 0;
+		const extra = WRITTEN.get(ch);
+		if (extra !== undefined) {
+			flush();
+			out += parts.splice(0).join('.');
+			out += /[lk]$/.test(out) && extra.startsWith('h') ? `.${extra}` : extra;
+		} else {
+			if (last === NA && cp === GA) flush();
+			run += ch;
 		}
+		last = cp;
 	}
-	parts.push(fromScript(cps.slice(from).join(''), harmony));
-	const roman = parts.join('.');
+	flush();
+	return out + parts.join('.');
+}
+
+/**
+ * The romanization of a script string, chosen by each word's vowel harmony, that `toScript`
+ * turns back into exactly the same string; `null` when there is none (a digit, a Todo letter).
+ */
+export function romanize(script: string): string | null {
+	const roman = script.split(' ').map(romanizeWord).join(' ');
 	const back = parseRoman(roman);
 	return back.ok && back.script === script ? roman : null;
 }

@@ -1,4 +1,4 @@
-import { toScript } from '@gege-mn/mongol-bichig';
+import { toScript } from './bichig/roman.ts';
 
 const LANGS = ['mn'] as const;
 export const KINDS = ['stem', 'form'] as const;
@@ -17,11 +17,46 @@ export const POS = [
 	'interjection'
 ] as const;
 
+/** What a proper name is the name of. An entry with none is an ordinary word or phrase. */
+export const NAMES = [
+	'person',
+	'country',
+	'capital',
+	'city',
+	'aimag',
+	'district',
+	'soum',
+	'region',
+	'mountain',
+	'river',
+	'lake',
+	'place',
+	'body'
+] as const;
+/** The languages a person's name may come from (BCP 47; `trk` is Turkic). */
+export const ORIGINS = [
+	'mn',
+	'bo',
+	'sa',
+	'kk',
+	'mnc',
+	'zh',
+	'ru',
+	'fa',
+	'ar',
+	'el',
+	'la',
+	'sog',
+	'trk'
+] as const;
+
 export type Lang = (typeof LANGS)[number];
 export type Kind = (typeof KINDS)[number];
 export type Status = (typeof STATUSES)[number];
 export type Basis = (typeof BASES)[number];
 export type Pos = (typeof POS)[number];
+export type Names = (typeof NAMES)[number];
+export type Origin = (typeof ORIGINS)[number];
 
 export interface Word {
 	id: number;
@@ -29,11 +64,27 @@ export interface Word {
 	bichig: string;
 	roman: string;
 	cyrillic: string[];
+	/** Its abbreviations in Cyrillic: ХХК of хязгаарлагдмал хариуцлагатай компани. */
+	short?: string[];
+	/** Its name in English, for a place, a state body or a term. */
+	en?: string;
 	kind: Kind;
 	pos?: Pos;
+	/** What it is the name of; several when a place is, say, both an aimag and a soum. */
+	names?: Names[];
+	/** A country's ISO 3166-1 code; entries that share one name the same country. */
+	code?: string;
+	/** The entries of the places it lies in: a soum's aimags. */
+	within?: number[];
+	/** The languages a person's name comes from. */
+	origin?: Origin[];
+	/** How many people in Mongolia bear the name. */
+	bearers?: number;
 	status: Status;
 	misspellings?: { roman: string; bichig: string }[];
 	unstableN?: true;
+	/** Another right spelling of the same word: the entry of its leading one. */
+	variantOf?: number;
 	review?: { by: number; date: string; basis: Basis };
 	replacedBy?: number;
 }
@@ -44,19 +95,31 @@ export const FIELDS = [
 	'bichig',
 	'roman',
 	'cyrillic',
+	'short',
+	'en',
 	'kind',
 	'pos',
+	'names',
+	'code',
+	'within',
+	'origin',
+	'bearers',
 	'status',
 	'misspellings',
 	'unstableN',
+	'variantOf',
 	'review',
 	'replacedBy'
 ] as const;
 const REQUIRED = ['id', 'lang', 'bichig', 'roman', 'cyrillic', 'kind', 'status'];
 
 const INVISIBLE = /[\u180A-\u180F\u200B-\u200D\u202F\u2060\uFEFF]/gu;
-const SCRIPT = /^[\u1800-\u18AF]+$/u;
-const CYRILLIC = /^[а-яёөү]+(?:-[а-яёөү]+)*$/u;
+const SCRIPT = /^[\u1800-\u18AF]+(?: [\u1800-\u18AF]+)*$/u;
+const CYRILLIC = /^[а-яёөү]+(?:[- ][а-яёөү]+)*$/u;
+const PROPER = /^(?=.*[А-ЯЁӨҮ])[А-ЯЁӨҮа-яёөү]+(?:(?:-|, | )[А-ЯЁӨҮа-яёөү]+)*$/u;
+const SHORT = /^[А-ЯЁӨҮа-яёөү]+(?:(?:\. ?|[-/ ])[А-ЯЁӨҮа-яёөү]+)*\.?$/u;
+const ENGLISH = /^\p{Script=Latin}[\p{Script=Latin}\p{M}0-9 .,’()&/-]*$/u;
+const CODE = /^[A-Z]{2}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Rewrites every invisible character as a `\uXXXX` escape, valid inside a JSON string. */
@@ -126,6 +189,52 @@ const romanizes = (roman: string, bichig: string) => {
 const oneOf = <T extends string>(list: readonly T[], value: unknown): value is T =>
 	typeof value === 'string' && (list as readonly string[]).includes(value);
 
+/** A non-empty list of distinct values, each passing the test. */
+const listOf = (value: unknown, test: (v: unknown) => boolean): value is unknown[] =>
+	Array.isArray(value) &&
+	value.length > 0 &&
+	new Set(value).size === value.length &&
+	value.every(test);
+const matches = (pattern: RegExp) => (v: unknown) => typeof v === 'string' && pattern.test(v);
+const isNumber = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 1;
+/** Whether the values follow the order of the list they come from. */
+const inOrder = <T extends string>(list: readonly T[], values: readonly unknown[]) =>
+	values.every((v, i) => i === 0 || list.indexOf(values[i - 1] as T) < list.indexOf(v as T));
+
+const isPlace = (names: readonly Names[] | undefined) =>
+	names !== undefined && names[0] !== 'person' && names[0] !== 'body';
+
+/** Problems in the fields that only a proper name has. */
+function nameProblems(w: Record<string, unknown>): string[] {
+	const out: string[] = [];
+	const names = w.names as Names[] | undefined;
+	if (names !== undefined) {
+		if (!listOf(names, (n) => oneOf(NAMES, n)) || !inOrder(NAMES, names)) {
+			return [`names are of ${NAMES.join(', ')}, in that order`];
+		}
+		if (names.length > 1 && !names.every((n) => isPlace([n])))
+			out.push('a person or a body is not also something else');
+	}
+	const person = names?.[0] === 'person';
+	if (w.code !== undefined && (!names?.includes('country') || !matches(CODE)(w.code)))
+		out.push('code is the ISO 3166-1 code of a country');
+	if (w.within !== undefined) {
+		const within = w.within;
+		if (!isPlace(names) || !listOf(within, isNumber))
+			out.push('within lists the entries of the places a place lies in');
+		else if (within.some((n, i) => i > 0 && (within[i - 1] as number) >= (n as number)))
+			out.push('within must be sorted');
+	}
+	if (w.origin !== undefined) {
+		const origin = w.origin;
+		if (!person || !listOf(origin, (o) => oneOf(ORIGINS, o)))
+			out.push(`origin is on a person's name, of ${ORIGINS.join(', ')}`);
+	}
+	if (w.bearers !== undefined && (!person || !isNumber(w.bearers)))
+		out.push("bearers is a count on a person's name");
+	return out;
+}
+
 /** Problems in one parsed word, judged on its own. */
 export function wordProblems(value: unknown): string[] {
 	if (typeof value !== 'object' || value === null || Array.isArray(value)) return ['not an object'];
@@ -144,16 +253,19 @@ export function wordProblems(value: unknown): string[] {
 		out.push('roman does not spell bichig');
 	if (!Number.isInteger(id) || (id as number) < 1) out.push('id is not a positive whole number');
 	if (!oneOf(LANGS, w.lang)) out.push(`lang is one of ${LANGS.join(', ')}`);
-	if (
-		!Array.isArray(cyrillic) ||
-		cyrillic.length === 0 ||
-		new Set(cyrillic).size !== cyrillic.length ||
-		!cyrillic.every((c) => typeof c === 'string' && CYRILLIC.test(c))
-	) {
-		out.push('cyrillic must be distinct lowercase Cyrillic words');
+	if (!listOf(cyrillic, matches(w.names === undefined ? CYRILLIC : PROPER))) {
+		out.push(
+			w.names === undefined
+				? 'cyrillic must be distinct lowercase Cyrillic words'
+				: 'cyrillic must be distinct Cyrillic names, capitals kept'
+		);
 	}
+	if (w.short !== undefined && !listOf(w.short, matches(SHORT)))
+		out.push('short must be distinct Cyrillic abbreviations');
+	if (w.en !== undefined && !matches(ENGLISH)(w.en)) out.push('en is a name in English');
 	if (!oneOf(KINDS, w.kind)) out.push('bad kind');
 	if (w.pos !== undefined && !oneOf(POS, w.pos)) out.push('bad pos');
+	out.push(...nameProblems(w));
 	if (!oneOf(STATUSES, w.status)) out.push('bad status');
 
 	if (w.misspellings !== undefined) {
@@ -196,6 +308,10 @@ export function wordProblems(value: unknown): string[] {
 	}
 	if (w.replacedBy !== undefined && w.status !== 'rejected')
 		out.push('replacedBy on a word not rejected');
+	if (w.variantOf !== undefined) {
+		if (!isNumber(w.variantOf) || w.variantOf === id) out.push('variantOf is another entry');
+		if (w.status === 'rejected') out.push('variantOf on a rejected word');
+	}
 	return out;
 }
 
@@ -250,6 +366,18 @@ export function checkWordFiles(
 			const target = byId.get(w.replacedBy);
 			if (!target) out.push(`entry ${w.id}: replacedBy ${w.replacedBy}, which does not exist`);
 			else if (target.status === 'rejected') out.push(`entry ${w.id}: replacedBy a rejected word`);
+		}
+		if (w.variantOf !== undefined) {
+			const lead = byId.get(w.variantOf);
+			if (!lead) out.push(`entry ${w.id}: variantOf ${w.variantOf}, which does not exist`);
+			else if (lead.status === 'rejected' || lead.variantOf !== undefined)
+				out.push(`entry ${w.id}: variantOf an entry that is not a leading spelling`);
+			else if (!lead.cyrillic.some((c) => w.cyrillic.includes(c)))
+				out.push(`entry ${w.id}: variantOf an entry of another word`);
+		}
+		for (const place of w.within ?? []) {
+			if (place === w.id || !isPlace(byId.get(place)?.names))
+				out.push(`entry ${w.id}: within ${place}, which is not another place`);
 		}
 		if (w.review && !contributors.has(w.review.by)) {
 			out.push(
