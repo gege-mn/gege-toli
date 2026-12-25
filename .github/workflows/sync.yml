@@ -19,8 +19,10 @@ jobs:
     timeout-minutes: 30
     env:
       ORIGIN: ${{ vars.TOLI_ORIGIN || 'https://toli.gege.mn' }}
-      EXPORT: ${{ runner.temp }}/export
     steps:
+      # Not in `env` above: a job's environment is worked out before it has a runner to name.
+      - run: echo "EXPORT=$RUNNER_TEMP/export" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Compare the site's head with ours
