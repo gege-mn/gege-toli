@@ -358,7 +358,7 @@ describe('searchQuery against the data', () => {
 		const prefix = list.filter((h) => h.stage === 'prefix');
 		expect(prefix.length).toBeGreaterThan(3);
 		for (const h of prefix) {
-			expect(byId.get(h.id)?.cyrillic.some((c) => c.startsWith('баатар'))).toBe(true);
+			expect(byId.get(h.id)?.cyrillic.some((c) => /^баатар/i.test(c))).toBe(true);
 		}
 	});
 

@@ -2,7 +2,10 @@
 {"id":137362,"lang":"mn","bichig":"ᠿᠠᠰᠮᠢᠨ\u180B","roman":"žasmin1","cyrillic":["Жасмин"],"kind":"name","names":["person"],"bearers":202,"status":"unchecked"}
 {"id":107922,"lang":"mn","bichig":"ᠿᠠᠽ","roman":"žaz","cyrillic":["жааз"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100401,"lang":"mn","bichig":"ᠿᠠᠽᠴᠢ","roman":"žazči","cyrillic":["жаазач"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223767,"lang":"mn","bichig":"ᠿᠡᠦᠿᠠᠨ\u180B","roman":"žeüžan1","cyrillic":["жужан"],"en":"Rouran","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":178486,"lang":"mn","bichig":"ᠿᠤᠯᠢ","roman":"žuli","cyrillic":["Жоли"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":178488,"lang":"mn","bichig":"ᠿᠤᠯᠢᠢ","roman":"žulii","cyrillic":["Жолий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":120254,"lang":"mn","bichig":"ᠿᠤᠻᠣᠸ","roman":"žukhow","cyrillic":["Жуков"],"kind":"name","names":["person"],"origin":["ru"],"bearers":34,"status":"unchecked"}
 {"id":100428,"lang":"mn","bichig":"ᠿᠦᠷᠨᠠᠯ","roman":"žürnal","cyrillic":["журнал"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223768,"lang":"mn","bichig":"ᠿᠦᠻᠣᠸ","roman":"žükhow","cyrillic":["Жуков"],"en":"Georgy Zhukov","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223769,"lang":"mn","bichig":"ᠿᠦᠻᠣᠸ\u180Eᠤᠨ ᠮᠦᠽᠧᠢ","roman":"žükhow-un müzēi","cyrillic":["Жуковын музей"],"en":"Zhukov Museum","kind":"name","names":["organization"],"status":"unchecked"}

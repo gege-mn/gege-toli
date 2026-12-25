@@ -20,6 +20,7 @@
 {"id":136297,"lang":"mn","bichig":"ᠱ\u180Cᠢᠨ\u180Bᠭᠢᠰ","roman":"šin1gis","cyrillic":["Шынгыс"],"kind":"name","names":["person"],"origin":["kk"],"bearers":47,"status":"unchecked"}
 {"id":136296,"lang":"mn","bichig":"ᠱ\u180Cᠢᠨ\u180Bᠭᠢᠰᠬᠠᠨ","roman":"šin1γisqan","cyrillic":["Шынгисхан"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
 {"id":136298,"lang":"mn","bichig":"ᠱ\u180Cᠢᠨ\u180Bᠳᠠ\u180Aᠦ\u180Bᠯᠧᠲ","roman":"šin1da_ü1lēt","cyrillic":["Шындаулет"],"kind":"name","names":["person"],"origin":["kk"],"bearers":26,"status":"unchecked"}
+{"id":219515,"lang":"mn","bichig":"ᠱ\u180Cᠢᠨᠠᠨᠣ\u180B","roman":"šinano1","cyrillic":["Шинано"],"en":"Shinano","kind":"name","names":["river"],"within":{"river":[109030]},"status":"unchecked"}
 {"id":136291,"lang":"mn","bichig":"ᠱ\u180Cᠢᠨᠠᠷ","roman":"šinar","cyrillic":["Шынар"],"kind":"name","names":["person"],"origin":["kk"],"bearers":59,"status":"unchecked"}
 {"id":136292,"lang":"mn","bichig":"ᠱ\u180Cᠢᠨᠠᠷᠪᠧᠻ","roman":"šinarbēkh","cyrillic":["Шынарбек"],"kind":"name","names":["person"],"origin":["kk"],"bearers":47,"status":"unchecked"}
 {"id":136294,"lang":"mn","bichig":"ᠱ\u180Cᠢᠨᠠᠷᠬᠠᠨ","roman":"šinarqan","cyrillic":["Шынархан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
@@ -27,6 +28,7 @@
 {"id":136299,"lang":"mn","bichig":"ᠱ\u180Cᠢᠨᠢᠪᠠᠢ","roman":"šinibai","cyrillic":["Шыныбай"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
 {"id":35850,"lang":"mn","bichig":"ᠱ\u180Cᠢᠨᠧᠯᠢ","roman":"šinēli","cyrillic":["шинель"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":35851,"lang":"mn","bichig":"ᠱ\u180Cᠢᠩᠯᠢᠭ","roman":"šingliγ","cyrillic":["шинлиг"],"kind":"word","status":"unchecked"}
+{"id":219516,"lang":"mn","bichig":"ᠱ\u180Cᠢᠪᠢ ᠬᠠᠭᠠᠨ","roman":"šibi qaγan","cyrillic":["Шиби хаан"],"en":"Shibi Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":135956,"lang":"mn","bichig":"ᠱ\u180Cᠢᠪᠱᠧᠷ","roman":"šibšēr","cyrillic":["Шившер"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
 {"id":136188,"lang":"mn","bichig":"ᠱ\u180Cᠢᠬᠡᠷ","roman":"šiker","cyrillic":["Шихэр"],"kind":"name","names":["person"],"bearers":9,"status":"unchecked"}
 {"id":35852,"lang":"mn","bichig":"ᠱ\u180Cᠢᠭᠤᠮᠠᠢᠬᠤ","roman":"šiγumaiqu","cyrillic":["шуумайх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -36,10 +38,17 @@
 {"id":35856,"lang":"mn","bichig":"ᠱ\u180Cᠢᠭᠤᠮᠠᠭᠠᠢᠪᠲᠤᠷ","roman":"šiγumaγaibtur","cyrillic":["шуумгайвтар"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":35857,"lang":"mn","bichig":"ᠱ\u180Cᠢᠭᠤᠮᠠᠭᠠᠢᠳᠠᠬᠤ","roman":"šiγumaγaidaqu","cyrillic":["шуумгайдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":35858,"lang":"mn","bichig":"ᠱ\u180Cᠢᠭᠤᠮᠠᠯᠴᠢᠨ","roman":"šiγumalčin","cyrillic":["шуумалчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219517,"lang":"mn","bichig":"ᠱ\u180Cᠢᠮᠣᠨᠣᠰᠧᠻ\u180Eᠦᠨ ᠭᠡᠷ\u180Eᠡ","roman":"šimonosēkh-ün ger-e","cyrillic":["Шимоносэкийн гэрээ"],"en":"Treaty of Shimonoseki","kind":"name","names":["event"],"status":"unchecked"}
+{"id":219518,"lang":"mn","bichig":"ᠱ\u180Cᠢᠮᠻᠧᠨ\u180Bᠲ","roman":"šimkhēn1t","cyrillic":["Шымкент","Чимкент"],"en":"Shymkent","kind":"name","names":["city"],"within":{"city":[109056]},"status":"unchecked"}
 {"id":35859,"lang":"mn","bichig":"ᠱ\u180Cᠢᠯᠦᠭᠡ","roman":"šilüγe","cyrillic":["шүлгэ"],"kind":"word","status":"unchecked"}
+{"id":219519,"lang":"mn","bichig":"ᠱ\u180Cᠢᠯᠯᠢᠩ","roman":"šilling","cyrillic":["шиллинг"],"en":"shilling","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219520,"lang":"mn","bichig":"ᠱ\u180Cᠢᠯᠯᠧᠷ","roman":"šillēr","cyrillic":["Шиллер"],"en":"Friedrich Schiller","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":219521,"lang":"mn","bichig":"ᠱ\u180Cᠢᠱᠮᠠᠷᠶᠣᠸ","roman":"šišmaryow","cyrillic":["Шишмарёв","Шишмарев"],"en":"Yakov Shishmarev","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":35860,"lang":"mn","bichig":"ᠱ\u180Cᠢᠲ","roman":"šit","cyrillic":["шит","щит"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":35861,"lang":"mn","bichig":"ᠱ\u180Cᠢᠲᠠᠮ\u180Eᠠ","roman":"šitam-a","cyrillic":["шатам"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":35862,"lang":"mn","bichig":"ᠱ\u180Cᠢᠲᠠᠯᠲᠠᠲᠠᠢ","roman":"šitaltatai","cyrillic":["шаталттай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":219522,"lang":"mn","bichig":"ᠱ\u180Cᠢᠵᠢᠶᠠᠵᠤᠸᠠᠩ","roman":"šiǰiyaǰuwang","cyrillic":["Шижяжуан"],"en":"Shijiazhuang","kind":"name","names":["city"],"within":{"city":[108904]},"status":"unchecked"}
+{"id":219523,"lang":"mn","bichig":"ᠱ\u180Cᠢᠷᠠᠽ","roman":"širaz","cyrillic":["Шираз","Ширааз"],"en":"Shiraz","kind":"name","names":["city"],"within":{"city":[109019]},"status":"unchecked"}
 {"id":136301,"lang":"mn","bichig":"ᠱ\u180Cᠢᠷᠢᠨ","roman":"širin","cyrillic":["Шырын"],"kind":"name","names":["person"],"origin":["kk"],"bearers":10,"status":"unchecked"}
 {"id":136302,"lang":"mn","bichig":"ᠱ\u180Cᠢᠷᠢᠨ\u180Bᠭᠦ\u180Bᠯ","roman":"širin1gü1l","cyrillic":["Шырынгүл"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":35863,"lang":"mn","bichig":"ᠱ\u180Cᠢᠷᠦ","roman":"širü","cyrillic":["шүр"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -73,6 +82,7 @@
 {"id":136273,"lang":"mn","bichig":"ᠱ\u180Cᠢᠷᠦᠨᠴᠢᠮᠡᠭ\u180C","roman":"širünčimeg2","cyrillic":["Шүрэнчимэг"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":393,"status":"unchecked"}
 {"id":136274,"lang":"mn","bichig":"ᠱ\u180Cᠢᠷᠦᠨᠴᠢᠯᠠᠭᠤᠨ","roman":"širünčilagun","cyrillic":["Шүрэнчулуун"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":55,"status":"unchecked"}
 {"id":136260,"lang":"mn","bichig":"ᠱ\u180Cᠢᠷᠦᠨᠵᠢᠷᠭᠠᠯ","roman":"širünǰirgal","cyrillic":["Шүрэнжаргал"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":6,"status":"unchecked"}
+{"id":219524,"lang":"mn","bichig":"ᠱ\u180Cᠢᠷᠦᠩᠭᠢ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"širünggi-yin γool","cyrillic":["Шүрэнгийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":136238,"lang":"mn","bichig":"ᠱ\u180Cᠢᠷᠦᠪᠠᠭᠠᠲᠤᠷ","roman":"širübagatur","cyrillic":["Шүрбаатар"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":2,"status":"unchecked"}
 {"id":136239,"lang":"mn","bichig":"ᠱ\u180Cᠢᠷᠦᠪᠠᠲᠤ","roman":"širübatu","cyrillic":["Шүрбат"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":4,"status":"unchecked"}
 {"id":136247,"lang":"mn","bichig":"ᠱ\u180Cᠢᠷᠦᠬᠦ\u180Bᠦ","roman":"širükü1ü","cyrillic":["Шүрхүү"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":107,"status":"unchecked"}
@@ -90,7 +100,9 @@
 {"id":35866,"lang":"mn","bichig":"ᠱ\u180Cᠢᠹᠷᠯᠡᠬᠦ","roman":"šifrleqü","cyrillic":["шифрлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":35867,"lang":"mn","bichig":"ᠱ\u180Cᠢᠹᠷᠯᠡᠭᠦᠯᠬᠦ","roman":"šifrleγülqü","cyrillic":["шифрлүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":35868,"lang":"mn","bichig":"ᠱ\u180Cᠢᠹᠷᠯᠡᠭᠳᠡᠬᠦ","roman":"šifrleγdeqü","cyrillic":["шифрлэгдэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":219525,"lang":"mn","bichig":"ᠱ\u180Cᠢᠻᠣᠻᠦ\u180B","roman":"šikhokhü1","cyrillic":["Шикокү","Шикоку"],"en":"Shikoku","kind":"name","names":["island"],"within":{"island":[109030]},"status":"unchecked"}
 {"id":35869,"lang":"mn","bichig":"ᠱ\u180Cᠢᠽᠣᠹᠷᠧᠨᠢ","roman":"šizofrēni","cyrillic":["шизофрени"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219526,"lang":"mn","bichig":"ᠱ\u180Cᠢᠽᠦ\u180Bᠣᠻᠠ","roman":"šizü1okha","cyrillic":["Шизүока","Шизуока"],"en":"Shizuoka","kind":"name","names":["city","province"],"within":{"city":[109030],"province":[109030]},"status":"unchecked"}
 {"id":35870,"lang":"mn","bichig":"ᠱᠠ","roman":"ša","cyrillic":["ша","шаа","ща"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":135941,"lang":"mn","bichig":"ᠱᠠ\u180Aᠦ\u180Bᠸᠠ","roman":"ša_ü1wa","cyrillic":["Шауа"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":206695,"lang":"mn","bichig":"ᠱᠠᠢ","roman":"šai","cyrillic":["Шай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -110,6 +122,8 @@
 {"id":206713,"lang":"mn","bichig":"ᠱᠠᠢᠢᠷᠤᠳᠣᠷᠵᠢ","roman":"šaiirudorǰi","cyrillic":["Шайруудорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":143996,"lang":"mn","bichig":"ᠱᠠᠢᠢᠽᠠ","roman":"šaiiza","cyrillic":["Шайза"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":206700,"lang":"mn","bichig":"ᠱᠠᠢᠢᠽᠠᠬᠠᠨ","roman":"šaiizaqan","cyrillic":["Шайзахан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219527,"lang":"mn","bichig":"ᠱᠠᠢᠪᠠ","roman":"šaiba","cyrillic":["шайб"],"en":"puck","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219528,"lang":"mn","bichig":"ᠱᠠᠢᠪᠠᠲᠠᠢ ᠬᠣᠬᠬᠡᠢ","roman":"šaibatai qoqqei","cyrillic":["шайбтай хоккей"],"en":"ice hockey","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":135821,"lang":"mn","bichig":"ᠱᠠᠢᠮᠠᠨ","roman":"šaiman","cyrillic":["Шайман"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
 {"id":135822,"lang":"mn","bichig":"ᠱᠠᠢᠮᠠᠷᠳᠠᠨ","roman":"šaimardan","cyrillic":["Шаймардан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":17,"status":"unchecked"}
 {"id":135823,"lang":"mn","bichig":"ᠱᠠᠢᠮᠠᠾᠢᠨ","roman":"šaimahin","cyrillic":["Шаймахын"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
@@ -120,6 +134,7 @@
 {"id":35875,"lang":"mn","bichig":"ᠱᠠᠢᠮᠢᠢᠳᠠᠭᠤᠯᠬᠤ","roman":"šaimiidaγulqu","cyrillic":["шаймийдуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":35876,"lang":"mn","bichig":"ᠱᠠᠢᠮᠢᠭᠠᠷ","roman":"šaimiγar","cyrillic":["шаймгар"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":135824,"lang":"mn","bichig":"ᠱᠠᠢᠮᠦ\u180Bᠷᠠᠲ","roman":"šaimü1rat","cyrillic":["Шаймурат"],"kind":"name","names":["person"],"origin":["kk"],"bearers":27,"status":"unchecked"}
+{"id":219529,"lang":"mn","bichig":"ᠱᠠᠢᠯᠣ\u180B\u180Eᠶᠢᠨ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"šailo1-yin tululduγan","cyrillic":["Шайлогийн тулалдаан"],"en":"Battle of Shiloh","kind":"name","names":["event"],"status":"unchecked"}
 {"id":135825,"lang":"mn","bichig":"ᠱᠠᠢᠲ\u180Bᠬᠠᠨ","roman":"šait1qan","cyrillic":["Шайтхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":135818,"lang":"mn","bichig":"ᠱᠠᠢᠳᠣᠯᠳᠠ","roman":"šaidolda","cyrillic":["Шайдолда"],"kind":"name","names":["person"],"origin":["kk"],"bearers":5,"status":"unchecked"}
 {"id":206699,"lang":"mn","bichig":"ᠱᠠᠢᠽᠠᠨ","roman":"šaizan","cyrillic":["Шайзан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -133,12 +148,14 @@
 {"id":206924,"lang":"mn","bichig":"ᠱᠠᠦ\u180Bᠶᠧ","roman":"šaü1yē","cyrillic":["Шауе"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206925,"lang":"mn","bichig":"ᠱᠠᠦ\u180Bᠶᠧᠲ","roman":"šaü1yēt","cyrillic":["Шаует"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206923,"lang":"mn","bichig":"ᠱᠠᠧᠦ\u180Bᠭᠸᠢ","roman":"šaēü1γwi","cyrillic":["Шаугей"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219530,"lang":"mn","bichig":"ᠱᠠᠨ\u180Bᠲ\u180Bᠣ\u180B","roman":"šan1t1o1","cyrillic":["Шантоу"],"en":"Shantou","kind":"name","names":["city"],"within":{"city":[108904]},"status":"unchecked"}
 {"id":206799,"lang":"mn","bichig":"ᠱᠠᠨ\u180Bᠳᠠᠲ","roman":"šan1dat","cyrillic":["Шандат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":193828,"lang":"mn","bichig":"ᠱᠠᠨ\u180Bᠼᠠᠢ","roman":"šan1cai","cyrillic":["Санцай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206572,"lang":"mn","bichig":"ᠱᠠᠨ\u180Eᠠ","roman":"šan-a","cyrillic":["Шаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206781,"lang":"mn","bichig":"ᠱᠠᠨ\u180Eᠠ","roman":"šan-a","cyrillic":["Шана"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206573,"lang":"mn","bichig":"ᠱᠠᠨᠠᠢ","roman":"šanai","cyrillic":["Шаанай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206786,"lang":"mn","bichig":"ᠱᠠᠨᠠᠢ","roman":"šanai","cyrillic":["Шанай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219531,"lang":"mn","bichig":"ᠱᠠᠨᠠᠢ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"šanai-yin γool","cyrillic":["Шанайн гол"],"kind":"name","names":["river"],"within":{"river":[108469]},"status":"unchecked"}
 {"id":35877,"lang":"mn","bichig":"ᠱᠠᠨᠠᠭ","roman":"šanaγ","cyrillic":["шанаг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":35878,"lang":"mn","bichig":"ᠱᠠᠨᠠᠮ","roman":"šanam","cyrillic":["шанам"],"kind":"word","status":"unchecked"}
 {"id":35879,"lang":"mn","bichig":"ᠱᠠᠨᠠᠯ","roman":"šanal","cyrillic":["шанал"],"kind":"word","status":"unchecked"}
@@ -149,13 +166,16 @@
 {"id":206783,"lang":"mn","bichig":"ᠱᠠᠨᠠᠸ","roman":"šanaw","cyrillic":["Шанав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206575,"lang":"mn","bichig":"ᠱᠠᠨᠢ","roman":"šani","cyrillic":["Шааний"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206830,"lang":"mn","bichig":"ᠱᠠᠨᠢᠪᠠᠵᠢ","roman":"šanibaǰi","cyrillic":["Шаньбаж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219532,"lang":"mn","bichig":"ᠱᠠᠨᠢᠰᠢ","roman":"šanisi","cyrillic":["Шаньси"],"en":"Shanxi","kind":"name","names":["province"],"within":{"province":[108904]},"status":"unchecked"}
 {"id":206831,"lang":"mn","bichig":"ᠱᠠᠨᠢᠰᠢᠷᠢ","roman":"šanisiri","cyrillic":["Шаньшир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219533,"lang":"mn","bichig":"ᠱᠠᠨᠢᠳᠤᠩ","roman":"šanidung","cyrillic":["Шаньдун"],"en":"Shandong","kind":"name","names":["province"],"within":{"province":[108904]},"status":"unchecked"}
 {"id":206812,"lang":"mn","bichig":"ᠱᠠᠨᠢᠳᠵᠢᠫᠦ\u180Bᠷᠪᠦᠵᠢᠷᠭᠠᠯ","roman":"šanidǰipü1rbüǰirγal","cyrillic":["Шаниджипүрэвжаргал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206811,"lang":"mn","bichig":"ᠱᠠᠨᠢᠶᠠ","roman":"šaniya","cyrillic":["Шаниа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206833,"lang":"mn","bichig":"ᠱᠠᠨᠢᠶᠤ","roman":"šaniyu","cyrillic":["Шаньюй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206834,"lang":"mn","bichig":"ᠱᠠᠨᠦ\u180Bᠳᠠᠸᠠ","roman":"šanü1dawa","cyrillic":["Шанүдаваа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206804,"lang":"mn","bichig":"ᠱᠠᠨᠧ","roman":"šanē","cyrillic":["Шане"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206805,"lang":"mn","bichig":"ᠱᠠᠨᠧᠢ","roman":"šanēi","cyrillic":["Шаней"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219534,"lang":"mn","bichig":"ᠱᠠᠨᠧᠯ","roman":"šanēl","cyrillic":["Шанель"],"en":"Chanel","kind":"name","names":["company"],"status":"unchecked"}
 {"id":206806,"lang":"mn","bichig":"ᠱᠠᠨᠧᠯᠯᠵᠠᠶᠠᠬ\u180B\u180Eᠠ","roman":"šanēllǰayaq1-a","cyrillic":["Шанеллзаяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":35881,"lang":"mn","bichig":"ᠱᠠᠨᠫᠤᠤ","roman":"šanpuu","cyrillic":["шанбуу"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":206814,"lang":"mn","bichig":"ᠱᠠᠨᠯᠠᠨ\u180Cᠰᠦ\u180Bᠷᠦᠩ","roman":"šanlan2sü1rüng","cyrillic":["Шанлансүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -191,7 +211,9 @@
 {"id":35894,"lang":"mn","bichig":"ᠱᠠᠨᠵᠠᠴᠢᠨ","roman":"šanǰačin","cyrillic":["шанзчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":206832,"lang":"mn","bichig":"ᠱᠠᠨᠶᠦ\u180Bᠢ","roman":"šanyü1i","cyrillic":["Шанью"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":108219,"lang":"mn","bichig":"ᠱᠠᠨᠽᠢ","roman":"šanzi","cyrillic":["шанз"],"kind":"word","pos":["noun"],"status":"unchecked"}
-{"id":35895,"lang":"mn","bichig":"ᠱᠠᠩ","roman":"šang","cyrillic":["шан","шаан"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":35895,"lang":"mn","bichig":"ᠱᠠᠩ","roman":"šang","cyrillic":["шан","шаан"],"en":"Shan","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":219535,"lang":"mn","bichig":"ᠱᠠᠩ","roman":"šang","cyrillic":["Шаан"],"en":"Schaan","kind":"name","names":["village"],"within":{"village":[109064]},"status":"unchecked"}
+{"id":219536,"lang":"mn","bichig":"ᠱᠠᠩ ᠤᠯᠤᠰ","roman":"šang ulus","cyrillic":["Шан улс"],"en":"Shang Dynasty","kind":"name","names":["realm"],"status":"unchecked"}
 {"id":107186,"lang":"mn","bichig":"ᠱᠠᠩ ᠬᠠᠷᠠᠮᠵᠢ","roman":"šang qaramǰi","cyrillic":["шан харамж"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":107187,"lang":"mn","bichig":"ᠱᠠᠩ ᠬᠡᠰᠢᠭ","roman":"šang kesig","cyrillic":["шан хишиг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":107189,"lang":"mn","bichig":"ᠱᠠᠩ ᠬᠤᠪᠢ","roman":"šang qubi","cyrillic":["шан хувь"],"kind":"pair","pos":["noun"],"status":"unchecked"}
@@ -208,9 +230,10 @@
 {"id":35901,"lang":"mn","bichig":"ᠱᠠᠩᠨᠠᠯᠲᠠᠢ","roman":"šangnaltai","cyrillic":["шагналтай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":35902,"lang":"mn","bichig":"ᠱᠠᠩᠨᠠᠯᠲᠠᠨ","roman":"šangnaltan","cyrillic":["шагналтан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":35903,"lang":"mn","bichig":"ᠱᠠᠩᠨᠠᠯᠲᠤ","roman":"šangnaltu","cyrillic":["шагналт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
-{"id":35904,"lang":"mn","bichig":"ᠱᠠᠩᠬᠠᠢ","roman":"šangqai","cyrillic":["Шанхай"],"en":"Shanghai","kind":"name","names":["city"],"status":"unchecked"}
+{"id":219537,"lang":"mn","bichig":"ᠱᠠᠩᠬ\u180Eᠠ\u180Eᠶᠢᠨ ᠬᠡᠢᠳ","roman":"šangq-a-yin keid","cyrillic":["Шанхын хийд"],"en":"Shankh Monastery","kind":"name","names":["temple"],"within":{"temple":[108462]},"status":"unchecked"}
+{"id":35904,"lang":"mn","bichig":"ᠱᠠᠩᠬᠠᠢ","roman":"šangqai","cyrillic":["Шанхай"],"en":"Shanghai","kind":"name","names":["city"],"within":{"city":[108904]},"status":"unchecked"}
 {"id":206819,"lang":"mn","bichig":"ᠱᠠᠩᠬᠠᠢ","roman":"šangqai","cyrillic":["Шанхай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":109632,"lang":"mn","bichig":"ᠱᠠᠩᠬᠠᠢ\u180Eᠶᠢᠨ ᠬᠠᠮᠲᠤ\u180Eᠶᠢᠨ ᠠᠵᠢᠯᠯᠠᠭᠠᠨ\u180Eᠤ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"šangqai-yin qamtu-yin aǰillaγan-u baiγululγ-a","cyrillic":["Шанхайн Хамтын Ажиллагааны Байгууллага"],"short":["ШХАБ"],"en":"Shanghai Cooperation Organisation","kind":"name","names":["body"],"status":"unchecked"}
+{"id":109632,"lang":"mn","bichig":"ᠱᠠᠩᠬᠠᠢ\u180Eᠶᠢᠨ ᠬᠠᠮᠲᠤ\u180Eᠶᠢᠨ ᠠᠵᠢᠯᠯᠠᠭᠠᠨ\u180Eᠤ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"šangqai-yin qamtu-yin aǰillaγan-u baiγululγ-a","cyrillic":["Шанхайн Хамтын Ажиллагааны Байгууллага"],"short":["ШХАБ"],"en":"Shanghai Cooperation Organisation","kind":"name","names":["body","organization"],"status":"unchecked"}
 {"id":35905,"lang":"mn","bichig":"ᠱᠠᠩᠬᠠᠨ","roman":"šangqan","cyrillic":["шанхан"],"kind":"word","status":"unchecked"}
 {"id":206820,"lang":"mn","bichig":"ᠱᠠᠩᠬᠠᠯᠳᠠᠭ","roman":"šangqaldaγ","cyrillic":["Шанхалдаг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":35906,"lang":"mn","bichig":"ᠱᠠᠩᠬᠤ","roman":"šangqu","cyrillic":["шанх"],"kind":"word","pos":["noun"],"status":"unchecked","unstableN":true}
@@ -263,8 +286,10 @@
 {"id":35937,"lang":"mn","bichig":"ᠱᠠᠩᠳᠠᠭᠤᠷᠠᠯᠲᠠᠢ","roman":"šangdaγuraltai","cyrillic":["шандууралтай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":206793,"lang":"mn","bichig":"ᠱᠠᠩᠳᠡᠨ\u180Aᠭᠦᠢᠷᠦ","roman":"šangden_γüirü","cyrillic":["Шандангүр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206803,"lang":"mn","bichig":"ᠱᠠᠩᠳᠡᠬᠦ\u180Bᠦ","roman":"šangdeqü1ü","cyrillic":["Шандхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219538,"lang":"mn","bichig":"ᠱᠠᠩᠳᠢᠪ\u180Eᠤᠳ","roman":"šangdib-ud","cyrillic":["Шандивууд"],"kind":"name","names":["clan"],"status":"unchecked"}
 {"id":206790,"lang":"mn","bichig":"ᠱᠠᠩᠳᠤ","roman":"šangdu","cyrillic":["Шанд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206791,"lang":"mn","bichig":"ᠱᠠᠩᠳᠤ","roman":"šangdu","cyrillic":["Шандаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219539,"lang":"mn","bichig":"ᠱᠠᠩᠳᠤ","roman":"šangdu","cyrillic":["Шанду"],"en":"Shangdu (Xanadu)","kind":"name","names":["district","monument"],"within":{"district":[7936],"monument":[218956]},"status":"unchecked"}
 {"id":35938,"lang":"mn","bichig":"ᠱᠠᠩᠳᠤᠩ","roman":"šangdung","cyrillic":["шандан","шандун"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":151011,"lang":"mn","bichig":"ᠱᠠᠩᠳᠤᠮ\u180Eᠠ","roman":"šangdum-a","cyrillic":["Шандаамаа"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":206807,"lang":"mn","bichig":"ᠱᠠᠩᠵᠠᠢ","roman":"šangǰai","cyrillic":["Шанжаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -272,6 +297,7 @@
 {"id":135846,"lang":"mn","bichig":"ᠱᠠᠩᠵᠠᠮᠢᠲᠤᠪ","roman":"šangǰamitub","cyrillic":["Шанжмятав","Санжмятав"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
 {"id":206808,"lang":"mn","bichig":"ᠱᠠᠩᠵᠢᠮᠢᠲᠤᠪ","roman":"šangǰimitub","cyrillic":["Шанжмитүв"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":35940,"lang":"mn","bichig":"ᠱᠠᠩᠵᠤᠳᠪᠠ","roman":"šangǰudba","cyrillic":["шанзудба"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219540,"lang":"mn","bichig":"ᠱᠠᠩᠷᠢ᠆ᠯᠠ","roman":"šangri=la","cyrillic":["Шангри-Ла","Шангрила"],"en":"Shangri-La","kind":"name","names":["company"],"status":"unchecked"}
 {"id":35941,"lang":"mn","bichig":"ᠱᠠᠪ","roman":"šab","cyrillic":["шав","шава"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":35942,"lang":"mn","bichig":"ᠱᠠᠪᠠᠢ","roman":"šabai","cyrillic":["шаавай","шавай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":35943,"lang":"mn","bichig":"ᠱᠠᠪᠠᠢᠬᠠᠨ","roman":"šabaiqan","cyrillic":["шаавайхан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -280,6 +306,7 @@
 {"id":135762,"lang":"mn","bichig":"ᠱᠠᠪᠠᠰ","roman":"šabas","cyrillic":["Шабас"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
 {"id":206594,"lang":"mn","bichig":"ᠱᠠᠪᠠᠾᠪᠠᠢ","roman":"šabahbai","cyrillic":["Шабахбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":35946,"lang":"mn","bichig":"ᠱᠠᠪᠢ","roman":"šabi","cyrillic":["шавь"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219541,"lang":"mn","bichig":"ᠱᠠᠪᠢ ᠣᠷᠤᠬᠤ","roman":"šabi oruqu","cyrillic":["шавь орох"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":107156,"lang":"mn","bichig":"ᠱᠠᠪᠢ ᠰᠤᠷᠤᠭᠴᠢ","roman":"šabi suruγči","cyrillic":["шавь сурагч"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":35947,"lang":"mn","bichig":"ᠱᠠᠪᠢᠯᠠᠬᠤ","roman":"šabilaqu","cyrillic":["шавилах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":35948,"lang":"mn","bichig":"ᠱᠠᠪᠢᠯᠠᠭᠤᠯᠬᠤ","roman":"šabilaγulqu","cyrillic":["шавилуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -327,6 +354,7 @@
 {"id":206836,"lang":"mn","bichig":"ᠱᠠᠫᠢ","roman":"šapi","cyrillic":["Шапи"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206837,"lang":"mn","bichig":"ᠱᠠᠫᠢᠬᠠᠨ","roman":"šapiqan","cyrillic":["Шапихан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":135848,"lang":"mn","bichig":"ᠱᠠᠫᠢᠾ","roman":"šapih","cyrillic":["Шапих"],"kind":"name","names":["person"],"origin":["kk"],"bearers":4,"status":"unchecked"}
+{"id":219542,"lang":"mn","bichig":"ᠱᠠᠫᠣᠱᠨᠢᠻᠣᠸ","roman":"šapošnikhow","cyrillic":["Шапошников"],"en":"Boris Shaposhnikov","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":206577,"lang":"mn","bichig":"ᠱᠠᠫᠤᠤ","roman":"šapuu","cyrillic":["Шаапуу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206835,"lang":"mn","bichig":"ᠱᠠᠫᠧᠨᠠᠢ","roman":"šapēnai","cyrillic":["Шапенай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206609,"lang":"mn","bichig":"ᠱᠠᠬ\u180B\u180Eᠠ","roman":"šaq1-a","cyrillic":["Шага"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -346,6 +374,8 @@
 {"id":107158,"lang":"mn","bichig":"ᠱᠠᠭ ᠱᠤᠭ","roman":"šaγ šuγ","cyrillic":["шаг шуг"],"kind":"pair","pos":["mimetic"],"status":"unchecked"}
 {"id":35986,"lang":"mn","bichig":"ᠱᠠᠭ\u180Eᠠ","roman":"šaγ-a","cyrillic":["шагай"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":135765,"lang":"mn","bichig":"ᠱᠠᠭ\u180Eᠠ","roman":"šaγ-a","cyrillic":["Шагай"],"kind":"name","names":["person"],"bearers":115,"status":"unchecked"}
+{"id":219543,"lang":"mn","bichig":"ᠱᠠᠭ\u180Eᠠ ᠨᠢᠰᠠᠯᠬᠤ","roman":"šaγ-a nisalqu","cyrillic":["шагай няслах"],"en":"to flick ankle bones","kind":"phrase","pos":["verb"],"status":"unchecked"}
+{"id":219544,"lang":"mn","bichig":"ᠱᠠᠭ\u180Eᠠ ᠰᠢᠭᠦᠷᠡᠬᠦ","roman":"šaγ-a sigürekü","cyrillic":["шагай шүүрэх"],"en":"to toss and catch ankle bones","kind":"phrase","pos":["verb"],"status":"unchecked"}
 {"id":35987,"lang":"mn","bichig":"ᠱᠠᠭᠠᠢᠪᠤᠷᠢ","roman":"šaγaiburi","cyrillic":["шагайвар"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":35988,"lang":"mn","bichig":"ᠱᠠᠭᠠᠢᠬᠤ","roman":"šaγaiqu","cyrillic":["шагайх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":35989,"lang":"mn","bichig":"ᠱᠠᠭᠠᠢᠭᠤᠷ","roman":"šaγaiγur","cyrillic":["шагайгуур"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -356,6 +386,7 @@
 {"id":35994,"lang":"mn","bichig":"ᠱᠠᠭᠠᠢᠯᠴᠠᠬᠤ","roman":"šaγailčaqu","cyrillic":["шагайлцах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":206614,"lang":"mn","bichig":"ᠱᠠᠭᠠᠨ","roman":"šaγan","cyrillic":["Шаган"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":35995,"lang":"mn","bichig":"ᠱᠠᠭᠠᠨᠲᠤ","roman":"šaγantu","cyrillic":["шаант"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219545,"lang":"mn","bichig":"ᠱᠠᠭᠠᠨᠲᠤ ᠴᠢᠮᠦᠭᠡ","roman":"šaγantu čimüge","cyrillic":["шаант чөмөг"],"en":"tibia","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":35996,"lang":"mn","bichig":"ᠱᠠᠭᠠᠩ","roman":"šaγang","cyrillic":["шаган"],"kind":"word","status":"unchecked"}
 {"id":143995,"lang":"mn","bichig":"ᠱᠠᠭᠠᠪᠠᠭᠠᠲᠤᠷ","roman":"šaγabaγatur","cyrillic":["Шагайбаатар"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":206565,"lang":"mn","bichig":"ᠱᠠᠭᠠᠪᠠᠭᠠᠲᠤᠷ","roman":"šaγabaγatur","cyrillic":["Шаабаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -388,9 +419,12 @@
 {"id":36017,"lang":"mn","bichig":"ᠱᠠᠭᠠᠴᠠᠬᠤ","roman":"šaγačaqu","cyrillic":["шагайцах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36018,"lang":"mn","bichig":"ᠱᠠᠭᠠᠴᠢᠨ","roman":"šaγačin","cyrillic":["шагайчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":36019,"lang":"mn","bichig":"ᠱᠠᠭᠠᠵᠠᠩ","roman":"šaγaǰang","cyrillic":["шаазан"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219546,"lang":"mn","bichig":"ᠱᠠᠭᠠᠵᠠᠩ ᠠᠶᠠᠭ\u180Eᠠ","roman":"šaγaǰang ayaγ-a","cyrillic":["шаазан аяга"],"en":"china cup","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":36020,"lang":"mn","bichig":"ᠱᠠᠭᠠᠵᠠᠭᠠᠢ","roman":"šaγaǰaγai","cyrillic":["шаазгай"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":135754,"lang":"mn","bichig":"ᠱᠠᠭᠠᠵᠠᠭᠠᠢ","roman":"šaγaǰaγai","cyrillic":["Шаазгай"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
+{"id":219547,"lang":"mn","bichig":"ᠱᠠᠭᠠᠵᠠᠭᠠᠢ\u180Eᠶᠢᠨ ᠨᠠᠭᠤᠷ","roman":"šaγaǰaγai-yin naγur","cyrillic":["Шаазгайн нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
 {"id":101211,"lang":"mn","bichig":"ᠱᠠᠭᠠᠵᠠᠭᠠᠢᠯᠢᠭ","roman":"šaγaǰaγailiγ","cyrillic":["шаазгайлаг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":219548,"lang":"mn","bichig":"ᠱᠠᠭᠠᠵᠠᠭᠠᠢᠲᠤ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"šaγaǰaγaitu-yin γool","cyrillic":["Шаазгайтын гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":36021,"lang":"mn","bichig":"ᠱᠠᠭᠠᠷ","roman":"šaγar","cyrillic":["шагар"],"kind":"form","status":"unchecked"}
 {"id":206615,"lang":"mn","bichig":"ᠱᠠᠭᠠᠷ","roman":"šaγar","cyrillic":["Шагар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":36022,"lang":"mn","bichig":"ᠱᠠᠭᠠᠷᠠᠬᠤ","roman":"šaγaraqu","cyrillic":["шаарах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -422,6 +456,7 @@
 {"id":36038,"lang":"mn","bichig":"ᠱᠠᠭᠢᠶᠠᠨᠲᠠᠢ","roman":"šaγiyantai","cyrillic":["шаагиантай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":206667,"lang":"mn","bichig":"ᠱᠠᠭᠢᠷ","roman":"šaγir","cyrillic":["Шагыр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206932,"lang":"mn","bichig":"ᠱᠠᠭᠢᠽᠠᠳᠠ","roman":"šaγizada","cyrillic":["Шахизада"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219549,"lang":"mn","bichig":"ᠱᠠᠭᠣᠨᠠᠷ","roman":"šaγonar","cyrillic":["Шагонар"],"en":"Shagonar","kind":"name","names":["city"],"within":{"city":[220257]},"status":"unchecked"}
 {"id":206660,"lang":"mn","bichig":"ᠱᠠᠭᠤᠨᠳᠠᠯᠠᠢ","roman":"šaγundalai","cyrillic":["Шагундалай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206591,"lang":"mn","bichig":"ᠱᠠᠭᠦᠢᠦ","roman":"šaγüiü","cyrillic":["Шаахүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206568,"lang":"mn","bichig":"ᠱᠠᠭᠦᠢᠸᠸ","roman":"šaγüiww","cyrillic":["Шаагуу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -452,6 +487,7 @@
 {"id":36052,"lang":"mn","bichig":"ᠱᠠᠭᠰᠤᠤᠷ","roman":"šaγsuur","cyrillic":["шагшуур"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":36053,"lang":"mn","bichig":"ᠱᠠᠭᠰᠤᠤᠷᠭᠠᠯᠠᠬᠤ","roman":"šaγsuurγalaqu","cyrillic":["шагшуургалах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36054,"lang":"mn","bichig":"ᠱᠠᠭᠰᠤᠤᠷᠭᠠᠲᠤ","roman":"šaγsuurγatu","cyrillic":["шагшуургат"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":219550,"lang":"mn","bichig":"ᠱᠠᠭᠰᠤᠤᠷᠭᠠᠲᠤ ᠨᠠᠭᠤᠷ","roman":"šaγsuurγatu naγur","cyrillic":["Шагшуургат нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
 {"id":36055,"lang":"mn","bichig":"ᠱᠠᠭᠰᠤᠤᠷᠭᠠᠲᠤᠬᠤ","roman":"šaγsuurγatuqu","cyrillic":["шагшуургатах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36056,"lang":"mn","bichig":"ᠱᠠᠭᠱᠠᠪᠠᠳ","roman":"šaγšabad","cyrillic":["шагшаабад"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":101215,"lang":"mn","bichig":"ᠱᠠᠭᠱᠠᠪᠠᠳ ᠦᠭᠡᠢ","roman":"šaγšabad ügei","cyrillic":["шагшаабадгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -515,6 +551,7 @@
 {"id":206640,"lang":"mn","bichig":"ᠱᠠᠭᠵᠠᠭᠡᠷᠡᠯ","roman":"šaγǰaγerel","cyrillic":["Шагжгэрэл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":135791,"lang":"mn","bichig":"ᠱᠠᠭᠵᠠᠮ\u180Eᠠ","roman":"šaγǰam-a","cyrillic":["Шагжмаа"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":1,"status":"unchecked"}
 {"id":36063,"lang":"mn","bichig":"ᠱᠠᠭᠵᠠᠮᠤᠨᠢ","roman":"šaγǰamuni","cyrillic":["Шагжамуни"],"en":"Shakyamuni","kind":"name","names":["deity"],"status":"unchecked"}
+{"id":219551,"lang":"mn","bichig":"ᠱᠠᠭᠵᠠᠮᠤᠨᠢ","roman":"šaγǰamuni","cyrillic":["Шагжамуни"],"en":"Shakyamuni","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":206647,"lang":"mn","bichig":"ᠱᠠᠭᠵᠠᠮᠥ\u180Bᠩᠬᠡ","roman":"šaγǰamö1ngqe","cyrillic":["Шагжмөнх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":36064,"lang":"mn","bichig":"ᠱᠠᠭᠵᠠᠯᠠᠬᠤ","roman":"šaγǰalaqu","cyrillic":["шагзлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":135792,"lang":"mn","bichig":"ᠱᠠᠭᠵᠠᠰᠠᠮᠪᠤᠤ","roman":"šaγǰasambuu","cyrillic":["Шагжсамбуу"],"kind":"name","names":["person"],"origin":["bo","sa"],"status":"unchecked"}
@@ -560,6 +597,7 @@
 {"id":135842,"lang":"mn","bichig":"ᠱᠠᠮᠢᠳᠣᠯᠳᠠ","roman":"šamidolda","cyrillic":["Шамидолда"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
 {"id":206571,"lang":"mn","bichig":"ᠱᠠᠮᠢᠵᠠ","roman":"šamiǰa","cyrillic":["Шаамийз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206769,"lang":"mn","bichig":"ᠱᠠᠮᠢᠶ\u180Eᠠ","roman":"šamiy-a","cyrillic":["Шамия"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219552,"lang":"mn","bichig":"ᠱᠠᠮᠣᠨᠢ","roman":"šamoni","cyrillic":["Шамони"],"en":"Chamonix","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
 {"id":36071,"lang":"mn","bichig":"ᠱᠠᠮᠤ","roman":"šamu","cyrillic":["шамуу"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":135840,"lang":"mn","bichig":"ᠱᠠᠮᠧᠢ","roman":"šamēi","cyrillic":["Шамей"],"kind":"name","names":["person"],"origin":["kk"],"bearers":6,"status":"unchecked"}
 {"id":206763,"lang":"mn","bichig":"ᠱᠠᠮᠧᠭ","roman":"šamēγ","cyrillic":["Шамег"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -592,6 +630,7 @@
 {"id":36088,"lang":"mn","bichig":"ᠱᠠᠮᠪᠢᠰ","roman":"šambis","cyrillic":["шамбис"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":36089,"lang":"mn","bichig":"ᠱᠠᠮᠪᠷᠢᠩ","roman":"šambring","cyrillic":["шамбрин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":206770,"lang":"mn","bichig":"ᠱᠠᠮᠫᠠᠨ","roman":"šampan","cyrillic":["Шампан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219553,"lang":"mn","bichig":"ᠱᠠᠮᠫᠠᠨᠢ","roman":"šampani","cyrillic":["Шампань"],"en":"Champagne","kind":"name","names":["region"],"within":{"region":[108958]},"status":"unchecked"}
 {"id":206771,"lang":"mn","bichig":"ᠱᠠᠮᠫᠢᠯᠨᠣᠷᠪᠤ","roman":"šampilnorbu","cyrillic":["Шампилноров"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":36090,"lang":"mn","bichig":"ᠱᠠᠮᠫᠦ\u180Bᠨᠢ","roman":"šampü1ni","cyrillic":["шампунь"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":206772,"lang":"mn","bichig":"ᠱᠠᠮᠰᠠᠪᠠᠨᠦ\u180B","roman":"šamsabanü1","cyrillic":["Шамсабану"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -639,6 +678,7 @@
 {"id":36113,"lang":"mn","bichig":"ᠱᠠᠯᠠᠢᠬᠤ","roman":"šalaiqu","cyrillic":["шалайх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36114,"lang":"mn","bichig":"ᠱᠠᠯᠠᠢᠯᠭᠠᠬᠤ","roman":"šalailγaqu","cyrillic":["шалайлгах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36115,"lang":"mn","bichig":"ᠱᠠᠯᠠᠢᠷᠠᠬᠤ","roman":"šalairaqu","cyrillic":["шалайрах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":219554,"lang":"mn","bichig":"ᠱᠠᠯᠠᠨ\u180Eᠤ ᠠᠯᠴᠢᠭᠤᠷ","roman":"šalan-u alčiγur","cyrillic":["шалны алчуур"],"en":"floor cloth, mop","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":36116,"lang":"mn","bichig":"ᠱᠠᠯᠠᠩ","roman":"šalang","cyrillic":["шалан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":36117,"lang":"mn","bichig":"ᠱᠠᠯᠠᠩᠨᠠᠬᠤ","roman":"šalangnaqu","cyrillic":["шалагнах","шаланнах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36118,"lang":"mn","bichig":"ᠱᠠᠯᠠᠩᠨᠠᠭᠤᠯᠬᠤ","roman":"šalangnaγulqu","cyrillic":["шалагнуулах","шаланнуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -729,6 +769,7 @@
 {"id":36176,"lang":"mn","bichig":"ᠱᠠᠯᠢᠶ\u180Eᠠ","roman":"šaliy-a","cyrillic":["шалиа"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":101219,"lang":"mn","bichig":"ᠱᠠᠯᠢᠶ\u180Eᠠ ᠦᠭᠡᠢ","roman":"šaliy-a ügei","cyrillic":["шалиагүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":107174,"lang":"mn","bichig":"ᠱᠠᠯᠢᠶ\u180Eᠠ ᠪᠦᠯᠢᠶ\u180Eᠡ","roman":"šaliy-a büliy-e","cyrillic":["шалиа бүлээ"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
+{"id":219555,"lang":"mn","bichig":"ᠱᠠᠯᠢᠶᠠᠫᠢᠨ\u180B","roman":"šaliyapin1","cyrillic":["Шаляпин"],"en":"Feodor Chaliapin","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":36177,"lang":"mn","bichig":"ᠱᠠᠯᠢᠶᠠᠲᠠᠢ","roman":"šaliyatai","cyrillic":["шалиатай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36178,"lang":"mn","bichig":"ᠱᠠᠯᠢᠶᠠᠲᠤᠬᠤ","roman":"šaliyatuqu","cyrillic":["шалиатах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36179,"lang":"mn","bichig":"ᠱᠠᠯᠢᠶᠠᠲᠤᠭᠤᠯᠬᠤ","roman":"šaliyatuγulqu","cyrillic":["шалиатуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -836,6 +877,7 @@
 {"id":36260,"lang":"mn","bichig":"ᠱᠠᠯᠴᠢᠰ","roman":"šalčis","cyrillic":["шалчис"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":36261,"lang":"mn","bichig":"ᠱᠠᠯᠴᠢᠷ","roman":"šalčir","cyrillic":["шалчир"],"kind":"word","status":"unchecked"}
 {"id":36262,"lang":"mn","bichig":"ᠱᠠᠯᠵᠠ","roman":"šalǰa","cyrillic":["шалз"],"kind":"word","pos":["noun"],"status":"unchecked","unstableN":true}
+{"id":219556,"lang":"mn","bichig":"ᠱᠠᠯᠵᠠ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"šalǰa-yin γool","cyrillic":["Шалзын гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":36263,"lang":"mn","bichig":"ᠱᠠᠯᠵᠠᠨ","roman":"šalǰan","cyrillic":["шалзан"],"kind":"word","status":"unchecked"}
 {"id":36264,"lang":"mn","bichig":"ᠱᠠᠯᠵᠠᠲᠠᠢ","roman":"šalǰatai","cyrillic":["шалзтай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":206908,"lang":"mn","bichig":"ᠱᠠᠰᠠᠨᠠ","roman":"šasana","cyrillic":["Шасна"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -848,10 +890,17 @@
 {"id":206592,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨ","roman":"šasin","cyrillic":["Шаашин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206946,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨ","roman":"šasin","cyrillic":["Шашин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":101230,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨ ᠦᠭᠡᠢ","roman":"šasin ügei","cyrillic":["шашингүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":219557,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨ ᠦᠭᠡᠢ ᠦᠵᠡᠯ","roman":"šasin ügei üǰel","cyrillic":["шашингүй үзэл"],"en":"atheism","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":219558,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨ ᠰᠢᠲᠦᠬᠦ","roman":"šasin sitükü","cyrillic":["шашин шүтэх"],"en":"to follow a religion","kind":"phrase","pos":["verb"],"status":"unchecked"}
+{"id":219559,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨ ᠰᠢᠲᠦᠬᠦ ᠡᠷᠬᠡ ᠴᠢᠯᠦᠭᠡ","roman":"šasin sitükü erke čilüge","cyrillic":["шашин шүтэх эрх чөлөө"],"en":"freedom of religion","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":219560,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨ ᠰᠢᠲᠦᠭᠴᠢ","roman":"šasin sitügči","cyrillic":["шашин шүтэгч"],"en":"religious believer","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":107204,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨ ᠰᠢᠲᠦᠯᠭᠡ","roman":"šasin sitülge","cyrillic":["шашин шүтлэг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":219561,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨ ᠰᠤᠳᠤᠯᠤᠯ","roman":"šasin sudulul","cyrillic":["шашин судлал"],"en":"religious studies","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":107203,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨ ᠲᠥᠷᠦ","roman":"šasin törü","cyrillic":["шашин төр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":219562,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨ\u180Eᠤ ᠵᠠᠩ ᠦᠢᠯᠡ","roman":"šasin-u ǰang üile","cyrillic":["шашны зан үйл"],"en":"religious rite","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":36268,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨᠲᠠᠢ","roman":"šasintai","cyrillic":["шашинтай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36269,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨᠲᠠᠨ","roman":"šasintan","cyrillic":["шашинтан"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219563,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨᠲᠠᠨ\u180Eᠤ ᠠᠷᠠᠳᠴᠢᠯᠠᠭᠰᠠᠨ ᠨᠠᠮ","roman":"šasintan-u aradčilaγsan nam","cyrillic":["Шашинтны ардчилсан нам"],"kind":"name","names":["party"],"status":"unchecked"}
 {"id":36270,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨᠲᠤ","roman":"šasintu","cyrillic":["шашинт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":206947,"lang":"mn","bichig":"ᠱᠠᠰᠢᠨᠲᠥ\u180Bᠷᠥ","roman":"šasintö1rö","cyrillic":["Шашинтөр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":36271,"lang":"mn","bichig":"ᠱᠠᠰᠢᠩᠦᠢᠴᠦᠳ","roman":"šasingüičüd","cyrillic":["шашингүйчүүд"],"kind":"form","pos":["noun"],"status":"unchecked"}
@@ -864,6 +913,7 @@
 {"id":206944,"lang":"mn","bichig":"ᠱᠠᠰᠢᠯᠮ\u180Eᠠ","roman":"šasilm-a","cyrillic":["Шашилмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":36275,"lang":"mn","bichig":"ᠱᠠᠰᠢᠷ","roman":"šasir","cyrillic":["шашир"],"kind":"word","status":"unchecked"}
 {"id":36276,"lang":"mn","bichig":"ᠱᠠᠰᠢᠷᠯᠠᠬᠤ","roman":"šasirlaqu","cyrillic":["шаширлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":219564,"lang":"mn","bichig":"ᠱᠠᠰᠲᠢᠨ\u180Eᠤ ᠨᠡᠷᠡᠮᠵᠢᠲᠦ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠭᠤᠷᠪᠠᠳᠤᠭᠠᠷ ᠲᠥᠪ ᠡᠮᠨᠡᠯᠭᠡ","roman":"šastin-u neremǰitü ulus-un γurbaduγar töb emnelge","cyrillic":["Шастины нэрэмжит улсын гуравдугаар төв эмнэлэг"],"kind":"name","names":["organization"],"status":"unchecked"}
 {"id":36277,"lang":"mn","bichig":"ᠱᠠᠰᠲᠢᠷ","roman":"šastir","cyrillic":["шастир"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":36278,"lang":"mn","bichig":"ᠱᠠᠰᠲᠢᠷᠴᠢ","roman":"šastirči","cyrillic":["шастирч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":36279,"lang":"mn","bichig":"ᠱᠠᠰᠳᠢᠷ","roman":"šasdir","cyrillic":["шашдир"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -881,6 +931,7 @@
 {"id":135945,"lang":"mn","bichig":"ᠱᠠᠱᠦ\u180Bᠭᠦ\u180Bᠯ","roman":"šašü1γü1l","cyrillic":["Шашугүл"],"kind":"name","names":["person"],"origin":["kk"],"bearers":6,"status":"unchecked"}
 {"id":206950,"lang":"mn","bichig":"ᠱᠠᠱᠦ\u180Bᠱᠠᠷ","roman":"šašü1šar","cyrillic":["Шашушар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206948,"lang":"mn","bichig":"ᠱᠠᠱᠻᠧᠢ","roman":"šaškhēi","cyrillic":["Шашкей"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219565,"lang":"mn","bichig":"ᠱᠠᠲ\u180Bᠲ ᠠᠯᠢ᠆ᠠᠷᠠᠪ","roman":"šat1t ali=arab","cyrillic":["Шатт аль-Араб","Шатт-ал-Араб","Шатт-эль-Араб"],"en":"Shatt al-Arab","kind":"name","names":["river"],"within":{"river":[109017,109019]},"status":"unchecked"}
 {"id":36282,"lang":"mn","bichig":"ᠱᠠᠲᠠᠢ","roman":"šatai","cyrillic":["шаатай","шатай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36283,"lang":"mn","bichig":"ᠱᠠᠲᠠᠩ","roman":"šatang","cyrillic":["шаатан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":145426,"lang":"mn","bichig":"ᠱᠠᠲᠠᠷ","roman":"šatar","cyrillic":["Шаатар"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
@@ -889,6 +940,7 @@
 {"id":107194,"lang":"mn","bichig":"ᠱᠠᠲᠤ ᠪᠠᠮᠪᠠᠢ","roman":"šatu bambai","cyrillic":["шат бамбай"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":107195,"lang":"mn","bichig":"ᠱᠠᠲᠤ ᠭᠢᠰᠬᠢᠭᠦᠷ","roman":"šatu giskigür","cyrillic":["шат гишгүүр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":36285,"lang":"mn","bichig":"ᠱᠠᠲᠤᠨ","roman":"šatun","cyrillic":["шатун"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219566,"lang":"mn","bichig":"ᠱᠠᠲᠤᠨ\u180Eᠤ ᠬᠣᠩᠭᠢᠯ","roman":"šatun-u qongγil","cyrillic":["шатны хонгил"],"en":"stairwell","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":36286,"lang":"mn","bichig":"ᠱᠠᠲᠤᠬᠤ","roman":"šatuqu","cyrillic":["шаатах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36287,"lang":"mn","bichig":"ᠱᠠᠲᠤᠭ\u180Eᠠ","roman":"šatuγ-a","cyrillic":["шатаа"],"kind":"word","status":"unchecked"}
 {"id":36288,"lang":"mn","bichig":"ᠱᠠᠲᠤᠭᠤᠯᠬᠤ","roman":"šatuγulqu","cyrillic":["шаатуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -905,8 +957,11 @@
 {"id":206670,"lang":"mn","bichig":"ᠱᠠᠳᠠ","roman":"šada","cyrillic":["Шада"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206590,"lang":"mn","bichig":"ᠱᠠᠳᠠᠢ","roman":"šadai","cyrillic":["Шаатай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206589,"lang":"mn","bichig":"ᠱᠠᠳᠠᠪ","roman":"šadab","cyrillic":["Шаатав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219567,"lang":"mn","bichig":"ᠱᠠᠳᠠᠪ\u180Eᠤᠨ ᠯᠤᠪᠰᠠᠩᠸᠠᠩᠳᠠᠨ","roman":"šadab-un lubsangwangdan","cyrillic":["Шадавын Лувсанвандан"],"en":"Shadavyn Luvsanvandan","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":219568,"lang":"mn","bichig":"ᠱᠠᠳᠠᠪᠠᠯ ᠭᠡᠭᠡᠨ ᠬᠠᠭᠠᠨ","roman":"šadabal gegen qaγan","cyrillic":["Шадбал гэгээн хаан"],"en":"Gegeen Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":36295,"lang":"mn","bichig":"ᠱᠠᠳᠠᠪᠢᠰ","roman":"šadabis","cyrillic":["шадвис"],"kind":"word","status":"unchecked"}
 {"id":158568,"lang":"mn","bichig":"ᠱᠠᠳᠠᠷᠠᠪ","roman":"šadarab","cyrillic":["Шадрав"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":219569,"lang":"mn","bichig":"ᠱᠠᠳᠢᠪᠧᠭ","roman":"šadibēγ","cyrillic":["Шадибег"],"en":"Shadi Beg","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":36296,"lang":"mn","bichig":"ᠱᠠᠳᠤ","roman":"šadu","cyrillic":["шад"],"kind":"form","status":"unchecked"}
 {"id":135797,"lang":"mn","bichig":"ᠱᠠᠳᠤᠪ","roman":"šadub","cyrillic":["Шадав"],"kind":"name","names":["person"],"origin":["bo"],"bearers":24,"status":"unchecked"}
 {"id":206917,"lang":"mn","bichig":"ᠱᠠᠳᠤᠪᠠᠭᠠᠲᠤᠷ","roman":"šadubaγatur","cyrillic":["Шатбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -940,6 +995,7 @@
 {"id":36301,"lang":"mn","bichig":"ᠱᠠᠵᠢᠨ","roman":"šaǰin","cyrillic":["шажин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":135808,"lang":"mn","bichig":"ᠱᠠᠵᠢᠨ","roman":"šaǰin","cyrillic":["Шажин"],"kind":"name","names":["person"],"origin":["sa"],"bearers":3,"status":"unchecked"}
 {"id":101217,"lang":"mn","bichig":"ᠱᠠᠵᠢᠨ ᠦᠭᠡᠢ","roman":"šaǰin ügei","cyrillic":["шажингүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":219570,"lang":"mn","bichig":"ᠱᠠᠵᠢᠨ\u180Eᠤ ᠭᠣᠣᠯ","roman":"šaǰin-u γool","cyrillic":["Шажингийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":135815,"lang":"mn","bichig":"ᠱᠠᠵᠢᠨᠨᠠᠸᠠᠩ","roman":"šaǰinnawang","cyrillic":["Шажиннаваан"],"kind":"name","names":["person"],"origin":["bo","sa"],"status":"unchecked"}
 {"id":135809,"lang":"mn","bichig":"ᠱᠠᠵᠢᠨᠪᠠᠭᠠᠲᠤᠷ","roman":"šaǰinbaγatur","cyrillic":["Шажинбаатар"],"kind":"name","names":["person"],"origin":["mn","sa"],"bearers":3,"status":"unchecked"}
 {"id":135811,"lang":"mn","bichig":"ᠱᠠᠵᠢᠨᠪᠠᠲᠤ","roman":"šaǰinbatu","cyrillic":["Шажинбат"],"kind":"name","names":["person"],"origin":["mn","sa"],"bearers":41,"status":"unchecked"}
@@ -973,7 +1029,9 @@
 {"id":207070,"lang":"mn","bichig":"ᠱᠠᠶᠢᠯᠠ\u180Dᠭᠭᠠᠯ","roman":"šayila3γγal","cyrillic":["Шийлэггалаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206703,"lang":"mn","bichig":"ᠱᠠᠶᠢᠯᠣ\u180B","roman":"šayilo1","cyrillic":["Шайло"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206715,"lang":"mn","bichig":"ᠱᠠᠶᠢᠾᠪᠠᠪᠠ","roman":"šayihbaba","cyrillic":["Шайхбаба"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219571,"lang":"mn","bichig":"ᠱᠠᠶᠧᠨ\u180B\u180Aᠨ\u180B","roman":"šayēn1_n1","cyrillic":["Шайенн"],"en":"Cheyenne","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":36311,"lang":"mn","bichig":"ᠱᠠᠷ","roman":"šar","cyrillic":["шар"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219572,"lang":"mn","bichig":"ᠱᠠᠷᠠᠢ\u180Eᠶᠢᠨ ᠮᠢᠩᠭᠠᠲᠤ","roman":"šarai-yin mingγatu","cyrillic":["Шарайн Мянгат"],"en":"Minggatu","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":206875,"lang":"mn","bichig":"ᠱᠠᠷᠠᠢᠢᠭᠣᠣᠯ","roman":"šaraiiγool","cyrillic":["Шарайгол"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206840,"lang":"mn","bichig":"ᠱᠠᠷᠠᠪᠠᠨ","roman":"šaraban","cyrillic":["Шарабан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":142252,"lang":"mn","bichig":"ᠱᠠᠷᠠᠫᠠᠲ","roman":"šarapat","cyrillic":["Шарапат"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
@@ -1014,6 +1072,7 @@
 {"id":135759,"lang":"mn","bichig":"ᠱᠠᠷᠢᠮ\u180Eᠠ","roman":"šarim-a","cyrillic":["Шаариймаа"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":2,"status":"unchecked"}
 {"id":145431,"lang":"mn","bichig":"ᠱᠠᠷᠢᠮᠠᠨ","roman":"šariman","cyrillic":["Шариман"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":36317,"lang":"mn","bichig":"ᠱᠠᠷᠢᠯ","roman":"šaril","cyrillic":["шарил"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219573,"lang":"mn","bichig":"ᠱᠠᠷᠢᠯᠠᠩ\u180Eᠤᠨ ᠭᠣᠣᠯ","roman":"šarilang-un γool","cyrillic":["Шарилангийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":36318,"lang":"mn","bichig":"ᠱᠠᠷᠢᠯᠴᠢᠨ","roman":"šarilčin","cyrillic":["шарилчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":36319,"lang":"mn","bichig":"ᠱᠠᠷᠢᠰᠤ","roman":"šarisu","cyrillic":["шарьс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":135760,"lang":"mn","bichig":"ᠱᠠᠷᠢᠰᠦ\u180Bᠷᠦᠩ","roman":"šarisü1rüng","cyrillic":["Шаарийсүрэн"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":1,"status":"unchecked"}
@@ -1036,6 +1095,7 @@
 {"id":36328,"lang":"mn","bichig":"ᠱᠠᠷᠪᠢᠭᠢᠨᠠᠬᠤ","roman":"šarbiγinaqu","cyrillic":["шарвигнах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36329,"lang":"mn","bichig":"ᠱᠠᠷᠪᠢᠭᠢᠨᠠᠭᠤᠯᠬᠤ","roman":"šarbiγinaγulqu","cyrillic":["шарвигнуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":206881,"lang":"mn","bichig":"ᠱᠠᠷᠪᠧᠲ","roman":"šarbēt","cyrillic":["Шарбет"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219574,"lang":"mn","bichig":"ᠱᠠᠷᠫ","roman":"šarp","cyrillic":["Шарп"],"en":"Sharp","kind":"name","names":["company"],"status":"unchecked"}
 {"id":36330,"lang":"mn","bichig":"ᠱᠠᠷᠬᠢᠷᠠᠬᠤ","roman":"šarqiraqu","cyrillic":["шархирах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36331,"lang":"mn","bichig":"ᠱᠠᠷᠬᠢᠷᠠᠭ\u180Eᠠ","roman":"šarqiraγ-a","cyrillic":["шархираа"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":36332,"lang":"mn","bichig":"ᠱᠠᠷᠬᠢᠷᠠᠭᠤᠯ","roman":"šarqiraγul","cyrillic":["шархируул"],"kind":"form","pos":["verb"],"status":"unchecked"}
@@ -1055,7 +1115,11 @@
 {"id":135914,"lang":"mn","bichig":"ᠱᠠᠷᠮᠧᠨ\u180Bᠬᠠᠨ","roman":"šarmēn1qan","cyrillic":["Шарменхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":206895,"lang":"mn","bichig":"ᠱᠠᠷᠯᠠᠢ","roman":"šarlai","cyrillic":["Шарлай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206894,"lang":"mn","bichig":"ᠱᠠᠷᠯᠠᠭᠠᠨ","roman":"šarlaγan","cyrillic":["Шарлаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219575,"lang":"mn","bichig":"ᠱᠠᠷᠯᠢ ᠫᠧᠷᠷᠣ\u180B","roman":"šarli pērro1","cyrillic":["Шарль Перро"],"en":"Charles Perrault","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":219576,"lang":"mn","bichig":"ᠱᠠᠷᠯᠢ ᠳ\u180Bᠧ ᠭᠣᠯᠯᠢ","roman":"šarli d1ē γolli","cyrillic":["Шарль де Голль"],"en":"Charles de Gaulle","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":219577,"lang":"mn","bichig":"ᠱᠠᠷᠯᠣᠲ\u180Bᠲ","roman":"šarlot1t","cyrillic":["Шарлотт"],"en":"Charlotte","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":206896,"lang":"mn","bichig":"ᠱᠠᠷᠯᠤᠲᠲᠧ","roman":"šarluttē","cyrillic":["Шарлотте"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219578,"lang":"mn","bichig":"ᠱᠠᠷᠯᠧᠷᠦ\u180Bᠸᠠ","roman":"šarlērü1wa","cyrillic":["Шарлеруа"],"en":"Charleroi","kind":"name","names":["city"],"within":{"city":[108849]},"status":"unchecked"}
 {"id":36345,"lang":"mn","bichig":"ᠱᠠᠷᠳ","roman":"šard","cyrillic":["шард"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":36346,"lang":"mn","bichig":"ᠱᠠᠷᠴᠢᠢᠬᠤ","roman":"šarčiiqu","cyrillic":["шарчийх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36347,"lang":"mn","bichig":"ᠱᠠᠷᠴᠢᠢᠯᠭᠠᠬᠤ","roman":"šarčiilγaqu","cyrillic":["шарчийлгах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1065,12 +1129,14 @@
 {"id":36351,"lang":"mn","bichig":"ᠱᠠᠷᠴᠢᠭᠢᠨᠠᠬᠤ","roman":"šarčiγinaqu","cyrillic":["шарчигнах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36352,"lang":"mn","bichig":"ᠱᠠᠷᠴᠢᠭᠢᠨᠠᠭᠠᠨ","roman":"šarčiγinaγan","cyrillic":["шарчигнаан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":36353,"lang":"mn","bichig":"ᠱᠠᠷᠴᠢᠭᠢᠨᠠᠭᠤᠯᠬᠤ","roman":"šarčiγinaγulqu","cyrillic":["шарчигнуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":219579,"lang":"mn","bichig":"ᠱᠠᠷᠵᠠ","roman":"šarǰa","cyrillic":["Шаржа"],"en":"Sharjah","kind":"name","names":["city","province"],"within":{"city":[108816],"province":[108816]},"status":"unchecked"}
 {"id":36354,"lang":"mn","bichig":"ᠱᠠᠷᠵᠢᠭᠢᠨᠠᠬᠤ","roman":"šarǰiγinaqu","cyrillic":["шаржигнах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36355,"lang":"mn","bichig":"ᠱᠠᠷᠵᠢᠭᠢᠨᠠᠭᠠᠨ","roman":"šarǰiγinaγan","cyrillic":["шаржигнаан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":36356,"lang":"mn","bichig":"ᠱᠠᠷᠵᠢᠭᠢᠨᠠᠭᠤᠯᠬᠤ","roman":"šarǰiγinaγulqu","cyrillic":["шаржигнуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":206600,"lang":"mn","bichig":"ᠱᠠᠸᠧᠢ","roman":"šawēi","cyrillic":["Шавей"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":36357,"lang":"mn","bichig":"ᠱᠠᠹᠠ","roman":"šafa","cyrillic":["шафа"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":158585,"lang":"mn","bichig":"ᠱᠠᠹᠢᠾ","roman":"šafih","cyrillic":["Шафих"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":219580,"lang":"mn","bichig":"ᠱᠠᠹᠹᠾᠠᠦ\u180Bᠽᠧᠨ\u180B","roman":"šaffhaü1zēn1","cyrillic":["Шаффхаузен"],"en":"Schaffhausen","kind":"name","names":["city","province"],"within":{"city":[108893],"province":[108893]},"status":"unchecked"}
 {"id":206737,"lang":"mn","bichig":"ᠱᠠᠻᠠᠨ","roman":"šakhan","cyrillic":["Шакээн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206718,"lang":"mn","bichig":"ᠱᠠᠻᠠᠮᠽᠠᠳᠠ","roman":"šakhamzada","cyrillic":["Шакамзада"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206717,"lang":"mn","bichig":"ᠱᠠᠻᠠᠳᠠᠲ","roman":"šakhadat","cyrillic":["Шакадат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1104,8 +1170,10 @@
 {"id":206722,"lang":"mn","bichig":"ᠱᠠᠻᠪᠠᠰ","roman":"šakhbas","cyrillic":["Шакбас"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206723,"lang":"mn","bichig":"ᠱᠠᠻᠸ","roman":"šakhw","cyrillic":["Шаке"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":108221,"lang":"mn","bichig":"ᠱᠠᠾ","roman":"šah","cyrillic":["шах"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219581,"lang":"mn","bichig":"ᠱᠠᠾ ᠵᠠᠬᠠᠨ","roman":"šah ǰaqan","cyrillic":["Шах Жахан"],"en":"Shah Jahan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":206934,"lang":"mn","bichig":"ᠱᠠᠾᠢᠷᠠ","roman":"šahira","cyrillic":["Шахира"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206935,"lang":"mn","bichig":"ᠱᠠᠾᠢᠷᠢᠽᠠ","roman":"šahiriza","cyrillic":["Шахириза"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219582,"lang":"mn","bichig":"ᠱᠠᠾᠨᠠᠮᠧ","roman":"šahnamē","cyrillic":["Шахнаме"],"en":"Shahnameh","kind":"name","names":["book"],"status":"unchecked"}
 {"id":138987,"lang":"mn","bichig":"ᠱᠠᠾᠨᠠᠼ\u180B","roman":"šahnac1","cyrillic":["Шахназ"],"kind":"name","names":["person"],"bearers":22,"status":"unchecked"}
 {"id":158586,"lang":"mn","bichig":"ᠱᠠᠾᠨᠠᠼ\u180Bᠠᠷ","roman":"šahnac1ar","cyrillic":["Шахназар"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":206939,"lang":"mn","bichig":"ᠱᠠᠾᠫᠠᠾ","roman":"šahpah","cyrillic":["Шахпах"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1113,6 +1181,7 @@
 {"id":206937,"lang":"mn","bichig":"ᠱᠠᠾᠮᠠᠷᠳᠠᠨ","roman":"šahmardan","cyrillic":["Шахмардан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206938,"lang":"mn","bichig":"ᠱᠠᠾᠮᠦ\u180Bᠬᠠᠮᠧᠳ\u180B","roman":"šahmü1qamēd1","cyrillic":["Шахмухамед"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206931,"lang":"mn","bichig":"ᠱᠠᠾᠳᠠᠲ","roman":"šahdat","cyrillic":["Шахдат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219583,"lang":"mn","bichig":"ᠱᠠᠾᠷᠢᠰᠠᠪᠽ","roman":"šahrisabz","cyrillic":["Шахрисабз"],"kind":"name","names":["city"],"within":{"city":[109270]},"status":"unchecked"}
 {"id":151019,"lang":"mn","bichig":"ᠱᠠᠾᠷᠢᠽᠠᠲ","roman":"šahrizat","cyrillic":["Шахризат"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":158587,"lang":"mn","bichig":"ᠱᠠᠾᠷᠢᠽᠠᠳᠠ","roman":"šahrizada","cyrillic":["Шахризада"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":36358,"lang":"mn","bichig":"ᠱᠡ","roman":"še","cyrillic":["шээ"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1122,6 +1191,8 @@
 {"id":36361,"lang":"mn","bichig":"ᠱᠡᠦᠳᠡᠬᠦ","roman":"šeüdeqü","cyrillic":["шүүдэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36362,"lang":"mn","bichig":"ᠱᠡᠦᠳᠡᠭᠦᠯᠬᠦ","roman":"šeüdeγülqü","cyrillic":["шүүдүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36363,"lang":"mn","bichig":"ᠱᠡᠦᠵᠢᠭᠦᠯᠬᠦ","roman":"šeüǰiγülqü","cyrillic":["шүүжүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":219584,"lang":"mn","bichig":"ᠱᠡᠨᠢᠵᠡᠨ","roman":"šeniǰen","cyrillic":["Шэньжэнь","Шэнжэнь"],"en":"Shenzhen","kind":"name","names":["city"],"within":{"city":[108904]},"status":"unchecked"}
+{"id":219585,"lang":"mn","bichig":"ᠱᠡᠨᠶᠠᠩ","roman":"šenyang","cyrillic":["Шэньян"],"en":"Shenyang","kind":"name","names":["city"],"within":{"city":[108904,218269]},"status":"unchecked"}
 {"id":36364,"lang":"mn","bichig":"ᠱᠡᠩᠬᠦᠨ\u180Eᠡ","roman":"šengqün-e","cyrillic":["шэнхүнэ"],"kind":"word","status":"unchecked"}
 {"id":36365,"lang":"mn","bichig":"ᠱᠡᠩᠰᠠᠢ","roman":"šengsai","cyrillic":["шэнсай"],"kind":"word","status":"unchecked"}
 {"id":36366,"lang":"mn","bichig":"ᠱᠡᠬᠡᠷ","roman":"šeqer","cyrillic":["шэхэр"],"kind":"word","status":"unchecked"}
@@ -1130,6 +1201,7 @@
 {"id":36368,"lang":"mn","bichig":"ᠱᠡᠭᠡᠷᠡᠩ","roman":"šeγereng","cyrillic":["шээрэн"],"kind":"word","status":"unchecked"}
 {"id":36369,"lang":"mn","bichig":"ᠱᠡᠭᠡᠷᠡᠩᠭᠡ","roman":"šeγerengγe","cyrillic":["шээрэнгэ"],"kind":"word","status":"unchecked"}
 {"id":36370,"lang":"mn","bichig":"ᠱᠡᠭᠳᠦᠷ","roman":"šeγdür","cyrillic":["шэгдэр"],"kind":"word","status":"unchecked"}
+{"id":219586,"lang":"mn","bichig":"ᠱᠡᠯᠦᠨᠢ","roman":"šelüni","cyrillic":["Шэлүнь"],"en":"Yujiulü Shelun","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":36371,"lang":"mn","bichig":"ᠱᠡᠯᠬᠦᠷᠬᠦ","roman":"šelqürqü","cyrillic":["шилхрэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36372,"lang":"mn","bichig":"ᠱᠡᠯᠭᠦᠨ","roman":"šelγün","cyrillic":["шэлгэн"],"kind":"word","status":"unchecked"}
 {"id":36373,"lang":"mn","bichig":"ᠱᠡᠯᠭᠦᠷᠡᠬᠦ","roman":"šelγüreqü","cyrillic":["шэлгэрэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1272,6 +1344,7 @@
 {"id":207135,"lang":"mn","bichig":"ᠱᠢᠺᠠᠶᠢᠨᠠ","roman":"š.iḳayina","cyrillic":["Шикайна"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":158663,"lang":"mn","bichig":"ᠱᠣ","roman":"šo","cyrillic":["Шо"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":36384,"lang":"mn","bichig":"ᠱᠣ\u180B","roman":"šo1","cyrillic":["шоо"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219587,"lang":"mn","bichig":"ᠱᠣ\u180B ᠮᠧᠲ\u180Bᠷ","roman":"šo1 mēt1r","cyrillic":["шоо метр"],"en":"cubic metre","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":207541,"lang":"mn","bichig":"ᠱᠣᠢ\u180Eᠠ","roman":"šoi-a","cyrillic":["Шоя"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207453,"lang":"mn","bichig":"ᠱᠣᠢᠢᠯᠠᠢ","roman":"šoiilai","cyrillic":["Шойлой"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207587,"lang":"mn","bichig":"ᠱᠣᠢᠫᠠ","roman":"šoipa","cyrillic":["Шупа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1309,6 +1382,7 @@
 {"id":36402,"lang":"mn","bichig":"ᠱᠣᠣᠷᠤᠩ","roman":"šoorung","cyrillic":["шоорон"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36403,"lang":"mn","bichig":"ᠱᠣᠣᠷᠲᠠᠢ","roman":"šoortai","cyrillic":["шоортой"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":207598,"lang":"mn","bichig":"ᠱᠣᠣᠸᠠᠢ","roman":"šoowai","cyrillic":["Шуувай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219588,"lang":"mn","bichig":"ᠱᠣᠤ","roman":"šou","cyrillic":["шоу"],"en":"show","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":207602,"lang":"mn","bichig":"ᠱᠣᠤᠨᠠᠢ","roman":"šounai","cyrillic":["Шуунай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207508,"lang":"mn","bichig":"ᠱᠣᠤᠨᠣᠤ","roman":"šounou","cyrillic":["Шооноо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207509,"lang":"mn","bichig":"ᠱᠣᠤᠨᠣᠤ","roman":"šounou","cyrillic":["Шоонуу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1398,6 +1472,7 @@
 {"id":207492,"lang":"mn","bichig":"ᠱᠣᠩᠬᠤᠴᠢᠷ","roman":"šongqučir","cyrillic":["Шонхочир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207493,"lang":"mn","bichig":"ᠱᠣᠩᠬᠤᠴᠣᠢ","roman":"šongqučoi","cyrillic":["Шонхцой"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":36434,"lang":"mn","bichig":"ᠱᠣᠩᠬᠤᠷ","roman":"šongqur","cyrillic":["шонхор"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219589,"lang":"mn","bichig":"ᠱᠣᠩᠬᠤᠷ ᠰᠢᠪᠠᠭᠤ","roman":"šongqur sibaγu","cyrillic":["шонхор шувуу"],"en":"falcon","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":36435,"lang":"mn","bichig":"ᠱᠣᠩᠬᠤᠷᠬᠠᠨ","roman":"šongqurqan","cyrillic":["шонхорхон"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36436,"lang":"mn","bichig":"ᠱᠣᠩᠬᠤᠷᠳᠠᠭᠤ","roman":"šongqurdaγu","cyrillic":["шонхордуу"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36437,"lang":"mn","bichig":"ᠱᠣᠩᠬᠤᠷᠳᠠᠭᠤᠬᠠᠨ","roman":"šongqurdaγuqan","cyrillic":["шонхордуухан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -1445,6 +1520,7 @@
 {"id":36463,"lang":"mn","bichig":"ᠱᠣᠪᠤᠯᠵᠠᠬᠤ","roman":"šobulǰaqu","cyrillic":["шоволзох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36464,"lang":"mn","bichig":"ᠱᠣᠪᠤᠯᠵᠠᠭᠤᠯᠬᠤ","roman":"šobulǰaγulqu","cyrillic":["шоволзуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36465,"lang":"mn","bichig":"ᠱᠣᠪᠤᠰ","roman":"šobus","cyrillic":["шовос"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
+{"id":219590,"lang":"mn","bichig":"ᠱᠣᠪᠬᠢ\u180Eᠶᠢᠨ ᠷᠠᠰᠢᠶᠠᠨ","roman":"šobqi-yin rasiyan","cyrillic":["Шовхийн рашаан"],"kind":"name","names":["spring"],"status":"unchecked"}
 {"id":36466,"lang":"mn","bichig":"ᠱᠣᠪᠬᠤ","roman":"šobqu","cyrillic":["шовх"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36467,"lang":"mn","bichig":"ᠱᠣᠪᠬᠤᠢᠬᠤ","roman":"šobquiqu","cyrillic":["шовхойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36468,"lang":"mn","bichig":"ᠱᠣᠪᠬᠤᠪᠲᠤᠷ","roman":"šobqubtur","cyrillic":["шовховтор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -1480,6 +1556,8 @@
 {"id":36498,"lang":"mn","bichig":"ᠱᠣᠪᠱᠤᠭᠤᠷ","roman":"šobšuγur","cyrillic":["шовшуур"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":207446,"lang":"mn","bichig":"ᠱᠣᠪᠳᠠᠨ","roman":"šobdan","cyrillic":["Шовдан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207522,"lang":"mn","bichig":"ᠱᠣᠫᠠᠨ\u180Bᠭᠦ\u180Bᠯ","roman":"šopan1γü1l","cyrillic":["Шопангүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219591,"lang":"mn","bichig":"ᠱᠣᠫᠧᠨ\u180B","roman":"šopēn1","cyrillic":["Шопен"],"en":"Frédéric Chopin","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":219592,"lang":"mn","bichig":"ᠱᠣᠫᠧᠨ\u180Bᠾᠠᠦ\u180Bᠧᠷ","roman":"šopēn1haü1ēr","cyrillic":["Шопенхауэр","Шопенгауэр"],"en":"Arthur Schopenhauer","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":36499,"lang":"mn","bichig":"ᠱᠣᠬ","roman":"šoq","cyrillic":["шок"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":136214,"lang":"mn","bichig":"ᠱᠣᠬᠠᠨ","roman":"šoqan","cyrillic":["Шохан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":18,"status":"unchecked"}
 {"id":36500,"lang":"mn","bichig":"ᠱᠣᠬᠤᠭᠤᠷ","roman":"šoquγur","cyrillic":["шохгор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -1494,9 +1572,11 @@
 {"id":36509,"lang":"mn","bichig":"ᠱᠣᠬᠤᠷ","roman":"šoqur","cyrillic":["шоохор","шохор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36510,"lang":"mn","bichig":"ᠱᠣᠭ","roman":"šoγ","cyrillic":["шог"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":107245,"lang":"mn","bichig":"ᠱᠣᠭ ᠬᠣᠱᠤᠩ","roman":"šoγ qošung","cyrillic":["шог хошин"],"kind":"pair","pos":["noun","adjective"],"status":"unchecked"}
+{"id":219593,"lang":"mn","bichig":"ᠱᠣᠭ ᠵᠢᠷᠤᠭ","roman":"šoγ ǰiruγ","cyrillic":["шог зураг"],"en":"caricature","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":36511,"lang":"mn","bichig":"ᠱᠣᠭᠢᠨ","roman":"šoγin","cyrillic":["шогин"],"kind":"word","status":"unchecked"}
 {"id":136207,"lang":"mn","bichig":"ᠱᠣᠭᠣᠣᠳᠪᠣᠷ","roman":"šoγoodbor","cyrillic":["Шоовдор"],"kind":"name","names":["person"],"bearers":419,"status":"unchecked"}
 {"id":108229,"lang":"mn","bichig":"ᠱᠣᠭᠤ","roman":"šoγu","cyrillic":["шоо"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219594,"lang":"mn","bichig":"ᠱᠣᠭᠤᠢ ᠴᠠᠭᠠᠨ ᠨᠠᠭᠤᠷ","roman":"šoγui čaγan naγur","cyrillic":["Шогой цагаан нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
 {"id":36512,"lang":"mn","bichig":"ᠱᠣᠭᠤᠬᠤ","roman":"šoγuqu","cyrillic":["шогох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36513,"lang":"mn","bichig":"ᠱᠣᠭᠤᠮᠪᠤ","roman":"šoγumbu","cyrillic":["шогомбо"],"kind":"word","status":"unchecked"}
 {"id":36514,"lang":"mn","bichig":"ᠱᠣᠭᠤᠯ","roman":"šoγul","cyrillic":["шогол"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1584,7 +1664,10 @@
 {"id":36591,"lang":"mn","bichig":"ᠱᠣᠯᠢᠲᠠᠢ","roman":"šolitai","cyrillic":["шольтой"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":136192,"lang":"mn","bichig":"ᠱᠣᠯᠣᠢ","roman":"šoloi","cyrillic":["Шолой"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":207500,"lang":"mn","bichig":"ᠱᠣᠯᠣᠮ","roman":"šolom","cyrillic":["Шоолом"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219595,"lang":"mn","bichig":"ᠱᠣᠯᠣᠾᠣᠸ","roman":"šolohow","cyrillic":["Шолохов"],"en":"Mikhail Sholokhov","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":207458,"lang":"mn","bichig":"ᠱᠣᠯᠤ","roman":"šolu","cyrillic":["Шолоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219596,"lang":"mn","bichig":"ᠱᠣᠯᠤᠢ ᠤᠪᠠᠰᠢ ᠬᠤᠩᠲᠠᠢᠵᠢ","roman":"šolui ubasi qungtaiǰi","cyrillic":["Шолой убаши хунтайж"],"en":"Sholoi Ubashi Khuntaij","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":219597,"lang":"mn","bichig":"ᠱᠣᠯᠤᠢ ᠰᠡᠴᠡᠨ ᠬᠠᠨ","roman":"šolui sečen qan","cyrillic":["Шолой сэцэн хан"],"en":"Sholoi Setsen Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":36592,"lang":"mn","bichig":"ᠱᠣᠯᠤᠢᠬᠤ","roman":"šoluiqu","cyrillic":["шолойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36593,"lang":"mn","bichig":"ᠱᠣᠯᠤᠢᠯᠭᠠᠬᠤ","roman":"šoluilγaqu","cyrillic":["шолойлгох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36594,"lang":"mn","bichig":"ᠱᠣᠯᠪᠤ","roman":"šolbu","cyrillic":["шолбо"],"kind":"word","status":"unchecked"}
@@ -1652,9 +1735,12 @@
 {"id":36646,"lang":"mn","bichig":"ᠱᠣᠰᠢᠭᠠᠲᠠᠢ","roman":"šosiγatai","cyrillic":["шошготой"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36647,"lang":"mn","bichig":"ᠱᠣᠰᠢᠭᠠᠷ","roman":"šosiγar","cyrillic":["шошгор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36648,"lang":"mn","bichig":"ᠱᠣᠰᠢᠯᠠᠢ","roman":"šosilai","cyrillic":["шошлой"],"kind":"word","status":"unchecked"}
+{"id":219598,"lang":"mn","bichig":"ᠱᠣᠰᠲ\u180Bᠠᠻᠣᠸᠢᠴ","roman":"šost1akhowič","cyrillic":["Шостакович"],"en":"Dmitri Shostakovich","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":36649,"lang":"mn","bichig":"ᠱᠣᠱᠠᠭ","roman":"šošaγ","cyrillic":["шошаг","шошиг"],"kind":"form","status":"unchecked"}
 {"id":136212,"lang":"mn","bichig":"ᠱᠣᠲ\u180Bᠠᠢ","roman":"šot1ai","cyrillic":["Шотай"],"kind":"name","names":["person"],"origin":["kk"],"bearers":3,"status":"unchecked"}
-{"id":36650,"lang":"mn","bichig":"ᠱᠣᠲ\u180Bᠯᠠᠨ\u180Bᠳ\u180B","roman":"šot1lan1d1","cyrillic":["Шотланд"],"en":"Scotland","kind":"name","names":["region"],"status":"unchecked"}
+{"id":36650,"lang":"mn","bichig":"ᠱᠣᠲ\u180Bᠯᠠᠨ\u180Bᠳ\u180B","roman":"šot1lan1d1","cyrillic":["Шотланд"],"en":"Scotland","kind":"name","names":["region","province"],"within":{"province":[108962]},"status":"unchecked"}
+{"id":219599,"lang":"mn","bichig":"ᠱᠣᠲ\u180Bᠯᠠᠨ\u180Bᠳ\u180B","roman":"šot1lan1d1","cyrillic":["шотланд"],"en":"Scottish","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":219600,"lang":"mn","bichig":"ᠱᠣᠲ\u180Bᠯᠠᠨ\u180Bᠳ\u180B\u180Eᠤᠨ ᠥᠨᠳᠦᠷᠯᠢᠭ","roman":"šot1lan1d1-un öndürlig","cyrillic":["Шотландын өндөрлөг"],"en":"Scottish Highlands","kind":"name","names":["plain"],"within":{"plain":[108962]},"status":"unchecked"}
 {"id":36651,"lang":"mn","bichig":"ᠱᠣᠳ","roman":"šod","cyrillic":["шод"],"kind":"word","status":"unchecked"}
 {"id":36652,"lang":"mn","bichig":"ᠱᠣᠳᠠᠬᠤ","roman":"šodaqu","cyrillic":["шодох","шоодох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":107246,"lang":"mn","bichig":"ᠱᠣᠳᠠᠬᠤ ᠰᠤᠭᠤᠯᠬᠤ","roman":"šodaqu suγulqu","cyrillic":["шодох сугалах"],"kind":"pair","pos":["verb"],"status":"unchecked"}
@@ -1666,6 +1752,7 @@
 {"id":36658,"lang":"mn","bichig":"ᠱᠣᠳᠤᠢᠬᠤ","roman":"šoduiqu","cyrillic":["шодойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36659,"lang":"mn","bichig":"ᠱᠣᠳᠤᠢᠯᠭᠠᠬᠤ","roman":"šoduilγaqu","cyrillic":["шодойлгох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36660,"lang":"mn","bichig":"ᠱᠣᠳᠤᠩ","roman":"šodung","cyrillic":["шодон"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":219601,"lang":"mn","bichig":"ᠱᠣᠳᠤᠩ\u180Eᠤᠨ ᠭᠣᠣᠯ","roman":"šodung-un γool","cyrillic":["Шодонгийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":36661,"lang":"mn","bichig":"ᠱᠣᠳᠤᠭ","roman":"šoduγ","cyrillic":["шодго"],"kind":"word","status":"unchecked"}
 {"id":36662,"lang":"mn","bichig":"ᠱᠣᠳᠤᠭᠤᠨᠠᠬᠤ","roman":"šoduγunaqu","cyrillic":["шодгонох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36663,"lang":"mn","bichig":"ᠱᠣᠳᠤᠭᠤᠨᠠᠭᠤᠯᠬᠤ","roman":"šoduγunaγulqu","cyrillic":["шодгонуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1693,7 +1780,7 @@
 {"id":36684,"lang":"mn","bichig":"ᠱᠣᠵᠢᠶ\u180Eᠠ","roman":"šoǰiy-a","cyrillic":["шоожоо"],"kind":"word","status":"unchecked"}
 {"id":36685,"lang":"mn","bichig":"ᠱᠣᠵᠢᠶᠠᠩ","roman":"šoǰiyang","cyrillic":["шожоон"],"kind":"word","status":"unchecked"}
 {"id":36686,"lang":"mn","bichig":"ᠱᠣᠵᠤᠤ","roman":"šoǰuu","cyrillic":["шоожуу"],"kind":"word","status":"unchecked"}
-{"id":36687,"lang":"mn","bichig":"ᠱᠣᠷ","roman":"šor","cyrillic":["шор"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":36687,"lang":"mn","bichig":"ᠱᠣᠷ","roman":"šor","cyrillic":["шор"],"en":"Shor","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":36688,"lang":"mn","bichig":"ᠱᠣᠷᠤ","roman":"šoru","cyrillic":["шор"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":36689,"lang":"mn","bichig":"ᠱᠣᠷᠤᠨᠤᠢ","roman":"šorunui","cyrillic":["шорной"],"kind":"word","status":"unchecked"}
 {"id":36690,"lang":"mn","bichig":"ᠱᠣᠷᠤᠨᠴᠢ","roman":"šorunči","cyrillic":["шоронч"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1727,6 +1814,8 @@
 {"id":36717,"lang":"mn","bichig":"ᠱᠣᠷᠪᠤᠢᠬᠤ","roman":"šorbuiqu","cyrillic":["шорвойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36718,"lang":"mn","bichig":"ᠱᠣᠷᠪᠤᠢᠯᠭᠠᠬᠤ","roman":"šorbuilγaqu","cyrillic":["шорвойлгох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36719,"lang":"mn","bichig":"ᠱᠣᠷᠪᠤᠭ","roman":"šorbuγ","cyrillic":["шорвог"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":219602,"lang":"mn","bichig":"ᠱᠣᠷᠪᠤᠭ ᠨᠠᠭᠤᠷ","roman":"šorbuγ naγur","cyrillic":["Шорвог нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
+{"id":219603,"lang":"mn","bichig":"ᠱᠣᠷᠪᠤᠭ\u180Eᠤᠨ ᠭᠣᠣᠯ","roman":"šorbuγ-un γool","cyrillic":["Шорвогийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":36720,"lang":"mn","bichig":"ᠱᠣᠷᠪᠤᠭᠤᠷ","roman":"šorbuγur","cyrillic":["шорвогор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36721,"lang":"mn","bichig":"ᠱᠣᠷᠪᠤᠭᠬᠠᠨ","roman":"šorbuγqan","cyrillic":["шорвогхон"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36722,"lang":"mn","bichig":"ᠱᠣᠷᠪᠤᠭᠯᠠᠬᠤ","roman":"šorbuγlaqu","cyrillic":["шорвоглох"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1800,6 +1889,7 @@
 {"id":101251,"lang":"mn","bichig":"ᠱᠤᠤᠭᠢᠶᠠᠨ ᠦᠭᠡᠢ","roman":"šuuγiyan ügei","cyrillic":["шуугиангүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36785,"lang":"mn","bichig":"ᠱᠤᠤᠭᠢᠶᠠᠨᠲᠠᠢ","roman":"šuuγiyantai","cyrillic":["шуугиантай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36786,"lang":"mn","bichig":"ᠱᠤᠤᠭᠢᠶᠠᠨᠲᠤ","roman":"šuuγiyantu","cyrillic":["шуугиант"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":219604,"lang":"mn","bichig":"ᠱᠤᠤᠭᠢᠶᠠᠲᠤ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"šuuγiyatu-yin γool","cyrillic":["Шуугиатын гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":36787,"lang":"mn","bichig":"ᠱᠤᠤᠮᠠᠵᠠ","roman":"šuumaǰa","cyrillic":["шуумааз"],"kind":"word","status":"unchecked"}
 {"id":36788,"lang":"mn","bichig":"ᠱᠤᠤᠮᠠᠵᠠᠯᠠᠬᠤ","roman":"šuumaǰalaqu","cyrillic":["шуумаазлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36789,"lang":"mn","bichig":"ᠱᠤᠤᠰᠠᠢ","roman":"šuusai","cyrillic":["шуусай"],"kind":"word","status":"unchecked"}
@@ -1808,6 +1898,7 @@
 {"id":108234,"lang":"mn","bichig":"ᠱᠤᠤᠳᠠᠢ","roman":"šuudai","cyrillic":["шуудай"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":36792,"lang":"mn","bichig":"ᠱᠤᠤᠳᠤᠤ","roman":"šuuduu","cyrillic":["шуудуу"],"kind":"word","status":"unchecked"}
 {"id":36793,"lang":"mn","bichig":"ᠱᠤᠤᠳᠤᠤᠯᠠᠬᠤ","roman":"šuuduulaqu","cyrillic":["шуудуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":219605,"lang":"mn","bichig":"ᠱᠤᠤᠳᠤᠤᠲᠤ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"šuuduutu-yin γool","cyrillic":["Шуудуутын гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":36794,"lang":"mn","bichig":"ᠱᠤᠨ\u180Eᠠ","roman":"šun-a","cyrillic":["шуна"],"kind":"word","status":"unchecked"}
 {"id":36795,"lang":"mn","bichig":"ᠱᠤᠩ","roman":"šung","cyrillic":["шун"],"kind":"word","status":"unchecked"}
 {"id":36796,"lang":"mn","bichig":"ᠱᠤᠩᠨᠠᠢᠬᠤ","roman":"šungnaiqu","cyrillic":["шугнайх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1823,6 +1914,7 @@
 {"id":36806,"lang":"mn","bichig":"ᠱᠤᠩᠪᠠᠭᠤᠯᠬᠤ","roman":"šungbaγulqu","cyrillic":["шумбуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36807,"lang":"mn","bichig":"ᠱᠤᠩᠪᠠᠭᠤᠷ","roman":"šungbaγur","cyrillic":["шумбуур"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":36808,"lang":"mn","bichig":"ᠱᠤᠩᠪᠠᠭᠴᠢ","roman":"šungbaγči","cyrillic":["шумбагч"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219606,"lang":"mn","bichig":"ᠱᠤᠩᠪᠠᠭᠴᠢ ᠣᠩᠭᠤᠴᠠ","roman":"šungbaγči ongγuča","cyrillic":["шумбагч онгоц"],"en":"submarine","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":36809,"lang":"mn","bichig":"ᠱᠤᠩᠭᠢᠨᠠᠬᠤ","roman":"šungγinaqu","cyrillic":["шунгинах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36810,"lang":"mn","bichig":"ᠱᠤᠩᠭᠢᠨᠠᠭᠤᠯᠬᠤ","roman":"šungγinaγulqu","cyrillic":["шунгинуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36811,"lang":"mn","bichig":"ᠱᠤᠩᠭᠢᠨᠠᠭᠤᠷ","roman":"šungγinaγur","cyrillic":["шунгинуур"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -2025,6 +2117,7 @@
 {"id":36855,"lang":"mn","bichig":"ᠱᠤᠭᠤᠭᠠᠯ","roman":"šuγuγal","cyrillic":["шуугаал"],"kind":"word","status":"unchecked"}
 {"id":36856,"lang":"mn","bichig":"ᠱᠤᠭᠤᠮ","roman":"šuγum","cyrillic":["шугам"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":107255,"lang":"mn","bichig":"ᠱᠤᠭᠤᠮ ᠰᠦᠯᠵᠢᠶ\u180Eᠡ","roman":"šuγum sülǰiy-e","cyrillic":["шугам сүлжээ"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":219607,"lang":"mn","bichig":"ᠱᠤᠭᠤᠮᠠᠨ ᠲᠡᠭᠰᠢᠳᠬᠡᠯ","roman":"šuγuman tegsidkel","cyrillic":["шугаман тэгшитгэл"],"en":"linear equation","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":36857,"lang":"mn","bichig":"ᠱᠤᠭᠤᠮᠠᠯ","roman":"šuγumal","cyrillic":["шуумал"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36858,"lang":"mn","bichig":"ᠱᠤᠭᠤᠮᠠᠷᠬᠠᠤ","roman":"šuγumarqau","cyrillic":["шугамархуу"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":36859,"lang":"mn","bichig":"ᠱᠤᠭᠤᠮᠨᠠᠬᠤ","roman":"šuγumnaqu","cyrillic":["шугамнах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -2153,6 +2246,7 @@
 {"id":145444,"lang":"mn","bichig":"ᠱᠤᠷᠠᠨᠴᠢᠮᠡᠭ\u180C","roman":"šurančimeγ2","cyrillic":["Шуранчимэг"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":136228,"lang":"mn","bichig":"ᠱᠤᠷᠠᠪᠠᠭᠠᠲᠤᠷ","roman":"šurabaγatur","cyrillic":["Шурабаатар"],"kind":"name","names":["person"],"origin":["mn","ru"],"bearers":1,"status":"unchecked"}
 {"id":207523,"lang":"mn","bichig":"ᠱᠤᠷᠪᠣᠭ","roman":"šurboγ","cyrillic":["Шорвог"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219608,"lang":"mn","bichig":"ᠱᠤᠷᠬᠠᠴᠢ","roman":"šurqači","cyrillic":["Шурхач"],"en":"Shurhaci","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":36945,"lang":"mn","bichig":"ᠱᠤᠷᠬᠢᠷᠠᠬᠤ","roman":"šurqiraqu","cyrillic":["шурхирах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":36946,"lang":"mn","bichig":"ᠱᠤᠷᠬᠢᠷᠠᠭᠠᠨ","roman":"šurqiraγan","cyrillic":["шурхираан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":207527,"lang":"mn","bichig":"ᠱᠤᠷᠬᠣᠨ","roman":"šurqon","cyrillic":["Шорхоон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2257,6 +2351,7 @@
 {"id":37028,"lang":"mn","bichig":"ᠱᠥᠯᠦᠰᠢᠬᠦ","roman":"šölüsiqü","cyrillic":["шөлших"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":37029,"lang":"mn","bichig":"ᠱᠥᠯᠦᠰᠢᠭᠦᠯᠬᠦ","roman":"šölüsiγülqü","cyrillic":["шөлшүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":37030,"lang":"mn","bichig":"ᠱᠥᠯᠦᠲᠡᠢ","roman":"šölütei","cyrillic":["шөлтэй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":219609,"lang":"mn","bichig":"ᠱᠥᠯᠦᠲᠡᠢ ᠬᠣᠭᠤᠯᠠ","roman":"šölütei qoγula","cyrillic":["шөлтэй хоол"],"en":"soup dish","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":37031,"lang":"mn","bichig":"ᠱᠥᠯᠦᠷᠬᠡᠦ","roman":"šölürqeü","cyrillic":["шөлөрхүү"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":37032,"lang":"mn","bichig":"ᠱᠥᠯᠦᠷᠬᠡᠭ","roman":"šölürqeγ","cyrillic":["шөлөрхөг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":37033,"lang":"mn","bichig":"ᠱᠥᠳᠦᠷᠭᠡ","roman":"šödürγe","cyrillic":["шөдрөг"],"kind":"word","status":"unchecked"}
@@ -2325,6 +2420,7 @@
 {"id":158690,"lang":"mn","bichig":"ᠱᠦᠩᠱᠢᠷᠢᠮᠢᠲᠤᠪ","roman":"šüngš.irimitub","cyrillic":["Шүнширмятав"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":158691,"lang":"mn","bichig":"ᠱᠦᠩᠱᠢᠷᠢᠮᠢᠲᠤᠪ","roman":"šüngš.irimitub","cyrillic":["Шүнширээмятав"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":207713,"lang":"mn","bichig":"ᠱᠦᠪᠥᠭᠡ","roman":"šüböge","cyrillic":["Шөвөө"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219610,"lang":"mn","bichig":"ᠱᠦᠪᠧᠷᠲ","roman":"šübērt","cyrillic":["Шуберт"],"en":"Franz Schubert","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":37076,"lang":"mn","bichig":"ᠱᠦᠪᠳᠡᠩ","roman":"šübdeng","cyrillic":["шүвдэн"],"kind":"word","status":"unchecked"}
 {"id":207669,"lang":"mn","bichig":"ᠱᠦᠫᠦ\u180Bᠹᠠᠨᠠ","roman":"šüpü1fana","cyrillic":["Шүпуфана"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207552,"lang":"mn","bichig":"ᠱᠦᠭᠠᠢᠢᠨ","roman":"šügaiin","cyrillic":["Шугайын"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2359,9 +2455,12 @@
 {"id":37091,"lang":"mn","bichig":"ᠱᠦᠭᠯᠦᠳᠡᠬᠦ","roman":"šüγlüdeqü","cyrillic":["шүгэлдэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":37092,"lang":"mn","bichig":"ᠱᠦᠭᠯᠦᠳᠡᠭᠦᠯᠬᠦ","roman":"šüγlüdeγülqü","cyrillic":["шүгэлдүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":207655,"lang":"mn","bichig":"ᠱᠦᠭᠳᠡ","roman":"šügde","cyrillic":["Шүгд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219611,"lang":"mn","bichig":"ᠱᠦᠮᠠᠨ\u180B","roman":"šüman1","cyrillic":["Шуман"],"en":"Robert Schumann","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":37093,"lang":"mn","bichig":"ᠱᠦᠮᠡᠷ","roman":"šümer","cyrillic":["Шүмэр"],"en":"Sumer","kind":"name","names":["realm"],"status":"unchecked"}
 {"id":37094,"lang":"mn","bichig":"ᠱᠦᠮᠦᠱᠡ","roman":"šümüše","cyrillic":["шүмүүш"],"kind":"word","status":"unchecked"}
 {"id":207721,"lang":"mn","bichig":"ᠱᠦᠮᠧᠢ","roman":"šümēi","cyrillic":["Шөмей"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219612,"lang":"mn","bichig":"ᠱᠦᠮᠧᠷ","roman":"šümēr","cyrillic":["Шумер"],"en":"Sumer","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":219613,"lang":"mn","bichig":"ᠱᠦᠮᠧᠷ","roman":"šümēr","cyrillic":["шумер"],"en":"Sumerian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":207718,"lang":"mn","bichig":"ᠱᠦᠮᠪᠦ","roman":"šümbü","cyrillic":["Шөмбө"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":207720,"lang":"mn","bichig":"ᠱᠦᠮᠪᠦᠬᠡᠭᠦᠢᠦ","roman":"šümbükegüiü","cyrillic":["Шөмбөөхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207719,"lang":"mn","bichig":"ᠱᠦᠮᠪᠦᠭᠡ","roman":"šümbüge","cyrillic":["Шөмбөө"],"kind":"name","names":["person"],"status":"unchecked"}
@@ -2380,6 +2479,7 @@
 {"id":37103,"lang":"mn","bichig":"ᠱᠦᠯᠲᠦᠲᠦᠬᠦ","roman":"šültütüqü","cyrillic":["шүлттэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":37104,"lang":"mn","bichig":"ᠱᠦᠯᠲᠦᠷᠬᠡᠦ","roman":"šültürqeü","cyrillic":["шүлтэрхүү"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":37105,"lang":"mn","bichig":"ᠱᠦᠯᠲᠦᠷᠬᠡᠭ","roman":"šültürqeγ","cyrillic":["шүлтэрхэг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":219614,"lang":"mn","bichig":"ᠱᠦᠱᠠ","roman":"šüša","cyrillic":["Шуша"],"en":"Shusha","kind":"name","names":["city"],"within":{"city":[108840]},"status":"unchecked"}
 {"id":207729,"lang":"mn","bichig":"ᠱᠦᠱᠢ","roman":"šüš.i","cyrillic":["Шөш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207730,"lang":"mn","bichig":"ᠱᠦᠱᠦ\u180Bᠻ","roman":"šüšü1kh","cyrillic":["Шөшөк"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207727,"lang":"mn","bichig":"ᠱᠦᠲ\u180Bᠢ","roman":"šüt1i","cyrillic":["Шөти"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2421,6 +2521,7 @@
 {"id":37134,"lang":"mn","bichig":"ᠱᠦᠷᠴᠢ","roman":"šürči","cyrillic":["шүрш"],"kind":"form","pos":["verb"],"status":"unchecked"}
 {"id":37135,"lang":"mn","bichig":"ᠱᠦᠷᠴᠢᠬᠦ","roman":"šürčiqü","cyrillic":["шүрших"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":37136,"lang":"mn","bichig":"ᠱᠦᠷᠴᠢᠭᠦᠷ","roman":"šürčiγür","cyrillic":["шүршүүр"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219615,"lang":"mn","bichig":"ᠱᠦᠷᠴᠢᠭᠦᠷ\u180Eᠲᠦ ᠣᠷᠤᠬᠤ","roman":"šürčigür-tü oruqu","cyrillic":["шүршүүрт орох"],"en":"to take a shower","kind":"phrase","pos":["verb"],"status":"unchecked"}
 {"id":37137,"lang":"mn","bichig":"ᠱᠦᠷᠴᠢᠭᠳᠡᠬᠦ","roman":"šürčiγdeqü","cyrillic":["шүршигдэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":37138,"lang":"mn","bichig":"ᠱᠦᠷᠴᠢᠭᠴᠢ","roman":"šürčiγči","cyrillic":["шүршигч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":37139,"lang":"mn","bichig":"ᠱᠦᠷᠴᠢᠯᠲᠡ","roman":"šürčilte","cyrillic":["шүршилт"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -2435,18 +2536,27 @@
 {"id":207571,"lang":"mn","bichig":"ᠱᠦᠻᠮᠧᠲ\u180B","roman":"šükhmēt1","cyrillic":["Шукмет"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206960,"lang":"mn","bichig":"ᠱᠧᠧᠠᠷᠢᠨ","roman":"šēēarin","cyrillic":["Шеварин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207643,"lang":"mn","bichig":"ᠱᠧᠨ\u180Bᠳᠧᠷᠪᠠᠳᠮ\u180Eᠠ","roman":"šēn1dērbadm-a","cyrillic":["Шэндэрбадам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219616,"lang":"mn","bichig":"ᠱᠧᠨᠢᠰᠢ","roman":"šēnisi","cyrillic":["Шэньси"],"en":"Shaanxi","kind":"name","names":["province"],"within":{"province":[108904]},"status":"unchecked"}
 {"id":206965,"lang":"mn","bichig":"ᠱᠧᠩᠭᠢᠽ","roman":"šēnggiz","cyrillic":["Шенгыз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207642,"lang":"mn","bichig":"ᠱᠧᠩᠭᠦ\u180Bᠯᠪᠦ\u180Bᠷᠳᠡ","roman":"šēnggü1lbü1rde","cyrillic":["Шэнггүлбөртэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219617,"lang":"mn","bichig":"ᠱᠧᠩᠭᠧᠨ\u180B\u180Eᠦ ᠭᠡᠷ\u180Eᠡ","roman":"šēnggēn1-ü ger-e","cyrillic":["Шенгений гэрээ"],"en":"Schengen Agreement","kind":"name","names":["event"],"status":"unchecked"}
+{"id":219618,"lang":"mn","bichig":"ᠱᠧᠩᠭᠧᠨᠢ\u180Eᠶᠢᠨ ᠪᠦᠰᠡ","roman":"šēnggēni-yin büse","cyrillic":["Шенгений бүс"],"en":"Schengen Area","kind":"name","names":["region"],"status":"unchecked"}
 {"id":206958,"lang":"mn","bichig":"ᠱᠧᠪᠧᠷ","roman":"šēbēr","cyrillic":["Шебер"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206959,"lang":"mn","bichig":"ᠱᠧᠪᠧᠷᠬᠠᠨ","roman":"šēbērkan","cyrillic":["Шеберхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206966,"lang":"mn","bichig":"ᠱᠧᠫᠧᠨ","roman":"šēpēn","cyrillic":["Шепен"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219619,"lang":"mn","bichig":"ᠱᠧᠬᠧᠯ","roman":"šēkēl","cyrillic":["шекель"],"en":"shekel","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":158589,"lang":"mn","bichig":"ᠱᠧᠭᠢᠷ","roman":"šēgir","cyrillic":["Шегир"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":206962,"lang":"mn","bichig":"ᠱᠧᠭᠧᠨ","roman":"šēgēn","cyrillic":["Шеген"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206961,"lang":"mn","bichig":"ᠱᠧᠭᠧᠪᠠᠢ","roman":"šēgēbai","cyrillic":["Шегебай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":135948,"lang":"mn","bichig":"ᠱᠧᠭᠧᠪᠧᠻ","roman":"šēgēbēkh","cyrillic":["Шегебек"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":151020,"lang":"mn","bichig":"ᠱᠧᠭᠸ","roman":"šēgw","cyrillic":["Шеге"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":207641,"lang":"mn","bichig":"ᠱᠧᠯᠦ\u180Bᠨ","roman":"šēlü1n","cyrillic":["Шэлүнь"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219620,"lang":"mn","bichig":"ᠱᠧᠯᠯ","roman":"šēll","cyrillic":["Шелл"],"en":"Shell","kind":"name","names":["company"],"status":"unchecked"}
+{"id":219621,"lang":"mn","bichig":"ᠱᠧᠯᠯᠢ","roman":"šēlli","cyrillic":["Шелли"],"en":"Percy Bysshe Shelley","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":219622,"lang":"mn","bichig":"ᠱᠧᠯᠯᠢᠩ","roman":"šēlling","cyrillic":["Шеллинг"],"en":"Friedrich Wilhelm Joseph Schelling","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":219623,"lang":"mn","bichig":"ᠱᠧᠯᠻᠦ\u180Bᠨ\u180Bᠴᠢᠻ","roman":"šēlkhü1n1čikh","cyrillic":["Щелкунчик"],"en":"The Nutcracker","kind":"name","names":["work"],"status":"unchecked"}
 {"id":206976,"lang":"mn","bichig":"ᠱᠧᠱᠮᠡᠨ","roman":"šēšmen","cyrillic":["Шешман"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219624,"lang":"mn","bichig":"ᠱᠧᠲ\u180Bᠯᠠᠨ\u180Bᠳ\u180B","roman":"šēt1lan1d1","cyrillic":["Шетланд"],"en":"Shetland","kind":"name","names":["island"],"within":{"island":[108962]},"status":"unchecked"}
 {"id":158590,"lang":"mn","bichig":"ᠱᠧᠵᠢᠷᠧ","roman":"šēǰirē","cyrillic":["Шежире"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":207640,"lang":"mn","bichig":"ᠱᠧᠶᠢᠶᠠᠬᠦ\u180Bᠩᠵᠦ","roman":"šēyiyakü1ngǰü","cyrillic":["Шэйяагүнжэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206957,"lang":"mn","bichig":"ᠱᠧᠶᠸᠢᠢᠼ\u180Bᠠᠷ","roman":"šēywiic1ar","cyrillic":["Швейцар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2461,22 +2571,38 @@
 {"id":206968,"lang":"mn","bichig":"ᠱᠧᠷᠢᠻᠭᠦ\u180Bᠯ","roman":"šērikhgü1l","cyrillic":["Шерикгул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206969,"lang":"mn","bichig":"ᠱᠧᠷᠢᠻᠭᠦ\u180Bᠯ","roman":"šērikhgü1l","cyrillic":["Шерикгүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":147616,"lang":"mn","bichig":"ᠱᠧᠷᠢᠻᠾᠠᠨ","roman":"šērikhhan","cyrillic":["Шерикхан"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
+{"id":219625,"lang":"mn","bichig":"ᠱᠧᠷᠪᠦ\u180Bᠷ","roman":"šērbü1r","cyrillic":["Шербур"],"en":"Cherbourg","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
 {"id":135954,"lang":"mn","bichig":"ᠱᠧᠷᠬᠠᠨ","roman":"šērkan","cyrillic":["Шерхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":10,"status":"unchecked"}
 {"id":206971,"lang":"mn","bichig":"ᠱᠧᠷᠬᠠᠭᠠᠨ","roman":"šērkagan","cyrillic":["Шерхаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219626,"lang":"mn","bichig":"ᠱᠧᠷᠯᠣᠻ ᠾᠣᠯᠮᠰ","roman":"šērlokh holms","cyrillic":["Шерлок Холмс"],"en":"Sherlock Holmes","kind":"name","names":["book"],"status":"unchecked"}
 {"id":135955,"lang":"mn","bichig":"ᠱᠧᠷᠱᠧᠨ\u180Bᠬᠠᠨ","roman":"šēršēn1kan","cyrillic":["Шершенхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
+{"id":219627,"lang":"mn","bichig":"ᠱᠧᠸᠷᠣᠯᠧ","roman":"šēwrolē","cyrillic":["Шевроле"],"en":"Chevrolet","kind":"name","names":["company"],"status":"unchecked"}
 {"id":206974,"lang":"mn","bichig":"ᠱᠧᠹ","roman":"šēf","cyrillic":["Шеф"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219628,"lang":"mn","bichig":"ᠱᠧᠹᠹᠢᠯᠳ\u180B","roman":"šēffild1","cyrillic":["Шеффилд"],"en":"Sheffield","kind":"name","names":["city"],"within":{"city":[108962]},"status":"unchecked"}
 {"id":158591,"lang":"mn","bichig":"ᠱᠧᠻᠠᠷᠠ","roman":"šēkhara","cyrillic":["Шекара"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":135949,"lang":"mn","bichig":"ᠱᠧᠻᠧ","roman":"šēkhē","cyrillic":["Шеке"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
 {"id":135950,"lang":"mn","bichig":"ᠱᠧᠻᠧᠷ","roman":"šēkhēr","cyrillic":["Шекер"],"kind":"name","names":["person"],"origin":["kk"],"bearers":6,"status":"unchecked"}
 {"id":206964,"lang":"mn","bichig":"ᠱᠧᠻᠧᠷᠢᠮ","roman":"šēkhērim","cyrillic":["Шекерим"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":206963,"lang":"mn","bichig":"ᠱᠧᠻᠧᠷᠪᠠᠢ","roman":"šēkhērbai","cyrillic":["Шекербай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":158592,"lang":"mn","bichig":"ᠱᠧᠻᠧᠷᠭᠦ\u180Bᠯ","roman":"šēkhērgü1l","cyrillic":["Шекергүл"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":219629,"lang":"mn","bichig":"ᠱᠧᠻᠰᠫᠢᠷ","roman":"šēkhspir","cyrillic":["Шекспир"],"en":"William Shakespeare","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":219630,"lang":"mn","bichig":"ᠱᠧᠼᠢᠨ\u180B","roman":"šēcin1","cyrillic":["Щецин","Шчецин"],"en":"Szczecin","kind":"name","names":["city"],"within":{"city":[109162]},"status":"unchecked"}
 {"id":206975,"lang":"mn","bichig":"ᠱᠧᠾᠷᠢᠽᠠᠲ","roman":"šēhrizat","cyrillic":["Шехризат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207441,"lang":"mn","bichig":"ᠱᠨᠧ","roman":"šnē","cyrillic":["Шнэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":37140,"lang":"mn","bichig":"ᠱᠫᠠᠭᠧᠲ\u180Bᠲ\u180Bᠢ","roman":"špaγēt1t1i","cyrillic":["шпагетти"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219631,"lang":"mn","bichig":"ᠱᠫᠢᠣᠨ\u180B","roman":"špion1","cyrillic":["шпион"],"en":"spy","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219632,"lang":"mn","bichig":"ᠱᠫᠢᠨᠠᠲ","roman":"špinat","cyrillic":["шпинат"],"en":"spinach","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219633,"lang":"mn","bichig":"ᠱᠫᠢᠭᠧᠯ","roman":"špigēl","cyrillic":["Шпигель"],"en":"Der Spiegel","kind":"name","names":["press"],"status":"unchecked"}
 {"id":109204,"lang":"mn","bichig":"ᠱᠫᠢᠼᠪᠧᠷᠭᠧᠨ\u180B ᠪᠠ ᠶᠠᠨ\u180B᠆ᠮᠠᠶᠧᠨ\u180B","roman":"špicbērgēn1 ba yan1=mayēn1","cyrillic":["Шпицберген ба Ян-Майен"],"en":"Svalbard and Jan Mayen","kind":"name","names":["country"],"code":"SJ","status":"unchecked"}
+{"id":219634,"lang":"mn","bichig":"ᠱᠫᠷᠢᠼ","roman":"špric","cyrillic":["шприц"],"en":"syringe","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":207440,"lang":"mn","bichig":"ᠱᠯᠠᠢ","roman":"šlai","cyrillic":["Шлай"],"kind":"name","names":["person"],"status":"unchecked"}
+{"id":219635,"lang":"mn","bichig":"ᠱᠯᠧᠰᠸᠢᠭ᠆ᠾᠣᠯᠱᠲ\u180Bᠠᠢᠨ\u180B","roman":"šlēswig=holšt1ain1","cyrillic":["Шлесвиг-Хольштайн"],"en":"Schleswig-Holstein","kind":"name","names":["province"],"within":{"province":[108921]},"status":"unchecked"}
 {"id":207520,"lang":"mn","bichig":"ᠱᠱᠤᠫᠠᠤ","roman":"ššupau","cyrillic":["Шопай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":219636,"lang":"mn","bichig":"ᠱᠲ\u180Bᠠᠩ","roman":"št1ang","cyrillic":["штанг"],"en":"barbell","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219637,"lang":"mn","bichig":"ᠱᠲ\u180Bᠠᠮᠫ","roman":"št1amp","cyrillic":["штамп"],"en":"stamp","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":219638,"lang":"mn","bichig":"ᠱᠲ\u180Bᠢᠷᠢ","roman":"št1iri","cyrillic":["Штири"],"en":"Styria","kind":"name","names":["province"],"within":{"province":[108834]},"status":"unchecked"}
+{"id":219639,"lang":"mn","bichig":"ᠱᠲ\u180Bᠦ\u180Bᠲ\u180Bᠭᠠᠷᠲ","roman":"št1ü1t1gart","cyrillic":["Штутгарт","Штуттгарт"],"en":"Stuttgart","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
+{"id":219640,"lang":"mn","bichig":"ᠱᠲ\u180Bᠦ\u180Bᠷᠮᠠᠨ\u180B","roman":"št1ü1rman1","cyrillic":["штурман"],"en":"navigator","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":37141,"lang":"mn","bichig":"ᠱᠲᠠᠪ","roman":"štab","cyrillic":["штаб"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":37142,"lang":"mn","bichig":"ᠱᠳᠡᠭᠡ","roman":"šdeγe","cyrillic":["шдээ"],"kind":"word","pos":["particle"],"status":"unchecked"}
 {"id":207654,"lang":"mn","bichig":"ᠱᠶᠤᠲ\u180Bᠠ","roman":"šyut1a","cyrillic":["Шёта"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2484,11 +2610,16 @@
 {"id":109067,"lang":"mn","bichig":"ᠱᠷᠢ ᠯᠠᠨ\u180Bᠻᠠ","roman":"šri lan1kha","cyrillic":["Шри Ланка"],"en":"Sri Lanka","kind":"name","names":["country"],"code":"LK","status":"unchecked"}
 {"id":37143,"lang":"mn","bichig":"ᠱᠷᠢᠹᠲ","roman":"šrift","cyrillic":["шрифт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":158673,"lang":"mn","bichig":"ᠱᠷᠧᠢ\u180Eᠠ","roman":"šrēi-a","cyrillic":["Шрэя"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
-{"id":37144,"lang":"mn","bichig":"ᠱᠸᠢᠼᠠᠷ","roman":"šwicar","cyrillic":["швейцар"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":219641,"lang":"mn","bichig":"ᠱᠷᠶᠣᠳᠢᠩᠭᠧᠷ","roman":"šryodingγēr","cyrillic":["Шрёдингер","Шредингер"],"en":"Erwin Schrödinger","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":37144,"lang":"mn","bichig":"ᠱᠸᠢᠼᠠᠷ","roman":"šwicar","cyrillic":["швейцар"],"en":"Swiss","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":108893,"lang":"mn","bichig":"ᠱᠸᠢᠼᠠᠷ","roman":"šwicar","cyrillic":["Швейцар"],"en":"Switzerland","kind":"name","names":["country"],"code":"CH","status":"unchecked"}
+{"id":219642,"lang":"mn","bichig":"ᠱᠸᠢᠼᠠᠷ ᠹᠷᠠᠨ\u180Bᠻ","roman":"šwicar fran1kh","cyrillic":["швейцар франк"],"en":"Swiss franc","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":108894,"lang":"mn","bichig":"ᠱᠸᠢᠼᠠᠷ\u180Eᠤᠨ ᠬᠣᠯᠪᠤᠭᠠᠨ\u180Eᠤ ᠤᠯᠤᠰ","roman":"šwicar-un qolbuγan-u ulus","cyrillic":["Швейцарын Холбооны Улс"],"en":"Swiss Confederation","kind":"name","names":["country"],"code":"CH","status":"unchecked"}
 {"id":108895,"lang":"mn","bichig":"ᠱᠸᠢᠼᠠᠷᠢ","roman":"šwicari","cyrillic":["Швейцарь","Швейцари"],"en":"Switzerland","kind":"name","names":["country"],"code":"CH","status":"unchecked"}
-{"id":37146,"lang":"mn","bichig":"ᠱᠸᠧᠳ\u180B","roman":"šwēd1","cyrillic":["швед"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":219643,"lang":"mn","bichig":"ᠱᠸᠢᠼᠠᠷᠢ\u180Eᠶᠢᠨ ᠬᠥᠭᠵᠢᠯ\u180Eᠦᠨ ᠠᠭᠧᠨ\u180Bᠲ\u180Bᠯᠢᠭ","roman":"šwicari-yin kögǰil-ün aγēn1t1liγ","cyrillic":["Швейцарийн Хөгжлийн Агентлаг"],"short":["ШХА"],"en":"Swiss Agency for Development and Cooperation","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":37146,"lang":"mn","bichig":"ᠱᠸᠧᠳ\u180B","roman":"šwēd1","cyrillic":["швед"],"en":"Swedish","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":109196,"lang":"mn","bichig":"ᠱᠸᠧᠳ\u180B","roman":"šwēd1","cyrillic":["Швед"],"en":"Sweden","kind":"name","names":["country"],"code":"SE","status":"unchecked"}
+{"id":219644,"lang":"mn","bichig":"ᠱᠸᠧᠳ\u180B ᠻᠷᠣᠨ\u180B","roman":"šwēd1 khron1","cyrillic":["швед крон"],"en":"Swedish krona","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":109197,"lang":"mn","bichig":"ᠱᠸᠧᠳ\u180B\u180Eᠦᠨ ᠬᠠᠭᠠᠨᠲᠤ ᠤᠯᠤᠰ","roman":"šwēd1-ün qaγantu ulus","cyrillic":["Шведийн Хаант Улс"],"en":"Kingdom of Sweden","kind":"name","names":["country"],"code":"SE","status":"unchecked"}
+{"id":219645,"lang":"mn","bichig":"ᠱᠻᠠᠹ","roman":"škhaf","cyrillic":["шкаф"],"en":"wardrobe, cabinet","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":207439,"lang":"mn","bichig":"ᠱᠻᠣᠯᠢ","roman":"škholi","cyrillic":["Школь"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}

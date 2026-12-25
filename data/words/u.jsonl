@@ -1,4 +1,6 @@
 {"id":7203,"lang":"mn","bichig":"ᠤ","roman":"u","cyrillic":["у","ы"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212439,"lang":"mn","bichig":"ᠤ ᠴᠡᠩᠡᠨ","roman":"u čengen","cyrillic":["У Чэнъэнь"],"en":"Wu Cheng’en","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":212440,"lang":"mn","bichig":"ᠤ ᠵᠢᠲᠢᠶᠠᠨ","roman":"u ǰitiyan","cyrillic":["У Зытянь","У Зэтянь"],"en":"Wu Zetian","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":7204,"lang":"mn","bichig":"ᠤᠢ","roman":"ui","cyrillic":["уй"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":105390,"lang":"mn","bichig":"ᠤᠢ ᠬᠠᠢ","roman":"ui qai","cyrillic":["уй хай"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105388,"lang":"mn","bichig":"ᠤᠢ ᠭᠠᠰᠢᠭᠤ","roman":"ui γasiγu","cyrillic":["уй гашуу"],"kind":"pair","pos":["noun"],"status":"unchecked"}
@@ -6,12 +8,15 @@
 {"id":131530,"lang":"mn","bichig":"ᠤᠢᠧᠢ\u180Dᠮᠬᠠᠨ","roman":"uiēi3mqan","cyrillic":["Уйымхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":7205,"lang":"mn","bichig":"ᠤᠢᠭ\u180Eᠠ","roman":"uiγ-a","cyrillic":["уйга"],"kind":"word","status":"unchecked"}
 {"id":100848,"lang":"mn","bichig":"ᠤᠢᠭ\u180Eᠠ ᠦᠭᠡᠢ","roman":"uiγ-a ügei","cyrillic":["уйгагүй"],"kind":"word","pos":["adjective","adverb"],"status":"unchecked"}
-{"id":7206,"lang":"mn","bichig":"ᠤᠢᠭᠤᠷ","roman":"uiγur","cyrillic":["уйгур"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":7206,"lang":"mn","bichig":"ᠤᠢᠭᠤᠷ","roman":"uiγur","cyrillic":["уйгур"],"en":"Uyghur","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":212441,"lang":"mn","bichig":"ᠤᠢᠭᠤᠷ ᠤᠯᠤᠰ","roman":"uiγur ulus","cyrillic":["Уйгур улс"],"en":"Uyghur Khaganate","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":212442,"lang":"mn","bichig":"ᠤᠢᠭᠤᠷ ᠪᠢᠴᠢᠭ","roman":"uiγur bičig","cyrillic":["уйгур бичиг"],"en":"Uyghur script","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":131529,"lang":"mn","bichig":"ᠤᠢᠭᠤᠷᠮ\u180Eᠠ","roman":"uiγurm-a","cyrillic":["Уйгармаа"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":5,"status":"unchecked"}
 {"id":7207,"lang":"mn","bichig":"ᠤᠢᠭᠤᠷᠯᠠᠬᠤ","roman":"uiγurlaqu","cyrillic":["уйгарлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7208,"lang":"mn","bichig":"ᠤᠢᠭᠤᠷᠯᠠᠭᠤᠯᠬᠤ","roman":"uiγurlaγulqu","cyrillic":["уйгарлуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7209,"lang":"mn","bichig":"ᠤᠢᠭᠤᠷᠳᠠᠬᠤ","roman":"uiγurdaqu","cyrillic":["уйгардах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7210,"lang":"mn","bichig":"ᠤᠢᠭᠤᠷᠵᠢᠨ","roman":"uiγurǰin","cyrillic":["уйгаржин","уйгуржин"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212443,"lang":"mn","bichig":"ᠤᠢᠭᠤᠷᠵᠢᠨ ᠮᠣᠩᠭᠤᠯ ᠪᠢᠴᠢᠭ","roman":"uiγurǰin mongγul bičig","cyrillic":["уйгуржин монгол бичиг"],"en":"Uyghur-Mongol script","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7211,"lang":"mn","bichig":"ᠤᠢᠮᠤᠨ","roman":"uimun","cyrillic":["уйман"],"kind":"word","status":"unchecked"}
 {"id":7212,"lang":"mn","bichig":"ᠤᠢᠮᠤᠬᠤ","roman":"uimuqu","cyrillic":["уймах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":105401,"lang":"mn","bichig":"ᠤᠢᠮᠤᠬᠤ ᠠᠢᠮᠠᠬᠤ","roman":"uimuqu aimaqu","cyrillic":["уймах аймах"],"kind":"pair","pos":["verb"],"status":"unchecked"}
@@ -84,8 +89,10 @@
 {"id":100885,"lang":"mn","bichig":"ᠤᠤᠩ ᠦᠭᠡᠢ","roman":"uung ügei","cyrillic":["уунгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7256,"lang":"mn","bichig":"ᠤᠤᠩᠲᠠᠢ","roman":"uungtai","cyrillic":["уунтай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":190382,"lang":"mn","bichig":"ᠤᠤᠪ","roman":"uub","cyrillic":["Оовоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212444,"lang":"mn","bichig":"ᠤᠤᠪᠠ","roman":"uuba","cyrillic":["Ууба"],"en":"Ooba","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":200017,"lang":"mn","bichig":"ᠤᠤᠬ\u180B\u180Eᠠ","roman":"uuq1-a","cyrillic":["Уугаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7257,"lang":"mn","bichig":"ᠤᠤᠬᠠᠢ","roman":"uuqai","cyrillic":["уухай","ухай"],"kind":"word","pos":["interjection"],"status":"unchecked"}
+{"id":212445,"lang":"mn","bichig":"ᠤᠤᠬᠠᠢ\u180Eᠶᠢᠨ ᠲᠠᠰ","roman":"uuqai-yin tas","cyrillic":["уухайн тас"],"kind":"idiom","pos":["adverb"],"status":"unchecked"}
 {"id":157548,"lang":"mn","bichig":"ᠤᠤᠬᠠᠢᠢᠪᠠᠭᠠᠲᠤᠷ","roman":"uuqaiibaγatur","cyrillic":["Уухайбаатар"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":7258,"lang":"mn","bichig":"ᠤᠤᠬᠠᠢᠯᠠᠬᠤ","roman":"uuqailaqu","cyrillic":["уухайлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7259,"lang":"mn","bichig":"ᠤᠤᠬᠠᠢᠯᠠᠭᠤᠯᠬᠤ","roman":"uuqailaγulqu","cyrillic":["уухайлуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -102,8 +109,11 @@
 {"id":190401,"lang":"mn","bichig":"ᠤᠤᠬᠤᠨᠠᠢ","roman":"uuqunai","cyrillic":["Оохной"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190404,"lang":"mn","bichig":"ᠤᠤᠬᠦ\u180Bᠦ","roman":"uuqü1ü","cyrillic":["Оохүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7267,"lang":"mn","bichig":"ᠤᠤᠭ","roman":"uuγ","cyrillic":["ууг"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212446,"lang":"mn","bichig":"ᠤᠤᠭ\u180Eᠤᠨ ᠭᠣᠣᠯ","roman":"uuγ-un γool","cyrillic":["Уугийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":7268,"lang":"mn","bichig":"ᠤᠤᠭᠠᠨ","roman":"uuγan","cyrillic":["ууган"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":131870,"lang":"mn","bichig":"ᠤᠤᠭᠠᠨ","roman":"uuγan","cyrillic":["Ууган","Ууганаа"],"kind":"name","names":["person"],"bearers":53,"status":"unchecked"}
+{"id":212447,"lang":"mn","bichig":"ᠤᠤᠭᠠᠨ ᠥᠬᠢᠨ","roman":"uuγan ökin","cyrillic":["ууган охин"],"en":"eldest daughter","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212448,"lang":"mn","bichig":"ᠤᠤᠭᠠᠨ ᠬᠦᠦ","roman":"uuγan küü","cyrillic":["ууган хүү"],"en":"eldest son","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":200020,"lang":"mn","bichig":"ᠤᠤᠭᠠᠨ᠆ᠠᠮᠤᠭᠤᠯᠠᠩ","roman":"uuγan=amuγulang","cyrillic":["Ууган-Амгалан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200019,"lang":"mn","bichig":"ᠤᠤᠭᠠᠨ᠆ᠠᠯᠳᠠᠷ","roman":"uuγan=aldar","cyrillic":["Ууган-Алдар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":157516,"lang":"mn","bichig":"ᠤᠤᠭᠠᠨ᠆ᠠᠳᠢᠶ\u180Eᠠ","roman":"uuγan=adiy-a","cyrillic":["Ууган-Адъяа"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -334,6 +344,7 @@
 {"id":7283,"lang":"mn","bichig":"ᠤᠤᠯᠢᠬᠠᠢᠳᠠᠬᠤ","roman":"uuliqaidaqu","cyrillic":["уульхайдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7284,"lang":"mn","bichig":"ᠤᠤᠯᠢᠬᠠᠢᠳᠠᠭᠤ","roman":"uuliqaidaγu","cyrillic":["уульхайдуу"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7285,"lang":"mn","bichig":"ᠤᠤᠯᠭ\u180Eᠠ","roman":"uulγ-a","cyrillic":["уулга"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212449,"lang":"mn","bichig":"ᠤᠤᠯᠭ\u180Eᠠ ᠠᠯᠳᠠᠬᠤ","roman":"uulγ-a aldaqu","cyrillic":["уулга алдах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":105617,"lang":"mn","bichig":"ᠤᠤᠯᠭ\u180Eᠠ ᠳᠡᠭᠡᠷᠡᠮ","roman":"uulγ-a degerem","cyrillic":["уулга дээрэм"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":7286,"lang":"mn","bichig":"ᠤᠤᠯᠭᠠᠨ","roman":"uulγan","cyrillic":["уулган"],"kind":"word","status":"unchecked"}
 {"id":7287,"lang":"mn","bichig":"ᠤᠤᠯᠭᠠᠮᠴᠢ","roman":"uulγamči","cyrillic":["уулгамч"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -370,6 +381,7 @@
 {"id":7305,"lang":"mn","bichig":"ᠤᠨᠠᠭ\u180Eᠠ","roman":"unaγ-a","cyrillic":["унага","унаа"],"kind":"word","pos":["noun"],"status":"unchecked","unstableN":true}
 {"id":131632,"lang":"mn","bichig":"ᠤᠨᠠᠭ\u180Eᠠ","roman":"unaγ-a","cyrillic":["Унага"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":100858,"lang":"mn","bichig":"ᠤᠨᠠᠭ\u180Eᠠ ᠦᠭᠡᠢ","roman":"unaγ-a ügei","cyrillic":["унаагүй"],"kind":"form","pos":["verb"],"status":"unchecked"}
+{"id":212450,"lang":"mn","bichig":"ᠤᠨᠠᠭ\u180Eᠠ ᠲᠠᠮᠠᠭᠠᠯᠠᠬᠤ","roman":"unaγ-a tamaγalaqu","cyrillic":["унага тамгалах"],"en":"to brand foals","kind":"phrase","pos":["verb"],"status":"unchecked"}
 {"id":105457,"lang":"mn","bichig":"ᠤᠨᠠᠭ\u180Eᠠ ᠳᠠᠭ\u180Eᠠ","roman":"unaγ-a daγ-a","cyrillic":["унага даага"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":7306,"lang":"mn","bichig":"ᠤᠨᠠᠭᠠᠨ","roman":"unaγan","cyrillic":["унаган"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":131634,"lang":"mn","bichig":"ᠤᠨᠠᠭᠠᠨ","roman":"unaγan","cyrillic":["Унаган"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -388,15 +400,18 @@
 {"id":7310,"lang":"mn","bichig":"ᠤᠨᠠᠭᠠᠯᠭᠠᠬᠤ","roman":"unaγalγaqu","cyrillic":["унагаалгах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7311,"lang":"mn","bichig":"ᠤᠨᠠᠭᠠᠯᠴᠠᠬᠤ","roman":"unaγalčaqu","cyrillic":["унагаалцах","унагалцах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7312,"lang":"mn","bichig":"ᠤᠨᠠᠭᠠᠲᠠᠢ","roman":"unaγatai","cyrillic":["унаатай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212451,"lang":"mn","bichig":"ᠤᠨᠠᠭᠠᠲᠠᠢ ᠭᠡᠭᠦᠦ","roman":"unaγatai gegüü","cyrillic":["унагатай гүү"],"en":"mare with foal","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":199693,"lang":"mn","bichig":"ᠤᠨᠠᠭᠠᠲᠤ","roman":"unaγatu","cyrillic":["Унаат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":131633,"lang":"mn","bichig":"ᠤᠨᠠᠭᠠᠳᠠᠢ","roman":"unaγadai","cyrillic":["Унагадай"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":7313,"lang":"mn","bichig":"ᠤᠨᠠᠭᠠᠴᠢᠨ","roman":"unaγačin","cyrillic":["унагачин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7314,"lang":"mn","bichig":"ᠤᠨᠠᠭᠤᠯᠢ","roman":"unaγuli","cyrillic":["унууль"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7315,"lang":"mn","bichig":"ᠤᠨᠠᠭᠰᠠᠨ","roman":"unaγsan","cyrillic":["унасан","унагсан"],"kind":"form","pos":["verb"],"status":"checked","reviews":[{"by":1,"date":"2026-10-23","basis":"rule"}]}
+{"id":212452,"lang":"mn","bichig":"ᠤᠨᠠᠭᠰᠠᠨ ᠪᠥᠬᠡ\u180Eᠳᠦ ᠰᠢᠯᠲᠠᠭ ᠮᠤᠩᠳᠠᠬᠤ ᠦᠭᠡᠢ","roman":"unaγsan böke-dü siltaγ mungdaqu ügei","cyrillic":["унасан бөхөд шалтаг мундахгүй"],"kind":"proverb","status":"unchecked"}
 {"id":7316,"lang":"mn","bichig":"ᠤᠨᠠᠮᠠᠯ","roman":"unamal","cyrillic":["унамал"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7317,"lang":"mn","bichig":"ᠤᠨᠠᠮᠠᠲᠠᠭᠠᠢ","roman":"unamataγai","cyrillic":["унамтгай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7318,"lang":"mn","bichig":"ᠤᠨᠠᠯ","roman":"unal","cyrillic":["унал"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7319,"lang":"mn","bichig":"ᠤᠨᠠᠯᠲᠠ","roman":"unalta","cyrillic":["уналт"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212453,"lang":"mn","bichig":"ᠤᠨᠠᠯᠲᠠ ᠲᠠᠲᠠᠯᠲᠠ","roman":"unalta tatalta","cyrillic":["уналт таталт"],"en":"epilepsy","kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":7320,"lang":"mn","bichig":"ᠤᠨᠠᠲᠠᠯ\u180Eᠠ","roman":"unatal-a","cyrillic":["унатал","унатлаа"],"kind":"form","pos":["verb"],"status":"checked","reviews":[{"by":1,"date":"2026-10-23","basis":"rule"}]}
 {"id":7321,"lang":"mn","bichig":"ᠤᠨᠠᠳᠠᠭ","roman":"unadaγ","cyrillic":["унадаг","унадгийг","унадаггүй"],"kind":"word","pos":["noun","adjective"],"status":"checked","reviews":[{"by":1,"date":"2026-10-23","basis":"rule"}]}
 {"id":7322,"lang":"mn","bichig":"ᠤᠨᠠᠴᠠ","roman":"unača","cyrillic":["унац"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -432,6 +447,7 @@
 {"id":7340,"lang":"mn","bichig":"ᠤᠨᠤᠭᠠᠰᠢᠷᠠᠬᠤ","roman":"unuγasiraqu","cyrillic":["унаашрах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7341,"lang":"mn","bichig":"ᠤᠨᠤᠭᠠᠰᠢᠷᠠᠭᠤᠯᠬᠤ","roman":"unuγasiraγulqu","cyrillic":["унаашруулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7342,"lang":"mn","bichig":"ᠤᠨᠤᠭᠠᠲᠠᠢ","roman":"unuγatai","cyrillic":["унаатай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212454,"lang":"mn","bichig":"ᠤᠨᠤᠭᠠᠴᠢ ᠬᠡᠦᠬᠡᠳ","roman":"unuγači keüked","cyrillic":["унаач хүүхэд"],"en":"child jockey","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7343,"lang":"mn","bichig":"ᠤᠨᠤᠭᠠᠵᠢᠬᠤ","roman":"unuγaǰiqu","cyrillic":["унаажих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7344,"lang":"mn","bichig":"ᠤᠨᠤᠭᠠᠵᠢᠭᠤᠯᠬᠤ","roman":"unuγaǰiγulqu","cyrillic":["унаажуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7345,"lang":"mn","bichig":"ᠤᠨᠤᠭᠠᠷᠢ","roman":"unuγari","cyrillic":["унаарь"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -451,12 +467,14 @@
 {"id":105460,"lang":"mn","bichig":"ᠤᠨᠤᠯᠭ\u180Eᠠ ᠡᠳ\u180Bᠯᠡᠭᠡ","roman":"unulγ-a ed1lege","cyrillic":["уналга эдэлгээ"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":100860,"lang":"mn","bichig":"ᠤᠨᠤᠯᠭ\u180Eᠠ ᠦᠭᠡᠢ","roman":"unulγ-a ügei","cyrillic":["уналгагүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":105459,"lang":"mn","bichig":"ᠤᠨᠤᠯᠭ\u180Eᠠ ᠬᠥᠰᠬᠡ","roman":"unulγ-a köske","cyrillic":["уналга хөсөг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212455,"lang":"mn","bichig":"ᠤᠨᠤᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠮᠣᠷᠢ","roman":"unulγ-a-yin mori","cyrillic":["уналгын морь"],"en":"riding horse","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7358,"lang":"mn","bichig":"ᠤᠨᠤᠯᠳᠤᠬᠤ","roman":"unulduqu","cyrillic":["уналдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7359,"lang":"mn","bichig":"ᠤᠨᠤᠯᠳᠤᠭ\u180Eᠠ","roman":"unulduγ-a","cyrillic":["уналдаа"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7360,"lang":"mn","bichig":"ᠤᠨᠤᠯᠳᠤᠭᠤᠯᠬᠤ","roman":"unulduγulqu","cyrillic":["уналдуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7361,"lang":"mn","bichig":"ᠤᠨᠤᠰᠢ","roman":"unusi","cyrillic":["унаш"],"kind":"word","status":"unchecked"}
 {"id":100862,"lang":"mn","bichig":"ᠤᠨᠤᠰᠢ ᠦᠭᠡᠢ","roman":"unusi ügei","cyrillic":["унашгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":108073,"lang":"mn","bichig":"ᠤᠨᠤᠳᠠᠭ","roman":"unudaγ","cyrillic":["унадаг"],"kind":"form","status":"unchecked"}
+{"id":212456,"lang":"mn","bichig":"ᠤᠨᠤᠳᠠᠭ ᠳᠤᠭᠤᠢ","roman":"unudaγ duγui","cyrillic":["унадаг дугуй"],"en":"bicycle","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":190239,"lang":"mn","bichig":"ᠤᠨᠪᠠ","roman":"unba","cyrillic":["Онбаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190241,"lang":"mn","bichig":"ᠤᠨᠪᠠᠲᠤ","roman":"unbatu","cyrillic":["Онбат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190242,"lang":"mn","bichig":"ᠤᠨᠪᠣᠯᠤᠳ","roman":"unbolud","cyrillic":["Онболд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -470,21 +488,27 @@
 {"id":105485,"lang":"mn","bichig":"ᠤᠨᠲᠠᠬᠤ ᠠᠮᠠᠷᠠᠬᠤ","roman":"untaqu amaraqu","cyrillic":["унтах амрах"],"kind":"pair","pos":["verb"],"status":"unchecked"}
 {"id":105486,"lang":"mn","bichig":"ᠤᠨᠲᠠᠬᠤ ᠬᠡᠪᠲᠡᠬᠦ","roman":"untaqu kebtekü","cyrillic":["унтах хэвтэх"],"kind":"pair","pos":["verb"],"status":"unchecked"}
 {"id":7364,"lang":"mn","bichig":"ᠤᠨᠲᠠᠭ\u180Eᠠ","roman":"untaγ-a","cyrillic":["унтаа"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212457,"lang":"mn","bichig":"ᠤᠨᠲᠠᠭ\u180Eᠠ ᠠᠭᠤᠯᠠ","roman":"untaγ-a aγula","cyrillic":["Унтаа уул"],"en":"Untaa Uul","kind":"name","names":["mountain"],"within":{"mountain":[108450]},"status":"unchecked"}
 {"id":7365,"lang":"mn","bichig":"ᠤᠨᠲᠠᠭᠠᠬᠠᠢ","roman":"untaγaqai","cyrillic":["унтаахай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7366,"lang":"mn","bichig":"ᠤᠨᠲᠠᠭᠤᠯᠤᠭᠴᠢ","roman":"untaγuluγči","cyrillic":["унтуулагч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7367,"lang":"mn","bichig":"ᠤᠨᠲᠠᠭᠤᠯᠬᠤ","roman":"untaγulqu","cyrillic":["унтуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7368,"lang":"mn","bichig":"ᠤᠨᠲᠠᠮᠠᠬᠠᠢ","roman":"untamaqai","cyrillic":["унтамхай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7369,"lang":"mn","bichig":"ᠤᠨᠲᠠᠮᠠᠲᠠᠭᠠᠢ","roman":"untamataγai","cyrillic":["унтамтгай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7370,"lang":"mn","bichig":"ᠤᠨᠲᠠᠯᠭ\u180Eᠠ","roman":"untalγ-a","cyrillic":["унтлага"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212458,"lang":"mn","bichig":"ᠤᠨᠲᠠᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠥᠷᠦᠭᠡ","roman":"untalγ-a-yin örüge","cyrillic":["унтлагын өрөө"],"en":"bedroom","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212459,"lang":"mn","bichig":"ᠤᠨᠲᠠᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠬᠤᠪᠴᠠᠰᠤ","roman":"untalγ-a-yin qubčasu","cyrillic":["унтлагын хувцас"],"en":"nightclothes, pyjamas","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7371,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠠᠬᠤ","roman":"untaraqu","cyrillic":["унтрах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7372,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠠᠭ\u180Eᠠ","roman":"untaraγ-a","cyrillic":["унтраа"],"kind":"form","pos":["verb"],"status":"unchecked"}
 {"id":7373,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠠᠭᠠᠬᠤ","roman":"untaraγaqu","cyrillic":["унтраах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212460,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠠᠭᠠᠭ\u180Eᠠ ᠦᠭᠡᠢ ᠴᠣᠬᠤᠢ","roman":"untaraγaγ-a ügei čoqui","cyrillic":["унтраагаагүй шохой"],"en":"quicklime","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7374,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠠᠭᠠᠭᠤᠯ","roman":"untaraγaγul","cyrillic":["унтраагуул"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7375,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠠᠭᠠᠭᠤᠷ","roman":"untaraγaγur","cyrillic":["унтраагуур"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212461,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠠᠭᠠᠭᠰᠠᠨ ᠴᠣᠬᠤᠢ","roman":"untaraγaγsan čoqui","cyrillic":["унтраасан шохой"],"en":"slaked lime","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7376,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠠᠭᠠᠭᠴᠢ","roman":"untaraγaγči","cyrillic":["унтраагч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7377,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠠᠭᠠᠯᠭ\u180Eᠠ","roman":"untaraγalγ-a","cyrillic":["унтраалга"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7378,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠠᠭᠠᠯᠲᠠ","roman":"untaraγalta","cyrillic":["унтраалт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100865,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠠᠭᠠᠰᠢ ᠦᠭᠡᠢ","roman":"untaraγasi ügei","cyrillic":["унтраашгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212462,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠠᠭᠰᠠᠨ ᠭᠠᠯᠲᠤ ᠠᠭᠤᠯᠠ","roman":"untaraγsan γaltu aγula","cyrillic":["унтарсан галт уул"],"en":"extinct volcano","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":100864,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠠᠰᠢ ᠦᠭᠡᠢ","roman":"untarasi ügei","cyrillic":["унтаршгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7379,"lang":"mn","bichig":"ᠤᠨᠲᠠᠷᠭᠠᠬᠤ","roman":"untarγaqu","cyrillic":["унтаргах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":190270,"lang":"mn","bichig":"ᠤᠨᠲᠣᠣ","roman":"untoo","cyrillic":["Ондоон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -814,6 +838,7 @@
 {"id":7498,"lang":"mn","bichig":"ᠤᠩᠰᠢᠯᠭ\u180Eᠠ","roman":"ungsilγ-a","cyrillic":["уншлага"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100869,"lang":"mn","bichig":"ᠤᠩᠰᠢᠯᠭ\u180Eᠠ ᠦᠭᠡᠢ","roman":"ungsilγ-a ügei","cyrillic":["уншлагагүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":105488,"lang":"mn","bichig":"ᠤᠩᠰᠢᠯᠭ\u180Eᠠ ᠵᠠᠯᠪᠠᠷᠢᠯ","roman":"ungsilγ-a ǰalbaril","cyrillic":["уншлага залбирал"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212463,"lang":"mn","bichig":"ᠤᠩᠰᠢᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠲᠠᠩᠬᠢᠮ","roman":"ungsilγ-a-yin tangqim","cyrillic":["уншлагын танхим"],"en":"reading room","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7499,"lang":"mn","bichig":"ᠤᠩᠰᠢᠯᠭᠠᠲᠠᠢ","roman":"ungsilγatai","cyrillic":["уншлагатай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7500,"lang":"mn","bichig":"ᠤᠩᠰᠢᠯᠲᠠ","roman":"ungsilta","cyrillic":["уншилт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7501,"lang":"mn","bichig":"ᠤᠪ","roman":"ub","cyrillic":["ув"],"kind":"word","pos":["particle"],"status":"unchecked"}
@@ -827,6 +852,7 @@
 {"id":7507,"lang":"mn","bichig":"ᠤᠪᠠᠢᠯᠭ\u180Eᠠ","roman":"ubailγ-a","cyrillic":["увайлга"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7508,"lang":"mn","bichig":"ᠤᠪᠠᠰᠢ","roman":"ubasi","cyrillic":["увш"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":131489,"lang":"mn","bichig":"ᠤᠪᠠᠰᠢ","roman":"ubasi","cyrillic":["Увш","Убаши","Уваш","Увиш"],"kind":"name","names":["person"],"origin":["sa"],"bearers":3,"status":"unchecked"}
+{"id":212464,"lang":"mn","bichig":"ᠤᠪᠠᠰᠢ ᠬᠠᠨ","roman":"ubasi qan","cyrillic":["Убаши хан","Увш хаан"],"en":"Ubashi Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":131491,"lang":"mn","bichig":"ᠤᠪᠠᠰᠢᠨᠠᠰᠤᠨ","roman":"ubasinasun","cyrillic":["Увшнасан"],"kind":"name","names":["person"],"origin":["mn","sa"],"status":"unchecked"}
 {"id":7509,"lang":"mn","bichig":"ᠤᠪᠠᠰᠢᠨᠵᠠ","roman":"ubasinǰa","cyrillic":["увсанз"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":131490,"lang":"mn","bichig":"ᠤᠪᠠᠰᠢᠳᠣᠷᠵᠢ","roman":"ubasidorǰi","cyrillic":["Увшдорж"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":1,"status":"unchecked"}
@@ -854,6 +880,7 @@
 {"id":199443,"lang":"mn","bichig":"ᠤᠪᠠᠳᠢᠰᠲᠤᠪᠠᠷᠬᠠᠰᠪᠠᠳᠢ","roman":"ubadistubarqasbadi","cyrillic":["Увидасдбархасвад"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7520,"lang":"mn","bichig":"ᠤᠪᠠᠳᠢᠰᠴᠢ","roman":"ubadisči","cyrillic":["увдисч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":189765,"lang":"mn","bichig":"ᠤᠪᠠᠶᠠᠷ","roman":"ubayar","cyrillic":["Обаяр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212465,"lang":"mn","bichig":"ᠤᠪᠡᠢ ᠱᠠᠨᠢᠶᠤᠢ","roman":"ubei šaniyui","cyrillic":["Увэй шаньюй"],"en":"Wuwei Chanyu","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":7521,"lang":"mn","bichig":"ᠤᠪᠢᠰ","roman":"ubis","cyrillic":["увис"],"kind":"word","status":"unchecked"}
 {"id":7522,"lang":"mn","bichig":"ᠤᠪᠢᠳᠠᠰᠤ","roman":"ubidasu","cyrillic":["увидас"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7523,"lang":"mn","bichig":"ᠤᠪᠢᠳᠠᠰᠤᠯᠠ","roman":"ubidasula","cyrillic":["увидасла"],"kind":"form","pos":["verb"],"status":"unchecked"}
@@ -866,11 +893,15 @@
 {"id":105357,"lang":"mn","bichig":"ᠤᠪᠤᠷᠠᠨ ᠴᠤᠪᠤᠷᠠᠨ","roman":"uburan čuburan","cyrillic":["увран цувран"],"kind":"pair","pos":["adverb"],"status":"unchecked"}
 {"id":7528,"lang":"mn","bichig":"ᠤᠪᠤᠷᠠᠬᠤ","roman":"uburaqu","cyrillic":["уврах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":108467,"lang":"mn","bichig":"ᠤᠪᠰᠤ","roman":"ubsu","cyrillic":["Увс"],"en":"Uvs","kind":"name","names":["aimag"],"within":{"aimag":[108813]},"status":"unchecked"}
+{"id":212466,"lang":"mn","bichig":"ᠤᠪᠰᠤ ᠠᠢᠮᠠᠭ\u180Eᠤᠨ ᠮᠦᠽᠧᠢ","roman":"ubsu aimaγ-un müzēi","cyrillic":["Увс аймгийн музей"],"kind":"name","names":["organization"],"status":"unchecked"}
 {"id":108784,"lang":"mn","bichig":"ᠤᠪᠰᠤ ᠨᠠᠭᠤᠷ","roman":"ubsu naγur","cyrillic":["Увс нуур"],"en":"Uvs Nuur","kind":"name","names":["lake"],"status":"unchecked"}
+{"id":212467,"lang":"mn","bichig":"ᠤᠪᠰᠤ ᠨᠠᠭᠤᠷ\u180Eᠤᠨ ᠠᠢ ᠰᠠᠪᠠ\u180Eᠶᠢᠨ ᠳᠠᠷᠬᠠᠨ ᠴᠠᠭᠠᠵᠠᠲᠤ ᠭᠠᠵᠠᠷ","roman":"ubsu naγur-un ai saba-yin darqan čaγaǰatu γaǰar","cyrillic":["Увс нуурын ай савын дархан цаазат газар"],"en":"Uvs Lake Basin Strictly Protected Area","kind":"name","names":["park"],"within":{"park":[108467]},"status":"unchecked"}
+{"id":212468,"lang":"mn","bichig":"ᠤᠪᠰᠤ ᠨᠠᠭᠤᠷ\u180Eᠤᠨ ᠬᠣᠲᠤᠭᠤᠷ","roman":"ubsu naγur-un qotuγur","cyrillic":["Увс нуурын хотгор"],"en":"Uvs Lake Basin","kind":"name","names":["valley"],"within":{"valley":[108467]},"status":"unchecked"}
 {"id":131488,"lang":"mn","bichig":"ᠤᠪᠰᠤᠮ\u180Eᠠ","roman":"ubsum-a","cyrillic":["Увсмаа"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":6,"status":"unchecked"}
 {"id":190408,"lang":"mn","bichig":"ᠤᠫᠤ","roman":"upu","cyrillic":["Опоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7529,"lang":"mn","bichig":"ᠤᠬ\u180Eᠠ","roman":"uq-a","cyrillic":["ух"],"kind":"form","pos":["verb"],"status":"unchecked"}
 {"id":200214,"lang":"mn","bichig":"ᠤᠬᠠᠢ","roman":"uqai","cyrillic":["Ухай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212469,"lang":"mn","bichig":"ᠤᠬᠠᠨᠢ","roman":"uqani","cyrillic":["Ухань"],"en":"Wuhan","kind":"name","names":["city"],"within":{"city":[108904]},"status":"unchecked"}
 {"id":7530,"lang":"mn","bichig":"ᠤᠬᠠᠪᠤᠷᠢ","roman":"uqaburi","cyrillic":["ухвар"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100899,"lang":"mn","bichig":"ᠤᠬᠠᠪᠤᠷᠢ ᠦᠭᠡᠢ","roman":"uqaburi ügei","cyrillic":["ухваргүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7531,"lang":"mn","bichig":"ᠤᠬᠠᠪᠤᠷᠢᠯᠠᠬᠤ","roman":"uqaburilaqu","cyrillic":["ухварлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -887,23 +918,37 @@
 {"id":105648,"lang":"mn","bichig":"ᠤᠬᠠᠭ\u180Eᠠ ᠲᠣᠮᠤᠭ\u180Eᠠ","roman":"uqaγ-a tomuγ-a","cyrillic":["ухаа томоо"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105649,"lang":"mn","bichig":"ᠤᠬᠠᠭ\u180Eᠠ ᠲᠥᠬᠦᠭᠡ","roman":"uqaγ-a töküge","cyrillic":["ухаа төхөө"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":7536,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ","roman":"uqaγan","cyrillic":["ухаан"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212470,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠠᠯᠳᠠᠬᠤ","roman":"uqaγan aldaqu","cyrillic":["ухаан алдах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
+{"id":212471,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠣᠷᠤᠬᠤ","roman":"uqaγan oruqu","cyrillic":["ухаан орох"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":100892,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠦᠭᠡᠢ","roman":"uqaγan ügei","cyrillic":["ухаангүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212472,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠦᠭᠡᠢ ᠨᠣᠶᠠᠨ\u180Eᠳᠤ ᠤᠷᠤᠭᠰᠢ ᠦᠭᠡᠢ ᠠᠯᠪᠠᠲᠤ","roman":"uqaγan ügei noyan-du uruγsi ügei albatu","cyrillic":["ухаангүй ноёнд урагшгүй албат"],"kind":"proverb","status":"unchecked"}
+{"id":212473,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠪᠠᠯᠠᠷᠲᠤᠬᠤ","roman":"uqaγan balartuqu","cyrillic":["ухаан балартах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":105650,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠪᠢᠯᠢᠭ","roman":"uqaγan bilig","cyrillic":["ухаан билиг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212474,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠪᠣᠭᠤᠨᠢ","roman":"uqaγan boγuni","cyrillic":["ухаан богино"],"kind":"idiom","pos":["adjective"],"status":"unchecked"}
 {"id":105651,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠪᠣᠳᠤᠯ","roman":"uqaγan bodul","cyrillic":["ухаан бодол"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212475,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠭᠠᠷᠭᠠᠬᠤ","roman":"uqaγan γarγaqu","cyrillic":["ухаан гаргах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":105656,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠮᠡᠳᠡᠭᠡ","roman":"uqaγan medege","cyrillic":["ухаан мэдээ"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105654,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠮᠡᠳᠡᠯᠭᠡ","roman":"uqaγan medelge","cyrillic":["ухаан мэдлэг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105655,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠮᠡᠳᠡᠷᠡᠯ","roman":"uqaγan mederel","cyrillic":["ухаан мэдрэл"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105657,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠰᠠᠨᠠᠭ\u180Eᠠ","roman":"uqaγan sanaγ-a","cyrillic":["ухаан санаа"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212476,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠰᠠᠭᠤᠬᠤ","roman":"uqaγan saγuqu","cyrillic":["ухаан суух"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
+{"id":212477,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠰᠠᠮᠠᠭᠤᠷᠠᠬᠤ","roman":"uqaγan samaγuraqu","cyrillic":["ухаан самуурах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
+{"id":212478,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠰᠡᠢᠯᠬᠦ","roman":"uqaγan seilkü","cyrillic":["ухаан сийлэх"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":105658,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠰᠡᠬᠡᠭᠡ","roman":"uqaγan sekege","cyrillic":["ухаан сэхээ"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105659,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠰᠡᠬᠡᠭᠡ ᠦᠭᠡᠢ","roman":"uqaγan sekege ügei","cyrillic":["ухаан сэхээгүй"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":105660,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠲᠠᠮᠢᠷ","roman":"uqaγan tamir","cyrillic":["ухаан тамир"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212479,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠲᠡᠯᠡᠬᠦ","roman":"uqaγan telekü","cyrillic":["ухаан тэлэх"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":105661,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠲᠥᠬᠦᠭᠡ","roman":"uqaγan töküge","cyrillic":["ухаан төхөө"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212480,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠵᠠᠷᠤᠬᠤ","roman":"uqaγan ǰaruqu","cyrillic":["ухаан зарах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":105652,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠵᠢᠯᠤᠭᠤ","roman":"uqaγan ǰiluγu","cyrillic":["ухаан жолоо"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212481,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠵᠢᠯᠤᠭᠤ\u180Eᠪᠠᠨ ᠠᠯᠳᠠᠬᠤ","roman":"uqaγan ǰiluγu-ban aldaqu","cyrillic":["ухаан жолоогоо алдах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":105653,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ ᠵᠤᠯᠤᠭ ᠦᠭᠡᠢ","roman":"uqaγan ǰuluγ ügei","cyrillic":["ухаан зулаггүй"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":131955,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ᠆ᠠᠯᠳᠠᠷ","roman":"uqaγan=aldar","cyrillic":["Ухаан-Алдар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":150547,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ᠆ᠡᠷᠳᠡᠨᠢ","roman":"uqaγan=erdeni","cyrillic":["Ухаан-Эрдэнэ"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":200185,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ᠆ᠤᠨᠳᠤᠷᠤᠯ","roman":"uqaγan=undurul","cyrillic":["Ухаан-Ундрал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":157550,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ\u180Cᠪᠠᠭᠠᠲᠤᠷ","roman":"uqaγan2baγatur","cyrillic":["Ухаанбаатар"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":212482,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ\u180Eᠢᠶᠠᠨ ᠤᠭᠤᠬᠤ","roman":"uqaγan-iyan uγuqu","cyrillic":["ухаанаа уух"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
+{"id":212483,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨ\u180Eᠳᠤ ᠪᠠᠭᠲᠠᠮ\u180Eᠠ ᠦᠭᠡᠢ","roman":"uqaγan-du baγtam-a ügei","cyrillic":["ухаанд багтамгүй"],"kind":"idiom","pos":["adjective"],"status":"unchecked"}
 {"id":200196,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨᠨᠢᠩᠵᠢᠨ","roman":"uqaγanningǰin","cyrillic":["Ухааннинжин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200187,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨᠪᠠᠭᠠᠨ\u180Eᠠ","roman":"uqaγanbaγan-a","cyrillic":["Ухаанбагана"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":157551,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠨᠪᠠᠲᠤ","roman":"uqaγanbatu","cyrillic":["Ухаанбат"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -974,6 +1019,8 @@
 {"id":7542,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠯᠠᠭᠤᠯᠬᠤ","roman":"uqaγalaγulqu","cyrillic":["ухаалуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7543,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠯᠢᠭ","roman":"uqaγaliγ","cyrillic":["ухаалаг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":157549,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠯᠢᠭ","roman":"uqaγaliγ","cyrillic":["Ухаалаг"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":212484,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠯᠢᠭ ᠤᠲᠠᠰᠤ","roman":"uqaγaliγ utasu","cyrillic":["ухаалаг утас"],"en":"smartphone","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212485,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠯᠢᠭ ᠴᠠᠭ","roman":"uqaγaliγ čaγ","cyrillic":["ухаалаг цаг"],"en":"smartwatch","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":200184,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠯᠢᠭᠪᠠᠶᠠᠷ","roman":"uqaγaliγbayar","cyrillic":["Ухаалагбаяр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7544,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠯᠢᠭᠬᠠᠨ","roman":"uqaγaliγqan","cyrillic":["ухаалагхан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7545,"lang":"mn","bichig":"ᠤᠬᠠᠭᠠᠯᠢᠭᠳᠠᠬᠤ","roman":"uqaγaliγdaqu","cyrillic":["ухаалагдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1048,6 +1095,7 @@
 {"id":7597,"lang":"mn","bichig":"ᠤᠬᠢᠯᠠᠭ","roman":"uqilaγ","cyrillic":["уйлаг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7598,"lang":"mn","bichig":"ᠤᠬᠢᠯᠠᠭ\u180Eᠠ","roman":"uqilaγ-a","cyrillic":["уйлаа"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7599,"lang":"mn","bichig":"ᠤᠬᠢᠯᠠᠭᠠᠨ","roman":"uqilaγan","cyrillic":["уйлаан","ухилаан"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212486,"lang":"mn","bichig":"ᠤᠬᠢᠯᠠᠭᠠᠨ","roman":"uqilaγan","cyrillic":["Уйлган"],"en":"Uilgan","kind":"name","names":["river"],"within":{"river":[108469]},"status":"unchecked"}
 {"id":105392,"lang":"mn","bichig":"ᠤᠬᠢᠯᠠᠭᠠᠨ ᠤᠨᠵᠢᠶᠠᠨ","roman":"uqilaγan unǰiyan","cyrillic":["уйлаан унжаан"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105391,"lang":"mn","bichig":"ᠤᠬᠢᠯᠠᠭᠠᠨ ᠮᠠᠢᠯᠠᠭᠠᠨ","roman":"uqilaγan mailaγan","cyrillic":["уйлаан майлаан"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":7600,"lang":"mn","bichig":"ᠤᠬᠢᠯᠠᠭᠠᠳ","roman":"uqilaγad","cyrillic":["уйлаад"],"kind":"form","pos":["verb"],"status":"checked","reviews":[{"by":1,"date":"2026-08-10","basis":"reviewed"}]}
@@ -1068,6 +1116,11 @@
 {"id":100843,"lang":"mn","bichig":"ᠤᠬᠢᠶᠠᠭᠳᠠᠰᠢ ᠦᠭᠡᠢ","roman":"uqiyaγdasi ügei","cyrillic":["угаагдашгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7614,"lang":"mn","bichig":"ᠤᠬᠢᠶᠠᠯ","roman":"uqiyal","cyrillic":["угаал","ухиал"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7615,"lang":"mn","bichig":"ᠤᠬᠢᠶᠠᠯᠭ\u180Eᠠ","roman":"uqiyalγ-a","cyrillic":["угаалга"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212487,"lang":"mn","bichig":"ᠤᠬᠢᠶᠠᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠥᠷᠦᠭᠡ","roman":"uqiyalγ-a-yin örüge","cyrillic":["угаалгын өрөө"],"en":"bathroom, laundry","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212488,"lang":"mn","bichig":"ᠤᠬᠢᠶᠠᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠨᠤᠨᠲᠠᠭ","roman":"uqiyalγ-a-yin nuntaγ","cyrillic":["угаалгын нунтаг"],"en":"washing powder","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212489,"lang":"mn","bichig":"ᠤᠬᠢᠶᠠᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠮᠠᠱ\u180Cᠢᠨ\u180B","roman":"uqiyalγ-a-yin mašin1","cyrillic":["угаалгын машин"],"en":"washing machine","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212490,"lang":"mn","bichig":"ᠤᠬᠢᠶᠠᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠰᠠᠪᠤᠩ","roman":"uqiyalγ-a-yin sabung","cyrillic":["угаалгын саван"],"en":"washing soap","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212491,"lang":"mn","bichig":"ᠤᠬᠢᠶᠠᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠰᠢᠩᠭᠡᠨ","roman":"uqiyalγ-a-yin singgen","cyrillic":["угаалгын шингэн"],"en":"washing liquid","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7616,"lang":"mn","bichig":"ᠤᠬᠢᠶᠠᠯᠭᠠᠬᠤ","roman":"uqiyalγaqu","cyrillic":["угаалгах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7617,"lang":"mn","bichig":"ᠤᠬᠢᠶᠠᠯᠲᠠ","roman":"uqiyalta","cyrillic":["угаалт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7618,"lang":"mn","bichig":"ᠤᠬᠢᠶᠠᠯᠲᠠᠭᠤᠷ","roman":"uqiyaltaγur","cyrillic":["угаалтуур"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1125,6 +1178,7 @@
 {"id":7660,"lang":"mn","bichig":"ᠤᠬᠤᠷᠢᠯᠲᠠ","roman":"uqurilta","cyrillic":["ухралт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100900,"lang":"mn","bichig":"ᠤᠬᠤᠷᠢᠯᠲᠠ ᠦᠭᠡᠢ","roman":"uqurilta ügei","cyrillic":["ухралтгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7661,"lang":"mn","bichig":"ᠤᠬᠤᠷᠬᠠᠢ","roman":"uqurqai","cyrillic":["ухархай"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212492,"lang":"mn","bichig":"ᠤᠬᠤᠸᠠᠨ","roman":"uquwan","cyrillic":["ухуань"],"en":"Wuhuan","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":7662,"lang":"mn","bichig":"ᠤᠭ","roman":"uγ","cyrillic":["уг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":105367,"lang":"mn","bichig":"ᠤᠭ ᠢᠵᠠᠭᠤᠷ","roman":"uγ iǰaγur","cyrillic":["уг язгуур"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105363,"lang":"mn","bichig":"ᠤᠭ ᠤᠳᠤᠮ","roman":"uγ udum","cyrillic":["уг удам"],"kind":"pair","pos":["noun"],"status":"unchecked"}
@@ -1137,6 +1191,7 @@
 {"id":105361,"lang":"mn","bichig":"ᠤᠭ ᠲᠠᠭ","roman":"uγ taγ","cyrillic":["уг таг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105362,"lang":"mn","bichig":"ᠤᠭ ᠲᠤᠬᠠᠮ","roman":"uγ tuqam","cyrillic":["уг тухам"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":7663,"lang":"mn","bichig":"ᠤᠭ\u180Eᠠ","roman":"uγ-a","cyrillic":["угаа"],"kind":"word","status":"unchecked"}
+{"id":212493,"lang":"mn","bichig":"ᠤᠭ\u180Eᠤᠨ ᠪᠢᠴᠢᠭ","roman":"uγ-un bičig","cyrillic":["угийн бичиг"],"en":"written family tree","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":199451,"lang":"mn","bichig":"ᠤᠭᠠᠢᠢᠨ\u180Bᠪᠠᠢ","roman":"uγaiin1bai","cyrillic":["Угайнбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7664,"lang":"mn","bichig":"ᠤᠭᠠᠬᠤ","roman":"uγaqu","cyrillic":["угаах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":105368,"lang":"mn","bichig":"ᠤᠭᠠᠬᠤ ᠴᠡᠪᠡᠷᠯᠡᠬᠦ","roman":"uγaqu čeberlekü","cyrillic":["угаах цэвэрлэх"],"kind":"pair","pos":["verb"],"status":"unchecked"}
@@ -1152,12 +1207,14 @@
 {"id":131493,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠ","roman":"uγalǰa","cyrillic":["Угалз"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":105369,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠ ᠬᠤᠸᠠᠷ","roman":"uγalǰa quwar","cyrillic":["угалз хуар"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":199452,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠ᠆ᠡᠷᠳᠡᠨᠢ","roman":"uγalǰa=erdeni","cyrillic":["Угалз-Эрдэнэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212494,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"uγalǰa-yin γool","cyrillic":["Угалзын гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":7671,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠᠯᠠᠬᠤ","roman":"uγalǰalaqu","cyrillic":["угалзлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7672,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠᠯᠠᠭᠤᠯᠬᠤ","roman":"uγalǰalaγulqu","cyrillic":["угалзлуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7673,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠᠲᠠᠢ","roman":"uγalǰatai","cyrillic":["угалзтай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7674,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠᠲᠤ","roman":"uγalǰatu","cyrillic":["угалзат"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":140274,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠᠴᠡᠴᠡᠭ","roman":"uγalǰačečeγ","cyrillic":["Угалзцэцэг"],"kind":"name","names":["person"],"bearers":13,"status":"unchecked"}
 {"id":7675,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠᠴᠢᠨ","roman":"uγalǰačin","cyrillic":["угалзчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212495,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠᠷ\u180Eᠤᠨ ᠭᠣᠣᠯ","roman":"uγalǰar-un γool","cyrillic":["Угалзарын гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":7676,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠᠷᠠᠬᠤ","roman":"uγalǰaraqu","cyrillic":["угалзрах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7677,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠᠷᠠᠭᠤᠯᠬᠤ","roman":"uγalǰaraγulqu","cyrillic":["угалзруулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7678,"lang":"mn","bichig":"ᠤᠭᠠᠯᠵᠠᠷᠠᠯᠲᠠ","roman":"uγalǰaralta","cyrillic":["угалзралт"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1169,6 +1226,8 @@
 {"id":7683,"lang":"mn","bichig":"ᠤᠭᠠᠳᠠᠰᠤ","roman":"uγadasu","cyrillic":["угаадас"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7684,"lang":"mn","bichig":"ᠤᠭᠠᠳᠠᠰᠤᠯᠠᠬᠤ","roman":"uγadasulaqu","cyrillic":["угаадаслах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7685,"lang":"mn","bichig":"ᠤᠭᠠᠷ","roman":"uγar","cyrillic":["угаар"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212496,"lang":"mn","bichig":"ᠤᠭᠠᠷ\u180Eᠤᠨ ᠬᠡᠢ","roman":"uγar-un kei","cyrillic":["угаарын хий"],"en":"carbon monoxide","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212497,"lang":"mn","bichig":"ᠤᠭᠠᠷ\u180Eᠤᠨ ᠬᠡᠢ\u180Eᠶᠢᠨ ᠬᠣᠣᠷᠠᠳᠠᠯᠭ\u180Eᠠ","roman":"uγar-un kei-yin qooradalγ-a","cyrillic":["угаарын хийн хордлого"],"en":"carbon monoxide poisoning","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7686,"lang":"mn","bichig":"ᠤᠭᠠᠷᠠᠭᠤᠯ","roman":"uγaraγul","cyrillic":["угаруул"],"kind":"word","status":"unchecked"}
 {"id":7687,"lang":"mn","bichig":"ᠤᠭᠠᠷᠲᠠᠢ","roman":"uγartai","cyrillic":["угаартай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7688,"lang":"mn","bichig":"ᠤᠭᠠᠷᠲᠤ","roman":"uγartu","cyrillic":["угаарт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -1196,12 +1255,15 @@
 {"id":7702,"lang":"mn","bichig":"ᠤᠭᠤᠭᠢᠮᠠᠲᠠᠭᠠᠢ","roman":"uγuγimataγai","cyrillic":["уугимтгай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7703,"lang":"mn","bichig":"ᠤᠭᠤᠭᠢᠰᠬᠢᠬᠦ","roman":"uγuγisqiqü","cyrillic":["уугисхийх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7704,"lang":"mn","bichig":"ᠤᠭᠤᠯᠢ","roman":"uγuli","cyrillic":["ууль"],"kind":"word","pos":["noun"],"status":"unchecked","unstableN":true}
+{"id":212498,"lang":"mn","bichig":"ᠤᠭᠤᠯᠢ ᠰᠢᠪᠠᠭᠤ","roman":"uγuli sibaγu","cyrillic":["ууль шувуу"],"en":"snowy owl","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7705,"lang":"mn","bichig":"ᠤᠭᠤᠯᠢᠨ","roman":"uγulin","cyrillic":["оолин"],"kind":"word","status":"unchecked"}
 {"id":7706,"lang":"mn","bichig":"ᠤᠭᠤᠯᠢᠨᠴᠢᠷ","roman":"uγulinčir","cyrillic":["уулинцар"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7707,"lang":"mn","bichig":"ᠤᠭᠤᠰᠢᠭ","roman":"uγusiγ","cyrillic":["уушиг"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212499,"lang":"mn","bichig":"ᠤᠭᠤᠰᠢᠭ\u180Eᠤᠨ ᠡᠪᠦᠷ","roman":"uγusiγ-un ebür","cyrillic":["Уушигийн өвөр"],"en":"Uushigiin Övör","kind":"name","names":["monument"],"within":{"monument":[108469]},"status":"unchecked"}
 {"id":7708,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠ","roman":"uγuta","cyrillic":["уут"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":105637,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠ ᠬᠡᠦᠳᠡᠢ","roman":"uγuta keüdei","cyrillic":["уут хүүдий"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105636,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠ ᠰᠠᠪᠠ","roman":"uγuta saba","cyrillic":["уут сав"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212500,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"uγuta-yin γool","cyrillic":["Уутын гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":7709,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠᠨᠴᠢᠷ","roman":"uγutančir","cyrillic":["уутанцар"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7710,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠᠪᠴᠢ","roman":"uγutabči","cyrillic":["уутавч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7711,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠᠯᠠᠬᠤ","roman":"uγutalaqu","cyrillic":["уутлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1209,6 +1271,7 @@
 {"id":7713,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠᠯᠠᠭᠴᠢ","roman":"uγutalaγči","cyrillic":["уутлагч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7714,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠᠯᠢᠭ","roman":"uγutaliγ","cyrillic":["уутлаг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7715,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠᠲᠤ","roman":"uγutatu","cyrillic":["уутат"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212501,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠᠲᠤ ᠪᠠᠭᠠᠪᠠᠭᠠᠢ","roman":"uγutatu baγabaγai","cyrillic":["уутат баавгай"],"en":"koala","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7716,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠᠴᠢ","roman":"uγutači","cyrillic":["уутач"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7717,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠᠴᠢᠯᠠᠬᠤ","roman":"uγutačilaqu","cyrillic":["уутачлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7718,"lang":"mn","bichig":"ᠤᠭᠤᠲᠠᠷᠬᠠᠤ","roman":"uγutarqau","cyrillic":["уутархуу"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -1240,17 +1303,20 @@
 {"id":7740,"lang":"mn","bichig":"ᠤᠭᠯᠠᠭᠤᠷᠳᠠᠬᠤ","roman":"uγlaγurdaqu","cyrillic":["углуурдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7741,"lang":"mn","bichig":"ᠤᠭᠯᠠᠭᠳᠠᠬᠤ","roman":"uγlaγdaqu","cyrillic":["углагдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7742,"lang":"mn","bichig":"ᠤᠭᠯᠠᠷᠭ\u180Eᠠ","roman":"uγlarγ-a","cyrillic":["угларга"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212502,"lang":"mn","bichig":"ᠤᠭᠯᠢᠴᠢ","roman":"uγliči","cyrillic":["Углич"],"en":"Uglich","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
 {"id":108070,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭ\u180Eᠠ","roman":"uγsaγ-a","cyrillic":["угсаа"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":105374,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭ\u180Eᠠ ᠡᠰᠢ","roman":"uγsaγ-a esi","cyrillic":["угсаа эш"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105372,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭ\u180Eᠠ ᠣᠮᠤᠭ","roman":"uγsaγ-a omuγ","cyrillic":["угсаа омог"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105373,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭ\u180Eᠠ ᠦᠨᠳᠦᠰᠦᠲᠡᠨ","roman":"uγsaγ-a ündüsüten","cyrillic":["угсаа үндэстэн"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":100845,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭ\u180Eᠠ ᠦᠭᠡᠢ","roman":"uγsaγ-a ügei","cyrillic":["угсаагүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212503,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭ\u180Eᠠ ᠵᠠᠯᠭᠠᠮᠵᠢᠯᠠᠭᠴᠢ","roman":"uγsaγ-a ǰalγamǰilaγči","cyrillic":["угсаа залгамжлагч"],"en":"heir to the throne","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":105371,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭ\u180Eᠠ ᠵᠡᠷᠭᠡ","roman":"uγsaγ-a ǰerge","cyrillic":["угсаа зэрэг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105370,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭ\u180Eᠠ ᠶᠣᠰᠤ","roman":"uγsaγ-a yosu","cyrillic":["угсаа ёс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":7743,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭᠠ\u180Eᠲᠠᠢ","roman":"uγsaγa-tai","cyrillic":["угсаатай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7744,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭᠠᠯᠠᠬᠤ","roman":"uγsaγalaqu","cyrillic":["угсаалах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7745,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭᠠᠯᠢᠭ","roman":"uγsaγaliγ","cyrillic":["угсаалаг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7746,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭᠠᠲᠠᠨ","roman":"uγsaγatan","cyrillic":["угсаатан"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212504,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭᠠᠲᠠᠨ\u180Eᠤ ᠵᠦᠢ","roman":"uγsaγatan-u ǰüi","cyrillic":["угсаатны зүй"],"en":"ethnography","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7747,"lang":"mn","bichig":"ᠤᠭᠰᠠᠭᠠᠷ","roman":"uγsaγar","cyrillic":["угсаар"],"kind":"word","pos":["adverb"],"status":"unchecked"}
 {"id":7748,"lang":"mn","bichig":"ᠤᠭᠰᠠᠮᠵᠢᠶ\u180Eᠠ","roman":"uγsamǰiy-a","cyrillic":["угсамжаа"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7749,"lang":"mn","bichig":"ᠤᠭᠰᠠᠷᠠᠬᠤ","roman":"uγsaraqu","cyrillic":["угсрах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1259,8 +1325,11 @@
 {"id":7752,"lang":"mn","bichig":"ᠤᠭᠰᠠᠷᠠᠭᠤᠯᠤᠨ","roman":"uγsaraγulun","cyrillic":["угсруулан"],"kind":"form","pos":["verb"],"status":"unchecked"}
 {"id":7753,"lang":"mn","bichig":"ᠤᠭᠰᠠᠷᠠᠭᠤᠯᠬᠤ","roman":"uγsaraγulqu","cyrillic":["угсруулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7754,"lang":"mn","bichig":"ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ","roman":"uγsaraγsan","cyrillic":["угсарсан"],"kind":"form","pos":["verb"],"status":"unchecked"}
+{"id":212505,"lang":"mn","bichig":"ᠤᠭᠰᠠᠷᠠᠭᠰᠠᠨ ᠨᠡᠢᠯᠡᠮᠡᠯ ᠥᠭᠦᠯᠡᠪᠦᠷᠢ","roman":"uγsaraγsan neilemel ögülebüri","cyrillic":["угсарсан нийлмэл өгүүлбэр"],"en":"complex sentence","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7755,"lang":"mn","bichig":"ᠤᠭᠰᠠᠷᠠᠭᠴᠢ","roman":"uγsaraγči","cyrillic":["угсрагч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7756,"lang":"mn","bichig":"ᠤᠭᠰᠠᠷᠠᠮᠠᠯ","roman":"uγsaramal","cyrillic":["угсармал"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212506,"lang":"mn","bichig":"ᠤᠭᠰᠠᠷᠠᠮᠠᠯ ᠪᠠᠢᠰᠢᠩ","roman":"uγsaramal baising","cyrillic":["угсармал байшин"],"en":"prefabricated building","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212507,"lang":"mn","bichig":"ᠤᠭᠰᠠᠷᠠᠮᠠᠯ ᠪᠠᠷᠢᠯᠭ\u180Eᠠ","roman":"uγsaramal barilγ-a","cyrillic":["угсармал барилга"],"en":"prefabricated building","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7757,"lang":"mn","bichig":"ᠤᠭᠰᠠᠷᠠᠮᠠᠯᠵᠢᠬᠤ","roman":"uγsaramalǰiqu","cyrillic":["угсармалжих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7758,"lang":"mn","bichig":"ᠤᠭᠰᠠᠷᠠᠮᠠᠯᠵᠢᠭᠤᠯᠬᠤ","roman":"uγsaramalǰiγulqu","cyrillic":["угсармалжуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7759,"lang":"mn","bichig":"ᠤᠭᠰᠠᠷᠠᠯᠲᠠ","roman":"uγsaralta","cyrillic":["угсралт"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1310,6 +1379,8 @@
 {"id":7780,"lang":"mn","bichig":"ᠤᠭᠲᠤᠭᠤᠯᠴᠢᠨ","roman":"uγtuγulčin","cyrillic":["угтуулчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7781,"lang":"mn","bichig":"ᠤᠭᠲᠤᠭᠰᠠᠨ","roman":"uγtuγsan","cyrillic":["угтсан","угтсанаа","угтсансан"],"kind":"form","pos":["verb"],"status":"checked","reviews":[{"by":1,"date":"2026-10-23","basis":"rule"}]}
 {"id":7782,"lang":"mn","bichig":"ᠤᠭᠲᠤᠭᠴᠢ","roman":"uγtuγči","cyrillic":["угтагч"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212508,"lang":"mn","bichig":"ᠤᠭᠲᠤᠮ ᠠᠭᠤᠯᠠ","roman":"uγtum aγula","cyrillic":["Угтам уул"],"en":"Ugtam Uul","kind":"name","names":["mountain"],"within":{"mountain":[108458]},"status":"unchecked"}
+{"id":212509,"lang":"mn","bichig":"ᠤᠭᠲᠤᠮ\u180Eᠤᠨ ᠪᠠᠢᠭᠠᠯᠢ\u180Eᠶᠢᠨ ᠨᠥᠭᠡᠴᠡ ᠭᠠᠵᠠᠷ","roman":"uγtum-un baiγali-yin nögeče γaǰar","cyrillic":["Угтамын байгалийн нөөц газар"],"en":"Ugtam Nature Reserve","kind":"name","names":["park"],"within":{"park":[108458]},"status":"unchecked"}
 {"id":7783,"lang":"mn","bichig":"ᠤᠭᠲᠤᠮᠠᠯ","roman":"uγtumal","cyrillic":["угтмал"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7784,"lang":"mn","bichig":"ᠤᠭᠲᠤᠯ","roman":"uγtul","cyrillic":["угтал"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7785,"lang":"mn","bichig":"ᠤᠭᠲᠤᠯᠬᠤ","roman":"uγtulqu","cyrillic":["угтлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1346,13 +1417,17 @@
 {"id":7810,"lang":"mn","bichig":"ᠤᠭᠵᠢᠭᠤᠷ","roman":"uγǰiγur","cyrillic":["угжуур"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7811,"lang":"mn","bichig":"ᠤᠭᠵᠢᠮᠠᠯ","roman":"uγǰimal","cyrillic":["угжмал"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7812,"lang":"mn","bichig":"ᠤᠭᠵᠢᠰᠠᠭ","roman":"uγǰisaγ","cyrillic":["угжсаг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212510,"lang":"mn","bichig":"ᠤᠭᠷᠠ","roman":"uγra","cyrillic":["Угра"],"en":"Ugra","kind":"name","names":["river"],"within":{"river":[109182]},"status":"unchecked"}
 {"id":7813,"lang":"mn","bichig":"ᠤᠮ","roman":"um","cyrillic":["ум"],"kind":"word","pos":["interjection"],"status":"unchecked"}
 {"id":157440,"lang":"mn","bichig":"ᠤᠮ","roman":"um","cyrillic":["Ум"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":105446,"lang":"mn","bichig":"ᠤᠮ ᠬᠤᠮ","roman":"um qum","cyrillic":["ум хум"],"kind":"pair","pos":["mimetic"],"status":"unchecked"}
+{"id":212511,"lang":"mn","bichig":"ᠤᠮ ᠬᠤᠮ ᠦᠭᠡᠢ","roman":"um qum ügei","cyrillic":["ум хумгүй"],"kind":"idiom","pos":["adverb"],"status":"unchecked"}
 {"id":157441,"lang":"mn","bichig":"ᠤᠮ᠆ᠠᠮᠤᠭᠤᠯᠠᠩ","roman":"um=amuγulang","cyrillic":["Ум-Амгалан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":199637,"lang":"mn","bichig":"ᠤᠮ᠆ᠠᠶᠤᠰᠢ","roman":"um=ayusi","cyrillic":["Ум-Аюуш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7814,"lang":"mn","bichig":"ᠤᠮᠠᠢ","roman":"umai","cyrillic":["умай"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":199642,"lang":"mn","bichig":"ᠤᠮᠠᠢ","roman":"umai","cyrillic":["Умай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212512,"lang":"mn","bichig":"ᠤᠮᠠᠢ\u180Eᠶᠢᠨ ᠬᠦᠵᠦᠭᠦᠦ","roman":"umai-yin küǰügüü","cyrillic":["умайн хүзүү"],"en":"cervix","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212513,"lang":"mn","bichig":"ᠤᠮᠠᠢ\u180Eᠶᠢᠨ ᠬᠦᠵᠦᠭᠦᠨ\u180Eᠦ ᠬᠣᠣᠷᠠᠲᠤ ᠬᠠᠪᠤᠳᠠᠷ","roman":"umai-yin küǰügün-ü qooratu qabudar","cyrillic":["умайн хүзүүний хорт хавдар"],"en":"cervical cancer","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7815,"lang":"mn","bichig":"ᠤᠮᠠᠢᠬᠤ","roman":"umaiqu","cyrillic":["умайх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7816,"lang":"mn","bichig":"ᠤᠮᠠᠢᠯᠭᠠᠬᠤ","roman":"umailγaqu","cyrillic":["умайлгах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":190211,"lang":"mn","bichig":"ᠤᠮᠠᠨ","roman":"uman","cyrillic":["Омаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1392,11 +1467,32 @@
 {"id":7840,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠰᠢ","roman":"umarasi","cyrillic":["умарш"],"kind":"word","pos":["adverb"],"status":"unchecked"}
 {"id":7841,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ","roman":"umaratu","cyrillic":["умард"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":199646,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ","roman":"umaratu","cyrillic":["Умард"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":109305,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠠᠮᠧᠷᠢᠻᠠ","roman":"umaratu amērikha","cyrillic":["Умард Америк"],"en":"North America","kind":"name","names":["region"],"status":"unchecked"}
-{"id":109631,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠠᠲ\u180Bᠯᠠᠨ\u180Bᠲ\u180Eᠤᠨ ᠭᠡᠷ\u180Eᠡ\u180Eᠶᠢᠨ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"umaratu at1lan1t-un ger-e-yin baiγululγ-a","cyrillic":["Умард Атлантын Гэрээний Байгууллага"],"short":["НАТО"],"en":"North Atlantic Treaty Organization (NATO)","kind":"name","names":["body"],"status":"unchecked"}
+{"id":109305,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠠᠮᠧᠷᠢᠻᠠ","roman":"umaratu amērikha","cyrillic":["Умард Америк"],"en":"North America","kind":"name","names":["continent","region"],"status":"unchecked"}
+{"id":109631,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠠᠲ\u180Bᠯᠠᠨ\u180Bᠲ\u180Eᠤᠨ ᠭᠡᠷ\u180Eᠡ\u180Eᠶᠢᠨ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"umaratu at1lan1t-un ger-e-yin baiγululγ-a","cyrillic":["Умард Атлантын Гэрээний Байгууллага"],"short":["НАТО"],"en":"North Atlantic Treaty Organization (NATO)","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":212514,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠠᠹᠷᠢᠻᠠ","roman":"umaratu afrikha","cyrillic":["Умард Африк"],"en":"North Africa","kind":"name","names":["region"],"status":"unchecked"}
+{"id":212515,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠠᠽᠢ","roman":"umaratu azi","cyrillic":["Умард Ази"],"en":"North Asia","kind":"name","names":["region"],"status":"unchecked"}
+{"id":212516,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠢᠷᠯᠠᠨ\u180Bᠳ\u180B","roman":"umaratu irlan1d1","cyrillic":["Умард Ирланд"],"en":"Northern Ireland","kind":"name","names":["province"],"within":{"province":[108962]},"status":"unchecked"}
+{"id":212517,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠣᠰᠧᠲ\u180Bᠢ","roman":"umaratu osēt1i","cyrillic":["Умард Осети","Умард Осет"],"en":"North Ossetia","kind":"name","names":["province"],"within":{"province":[109182]},"status":"unchecked"}
+{"id":212518,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠧᠦ\u180Bᠷᠣᠫᠠ","roman":"umaratu ēü1ropa","cyrillic":["Умард Европ"],"en":"Northern Europe","kind":"name","names":["region"],"status":"unchecked"}
+{"id":212519,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠬᠠᠸᠬᠠᠽ","roman":"umaratu qawqaz","cyrillic":["Умард Кавказ"],"en":"North Caucasus","kind":"name","names":["region"],"within":{"region":[109182]},"status":"unchecked"}
+{"id":212520,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠬᠢᠲᠠᠳ","roman":"umaratu qitad","cyrillic":["Умард Хятад"],"en":"North China","kind":"name","names":["region"],"within":{"region":[108904]},"status":"unchecked"}
 {"id":109096,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠮᠠᠻᠧᠳᠣᠨ\u180B","roman":"umaratu makhēdon1","cyrillic":["Умард Македон"],"en":"North Macedonia","kind":"name","names":["country"],"code":"MK","status":"unchecked"}
+{"id":212521,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠮᠥᠰᠦᠨ ᠳᠠᠯᠠᠢ","roman":"umaratu mösün dalai","cyrillic":["Умард мөсөн далай"],"en":"Arctic Ocean","kind":"name","names":["ocean"],"status":"unchecked"}
 {"id":109049,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠰᠣᠯᠤᠩᠭᠤᠰ","roman":"umaratu solungγus","cyrillic":["Умард Солонгос"],"en":"North Korea","kind":"name","names":["country"],"code":"KP","status":"unchecked"}
+{"id":212522,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠲᠡᠩᠭᠢᠰ","roman":"umaratu tenggis","cyrillic":["Умард тэнгис"],"en":"North Sea","kind":"name","names":["sea"],"status":"unchecked"}
+{"id":212523,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠲᠤᠢᠯ","roman":"umaratu tuil","cyrillic":["Умард туйл"],"en":"North Pole","kind":"name","names":["place"],"status":"unchecked"}
+{"id":212524,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠳ\u180Bᠠᠻᠣᠲ\u180Bᠠ","roman":"umaratu d1akhot1a","cyrillic":["Умард Дакота"],"en":"North Dakota","kind":"name","names":["province"],"within":{"province":[109266]},"status":"unchecked"}
+{"id":212525,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠴᠣᠯᠯᠠ","roman":"umaratu čolla","cyrillic":["Умард Чолла"],"en":"North Jeolla","kind":"name","names":["province"],"within":{"province":[109050]},"status":"unchecked"}
+{"id":212526,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠴᠦᠩᠴᠣᠨ","roman":"umaratu čüngčon","cyrillic":["Умард Чүнчон"],"en":"North Chungcheong","kind":"name","names":["province"],"within":{"province":[109050]},"status":"unchecked"}
+{"id":212527,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠵᠦᠭ","roman":"umaratu ǰüg","cyrillic":["умард зүг"],"en":"north","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212528,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠶᠤᠸᠠᠨ","roman":"umaratu yuwan","cyrillic":["Умард Юань"],"en":"Northern Yuan","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":212529,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠷᠠᠢᠨ\u180B᠆ᠸᠧᠰᠲ\u180Bᠹᠠᠯᠧᠨ\u180B","roman":"umaratu rain1=wēst1falēn1","cyrillic":["Умард Райн-Вестфален"],"en":"North Rhine-Westphalia","kind":"name","names":["province"],"within":{"province":[108921]},"status":"unchecked"}
+{"id":212530,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠻᠠᠷᠣᠯᠢᠨᠠ","roman":"umaratu kharolina","cyrillic":["Умард Каролина"],"en":"North Carolina","kind":"name","names":["province"],"within":{"province":[109266]},"status":"unchecked"}
+{"id":212531,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠻᠠᠽᠠᠬᠰᠲ\u180Bᠠᠨ\u180B","roman":"umaratu khazaqst1an1","cyrillic":["Умард Казахстан"],"en":"North Kazakhstan Region","kind":"name","names":["region","province"],"within":{"region":[109056],"province":[109056]},"status":"unchecked"}
+{"id":212532,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠻᠶᠣᠨ\u180Bᠰᠠᠩ","roman":"umaratu khyon1sang","cyrillic":["Умард Кёнсан"],"en":"North Gyeongsang","kind":"name","names":["province"],"within":{"province":[109050]},"status":"unchecked"}
+{"id":212533,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ ᠾᠣᠯᠯᠠᠨ\u180Bᠳ\u180B","roman":"umaratu hollan1d1","cyrillic":["Умард Холланд"],"en":"North Holland","kind":"name","names":["province"],"within":{"province":[109136]},"status":"unchecked"}
 {"id":150482,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ᠆ᠣᠳᠤ","roman":"umaratu=odu","cyrillic":["Умард-Од"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
+{"id":212534,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤ\u180Eᠶᠢᠨ ᠶᠡᠬᠡ ᠳᠠᠢᠨ","roman":"umaratu-yin yeke dain","cyrillic":["Умардын их дайн"],"en":"Great Northern War","kind":"name","names":["event"],"status":"unchecked"}
 {"id":199647,"lang":"mn","bichig":"ᠤᠮᠠᠷᠠᠲᠤᠨ᠆ᠣᠳᠤ","roman":"umaratun=odu","cyrillic":["Умардын-Од"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190212,"lang":"mn","bichig":"ᠤᠮᠠᠷᠭᠠᠵᠢ","roman":"umarγaǰi","cyrillic":["Омаргажы"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190213,"lang":"mn","bichig":"ᠤᠮᠠᠷᠭᠢᠯᠢᠮᠢ","roman":"umarγilimi","cyrillic":["Омаргылыми"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1462,6 +1558,7 @@
 {"id":105449,"lang":"mn","bichig":"ᠤᠮᠳᠠ ᠳᠠᠷᠠᠰᠤ","roman":"umda darasu","cyrillic":["умд дарс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105465,"lang":"mn","bichig":"ᠤᠮᠳᠠ ᠳᠠᠷᠠᠰᠤ","roman":"umda darasu","cyrillic":["унд дарс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105469,"lang":"mn","bichig":"ᠤᠮᠳᠠ ᠴᠠᠢ","roman":"umda čai","cyrillic":["унд цай"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212535,"lang":"mn","bichig":"ᠤᠮᠳᠠᠨ\u180Eᠤ ᠤᠰᠤ","roman":"umdan-u usu","cyrillic":["ундны ус"],"en":"drinking water","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7866,"lang":"mn","bichig":"ᠤᠮᠳᠠᠭ\u180Eᠠ","roman":"umdaγ-a","cyrillic":["ундаа"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":105472,"lang":"mn","bichig":"ᠤᠮᠳᠠᠭ\u180Eᠠ ᠴᠡᠢᠳᠡᠮ","roman":"umdaγ-a čeidem","cyrillic":["ундаа цийдэм"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":7867,"lang":"mn","bichig":"ᠤᠮᠳᠠᠭᠠᠨ","roman":"umdaγan","cyrillic":["умдаан","ундаан"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1502,6 +1599,7 @@
 {"id":190108,"lang":"mn","bichig":"ᠤᠯᠠ","roman":"ula","cyrillic":["Ола"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":105412,"lang":"mn","bichig":"ᠤᠯᠠ ᠦᠨᠳᠦᠰᠦ","roman":"ula ündüsü","cyrillic":["ул үндэс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":100855,"lang":"mn","bichig":"ᠤᠯᠠ ᠦᠭᠡᠢ","roman":"ula ügei","cyrillic":["улгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212536,"lang":"mn","bichig":"ᠤᠯᠠ ᠪᠣᠣᠪᠤ","roman":"ula boobu","cyrillic":["ул боов"],"en":"sole-shaped festive pastry","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":105407,"lang":"mn","bichig":"ᠤᠯᠠ ᠮᠥᠷ","roman":"ula mör","cyrillic":["ул мөр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105408,"lang":"mn","bichig":"ᠤᠯᠠ ᠰᠠᠭᠤᠷᠢ","roman":"ula saγuri","cyrillic":["ул суурь"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105409,"lang":"mn","bichig":"ᠤᠯᠠ ᠲᠠᠪᠠᠭ","roman":"ula tabaγ","cyrillic":["ул таваг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
@@ -1553,6 +1651,10 @@
 {"id":7914,"lang":"mn","bichig":"ᠤᠯᠠᠪᠠᠰ","roman":"ulabas","cyrillic":["улбас"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":105424,"lang":"mn","bichig":"ᠤᠯᠠᠪᠠᠰ ᠤᠯᠠᠪᠠᠰ","roman":"ulabas ulabas","cyrillic":["улбас улбас"],"kind":"pair","pos":["mimetic"],"status":"unchecked"}
 {"id":7915,"lang":"mn","bichig":"ᠤᠯᠠᠪᠤᠷ","roman":"ulabur","cyrillic":["улбар"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212537,"lang":"mn","bichig":"ᠤᠯᠠᠪᠤᠷ ᠤᠯᠠᠭᠠᠨ","roman":"ulabur ulaγan","cyrillic":["улбар улаан"],"en":"orange red","kind":"phrase","pos":["adjective"],"status":"unchecked"}
+{"id":212538,"lang":"mn","bichig":"ᠤᠯᠠᠪᠤᠷ ᠰᠢᠷ\u180Eᠠ","roman":"ulabur sir-a","cyrillic":["улбар шар"],"en":"orange","kind":"phrase","pos":["adjective"],"status":"unchecked"}
+{"id":212539,"lang":"mn","bichig":"ᠤᠯᠠᠪᠤᠷ ᠰᠢᠷ\u180Eᠠ ᠬᠤᠪᠢᠰᠬᠠᠯ","roman":"ulabur sir-a qubisqal","cyrillic":["Улбар шар хувьсгал"],"en":"Orange Revolution","kind":"name","names":["event"],"status":"unchecked"}
+{"id":212540,"lang":"mn","bichig":"ᠤᠯᠠᠪᠤᠷ ᠶᠠᠭᠠᠨ","roman":"ulabur yaγan","cyrillic":["улбар ягаан"],"en":"orange pink","kind":"phrase","pos":["adjective"],"status":"unchecked"}
 {"id":7916,"lang":"mn","bichig":"ᠤᠯᠠᠪᠤᠷᠲᠤᠬᠤ","roman":"ulaburtuqu","cyrillic":["улбартах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7917,"lang":"mn","bichig":"ᠤᠯᠠᠪᠴᠢ","roman":"ulabči","cyrillic":["улавч","уулавч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7918,"lang":"mn","bichig":"ᠤᠯᠠᠪᠴᠢᠭᠤᠷ","roman":"ulabčiγur","cyrillic":["улавчуур"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1563,17 +1665,78 @@
 {"id":7922,"lang":"mn","bichig":"ᠤᠯᠠᠭ\u180Eᠠ","roman":"ulaγ-a","cyrillic":["улаа"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7923,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ","roman":"ulaγan","cyrillic":["улаан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":131536,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ","roman":"ulaγan","cyrillic":["Улаан"],"kind":"name","names":["person"],"bearers":138,"status":"unchecked"}
+{"id":212541,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠠᠯᠴᠢᠭᠤᠷᠲᠠᠨ\u180Eᠤ ᠪᠣᠰᠤᠯᠭ\u180Eᠠ","roman":"ulaγan alčiγurtan-u bosulγ-a","cyrillic":["Улаан алчууртны бослого"],"en":"Red Turban Rebellions","kind":"name","names":["event"],"status":"unchecked"}
+{"id":212542,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠠᠰᠠᠷ\u180Eᠤᠨ ᠵᠡᠭᠦᠳᠦ","roman":"ulaγan asar-un ǰegüdü","cyrillic":["Улаан асрын зүүд"],"en":"Dream of the Red Chamber","kind":"name","names":["book"],"status":"unchecked"}
+{"id":212543,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠠᠷᠮᠢ","roman":"ulaγan armi","cyrillic":["Улаан Арми"],"en":"Red Army","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212544,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠡᠰ","roman":"ulaγan es","cyrillic":["улаан эс"],"en":"red blood cell","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212545,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠡᠰᠡᠷᠭᠡᠨ\u180Eᠡ","roman":"ulaγan esergen-e","cyrillic":["улаан эсэргэнэ"],"en":"scarlet fever","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212546,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠡᠷᠭᠢ\u180Eᠶᠢᠨ ᠷᠠᠰᠢᠶᠠᠨ","roman":"ulaγan ergi-yin rasiyan","cyrillic":["Улаан эргийн рашаан"],"kind":"name","names":["spring"],"status":"unchecked"}
+{"id":212547,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠣᠳᠤ","roman":"ulaγan odu","cyrillic":["Улаан од"],"en":"Red Star","kind":"name","names":["press"],"status":"unchecked"}
+{"id":212548,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠥᠨᠳᠡᠭᠡᠨ\u180Eᠦ ᠪᠠᠶᠠᠷ","roman":"ulaγan öndegen-ü bayar","cyrillic":["Улаан өндөгний баяр"],"en":"Easter","kind":"name","names":["holiday"],"status":"unchecked"}
+{"id":212549,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠦᠨᠡᠭᠡ","roman":"ulaγan ünege","cyrillic":["улаан үнэг"],"en":"red fox","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212550,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠨᠠᠭᠤᠷ","roman":"ulaγan naγur","cyrillic":["Улаан нуур"],"en":"Ulaan","kind":"name","names":["lake"],"within":{"lake":[108463]},"status":"unchecked"}
+{"id":212551,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠨᠠᠴᠢᠨ\u180Eᠤ ᠭᠣᠣᠯ","roman":"ulaγan način-u γool","cyrillic":["Улаан начингийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212552,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠨᠢᠭᠤᠷ\u180Eᠢᠶᠠᠷ\u180Eᠢᠶᠠᠨ ᠠᠭᠤᠯᠵᠠᠬᠤ","roman":"ulaγan niγur-iyar-iyan aγulǰaqu","cyrillic":["улаан нүүрээрээ уулзах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":105413,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠨᠣᠭᠤᠭᠠᠨ","roman":"ulaγan noγuγan","cyrillic":["улаан ногоон"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
+{"id":212553,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠪᠤᠭᠤᠳᠠᠢ","roman":"ulaγan buγudai","cyrillic":["улаан буудай"],"en":"wheat","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212554,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠪᠤᠭᠤᠳᠠᠢ\u180Eᠶᠢᠨ ᠭᠤᠯᠢᠷ","roman":"ulaγan buγudai-yin γulir","cyrillic":["улаан буудайн гурил"],"en":"wheat flour","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212555,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠪᠤᠭᠤᠷᠤᠯ","roman":"ulaγan buγurul","cyrillic":["улаан буурал"],"en":"red roan","kind":"phrase","pos":["adjective"],"status":"unchecked"}
+{"id":212556,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠪᠤᠷᠬᠠᠨ","roman":"ulaγan burqan","cyrillic":["улаанбурхан"],"en":"measles","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212557,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠬᠠᠪᠢᠷᠭᠠᠨ ᠰᠠᠷᠠ","roman":"ulaγan qabirγan sara","cyrillic":["Улаан Хавирган Сар"],"en":"Red Crescent","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212558,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠬᠠᠭᠤᠳᠠᠰᠤ","roman":"ulaγan qaγudasu","cyrillic":["улаан хуудас"],"en":"red card","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212559,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠬᠠᠳ","roman":"ulaγan qad","cyrillic":["улаан хад"],"en":"redcurrant","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212560,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠬᠠᠳᠠᠨ\u180Eᠤ ᠪᠠᠢᠯᠳᠤᠭᠠᠨ","roman":"ulaγan qadan-u bailduγan","cyrillic":["Улаан хадны байлдаан"],"en":"Battle of Red Cliffs","kind":"name","names":["event"],"status":"unchecked"}
+{"id":212561,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠬᠡᠭᠡᠷ\u180Eᠡ","roman":"ulaγan keger-e","cyrillic":["улаан хээр"],"en":"red bay","kind":"phrase","pos":["adjective"],"status":"unchecked"}
+{"id":212562,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠬᠢᠰᠠᠭᠠᠨ\u180Eᠤ ᠭᠣᠣᠯ","roman":"ulaγan qisaγan-u γool","cyrillic":["Улаан хясааны гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212563,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠬᠣᠭᠤᠯᠠᠢ","roman":"ulaγan qoγulai","cyrillic":["улаан хоолой"],"en":"oesophagus","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212564,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠬᠣᠲᠠ","roman":"ulaγan qota","cyrillic":["Улаан хот","Улаанхот"],"en":"Ulanhot","kind":"name","names":["city"],"within":{"city":[21142]},"status":"unchecked"}
+{"id":212565,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠬᠦᠯᠦᠭᠲᠦ ᠪᠠᠭᠠᠲᠤᠷ","roman":"ulaγan külügtü baγatur","cyrillic":["Улаан хүлэгт баатар"],"kind":"name","names":["work"],"status":"unchecked"}
+{"id":212566,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠬᠦᠷᠡᠩ","roman":"ulaγan küreng","cyrillic":["улаан хүрэн"],"en":"reddish brown, maroon","kind":"phrase","pos":["adjective"],"status":"unchecked"}
+{"id":212567,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠭᠠᠯ","roman":"ulaγan γal","cyrillic":["улаан гал"],"en":"red Fire, third of the ten stems","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212568,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠭᠣᠣᠯ","roman":"ulaγan γool","cyrillic":["Улаан гол"],"en":"Red River","kind":"name","names":["river"],"within":{"river":[108904,109280]},"status":"unchecked"}
+{"id":212569,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠮᠠᠨᠵᠢᠨ","roman":"ulaγan manǰin","cyrillic":["улаан манжин"],"en":"beetroot","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212570,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠮᠠᠯᠠᠭᠠᠢᠲᠤ","roman":"ulaγan malaγaitu","cyrillic":["Улаан малгайт"],"en":"Little Red Riding Hood","kind":"name","names":["book"],"status":"unchecked"}
+{"id":212571,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠮᠥᠷᠡᠨ","roman":"ulaγan mören","cyrillic":["Улаан мөрөн"],"en":"Red River","kind":"name","names":["river"],"within":{"river":[109280]},"status":"unchecked"}
+{"id":212572,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠯᠣᠣᠯᠢ","roman":"ulaγan looli","cyrillic":["улаан лооль"],"en":"tomato","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212573,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠯᠣᠣᠯᠢ\u180Eᠶᠢᠨ ᠰᠦᠮᠦᠰᠦ","roman":"ulaγan looli-yin sümüsü","cyrillic":["улаан лоолийн сүмс"],"en":"tomato sauce, ketchup","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212574,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠯᠤᠤᠪᠠᠩ","roman":"ulaγan luubang","cyrillic":["улаан лууван"],"en":"carrot","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212575,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠰᠠᠢᠷ\u180Eᠤᠨ ᠭᠣᠣᠯ","roman":"ulaγan sair-un γool","cyrillic":["Улаан сайрын гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212576,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠰᠢᠪᠠᠷᠲᠤ ᠨᠠᠭᠤᠷ","roman":"ulaγan sibartu naγur","cyrillic":["Улаан шаварт нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
+{"id":212577,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠰᠢᠷ\u180Eᠠ","roman":"ulaγan sir-a","cyrillic":["улаан шар"],"en":"orange, reddish yellow","kind":"phrase","pos":["adjective"],"status":"unchecked"}
+{"id":212578,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠲᠠᠢᠭ\u180Eᠠ","roman":"ulaγan taiγ-a","cyrillic":["Улаан тайга"],"en":"Ulaan Taiga","kind":"name","names":["range"],"within":{"range":[108469]},"status":"unchecked"}
+{"id":212579,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠲᠠᠢᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠳᠠᠷᠬᠠᠨ ᠴᠠᠭᠠᠵᠠᠲᠤ ᠭᠠᠵᠠᠷ","roman":"ulaγan taiγ-a-yin darqan čaγaǰatu γaǰar","cyrillic":["Улаан тайгын дархан цаазат газар"],"en":"Ulaan Taiga Strictly Protected Area","kind":"name","names":["park"],"within":{"park":[108469]},"status":"unchecked"}
+{"id":212580,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠲᠠᠯᠠᠪᠠᠢ","roman":"ulaγan talabai","cyrillic":["Улаан талбай"],"en":"Red Square","kind":"name","names":["street"],"within":{"street":[109182]},"status":"unchecked"}
+{"id":212581,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠲᠡᠩᠭᠢᠰ","roman":"ulaγan tenggis","cyrillic":["Улаан тэнгис"],"en":"Red Sea","kind":"name","names":["sea"],"status":"unchecked"}
+{"id":212582,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠲᠣᠭᠤᠰᠬ\u180Eᠠ","roman":"ulaγan toγusq-a","cyrillic":["улаан тоосго"],"en":"red brick","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212583,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠲᠣᠯᠤᠭᠠᠢ\u180Eᠶᠢᠨ ᠷᠠᠰᠢᠶᠠᠨ","roman":"ulaγan toluγai-yin rasiyan","cyrillic":["Улаан толгойн рашаан"],"kind":"name","names":["spring"],"status":"unchecked"}
+{"id":212584,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠲᠦᠷᠢᠰᠦ","roman":"ulaγan türisü","cyrillic":["улаан түрс"],"en":"red caviar","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212585,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠳ\u180Bᠢᠫᠯᠤᠮ","roman":"ulaγan d1iplum","cyrillic":["улаан диплом"],"en":"diploma with honours","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212586,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠳᠠᠪᠠᠭᠠᠨ\u180Eᠤ ᠭᠣᠣᠯ","roman":"ulaγan dabaγan-u γool","cyrillic":["Улаан давааны гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212587,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠳᠠᠷᠠᠰᠤ","roman":"ulaγan darasu","cyrillic":["улаан дарс"],"en":"red wine","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212588,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠴᠠᠢ","roman":"ulaγan čai","cyrillic":["улаан цай"],"en":"black tea","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":105414,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠴᠠᠢᠮ\u180Eᠠ","roman":"ulaγan čaim-a","cyrillic":["улаан цайм"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
+{"id":212589,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠴᠢᠨᠵᠦᠦ","roman":"ulaγan činǰüü","cyrillic":["улаан чинжүү"],"en":"red pepper","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212590,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠴᠢᠪᠠᠭ\u180Eᠠ","roman":"ulaγan čibaγ-a","cyrillic":["улаан чавга"],"en":"jujube","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212591,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠴᠢᠯᠠᠭᠤᠨ\u180Eᠤ ᠭᠣᠣᠯ","roman":"ulaγan čilaγun-u γool","cyrillic":["Улаан чулууны гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212592,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠴᠢᠯᠠᠭᠤᠲᠤ\u180Eᠶᠢᠨ ᠨᠠᠭᠤᠷ","roman":"ulaγan čilaγutu-yin naγur","cyrillic":["Улаан чулуутын нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
+{"id":212593,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠴᠢᠯᠠᠭᠤᠲᠤ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"ulaγan čilaγutu-yin γool","cyrillic":["Улаан чулуутын гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212594,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠴᠢᠯᠠᠭᠤᠲᠤ\u180Eᠶᠢᠨ ᠷᠠᠰᠢᠶᠠᠨ","roman":"ulaγan čilaγutu-yin rasiyan","cyrillic":["Улаан чулуутын рашаан"],"kind":"name","names":["spring"],"status":"unchecked"}
+{"id":212595,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠴᠢᠳᠬᠤᠯᠠᠩ","roman":"ulaγan čidqulang","cyrillic":["Улаан цутгалан"],"en":"Ulaan Tsutgalan waterfall","kind":"name","names":["water"],"within":{"water":[108462]},"status":"unchecked"}
+{"id":212596,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠵᠠᠭᠠᠯᠮᠠᠢ","roman":"ulaγan ǰaγalmai","cyrillic":["Улаан Загалмай"],"en":"Red Cross","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212597,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠶᠠᠭᠠᠨ","roman":"ulaγan yaγan","cyrillic":["улаан ягаан"],"en":"reddish pink","kind":"phrase","pos":["adjective"],"status":"unchecked"}
+{"id":212598,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠻᠾᠮᠧᠷ","roman":"ulaγan khhmēr","cyrillic":["Улаан Кхмер"],"en":"Khmer Rouge","kind":"name","names":["party"],"status":"unchecked"}
+{"id":212599,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ ᠽᠠᠨᠳᠠᠨ","roman":"ulaγan zandan","cyrillic":["улаан зандан"],"en":"red sandalwood","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":108717,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ᠆ᠠᠭᠤᠯᠠ","roman":"ulaγan=aγula","cyrillic":["Улаан-Уул"],"en":"Ulaan-Uul","kind":"name","names":["soum"],"within":{"soum":[108469]},"status":"unchecked"}
 {"id":157412,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ᠆ᠡᠪᠦᠭᠡᠨ","roman":"ulaγan=ebüγen","cyrillic":["Улаан-Өвгөн"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":131547,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ᠆ᠡᠰᠢᠭᠡ","roman":"ulaγan=esiγe","cyrillic":["Улаан-Ишиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":145234,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ᠆ᠣᠳᠤ","roman":"ulaγan=odu","cyrillic":["Улаан-Од"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":131554,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ᠆ᠤᠬᠤᠨ\u180Eᠠ","roman":"ulaγan=uqun-a","cyrillic":["Улаан-Ухна"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":199540,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ᠆ᠥᠬᠢᠨ","roman":"ulaγan=öqin","cyrillic":["Улаан-Охин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212600,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ᠆ᠦᠳᠡ","roman":"ulaγan=üde","cyrillic":["Улаан-Үд","Улаан-Үдэ","Улан-Удэ"],"en":"Ulan-Ude","kind":"name","names":["city"],"within":{"city":[214650]},"status":"unchecked"}
 {"id":7924,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ\u180Eᠠ","roman":"ulaγan-a","cyrillic":["улаагана"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":131537,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ\u180Eᠠ","roman":"ulaγan-a","cyrillic":["Улаанаа"],"kind":"name","names":["person"],"bearers":144,"status":"unchecked"}
 {"id":199541,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ\u180Eᠠ","roman":"ulaγan-a","cyrillic":["Улаана"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212601,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ\u180Eᠤ ᠱᠠᠰᠢᠨ","roman":"ulaγan-u šasin","cyrillic":["улааны шашин"],"en":"Red Hat Buddhism","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7925,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨ\u180Eᠤ\u180Eᠬᠢᠨ","roman":"ulaγan-u-qin","cyrillic":["улааныхан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":131538,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠠᠢ","roman":"ulaγanai","cyrillic":["Улаанай"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
 {"id":7926,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠤᠳ","roman":"ulaγanud","cyrillic":["улаанууд"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1584,19 +1747,35 @@
 {"id":199542,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠨᠳᠢ","roman":"ulaγanbandi","cyrillic":["Улаанбаньд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":108449,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ","roman":"ulaγanbaγatur","cyrillic":["Улаанбаатар"],"short":["УБ"],"en":"Ulaanbaatar","kind":"name","names":["capital"],"within":{"capital":[108813]},"status":"unchecked"}
 {"id":131539,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ","roman":"ulaγanbaγatur","cyrillic":["Улаанбаатар"],"kind":"name","names":["person"],"bearers":74,"status":"unchecked"}
+{"id":212602,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠡᠷᠳᠡᠮ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"ulaγanbaγatur erdem yeke surγaγuli","cyrillic":["Улаанбаатар Эрдэм их сургууль"],"en":"Ulaanbaatar Erdem University","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212603,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠬᠡᠪᠢᠰ","roman":"ulaγanbaγatur kebis","cyrillic":["Улаанбаатар хивс"],"en":"Ulaanbaatar Carpet","kind":"name","names":["company"],"status":"unchecked"}
+{"id":212604,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠬᠣᠲᠠ\u180Eᠶᠢᠨ ᠪᠠᠩᠻᠢ","roman":"ulaγanbaγatur qota-yin bangkhi","cyrillic":["Улаанбаатар хотын банк"],"en":"Ulaanbaatar City Bank","kind":"name","names":["company"],"status":"unchecked"}
+{"id":212605,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠬᠣᠲᠠ\u180Eᠶᠢᠨ ᠮᠦᠽᠧᠢ","roman":"ulaγanbaγatur qota-yin müzēi","cyrillic":["Улаанбаатар хотын музей"],"en":"Ulaanbaatar City Museum","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":109477,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠬᠣᠲᠠ\u180Eᠶᠢᠨ ᠵᠠᠬᠢᠷᠤᠭᠴᠢ","roman":"ulaγanbaγatur qota-yin ǰaqiruγči","cyrillic":["Улаанбаатар хотын Захирагч"],"kind":"name","names":["body"],"status":"unchecked"}
 {"id":109478,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠬᠣᠲᠠ\u180Eᠶᠢᠨ ᠵᠠᠬᠢᠷᠤᠭᠴᠢ\u180Eᠶᠢᠨ ᠠᠵᠢᠯ\u180Eᠤᠨ ᠠᠯᠪᠠ","roman":"ulaγanbaγatur qota-yin ǰaqiruγči-yin aǰil-un alba","cyrillic":["Улаанбаатар хотын Захирагчийн ажлын алба"],"kind":"name","names":["body"],"status":"unchecked"}
-{"id":109558,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠲᠡᠮᠦᠷ ᠵᠠᠮ","roman":"ulaγanbaγatur temür ǰam","cyrillic":["Улаанбаатар төмөр зам"],"short":["УБТЗ"],"en":"Ulaanbaatar Railway","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109588,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠳᠤᠯᠠᠭᠠᠨ\u180Eᠤ ᠰᠦᠯᠵᠢᠶ\u180Eᠡ","roman":"ulaγanbaγatur dulaγan-u sülǰiy-e","cyrillic":["Улаанбаатар дулааны сүлжээ"],"short":["УБДС"],"en":"Ulaanbaatar District Heating Network","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109587,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠴᠠᠬᠢᠯᠭᠠᠨ ᠲᠦᠭᠡᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶ\u180Eᠡ","roman":"ulaγanbaγatur čaqilγan tügegekü sülǰiy-e","cyrillic":["Улаанбаатар цахилгаан түгээх сүлжээ"],"short":["УБЦТС"],"en":"Ulaanbaatar Electricity Distribution Network","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212606,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠭᠤᠯᠢᠷ","roman":"ulaγanbaγatur γulir","cyrillic":["Улаанбаатар гурил"],"kind":"name","names":["company"],"status":"unchecked"}
+{"id":212607,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠲᠠᠢᠮᠰ","roman":"ulaγanbaγatur taims","cyrillic":["Улаанбаатар таймс"],"en":"Ulaanbaatar Times","kind":"name","names":["press"],"status":"unchecked"}
+{"id":109558,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠲᠡᠮᠦᠷ ᠵᠠᠮ","roman":"ulaγanbaγatur temür ǰam","cyrillic":["Улаанбаатар төмөр зам"],"short":["УБТЗ"],"en":"Ulaanbaatar Railway","kind":"name","names":["body","company"],"status":"unchecked"}
+{"id":212608,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠲᠧᠯᠧᠸᠢᠽ","roman":"ulaγanbaγatur tēlēwiz","cyrillic":["Улаанбаатар телевиз"],"short":["УБС"],"kind":"name","names":["press"],"status":"unchecked"}
+{"id":109588,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠳᠤᠯᠠᠭᠠᠨ\u180Eᠤ ᠰᠦᠯᠵᠢᠶ\u180Eᠡ","roman":"ulaγanbaγatur dulaγan-u sülǰiy-e","cyrillic":["Улаанбаатар дулааны сүлжээ"],"short":["УБДС"],"en":"Ulaanbaatar District Heating Network","kind":"name","names":["body","company"],"status":"unchecked"}
+{"id":109587,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠴᠠᠬᠢᠯᠭᠠᠨ ᠲᠦᠭᠡᠭᠡᠬᠦ ᠰᠦᠯᠵᠢᠶ\u180Eᠡ","roman":"ulaγanbaγatur čaqilγan tügegekü sülǰiy-e","cyrillic":["Улаанбаатар цахилгаан түгээх сүлжээ"],"short":["УБЦТС"],"en":"Ulaanbaatar Electricity Distribution Network","kind":"name","names":["body","company"],"status":"unchecked"}
+{"id":212609,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠴᠢᠭᠤᠯᠭ\u180Eᠠ","roman":"ulaγanbaγatur čiγulγ-a","cyrillic":["Улаанбаатар чуулга"],"en":"Ulaanbaatar Ensemble","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212610,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ ᠵᠣᠴᠢᠳ ᠪᠠᠭᠤᠳᠠᠯ","roman":"ulaγanbaγatur ǰočid baγudal","cyrillic":["Улаанбаатар зочид буудал"],"kind":"name","names":["company"],"status":"unchecked"}
+{"id":212611,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"ulaγanbaγatur-un yeke surγaγuli","cyrillic":["Улаанбаатарын их сургууль","Улаанбаатар их сургууль"],"short":["УБИС"],"en":"University of Ulaanbaatar","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212612,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ\u180Eᠤᠨ ᠷᠠᠰᠢᠶᠠᠨ","roman":"ulaγanbaγatur-un rasiyan","cyrillic":["Улаанбаатарын рашаан"],"kind":"name","names":["spring"],"within":{"spring":[108449]},"status":"unchecked"}
 {"id":157413,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠲᠤ","roman":"ulaγanbatu","cyrillic":["Улаанбат"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":108565,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠳᠠᠷᠠᠬᠤ","roman":"ulaγanbadaraqu","cyrillic":["Улаанбадрах"],"en":"Ulaanbadrakh","kind":"name","names":["soum"],"within":{"soum":[108457]},"status":"unchecked"}
 {"id":131540,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠳᠠᠷᠠᠬᠤ","roman":"ulaγanbadaraqu","cyrillic":["Улаанбадрах"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":131542,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠠᠷ","roman":"ulaγanbar","cyrillic":["Улаанбар"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":199544,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠢᠮᠪᠠ","roman":"ulaγanbimba","cyrillic":["Улаанбямба"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212613,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠤᠬ\u180Eᠠ","roman":"ulaγanbuq-a","cyrillic":["Улаанбух"],"en":"Ulan Buh Desert","kind":"name","names":["desert"],"within":{"desert":[108502,210800]},"status":"unchecked"}
 {"id":199543,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠤᠮ","roman":"ulaγanbum","cyrillic":["Улаанбум"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212614,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠤᠳᠤᠩ","roman":"ulaγanbudung","cyrillic":["Улаанбудан","Улаанбутан"],"en":"Ulan Butong","kind":"name","names":["place"],"within":{"place":[212616]},"status":"unchecked"}
+{"id":212615,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠪᠤᠳᠤᠩ\u180Eᠤᠨ ᠲᠤᠯᠤᠭᠠᠨ","roman":"ulaγanbudung-un tuluγan","cyrillic":["Улаанбудангийн тулаан","Улаанбудангийн тулалдаан"],"en":"Battle of Ulan Butung","kind":"name","names":["event"],"status":"unchecked"}
 {"id":199554,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠬᠠᠳᠠ","roman":"ulaγanqada","cyrillic":["Улаанхад"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212616,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠬᠠᠳᠠ","roman":"ulaγanqada","cyrillic":["Улаанхад"],"en":"Ulanhad (Chifeng)","kind":"name","names":["city"],"within":{"city":[212883]},"status":"unchecked"}
 {"id":131559,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠬᠡᠦᠬᠡᠨ","roman":"ulaγanqeüqen","cyrillic":["Улаанхүүхэн"],"kind":"name","names":["person"],"bearers":108,"status":"unchecked"}
+{"id":212617,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠬᠣᠰᠢᠭᠤᠨ\u180Eᠤ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"ulaγanqosiγun-u tululduγan","cyrillic":["Улаанхошууны тулалдаан"],"en":"Battle of the Bloody Hills","kind":"name","names":["event"],"status":"unchecked"}
 {"id":131557,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠬᠤᠰᠤ","roman":"ulaγanqusu","cyrillic":["Улаанхус"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":131555,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠬᠤᠸᠠᠷ","roman":"ulaγanquwar","cyrillic":["Улаанхуар"],"kind":"name","names":["person"],"origin":["mn","zh"],"bearers":1,"status":"unchecked"}
 {"id":131556,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠬᠤᠸᠠᠷᠠᠩ","roman":"ulaγanquwarang","cyrillic":["Улаанхуаран"],"kind":"name","names":["person"],"origin":["mn","mnc"],"status":"unchecked"}
@@ -1624,7 +1803,8 @@
 {"id":131546,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠳᠡᠭᠦᠦ","roman":"ulaγandeγüü","cyrillic":["Улаандүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199553,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠳᠣᠯᠣᠭᠠᠢ","roman":"ulaγandoloγai","cyrillic":["Улаантолгой"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199548,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠳᠣᠯᠭᠠᠷ","roman":"ulaγandolγar","cyrillic":["Улаандолгор"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":7936,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠴᠠᠪ","roman":"ulaγančab","cyrillic":["Улаанцав"],"en":"Ulanqab","kind":"name","names":["aimag"],"status":"unchecked"}
+{"id":7936,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠴᠠᠪ","roman":"ulaγančab","cyrillic":["Улаанцав"],"en":"Ulanqab","kind":"name","names":["city","aimag"],"within":{"city":[212883]},"status":"unchecked"}
+{"id":212618,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠴᠠᠪ\u180Eᠤᠨ ᠴᠢᠭᠤᠯᠭᠠᠨ","roman":"ulaγančab-un čiγulγan","cyrillic":["Улаанцавын чуулган"],"en":"Ulanqab League","kind":"name","names":["aimag"],"within":{"aimag":[212883]},"status":"unchecked"}
 {"id":131561,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠴᠡᠴᠡᠭ","roman":"ulaγančečeγ","cyrillic":["Улаанцэцэг"],"kind":"name","names":["person"],"bearers":45,"status":"unchecked"}
 {"id":131560,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠴᠡᠷᠢᠩ","roman":"ulaγančering","cyrillic":["Улаанцэрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199557,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠴᠢᠯᠠᠭᠤᠨ","roman":"ulaγančilaγun","cyrillic":["Улаанчулуун"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1634,7 +1814,9 @@
 {"id":199549,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠵᠢᠷᠭᠠᠯ","roman":"ulaγanǰirγal","cyrillic":["Улаанжаргал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199551,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠨᠵᠣᠷᠢᠭ","roman":"ulaγanǰoriγ","cyrillic":["Улаанзориг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":108505,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠩᠬᠤᠰᠤ","roman":"ulaγangqusu","cyrillic":["Улаанхус"],"en":"Ulaankhus","kind":"name","names":["soum"],"within":{"soum":[108451]},"status":"unchecked"}
+{"id":212619,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠩᠬᠦ\u180Bᠦ","roman":"ulaγangqü1ü","cyrillic":["Улаанхүү"],"en":"Ulanhu","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":108688,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠩᠭᠣᠮ","roman":"ulaγangγom","cyrillic":["Улаангом"],"en":"Ulaangom","kind":"name","names":["city","soum"],"within":{"city":[108467],"soum":[108467]},"status":"checked","reviews":[{"by":1,"date":"2026-12-16","basis":"reviewed"}]}
+{"id":212620,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠩᠭᠣᠮ ᠫᠣᠯᠢᠲ\u180Bᠧᠬᠨᠢᠻ ᠻᠣᠯᠯᠧᠵᠢ","roman":"ulaγangγom polit1ēqnikh khollēǰi","cyrillic":["Улаангом политехник коллеж"],"kind":"name","names":["school"],"status":"unchecked"}
 {"id":7938,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠪᠤᠷ","roman":"ulaγabur","cyrillic":["улаавар"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7939,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠪᠲᠤᠷ","roman":"ulaγabtur","cyrillic":["улаавтар"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7940,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠪᠲᠤᠷᠬᠠᠨ","roman":"ulaγabturqan","cyrillic":["улаавтархан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -1643,10 +1825,15 @@
 {"id":7942,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠭᠴᠢ","roman":"ulaγaγči","cyrillic":["улаагч"],"kind":"word","pos":["adjective"],"status":"unchecked","unstableN":true}
 {"id":7943,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠭᠴᠢᠨ","roman":"ulaγaγčin","cyrillic":["улаагчин"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":131532,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠭᠴᠢᠨ","roman":"ulaγaγčin","cyrillic":["Улаагчин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212621,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠭᠴᠢᠨ ᠭᠠᠯ","roman":"ulaγaγčin γal","cyrillic":["улаагчин гал"],"en":"pale red Fire, fourth of the ten stems","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212622,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠭᠴᠢᠨ ᠭᠣᠣᠯ","roman":"ulaγaγčin γool","cyrillic":["Улаагчин гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212623,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠭᠴᠢᠨ\u180Eᠤ ᠬᠠᠷ\u180Eᠠ ᠨᠠᠭᠤᠷ","roman":"ulaγaγčin-u qar-a naγur","cyrillic":["Улаагчны хар нуур"],"kind":"name","names":["lake"],"within":{"lake":[108460]},"status":"unchecked"}
+{"id":212624,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠭᠴᠢᠨ\u180Eᠤ ᠭᠣᠣᠯ","roman":"ulaγaγčin-u γool","cyrillic":["Улаагчны гол"],"kind":"name","names":["river"],"within":{"river":[108460]},"status":"unchecked"}
 {"id":7944,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠯᠠᠬᠤ","roman":"ulaγalaqu","cyrillic":["улаалах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7945,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠯᠠᠭᠤᠯᠬᠤ","roman":"ulaγalaγulqu","cyrillic":["улаалуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7946,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠯᠵᠠᠢ","roman":"ulaγalǰai","cyrillic":["улаалзай"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":131535,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠯᠵᠠᠢ","roman":"ulaγalǰai","cyrillic":["Улаалзай"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
+{"id":212625,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠯᠵᠠᠢ\u180Eᠶᠢᠨ ᠳᠠᠪᠠᠭ\u180Eᠠ","roman":"ulaγalǰai-yin dabaγ-a","cyrillic":["Улаалзайн даваа"],"en":"Ulaalzai Pass","kind":"name","names":["pass"],"within":{"pass":[108450]},"status":"unchecked"}
 {"id":7947,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠯᠵᠠᠭᠠᠨ\u180Eᠠ","roman":"ulaγalǰaγan-a","cyrillic":["улаалзгана"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":150475,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠯᠵᠠᠭᠠᠨ\u180Eᠠ","roman":"ulaγalǰaγan-a","cyrillic":["Улаалзгана"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":7948,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠯᠵᠢ","roman":"ulaγalǰi","cyrillic":["улаалж"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1665,6 +1852,7 @@
 {"id":7956,"lang":"mn","bichig":"ᠤᠯᠠᠭᠠᠷᠠᠭᠤᠯᠬᠤ","roman":"ulaγaraγulqu","cyrillic":["улааруулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":199560,"lang":"mn","bichig":"ᠤᠯᠠᠭᠪᠠᠨ","roman":"ulaγban","cyrillic":["Улагбан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":131562,"lang":"mn","bichig":"ᠤᠯᠠᠭᠫᠠᠨ","roman":"ulaγpan","cyrillic":["Улагпан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":4,"status":"unchecked"}
+{"id":212626,"lang":"mn","bichig":"ᠤᠯᠠᠭᠴᠢ","roman":"ulaγči","cyrillic":["Улагчи"],"en":"Ulaghchi","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":199561,"lang":"mn","bichig":"ᠤᠯᠠᠭᠸᠠᠨ","roman":"ulaγwan","cyrillic":["Улагван"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7957,"lang":"mn","bichig":"ᠤᠯᠠᠮ","roman":"ulam","cyrillic":["улам"],"kind":"word","pos":["adverb"],"status":"unchecked"}
 {"id":131563,"lang":"mn","bichig":"ᠤᠯᠠᠮ","roman":"ulam","cyrillic":["Улам"],"kind":"name","names":["person"],"status":"unchecked"}
@@ -1752,6 +1940,7 @@
 {"id":105419,"lang":"mn","bichig":"ᠤᠯᠠᠮᠵᠢᠯᠠᠯ ᠰᠢᠨᠡᠴᠢᠯᠡᠯ","roman":"ulamǰilal sinečilel","cyrillic":["уламжлал шинэчлэл"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":7967,"lang":"mn","bichig":"ᠤᠯᠠᠮᠵᠢᠯᠠᠯᠭ\u180Eᠠ","roman":"ulamǰilalγ-a","cyrillic":["уламжиллага"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7968,"lang":"mn","bichig":"ᠤᠯᠠᠮᠵᠢᠯᠠᠯᠲᠤ","roman":"ulamǰilaltu","cyrillic":["уламжлалт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212627,"lang":"mn","bichig":"ᠤᠯᠠᠮᠵᠢᠯᠠᠯᠲᠤ ᠠᠨᠠᠭᠠᠬᠤ ᠤᠬᠠᠭᠠᠨ","roman":"ulamǰilaltu anaγaqu uqaγan","cyrillic":["уламжлалт анагаах ухаан"],"en":"traditional medicine","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":131573,"lang":"mn","bichig":"ᠤᠯᠠᠮᠵᠢᠷᠭᠠᠯ","roman":"ulamǰirγal","cyrillic":["Уламжаргал"],"kind":"name","names":["person"],"bearers":51,"status":"unchecked"}
 {"id":157417,"lang":"mn","bichig":"ᠤᠯᠠᠮᠵᠢᠷᠭᠠᠯᠠᠩ","roman":"ulamǰirγalang","cyrillic":["Уламжаргалан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":199580,"lang":"mn","bichig":"ᠤᠯᠠᠮᠵᠣᠷᠢᠭ","roman":"ulamǰoriγ","cyrillic":["Уламзориг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1784,6 +1973,9 @@
 {"id":105428,"lang":"mn","bichig":"ᠤᠯᠠᠷᠢᠭᠰᠠᠨ ᠪᠠᠯᠠᠷᠠᠭᠰᠠᠨ","roman":"ulariγsan balaraγsan","cyrillic":["улирсан баларсан"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":105429,"lang":"mn","bichig":"ᠤᠯᠠᠷᠢᠭᠰᠠᠨ ᠵᠠᠪᠬᠠᠷᠠᠭᠰᠠᠨ","roman":"ulariγsan ǰabqaraγsan","cyrillic":["улирсан завхарсан"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":7990,"lang":"mn","bichig":"ᠤᠯᠠᠷᠢᠯ","roman":"ularil","cyrillic":["улирал"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212628,"lang":"mn","bichig":"ᠤᠯᠠᠷᠢᠯ ᠪᠦᠷᠢ","roman":"ularil büri","cyrillic":["улирал бүр"],"en":"every season, every quarter","kind":"phrase","pos":["adverb"],"status":"unchecked"}
+{"id":212629,"lang":"mn","bichig":"ᠤᠯᠠᠷᠢᠯ\u180Eᠤᠨ ᠠᠮᠠᠷᠠᠯᠲᠠ","roman":"ularil-un amaralta","cyrillic":["улирлын амралт"],"en":"term holidays","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212630,"lang":"mn","bichig":"ᠤᠯᠠᠷᠢᠯ\u180Eᠤᠨ ᠰᠢᠯᠭᠠᠯᠲᠠ","roman":"ularil-un silγalta","cyrillic":["улирлын шалгалт"],"en":"term examination","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7991,"lang":"mn","bichig":"ᠤᠯᠠᠷᠢᠯᠲᠠ","roman":"ularilta","cyrillic":["улиралт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7992,"lang":"mn","bichig":"ᠤᠯᠠᠷᠤ","roman":"ularu","cyrillic":["улар"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":199563,"lang":"mn","bichig":"ᠤᠯᠠᠻᠠ","roman":"ulakha","cyrillic":["Улака"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1791,6 +1983,7 @@
 {"id":7994,"lang":"mn","bichig":"ᠤᠯᠢᠩᠨᠠᠬᠤ","roman":"ulingnaqu","cyrillic":["улигнах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7995,"lang":"mn","bichig":"ᠤᠯᠢᠩᠬᠠᠢ","roman":"ulingqai","cyrillic":["улинхай"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7996,"lang":"mn","bichig":"ᠤᠯᠢᠩᠭᠠᠷ","roman":"ulingγar","cyrillic":["улингар"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212631,"lang":"mn","bichig":"ᠤᠯᠢᠬᠠᠨ ᠠᠭᠤᠯᠠ","roman":"uliqan aγula","cyrillic":["Ульхан уул"],"en":"Ulkhan Uul","kind":"name","names":["mountain"],"within":{"mountain":[108458]},"status":"unchecked"}
 {"id":7997,"lang":"mn","bichig":"ᠤᠯᠢᠬᠤ","roman":"uliqu","cyrillic":["улих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7998,"lang":"mn","bichig":"ᠤᠯᠢᠭ","roman":"uliγ","cyrillic":["улиг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":105427,"lang":"mn","bichig":"ᠤᠯᠢᠭ ᠬᠤᠯᠢᠭ","roman":"uliγ quliγ","cyrillic":["улиг хулиг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
@@ -1803,9 +1996,12 @@
 {"id":8003,"lang":"mn","bichig":"ᠤᠯᠢᠭᠲᠠᠢ","roman":"uliγtai","cyrillic":["улигтай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8004,"lang":"mn","bichig":"ᠤᠯᠢᠭᠲᠤ","roman":"uliγtu","cyrillic":["улигт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8005,"lang":"mn","bichig":"ᠤᠯᠢᠭᠳᠠᠬᠤ","roman":"uliγdaqu","cyrillic":["улигдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212632,"lang":"mn","bichig":"ᠤᠯᠢᠮ\u180Eᠤᠨ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"ulim-un tululduγan","cyrillic":["Ульмийн тулалдаан"],"en":"Battle of Ulm","kind":"name","names":["event"],"status":"unchecked"}
 {"id":8006,"lang":"mn","bichig":"ᠤᠯᠢᠮᠠᠷ","roman":"ulimar","cyrillic":["улимар"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8007,"lang":"mn","bichig":"ᠤᠯᠢᠯᠲᠠ","roman":"ulilta","cyrillic":["улилт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8008,"lang":"mn","bichig":"ᠤᠯᠢᠯᠳᠤᠬᠤ","roman":"ulilduqu","cyrillic":["улилдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212633,"lang":"mn","bichig":"ᠤᠯᠢᠲ\u180Bᠠᠦ\u180B","roman":"ulit1aü1","cyrillic":["Улытау"],"en":"Ulytau","kind":"name","names":["range"],"within":{"range":[109056]},"status":"unchecked"}
+{"id":212634,"lang":"mn","bichig":"ᠤᠯᠢᠴᠢ","roman":"uliči","cyrillic":["ульч"],"en":"Ulch","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":8009,"lang":"mn","bichig":"ᠤᠯᠢᠶ\u180Eᠠ","roman":"uliy-a","cyrillic":["улиа"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":140783,"lang":"mn","bichig":"ᠤᠯᠢᠶ\u180Eᠠ","roman":"uliy-a","cyrillic":["Оля"],"kind":"name","names":["person"],"bearers":11,"status":"unchecked"}
 {"id":190206,"lang":"mn","bichig":"ᠤᠯᠢᠶ\u180Eᠠ","roman":"uliy-a","cyrillic":["Олья"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1814,10 +2010,13 @@
 {"id":8010,"lang":"mn","bichig":"ᠤᠯᠢᠶᠠᠨ","roman":"uliyan","cyrillic":["улиан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8011,"lang":"mn","bichig":"ᠤᠯᠢᠶᠠᠩᠭᠠᠷ","roman":"uliyangγar","cyrillic":["улиангар"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8012,"lang":"mn","bichig":"ᠤᠯᠢᠶᠠᠰᠤ","roman":"uliyasu","cyrillic":["улиас"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212635,"lang":"mn","bichig":"ᠤᠯᠢᠶᠠᠰᠤ ᠮᠣᠳᠤ","roman":"uliyasu modu","cyrillic":["улиас мод"],"en":"poplar","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8013,"lang":"mn","bichig":"ᠤᠯᠢᠶᠠᠰᠤᠲᠠᠢ","roman":"uliyasutai","cyrillic":["улиастай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":108596,"lang":"mn","bichig":"ᠤᠯᠢᠶᠠᠰᠤᠲᠠᠢ","roman":"uliyasutai","cyrillic":["Улиастай"],"en":"Uliastai","kind":"name","names":["city","soum"],"within":{"city":[108460],"soum":[108460]},"status":"unchecked"}
 {"id":131605,"lang":"mn","bichig":"ᠤᠯᠢᠶᠠᠰᠤᠲᠠᠢ","roman":"uliyasutai","cyrillic":["Улиастай"],"kind":"name","names":["person"],"status":"unchecked"}
+{"id":212636,"lang":"mn","bichig":"ᠤᠯᠢᠶᠠᠰᠤᠲᠠᠢ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"uliyasutai-yin γool","cyrillic":["Улиастайн гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":131604,"lang":"mn","bichig":"ᠤᠯᠢᠶᠠᠰᠤᠲᠤ","roman":"uliyasutu","cyrillic":["Улиаст"],"kind":"name","names":["person"],"status":"unchecked"}
+{"id":212637,"lang":"mn","bichig":"ᠤᠯᠢᠶᠠᠰᠤᠲᠤ\u180Eᠶᠢᠨ ᠰᠢᠯᠢ","roman":"uliyasutu-yin sili","cyrillic":["Улиастын шил"],"en":"Uliastyn Shil","kind":"name","names":["range"],"within":{"range":[108467]},"status":"unchecked"}
 {"id":190172,"lang":"mn","bichig":"ᠤᠯᠢᠶᠤ","roman":"uliyu","cyrillic":["Олио"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190210,"lang":"mn","bichig":"ᠤᠯᠢᠶᠤᠱᠻᠠ","roman":"uliyuškha","cyrillic":["Олёшка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":8014,"lang":"mn","bichig":"ᠤᠯᠢᠷ","roman":"ulir","cyrillic":["улир"],"kind":"word","status":"unchecked"}
@@ -1839,6 +2038,7 @@
 {"id":8016,"lang":"mn","bichig":"ᠤᠯᠤᠤ","roman":"uluu","cyrillic":["улуу"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":190195,"lang":"mn","bichig":"ᠤᠯᠤᠬᠠᠢ","roman":"uluqai","cyrillic":["Олоохой"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190199,"lang":"mn","bichig":"ᠤᠯᠤᠬᠠᠨ","roman":"uluqan","cyrillic":["Олухан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212638,"lang":"mn","bichig":"ᠤᠯᠤᠭᠪᠧᠻ","roman":"uluγbēkh","cyrillic":["Улугбек"],"en":"Ulugh Beg","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":190175,"lang":"mn","bichig":"ᠤᠯᠤᠯᠪᠠᠭᠠᠲᠤᠷ","roman":"ululbaγatur","cyrillic":["Ололбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190176,"lang":"mn","bichig":"ᠤᠯᠤᠯᠳᠠ","roman":"ululda","cyrillic":["Ололт"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":8017,"lang":"mn","bichig":"ᠤᠯᠤᠰ","roman":"ulus","cyrillic":["улс"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1853,28 +2053,53 @@
 {"id":105435,"lang":"mn","bichig":"ᠤᠯᠤᠰ ᠭᠡᠷ","roman":"ulus ger","cyrillic":["улс гэр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105434,"lang":"mn","bichig":"ᠤᠯᠤᠰ ᠭᠦᠷᠦᠨ","roman":"ulus gürün","cyrillic":["улс гүрэн"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105440,"lang":"mn","bichig":"ᠤᠯᠤᠰ ᠲᠥᠷᠦ","roman":"ulus törü","cyrillic":["улс төр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212639,"lang":"mn","bichig":"ᠤᠯᠤᠰ ᠲᠥᠷᠦ ᠰᠤᠳᠤᠯᠤᠯ","roman":"ulus törü sudulul","cyrillic":["улс төр судлал"],"en":"political science","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212640,"lang":"mn","bichig":"ᠤᠯᠤᠰ ᠲᠥᠷᠦ\u180Eᠶᠢᠨ ᠨᠠᠮ","roman":"ulus törü-yin nam","cyrillic":["улс төрийн нам"],"en":"political party","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212641,"lang":"mn","bichig":"ᠤᠯᠤᠰ ᠲᠥᠷᠦ\u180Eᠶᠢᠨ ᠬᠡᠯᠮᠡᠭᠳᠡᠭᠦᠯᠦᠯᠲᠡ","roman":"ulus törü-yin kelmegdegülülte","cyrillic":["улс төрийн хэлмэгдүүлэлт"],"en":"political repression","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212642,"lang":"mn","bichig":"ᠤᠯᠤᠰ ᠲᠥᠷᠦ\u180Eᠶᠢᠨ ᠬᠡᠯᠮᠡᠭᠳᠡᠭᠰᠡᠳ\u180Eᠦᠨ ᠳᠤᠷᠠᠰᠬᠠᠯ\u180Eᠤᠨ ᠡᠳᠦᠷ","roman":"ulus törü-yin kelmegdegsed-ün durasqal-un edür","cyrillic":["Улс төрийн хэлмэгдэгсдийн дурсгалын өдөр"],"en":"Memorial Day of the Victims of Political Repression","kind":"name","names":["holiday"],"status":"unchecked"}
+{"id":212643,"lang":"mn","bichig":"ᠤᠯᠤᠰ ᠲᠥᠷᠦ\u180Eᠶᠢᠨ ᠬᠡᠯᠮᠡᠭᠳᠡᠭᠴᠢ","roman":"ulus törü-yin kelmegdegči","cyrillic":["улс төрийн хэлмэгдэгч"],"en":"victim of political repression","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212644,"lang":"mn","bichig":"ᠤᠯᠤᠰ ᠲᠥᠷᠦᠴᠢ","roman":"ulus törüči","cyrillic":["улс төрч"],"en":"politician","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":105436,"lang":"mn","bichig":"ᠤᠯᠤᠰ ᠵᠣᠨ","roman":"ulus ǰon","cyrillic":["улс зон"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":199611,"lang":"mn","bichig":"ᠤᠯᠤᠰ᠆ᠡᠩᠬᠡ","roman":"ulus=engqe","cyrillic":["Улс-Энх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":131614,"lang":"mn","bichig":"ᠤᠯᠤᠰ᠆ᠡᠷᠳᠡᠨᠢ","roman":"ulus=erdeni","cyrillic":["Улс-Эрдэнэ"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
+{"id":212645,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠠᠪᠤᠷᠭᠤ","roman":"ulus-un aburγu","cyrillic":["улсын аварга"],"en":"national champion","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":108402,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠠᠪᠤᠷᠭᠤ ᠰᠢᠯᠭᠠᠷᠠᠭᠤᠯᠬᠤ ᠲᠡᠮᠡᠴᠡᠭᠡᠨ","roman":"ulus-un aburγu silγaraγulqu temečegen","cyrillic":["улсын аварга шалгаруулах тэмцээн"],"short":["УАШТ"],"en":"national championship","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212646,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠠᠷᠰᠯᠠᠨ","roman":"ulus-un arslan","cyrillic":["улсын арслан"],"en":"wrestler’s state title Lion","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":109349,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠣᠨᠴᠤᠭᠤᠢ ᠻᠣᠮᠢᠰᠰ","roman":"ulus-un ončuγui khomiss","cyrillic":["Улсын онцгой комисс"],"short":["УОК"],"en":"State Emergency Commission","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109517,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠨᠢᠭᠡᠳᠦᠭᠡᠷ ᠲᠥᠪ ᠡᠮᠨᠡᠯᠭᠡ","roman":"ulus-un nigedüger töb emnelge","cyrillic":["Улсын нэгдүгээр төв эмнэлэг"],"short":["УНТЭ"],"en":"First Central Hospital of Mongolia","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212647,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠨᠠᠴᠢᠨ","roman":"ulus-un način","cyrillic":["улсын начин"],"en":"wrestler’s state title Falcon","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":109517,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠨᠢᠭᠡᠳᠦᠭᠡᠷ ᠲᠥᠪ ᠡᠮᠨᠡᠯᠭᠡ","roman":"ulus-un nigedüger töb emnelge","cyrillic":["Улсын нэгдүгээр төв эмнэлэг"],"short":["УНТЭ"],"en":"First Central Hospital of Mongolia","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":212648,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠪᠠᠢᠴᠠᠭᠠᠭᠴᠢ","roman":"ulus-un baičaγaγči","cyrillic":["улсын байцаагч"],"en":"state inspector","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":109611,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠪᠠᠭ\u180Eᠠ ᠬᠤᠷᠠᠯ","roman":"ulus-un baγ-a qural","cyrillic":["Улсын Бага Хурал"],"short":["УБХ"],"en":"State Little Khural","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109595,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠪᠠᠭᠰᠢ\u180Eᠶᠢᠨ ᠳᠡᠭᠡᠳᠦ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"ulus-un baγsi-yin degedü surγaγuli","cyrillic":["Улсын багшийн дээд сургууль"],"short":["УБДС"],"en":"State Pedagogical Institute","kind":"name","names":["body"],"status":"unchecked"}
+{"id":109595,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠪᠠᠭᠰᠢ\u180Eᠶᠢᠨ ᠳᠡᠭᠡᠳᠦ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"ulus-un baγsi-yin degedü surγaγuli","cyrillic":["Улсын багшийн дээд сургууль"],"short":["УБДС"],"en":"State Pedagogical Institute","kind":"name","names":["body","school"],"status":"unchecked"}
+{"id":212649,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠪᠠᠭᠰᠢ\u180Eᠶᠢᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"ulus-un baγsi-yin yeke surγaγuli","cyrillic":["Улсын багшийн их сургууль"],"short":["УБИС"],"en":"State Pedagogical University","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212650,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠪᠦᠷᠢᠳᠬᠡᠯ","roman":"ulus-un büridkel","cyrillic":["улсын бүртгэл"],"en":"state registration","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212651,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠪᠦᠷᠢᠳᠬᠡᠯ\u180Eᠦᠨ ᠭᠡᠷᠡᠴᠢᠯᠡᠭᠡ","roman":"ulus-un büridkel-ün gerečilege","cyrillic":["улсын бүртгэлийн гэрчилгээ"],"en":"certificate of state registration","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":109395,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠪᠦᠷᠢᠳᠬᠡᠯ\u180Eᠦᠨ ᠶᠡᠷᠦᠩᠬᠡᠢ ᠭᠠᠵᠠᠷ","roman":"ulus-un büridkel-ün yerüngkei γaǰar","cyrillic":["Улсын бүртгэлийн ерөнхий газар"],"short":["УБЕГ"],"en":"General Authority for State Registration","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109552,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠡᠦᠬᠡᠯᠳᠡᠢ\u180Eᠶᠢᠨ ᠲᠢᠶᠠᠲ\u180Bᠷ","roman":"ulus-un keükeldei-yin tiyat1r","cyrillic":["Улсын Хүүхэлдэйн театр"],"kind":"name","names":["body"],"status":"unchecked"}
+{"id":212652,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠠᠷᠴᠠᠭ\u180Eᠠ","roman":"ulus-un qarčaγ-a","cyrillic":["улсын харцага"],"en":"wrestler’s state title Hawk","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":109552,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠡᠦᠬᠡᠯᠳᠡᠢ\u180Eᠶᠢᠨ ᠲᠢᠶᠠᠲ\u180Bᠷ","roman":"ulus-un keükeldei-yin tiyat1r","cyrillic":["Улсын Хүүхэлдэйн театр"],"en":"State Puppet Theatre","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":212653,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠡᠪᠯᠡᠯ\u180Eᠦᠨ ᠭᠠᠵᠠᠷ","roman":"ulus-un keblel-ün γaǰar","cyrillic":["Улсын хэвлэлийн газар"],"kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212654,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠢᠯᠢ","roman":"ulus-un kili","cyrillic":["улсын хил"],"en":"state border","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":109518,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠣᠶᠠᠳᠤᠭᠠᠷ ᠲᠥᠪ ᠡᠮᠨᠡᠯᠭᠡ","roman":"ulus-un qoyaduγar töb emnelge","cyrillic":["Улсын хоёрдугаар төв эмнэлэг"],"short":["УХТЭ"],"en":"Second Central Hospital","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212655,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠭᠠᠷᠤᠳᠢ","roman":"ulus-un γarudi","cyrillic":["улсын гарьд"],"en":"wrestler’s state title Garuda","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":109519,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠭᠤᠷᠪᠠᠳᠤᠭᠠᠷ ᠲᠥᠪ ᠡᠮᠨᠡᠯᠭᠡ","roman":"ulus-un γurbaduγar töb emnelge","cyrillic":["Улсын гуравдугаар төв эмнэлэг"],"short":["УГТЭ"],"en":"Third Central Hospital","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212656,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠰᠢᠯᠭᠠᠯᠲᠠ","roman":"ulus-un silγalta","cyrillic":["улсын шалгалт"],"en":"state examination","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212657,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"ulus-un surγaγuli","cyrillic":["улсын сургууль"],"en":"state school","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":108309,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠲᠡᠮᠳᠡᠭᠲᠦ\u180Eᠶᠢᠨ ᠬᠤᠷᠢᠶᠠᠮᠵᠢ","roman":"ulus-un temdegtü-yin quriyamǰi","cyrillic":["улсын тэмдэгтийн хураамж"],"short":["УТХ"],"en":"state stamp duty","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212658,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠲᠥᠪ ᠨᠣᠮ\u180Eᠤᠨ ᠰᠠᠩ","roman":"ulus-un töb nom-un sang","cyrillic":["Улсын төв номын сан"],"en":"State Central Library","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212659,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠲᠥᠰᠦᠪ","roman":"ulus-un tösüb","cyrillic":["улсын төсөв"],"en":"state budget","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":108285,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠲᠥᠰᠦᠪᠲᠦ ᠦᠢᠯᠡᠳᠪᠦᠷᠢ\u180Eᠶᠢᠨ ᠭᠠᠵᠠᠷ","roman":"ulus-un tösübtü üiledbüri-yin γaǰar","cyrillic":["улсын төсөвт үйлдвэрийн газар"],"short":["УТҮГ"],"en":"enterprise funded from the state budget","kind":"phrase","pos":["noun"],"status":"unchecked"}
-{"id":109550,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠳ\u180Bᠷᠠᠮ\u180Eᠤᠨ ᠡᠷᠳᠡᠮ\u180Eᠦᠨ ᠲᠢᠶᠠᠲ\u180Bᠷ","roman":"ulus-un d1ram-un erdem-ün tiyat1r","cyrillic":["Улсын драмын эрдмийн театр"],"short":["УДЭТ"],"en":"State Academic Theatre of Drama","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109551,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠳᠠᠭᠤᠷᠢ ᠪᠦᠵᠢᠭ\u180Eᠦᠨ ᠡᠷᠳᠡᠮ\u180Eᠦᠨ ᠲᠢᠶᠠᠲ\u180Bᠷ","roman":"ulus-un daγuri büǰig-ün erdem-ün tiyat1r","cyrillic":["Улсын Дуурь бүжгийн Эрдмийн театр"],"short":["УДБЭТ"],"en":"Mongolian State Academic Theatre of Opera and Ballet","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212660,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠳ\u180Bᠤᠭᠠᠷ","roman":"ulus-un d1uγar","cyrillic":["улсын дугаар"],"en":"number plate","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":109550,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠳ\u180Bᠷᠠᠮ\u180Eᠤᠨ ᠡᠷᠳᠡᠮ\u180Eᠦᠨ ᠲᠢᠶᠠᠲ\u180Bᠷ","roman":"ulus-un d1ram-un erdem-ün tiyat1r","cyrillic":["Улсын драмын эрдмийн театр"],"short":["УДЭТ"],"en":"State Academic Theatre of Drama","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":109551,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠳᠠᠭᠤᠷᠢ ᠪᠦᠵᠢᠭ\u180Eᠦᠨ ᠡᠷᠳᠡᠮ\u180Eᠦᠨ ᠲᠢᠶᠠᠲ\u180Bᠷ","roman":"ulus-un daγuri büǰig-ün erdem-ün tiyat1r","cyrillic":["Улсын Дуурь бүжгийн Эрдмийн театр"],"short":["УДБЭТ"],"en":"Mongolian State Academic Theatre of Opera and Ballet","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":212661,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠳᠠᠭᠤᠷᠢ᠂ ᠪᠦᠵᠢᠭ\u180Eᠦᠨ ᠡᠷᠳᠡᠮ\u180Eᠦᠨ ᠲᠢᠶᠠᠲ\u180Bᠷ","roman":"ulus-un daγuri, büǰig-ün erdem-ün tiyat1r","cyrillic":["Улсын дуурь, бүжгийн эрдмийн театр"],"short":["УДБЭТ"],"kind":"name","names":["organization"],"status":"unchecked"}
 {"id":109427,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠳᠡᠭᠡᠳᠦ ᠰᠢᠭᠦᠬᠦ","roman":"ulus-un degedü sigükü","cyrillic":["Улсын дээд шүүх"],"short":["УДШ"],"en":"Supreme Court of Mongolia","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212662,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠵᠠᠭᠠᠨ","roman":"ulus-un ǰaγan","cyrillic":["улсын заан"],"en":"wrestler’s state title Elephant","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":109324,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠬᠤᠷᠠᠯ","roman":"ulus-un yeke qural","cyrillic":["Улсын Их Хурал"],"short":["УИХ"],"en":"State Great Khural","kind":"name","names":["body"],"status":"unchecked"}
 {"id":109327,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠬᠤᠷᠠᠯ\u180Eᠤᠨ ᠲᠠᠮᠠᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠭᠠᠵᠠᠷ","roman":"ulus-un yeke qural-un tamaγ-a-yin γaǰar","cyrillic":["Улсын Их Хурлын Тамгын газар"],"short":["УИХТГ"],"en":"Secretariat of the State Great Khural","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109591,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠳᠡᠯᠭᠡᠭᠦᠷ","roman":"ulus-un yeke delgegür","cyrillic":["Улсын их дэлгүүр"],"short":["УИД"],"en":"State Department Store","kind":"name","names":["body"],"status":"unchecked"}
+{"id":109591,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠳᠡᠯᠭᠡᠭᠦᠷ","roman":"ulus-un yeke delgegür","cyrillic":["Улсын их дэлгүүр"],"short":["УИД"],"en":"State Department Store","kind":"name","names":["body","company"],"status":"unchecked"}
 {"id":109441,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠶᠡᠷᠦᠩᠬᠡᠢ ᠫᠷᠣᠻᠦ\u180Bᠷᠣᠷ\u180Eᠤᠨ ᠭᠠᠵᠠᠷ","roman":"ulus-un yerüngkei prokhü1ror-un γaǰar","cyrillic":["Улсын ерөнхий прокурорын газар"],"short":["УЕПГ"],"en":"Office of the Prosecutor General","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109553,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠹᠢᠯᠠᠷᠮᠣᠨᠢ","roman":"ulus-un filarmoni","cyrillic":["Улсын филармони"],"kind":"name","names":["body"],"status":"unchecked"}
+{"id":109553,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠹᠢᠯᠠᠷᠮᠣᠨᠢ","roman":"ulus-un filarmoni","cyrillic":["Улсын филармони"],"en":"Mongolian State Philharmonic","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":212663,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠤᠨ ᠼᠢᠷᠻ","roman":"ulus-un cirkh","cyrillic":["Улсын цирк"],"en":"State Circus","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":8018,"lang":"mn","bichig":"ᠤᠯᠤᠰ\u180Eᠲᠤ","roman":"ulus-tu","cyrillic":["улсад"],"kind":"form","pos":["noun"],"status":"checked","reviews":[{"by":1,"date":"2026-08-10","basis":"reviewed"}]}
 {"id":8019,"lang":"mn","bichig":"ᠤᠯᠤᠰᠤᠨ","roman":"ulusun","cyrillic":["олсон"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":141203,"lang":"mn","bichig":"ᠤᠯᠤᠰᠪᠠᠭᠠᠲᠤᠷ","roman":"ulusbaγatur","cyrillic":["Улсбаатар"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
@@ -1886,6 +2111,7 @@
 {"id":199614,"lang":"mn","bichig":"ᠤᠯᠤᠰᠪᠣᠯ","roman":"ulusbol","cyrillic":["Улсбол"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":131608,"lang":"mn","bichig":"ᠤᠯᠤᠰᠪᠣᠯᠤᠳ","roman":"ulusbolud","cyrillic":["Улсболд"],"kind":"name","names":["person"],"bearers":982,"status":"unchecked"}
 {"id":199615,"lang":"mn","bichig":"ᠤᠯᠤᠰᠪᠣᠯᠤᠳ","roman":"ulusbolud","cyrillic":["Улсболду"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212664,"lang":"mn","bichig":"ᠤᠯᠤᠰᠪᠣᠯᠤᠳ","roman":"ulusbolud","cyrillic":["Улсболд"],"en":"Ulusbolad","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":157431,"lang":"mn","bichig":"ᠤᠯᠤᠰᠪᠤᠢᠬᠡ","roman":"ulusbuiqe","cyrillic":["Улсбөх"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":131613,"lang":"mn","bichig":"ᠤᠯᠤᠰᠬᠦ\u180Bᠦ","roman":"ulusqü1ü","cyrillic":["Улсхүү"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":199619,"lang":"mn","bichig":"ᠤᠯᠤᠰᠮᠡᠨᠳᠦ","roman":"ulusmendü","cyrillic":["Улсмэнд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1895,6 +2121,7 @@
 {"id":131612,"lang":"mn","bichig":"ᠤᠯᠤᠰᠲᠥ\u180Bᠷᠦ","roman":"ulustö1rü","cyrillic":["Улстөр"],"kind":"name","names":["person"],"bearers":9,"status":"unchecked"}
 {"id":157436,"lang":"mn","bichig":"ᠤᠯᠤᠰᠲᠦ\u180Bᠪᠰᠢᠨ","roman":"ulustü1bsin","cyrillic":["Улстүвшин"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":131609,"lang":"mn","bichig":"ᠤᠯᠤᠰᠳᠣᠷᠵᠢ","roman":"ulusdorǰi","cyrillic":["Улсдорж"],"kind":"name","names":["person"],"status":"unchecked"}
+{"id":212665,"lang":"mn","bichig":"ᠤᠯᠤᠳᠠᠭ","roman":"uludaγ","cyrillic":["Улудаг"],"en":"Uludağ","kind":"name","names":["mountain"],"within":{"mountain":[109252]},"status":"unchecked"}
 {"id":199627,"lang":"mn","bichig":"ᠤᠯᠤᠵᠢᠨ","roman":"uluǰin","cyrillic":["Улужин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":155893,"lang":"mn","bichig":"ᠤᠯᠤᠵᠤᠢ","roman":"uluǰui","cyrillic":["Олоожоо"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":139823,"lang":"mn","bichig":"ᠤᠯᠤᠶᠢᠬᠠᠨ","roman":"uluyiqan","cyrillic":["Олуйхан"],"kind":"name","names":["person"],"bearers":15,"status":"unchecked"}
@@ -1945,6 +2172,7 @@
 {"id":190197,"lang":"mn","bichig":"ᠤᠯᠬᠤᠵᠢᠷᠭᠠᠯ","roman":"ulquǰirγal","cyrillic":["Олохжаргал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190111,"lang":"mn","bichig":"ᠤᠯᠭᠠᠷᠵᠠᠪ","roman":"ulγarǰab","cyrillic":["Олгаржав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190174,"lang":"mn","bichig":"ᠤᠯᠮᠠᠨᠱᠠᠭ\u180B\u180Eᠠ","roman":"ulmanšaγ1-a","cyrillic":["Олманшагай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212666,"lang":"mn","bichig":"ᠤᠯᠰᠠᠨ","roman":"ulsan","cyrillic":["Улсан","Үлсань","Ульсан"],"en":"Ulsan","kind":"name","names":["city"],"within":{"city":[109050]},"status":"unchecked"}
 {"id":8056,"lang":"mn","bichig":"ᠤᠯᠲᠤᠷᠠᠭ","roman":"ulturaγ","cyrillic":["ултраг"],"kind":"word","status":"unchecked"}
 {"id":8057,"lang":"mn","bichig":"ᠤᠯᠳᠤᠬᠤ","roman":"ulduqu","cyrillic":["улдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8058,"lang":"mn","bichig":"ᠤᠯᠳᠤᠭᠤᠷᠢ","roman":"ulduγuri","cyrillic":["улдуур"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1975,6 +2203,8 @@
 {"id":8079,"lang":"mn","bichig":"ᠤᠯᠴᠠᠷᠠᠩ","roman":"ulčarang","cyrillic":["улцран"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":190202,"lang":"mn","bichig":"ᠤᠯᠴᠢᠳᠠᠢ","roman":"ulčidai","cyrillic":["Олчдой"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190203,"lang":"mn","bichig":"ᠤᠯᠴᠢᠳᠮ\u180Eᠠ","roman":"ulčidm-a","cyrillic":["Олчидмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212667,"lang":"mn","bichig":"ᠤᠯᠵᠠ","roman":"ulǰa","cyrillic":["Улз"],"en":"Ulz","kind":"name","names":["river"],"within":{"river":[108458,108470,109182]},"status":"unchecked"}
+{"id":212668,"lang":"mn","bichig":"ᠤᠯᠵᠠ ᠭᠣᠣᠯ\u180Eᠤᠨ ᠡᠬᠡ\u180Eᠶᠢᠨ ᠪᠠᠢᠭᠠᠯᠢ\u180Eᠶᠢᠨ ᠨᠥᠭᠡᠴᠡ ᠭᠠᠵᠠᠷ","roman":"ulǰa γool-un eke-yin baiγali-yin nögeče γaǰar","cyrillic":["Улз голын эхийн байгалийн нөөц газар"],"en":"Ulz River Headwaters Nature Reserve","kind":"name","names":["park"],"within":{"park":[108470]},"status":"unchecked"}
 {"id":131602,"lang":"mn","bichig":"ᠤᠯᠵᠠᠮ\u180Eᠠ","roman":"ulǰam-a","cyrillic":["Улзмаа"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":8,"status":"unchecked"}
 {"id":131603,"lang":"mn","bichig":"ᠤᠯᠵᠠᠲᠤᠩᠭᠠᠯᠠᠭ","roman":"ulǰatungγalaγ","cyrillic":["Улзтунгалаг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":8080,"lang":"mn","bichig":"ᠤᠯᠵᠢᠢᠬᠤ","roman":"ulǰiiqu","cyrillic":["улжийх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -2005,19 +2235,75 @@
 {"id":105568,"lang":"mn","bichig":"ᠤᠰᠤ ᠡᠪᠡᠰᠦ","roman":"usu ebesü","cyrillic":["ус өвс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105569,"lang":"mn","bichig":"ᠤᠰᠤ ᠤᠮᠳᠠ","roman":"usu umda","cyrillic":["ус унд"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":100881,"lang":"mn","bichig":"ᠤᠰᠤ ᠦᠭᠡᠢ","roman":"usu ügei","cyrillic":["усгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212669,"lang":"mn","bichig":"ᠤᠰᠤ ᠦᠵᠡᠭᠡ ᠦᠭᠡᠢ ᠭᠤᠲᠤᠯ ᠲᠠᠢᠯᠬᠤ","roman":"usu üǰege ügei γutul tailqu","cyrillic":["ус үзээгүй гутал тайлах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":105567,"lang":"mn","bichig":"ᠤᠰᠤ ᠨᠤᠲᠤᠭ","roman":"usu nutuγ","cyrillic":["ус нутаг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105565,"lang":"mn","bichig":"ᠤᠰᠤ ᠪᠡᠯᠴᠢᠭᠡᠷ","roman":"usu belčiger","cyrillic":["ус бэлчээр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212670,"lang":"mn","bichig":"ᠤᠰᠤ ᠪᠤᠴᠠᠯᠭᠠᠭᠴᠢ","roman":"usu bučalγaγči","cyrillic":["ус буцалгагч"],"en":"electric kettle","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212671,"lang":"mn","bichig":"ᠤᠰᠤ ᠬᠠᠯᠠᠭᠠᠭᠴᠢ","roman":"usu qalaγaγči","cyrillic":["ус халаагч"],"en":"water heater","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":105566,"lang":"mn","bichig":"ᠤᠰᠤ ᠮᠥᠷᠡᠨ","roman":"usu mören","cyrillic":["ус мөрөн"],"kind":"pair","pos":["noun"],"status":"unchecked"}
-{"id":109586,"lang":"mn","bichig":"ᠤᠰᠤ ᠰᠤᠪᠠᠭ\u180Eᠤᠨ ᠤᠳᠤᠷᠢᠳᠬᠤ ᠭᠠᠵᠠᠷ","roman":"usu subaγ-un uduridqu γaǰar","cyrillic":["Ус сувгийн удирдах газар"],"short":["УСУГ"],"en":"Water Supply and Sewerage Authority of Ulaanbaatar","kind":"name","names":["body"],"status":"unchecked"}
+{"id":109586,"lang":"mn","bichig":"ᠤᠰᠤ ᠰᠤᠪᠠᠭ\u180Eᠤᠨ ᠤᠳᠤᠷᠢᠳᠬᠤ ᠭᠠᠵᠠᠷ","roman":"usu subaγ-un uduridqu γaǰar","cyrillic":["Ус сувгийн удирдах газар"],"short":["УСУГ"],"en":"Water Supply and Sewerage Authority of Ulaanbaatar","kind":"name","names":["body","company"],"status":"unchecked"}
+{"id":212672,"lang":"mn","bichig":"ᠤᠰᠤ ᠰᠤᠳᠤᠯᠤᠯ","roman":"usu sudulul","cyrillic":["ус судлал"],"en":"hydrology","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212673,"lang":"mn","bichig":"ᠤᠰᠤ ᠲᠦᠭᠡᠭᠡᠬᠦ ᠪᠠᠢᠷᠢ","roman":"usu tügegekü bairi","cyrillic":["ус түгээх байр"],"en":"water kiosk","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212674,"lang":"mn","bichig":"ᠤᠰᠤ ᠴᠠᠭ ᠠᠭᠤᠷ\u180Eᠤᠨ ᠬᠦᠷᠢᠶᠡᠯᠡᠩ","roman":"usu čaγ aγur-un küriyeleng","cyrillic":["Ус цаг уурын хүрээлэн","Ус, цаг уурын хүрээлэн"],"kind":"name","names":["school"],"status":"unchecked"}
 {"id":105570,"lang":"mn","bichig":"ᠤᠰᠤ ᠴᠠᠰᠤ","roman":"usu času","cyrillic":["ус цас"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212675,"lang":"mn","bichig":"ᠤᠰᠤ ᠴᠡᠪᠡᠷᠰᠢᠭᠦᠯᠦᠭᠴᠢ","roman":"usu čebersigülügči","cyrillic":["ус цэвэршүүлэгч"],"en":"water purifier","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":105571,"lang":"mn","bichig":"ᠤᠰᠤ ᠴᠢᠭᠢᠭ","roman":"usu čigig","cyrillic":["ус чийг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212676,"lang":"mn","bichig":"ᠤᠰᠤ᠂ ᠴᠠᠭ ᠠᠭᠤᠷ᠂ ᠣᠷᠴᠢᠨ\u180Eᠤ ᠰᠤᠳᠤᠯᠭ\u180Eᠠ᠂ ᠮᠡᠳᠡᠭᠡᠯᠡᠯ\u180Eᠦᠨ ᠬᠦᠷᠢᠶᠡᠯᠡᠩ","roman":"usu, čaγ aγur, orčin-u sudulγ-a, medegelel-ün küriyeleng","cyrillic":["Ус, цаг уур, орчны судалгаа, мэдээллийн хүрээлэн"],"kind":"name","names":["school"],"status":"unchecked"}
+{"id":212677,"lang":"mn","bichig":"ᠤᠰᠤ\u180Eᠶᠢ ᠨᠢ ᠤᠤᠭᠤᠪᠠᠯ ᠶᠣᠰᠤ\u180Eᠶᠢ ᠨᠢ ᠳᠠᠭᠠ","roman":"usu-yi ni uuγubal yosu-yi ni daγa","cyrillic":["усыг нь уувал ёсыг нь дага"],"kind":"proverb","status":"unchecked"}
+{"id":212678,"lang":"mn","bichig":"ᠤᠰᠤ\u180Eᠶᠢ ᠨᠢ ᠤᠤᠭᠤᠭᠰᠠᠨ ᠬᠤᠳᠳᠤᠭ ᠤᠷᠤᠭᠤ\u180Eᠪᠠᠨ ᠨᠢᠯᠪᠤᠬᠤ","roman":"usu-yi ni uuγuγsan qudduγ uruγu-ban nilbuqu","cyrillic":["усыг нь уусан худаг руугаа нулимах"],"kind":"proverb","status":"unchecked"}
 {"id":8097,"lang":"mn","bichig":"ᠤᠰᠤᠨ","roman":"usun","cyrillic":["усан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212679,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠣᠩᠭᠤᠴᠠ","roman":"usun ongγuča","cyrillic":["усан онгоц"],"en":"ship","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212680,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠣᠷᠭᠢᠯᠠᠭᠤᠷ","roman":"usun orγilaγur","cyrillic":["усан оргилуур"],"en":"fountain","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212681,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠦᠵᠦᠮ","roman":"usun üǰüm","cyrillic":["усан үзэм"],"en":"grapes","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212682,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠦᠵᠦᠮ\u180Eᠦᠨ ᠳᠠᠷᠠᠰᠤ","roman":"usun üǰüm-ün darasu","cyrillic":["усан үзмийн дарс"],"en":"grape wine","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212683,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠪᠠᠰᠰᠧᠢᠨ\u180B","roman":"usun bassēin1","cyrillic":["усан бассейн"],"en":"swimming pool","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212684,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠪᠤᠳᠤᠭ","roman":"usun buduγ","cyrillic":["усан будаг"],"en":"watercolour","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212685,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠫᠣᠯᠤ","roman":"usun polu","cyrillic":["усан поло"],"en":"water polo","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212686,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠬᠠᠩᠭᠠᠮᠵᠢ","roman":"usun qangγamǰi","cyrillic":["усан хангамж"],"en":"water supply","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212687,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠬᠠᠯᠠᠭᠠᠭᠤᠷ","roman":"usun qalaγaγur","cyrillic":["усан халаагуур"],"en":"water heater","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212688,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠬᠠᠯᠠᠭᠠᠯᠲᠠ","roman":"usun qalaγalta","cyrillic":["усан халаалт"],"en":"hot-water heating","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212689,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠬᠤᠯᠤᠭᠠᠨ\u180Eᠠ ᠪᠣᠯᠬᠤ","roman":"usun quluγan-a bolqu","cyrillic":["усан хулгана болох"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
+{"id":212690,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠮᠠᠨᠳᠤᠯ","roman":"usun mandul","cyrillic":["усан мандал"],"en":"hydrosphere","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212691,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠰᠠᠩ","roman":"usun sang","cyrillic":["усан сан"],"en":"reservoir","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212692,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠰᠡᠭᠡᠷ\u180Eᠦᠨ ᠭᠣᠣᠯ","roman":"usun seger-ün γool","cyrillic":["Усан сээрийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212693,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠲᠡᠭᠡᠭᠡᠪᠦᠷᠢ","roman":"usun tegegebüri","cyrillic":["усан тээвэр"],"en":"water transport","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212694,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠳᠣᠣᠭᠤᠷ ᠬᠣᠷᠢᠨ ᠮᠢᠭᠭᠠᠨ ᠪᠡᠷ\u180Eᠡ ᠠᠶᠠᠯᠠᠭᠰᠠᠨ ᠨᠢ","roman":"usun dooγur qorin miγγan ber-e ayalaγsan ni","cyrillic":["Усан доогуур хорин мянган бээр аялсан нь"],"en":"Twenty Thousand Leagues Under the Seas","kind":"name","names":["book"],"status":"unchecked"}
+{"id":212695,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠴᠠᠬᠢᠯᠭᠠᠨ","roman":"usun čaqilγan","cyrillic":["усан цахилгаан"],"en":"hydroelectric","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":108382,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠴᠠᠬᠢᠯᠭᠠᠨ ᠰᠲ\u180Bᠠᠨ\u180Bᠼᠢ","roman":"usun čaqilγan st1an1ci","cyrillic":["усан цахилгаан станц"],"short":["УЦС"],"en":"hydroelectric power plant","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212696,"lang":"mn","bichig":"ᠤᠰᠤᠨ ᠴᠡᠩᠬᠡᠷ","roman":"usun čengker","cyrillic":["усан цэнхэр"],"en":"aqua, pale blue","kind":"phrase","pos":["adjective"],"status":"unchecked"}
 {"id":131860,"lang":"mn","bichig":"ᠤᠰᠤᠨ᠆ᠡᠬᠡ","roman":"usun=eqe","cyrillic":["Усан-Эх"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":131859,"lang":"mn","bichig":"ᠤᠰᠤᠨ᠆ᠡᠷᠳᠡᠨᠢ","roman":"usun=erdeni","cyrillic":["Усан-Эрдэнэ"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":8098,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ","roman":"usun-u","cyrillic":["усны"],"kind":"form","pos":["noun"],"status":"checked","reviews":[{"by":1,"date":"2026-08-10","basis":"reviewed"}]}
+{"id":212697,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠠᠭᠤᠷ","roman":"usun-u aγur","cyrillic":["усны уур"],"en":"water vapour","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212698,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠡᠬᠢ","roman":"usun-u eki","cyrillic":["усны эх"],"en":"water source","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212699,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠡᠷᠭᠢ","roman":"usun-u ergi","cyrillic":["усны эрэг"],"en":"waterside, bank","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212700,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠡᠷᠭᠢᠯᠲᠡ","roman":"usun-u ergilte","cyrillic":["усны эргэлт"],"en":"water cycle","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212701,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠡᠷᠴᠢᠮ ᠬᠦᠴᠦ","roman":"usun-u erčim küčü","cyrillic":["усны эрчим хүч"],"en":"hydropower","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212702,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠤᠷᠭᠤᠮᠠᠯ","roman":"usun-u urγumal","cyrillic":["усны ургамал"],"en":"aquatic plant","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212703,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠨᠠᠰᠣᠰ","roman":"usun-u nasos","cyrillic":["усны насос"],"en":"water pump","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212704,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠨᠥᠭᠡᠴᠡ","roman":"usun-u nögeče","cyrillic":["усны нөөц"],"en":"water resources","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212705,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠨᠥᠮᠦᠷᠭᠡ ᠪᠦᠷᠭᠦᠳ","roman":"usun-u nömürge bürgüd","cyrillic":["усны нөмрөг бүргэд"],"en":"white-tailed eagle","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212706,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠪᠣᠬᠢᠷᠳᠠᠯ","roman":"usun-u boqirdal","cyrillic":["усны бохирдол"],"en":"water pollution","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212707,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠬᠠᠩᠭᠠᠮᠵᠢ","roman":"usun-u qangγamǰi","cyrillic":["усны хангамж"],"en":"water supply","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212708,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠬᠠᠭᠠᠯᠪᠤᠷᠢ","roman":"usun-u qaγalburi","cyrillic":["усны хагалбар"],"en":"watershed","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212709,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠬᠣᠭᠤᠯᠠᠢ","roman":"usun-u qoγulai","cyrillic":["усны хоолой"],"en":"water pipe","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212710,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠬᠤᠪᠴᠠᠰᠤ","roman":"usun-u qubčasu","cyrillic":["усны хувцас"],"en":"swimsuit","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212711,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠬᠤᠳᠳᠤᠭ","roman":"usun-u qudduγ","cyrillic":["усны худаг"],"en":"water well","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":109403,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠭᠠᠵᠠᠷ","roman":"usun-u γaǰar","cyrillic":["Усны газар"],"en":"Water Management Agency","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212712,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠭᠤᠲᠤᠯ","roman":"usun-u γutul","cyrillic":["усны гутал"],"en":"rubber boots","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212713,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠮᠠᠱ\u180Cᠢᠨ\u180B","roman":"usun-u mašin1","cyrillic":["усны машин"],"en":"water truck","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212714,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠰᠢᠪᠠᠭᠤ","roman":"usun-u sibaγu","cyrillic":["усны шувуу"],"en":"waterfowl, water bird","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212715,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠲᠡᠷᠭᠡ","roman":"usun-u terge","cyrillic":["усны тэрэг"],"en":"water cart","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212716,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠲᠥᠪᠰᠢᠨ","roman":"usun-u töbsin","cyrillic":["усны түвшин"],"en":"water level","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212717,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠴᠠᠮᠬᠠᠭ","roman":"usun-u čamqaγ","cyrillic":["усны цамхаг"],"en":"water tower","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212718,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠴᠣᠷᠭᠤ","roman":"usun-u čorγu","cyrillic":["усны цорго"],"en":"water tap","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212719,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠤ ᠻᠷᠠᠨ\u180Bᠲ","roman":"usun-u khran1t","cyrillic":["усны крант"],"en":"water tap","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8099,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠳᠤ","roman":"usun-du","cyrillic":["усанд"],"kind":"form","pos":["noun"],"status":"checked","reviews":[{"by":1,"date":"2026-08-10","basis":"reviewed"}]}
+{"id":212720,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠳᠤ ᠣᠷᠣᠭᠰᠠᠨ ᠬᠤᠯᠤᠭᠠᠨ\u180Eᠠ ᠰᠢᠭ","roman":"usun-du oroγsan quluγan-a sig","cyrillic":["усанд орсон хулгана шиг"],"kind":"idiom","pos":["adverb"],"status":"unchecked"}
+{"id":212721,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠳᠤ ᠣᠷᠤᠬᠤ","roman":"usun-du oruqu","cyrillic":["усанд орох"],"en":"to take a bath, to bathe","kind":"phrase","pos":["verb"],"status":"unchecked"}
+{"id":212722,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠳᠤ ᠬᠠᠶᠠᠭᠰᠠᠨ ᠴᠢᠯᠠᠭᠤ ᠰᠢᠭ","roman":"usun-du qayaγsan čilaγu sig","cyrillic":["усанд хаясан чулуу шиг"],"kind":"idiom","pos":["adverb"],"status":"unchecked"}
+{"id":212723,"lang":"mn","bichig":"ᠤᠰᠤᠨ\u180Eᠳᠤ ᠰᠡᠯᠢᠯᠲᠡ","roman":"usun-du selilte","cyrillic":["усанд сэлэлт"],"en":"swimming","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212724,"lang":"mn","bichig":"ᠤᠰᠤᠨᠢ","roman":"usuni","cyrillic":["усунь"],"en":"Wusun","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":131862,"lang":"mn","bichig":"ᠤᠰᠤᠨᠤ᠆ᠡᠬᠡ","roman":"usunu=eqe","cyrillic":["Усны-Эх"],"kind":"name","names":["person"],"bearers":28,"status":"unchecked"}
 {"id":131856,"lang":"mn","bichig":"ᠤᠰᠤᠨᠨᠠᠬᠢᠶ\u180Eᠠ","roman":"usunnaqiy-a","cyrillic":["Усаннахиа"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":131851,"lang":"mn","bichig":"ᠤᠰᠤᠨᠪᠠᠯᠢᠩ","roman":"usunbaling","cyrillic":["Усанбалин"],"kind":"name","names":["person"],"origin":["mn","sa"],"bearers":2,"status":"unchecked"}
@@ -2056,10 +2342,12 @@
 {"id":8123,"lang":"mn","bichig":"ᠤᠰᠤᠰᠢᠯ","roman":"ususil","cyrillic":["усшил"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8124,"lang":"mn","bichig":"ᠤᠰᠤᠲᠠᠢ","roman":"usutai","cyrillic":["устай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8125,"lang":"mn","bichig":"ᠤᠰᠤᠲᠤ","roman":"usutu","cyrillic":["уст"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212725,"lang":"mn","bichig":"ᠤᠰᠤᠲᠤ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"usutu-yin γool","cyrillic":["Устын гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":8126,"lang":"mn","bichig":"ᠤᠰᠤᠲᠤᠩᠭᠢ","roman":"usutungγi","cyrillic":["устанги"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8127,"lang":"mn","bichig":"ᠤᠰᠤᠲᠤᠬᠤ","roman":"usutuqu","cyrillic":["устах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8128,"lang":"mn","bichig":"ᠤᠰᠤᠲᠤᠯᠲᠠ","roman":"usutulta","cyrillic":["усталт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8129,"lang":"mn","bichig":"ᠤᠰᠤᠲᠦᠷᠦᠭᠴᠢ","roman":"usutürüγči","cyrillic":["устөрөгч"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212726,"lang":"mn","bichig":"ᠤᠰᠤᠲᠦᠷᠦᠭᠴᠢ\u180Eᠶᠢᠨ ᠬᠡᠲᠦ ᠢᠰᠦᠯ","roman":"usutürüγči-yin ketü isül","cyrillic":["устөрөгчийн хэт исэл"],"en":"hydrogen peroxide","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8130,"lang":"mn","bichig":"ᠤᠰᠤᠲᠦᠷᠦᠭᠴᠢᠭᠦᠢᠵᠢᠭᠦᠯᠬᠦ","roman":"usutürüγčiγüiǰiγülqü","cyrillic":["устөрөгчгүйжүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8131,"lang":"mn","bichig":"ᠤᠰᠤᠲᠦᠷᠦᠭᠴᠢᠵᠢᠭᠦᠯᠬᠦ","roman":"usutürüγčiǰiγülqü","cyrillic":["устөрөгчжүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8132,"lang":"mn","bichig":"ᠤᠰᠤᠳᠠᠬᠤ","roman":"usudaqu","cyrillic":["усдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -2083,7 +2371,9 @@
 {"id":131983,"lang":"mn","bichig":"ᠤᠱᠠᠠᠨᠳᠠᠷ\u180Eᠠ","roman":"ušaandar-a","cyrillic":["Ушаандар"],"kind":"name","names":["person"],"origin":["sa"],"bearers":4,"status":"unchecked"}
 {"id":191148,"lang":"mn","bichig":"ᠤᠱᠠᠨ","roman":"ušan","cyrillic":["Ошан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191150,"lang":"mn","bichig":"ᠤᠱᠣ","roman":"ušo","cyrillic":["Ошо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":8147,"lang":"mn","bichig":"ᠤᠲᠠᠢ","roman":"utai","cyrillic":["Утай"],"en":"Mount Wutai","kind":"name","names":["mountain"],"status":"unchecked"}
+{"id":212727,"lang":"mn","bichig":"ᠤᠱᠤ","roman":"ušu","cyrillic":["ушу"],"en":"wushu","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212728,"lang":"mn","bichig":"ᠤᠲ\u180Bᠢ ᠬᠠᠭᠠᠨ","roman":"ut1i qaγan","cyrillic":["Ути хаан"],"en":"Yujiulü Wuti","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":8147,"lang":"mn","bichig":"ᠤᠲᠠᠢ","roman":"utai","cyrillic":["Утай"],"en":"Mount Wutai","kind":"name","names":["mountain"],"within":{"mountain":[108904]},"status":"unchecked"}
 {"id":131865,"lang":"mn","bichig":"ᠤᠲᠠᠢ","roman":"utai","cyrillic":["Утай"],"kind":"name","names":["person"],"origin":["zh"],"bearers":1,"status":"unchecked"}
 {"id":200011,"lang":"mn","bichig":"ᠤᠲᠠᠢᠢᠨᠠᠭᠢᠶ\u180Eᠠ","roman":"utaiinaγiy-a","cyrillic":["Утайнахиа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":131867,"lang":"mn","bichig":"ᠤᠲᠠᠢᠬᠦ\u180Bᠦ","roman":"utaiqü1ü","cyrillic":["Утайхүү"],"kind":"name","names":["person"],"origin":["mn","zh"],"status":"unchecked"}
@@ -2091,9 +2381,12 @@
 {"id":8148,"lang":"mn","bichig":"ᠤᠲᠠᠰᠤ","roman":"utasu","cyrillic":["утас"],"kind":"word","pos":["noun"],"status":"unchecked","unstableN":true}
 {"id":131868,"lang":"mn","bichig":"ᠤᠲᠠᠰᠤ","roman":"utasu","cyrillic":["Утас"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":100883,"lang":"mn","bichig":"ᠤᠲᠠᠰᠤ ᠦᠭᠡᠢ","roman":"utasu ügei","cyrillic":["утасгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212729,"lang":"mn","bichig":"ᠤᠲᠠᠰᠤ ᠦᠭᠡᠢ ᠢᠨᠲᠡᠷᠨᠡᠲ","roman":"utasu ügei internet","cyrillic":["утасгүй интернэт"],"en":"wireless internet, Wi-Fi","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212730,"lang":"mn","bichig":"ᠤᠲᠠᠰᠤ ᠦᠭᠡᠢ ᠰᠦᠯᠵᠢᠶ\u180Eᠡ","roman":"utasu ügei sülǰiy-e","cyrillic":["утасгүй сүлжээ"],"en":"wireless network","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":105582,"lang":"mn","bichig":"ᠤᠲᠠᠰᠤ ᠰᠢᠷᠪᠦᠰᠦ","roman":"utasu sirbüsü","cyrillic":["утас шөрмөс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105581,"lang":"mn","bichig":"ᠤᠲᠠᠰᠤ ᠵᠡᠭᠦᠦ","roman":"utasu ǰegüü","cyrillic":["утас зүү"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":8149,"lang":"mn","bichig":"ᠤᠲᠠᠰᠤᠨ","roman":"utasun","cyrillic":["утсан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212731,"lang":"mn","bichig":"ᠤᠲᠠᠰᠤᠨ\u180Eᠤ ᠳ\u180Bᠤᠭᠠᠷ","roman":"utasun-u d1uγar","cyrillic":["утасны дугаар"],"en":"telephone number","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8150,"lang":"mn","bichig":"ᠤᠲᠠᠰᠤᠨᠴᠢᠷ","roman":"utasunčir","cyrillic":["утсанцар"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8151,"lang":"mn","bichig":"ᠤᠲᠠᠰᠤᠯᠠᠬᠤ","roman":"utasulaqu","cyrillic":["утаслах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8152,"lang":"mn","bichig":"ᠤᠲᠠᠰᠤᠯᠠᠭᠤᠯᠬᠤ","roman":"utasulaγulqu","cyrillic":["утаслуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -2140,6 +2433,8 @@
 {"id":8181,"lang":"mn","bichig":"ᠤᠲᠤᠭᠤ","roman":"utuγu","cyrillic":["утуу"],"kind":"word","status":"unchecked"}
 {"id":8182,"lang":"mn","bichig":"ᠤᠲᠤᠭᠤᠯᠬᠤ","roman":"utuγulqu","cyrillic":["утуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8183,"lang":"mn","bichig":"ᠤᠲᠤᠭᠤᠷ","roman":"utuγur","cyrillic":["утуур"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212732,"lang":"mn","bichig":"ᠤᠲᠤᠭᠰᠠᠨ ᠬᠢᠮ\u180Eᠠ","roman":"utuγsan qim-a","cyrillic":["утсан хиам"],"en":"smoked sausage","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212733,"lang":"mn","bichig":"ᠤᠲᠤᠭᠰᠠᠨ ᠮᠢᠬ\u180Eᠠ","roman":"utuγsan miq-a","cyrillic":["утсан мах"],"en":"smoked meat","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8184,"lang":"mn","bichig":"ᠤᠲᠤᠭᠳᠠᠬᠤ","roman":"utuγdaqu","cyrillic":["утагдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8185,"lang":"mn","bichig":"ᠤᠲᠤᠮᠠᠯ","roman":"utumal","cyrillic":["утмал"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8186,"lang":"mn","bichig":"ᠤᠲᠤᠯᠭ\u180Eᠠ","roman":"utulγ-a","cyrillic":["утлага"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -2221,6 +2516,7 @@
 {"id":199521,"lang":"mn","bichig":"ᠤᠳᠡᠮᠠᠷᠠᠯ","roman":"udemaral","cyrillic":["Удмарал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199488,"lang":"mn","bichig":"ᠤᠳᠡᠮᠰᠦ\u180Bᠯᠳᠡ","roman":"udemsü1lde","cyrillic":["Удамсүлд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199487,"lang":"mn","bichig":"ᠤᠳᠡᠮᠳᠡᠯᠭᠡᠷᠡᠬᠦ","roman":"udemdelγereqü","cyrillic":["Удамдэлгэрэх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212734,"lang":"mn","bichig":"ᠤᠳᠤᠪᠤ","roman":"udubu","cyrillic":["Удубу"],"en":"Udubu","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":108071,"lang":"mn","bichig":"ᠤᠳᠤᠬᠤ","roman":"uduqu","cyrillic":["удах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8229,"lang":"mn","bichig":"ᠤᠳᠤᠭᠤᠯᠬᠤ","roman":"uduγulqu","cyrillic":["одуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8230,"lang":"mn","bichig":"ᠤᠳᠤᠮ","roman":"udum","cyrillic":["удам"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -2247,6 +2543,7 @@
 {"id":8235,"lang":"mn","bichig":"ᠤᠳᠤᠮᠰᠢᠬᠤ","roman":"udumsiqu","cyrillic":["удамших"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8236,"lang":"mn","bichig":"ᠤᠳᠤᠮᠰᠢᠭᠤᠯᠬᠤ","roman":"udumsiγulqu","cyrillic":["удамшуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8237,"lang":"mn","bichig":"ᠤᠳᠤᠮᠰᠢᠯ","roman":"udumsil","cyrillic":["удамшил"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212735,"lang":"mn","bichig":"ᠤᠳᠤᠮᠰᠢᠯ\u180Eᠤᠨ ᠡᠪᠡᠳᠴᠢᠨ","roman":"udumsil-un ebedčin","cyrillic":["удамшлын өвчин"],"en":"hereditary disease","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8238,"lang":"mn","bichig":"ᠤᠳᠤᠮᠲᠠᠢ","roman":"udumtai","cyrillic":["удамтай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8239,"lang":"mn","bichig":"ᠤᠳᠤᠮᠲᠠᠨ","roman":"udumtan","cyrillic":["удамтан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8240,"lang":"mn","bichig":"ᠤᠳᠤᠮᠲᠤ","roman":"udumtu","cyrillic":["удамт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -2266,11 +2563,13 @@
 {"id":8252,"lang":"mn","bichig":"ᠤᠳᠤᠷᠢᠳᠤᠯᠭ\u180Eᠠ","roman":"uduridulγ-a","cyrillic":["удирдлага"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":105384,"lang":"mn","bichig":"ᠤᠳᠤᠷᠢᠳᠤᠯᠭ\u180Eᠠ ᠰᠤᠷᠭᠠᠮᠵᠢ","roman":"uduridulγ-a surγamǰi","cyrillic":["удирдлага сургамж"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105383,"lang":"mn","bichig":"ᠤᠳᠤᠷᠢᠳᠤᠯᠭ\u180Eᠠ ᠵᠢᠭᠠᠪᠤᠷᠢ","roman":"uduridulγ-a ǰiγaburi","cyrillic":["удирдлага заавар"],"kind":"pair","pos":["noun"],"status":"unchecked"}
-{"id":109513,"lang":"mn","bichig":"ᠤᠳᠤᠷᠢᠳᠤᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠠᠻᠠᠳᠧᠮᠢ","roman":"uduridulγ-a-yin akhadēmi","cyrillic":["Удирдлагын академи"],"en":"National Academy of Governance","kind":"name","names":["body"],"status":"unchecked"}
+{"id":109513,"lang":"mn","bichig":"ᠤᠳᠤᠷᠢᠳᠤᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠠᠻᠠᠳᠧᠮᠢ","roman":"uduridulγ-a-yin akhadēmi","cyrillic":["Удирдлагын академи"],"en":"National Academy of Governance","kind":"name","names":["body","school"],"status":"unchecked"}
+{"id":212736,"lang":"mn","bichig":"ᠤᠳᠤᠷᠢᠳᠤᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠰᠠᠮᠪᠠᠷ\u180Eᠠ","roman":"uduridulγ-a-yin sambar-a","cyrillic":["удирдлагын самбар"],"en":"control panel","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8253,"lang":"mn","bichig":"ᠤᠳᠤᠷᠢᠳᠪᠤᠷᠢ","roman":"uduridburi","cyrillic":["удирдбар","удирдвар"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8254,"lang":"mn","bichig":"ᠤᠳᠤᠷᠢᠳᠬᠠᠯ","roman":"uduridqal","cyrillic":["удиртгал"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8255,"lang":"mn","bichig":"ᠤᠳᠤᠷᠢᠳᠬᠤ","roman":"uduridqu","cyrillic":["удирдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":105382,"lang":"mn","bichig":"ᠤᠳᠤᠷᠢᠳᠬᠤ ᠵᠢᠯᠤᠭᠤᠳᠬᠤ","roman":"uduridqu ǰiluγudqu","cyrillic":["удирдах жолоодох"],"kind":"pair","pos":["verb"],"status":"unchecked"}
+{"id":212737,"lang":"mn","bichig":"ᠤᠳᠤᠷᠢᠳᠬᠤ ᠵᠥᠪᠯᠡᠯ","roman":"uduridqu ǰöblel","cyrillic":["удирдах зөвлөл"],"en":"board of directors","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":199511,"lang":"mn","bichig":"ᠤᠳᠪᠠ","roman":"udba","cyrillic":["Удвээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":189770,"lang":"mn","bichig":"ᠤᠳᠪᠠᠭᠮᠢᠳ","roman":"udbaγmid","cyrillic":["Овдогмэд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":189773,"lang":"mn","bichig":"ᠤᠳᠪᠠᠭᠮᠢᠳ","roman":"udbaγmid","cyrillic":["Овогмэд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2279,6 +2578,7 @@
 {"id":131518,"lang":"mn","bichig":"ᠤᠳᠪᠠᠯ\u180Eᠠ᠆ᠣᠮᠪᠣ","roman":"udbal-a=ombo","cyrillic":["Удвал-Омбо","Удвал-Омбоо"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":3,"status":"unchecked"}
 {"id":8256,"lang":"mn","bichig":"ᠤᠳᠪᠠᠯᠠ","roman":"udbala","cyrillic":["удвал"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":157409,"lang":"mn","bichig":"ᠤᠳᠪᠠᠯᠠ","roman":"udbala","cyrillic":["Удуул"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":212738,"lang":"mn","bichig":"ᠤᠳᠪᠠᠯᠠ ᠴᠡᠴᠡᠭ","roman":"udbala čečeg","cyrillic":["удвал цэцэг"],"en":"chrysanthemum","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":199507,"lang":"mn","bichig":"ᠤᠳᠪᠠᠯᠠᠨᠡᠮᠡᠬᠦ","roman":"udbalanemeqü","cyrillic":["Удвалнэмэх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":150473,"lang":"mn","bichig":"ᠤᠳᠪᠠᠯᠠᠨᠣᠷᠪᠤ","roman":"udbalanorbu","cyrillic":["Удвалноров"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":199500,"lang":"mn","bichig":"ᠤᠳᠪᠠᠯᠠᠪᠠᠲᠤ","roman":"udbalabatu","cyrillic":["Удвалбат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2322,10 +2622,15 @@
 {"id":105587,"lang":"mn","bichig":"ᠤᠳᠬ\u180Eᠠ ᠤᠴᠢᠷ ᠦᠭᠡᠢ","roman":"udq-a učir ügei","cyrillic":["утга учиргүй"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":105588,"lang":"mn","bichig":"ᠤᠳᠬ\u180Eᠠ ᠤᠶᠠᠩᠭ\u180Eᠠ","roman":"udq-a uyangγ-a","cyrillic":["утга уянга"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":100884,"lang":"mn","bichig":"ᠤᠳᠬ\u180Eᠠ ᠦᠭᠡᠢ","roman":"udq-a ügei","cyrillic":["утгагүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212739,"lang":"mn","bichig":"ᠤᠳᠬ\u180Eᠠ ᠨᠠᠭᠤᠷ","roman":"udq-a naγur","cyrillic":["Утга нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
 {"id":105584,"lang":"mn","bichig":"ᠤᠳᠬ\u180Eᠠ ᠰᠠᠨᠠᠭ\u180Eᠠ","roman":"udq-a sanaγ-a","cyrillic":["утга санаа"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105590,"lang":"mn","bichig":"ᠤᠳᠬ\u180Eᠠ ᠰᠢᠨᠵᠢ","roman":"udq-a sinǰi","cyrillic":["утга шинж"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105585,"lang":"mn","bichig":"ᠤᠳᠬ\u180Eᠠ ᠰᠣᠶᠤᠯ","roman":"udq-a soyul","cyrillic":["утга соёл"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105589,"lang":"mn","bichig":"ᠤᠳᠬ\u180Eᠠ ᠴᠢᠨᠠᠷ","roman":"udq-a činar","cyrillic":["утга чанар"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212740,"lang":"mn","bichig":"ᠤᠳᠬ\u180Eᠠ ᠵᠣᠬᠢᠶᠠᠯ","roman":"udq-a ǰoqiyal","cyrillic":["утга зохиол"],"en":"literature","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212741,"lang":"mn","bichig":"ᠤᠳᠬ\u180Eᠠ ᠵᠣᠬᠢᠶᠠᠯ ᠰᠤᠳᠤᠯᠤᠯ","roman":"udq-a ǰoqiyal sudulul","cyrillic":["утга зохиол судлал"],"en":"literary studies","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212742,"lang":"mn","bichig":"ᠤᠳᠬ\u180Eᠠ ᠵᠣᠬᠢᠶᠠᠯ\u180Eᠤᠨ ᠬᠡᠯᠡ","roman":"udq-a ǰoqiyal-un kele","cyrillic":["утга зохиолын хэл"],"en":"literary language","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212743,"lang":"mn","bichig":"ᠤᠳᠬ\u180Eᠠ ᠵᠦᠢ","roman":"udq-a ǰüi","cyrillic":["утга зүй"],"en":"semantics","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8258,"lang":"mn","bichig":"ᠤᠳᠬ\u180Eᠠ\u180Eᠶᠢ","roman":"udq-a-yi","cyrillic":["утгыг"],"kind":"form","pos":["noun"],"status":"checked","reviews":[{"by":1,"date":"2026-08-10","basis":"reviewed"}]}
 {"id":8259,"lang":"mn","bichig":"ᠤᠳᠬᠠᠭᠦᠢᠳᠡᠬᠦ","roman":"udqaγüideqü","cyrillic":["утгагүйдэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8260,"lang":"mn","bichig":"ᠤᠳᠬᠠᠭᠦᠢᠳᠡᠭᠦᠦ","roman":"udqaγüideγüü","cyrillic":["утгагүйдүү"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -2347,6 +2652,8 @@
 {"id":8275,"lang":"mn","bichig":"ᠤᠳᠬᠤᠭᠤᠷᠳᠠᠬᠤ","roman":"udquγurdaqu","cyrillic":["утгуурдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8276,"lang":"mn","bichig":"ᠤᠳᠬᠤᠭᠤᠷᠳᠠᠭᠤᠯᠬᠤ","roman":"udquγurdaγulqu","cyrillic":["утгуурдуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8277,"lang":"mn","bichig":"ᠤᠳᠬᠤᠯᠠᠬᠤ","roman":"udqulaqu","cyrillic":["утгалах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212744,"lang":"mn","bichig":"ᠤᠳᠮᠤᠷᠲ","roman":"udmurt","cyrillic":["Удмурт"],"en":"Udmurtia","kind":"name","names":["province"],"within":{"province":[109182]},"status":"unchecked"}
+{"id":212745,"lang":"mn","bichig":"ᠤᠳᠮᠦ\u180Bᠷᠲ","roman":"udmü1rt","cyrillic":["удмурт"],"en":"Udmurt","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":8278,"lang":"mn","bichig":"ᠤᠴᠠᠭᠠᠷ","roman":"učaγar","cyrillic":["уцаар"],"kind":"word","pos":["noun","adjective"],"status":"unchecked"}
 {"id":100901,"lang":"mn","bichig":"ᠤᠴᠠᠭᠠᠷ ᠦᠭᠡᠢ","roman":"učaγar ügei","cyrillic":["уцааргүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8279,"lang":"mn","bichig":"ᠤᠴᠠᠭᠠᠷᠯᠠᠩᠭᠤᠢ","roman":"učaγarlangγui","cyrillic":["уцаарлангуй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -2504,6 +2811,7 @@
 {"id":8315,"lang":"mn","bichig":"ᠤᠴᠢᠷᠯᠠᠯᠲᠠ","roman":"učirlalta","cyrillic":["учирлалт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":131968,"lang":"mn","bichig":"ᠤᠴᠢᠷᠰᠠᠢᠬᠠᠨ","roman":"učirsaiqan","cyrillic":["Учирсайхан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":8316,"lang":"mn","bichig":"ᠤᠴᠢᠷᠲᠠᠢ","roman":"učirtai","cyrillic":["учиртай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212746,"lang":"mn","bichig":"ᠤᠴᠢᠷᠲᠠᠢ ᠭᠤᠷᠪᠠᠨ ᠲᠣᠯᠤᠭᠠᠢ","roman":"učirtai γurban toluγai","cyrillic":["Учиртай гурван толгой"],"en":"Three Fateful Hills","kind":"name","names":["work"],"status":"unchecked"}
 {"id":8317,"lang":"mn","bichig":"ᠤᠴᠢᠷᠲᠠᠢᠬᠠᠨ","roman":"učirtaiqan","cyrillic":["учиртайхан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":190006,"lang":"mn","bichig":"ᠤᠵᠠ","roman":"uǰa","cyrillic":["Ожа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199527,"lang":"mn","bichig":"ᠤᠵᠠᠢ","roman":"uǰai","cyrillic":["Ужай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2516,6 +2824,7 @@
 {"id":8318,"lang":"mn","bichig":"ᠤᠵᠢᠬᠤ","roman":"uǰiqu","cyrillic":["ужих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8319,"lang":"mn","bichig":"ᠤᠵᠢᠭ","roman":"uǰiγ","cyrillic":["ужиг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":190011,"lang":"mn","bichig":"ᠤᠵᠢᠭ\u180Eᠠ","roman":"uǰiγ-a","cyrillic":["Ожиго"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212747,"lang":"mn","bichig":"ᠤᠵᠢᠭ\u180Eᠤᠨ ᠭᠣᠣᠯ","roman":"uǰiγ-un γool","cyrillic":["Ужигийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":199528,"lang":"mn","bichig":"ᠤᠵᠢᠭᠠᠢ","roman":"uǰiγai","cyrillic":["Ужгай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":8320,"lang":"mn","bichig":"ᠤᠵᠢᠭᠠᠬᠤ","roman":"uǰiγaqu","cyrillic":["ужаах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":190021,"lang":"mn","bichig":"ᠤᠵᠢᠭᠣᠳᠠᠢ","roman":"uǰiγodai","cyrillic":["Ожуудай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2882,8 +3191,28 @@
 {"id":8420,"lang":"mn","bichig":"ᠤᠷᠠᠨ","roman":"uran","cyrillic":["уран"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":131701,"lang":"mn","bichig":"ᠤᠷᠠᠨ","roman":"uran","cyrillic":["Уран","Уранаа","Урнаа"],"kind":"name","names":["person"],"bearers":219,"status":"unchecked"}
 {"id":199818,"lang":"mn","bichig":"ᠤᠷᠠᠨ","roman":"uran","cyrillic":["Урана"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212748,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠤᠩᠰᠢᠯᠭ\u180Eᠠ","roman":"uran ungsilγ-a","cyrillic":["уран уншлага"],"en":"expressive recitation","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":105509,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠨᠠᠷᠢᠨ","roman":"uran narin","cyrillic":["уран нарийн"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
+{"id":212749,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠨᠤᠭᠤᠷᠠᠭᠠᠴᠢ","roman":"uran nuγuraγači","cyrillic":["уран нугараач"],"en":"contortionist","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212750,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠨᠤᠭᠤᠷᠠᠯᠲᠠ","roman":"uran nuγuralta","cyrillic":["уран нугаралт"],"en":"contortion","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212751,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠪᠠᠷᠢᠮᠠᠯ","roman":"uran barimal","cyrillic":["уран баримал"],"en":"sculpture","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212752,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠪᠠᠷᠢᠮᠠᠯᠴᠢ","roman":"uran barimalči","cyrillic":["уран барималч"],"en":"sculptor","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212753,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠪᠠᠷᠢᠯᠭ\u180Eᠠ","roman":"uran barilγ-a","cyrillic":["уран барилга"],"en":"architecture","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212754,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠪᠠᠷᠢᠯᠭᠠᠴᠢ","roman":"uran barilγači","cyrillic":["уран барилгач"],"en":"architect","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212755,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠪᠢᠴᠢᠯᠭᠡ","roman":"uran bičilge","cyrillic":["уран бичлэг"],"en":"calligraphy","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212756,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠪᠦᠲᠦᠭᠡᠯ","roman":"uran bütügel","cyrillic":["уран бүтээл"],"en":"work of art","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212757,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠪᠦᠲᠦᠭᠡᠯᠴᠢ","roman":"uran bütügelči","cyrillic":["уран бүтээлч"],"en":"artist, creative worker","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212758,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠬᠠᠢᠷᠬᠠᠨ","roman":"uran qairqan","cyrillic":["Уран хайрхан"],"en":"Uran Khairkhan","kind":"name","names":["mountain"],"within":{"mountain":[108452]},"status":"unchecked"}
+{"id":212759,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠭᠤᠯᠭᠤᠯᠲᠠ","roman":"uran γulγulta","cyrillic":["уран гулгалт"],"en":"figure skating","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212760,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠰᠠᠢᠬᠠᠨ\u180Eᠤ ᠤᠳᠤᠷᠢᠳᠤᠭᠴᠢ","roman":"uran saiqan-u uduriduγči","cyrillic":["уран сайхны удирдагч"],"en":"artistic director","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212761,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠰᠠᠢᠬᠠᠨ\u180Eᠤ ᠭᠢᠮᠨᠠᠰᠲ\u180Bᠢᠻ","roman":"uran saiqan-u γimnast1ikh","cyrillic":["уран сайхны гимнастик"],"en":"rhythmic gymnastics","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212762,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠰᠠᠢᠬᠠᠨ\u180Eᠤ ᠻᠢᠨᠣ\u180B","roman":"uran saiqan-u khino1","cyrillic":["уран сайхны кино"],"en":"feature film","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212763,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠲᠣᠭᠤᠭ\u180Eᠠ","roman":"uran toγuγ-a","cyrillic":["Уран тогоо"],"en":"Uran Togoo","kind":"name","names":["mountain"],"within":{"mountain":[108453]},"status":"unchecked"}
+{"id":212764,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠳᠥᠰᠢ ᠠᠭᠤᠯᠠ","roman":"uran dösi aγula","cyrillic":["Уран дөш уул"],"en":"Uran Dösh Uul","kind":"name","names":["mountain"],"within":{"mountain":[108469]},"status":"unchecked"}
+{"id":212765,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠵᠢᠷᠤᠭ","roman":"uran ǰiruγ","cyrillic":["уран зураг"],"en":"painting","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212766,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠵᠢᠷᠤᠭ\u180Eᠤᠨ ᠭᠠᠯᠡᠷᠡᠢ","roman":"uran ǰiruγ-un γalerei","cyrillic":["уран зургийн галерей"],"en":"art gallery","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":109546,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠵᠢᠷᠤᠭ\u180Eᠤᠨ ᠭᠠᠯᠧᠷᠧᠢ","roman":"uran ǰiruγ-un γalērēi","cyrillic":["Уран зургийн галерей"],"en":"Mongolian National Art Gallery","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212767,"lang":"mn","bichig":"ᠤᠷᠠᠨ ᠵᠣᠬᠢᠶᠠᠯ","roman":"uran ǰoqiyal","cyrillic":["уран зохиол"],"en":"literature, fiction","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":199813,"lang":"mn","bichig":"ᠤᠷᠠᠨ᠆ᠠᠮᠤᠭᠤᠯᠠᠩ","roman":"uran=amuγulang","cyrillic":["Уран-Амгалан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":138453,"lang":"mn","bichig":"ᠤᠷᠠᠨ᠆ᠠᠶᠠᠯᠭᠤ","roman":"uran=ayalγu","cyrillic":["Уран-Аялгуу"],"kind":"name","names":["person"],"bearers":31,"status":"unchecked"}
 {"id":138979,"lang":"mn","bichig":"ᠤᠷᠠᠨ᠆ᠡᠭᠡᠰᠢᠭ","roman":"uran=eγesiγ","cyrillic":["Уран-Эгшиг"],"kind":"name","names":["person"],"bearers":22,"status":"unchecked"}
@@ -2906,6 +3235,7 @@
 {"id":131756,"lang":"mn","bichig":"ᠤᠷᠠᠨ᠆ᠥᠯᠵᠡᠢ","roman":"uran=ölǰei","cyrillic":["Уран-Өлзий"],"kind":"name","names":["person"],"bearers":39,"status":"unchecked"}
 {"id":147279,"lang":"mn","bichig":"ᠤᠷᠠᠨ᠆ᠦᠢᠯᠡᠰ","roman":"uran=üiles","cyrillic":["Уран-Үйлс"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":138203,"lang":"mn","bichig":"ᠤᠷᠠᠨ᠆ᠦᠵᠢᠨ","roman":"uran=üǰin","cyrillic":["Уран-Үжин"],"kind":"name","names":["person"],"bearers":40,"status":"unchecked"}
+{"id":212768,"lang":"mn","bichig":"ᠤᠷᠠᠨ᠆ᠲᠣᠭᠤᠭ\u180Eᠠ᠆ᠲᠤᠯᠭ\u180Eᠠ ᠠᠭᠤᠯᠠ\u180Eᠶᠢᠨ ᠳᠤᠷᠠᠰᠬᠠᠯᠲᠤ ᠭᠠᠵᠠᠷ","roman":"uran=toγuγ-a=tulγ-a aγula-yin durasqaltu γaǰar","cyrillic":["Уран-Тогоо-Тулга уулын дурсгалт газар"],"en":"Uran Togoo-Tulga Uul Natural Monument","kind":"name","names":["park"],"within":{"park":[108453]},"status":"unchecked"}
 {"id":190425,"lang":"mn","bichig":"ᠤᠷᠠᠨ\u180Bᠪᠠᠢ","roman":"uran1bai","cyrillic":["Оранбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199790,"lang":"mn","bichig":"ᠤᠷᠠᠨᠠ","roman":"urana","cyrillic":["Ураанаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":131752,"lang":"mn","bichig":"ᠤᠷᠠᠨᠨᠠᠪᠴᠢ","roman":"urannabči","cyrillic":["Ураннавч"],"kind":"name","names":["person"],"bearers":20,"status":"unchecked"}
@@ -3181,9 +3511,12 @@
 {"id":157496,"lang":"mn","bichig":"ᠤᠷᠠᠩᠬᠣᠷ\u180Eᠠ","roman":"urangqor-a","cyrillic":["Уранхур"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":199837,"lang":"mn","bichig":"ᠤᠷᠠᠩᠭᠡᠢᠢᠭᠦ","roman":"urangγeiiγü","cyrillic":["Урангийх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":8428,"lang":"mn","bichig":"ᠤᠷᠠᠬ\u180Eᠠ","roman":"uraq-a","cyrillic":["урхи"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212769,"lang":"mn","bichig":"ᠤᠷᠠᠬ\u180Eᠠ ᠲᠠᠯᠪᠢᠬᠤ","roman":"uraq-a talbiqu","cyrillic":["урхи тавих","занга тавих"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":105551,"lang":"mn","bichig":"ᠤᠷᠠᠬ\u180Eᠠ ᠲᠣᠣᠷ","roman":"uraq-a toor","cyrillic":["урхи тор"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105552,"lang":"mn","bichig":"ᠤᠷᠠᠬ\u180Eᠠ ᠴᠠᠯᠮ\u180Eᠠ","roman":"uraq-a čalm-a","cyrillic":["урхи цалам"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212770,"lang":"mn","bichig":"ᠤᠷᠠᠬ\u180Eᠠ ᠵᠠᠩᠭᠤ","roman":"uraq-a ǰangγu","cyrillic":["урхи занга"],"en":"snares and traps","kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":8429,"lang":"mn","bichig":"ᠤᠷᠠᠬᠠᠨ","roman":"uraqan","cyrillic":["урхан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212771,"lang":"mn","bichig":"ᠤᠷᠠᠬᠠᠨ\u180Eᠳᠤ ᠣᠷᠤᠬᠤ","roman":"uraqan-du oruqu","cyrillic":["урхинд орох","занганд орох"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":8430,"lang":"mn","bichig":"ᠤᠷᠠᠬᠠᠪᠴᠢ","roman":"uraqabči","cyrillic":["урхавч","урхивч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8431,"lang":"mn","bichig":"ᠤᠷᠠᠬᠠᠯᠠᠬᠤ","roman":"uraqalaqu","cyrillic":["урхилах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8432,"lang":"mn","bichig":"ᠤᠷᠠᠬᠠᠯᠠᠭᠤᠯᠬᠤ","roman":"uraqalaγulqu","cyrillic":["урхилуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -3201,6 +3534,9 @@
 {"id":8443,"lang":"mn","bichig":"ᠤᠷᠠᠭᠦᠢᠴᠡᠨ","roman":"uraγüičen","cyrillic":["ургүйцэн"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8444,"lang":"mn","bichig":"ᠤᠷᠠᠭᠳᠠᠬᠤ","roman":"uraγdaqu","cyrillic":["урагдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":199949,"lang":"mn","bichig":"ᠤᠷᠠᠮᠡᠷᠭᠡᠨ","roman":"uramerγen","cyrillic":["Урмэргэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212772,"lang":"mn","bichig":"ᠤᠷᠠᠯ","roman":"ural","cyrillic":["Урал"],"en":"Ural Mountains","kind":"name","names":["region","range"],"within":{"region":[109182],"range":[109056,109182]},"status":"unchecked"}
+{"id":212773,"lang":"mn","bichig":"ᠤᠷᠠᠯ ᠭᠣᠣᠯ","roman":"ural γool","cyrillic":["Урал гол"],"en":"Ural","kind":"name","names":["river"],"within":{"river":[109056,109182]},"status":"unchecked"}
+{"id":212774,"lang":"mn","bichig":"ᠤᠷᠠᠯ ᠮᠥᠷᠡᠨ","roman":"ural mören","cyrillic":["Урал мөрөн"],"en":"Ural River","kind":"name","names":["river"],"within":{"river":[109056,109182]},"status":"unchecked"}
 {"id":8445,"lang":"mn","bichig":"ᠤᠷᠠᠯᠠᠩ","roman":"uralang","cyrillic":["урлан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":142888,"lang":"mn","bichig":"ᠤᠷᠠᠯᠠᠩ","roman":"uralang","cyrillic":["Урлан"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
 {"id":199946,"lang":"mn","bichig":"ᠤᠷᠠᠯᠠᠩᠭᠤᠣ\u180Eᠠ","roman":"uralangγuo-a","cyrillic":["Урлангуа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -3217,8 +3553,11 @@
 {"id":8452,"lang":"mn","bichig":"ᠤᠷᠠᠯᠢᠭ","roman":"uraliγ","cyrillic":["урлаг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100878,"lang":"mn","bichig":"ᠤᠷᠠᠯᠢᠭ ᠦᠭᠡᠢ","roman":"uraliγ ügei","cyrillic":["урлаггүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":105542,"lang":"mn","bichig":"ᠤᠷᠠᠯᠢᠭ ᠰᠣᠶᠤᠯ","roman":"uraliγ soyul","cyrillic":["урлаг соёл"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212775,"lang":"mn","bichig":"ᠤᠷᠠᠯᠢᠭ ᠰᠤᠳᠤᠯᠤᠯ","roman":"uraliγ sudulul","cyrillic":["урлаг судлал"],"en":"art studies","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":157509,"lang":"mn","bichig":"ᠤᠷᠠᠯᠢᠭ᠆ᠡᠷᠳᠡᠨᠢ","roman":"uraliγ=erdeni","cyrillic":["Урлаг-Эрдэнэ"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":8453,"lang":"mn","bichig":"ᠤᠷᠠᠯᠢᠭ\u180Eᠤᠨ","roman":"uraliγ-un","cyrillic":["урлагийн"],"kind":"form","pos":["noun"],"status":"checked","reviews":[{"by":1,"date":"2026-08-10","basis":"reviewed"}]}
+{"id":212776,"lang":"mn","bichig":"ᠤᠷᠠᠯᠢᠭ\u180Eᠤᠨ ᠪᠦᠲᠦᠭᠡᠯ","roman":"uraliγ-un bütügel","cyrillic":["урлагийн бүтээл"],"en":"work of art","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212777,"lang":"mn","bichig":"ᠤᠷᠠᠯᠢᠭ\u180Eᠤᠨ ᠲᠣᠭᠯᠠᠯᠲᠠ","roman":"uraliγ-un toγlalta","cyrillic":["урлагийн тоглолт"],"en":"concert, artistic performance","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8454,"lang":"mn","bichig":"ᠤᠷᠠᠯᠢᠭᠲᠠᠢ","roman":"uraliγtai","cyrillic":["урлагтай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8455,"lang":"mn","bichig":"ᠤᠷᠠᠯᠢᠭᠴᠢ","roman":"uraliγči","cyrillic":["урлагч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8456,"lang":"mn","bichig":"ᠤᠷᠠᠯᠢᠭᠴᠢᠨ","roman":"uraliγčin","cyrillic":["урлагчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -3227,7 +3566,10 @@
 {"id":105506,"lang":"mn","bichig":"ᠤᠷᠠᠯᠴᠠᠬᠤ ᠮᠠᠭᠠᠵᠢᠯᠴᠠᠬᠤ","roman":"uralčaqu maγaǰilčaqu","cyrillic":["уралцах маажилцах"],"kind":"pair","pos":["verb"],"status":"unchecked"}
 {"id":8459,"lang":"mn","bichig":"ᠤᠷᠠᠲᠠᠢ","roman":"uratai","cyrillic":["уртай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":199968,"lang":"mn","bichig":"ᠤᠷᠠᠲᠡᠭᠦᠯᠳᠡᠷ","roman":"urateγülder","cyrillic":["Уртөгөлдөр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":8460,"lang":"mn","bichig":"ᠤᠷᠠᠳ","roman":"urad","cyrillic":["урад"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":8460,"lang":"mn","bichig":"ᠤᠷᠠᠳ","roman":"urad","cyrillic":["урад"],"en":"Urad","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":212778,"lang":"mn","bichig":"ᠤᠷᠠᠳ\u180Eᠤᠨ ᠡᠮᠦᠨᠡᠳᠦ ᠬᠣᠰᠢᠭᠤ","roman":"urad-un emünedü qosiγu","cyrillic":["Урадын өмнөд хошуу"],"en":"Urad Front Banner","kind":"name","names":["banner"],"within":{"banner":[108502]},"status":"unchecked"}
+{"id":212779,"lang":"mn","bichig":"ᠤᠷᠠᠳ\u180Eᠤᠨ ᠬᠣᠢᠳᠤ ᠬᠣᠰᠢᠭᠤ","roman":"urad-un qoidu qosiγu","cyrillic":["Урадын хойд хошуу"],"en":"Urad Rear Banner","kind":"name","names":["banner"],"within":{"banner":[108502]},"status":"unchecked"}
+{"id":212780,"lang":"mn","bichig":"ᠤᠷᠠᠳ\u180Eᠤᠨ ᠳᠤᠮᠳᠠᠳᠤ ᠬᠣᠰᠢᠭᠤ","roman":"urad-un dumdadu qosiγu","cyrillic":["Урадын дундад хошуу","Урадын дунд хошуу"],"en":"Urad Middle Banner","kind":"name","names":["banner"],"within":{"banner":[108502]},"status":"unchecked"}
 {"id":8461,"lang":"mn","bichig":"ᠤᠷᠠᠴᠠᠢ","roman":"uračai","cyrillic":["ураацай"],"kind":"word","status":"unchecked"}
 {"id":8462,"lang":"mn","bichig":"ᠤᠷᠠᠴᠢ","roman":"urači","cyrillic":["урч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8463,"lang":"mn","bichig":"ᠤᠷᠠᠴᠢᠨ","roman":"uračin","cyrillic":["урчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -3354,19 +3696,25 @@
 {"id":105561,"lang":"mn","bichig":"ᠤᠷᠢᠳᠤᠰ ᠳᠡᠭᠡᠳᠦᠰ","roman":"uridus degedüs","cyrillic":["урьдас дээдэс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":8499,"lang":"mn","bichig":"ᠤᠷᠢᠳᠯᠠᠬᠤ","roman":"uridlaqu","cyrillic":["урьдлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8500,"lang":"mn","bichig":"ᠤᠷᠢᠳᠴᠢᠯᠠᠨ","roman":"uridčilan","cyrillic":["урьдчилан"],"kind":"word","pos":["adverb"],"status":"unchecked"}
+{"id":212781,"lang":"mn","bichig":"ᠤᠷᠢᠳᠴᠢᠯᠠᠨ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ","roman":"uridčilan sergeilekü","cyrillic":["урьдчилан сэргийлэх"],"en":"to prevent","kind":"phrase","pos":["verb"],"status":"unchecked"}
+{"id":212782,"lang":"mn","bichig":"ᠤᠷᠢᠳᠴᠢᠯᠠᠨ ᠰᠡᠷᠭᠡᠢᠯᠡᠬᠦ ᠦᠵᠡᠯᠭᠡ","roman":"uridčilan sergeilekü üǰelge","cyrillic":["урьдчилан сэргийлэх үзлэг"],"en":"preventive check-up","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212783,"lang":"mn","bichig":"ᠤᠷᠢᠳᠴᠢᠯᠠᠨ ᠰᠡᠷᠭᠡᠢᠯᠡᠯᠲᠡ","roman":"uridčilan sergeilelte","cyrillic":["урьдчилан сэргийлэлт"],"en":"prevention","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8501,"lang":"mn","bichig":"ᠤᠷᠢᠳᠴᠢᠯᠠᠬᠤ","roman":"uridčilaqu","cyrillic":["урьдчилах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8502,"lang":"mn","bichig":"ᠤᠷᠢᠳᠴᠢᠯᠠᠭ\u180Eᠠ","roman":"uridčilaγ-a","cyrillic":["урьдчилгаа"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212784,"lang":"mn","bichig":"ᠤᠷᠢᠳᠴᠢᠯᠠᠭ\u180Eᠠ ᠲᠥᠯᠦᠪᠦᠷᠢ","roman":"uridčilaγ-a tölübüri","cyrillic":["урьдчилгаа төлбөр"],"en":"down payment","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8503,"lang":"mn","bichig":"ᠤᠷᠢᠳᠴᠢᠯᠠᠭᠤᠯᠬᠤ","roman":"uridčilaγulqu","cyrillic":["урьдчилуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8504,"lang":"mn","bichig":"ᠤᠷᠢᠳᠴᠢᠯᠠᠭᠰᠠᠨ","roman":"uridčilaγsan","cyrillic":["урьдчилсан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8505,"lang":"mn","bichig":"ᠤᠷᠢᠳᠴᠢᠯᠠᠯ","roman":"uridčilal","cyrillic":["урьдчилал"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8506,"lang":"mn","bichig":"ᠤᠷᠢᠶ\u180Eᠠ","roman":"uriy-a","cyrillic":["уриа"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":199927,"lang":"mn","bichig":"ᠤᠷᠢᠶ\u180Eᠠ","roman":"uriy-a","cyrillic":["Уриа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":105532,"lang":"mn","bichig":"ᠤᠷᠢᠶ\u180Eᠠ ᠴᠤᠤᠷᠢᠶ\u180Eᠠ","roman":"uriy-a čuuriy-a","cyrillic":["уриа цуурай"],"kind":"pair","pos":["noun"],"status":"unchecked"}
-{"id":8507,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠩᠬᠠᠢ","roman":"uriyangqai","cyrillic":["урианхай"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
-{"id":131823,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠩᠬᠠᠢ","roman":"uriyangqai","cyrillic":["Урианхай","Ураанхай","Урайнхай"],"kind":"name","names":["person"],"bearers":24,"status":"unchecked"}
+{"id":8507,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠩᠬᠠᠢ","roman":"uriyangqai","cyrillic":["урианхай"],"en":"Uriankhai","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":131823,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠩᠬᠠᠢ","roman":"uriyangqai","cyrillic":["Урианхай","Ураанхай","Урайнхай"],"kind":"name","names":["person","clan"],"bearers":24,"status":"unchecked"}
+{"id":212785,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠩᠬᠠᠢ\u180Eᠶᠢᠨ ᠬᠢᠵᠠᠭᠠᠷ","roman":"uriyangqai-yin qiǰaγar","cyrillic":["Урианхайн хязгаар"],"en":"Uryankhay Krai","kind":"name","names":["region"],"status":"unchecked"}
 {"id":150512,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠩᠬᠠᠢᠳᠠᠢ","roman":"uriyangqaidai","cyrillic":["Урианхайдай"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":8508,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠩᠬᠠᠨ","roman":"uriyangqan","cyrillic":["урианхан"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":199928,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠩᠬᠠᠨᠵᠢᠨ","roman":"uriyangqanǰin","cyrillic":["Урианханжин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212786,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠩᠬᠠᠳᠠᠢ","roman":"uriyangqadai","cyrillic":["Урианхадай"],"en":"Uriyangkhadai","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":190569,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠬᠤᠪᠣᠯᠤᠳ","roman":"uriyaqubolud","cyrillic":["Ороохболд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":8509,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠭᠤᠷ","roman":"uriyaγur","cyrillic":["уриагуур"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8510,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠯ","roman":"uriyal","cyrillic":["уриал"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -3389,24 +3737,36 @@
 {"id":8522,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠳᠠᠭᠤᠯᠬᠤ","roman":"uriyadaγulqu","cyrillic":["уриадуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8523,"lang":"mn","bichig":"ᠤᠷᠢᠶᠠᠷᠬᠠᠨ","roman":"uriyarqan","cyrillic":["уриархан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8524,"lang":"mn","bichig":"ᠤᠷᠤᠢ","roman":"urui","cyrillic":["уруй"],"kind":"word","pos":["interjection"],"status":"unchecked"}
+{"id":212787,"lang":"mn","bichig":"ᠤᠷᠤᠢ\u180Eᠶᠢᠨ ᠦᠶᠡᠷ","roman":"urui-yin üyer","cyrillic":["уруйн үер"],"en":"flash flood","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8525,"lang":"mn","bichig":"ᠤᠷᠤᠢᠳᠠᠰᠤ","roman":"uruidasu","cyrillic":["уруйдас"],"kind":"word","status":"unchecked"}
 {"id":8526,"lang":"mn","bichig":"ᠤᠷᠤᠭ","roman":"uruγ","cyrillic":["ураг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":105503,"lang":"mn","bichig":"ᠤᠷᠤᠭ ᠡᠯᠢᠭᠡᠨ","roman":"uruγ eligen","cyrillic":["ураг элгэн"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105501,"lang":"mn","bichig":"ᠤᠷᠤᠭ ᠤᠭᠰᠠᠭ\u180Eᠠ","roman":"uruγ uγsaγ-a","cyrillic":["ураг угсаа"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105502,"lang":"mn","bichig":"ᠤᠷᠤᠭ ᠤᠳᠤᠮ","roman":"uruγ udum","cyrillic":["ураг удам"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212788,"lang":"mn","bichig":"ᠤᠷᠤᠭ ᠪᠠᠷᠢᠯᠳᠤᠬᠤ","roman":"uruγ barilduqu","cyrillic":["ураг барилдах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":105498,"lang":"mn","bichig":"ᠤᠷᠤᠭ ᠰᠠᠳᠤᠨ","roman":"uruγ sadun","cyrillic":["ураг садан"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105499,"lang":"mn","bichig":"ᠤᠷᠤᠭ ᠲᠠᠷᠢᠭ","roman":"uruγ tariγ","cyrillic":["ураг тариг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105500,"lang":"mn","bichig":"ᠤᠷᠤᠭ ᠲᠥᠷᠦᠯ","roman":"uruγ törül","cyrillic":["ураг төрөл"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212789,"lang":"mn","bichig":"ᠤᠷᠤᠭ\u180Eᠤᠨ ᠣᠪᠤᠭ","roman":"uruγ-un obuγ","cyrillic":["ургийн овог"],"en":"clan name","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212790,"lang":"mn","bichig":"ᠤᠷᠤᠭ\u180Eᠤᠨ ᠤᠰᠤ","roman":"uruγ-un usu","cyrillic":["ургийн ус"],"en":"amniotic fluid","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8527,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤ","roman":"uruγu","cyrillic":["луу","лүү","руу","рүү","уруу"],"kind":"word","pos":["postposition"],"status":"unchecked"}
+{"id":212791,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤ ᠲᠠᠲᠠᠬᠤ","roman":"uruγu tataqu","cyrillic":["уруу татах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":105547,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤ ᠳᠣᠷᠤᠢ","roman":"uruγu dorui","cyrillic":["уруу дорой"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
+{"id":212792,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤ ᠴᠢᠷᠠᠢᠯᠠᠬᠤ","roman":"uruγu čirailaqu","cyrillic":["уруу царайлах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":8528,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠯ","roman":"uruγul","cyrillic":["уруул"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":105549,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠯ ᠠᠮᠠ","roman":"uruγul ama","cyrillic":["уруул ам"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105550,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠯ ᠰᠢᠳᠦ","roman":"uruγul sidü","cyrillic":["уруул шүд"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212793,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠯ\u180Eᠢᠶᠠᠨ ᠤᠨᠵᠢᠭᠤᠯᠬᠤ","roman":"uruγul-iyan unǰiγulqu","cyrillic":["уруулаа унжуулах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
+{"id":212794,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠯ\u180Eᠢᠶᠠᠨ ᠬᠠᠵᠠᠬᠤ","roman":"uruγul-iyan qaǰaqu","cyrillic":["уруулаа хазах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
+{"id":212795,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠯ\u180Eᠢᠶᠠᠨ ᠴᠣᠷᠪᠤᠢᠯᠭᠠᠬᠤ","roman":"uruγul-iyan čorbuilγaqu","cyrillic":["уруулаа цорвойлгох"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
+{"id":212796,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠯ\u180Eᠤᠨ ᠪᠤᠳᠤᠭ","roman":"uruγul-un buduγ","cyrillic":["уруулын будаг"],"en":"lipstick","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212797,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠯ\u180Eᠤᠨ ᠲᠣᠰᠤ","roman":"uruγul-un tosu","cyrillic":["уруулын тос"],"en":"lip balm","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8529,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠯᠰᠢᠬᠤ","roman":"uruγulsiqu","cyrillic":["уруулших"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8530,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠯᠰᠢᠭᠤᠯᠬᠤ","roman":"uruγulsiγulqu","cyrillic":["уруулшуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8531,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠯᠲᠠᠨ","roman":"uruγultan","cyrillic":["уруултан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8532,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠯᠳᠠᠬᠤ","roman":"uruγuldaqu","cyrillic":["уруулдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8533,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠲᠠᠢ","roman":"uruγutai","cyrillic":["уруутай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212798,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠳ","roman":"uruγud","cyrillic":["Уруд"],"kind":"name","names":["clan"],"status":"unchecked"}
 {"id":8534,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠳᠠᠬᠤ","roman":"uruγudaqu","cyrillic":["уруудах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8535,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠳᠠᠭᠤᠯᠬᠤ","roman":"uruγudaγulqu","cyrillic":["уруудуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8536,"lang":"mn","bichig":"ᠤᠷᠤᠭᠤᠳᠠᠮ\u180Eᠠ","roman":"uruγudam-a","cyrillic":["уруудам"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -3460,6 +3820,7 @@
 {"id":8579,"lang":"mn","bichig":"ᠤᠷᠤᠯᠳᠤᠭᠴᠢ","roman":"urulduγči","cyrillic":["уралдагч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8580,"lang":"mn","bichig":"ᠤᠷᠤᠯᠳᠤᠮᠠᠬᠠᠢ","roman":"uruldumaqai","cyrillic":["уралдамхай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8581,"lang":"mn","bichig":"ᠤᠷᠤᠯᠳᠤᠮᠠᠲᠠᠭᠠᠢ","roman":"uruldumataγai","cyrillic":["уралдамтгай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212799,"lang":"mn","bichig":"ᠤᠷᠤᠰ ᠬᠠᠨ","roman":"urus qan","cyrillic":["Урус хан"],"en":"Urus Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":8582,"lang":"mn","bichig":"ᠤᠷᠤᠰᠠᠴᠠ","roman":"urusača","cyrillic":["урсац"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8583,"lang":"mn","bichig":"ᠤᠷᠤᠰᠤᠨ\u180Eᠠ","roman":"urusun-a","cyrillic":["урсана","урсна"],"kind":"form","pos":["verb"],"status":"checked","reviews":[{"by":1,"date":"2026-10-23","basis":"rule"}]}
 {"id":8584,"lang":"mn","bichig":"ᠤᠷᠤᠰᠤᠩᠭᠢ","roman":"urusungγi","cyrillic":["урсанги"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -3478,6 +3839,7 @@
 {"id":8597,"lang":"mn","bichig":"ᠤᠷᠤᠰᠬᠠᠯ","roman":"urusqal","cyrillic":["урсгал"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":131830,"lang":"mn","bichig":"ᠤᠷᠤᠰᠬᠠᠯ","roman":"urusqal","cyrillic":["Урсгал"],"kind":"name","names":["person"],"bearers":19,"status":"unchecked"}
 {"id":100879,"lang":"mn","bichig":"ᠤᠷᠤᠰᠬᠠᠯ ᠦᠭᠡᠢ","roman":"urusqal ügei","cyrillic":["урсгалгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212800,"lang":"mn","bichig":"ᠤᠷᠤᠰᠬᠠᠯ ᠵᠠᠰᠠᠪᠤᠷᠢ","roman":"urusqal ǰasaburi","cyrillic":["урсгал засвар"],"en":"current repair","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":199953,"lang":"mn","bichig":"ᠤᠷᠤᠰᠬᠠᠯᠮᠥ\u180Bᠷᠡᠨ","roman":"urusqalmö1ren","cyrillic":["Урсгалмөрөн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":131831,"lang":"mn","bichig":"ᠤᠷᠤᠰᠬᠠᠯᠰᠠᠢᠬᠠᠨ","roman":"urusqalsaiqan","cyrillic":["Урсгалсайхан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":8598,"lang":"mn","bichig":"ᠤᠷᠤᠰᠬᠠᠯᠲᠠᠢ","roman":"urusqaltai","cyrillic":["урсгалтай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -3487,6 +3849,8 @@
 {"id":199954,"lang":"mn","bichig":"ᠤᠷᠤᠰᠭᠠᠯᠲᠤ","roman":"urusγaltu","cyrillic":["Урсгалт"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":157510,"lang":"mn","bichig":"ᠤᠷᠤᠰᠭᠤᠯᠠᠩ","roman":"urusγulang","cyrillic":["Урсгалан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":8601,"lang":"mn","bichig":"ᠤᠷᠤᠰᠳᠠᠭ","roman":"urusdaγ","cyrillic":["урсдаг","урсдагын"],"kind":"form","pos":["verb"],"status":"checked","reviews":[{"by":1,"date":"2026-10-23","basis":"rule"}]}
+{"id":212801,"lang":"mn","bichig":"ᠤᠷᠤᠰᠳᠠᠭ ᠱᠠᠲᠤ","roman":"urusdaγ šatu","cyrillic":["урсдаг шат"],"en":"escalator","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212802,"lang":"mn","bichig":"ᠤᠷᠤᠰᠳᠠᠭ ᠴᠠᠬᠢᠯᠭᠠᠨ ᠱᠠᠲᠤ","roman":"urusdaγ čaqilγan šatu","cyrillic":["урсдаг цахилгаан шат"],"en":"escalator","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8602,"lang":"mn","bichig":"ᠤᠷᠤᠴᠠ","roman":"uruča","cyrillic":["урц"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":105554,"lang":"mn","bichig":"ᠤᠷᠤᠴᠠ ᠣᠪᠤᠬᠠᠢ","roman":"uruča obuqai","cyrillic":["урц овоохой"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105553,"lang":"mn","bichig":"ᠤᠷᠤᠴᠠ ᠭᠡᠷ","roman":"uruča ger","cyrillic":["урц гэр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
@@ -3547,6 +3911,7 @@
 {"id":190585,"lang":"mn","bichig":"ᠤᠷᠬᠤᠮ\u180Eᠠ","roman":"urqum-a","cyrillic":["Орхмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":8644,"lang":"mn","bichig":"ᠤᠷᠭ\u180Eᠠ","roman":"urγ-a","cyrillic":["урга","уурга"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":105631,"lang":"mn","bichig":"ᠤᠷᠭ\u180Eᠠ ᠴᠠᠯᠮ\u180Eᠠ","roman":"urγ-a čalm-a","cyrillic":["уурга цалам"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212803,"lang":"mn","bichig":"ᠤᠷᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠮᠣᠷᠢ","roman":"urγ-a-yin mori","cyrillic":["уургын морь","уурганы морь"],"en":"horse used for catching with the lasso pole","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8645,"lang":"mn","bichig":"ᠤᠷᠭᠠᠯᠠᠬᠤ","roman":"urγalaqu","cyrillic":["уургалах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8646,"lang":"mn","bichig":"ᠤᠷᠭᠠᠯᠠᠭᠤᠯᠬᠤ","roman":"urγalaγulqu","cyrillic":["уургалуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8647,"lang":"mn","bichig":"ᠤᠷᠭᠠᠳᠠᠬᠤ","roman":"urγadaqu","cyrillic":["уургадах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -3559,6 +3924,7 @@
 {"id":145251,"lang":"mn","bichig":"ᠤᠷᠭᠣᠬᠤᠪᠠᠶᠠᠷ","roman":"urγoqubayar","cyrillic":["Ургахбаяр"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":150510,"lang":"mn","bichig":"ᠤᠷᠭᠣᠬᠤᠰᠠᠷᠠᠨ","roman":"urγoqusaran","cyrillic":["Ургахсаран"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":199918,"lang":"mn","bichig":"ᠤᠷᠭᠣᠬᠤᠴᠢᠯᠠᠭᠤᠨ","roman":"urγoqučilaγun","cyrillic":["Ургахчулуун"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212804,"lang":"mn","bichig":"ᠤᠷᠭᠤᠨ\u180Eᠠ ᠬᠠᠲᠤᠨ","roman":"urγun-a qatun","cyrillic":["Ургана хатан"],"en":"Orghana","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":8651,"lang":"mn","bichig":"ᠤᠷᠭᠤᠬᠤ","roman":"urγuqu","cyrillic":["ургах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":105527,"lang":"mn","bichig":"ᠤᠷᠭᠤᠬᠤ ᠬᠠᠭᠳᠠᠷᠠᠬᠤ","roman":"urγuqu qaγdaraqu","cyrillic":["ургах хагдрах"],"kind":"pair","pos":["verb"],"status":"unchecked"}
 {"id":105526,"lang":"mn","bichig":"ᠤᠷᠭᠤᠬᠤ ᠲᠥᠯᠦᠵᠢᠬᠦ","roman":"urγuqu tölüǰikü","cyrillic":["ургах төлжих"],"kind":"pair","pos":["verb"],"status":"unchecked"}
@@ -3582,9 +3948,14 @@
 {"id":131806,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯ","roman":"urγumal","cyrillic":["Ургамал"],"kind":"name","names":["person"],"bearers":245,"status":"unchecked"}
 {"id":100874,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯ ᠦᠭᠡᠢ","roman":"urγumal ügei","cyrillic":["ургамалгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":105525,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯ ᠨᠣᠭᠤᠭ\u180Eᠠ","roman":"urγumal noγuγ-a","cyrillic":["ургамал ногоо"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212805,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯ ᠬᠠᠮᠠᠭᠠᠯᠠᠯ\u180Eᠤᠨ ᠡᠷᠳᠡᠮ ᠰᠢᠨᠵᠢᠯᠡᠭᠡᠨ\u180Eᠦ ᠬᠦᠷᠢᠶᠡᠯᠡᠩ","roman":"urγumal qamaγalal-un erdem sinǰilegen-ü küriyeleng","cyrillic":["Ургамал хамгааллын эрдэм шинжилгээний хүрээлэн"],"en":"Institute of Plant Protection","kind":"name","names":["school"],"status":"unchecked"}
 {"id":109415,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯ ᠬᠠᠮᠠᠭᠠᠯᠠᠯ\u180Eᠤᠨ ᠭᠠᠵᠠᠷ","roman":"urγumal qamaγalal-un γaǰar","cyrillic":["Ургамал хамгааллын газар"],"kind":"name","names":["body"],"status":"unchecked"}
+{"id":212806,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯ ᠭᠠᠵᠠᠷ ᠲᠠᠷᠢᠶᠠᠯᠠᠩ\u180Eᠤᠨ ᠬᠦᠷᠢᠶᠡᠯᠡᠩ","roman":"urγumal γaǰar tariyalang-un küriyeleng","cyrillic":["Ургамал газар тариалангийн хүрээлэн"],"kind":"name","names":["school"],"status":"unchecked"}
 {"id":105524,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯ ᠮᠣᠳᠤ","roman":"urγumal modu","cyrillic":["ургамал мод"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212807,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯ ᠰᠤᠳᠤᠯᠤᠯ","roman":"urγumal sudulul","cyrillic":["ургамал судлал"],"en":"botany","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":131817,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯ᠆ᠡᠷᠳᠡᠨᠢ","roman":"urγumal=erdeni","cyrillic":["Ургамал-Эрдэнэ"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
+{"id":212808,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯ\u180Eᠤᠨ ᠠᠢᠮᠠᠭ","roman":"urγumal-un aimaγ","cyrillic":["ургамлын аймаг"],"en":"flora","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212809,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯ\u180Eᠤᠨ ᠲᠣᠰᠤ","roman":"urγumal-un tosu","cyrillic":["ургамлын тос"],"en":"vegetable oil","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":131810,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯᠨᠠᠷᠠᠨ","roman":"urγumalnaran","cyrillic":["Ургамалнаран"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":199911,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯᠫᠤᠯᠢ","roman":"urγumalpuli","cyrillic":["Ургамалполь"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":131809,"lang":"mn","bichig":"ᠤᠷᠭᠤᠮᠠᠯᠮ\u180Eᠠ","roman":"urγumalm-a","cyrillic":["Ургамалмаа"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":6,"status":"unchecked"}
@@ -3623,7 +3994,9 @@
 {"id":131694,"lang":"mn","bichig":"ᠤᠷᠮ\u180Eᠠ","roman":"urm-a","cyrillic":["Урам"],"kind":"name","names":["person"],"bearers":21,"status":"unchecked"}
 {"id":190521,"lang":"mn","bichig":"ᠤᠷᠮ\u180Eᠠ","roman":"urm-a","cyrillic":["Ормоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199799,"lang":"mn","bichig":"ᠤᠷᠮ\u180Eᠠ","roman":"urm-a","cyrillic":["Урама"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212810,"lang":"mn","bichig":"ᠤᠷᠮ\u180Eᠠ ᠥᠭᠬᠦ","roman":"urm-a ögkü","cyrillic":["урам өгөх"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":100871,"lang":"mn","bichig":"ᠤᠷᠮ\u180Eᠠ ᠦᠭᠡᠢ","roman":"urm-a ügei","cyrillic":["урамгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212811,"lang":"mn","bichig":"ᠤᠷᠮ\u180Eᠠ ᠬᠤᠭᠤᠷᠠᠬᠤ","roman":"urm-a quγuraqu","cyrillic":["урам хугарах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":105508,"lang":"mn","bichig":"ᠤᠷᠮ\u180Eᠠ ᠲᠤᠷᠠᠮ","roman":"urm-a turam","cyrillic":["урам турам"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105507,"lang":"mn","bichig":"ᠤᠷᠮ\u180Eᠠ ᠵᠣᠷᠢᠭ","roman":"urm-a ǰoriγ","cyrillic":["урам зориг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":199798,"lang":"mn","bichig":"ᠤᠷᠮ\u180Eᠠ᠆ᠠᠭᠢ","roman":"urm-a=aγi","cyrillic":["Урам-Аги"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -3666,6 +4039,8 @@
 {"id":199804,"lang":"mn","bichig":"ᠤᠷᠮᠠᠵᠢᠭᠦᠷ","roman":"urmaǰiγür","cyrillic":["Урамжигүүр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":131696,"lang":"mn","bichig":"ᠤᠷᠮᠠᠵᠢᠷᠭᠠᠯ","roman":"urmaǰirγal","cyrillic":["Урамжаргал"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":143846,"lang":"mn","bichig":"ᠤᠷᠮᠠᠵᠣᠷᠢᠭ","roman":"urmaǰoriγ","cyrillic":["Урамзориг"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
+{"id":212812,"lang":"mn","bichig":"ᠤᠷᠮᠢᠶ\u180Eᠠ","roman":"urmiy-a","cyrillic":["Урмиа"],"en":"Urmia","kind":"name","names":["city"],"within":{"city":[109019]},"status":"unchecked"}
+{"id":212813,"lang":"mn","bichig":"ᠤᠷᠮᠢᠶ\u180Eᠠ ᠨᠠᠭᠤᠷ","roman":"urmiy-a naγur","cyrillic":["Урмиа нуур"],"en":"Lake Urmia","kind":"name","names":["lake"],"within":{"lake":[109019]},"status":"unchecked"}
 {"id":8689,"lang":"mn","bichig":"ᠤᠷᠰᠢᠭ","roman":"ursiγ","cyrillic":["уршиг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":105555,"lang":"mn","bichig":"ᠤᠷᠰᠢᠭ ᠪᠠᠯᠠᠭ","roman":"ursiγ balaγ","cyrillic":["уршиг балаг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":105556,"lang":"mn","bichig":"ᠤᠷᠰᠢᠭ ᠪᠤᠳᠤᠯᠢᠶᠠᠨ","roman":"ursiγ buduliyan","cyrillic":["уршиг будилаан"],"kind":"pair","pos":["noun"],"status":"unchecked"}
@@ -3684,12 +4059,22 @@
 {"id":146857,"lang":"mn","bichig":"ᠤᠷᠲᠤ","roman":"urtu","cyrillic":["Орд"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":199920,"lang":"mn","bichig":"ᠤᠷᠲᠤ","roman":"urtu","cyrillic":["Урд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":105545,"lang":"mn","bichig":"ᠤᠷᠲᠤ ᠠᠭᠤᠵᠢᠮ","roman":"urtu aγuǰim","cyrillic":["урт уужим"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
+{"id":212814,"lang":"mn","bichig":"ᠤᠷᠲᠤ ᠡᠭᠡᠰᠢᠭ","roman":"urtu egesig","cyrillic":["урт эгшиг"],"en":"long vowel","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212815,"lang":"mn","bichig":"ᠤᠷᠲᠤ ᠣᠢᠮᠤᠰᠤ","roman":"urtu oimusu","cyrillic":["урт оймс"],"en":"stockings","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":105544,"lang":"mn","bichig":"ᠤᠷᠲᠤ ᠤᠳᠠᠭᠠᠨ","roman":"urtu udaγan","cyrillic":["урт удаан"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":105543,"lang":"mn","bichig":"ᠤᠷᠲᠤ ᠪᠣᠭᠤᠨᠢ","roman":"urtu boγuni","cyrillic":["урт богино"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":105546,"lang":"mn","bichig":"ᠤᠷᠲᠤ ᠬᠣᠯᠠ","roman":"urtu qola","cyrillic":["урт хол"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
+{"id":212816,"lang":"mn","bichig":"ᠤᠷᠲᠤ ᠬᠤᠭᠤᠴᠠᠭᠠᠲᠤ ᠥᠷᠢ ᠲᠥᠯᠦᠪᠦᠷᠢ","roman":"urtu quγučaγatu öri tölübüri","cyrillic":["урт хугацаат өр төлбөр"],"en":"long-term liabilities","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212817,"lang":"mn","bichig":"ᠤᠷᠲᠤ ᠭᠠᠷᠲᠠᠢ","roman":"urtu γartai","cyrillic":["урт гартай"],"kind":"idiom","pos":["adjective"],"status":"unchecked"}
+{"id":212818,"lang":"mn","bichig":"ᠤᠷᠲᠤ ᠰᠢᠷᠭᠠᠯᠵᠠ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"urtu sirγalǰa-yin γool","cyrillic":["Урт шаргалзын гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":199956,"lang":"mn","bichig":"ᠤᠷᠲᠤ᠆ᠠᠮᠤᠷ","roman":"urtu=amur","cyrillic":["Урт-Амар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199958,"lang":"mn","bichig":"ᠤᠷᠲᠤ᠆ᠡᠷᠳᠡᠨᠢ","roman":"urtu=erdeni","cyrillic":["Урт-Эрдэнэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199957,"lang":"mn","bichig":"ᠤᠷᠲᠤ᠆ᠢᠯᠠᠭᠴᠢ","roman":"urtu=ilaγči","cyrillic":["Урт-Аялагч"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212819,"lang":"mn","bichig":"ᠤᠷᠲᠤ\u180Eᠶᠢᠨ ᠬᠠᠷᠠᠢᠯᠲᠠ","roman":"urtu-yin qarailta","cyrillic":["уртын харайлт"],"en":"long jump","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212820,"lang":"mn","bichig":"ᠤᠷᠲᠤ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"urtu-yin γool","cyrillic":["Уртын гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212821,"lang":"mn","bichig":"ᠤᠷᠲᠤ\u180Eᠶᠢᠨ ᠳᠠᠪᠠᠭ\u180Eᠠ","roman":"urtu-yin dabaγ-a","cyrillic":["Уртын даваа"],"en":"Urtyn Pass","kind":"name","names":["pass"],"within":{"pass":[108450]},"status":"unchecked"}
+{"id":212822,"lang":"mn","bichig":"ᠤᠷᠲᠤ\u180Eᠶᠢᠨ ᠳᠠᠭᠤᠤ","roman":"urtu-yin daγuu","cyrillic":["уртын дуу"],"en":"long song","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212823,"lang":"mn","bichig":"ᠤᠷᠲᠤ\u180Eᠶᠢᠨ ᠳᠠᠭᠤᠴᠢᠨ","roman":"urtu-yin daγučin","cyrillic":["уртын дуучин"],"en":"long-song singer","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":142887,"lang":"mn","bichig":"ᠤᠷᠲᠤᠢᠢᠨᠪᠢᠰᠢ","roman":"urtuiinbisi","cyrillic":["Урдынбиш"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
 {"id":199921,"lang":"mn","bichig":"ᠤᠷᠲᠤᠢᠢᠨᠵᠠᠶᠠᠬ\u180B\u180Eᠠ","roman":"urtuiinǰayaq1-a","cyrillic":["Урдынзаяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":157502,"lang":"mn","bichig":"ᠤᠷᠲᠤᠢᠨᠪᠢᠰᠢ","roman":"urtuinbisi","cyrillic":["Урдийнбиш"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -3750,9 +4135,12 @@
 {"id":190490,"lang":"mn","bichig":"ᠤᠷᠳᠠ","roman":"urda","cyrillic":["Орда"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199961,"lang":"mn","bichig":"ᠤᠷᠳᠠᠨ","roman":"urdan","cyrillic":["Уртан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190491,"lang":"mn","bichig":"ᠤᠷᠳᠠᠪᠠᠢ","roman":"urdabai","cyrillic":["Ордабай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212824,"lang":"mn","bichig":"ᠤᠷᠳᠤ","roman":"urdu","cyrillic":["урду","урдү"],"en":"Urdu","kind":"word","pos":["noun"],"names":["language"],"status":"unchecked"}
 {"id":105528,"lang":"mn","bichig":"ᠤᠷᠳᠤ ᠡᠮᠦᠨ\u180Eᠡ","roman":"urdu emün-e","cyrillic":["урд өмнө"],"kind":"pair","pos":["adverb"],"status":"unchecked"}
 {"id":105530,"lang":"mn","bichig":"ᠤᠷᠳᠤ ᠬᠣᠢᠨ\u180Eᠠ","roman":"urdu qoin-a","cyrillic":["урд хойно"],"kind":"pair","pos":["adverb"],"status":"unchecked"}
 {"id":105529,"lang":"mn","bichig":"ᠤᠷᠳᠤ ᠬᠣᠢᠳᠤ","roman":"urdu qoidu","cyrillic":["урд хойд"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
+{"id":212825,"lang":"mn","bichig":"ᠤᠷᠳᠤ ᠬᠥᠯ ᠨᠢ ᠪᠦᠳᠦᠷᠢᠭᠰᠡᠨ\u180Eᠦ ᠲᠥᠯᠦᠭᠡ ᠬᠣᠢᠳᠤ ᠬᠥᠯ\u180Eᠢ ᠨᠢ ᠭᠤᠶᠠᠳᠠᠬᠤ","roman":"urdu köl ni büdürigsen-ü tölüge qoidu köl-i ni γuyadaqu","cyrillic":["урд хөл нь бүдэрсний төлөө хойд хөлийг нь гуядах"],"kind":"proverb","status":"unchecked"}
+{"id":212826,"lang":"mn","bichig":"ᠤᠷᠳᠤ ᠭᠣᠣᠯ","roman":"urdu γool","cyrillic":["Урд гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":8727,"lang":"mn","bichig":"ᠤᠷᠳᠤᠬᠠᠨ","roman":"urduqan","cyrillic":["урдхан"],"kind":"word","pos":["adverb"],"status":"unchecked"}
 {"id":8728,"lang":"mn","bichig":"ᠤᠷᠳᠤᠬᠢ","roman":"urduqi","cyrillic":["урдах"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8729,"lang":"mn","bichig":"ᠤᠷᠳᠤᠭᠤᠪᠲᠤᠷ","roman":"urduγubtur","cyrillic":["урдуувтар"],"kind":"word","pos":["adverb","adjective"],"status":"unchecked"}

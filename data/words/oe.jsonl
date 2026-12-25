@@ -228,6 +228,7 @@
 {"id":140911,"lang":"mn","bichig":"ᠥᠨᠢᠳᠡᠯᠭᠡᠷᠡᠬᠦ","roman":"önidelgerekü","cyrillic":["Өнөдэлгэрэх"],"kind":"name","names":["person"],"bearers":11,"status":"unchecked"}
 {"id":210200,"lang":"mn","bichig":"ᠥᠨᠢᠳᠥ\u180Bᠯᠦᠭᠡᠨ","roman":"önidö1lügen","cyrillic":["Өнөдөлгөөн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126980,"lang":"mn","bichig":"ᠥᠨᠢᠴᠠᠭ","roman":"öničag","cyrillic":["Өнөцаг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212827,"lang":"mn","bichig":"ᠥᠨᠢᠴᠠᠭ ᠠᠭᠤᠯᠠ","roman":"öničag aγula","cyrillic":["Өнөцаг уул"],"en":"Önötsag Uul","kind":"name","names":["mountain"],"within":{"mountain":[108462]},"status":"unchecked"}
 {"id":126982,"lang":"mn","bichig":"ᠥᠨᠢᠴᠡᠯᠮᠡᠭ","roman":"öničelmeg","cyrillic":["Өнөцэлмэг"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":151315,"lang":"mn","bichig":"ᠥᠨᠢᠴᠢᠮᠡᠭ","roman":"öničimeg","cyrillic":["Өнөчимэг"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":126981,"lang":"mn","bichig":"ᠥᠨᠢᠴᠣᠭ","roman":"öničog","cyrillic":["Өнөцог"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -253,8 +254,13 @@
 {"id":210217,"lang":"mn","bichig":"ᠥᠨᠢᠷᠸᠴᠢᠷ","roman":"önirwčir","cyrillic":["Өнөрочир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":210196,"lang":"mn","bichig":"ᠥᠨᠢᠸᠠᠩ","roman":"öniwang","cyrillic":["Өнөван"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":8761,"lang":"mn","bichig":"ᠥᠨᠦ","roman":"önü","cyrillic":["өнөө"],"kind":"word","pos":["adverb","pronoun"],"status":"unchecked"}
+{"id":212828,"lang":"mn","bichig":"ᠥᠨᠦ ᠣᠷᠤᠢ","roman":"önü orui","cyrillic":["өнөө орой"],"en":"this evening","kind":"phrase","pos":["adverb"],"status":"unchecked"}
+{"id":212829,"lang":"mn","bichig":"ᠥᠨᠦ ᠥᠷᠯᠦᠭᠡ","roman":"önü örlüge","cyrillic":["өнөө өглөө"],"en":"this morning","kind":"phrase","pos":["adverb"],"status":"unchecked"}
+{"id":212830,"lang":"mn","bichig":"ᠥᠨᠦ ᠦᠶ\u180Eᠡ","roman":"önü üy-e","cyrillic":["өнөө үе"],"en":"the present time, nowadays","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104418,"lang":"mn","bichig":"ᠥᠨᠦ ᠮᠠᠷᠭᠠᠰᠢ","roman":"önü marγasi","cyrillic":["өнөө маргааш"],"kind":"pair","pos":["adverb"],"status":"unchecked"}
+{"id":212831,"lang":"mn","bichig":"ᠥᠨᠦ ᠮᠠᠷᠭᠠᠰᠢ ᠦᠭᠡᠢ","roman":"önü marγasi ügei","cyrillic":["өнөө маргаашгүй"],"kind":"idiom","pos":["adverb"],"status":"unchecked"}
 {"id":104419,"lang":"mn","bichig":"ᠥᠨᠦ ᠮᠥᠨᠦ","roman":"önü mönü","cyrillic":["өнөө мөнөө"],"kind":"pair","pos":["adverb"],"status":"unchecked"}
+{"id":212832,"lang":"mn","bichig":"ᠥᠨᠦ ᠰᠥᠨᠢ","roman":"önü söni","cyrillic":["өнөө шөнө"],"en":"tonight","kind":"phrase","pos":["adverb"],"status":"unchecked"}
 {"id":8762,"lang":"mn","bichig":"ᠥᠨᠦᠬᠡᠨ","roman":"önüqen","cyrillic":["өнөөхөн"],"kind":"word","pos":["adverb"],"status":"unchecked"}
 {"id":8763,"lang":"mn","bichig":"ᠥᠨᠦᠬᠢ","roman":"önüqi","cyrillic":["өнөөх"],"kind":"word","pos":["pronoun"],"status":"unchecked"}
 {"id":104423,"lang":"mn","bichig":"ᠥᠨᠦᠬᠢ ᠨᠥᠭᠦᠭᠡᠬᠢ","roman":"önüki nögügeki","cyrillic":["өнөөх нөгөөх"],"kind":"pair","pos":["pronoun"],"status":"unchecked"}
@@ -267,11 +273,15 @@
 {"id":8766,"lang":"mn","bichig":"ᠥᠨᠦᠳᠦᠭᠦᠯᠡ","roman":"önüdüγüle","cyrillic":["өнөөдүүл"],"kind":"word","pos":["pronoun"],"status":"unchecked"}
 {"id":8767,"lang":"mn","bichig":"ᠥᠨᠦᠳᠦᠷ","roman":"önüdür","cyrillic":["өнөөдөр"],"kind":"word","pos":["adverb"],"status":"unchecked"}
 {"id":104420,"lang":"mn","bichig":"ᠥᠨᠦᠳᠦᠷ ᠮᠠᠷᠭᠠᠰᠢ","roman":"önüdür marγasi","cyrillic":["өнөөдөр маргааш"],"kind":"pair","pos":["adverb"],"status":"unchecked"}
+{"id":212833,"lang":"mn","bichig":"ᠥᠨᠦᠳᠦᠷ ᠰᠣᠨᠢᠨ","roman":"önüdür sonin","cyrillic":["Өнөөдөр сонин"],"en":"Today","kind":"name","names":["press"],"status":"unchecked"}
 {"id":8768,"lang":"mn","bichig":"ᠥᠨᠦᠳᠦᠷᠬᠡᠨ","roman":"önüdürqen","cyrillic":["өнөөдөрхөн"],"kind":"word","pos":["adverb"],"status":"unchecked"}
 {"id":8769,"lang":"mn","bichig":"ᠥᠨᠦᠳᠦᠷᠵᠢᠨ","roman":"önüdürǰin","cyrillic":["өнөөдөржин"],"kind":"word","pos":["adverb"],"status":"unchecked"}
 {"id":8770,"lang":"mn","bichig":"ᠥᠨᠦᠴᠢᠨ","roman":"önüčin","cyrillic":["өнчин"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104432,"lang":"mn","bichig":"ᠥᠨᠦᠴᠢᠨ ᠥᠷᠦᠭᠡᠰᠦᠨ","roman":"önüčin örügesün","cyrillic":["өнчин өрөөсөн"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":104431,"lang":"mn","bichig":"ᠥᠨᠦᠴᠢᠨ ᠪᠡᠯᠪᠡᠰᠦᠨ","roman":"önüčin belbesün","cyrillic":["өнчин бэлэвсэн"],"kind":"pair","pos":["noun","adjective"],"status":"unchecked"}
+{"id":212834,"lang":"mn","bichig":"ᠥᠨᠦᠴᠢᠨ ᠬᠡᠦᠬᠡᠳ","roman":"önüčin keüked","cyrillic":["өнчин хүүхэд"],"en":"orphan","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212835,"lang":"mn","bichig":"ᠥᠨᠦᠴᠢᠨ ᠬᠦᠮᠦᠨ\u180Eᠳᠦ ᠨᠣᠶᠠᠨ ᠣᠯᠠᠨ","roman":"önüčin kümün-dü noyan olan","cyrillic":["өнчин хүнд ноён олон"],"kind":"proverb","status":"unchecked"}
+{"id":212836,"lang":"mn","bichig":"ᠥᠨᠦᠴᠢᠨ ᠲᠠᠷᠢᠬᠢ","roman":"önüčin tariqi","cyrillic":["өнчин тархи"],"en":"pituitary gland","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8771,"lang":"mn","bichig":"ᠥᠨᠦᠴᠢᠳᠡᠬᠦ","roman":"önüčideqü","cyrillic":["өнчдөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8772,"lang":"mn","bichig":"ᠥᠨᠦᠴᠢᠷᠡᠬᠦ","roman":"önüčireqü","cyrillic":["өнчрөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8773,"lang":"mn","bichig":"ᠥᠨᠦᠴᠢᠷᠡᠭᠡᠬᠦ","roman":"önüčireγeqü","cyrillic":["өнчрөөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -297,6 +307,11 @@
 {"id":104410,"lang":"mn","bichig":"ᠥᠨᠳᠡᠭᠡ ᠵᠤᠯᠵᠠᠭ\u180Eᠠ","roman":"öndege ǰulǰaγ-a","cyrillic":["өндөг зулзага"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":8784,"lang":"mn","bichig":"ᠥᠨᠳᠡᠭᠡᠨ","roman":"öndeγen","cyrillic":["өндгөн"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":126875,"lang":"mn","bichig":"ᠥᠨᠳᠡᠭᠡᠨ","roman":"öndegen","cyrillic":["Өндгөн"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":212837,"lang":"mn","bichig":"ᠥᠨᠳᠡᠭᠡᠨ ᠡᠰ","roman":"öndegen es","cyrillic":["өндгөн эс"],"en":"egg cell, ovum","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212838,"lang":"mn","bichig":"ᠥᠨᠳᠡᠭᠡᠨ\u180Eᠦ ᠤᠭᠤᠷᠠᠭ","roman":"öndegen-ü uγuraγ","cyrillic":["өндөгний уураг"],"en":"egg white","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212839,"lang":"mn","bichig":"ᠥᠨᠳᠡᠭᠡᠨ\u180Eᠦ ᠬᠠᠯᠢᠰᠤ","roman":"öndegen-ü qalisu","cyrillic":["өндөгний хальс"],"en":"eggshell","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212840,"lang":"mn","bichig":"ᠥᠨᠳᠡᠭᠡᠨ\u180Eᠦ ᠰᠢᠷ\u180Eᠠ","roman":"öndegen-ü sir-a","cyrillic":["өндөгний шар"],"en":"egg yolk","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212841,"lang":"mn","bichig":"ᠥᠨᠳᠡᠭᠡᠨ\u180Eᠦ ᠴᠠᠭᠠᠨ","roman":"öndegen-ü čaγan","cyrillic":["өндөгний цагаан"],"en":"egg white","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8785,"lang":"mn","bichig":"ᠥᠨᠳᠡᠭᠡᠪᠴᠢ","roman":"öndeγebči","cyrillic":["өндгөвч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8786,"lang":"mn","bichig":"ᠥᠨᠳᠡᠭᠡᠯᠡᠬᠦ","roman":"öndeγeleqü","cyrillic":["өндөглөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8787,"lang":"mn","bichig":"ᠥᠨᠳᠡᠭᠡᠯᠡᠭᠴᠢ","roman":"öndeγeleγči","cyrillic":["өндөглөгч"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -309,12 +324,27 @@
 {"id":8794,"lang":"mn","bichig":"ᠥᠨᠳᠡᠰ","roman":"öndes","cyrillic":["өндөс"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":8795,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ","roman":"öndür","cyrillic":["өндөр"],"kind":"word","pos":["adjective","noun"],"status":"unchecked"}
 {"id":126878,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ","roman":"öndür","cyrillic":["Өндөр"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
+{"id":212842,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠠᠭᠤᠯᠠ\u180Eᠶᠢᠨ ᠪᠦᠰᠡ","roman":"öndür aγula-yin büse","cyrillic":["өндөр уулын бүс"],"en":"high mountain zone","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212843,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠥᠰᠦᠭᠡᠢᠲᠡᠢ ᠭᠤᠲᠤᠯ","roman":"öndür ösügeitei γutul","cyrillic":["өндөр өсгийтэй гутал"],"en":"high-heeled shoes","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212844,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠥᠰᠦᠭᠡᠢᠲᠦ","roman":"öndür ösügeitü","cyrillic":["өндөр өсгийт"],"en":"high heels","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":100682,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠦᠭᠡᠢ","roman":"öndür ügei","cyrillic":["өндөргүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104411,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠨᠠᠮ","roman":"öndür nam","cyrillic":["өндөр нам"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
+{"id":212845,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠨᠠᠰᠤ","roman":"öndür nasu","cyrillic":["өндөр нас"],"en":"old age","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212846,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠨᠠᠰᠤᠨ\u180Eᠤ ᠲᠡᠳᠬᠦᠪᠦᠷᠢ","roman":"öndür nasun-u tedkübüri","cyrillic":["өндөр насны тэтгэвэр"],"en":"old-age pension","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212847,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠨᠠᠰᠤᠲᠠᠨ","roman":"öndür nasutan","cyrillic":["өндөр настан"],"en":"elderly person","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212848,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠪᠠᠷᠢᠯᠭ\u180Eᠠ","roman":"öndür barilγ-a","cyrillic":["өндөр барилга"],"en":"high-rise building","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212849,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠬᠦᠴᠦᠳᠡᠯ","roman":"öndür küčüdel","cyrillic":["өндөр хүчдэл"],"en":"high voltage","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212850,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠬᠦᠴᠦᠳᠡᠯ\u180Eᠦᠨ ᠱᠤᠭᠤᠮ","roman":"öndür küčüdel-ün šuγum","cyrillic":["өндөр хүчдэлийн шугам"],"en":"high-voltage line","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212851,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠭᠡᠭᠡᠨ","roman":"öndür gegen","cyrillic":["Өндөр гэгээн"],"en":"Zanabazar","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":212852,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠭᠣᠩᠭᠠᠷ","roman":"öndür γongγar","cyrillic":["Өндөр Гонгор"],"en":"Öndör Gongor","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":212853,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠰᠠᠩᠲᠤ ᠠᠭᠤᠯᠠ","roman":"öndür sangtu aγula","cyrillic":["Өндөр Сант уул"],"en":"Öndör Sant Uul","kind":"name","names":["mountain"],"within":{"mountain":[108466]},"status":"unchecked"}
+{"id":212854,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠴᠣᠬᠢᠶᠠᠨ\u180Eᠤ ᠨᠠᠭᠤᠷ","roman":"öndür čoqiyan-u naγur","cyrillic":["Өндөр цохионы нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
+{"id":212855,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ ᠵᠢᠯ","roman":"öndür ǰil","cyrillic":["өндөр жил"],"en":"leap year","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":126884,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ᠆ᠠᠭᠤᠯᠠ","roman":"öndür=agula","cyrillic":["Өндөр-Уул"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":210180,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ᠆ᠠᠯᠲᠠᠢ","roman":"öndür=altai","cyrillic":["Өндөр-Алтай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126882,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ᠆ᠣᠷᠭᠢᠯ","roman":"öndür=orgil","cyrillic":["Өндөр-Оргил"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":108494,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ᠆ᠤᠯᠠᠭᠠᠨ","roman":"öndür=ulagan","cyrillic":["Өндөр-Улаан"],"en":"Öndör-Ulaan","kind":"name","names":["soum"],"within":{"soum":[108450]},"status":"unchecked"}
+{"id":212856,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷ\u180Eᠦᠨ ᠬᠠᠷᠠᠢᠯᠲᠠ","roman":"öndür-ün qarailta","cyrillic":["өндрийн харайлт"],"en":"high jump","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8796,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠡᠰᠬᠡᠬᠦ","roman":"öndüresqeqü","cyrillic":["өндөрсгөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8797,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠡᠰᠬᠦ","roman":"öndüresqü","cyrillic":["өндөрсөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8798,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠡᠳᠬᠡᠬᠦ","roman":"öndüredqeqü","cyrillic":["өндөртгөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -329,6 +359,8 @@
 {"id":126885,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠬᠠᠩᠭᠠᠢ","roman":"öndürkanggai","cyrillic":["Өндөрхангай"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":8802,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠬᠠᠭᠠᠨ","roman":"öndürqaγan","cyrillic":["Өндөрхаан"],"en":"Öndörkhaan","kind":"name","names":["city"],"status":"unchecked"}
 {"id":159247,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠬᠠᠭᠠᠨ","roman":"öndürkagan","cyrillic":["Өндөрхаан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":212857,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠬᠠᠭᠠᠨ ᠠᠭᠤᠯᠠ","roman":"öndürkagan aγula","cyrillic":["Өндөрхаан уул"],"en":"Öndörkhaan Uul","kind":"name","names":["mountain"],"within":{"mountain":[108470]},"status":"unchecked"}
+{"id":212858,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠬᠠᠭᠠᠨ ᠠᠭᠤᠯᠠ\u180Eᠶᠢᠨ ᠪᠠᠢᠭᠠᠯᠢ\u180Eᠶᠢᠨ ᠴᠣᠭᠴᠠᠯᠠᠪᠤᠷᠢᠲᠤ ᠭᠠᠵᠠᠷ","roman":"öndürkagan aγula-yin baiγali-yin čoγčalaburitu γaǰar","cyrillic":["Өндөрхаан уулын байгалийн цогцолборт газар"],"en":"Öndörkhaan Uul National Park","kind":"name","names":["park"],"within":{"park":[108470]},"status":"unchecked"}
 {"id":8803,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠬᠡᠨ","roman":"öndürqen","cyrillic":["өндөрхөн"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":126886,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠬᠦ\u180Bᠦ","roman":"öndürkü1ü","cyrillic":["Өндөрхүү"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":8804,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠯᠡᠬᠦ","roman":"öndürleqü","cyrillic":["өндөрлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -342,6 +374,7 @@
 {"id":8808,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠲᠦᠬᠦ","roman":"öndürtüqü","cyrillic":["өндөртөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8809,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠳᠡᠬᠦ","roman":"öndürdeqü","cyrillic":["өндөрдөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8810,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠳᠡᠭᠦᠦ","roman":"öndürdeγüü","cyrillic":["өндөрдүү"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212859,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠴᠠᠭᠠᠨ ᠠᠭᠤᠯᠠ","roman":"öndürčagan aγula","cyrillic":["Өндөрцагаан уул"],"en":"Öndörtsagaan Uul","kind":"name","names":["mountain"],"within":{"mountain":[108470]},"status":"unchecked"}
 {"id":210184,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠴᠡᠴᠡᠭ","roman":"öndürčečeg","cyrillic":["Өндөрцэцэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":8811,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠵᠢᠬᠦ","roman":"öndürǰiqü","cyrillic":["өндөржих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8812,"lang":"mn","bichig":"ᠥᠨᠳᠦᠷᠵᠢᠭᠦᠯᠬᠦ","roman":"öndürǰiγülqü","cyrillic":["өндөржүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -397,20 +430,24 @@
 {"id":104428,"lang":"mn","bichig":"ᠥᠩᠬᠦᠷᠢᠯᠲᠡ ᠤᠨᠠᠯᠲᠠ","roman":"öngkürilte unalta","cyrillic":["өнхрөлт уналт"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":210177,"lang":"mn","bichig":"ᠥᠩᠭᠠᠷ","roman":"önggar","cyrillic":["Өнгар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":8846,"lang":"mn","bichig":"ᠥᠩᠭᠡ","roman":"öngγe","cyrillic":["өнгө"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212860,"lang":"mn","bichig":"ᠥᠩᠭᠡ ᠠᠶᠠᠰ","roman":"öngge ayas","cyrillic":["өнгө аяс"],"en":"tone","kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":100680,"lang":"mn","bichig":"ᠥᠩᠭᠡ ᠦᠭᠡᠢ","roman":"öngge ügei","cyrillic":["өнгөгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104405,"lang":"mn","bichig":"ᠥᠩᠭᠡ ᠦᠵᠡᠮᠵᠢ","roman":"öngge üǰemǰi","cyrillic":["өнгө үзэмж"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104398,"lang":"mn","bichig":"ᠥᠩᠭᠡ ᠪᠠᠢᠳᠠᠯ","roman":"öngge baidal","cyrillic":["өнгө байдал"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104399,"lang":"mn","bichig":"ᠥᠩᠭᠡ ᠪᠤᠳᠤᠭ","roman":"öngge buduγ","cyrillic":["өнгө будаг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104400,"lang":"mn","bichig":"ᠥᠩᠭᠡ ᠭᠡᠷᠡᠯ","roman":"öngge gerel","cyrillic":["өнгө гэрэл"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212861,"lang":"mn","bichig":"ᠥᠩᠭᠡ ᠲᠥᠷᠬᠦ","roman":"öngge törkü","cyrillic":["өнгө төрх"],"en":"appearance","kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104401,"lang":"mn","bichig":"ᠥᠩᠭᠡ ᠳᠣᠲᠤᠷ","roman":"öngge dotur","cyrillic":["өнгө дотор"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104406,"lang":"mn","bichig":"ᠥᠩᠭᠡ ᠴᠢᠨᠠᠷ","roman":"öngge činar","cyrillic":["өнгө чанар"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104402,"lang":"mn","bichig":"ᠥᠩᠭᠡ ᠵᠢᠪᠬᠤᠭ\u180Eᠠ","roman":"öngge ǰibquγ-a","cyrillic":["өнгө жавхаа"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104403,"lang":"mn","bichig":"ᠥᠩᠭᠡ ᠵᠢᠯᠠᠭ\u180Eᠠ","roman":"öngge ǰilaγ-a","cyrillic":["өнгө жалга"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104404,"lang":"mn","bichig":"ᠥᠩᠭᠡ ᠵᠢᠰᠦ","roman":"öngge ǰisü","cyrillic":["өнгө зүс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212862,"lang":"mn","bichig":"ᠥᠩᠭᠡ\u180Eᠶᠢᠨ ᠬᠠᠷᠠᠨᠳᠠ","roman":"öngge-yin qaranda","cyrillic":["өнгийн харандаа"],"en":"coloured pencil","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8847,"lang":"mn","bichig":"ᠥᠩᠭᠡᠢᠬᠦ","roman":"öngγeiqü","cyrillic":["өнгийх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8848,"lang":"mn","bichig":"ᠥᠩᠭᠡᠢᠮᠡᠯ","roman":"öngγeimel","cyrillic":["өнгиймөл"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8849,"lang":"mn","bichig":"ᠥᠩᠭᠡᠢᠴᠡ","roman":"öngγeiče","cyrillic":["өнгийц"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8850,"lang":"mn","bichig":"ᠥᠩᠭᠡᠨ","roman":"öngγen","cyrillic":["өнгөн"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212863,"lang":"mn","bichig":"ᠥᠩᠭᠡᠨ\u180Eᠦ ᠵᠣᠬᠢᠴᠠᠯ","roman":"önggen-ü ǰoqičal","cyrillic":["өнгөний зохицол"],"en":"colour harmony","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8851,"lang":"mn","bichig":"ᠥᠩᠭᠡᠪᠴᠢ","roman":"öngγebči","cyrillic":["өнгөвч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8852,"lang":"mn","bichig":"ᠥᠩᠭᠡᠪᠴᠢᠬᠡᠨ","roman":"öngγebčiqen","cyrillic":["өнгөвчхөн"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8853,"lang":"mn","bichig":"ᠥᠩᠭᠡᠭ","roman":"öngγeγ","cyrillic":["өнгөг"],"kind":"form","status":"unchecked"}
@@ -443,6 +480,9 @@
 {"id":8880,"lang":"mn","bichig":"ᠥᠩᠭᠡᠲᠡᠢ","roman":"öngγetei","cyrillic":["өнгөтэй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104407,"lang":"mn","bichig":"ᠥᠩᠭᠡᠲᠡᠢ ᠥᠭᠡᠳᠡᠲᠡᠢ","roman":"önggetei ögedetei","cyrillic":["өнгөтэй өөдтэй"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":8881,"lang":"mn","bichig":"ᠥᠩᠭᠡᠲᠦ","roman":"öngγetü","cyrillic":["өнгөт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212864,"lang":"mn","bichig":"ᠥᠩᠭᠡᠲᠦ","roman":"önggetü","cyrillic":["Өнгөт"],"kind":"name","names":["monument"],"within":{"monument":[108466]},"status":"unchecked"}
+{"id":212865,"lang":"mn","bichig":"ᠥᠩᠭᠡᠲᠦ ᠬᠤᠪᠢᠰᠬᠠᠯ","roman":"önggetü qubisqal","cyrillic":["Өнгөт хувьсгал"],"en":"Colour Revolution","kind":"name","names":["event"],"status":"unchecked"}
+{"id":212866,"lang":"mn","bichig":"ᠥᠩᠭᠡᠲᠦ ᠮᠧᠲ\u180Bᠠᠯ","roman":"önggetü mēt1al","cyrillic":["өнгөт металл"],"en":"non-ferrous metal","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":126872,"lang":"mn","bichig":"ᠥᠩᠭᠡᠲᠦ᠆ᠣᠳᠤ","roman":"önggetü=odu","cyrillic":["Өнгөт-Од"],"kind":"name","names":["person"],"bearers":22,"status":"unchecked"}
 {"id":126871,"lang":"mn","bichig":"ᠥᠩᠭᠡᠲᠦᠪᠣᠯᠤᠳ","roman":"önggetübolud","cyrillic":["Өнгөтболд"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":8882,"lang":"mn","bichig":"ᠥᠩᠭᠡᠴᠡ","roman":"öngγeče","cyrillic":["өнгөц"],"kind":"word","pos":["adjective","noun"],"status":"unchecked"}
@@ -463,6 +503,8 @@
 {"id":8896,"lang":"mn","bichig":"ᠥᠩᠭᠡᠷᠡᠭᠡᠯᠲᠡ","roman":"öngγereγelte","cyrillic":["өнгөрөөлт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8897,"lang":"mn","bichig":"ᠥᠩᠭᠡᠷᠡᠭᠦᠯᠬᠦ","roman":"öngγereγülqü","cyrillic":["өнгөрүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8898,"lang":"mn","bichig":"ᠥᠩᠭᠡᠷᠡᠭᠰᠡᠨ","roman":"öngγereγsen","cyrillic":["өнгөрсөн"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212867,"lang":"mn","bichig":"ᠥᠩᠭᠡᠷᠡᠭᠰᠡᠨ ᠪᠣᠷᠤᠭᠠᠨ\u180Eᠤ ᠬᠣᠢᠨ\u180Eᠠ\u180Eᠠᠴᠠ ᠴᠤᠪᠠ ᠨᠥᠮᠦᠷᠬᠦ","roman":"önggeregsen boruγan-u qoin-a-ača čuba nömürkü","cyrillic":["өнгөрсөн борооны хойноос цув нөмрөх"],"kind":"proverb","status":"unchecked"}
+{"id":212868,"lang":"mn","bichig":"ᠥᠩᠭᠡᠷᠡᠭᠰᠡᠨ ᠴᠠᠭ","roman":"önggeregsen čaγ","cyrillic":["өнгөрсөн цаг"],"en":"past tense, time past","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8899,"lang":"mn","bichig":"ᠥᠩᠭᠡᠷᠡᠭᠴᠢ","roman":"öngγereγči","cyrillic":["өнгөрөгч"],"kind":"word","pos":["adjective","noun"],"status":"unchecked"}
 {"id":8900,"lang":"mn","bichig":"ᠥᠩᠭᠡᠷᠡᠯ","roman":"öngγerel","cyrillic":["өнгөрөл"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8901,"lang":"mn","bichig":"ᠥᠩᠭᠡᠷᠡᠯᠲᠡ","roman":"öngγerelte","cyrillic":["өнгөрөлт"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -484,13 +526,20 @@
 {"id":104267,"lang":"mn","bichig":"ᠥᠪ ᠰᠠᠩ","roman":"öb sang","cyrillic":["өв сан"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104268,"lang":"mn","bichig":"ᠥᠪ ᠰᠣᠶᠤᠯ","roman":"öb soyul","cyrillic":["өв соёл"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104269,"lang":"mn","bichig":"ᠥᠪ ᠲᠡᠭᠰᠢ","roman":"öb tegsi","cyrillic":["өв тэгш"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
+{"id":212869,"lang":"mn","bichig":"ᠥᠪ ᠵᠠᠯᠭᠠᠮᠵᠢᠯᠠᠯ","roman":"öb ǰalγamǰilal","cyrillic":["өв залгамжлал"],"en":"inheritance, heritage","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":209831,"lang":"mn","bichig":"ᠥᠪᠠᠲᠤ","roman":"öbatu","cyrillic":["Үбат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":8910,"lang":"mn","bichig":"ᠥᠪᠡᠰᠦᠪᠡᠨ","roman":"öbesüben","cyrillic":["өвсвээн"],"kind":"word","pos":["pronoun","adverb"],"status":"unchecked"}
 {"id":8911,"lang":"mn","bichig":"ᠥᠪᠡᠷ","roman":"öber","cyrillic":["өөр"],"kind":"word","pos":["pronoun"],"status":"unchecked"}
 {"id":8912,"lang":"mn","bichig":"ᠥᠪᠡᠷ\u180Eᠢᠶᠡᠨ","roman":"öber-iyen","cyrillic":["өөрөө"],"kind":"word","pos":["pronoun"],"status":"unchecked"}
+{"id":212870,"lang":"mn","bichig":"ᠥᠪᠡᠷ\u180Eᠢᠶᠡᠨ ᠪᠠᠭᠤᠯᠭᠠᠭᠴᠢ","roman":"öber-iyen baγulγaγči","cyrillic":["өөрөө буулгагч"],"en":"dump truck","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8913,"lang":"mn","bichig":"ᠥᠪᠡᠷ\u180Eᠦᠨ","roman":"öber-ün","cyrillic":["өөрийн"],"kind":"form","pos":["pronoun"],"status":"checked","reviews":[{"by":1,"date":"2026-08-10","basis":"reviewed"}]}
+{"id":212871,"lang":"mn","bichig":"ᠥᠪᠡᠷ\u180Eᠦᠨ ᠡᠷᠬᠡ ᠦᠭᠡᠢ","roman":"öber-ün erke ügei","cyrillic":["өөрийн эрхгүй"],"kind":"idiom","pos":["adverb"],"status":"unchecked"}
+{"id":212872,"lang":"mn","bichig":"ᠥᠪᠡᠷ\u180Eᠦᠨ ᠥᠷᠲᠡᠭ","roman":"öber-ün örteg","cyrillic":["өөрийн өртөг"],"en":"cost price","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212873,"lang":"mn","bichig":"ᠥᠪᠡᠷ\u180Eᠦᠨ ᠬᠥᠷᠦᠩᠭᠡ","roman":"öber-ün körüngge","cyrillic":["өөрийн хөрөнгө"],"en":"equity, own capital","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8914,"lang":"mn","bichig":"ᠥᠪᠡᠷ\u180Eᠦᠨ\u180Eᠬᠢᠨ","roman":"öber-ün-qin","cyrillic":["өөрийнхөн"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8915,"lang":"mn","bichig":"ᠥᠪᠡᠷ\u180Eᠲᠦ\u180Eᠪᠡᠨ","roman":"öber-tü-ben","cyrillic":["өөртөө"],"kind":"form","pos":["pronoun"],"status":"checked","reviews":[{"by":1,"date":"2026-08-10","basis":"reviewed"}]}
+{"id":212874,"lang":"mn","bichig":"ᠥᠪᠡᠷ\u180Eᠲᠦ\u180Eᠪᠡᠨ ᠵᠠᠰᠠᠬᠤ ᠡᠷᠬᠡ","roman":"öber-tü-ben ǰasaqu erke","cyrillic":["өөртөө засах эрх"],"en":"autonomy","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212875,"lang":"mn","bichig":"ᠥᠪᠡᠷ\u180Eᠲᠦ\u180Eᠪᠡᠨ ᠵᠠᠰᠠᠬᠤ ᠣᠷᠤᠨ","roman":"öber-tü-ben ǰasaqu orun","cyrillic":["өөртөө засах орон"],"en":"autonomous region","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":107997,"lang":"mn","bichig":"ᠥᠪᠡᠷᠡᠴᠢᠯᠡᠬᠦ","roman":"öberečilekü","cyrillic":["өөрчлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8916,"lang":"mn","bichig":"ᠥᠪᠡᠷᠦᠮᠡᠲᠡᠭᠡᠢ","roman":"öberümeteγei","cyrillic":["өөриймтгий"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8917,"lang":"mn","bichig":"ᠥᠪᠡᠷᠦᠮᠰᠡᠬᠦ","roman":"öberümseqü","cyrillic":["өөриймсөх","өөрийнсөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -501,6 +550,7 @@
 {"id":8921,"lang":"mn","bichig":"ᠥᠪᠡᠷᠦᠮᠰᠢᠭᠦᠯ","roman":"öberümsiγül","cyrillic":["өөриймшүүл"],"kind":"form","pos":["verb"],"status":"unchecked"}
 {"id":8922,"lang":"mn","bichig":"ᠥᠪᠡᠷᠮᠢᠴᠡ","roman":"öbermiče","cyrillic":["өвөрмөц"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104289,"lang":"mn","bichig":"ᠥᠪᠡᠷᠮᠢᠴᠡ ᠣᠨᠴᠠᠯᠢᠭ","roman":"öbermiče ončaliγ","cyrillic":["өвөрмөц онцлог"],"kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212876,"lang":"mn","bichig":"ᠥᠪᠡᠷᠮᠢᠴᠡ ᠬᠡᠯᠡᠴᠡ","roman":"öbermiče keleče","cyrillic":["өвөрмөц хэлц"],"en":"idiom","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8923,"lang":"mn","bichig":"ᠥᠪᠡᠷᠮᠢᠴᠡᠴᠢᠯᠡᠬᠦ","roman":"öbermičečileqü","cyrillic":["өвөрмөцчилөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8924,"lang":"mn","bichig":"ᠥᠪᠡᠷᠮᠢᠴᠡᠴᠢᠯᠡᠯ","roman":"öbermičečilel","cyrillic":["өвөрмөцчилөл"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8925,"lang":"mn","bichig":"ᠥᠪᠡᠷᠮᠢᠴᠡᠵᠢᠬᠦ","roman":"öbermičeǰiqü","cyrillic":["өвөрмөцжих"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -523,15 +573,31 @@
 {"id":8940,"lang":"mn","bichig":"ᠥᠪᠦᠭᠡᠷ","roman":"öbüγer","cyrillic":["өвгөр","өөвгөр"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104442,"lang":"mn","bichig":"ᠥᠪᠦᠭᠡᠷ ᠰᠥᠭᠡᠪᠦᠭᠡᠷ","roman":"öbüger sögebüger","cyrillic":["өөвгөр сөөвгөр"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":8941,"lang":"mn","bichig":"ᠥᠪᠦᠭᠲᠦ","roman":"öbüγtü","cyrillic":["өвөгт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212877,"lang":"mn","bichig":"ᠥᠪᠦᠭᠲᠦ ᠲᠣᠭᠤᠷᠤᠤ","roman":"öbügtü toγuruu","cyrillic":["өвөгт тогоруу"],"en":"demoiselle crane","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":8942,"lang":"mn","bichig":"ᠥᠪᠦᠯᠵᠡᠬᠦ","roman":"öbülǰeqü","cyrillic":["өвөлзөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8943,"lang":"mn","bichig":"ᠥᠪᠦᠯᠵᠡᠭᠦᠷ","roman":"öbülǰeγür","cyrillic":["өвөлзүүр"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8944,"lang":"mn","bichig":"ᠥᠪᠦᠷ","roman":"öbür","cyrillic":["өвөр"],"kind":"word","pos":["noun"],"status":"unchecked"}
-{"id":109319,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠮᠣᠩᠭᠤᠯ\u180Eᠤᠨ ᠥᠪᠡᠷ\u180Eᠲᠦ\u180Eᠪᠡᠨ ᠵᠠᠰᠠᠬᠤ ᠣᠷᠤᠨ","roman":"öbür mongγul-un öber-tü-ben ǰasaqu orun","cyrillic":["Өвөр Монголын Өөртөө Засах Орон"],"short":["ӨМӨЗО"],"en":"Inner Mongolia Autonomous Region","kind":"name","names":["region"],"within":{"region":[108904]},"status":"unchecked"}
+{"id":212878,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠪᠠᠢᠭᠠᠯ","roman":"öbür baiγal","cyrillic":["Өвөр Байгал"],"en":"Transbaikalia","kind":"name","names":["region"],"within":{"region":[109182]},"status":"unchecked"}
+{"id":212879,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠪᠠᠢᠭᠠᠯ\u180Eᠤᠨ ᠬᠢᠵᠠᠭᠠᠷ","roman":"öbür baiγal-un qiǰaγar","cyrillic":["Өвөр Байгалын хязгаар","Өвөр Байгалийн хязгаар"],"en":"Zabaykalsky Krai","kind":"name","names":["province"],"within":{"province":[109182]},"status":"unchecked"}
+{"id":212880,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠬᠠᠸᠬᠠᠽ","roman":"öbür qawqaz","cyrillic":["Өвөр Кавказ"],"en":"Transcaucasia","kind":"name","names":["region"],"within":{"region":[108826,108840,108971]},"status":"unchecked"}
+{"id":212881,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠬᠣᠭᠤᠰᠤᠨ","roman":"öbür qoγusun","cyrillic":["өвөр хоосон","халаас хоосон"],"kind":"idiom","pos":["adjective"],"status":"unchecked"}
+{"id":212882,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠬᠤᠵᠢᠷᠲᠤ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"öbür quǰirtu-yin γool","cyrillic":["Өвөр хужиртын гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212883,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠮᠣᠩᠭᠤᠯ","roman":"öbür mongγul","cyrillic":["Өвөр Монгол"],"en":"Inner Mongolia","kind":"name","names":["region","province"],"within":{"region":[108904],"province":[108904]},"status":"unchecked"}
+{"id":212884,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠮᠣᠩᠭᠤᠯ","roman":"öbür mongγul","cyrillic":["өвөр монгол","өвөрмонгол"],"en":"Inner Mongol","kind":"phrase","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":109319,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠮᠣᠩᠭᠤᠯ\u180Eᠤᠨ ᠥᠪᠡᠷ\u180Eᠲᠦ\u180Eᠪᠡᠨ ᠵᠠᠰᠠᠬᠤ ᠣᠷᠤᠨ","roman":"öbür mongγul-un öber-tü-ben ǰasaqu orun","cyrillic":["Өвөр Монголын Өөртөө Засах Орон"],"short":["ӨМӨЗО"],"en":"Inner Mongolia Autonomous Region","kind":"name","names":["region","province"],"within":{"region":[108904],"province":[108904]},"status":"unchecked"}
+{"id":212885,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠮᠣᠩᠭᠤᠯ\u180Eᠤᠨ ᠦᠨᠳᠦᠰᠦᠲᠡᠨ\u180Eᠦ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"öbür mongγul-un ündüsüten-ü yeke surγaγuli","cyrillic":["Өвөр Монголын үндэстний их сургууль"],"en":"Inner Mongolia University for Nationalities","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212886,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠮᠣᠩᠭᠤᠯ\u180Eᠤᠨ ᠪᠠᠭᠰᠢ\u180Eᠶᠢᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"öbür mongγul-un baγsi-yin yeke surγaγuli","cyrillic":["Өвөр Монголын багшийн их сургууль"],"en":"Inner Mongolia Normal University","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212887,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠮᠣᠩᠭᠤᠯ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"öbür mongγul-un yeke surγaγuli","cyrillic":["Өвөр Монголын их сургууль"],"en":"Inner Mongolia University","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212888,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠲᠦᠷᠡᠢ\u180Eᠳᠦ\u180Eᠪᠡᠨ ᠣᠷᠤᠬᠤ","roman":"öbür türei-dü-ben oruqu","cyrillic":["өвөр түрийдээ орох"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
+{"id":212889,"lang":"mn","bichig":"ᠥᠪᠦᠷ ᠵᠠᠭᠤᠷ\u180Eᠠ\u180Eᠪᠠᠨ","roman":"öbür ǰaγur-a-ban","cyrillic":["өвөр зуураа"],"kind":"idiom","pos":["adverb"],"status":"unchecked"}
 {"id":8945,"lang":"mn","bichig":"ᠥᠪᠦᠷᠡᠬᠦ","roman":"öbüreqü","cyrillic":["өврөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8946,"lang":"mn","bichig":"ᠥᠪᠦᠷᠡᠭᠡᠬᠦ","roman":"öbüreγeqü","cyrillic":["өврөөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8947,"lang":"mn","bichig":"ᠥᠪᠦᠷᠦᠭᠡᠬᠦ","roman":"öbürüγeqü","cyrillic":["өврөөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":8948,"lang":"mn","bichig":"ᠥᠪᠦᠷᠦᠴᠢ","roman":"öbürüči","cyrillic":["өвөрч"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212890,"lang":"mn","bichig":"ᠥᠪᠦᠷᠪᠠᠢᠭᠠᠯᠢ","roman":"öbürbaigali","cyrillic":["Өвөрбайгал","Өвөр Байгал"],"en":"Transbaikalia","kind":"name","names":["region"],"within":{"region":[109182]},"status":"unchecked"}
+{"id":212891,"lang":"mn","bichig":"ᠥᠪᠦᠷᠪᠠᠢᠭᠠᠯᠢ\u180Eᠶᠢᠨ ᠬᠢᠵᠠᠭᠠᠷ","roman":"öbürbaigali-yin qiǰaγar","cyrillic":["Өвөрбайгалийн хязгаар","Өвөр Байгалийн хязгаар","Өвөр Байгалын хязгаар"],"en":"Zabaykalsky Krai","kind":"name","names":["province"],"within":{"province":[109182]},"status":"unchecked"}
 {"id":108462,"lang":"mn","bichig":"ᠥᠪᠦᠷᠬᠠᠩᠭᠠᠢ","roman":"öbürkanggai","cyrillic":["Өвөрхангай"],"en":"Övörkhangai","kind":"name","names":["aimag"],"within":{"aimag":[108813]},"status":"unchecked"}
+{"id":212892,"lang":"mn","bichig":"ᠥᠪᠦᠷᠬᠠᠩᠭᠠᠢ ᠠᠢᠮᠠᠭ\u180Eᠤᠨ ᠮᠦᠽᠧᠢ","roman":"öbürkanggai aimaγ-un müzēi","cyrillic":["Өвөрхангай аймгийн музей"],"kind":"name","names":["organization"],"status":"unchecked"}
 {"id":8949,"lang":"mn","bichig":"ᠥᠪᠦᠷᠬᠦ","roman":"öbürqü","cyrillic":["өврөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":104290,"lang":"mn","bichig":"ᠥᠪᠦᠷᠬᠦ ᠳᠣᠷᠤᠢᠲᠠᠬᠤ","roman":"öbürkü doruitaqu","cyrillic":["өврөх доройтох"],"kind":"pair","pos":["verb"],"status":"unchecked"}
 {"id":107991,"lang":"mn","bichig":"ᠥᠪᠦᠷᠯᠡᠬᠦ","roman":"öbürlekü","cyrillic":["өвөрлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -559,13 +625,26 @@
 {"id":210092,"lang":"mn","bichig":"ᠥᠪᠵᠠᠶᠠᠭ\u180Eᠠ","roman":"öbǰayag-a","cyrillic":["Өвзаяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199788,"lang":"mn","bichig":"ᠥᠫᠢᠬᠠᠨ","roman":"öpikan","cyrillic":["Упихан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199787,"lang":"mn","bichig":"ᠥᠫᠢᠽᠠ","roman":"öpiza","cyrillic":["Упиза"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212893,"lang":"mn","bichig":"ᠥᠫᠰᠠᠯᠠ","roman":"öpsala","cyrillic":["Өпсала","Упсала"],"en":"Uppsala","kind":"name","names":["city"],"within":{"city":[109196]},"status":"unchecked"}
 {"id":8970,"lang":"mn","bichig":"ᠥᠬᠢᠨ","roman":"ökin","cyrillic":["охин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":126324,"lang":"mn","bichig":"ᠥᠬᠢᠨ","roman":"ökin","cyrillic":["Охин","Охиноо"],"kind":"name","names":["person"],"bearers":59,"status":"unchecked"}
+{"id":212894,"lang":"mn","bichig":"ᠥᠬᠢᠨ ᠢᠰᠢᠭᠡ","roman":"ökin isige","cyrillic":["охин ишиг"],"en":"female kid","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212895,"lang":"mn","bichig":"ᠥᠬᠢᠨ ᠤᠨᠠᠭ\u180Eᠠ","roman":"ökin unaγ-a","cyrillic":["охин унага"],"en":"filly foal","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212896,"lang":"mn","bichig":"ᠥᠬᠢᠨ ᠪᠢᠷᠠᠭᠤ","roman":"ökin biraγu","cyrillic":["охин бяруу"],"en":"two-year-old heifer","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212897,"lang":"mn","bichig":"ᠥᠬᠢᠨ ᠪᠣᠲᠤᠭᠤ","roman":"ökin botuγu","cyrillic":["охин ботго"],"en":"female camel calf","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212898,"lang":"mn","bichig":"ᠥᠬᠢᠨ ᠪᠣᠷᠯᠤᠩ","roman":"ökin borlung","cyrillic":["охин борлон"],"en":"two-year-old female goat","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212899,"lang":"mn","bichig":"ᠥᠬᠢᠨ ᠬᠤᠷᠠᠭ\u180Eᠠ","roman":"ökin quraγ-a","cyrillic":["охин хурга"],"en":"ewe lamb","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212900,"lang":"mn","bichig":"ᠥᠬᠢᠨ ᠲᠣᠷᠤᠮ","roman":"ökin torum","cyrillic":["охин тором"],"en":"two-year-old female camel","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212901,"lang":"mn","bichig":"ᠥᠬᠢᠨ ᠲᠤᠭᠤᠯ","roman":"ökin tuγul","cyrillic":["охин тугал"],"en":"heifer calf","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212902,"lang":"mn","bichig":"ᠥᠬᠢᠨ ᠲᠥᠯᠦᠭᠡ","roman":"ökin tölüge","cyrillic":["охин төлөг"],"en":"two-year-old ewe","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212903,"lang":"mn","bichig":"ᠥᠬᠢᠨ ᠳᠠᠭ\u180Eᠠ","roman":"ökin daγ-a","cyrillic":["охин даага"],"en":"two-year-old filly","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212904,"lang":"mn","bichig":"ᠥᠬᠢᠨ ᠻᠣᠮᠫᠠᠨᠢ","roman":"ökin khompani","cyrillic":["охин компани"],"en":"subsidiary","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":190962,"lang":"mn","bichig":"ᠥᠬᠢᠨᠪᠠᠨᠳᠢ","roman":"ökinbandi","cyrillic":["Охинбаньд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126325,"lang":"mn","bichig":"ᠥᠬᠢᠨᠪᠠᠭᠠᠲᠤᠷ","roman":"ökinbagatur","cyrillic":["Охинбаатар"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
 {"id":190961,"lang":"mn","bichig":"ᠥᠬᠢᠨᠪᠠᠯ","roman":"ökinbal","cyrillic":["Охинбал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190963,"lang":"mn","bichig":"ᠥᠬᠢᠨᠪᠠᠲᠤ","roman":"ökinbatu","cyrillic":["Охинбат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126326,"lang":"mn","bichig":"ᠥᠬᠢᠨᠪᠠᠶᠠᠷ","roman":"ökinbayar","cyrillic":["Охинбаяр"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
+{"id":212905,"lang":"mn","bichig":"ᠥᠬᠢᠨᠪᠠᠷᠬᠠᠭ","roman":"ökinbarkag","cyrillic":["Охинбархаг"],"en":"Okin Barkak","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":126327,"lang":"mn","bichig":"ᠥᠬᠢᠨᠪᠣᠷᠤ","roman":"ökinboru","cyrillic":["Охинбор"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":126338,"lang":"mn","bichig":"ᠥᠬᠢᠨᠬᠦ\u180Bᠦ","roman":"ökinkü1ü","cyrillic":["Охинхүү"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":126328,"lang":"mn","bichig":"ᠥᠬᠢᠨᠭᠠᠷᠪᠠ","roman":"ökin.garba","cyrillic":["Охингарав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -618,8 +697,12 @@
 {"id":126997,"lang":"mn","bichig":"ᠥᠭᠡᠬᠡᠨᠬᠦ\u180Bᠦ","roman":"ögekenkü1ü","cyrillic":["Өөхөнхүү"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":126998,"lang":"mn","bichig":"ᠥᠭᠡᠬᠡᠨᠴᠠᠭᠠᠨ","roman":"ögekenčagan","cyrillic":["Өөхөнцагаан"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":8989,"lang":"mn","bichig":"ᠥᠭᠡᠬᠦ","roman":"öγeqü","cyrillic":["өөх"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212906,"lang":"mn","bichig":"ᠥᠭᠡᠬᠦ ᠥᠭᠭᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ\u180Eᠲᠡᠢ ᠥᠷᠯᠦᠭᠡ ᠪᠣᠰᠤᠭᠠᠳ ᠵᠠᠷᠭᠤᠯᠳᠤᠬᠤ","roman":"ögekü öggügsen kümün-tei örlüge bosuγad ǰarγulduqu","cyrillic":["өөх өгсөн хүнтэй өглөө босоод заргалдах"],"kind":"proverb","status":"unchecked"}
 {"id":100692,"lang":"mn","bichig":"ᠥᠭᠡᠬᠦ ᠦᠭᠡᠢ","roman":"ögekü ügei","cyrillic":["өөхгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104456,"lang":"mn","bichig":"ᠥᠭᠡᠬᠦ ᠲᠣᠰᠤ","roman":"ögekü tosu","cyrillic":["өөх тос"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212907,"lang":"mn","bichig":"ᠥᠭᠡᠬᠦ\u180Eᠴᠦ ᠪᠢᠰᠢ᠂ ᠪᠤᠯᠴᠢᠷᠬᠠᠢ\u180Eᠴᠤ ᠪᠢᠰᠢ","roman":"ögekü-čü bisi, bulčirqai-ču bisi","cyrillic":["өөх ч биш, булчирхай ч биш"],"kind":"idiom","pos":["adjective"],"status":"unchecked"}
+{"id":212908,"lang":"mn","bichig":"ᠥᠭᠡᠬᠦᠨ ᠲᠣᠰᠤ","roman":"ögekün tosu","cyrillic":["өөхөн тос"],"en":"fat, lard","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212909,"lang":"mn","bichig":"ᠥᠭᠡᠬᠦᠨ\u180Eᠳᠦ ᠬᠤᠴᠢᠭᠰᠠᠨ ᠪᠥᠭᠡᠷ\u180Eᠡ ᠰᠢᠭ","roman":"ögekün-dü qučiγsan böger-e sig","cyrillic":["өөхөнд хучсан бөөр шиг"],"kind":"idiom","pos":["adjective","adverb"],"status":"unchecked"}
 {"id":8990,"lang":"mn","bichig":"ᠥᠭᠡᠬᠦᠨᠳᠡᠢ","roman":"öγeqündei","cyrillic":["өөхөндэй"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":8991,"lang":"mn","bichig":"ᠥᠭᠡᠬᠦᠩᠭᠡᠷ","roman":"öγeqüngγer","cyrillic":["өөхөнгөр"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":8992,"lang":"mn","bichig":"ᠥᠭᠡᠬᠦᠯᠡᠬᠦ","roman":"öγeqüleqü","cyrillic":["өөхлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -650,13 +733,14 @@
 {"id":9012,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠢ","roman":"öγelei","cyrillic":["өөлий"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":126699,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠢ","roman":"ögelei","cyrillic":["Өгөөлэй"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":210341,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠢ","roman":"ögelei","cyrillic":["Өөлий"],"kind":"name","names":["person"],"status":"unchecked"}
+{"id":212910,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠨ ᠴᠡᠷᠪᠢ","roman":"ögelen čerbi","cyrillic":["Өгэлэн чэрби"],"en":"Ogelen Cherbi","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":9013,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠬᠦ","roman":"öγeleqü","cyrillic":["өөлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9014,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠭᠦᠯᠬᠦ","roman":"öγeleγülqü","cyrillic":["өөлүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9015,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠭᠳᠡᠬᠦ","roman":"öγeleγdeqü","cyrillic":["өөлөгдөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9016,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠭᠴᠢ","roman":"öγeleγči","cyrillic":["өөлөгч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9017,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠮᠡᠲᠡᠭᠡᠢ","roman":"öγelemeteγei","cyrillic":["өөлөмтгий"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9018,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠯᠲᠡ","roman":"öγelelte","cyrillic":["өөлөлт"],"kind":"word","pos":["noun"],"status":"unchecked"}
-{"id":9019,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠳ","roman":"öγeled","cyrillic":["өөлд"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":9019,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠳ","roman":"öγeled","cyrillic":["өөлд"],"en":"Ööld","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":126993,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠳ","roman":"ögeled","cyrillic":["Өөлд","Өөлдөө"],"kind":"name","names":["person"],"bearers":17,"status":"unchecked"}
 {"id":126994,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠳᠪᠠᠭᠠᠲᠤᠷ","roman":"ögeledbagatur","cyrillic":["Өөлдбаатар"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":210340,"lang":"mn","bichig":"ᠥᠭᠡᠯᠡᠳᠬᠦ\u180Bᠦ","roman":"ögeledkü1ü","cyrillic":["Өөлдхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -670,11 +754,16 @@
 {"id":159286,"lang":"mn","bichig":"ᠥᠭᠡᠯᠦᠨ","roman":"ögelün","cyrillic":["Өэлүүн"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":210342,"lang":"mn","bichig":"ᠥᠭᠡᠯᠦᠨ","roman":"ögelün","cyrillic":["Өөлун"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":210344,"lang":"mn","bichig":"ᠥᠭᠡᠯᠦᠨ","roman":"ögelün","cyrillic":["Өөлүүн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212911,"lang":"mn","bichig":"ᠥᠭᠡᠯᠦᠨ","roman":"ögelün","cyrillic":["Өэлүн"],"en":"Hoelun","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":126706,"lang":"mn","bichig":"ᠥᠭᠡᠯᠦᠨᠭᠣᠣ\u180Eᠠ","roman":"ögelün.goo-a","cyrillic":["Өгэлүнгоо","Өүлүнгоо"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":126707,"lang":"mn","bichig":"ᠥᠭᠡᠯᠦᠨᠵᠠᠶᠠᠭ\u180Eᠠ","roman":"ögelünǰayag-a","cyrillic":["Өгэлүнзаяа","Өүлүнзаяа"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":151325,"lang":"mn","bichig":"ᠥᠭᠡᠯᠵᠢᠨ","roman":"ögelǰin","cyrillic":["Өөлжин"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":9021,"lang":"mn","bichig":"ᠥᠭᠡᠰᠢ","roman":"öγesi","cyrillic":["өөш"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104460,"lang":"mn","bichig":"ᠥᠭᠡᠰᠢ ᠭᠥᠯᠮᠢ","roman":"ögesi gölmi","cyrillic":["өөш гөлмий"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212912,"lang":"mn","bichig":"ᠥᠭᠡᠰᠢ ᠮᠠᠩᠬᠠᠨ","roman":"ögesi mangqan","cyrillic":["Өөш манхан"],"en":"Öösh Mankhan","kind":"name","names":["desert"],"within":{"desert":[108459]},"status":"unchecked"}
+{"id":212913,"lang":"mn","bichig":"ᠥᠭᠡᠰᠢ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"ögesi-yin γool","cyrillic":["Өөшийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212914,"lang":"mn","bichig":"ᠥᠭᠡᠰᠢ\u180Eᠶᠢᠨ ᠭᠣᠪᠢ","roman":"ögesi-yin γobi","cyrillic":["Өөшийн говь"],"en":"Ööshiin Gobi","kind":"name","names":["desert"],"within":{"desert":[108457,108464]},"status":"unchecked"}
+{"id":212915,"lang":"mn","bichig":"ᠥᠭᠡᠰᠢ\u180Eᠶᠢᠨ ᠴᠠᠭᠠᠨ ᠨᠠᠭᠤᠷ","roman":"ögesi-yin čaγan naγur","cyrillic":["Өөшийн цагаан нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
 {"id":9022,"lang":"mn","bichig":"ᠥᠭᠡᠰᠢᠯᠡᠬᠦ","roman":"öγesileqü","cyrillic":["өөшлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":210325,"lang":"mn","bichig":"ᠥᠭᠡᠲᠡ","roman":"ögete","cyrillic":["Өөдий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":143068,"lang":"mn","bichig":"ᠥᠭᠡᠲᠡᠨ","roman":"ögeten","cyrillic":["Өөтөн"],"kind":"name","names":["person"],"status":"unchecked"}
@@ -682,13 +771,18 @@
 {"id":126983,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡ","roman":"ögede","cyrillic":["Өөд","Өөдөө"],"kind":"name","names":["person"],"bearers":48,"status":"unchecked"}
 {"id":104443,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡ ᠤᠷᠤᠭᠤ","roman":"ögede uruγu","cyrillic":["өөд уруу"],"kind":"pair","pos":["adverb","postposition"],"status":"unchecked"}
 {"id":100685,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡ ᠦᠭᠡᠢ","roman":"ögede ügei","cyrillic":["өөдгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212916,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡ ᠨᠢ ᠲᠠᠲᠠᠬᠤ","roman":"ögede ni tataqu","cyrillic":["өөд нь татах","өөд татах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
+{"id":212917,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡ ᠪᠣᠯᠬᠤ","roman":"ögede bolqu","cyrillic":["өөд болох"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":104445,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡ\u180Eᠡᠴᠡ ᠡᠮᠦᠨ\u180Eᠡ\u180Eᠡᠴᠡ","roman":"ögede-eče emün-e-eče","cyrillic":["өөдөөс өмнөөс"],"kind":"pair","pos":["adverb"],"status":"unchecked"}
 {"id":104446,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡ\u180Eᠡᠴᠡ ᠬᠣᠢᠨ\u180Eᠠ\u180Eᠠᠴᠠ","roman":"ögede-eče qoin-a-ača","cyrillic":["өөдөөс хойноос"],"kind":"pair","pos":["adverb"],"status":"unchecked"}
+{"id":212918,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡ\u180Eᠪᠡᠨ ᠬᠠᠶᠠᠭᠰᠠᠨ ᠴᠢᠯᠠᠭᠤ ᠥᠪᠡᠷ\u180Eᠦᠨ ᠲᠣᠯᠤᠭᠠᠢ ᠳᠡᠭᠡᠷ\u180Eᠡ","roman":"ögede-ben qayaγsan čilaγu öber-ün toluγai deger-e","cyrillic":["өөдөө хаясан чулуу өөрийн толгой дээр"],"kind":"proverb","status":"unchecked"}
+{"id":212919,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡ\u180Eᠪᠡᠨ ᠬᠠᠷᠠᠬᠤ","roman":"ögede-ben qaraqu","cyrillic":["өөдөө харах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":104444,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡ\u180Eᠪᠡᠨ ᠰᠥᠭᠡᠷᠭᠦ\u180Eᠪᠡᠨ","roman":"ögede-ben sögergü-ben","cyrillic":["өөдөө сөөргөө"],"kind":"pair","pos":["adverb"],"status":"unchecked"}
 {"id":126698,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠢ","roman":"ögedei","cyrillic":["Өгөдэй","Өгөйдэй","Өгөөдэй","Өгэдэй","Өгэйдэй"],"kind":"name","names":["person"],"bearers":270,"status":"unchecked"}
 {"id":159224,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠢ","roman":"ögedei","cyrillic":["Өгөдөй"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":159289,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠢ","roman":"ögedei","cyrillic":["Өөдэй"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":210098,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠢ","roman":"ögedei","cyrillic":["Өгүдэй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212920,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠢ ᠬᠠᠭᠠᠨ","roman":"ögedei qaγan","cyrillic":["Өгэдэй хаан","Өгөөдэй хаан"],"en":"Ögedei Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":210100,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠢᠢᠬᠦ\u180Bᠦ","roman":"ögedeiikü1ü","cyrillic":["Өгөөдэйхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":210099,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠢᠢᠰᠦ\u180Bᠷᠦᠩ","roman":"ögedeiisü1rüng","cyrillic":["Өгөөдэйсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":210333,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠨ","roman":"ögeden","cyrillic":["Өөдөн","Өөдөөн"],"kind":"name","names":["person"],"status":"unchecked"}
@@ -704,6 +798,7 @@
 {"id":138321,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠯᠡᠨ","roman":"ögedelen","cyrillic":["Өөдлөн"],"kind":"name","names":["person"],"bearers":35,"status":"unchecked"}
 {"id":9026,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠯᠡᠬᠦ","roman":"öγedeleqü","cyrillic":["өөдлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":126985,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠯᠡᠬᠦ","roman":"ögedelekü","cyrillic":["Өөдлөх"],"kind":"name","names":["person"],"bearers":9,"status":"unchecked"}
+{"id":212921,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠯᠡᠬᠦ ᠠᠢᠯ ᠡᠭᠦᠳᠡᠨ\u180Eᠡᠴᠡ\u180Eᠪᠡᠨ","roman":"ögedelekü ail egüden-eče-ben","cyrillic":["өөдлөх айл үүднээсээ"],"kind":"proverb","status":"unchecked"}
 {"id":100686,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠯᠡᠬᠦ ᠦᠭᠡᠢ","roman":"ögedelekü ügei","cyrillic":["өөдлөхгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":210326,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠯᠡᠬᠦ᠆ᠣᠳᠤ","roman":"ögedelekü=odu","cyrillic":["Өөдлөх-Од"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":210327,"lang":"mn","bichig":"ᠥᠭᠡᠳᠡᠯᠡᠬᠦᠪᠠᠶᠠᠷ","roman":"ögedelekübayar","cyrillic":["Өөдлөхбаяр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -761,6 +856,7 @@
 {"id":9050,"lang":"mn","bichig":"ᠥᠭᠡᠷᠡᠴᠡ","roman":"öγereče","cyrillic":["өөрц"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100689,"lang":"mn","bichig":"ᠥᠭᠡᠷᠡᠴᠡ ᠦᠭᠡᠢ","roman":"ögereče ügei","cyrillic":["өөрцгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9051,"lang":"mn","bichig":"ᠥᠭᠡᠷᠡᠴᠢᠯᠡ","roman":"öγerečile","cyrillic":["өөрчил"],"kind":"form","pos":["verb"],"status":"unchecked"}
+{"id":212922,"lang":"mn","bichig":"ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠨ ᠪᠠᠢᠭᠤᠯᠤᠯᠲᠠ","roman":"ögerečilen baiγululta","cyrillic":["Өөрчлөн байгуулалт"],"en":"Perestroika","kind":"name","names":["event"],"status":"unchecked"}
 {"id":9052,"lang":"mn","bichig":"ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠩᠭᠦᠢ","roman":"öγerečilengγüi","cyrillic":["өөрчлөнгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9053,"lang":"mn","bichig":"ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠬᠦ","roman":"ögerečileqü","cyrillic":["өөрчлөх"],"kind":"word","pos":["verb"],"status":"checked","reviews":[{"by":1,"date":"2026-08-10","basis":"reviewed"}]}
 {"id":9054,"lang":"mn","bichig":"ᠥᠭᠡᠷᠡᠴᠢᠯᠡᠭᠦᠯᠬᠦ","roman":"öγerečileγülqü","cyrillic":["өөрчлүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -792,9 +888,12 @@
 {"id":9076,"lang":"mn","bichig":"ᠥᠭᠢᠷᠡᠴᠡᠢ","roman":"öγirečei","cyrillic":["өгөрций"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9077,"lang":"mn","bichig":"ᠥᠭᠦᠢ","roman":"öγüi","cyrillic":["өгий"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":159287,"lang":"mn","bichig":"ᠥᠭᠦᠢ","roman":"ögüi","cyrillic":["Өөгүй"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
-{"id":108789,"lang":"mn","bichig":"ᠥᠭᠦᠢ ᠨᠠᠭᠤᠷ","roman":"ögüi naγur","cyrillic":["Өгий нуур"],"en":"Ögii Nuur","kind":"name","names":["lake"],"status":"unchecked"}
+{"id":108789,"lang":"mn","bichig":"ᠥᠭᠦᠢ ᠨᠠᠭᠤᠷ","roman":"ögüi naγur","cyrillic":["Өгий нуур"],"en":"Ögii Nuur","kind":"name","names":["lake"],"within":{"lake":[108450]},"status":"unchecked"}
 {"id":108490,"lang":"mn","bichig":"ᠥᠭᠦᠢᠨᠠᠭᠤᠷ","roman":"ögüinagur","cyrillic":["Өгийнуур"],"en":"Ögiinuur","kind":"name","names":["soum"],"within":{"soum":[108450]},"status":"unchecked"}
 {"id":9078,"lang":"mn","bichig":"ᠥᠭᠦᠯᠡᠪᠦᠷᠢ","roman":"öγülebüri","cyrillic":["өгүүлбэр"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212923,"lang":"mn","bichig":"ᠥᠭᠦᠯᠡᠪᠦᠷᠢ ᠵᠦᠢ","roman":"ögülebüri ǰüi","cyrillic":["өгүүлбэр зүй"],"en":"syntax","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212924,"lang":"mn","bichig":"ᠥᠭᠦᠯᠡᠪᠦᠷᠢ\u180Eᠶᠢᠨ ᠭᠡᠰᠢᠭᠦᠨ","roman":"ögülebüri-yin gesigün","cyrillic":["өгүүлбэрийн гишүүн"],"en":"member of a sentence","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212925,"lang":"mn","bichig":"ᠥᠭᠦᠯᠡᠪᠦᠷᠢ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ ᠭᠡᠰᠢᠭᠦᠨ","roman":"ögülebüri-yin γool gesigün","cyrillic":["өгүүлбэрийн гол гишүүн"],"en":"main member of a sentence","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":9079,"lang":"mn","bichig":"ᠥᠭᠦᠯᠡᠬᠦ","roman":"öγüleqü","cyrillic":["өгүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9080,"lang":"mn","bichig":"ᠥᠭᠦᠯᠡᠬᠦᠨ","roman":"öγüleqün","cyrillic":["өгүүлэхүүн"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9081,"lang":"mn","bichig":"ᠥᠭᠦᠯᠡᠭᠳᠡᠬᠦ","roman":"öγüleγdeqü","cyrillic":["өгүүлэгдэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -810,12 +909,14 @@
 {"id":9090,"lang":"mn","bichig":"ᠥᠭᠪᠦᠭᠡᠷ","roman":"öγbüγer","cyrillic":["өгвөгөр"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9091,"lang":"mn","bichig":"ᠥᠭᠬᠦ","roman":"ögkü","cyrillic":["өгөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":104320,"lang":"mn","bichig":"ᠥᠭᠬᠦ ᠠᠪᠬᠤ","roman":"ögkü abqu","cyrillic":["өгөх авах"],"kind":"pair","pos":["verb"],"status":"unchecked"}
+{"id":212926,"lang":"mn","bichig":"ᠥᠭᠬᠦ ᠣᠷᠤᠰᠢᠬᠤ\u180Eᠶᠢᠨ ᠲᠡᠢᠨ ᠢᠯᠭᠠᠯ","roman":"ögkü orusiqu-yin tein ilγal","cyrillic":["өгөх оршихын тийн ялгал"],"en":"dative-locative case","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":126700,"lang":"mn","bichig":"ᠥᠭᠭᠡᠶᠡᠮᠦᠷ","roman":"öggeyemür","cyrillic":["Өгөөмөр"],"kind":"name","names":["person"],"bearers":262,"status":"unchecked"}
 {"id":126703,"lang":"mn","bichig":"ᠥᠭᠭᠡᠶᠡᠮᠦᠷ᠆ᠥᠯᠵᠡᠢ","roman":"öggeyemür=ölǰei","cyrillic":["Өгөөмөр-Өлзий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126701,"lang":"mn","bichig":"ᠥᠭᠭᠡᠶᠡᠮᠦᠷᠪᠠᠶᠠᠨ","roman":"öggeyemürbayan","cyrillic":["Өгөөмөрбаян"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
 {"id":126702,"lang":"mn","bichig":"ᠥᠭᠭᠡᠶᠡᠮᠦᠷᠪᠠᠶᠠᠷ","roman":"öggeyemürbayar","cyrillic":["Өгөөмөрбаяр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126704,"lang":"mn","bichig":"ᠥᠭᠭᠡᠶᠡᠮᠦᠷᠰᠦ\u180Bᠷᠦᠩ","roman":"öggeyemürsü1rüng","cyrillic":["Өгөөмөрсүрэн"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":1,"status":"unchecked"}
 {"id":9092,"lang":"mn","bichig":"ᠥᠭᠭᠢᠶᠡᠮᠦᠷ","roman":"öγγiyemür","cyrillic":["өгөөмөр"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212927,"lang":"mn","bichig":"ᠥᠭᠭᠢᠶᠡᠮᠦᠷ ᠠᠭᠤᠯᠠ","roman":"öggiyemür aγula","cyrillic":["Өгөөмөр уул"],"en":"Ögöömör Uul","kind":"name","names":["mountain"],"within":{"mountain":[108464,108465,108467]},"status":"unchecked"}
 {"id":9093,"lang":"mn","bichig":"ᠥᠭᠭᠢᠶᠡᠮᠦᠷᠴᠢ","roman":"öγγiyemürči","cyrillic":["өгөөмөрч"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9094,"lang":"mn","bichig":"ᠥᠭᠭᠦᠨ\u180Eᠡ","roman":"öγγün-e","cyrillic":["өгнө"],"kind":"form","pos":["verb"],"status":"unchecked"}
 {"id":9095,"lang":"mn","bichig":"ᠥᠭᠭᠦᠭᠡ","roman":"öγγüγe","cyrillic":["өгөө"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -831,6 +932,7 @@
 {"id":9099,"lang":"mn","bichig":"ᠥᠭᠭᠦᠭᠳᠡᠬᠦ","roman":"öγγüγdeqü","cyrillic":["өгөгдөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9100,"lang":"mn","bichig":"ᠥᠭᠭᠦᠭᠳᠡᠬᠦᠨ","roman":"öγγüγdeqün","cyrillic":["өгөгдөхүүн"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9101,"lang":"mn","bichig":"ᠥᠭᠭᠦᠭᠳᠡᠯ","roman":"öγγüγdel","cyrillic":["өгөгдөл"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212928,"lang":"mn","bichig":"ᠥᠭᠭᠦᠭᠳᠡᠯ\u180Eᠦᠨ ᠰᠠᠩ","roman":"öggügdel-ün sang","cyrillic":["өгөгдлийн сан"],"en":"database","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":9102,"lang":"mn","bichig":"ᠥᠭᠭᠦᠭᠴᠢ","roman":"öγγüγči","cyrillic":["өгөгч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9103,"lang":"mn","bichig":"ᠥᠭᠭᠦᠯ","roman":"öγγül","cyrillic":["өгөл"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104315,"lang":"mn","bichig":"ᠥᠭᠭᠦᠯ ᠠᠪᠤᠯᠲᠠᠢ","roman":"öggül abultai","cyrillic":["өгөл авалтай"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
@@ -847,6 +949,7 @@
 {"id":126694,"lang":"mn","bichig":"ᠥᠭᠯᠢᠭᠡᠲᠦ","roman":"ögligetü","cyrillic":["Өглөгт"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":9109,"lang":"mn","bichig":"ᠥᠭᠯᠢᠭᠡᠴᠢ","roman":"öγliγeči","cyrillic":["өглөгч"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":126695,"lang":"mn","bichig":"ᠥᠭᠯᠢᠭᠡᠴᠢ","roman":"ögligeči","cyrillic":["Өглөгч"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
+{"id":212929,"lang":"mn","bichig":"ᠥᠭᠯᠢᠭᠡᠴᠢ\u180Eᠶᠢᠨ ᠬᠡᠷᠡᠮ","roman":"ögligeči-yin kerem","cyrillic":["Өглөгчийн хэрэм"],"kind":"name","names":["monument"],"within":{"monument":[108470]},"status":"unchecked"}
 {"id":126696,"lang":"mn","bichig":"ᠥᠭᠯᠢᠭᠡᠴᠢᠪᠠᠶᠠᠷ","roman":"ögligečibayar","cyrillic":["Өглөгчбаяр"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":9110,"lang":"mn","bichig":"ᠥᠭᠰᠦᠬᠦ","roman":"öγsüqü","cyrillic":["өгсөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":104323,"lang":"mn","bichig":"ᠥᠭᠰᠦᠬᠦ ᠤᠷᠤᠭᠤᠳᠠᠬᠤ","roman":"ögsükü uruγudaqu","cyrillic":["өгсөх уруудах"],"kind":"pair","pos":["verb"],"status":"unchecked"}
@@ -1002,6 +1105,7 @@
 {"id":104395,"lang":"mn","bichig":"ᠥᠮᠴᠢ ᠬᠤᠪᠢᠴᠢᠯᠠᠯ","roman":"ömči qubičilal","cyrillic":["өмч хувьчлал"],"kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104393,"lang":"mn","bichig":"ᠥᠮᠴᠢ ᠬᠥᠷᠦᠩᠭᠡ","roman":"ömči körüngge","cyrillic":["өмч хөрөнгө"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":9201,"lang":"mn","bichig":"ᠥᠮᠴᠢᠯᠡᠬᠦ","roman":"ömčileqü","cyrillic":["өмчлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212930,"lang":"mn","bichig":"ᠥᠮᠴᠢᠯᠡᠬᠦ ᠡᠷᠬᠡ","roman":"ömčilekü erke","cyrillic":["өмчлөх эрх"],"en":"right of ownership","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":9202,"lang":"mn","bichig":"ᠥᠮᠴᠢᠯᠡᠭᠴᠢ","roman":"ömčileγči","cyrillic":["өмчлөгч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9203,"lang":"mn","bichig":"ᠥᠮᠴᠢᠯᠡᠯ","roman":"ömčilel","cyrillic":["өмчлөл"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9204,"lang":"mn","bichig":"ᠥᠮᠴᠢᠯᠡᠯᠭᠡ","roman":"ömčilelγe","cyrillic":["өмчиллөг"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1016,9 +1120,12 @@
 {"id":100677,"lang":"mn","bichig":"ᠥᠯ ᠦᠭᠡᠢ","roman":"öl ügei","cyrillic":["өлгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104347,"lang":"mn","bichig":"ᠥᠯ ᠬᠣᠭᠤᠯᠠ","roman":"öl qoγula","cyrillic":["өл хоол"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104348,"lang":"mn","bichig":"ᠥᠯ ᠰᠢᠮ\u180Eᠡ","roman":"öl sim-e","cyrillic":["өл шим"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212931,"lang":"mn","bichig":"ᠥᠯ ᠵᠠᠯᠭᠠᠬᠤ","roman":"öl ǰalγaqu","cyrillic":["өл залгах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":157423,"lang":"mn","bichig":"ᠥᠯᠠᠾᠫᠠᠨ","roman":"ölahpan","cyrillic":["Улахпан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":137522,"lang":"mn","bichig":"ᠥᠯᠡᠮᠵᠦ᠆ᠠᠷᠪᠢᠵᠢᠬᠤ","roman":"ölemǰü=arbiǰiku","cyrillic":["Үлэмж-Арвижих"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":9211,"lang":"mn","bichig":"ᠥᠯᠢ","roman":"öli","cyrillic":["өл"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212932,"lang":"mn","bichig":"ᠥᠯᠢ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"öli-yin γool","cyrillic":["Өлийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212933,"lang":"mn","bichig":"ᠥᠯᠢ\u180Eᠶᠢᠨ ᠳᠠᠪᠠᠭ\u180Eᠠ","roman":"öli-yin dabaγ-a","cyrillic":["Өлийн даваа"],"en":"Ölii Pass","kind":"name","names":["pass"],"within":{"pass":[108470]},"status":"unchecked"}
 {"id":9212,"lang":"mn","bichig":"ᠥᠯᠢᠢ","roman":"ölii","cyrillic":["өлий"],"kind":"word","status":"unchecked"}
 {"id":9213,"lang":"mn","bichig":"ᠥᠯᠢᠢᠬᠦ","roman":"öliiqü","cyrillic":["өлийх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":107994,"lang":"mn","bichig":"ᠥᠯᠢᠩ","roman":"öling","cyrillic":["өлөн"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -1067,16 +1174,21 @@
 {"id":9235,"lang":"mn","bichig":"ᠥᠯᠦᠩᠭᠡ","roman":"ölüngγe","cyrillic":["өлөнгө"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9236,"lang":"mn","bichig":"ᠥᠯᠦᠩᠭᠡᠳᠡᠭᠦᠦ","roman":"ölüngγedeγüü","cyrillic":["өлөнгөдүү"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9237,"lang":"mn","bichig":"ᠥᠯᠦᠩᠭᠡᠳᠬᠦ","roman":"ölüngγedqü","cyrillic":["өлөнгөдөх","өлөнгөтөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212934,"lang":"mn","bichig":"ᠥᠯᠦᠩᠲᠦ ᠭᠣᠣᠯ","roman":"ölüngtü γool","cyrillic":["Өлөнт гол"],"kind":"name","names":["river"],"within":{"river":[108469]},"status":"unchecked"}
+{"id":212935,"lang":"mn","bichig":"ᠥᠯᠦᠩᠲᠦ\u180Eᠶᠢᠨ ᠨᠠᠭᠤᠷ","roman":"ölüngtü-yin naγur","cyrillic":["Өлөнтийн нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
+{"id":212936,"lang":"mn","bichig":"ᠥᠯᠦᠩᠲᠦ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"ölüngtü-yin γool","cyrillic":["Өлөнтийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":9238,"lang":"mn","bichig":"ᠥᠯᠦᠩᠵᠢᠬᠦ","roman":"ölüngǰiqü","cyrillic":["өлөнжих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9239,"lang":"mn","bichig":"ᠥᠯᠦᠪ","roman":"ölüb","cyrillic":["өлөв"],"kind":"word","status":"unchecked"}
 {"id":104361,"lang":"mn","bichig":"ᠥᠯᠦᠪ ᠳᠣᠯᠤᠪ","roman":"ölüb dolub","cyrillic":["өлөв долов"],"kind":"pair","pos":["adverb"],"status":"unchecked"}
 {"id":9240,"lang":"mn","bichig":"ᠥᠯᠦᠬᠡᠨ","roman":"ölüqen","cyrillic":["өлхөн"],"kind":"word","pos":["adjective","adverb"],"status":"unchecked"}
+{"id":212937,"lang":"mn","bichig":"ᠥᠯᠦᠬᠡᠨ ᠭᠣᠣᠯ","roman":"ölüken γool","cyrillic":["Өлхөн гол"],"kind":"name","names":["river"],"within":{"river":[108469]},"status":"unchecked"}
 {"id":9241,"lang":"mn","bichig":"ᠥᠯᠦᠬᠢ","roman":"ölüqi","cyrillic":["өлх"],"kind":"word","status":"unchecked"}
 {"id":9242,"lang":"mn","bichig":"ᠥᠯᠦᠭ","roman":"ölüγ","cyrillic":["өлөг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104362,"lang":"mn","bichig":"ᠥᠯᠦᠭ ᠰᠥᠯᠦᠭ","roman":"ölüg sölüg","cyrillic":["өлөг сөлөг"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":9243,"lang":"mn","bichig":"ᠥᠯᠦᠭᠡᠢ","roman":"ölüγei","cyrillic":["өлгий"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":108497,"lang":"mn","bichig":"ᠥᠯᠦᠭᠡᠢ","roman":"ölügei","cyrillic":["Өлгий"],"en":"Ölgii","kind":"name","names":["city","soum"],"within":{"city":[108451],"soum":[108451,108467]},"status":"unchecked"}
 {"id":126718,"lang":"mn","bichig":"ᠥᠯᠦᠭᠡᠢ","roman":"ölügei","cyrillic":["Өлгий"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
+{"id":212938,"lang":"mn","bichig":"ᠥᠯᠦᠭᠡᠢ ᠣᠷᠭᠢᠯ","roman":"ölügei orγil","cyrillic":["Өлгий оргил"],"en":"Ölgii Peak","kind":"name","names":["mountain"],"within":{"mountain":[108451]},"status":"unchecked"}
 {"id":104349,"lang":"mn","bichig":"ᠥᠯᠦᠭᠡᠢ ᠨᠤᠲᠤᠭ","roman":"ölügei nutuγ","cyrillic":["өлгий нутаг"],"kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":210116,"lang":"mn","bichig":"ᠥᠯᠦᠭᠡᠢᠢᠬᠦ\u180Bᠦ","roman":"ölügeiikü1ü","cyrillic":["Өлгийхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":9244,"lang":"mn","bichig":"ᠥᠯᠦᠭᠡᠢᠯᠡᠬᠦ","roman":"ölüγeileqü","cyrillic":["өлгийлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1093,6 +1205,7 @@
 {"id":9250,"lang":"mn","bichig":"ᠥᠯᠦᠮᠡᠯᠵᠡᠬᠦ","roman":"ölümelǰeqü","cyrillic":["өлмөлзөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9251,"lang":"mn","bichig":"ᠥᠯᠦᠮᠯᠡᠬᠦ","roman":"ölümleqü","cyrillic":["өлөмлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9252,"lang":"mn","bichig":"ᠥᠯᠦᠮᠴᠢ","roman":"ölümči","cyrillic":["өлөмч"],"kind":"word","status":"unchecked"}
+{"id":212939,"lang":"mn","bichig":"ᠥᠯᠦᠰᠦᠭᠰᠡᠨ ᠬᠦᠮᠦᠨ\u180Eᠳᠦ ᠡᠳᠦᠷ ᠬᠣᠯᠠ᠂ ᠡᠪ ᠮᠠᠭᠤᠲᠤ\u180Eᠳᠤ ᠨᠥᠬᠦᠷ ᠬᠣᠯᠠ᠂ ᠡᠴᠡᠭᠰᠡᠨ ᠮᠣᠷᠢᠨ\u180Eᠳᠤ ᠭᠠᠵᠠᠷ ᠬᠣᠯᠠ","roman":"ölüsügsen kümün-dü edür qola, eb maγutu-du nökür qola, ečegsen morin-du γaǰar qola","cyrillic":["өлссөн хүнд өдөр хол, эв муутад нөхөр хол, эцсэн моринд газар хол"],"kind":"proverb","status":"unchecked"}
 {"id":9253,"lang":"mn","bichig":"ᠥᠯᠦᠰᠦᠮᠡᠯ","roman":"ölüsümel","cyrillic":["өлсмөл"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9254,"lang":"mn","bichig":"ᠥᠯᠦᠰᠬᠡᠬᠦ","roman":"ölüsqeqü","cyrillic":["өлсгөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9255,"lang":"mn","bichig":"ᠥᠯᠦᠰᠬᠦ","roman":"ölüsqü","cyrillic":["өлсөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1148,6 +1261,7 @@
 {"id":9279,"lang":"mn","bichig":"ᠥᠯᠲᠡᠢ","roman":"öltei","cyrillic":["өлтэй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":199600,"lang":"mn","bichig":"ᠥᠯᠲᠤᠰ","roman":"öltus","cyrillic":["Улдос"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":9280,"lang":"mn","bichig":"ᠥᠯᠲᠦ","roman":"öltü","cyrillic":["өлт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212940,"lang":"mn","bichig":"ᠥᠯᠲᠦ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"öltü-yin γool","cyrillic":["Өлтийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":9281,"lang":"mn","bichig":"ᠥᠯᠲᠦᠷᠢᠬᠦ","roman":"öltüriqü","cyrillic":["өлтрөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":210169,"lang":"mn","bichig":"ᠥᠯᠳᠠᠰ","roman":"öldas","cyrillic":["Өлтас"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":9282,"lang":"mn","bichig":"ᠥᠯᠳᠡᠬᠦ","roman":"öldeqü","cyrillic":["өлдөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1168,6 +1282,7 @@
 {"id":100678,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢ ᠦᠭᠡᠢ","roman":"ölǰei ügei","cyrillic":["өлзийгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104354,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢ ᠪᠡᠯᠭᠡ","roman":"ölǰei belge","cyrillic":["өлзий бэлгэ"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104353,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢ ᠪᠤᠶᠠᠨ","roman":"ölǰei buyan","cyrillic":["өлзий буян"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212941,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢ ᠬᠡ","roman":"ölǰei ke","cyrillic":["өлзий хээ"],"en":"endless knot pattern","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104357,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢ ᠬᠡᠰᠢᠭ","roman":"ölǰei kesig","cyrillic":["өлзий хишиг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104358,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢ ᠬᠤᠲᠤᠭ","roman":"ölǰei qutuγ","cyrillic":["өлзий хутаг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":210118,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢ᠆ᠠᠩᠭᠠᠷᠠᠭ","roman":"ölǰei=anggarag","cyrillic":["Өлзий-Ангараг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1263,6 +1378,7 @@
 {"id":126839,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠬᠣᠷᠯᠣ","roman":"ölǰeikorlo","cyrillic":["Өлзийхорол"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":17,"status":"unchecked"}
 {"id":159241,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠬᠣᠷᠯᠣ","roman":"ölǰeikorlo","cyrillic":["Өлзийхорлоо"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":126840,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠬᠤᠲᠤᠭ","roman":"ölǰeikutug","cyrillic":["Өлзийхутаг"],"kind":"name","names":["person"],"bearers":675,"status":"unchecked"}
+{"id":212942,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠬᠤᠲᠤᠭ ᠬᠠᠲᠤᠨ","roman":"ölǰeikutug qatun","cyrillic":["Өлзийхутаг хатан"],"en":"Empress Gi","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":126841,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠬᠤᠶᠠᠭ","roman":"ölǰeikuyag","cyrillic":["Өлзийхуяг"],"kind":"name","names":["person"],"bearers":43,"status":"unchecked"}
 {"id":210157,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠬᠤᠸᠠᠷ","roman":"ölǰeikuwar","cyrillic":["Өлзийхуар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126842,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠬᠦ\u180Bᠦ","roman":"ölǰeikü1ü","cyrillic":["Өлзийхүү"],"kind":"name","names":["person"],"bearers":322,"status":"unchecked"}
@@ -1321,6 +1437,7 @@
 {"id":126824,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠡᠭᠦᠰ","roman":"ölǰeitegüs","cyrillic":["Өлзийтөгс"],"kind":"name","names":["person"],"bearers":134,"status":"unchecked"}
 {"id":126831,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠡᠭᠰᠢ","roman":"ölǰeitegsi","cyrillic":["Өлзийтэгш"],"kind":"name","names":["person"],"bearers":87,"status":"unchecked"}
 {"id":126825,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠡᠮᠦᠷ","roman":"ölǰeitemür","cyrillic":["Өлзийтөмөр"],"kind":"name","names":["person"],"bearers":58,"status":"unchecked"}
+{"id":212943,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠡᠮᠦᠷ ᠬᠠᠭᠠᠨ","roman":"ölǰeitemür qaγan","cyrillic":["Өлзийтөмөр хаан"],"en":"Öljei Temür Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":126820,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠣᠭᠣᠭ\u180Eᠠ","roman":"ölǰeitogog-a","cyrillic":["Өлзийтогоо"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":126821,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠣᠭᠣᠰ","roman":"ölǰeitogos","cyrillic":["Өлзийтогос"],"kind":"name","names":["person"],"origin":["mn","fa"],"bearers":6,"status":"unchecked"}
 {"id":126822,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠣᠭᠲᠠᠬᠤ","roman":"ölǰeitogtaku","cyrillic":["Өлзийтогтох"],"kind":"name","names":["person"],"bearers":645,"status":"unchecked"}
@@ -1334,8 +1451,12 @@
 {"id":9296,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠦ","roman":"ölǰeitü","cyrillic":["өлзийт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":108491,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠦ","roman":"ölǰeitü","cyrillic":["Өлзийт"],"en":"Ölziit","kind":"name","names":["soum"],"within":{"soum":[108450,108452,108459,108462]},"status":"unchecked"}
 {"id":126817,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠦ","roman":"ölǰeitü","cyrillic":["Өлзийт"],"kind":"name","names":["person"],"bearers":114,"status":"unchecked"}
+{"id":212944,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠦ ᠨᠠᠭᠤᠷ","roman":"ölǰeitü naγur","cyrillic":["Өлзийт нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
+{"id":212945,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠦ ᠬᠠᠭᠠᠨ","roman":"ölǰeitü qaγan","cyrillic":["Өлзийт хаан","Өлзийт хан"],"en":"Öljaitü","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":212946,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠦ ᠭᠣᠣᠯ","roman":"ölǰeitü γool","cyrillic":["Өлзийт гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":126830,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠦ\u180Bᠮᠡᠨ","roman":"ölǰeitü1men","cyrillic":["Өлзийтүмэн"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":139705,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠦ\u180Bᠰᠢᠭ","roman":"ölǰeitü1sig","cyrillic":["Өлзийтүшиг"],"kind":"name","names":["person"],"bearers":16,"status":"unchecked"}
+{"id":212947,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠦ\u180Eᠶᠢᠨ ᠪᠠᠳᠠᠷᠠᠬᠤ","roman":"ölǰeitü-yin badaraqu","cyrillic":["Өлзийтийн Бадрах"],"en":"Ölziitiin Badrakh","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":126829,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠦᠪᠰᠢᠨ","roman":"ölǰeitübsin","cyrillic":["Өлзийтүвшин"],"kind":"name","names":["person"],"bearers":20,"status":"unchecked"}
 {"id":144098,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠲᠦᠲᠡᠮᠦᠷ","roman":"ölǰeitütemür","cyrillic":["Өлзийттөмөр"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":145559,"lang":"mn","bichig":"ᠥᠯᠵᠡᠢᠳᠠᠪᠬᠤᠷ","roman":"ölǰeidabkur","cyrillic":["Өлзийдавхар"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
@@ -1404,6 +1525,7 @@
 {"id":199609,"lang":"mn","bichig":"ᠥᠯᠻᠧᠢ","roman":"ölkhēi","cyrillic":["Улкей"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":209934,"lang":"mn","bichig":"ᠥᠯᠽᠢᠷᠠ","roman":"ölzira","cyrillic":["Үлзыра"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":9300,"lang":"mn","bichig":"ᠥᠰ","roman":"ös","cyrillic":["өс"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212948,"lang":"mn","bichig":"ᠥᠰ ᠰᠠᠨᠠᠬᠤ","roman":"ös sanaqu","cyrillic":["өс санах","өш санах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":199985,"lang":"mn","bichig":"ᠥᠰᠠᠢ","roman":"ösai","cyrillic":["Усай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":159208,"lang":"mn","bichig":"ᠥᠰᠡᠧ","roman":"öseē","cyrillic":["Үсэв"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":210040,"lang":"mn","bichig":"ᠥᠰᠡᠨ","roman":"ösen","cyrillic":["Үсэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1417,6 +1539,7 @@
 {"id":151295,"lang":"mn","bichig":"ᠥᠰᠢᠫ","roman":"ösip","cyrillic":["Үсип"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":199995,"lang":"mn","bichig":"ᠥᠰᠢᠫ","roman":"ösip","cyrillic":["Усип"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":9302,"lang":"mn","bichig":"ᠥᠰᠢᠬᠦ","roman":"ösiqü","cyrillic":["өших"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212949,"lang":"mn","bichig":"ᠥᠰᠢᠭᠡᠭ\u180Eᠦᠨ ᠨᠢᠷᠤᠭᠤ","roman":"ösigeg-ün niruγu","cyrillic":["Өшгөгийн нуруу"],"en":"Öshgögiin Mountains","kind":"name","names":["range"],"within":{"range":[108462]},"status":"unchecked"}
 {"id":9303,"lang":"mn","bichig":"ᠥᠰᠢᠯ","roman":"ösil","cyrillic":["өшил"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9304,"lang":"mn","bichig":"ᠥᠰᠢᠯᠡᠬᠦ","roman":"ösileqü","cyrillic":["өшлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9305,"lang":"mn","bichig":"ᠥᠰᠢᠯᠳᠦᠬᠦ","roman":"ösildüqü","cyrillic":["өшилдөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1425,6 +1548,7 @@
 {"id":104561,"lang":"mn","bichig":"ᠥᠰᠢᠲᠡᠨ ᠳᠠᠢᠰᠤᠨ","roman":"ösiten daisun","cyrillic":["өштөн дайсан"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":9308,"lang":"mn","bichig":"ᠥᠰᠢᠲᠦ","roman":"ösitü","cyrillic":["өшит"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9309,"lang":"mn","bichig":"ᠥᠰᠢᠶ\u180Eᠡ","roman":"ösiy-e","cyrillic":["өшөө"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212950,"lang":"mn","bichig":"ᠥᠰᠢᠶ\u180Eᠡ ᠠᠪᠬᠤ","roman":"ösiy-e abqu","cyrillic":["өшөө авах","өс авах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":100699,"lang":"mn","bichig":"ᠥᠰᠢᠶ\u180Eᠡ ᠦᠭᠡᠢ","roman":"ösiy-e ügei","cyrillic":["өшөөгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104558,"lang":"mn","bichig":"ᠥᠰᠢᠶ\u180Eᠡ ᠬᠣᠨᠵᠢᠩ","roman":"ösiy-e qonǰing","cyrillic":["өшөө хонзон"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104559,"lang":"mn","bichig":"ᠥᠰᠢᠶ\u180Eᠡ ᠬᠣᠷᠤᠰᠤᠯ","roman":"ösiy-e qorusul","cyrillic":["өшөө хорсол"],"kind":"pair","pos":["noun"],"status":"unchecked"}
@@ -1450,6 +1574,7 @@
 {"id":200005,"lang":"mn","bichig":"ᠥᠰᠣᠯ","roman":"ösol","cyrillic":["Усуул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200004,"lang":"mn","bichig":"ᠥᠰᠣᠷᠠᠭ","roman":"ösorag","cyrillic":["Усураг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127037,"lang":"mn","bichig":"ᠥᠰᠥᠨᠨᠡᠮᠡᠬᠦ","roman":"ösönnemekü","cyrillic":["Өсөннэмэх"],"kind":"name","names":["person"],"bearers":17,"status":"unchecked"}
+{"id":212951,"lang":"mn","bichig":"ᠥᠰᠦᠨ ᠳᠡᠪᠵᠢᠬᠦ","roman":"ösün debǰikü","cyrillic":["өсөн дэвжих"],"en":"to grow and prosper","kind":"pair","pos":["verb"],"status":"unchecked"}
 {"id":9327,"lang":"mn","bichig":"ᠥᠰᠦᠭ","roman":"ösüγ","cyrillic":["өсөг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9328,"lang":"mn","bichig":"ᠥᠰᠦᠭᠡᠢ","roman":"ösüγei","cyrillic":["өсгий"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104530,"lang":"mn","bichig":"ᠥᠰᠦᠭᠡᠢ ᠥᠯᠮᠡᠢ","roman":"ösügei ölmei","cyrillic":["өсгий өлмий"],"kind":"pair","pos":["noun"],"status":"unchecked"}
@@ -1481,7 +1606,9 @@
 {"id":200001,"lang":"mn","bichig":"ᠥᠰᠨᠢᠻᠠ","roman":"ösnikha","cyrillic":["Уснька"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":210283,"lang":"mn","bichig":"ᠥᠰᠨᠧᠲ","roman":"ösnēt","cyrillic":["Өснет"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":9339,"lang":"mn","bichig":"ᠥᠰᠪᠦᠷᠢ","roman":"ösbüri","cyrillic":["өсвөр"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212952,"lang":"mn","bichig":"ᠥᠰᠪᠦᠷᠢ ᠨᠠᠰᠤ","roman":"ösbüri nasu","cyrillic":["өсвөр нас"],"en":"adolescence","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104529,"lang":"mn","bichig":"ᠥᠰᠪᠦᠷᠢ ᠴᠢᠭᠢᠷᠠᠭ","roman":"ösbüri čiγiraγ","cyrillic":["өсвөр чийрэг"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
+{"id":212953,"lang":"mn","bichig":"ᠥᠰᠪᠦᠷᠢ\u180Eᠶᠢᠨ ᠣᠯᠢᠮᠫ\u180Eᠤᠨ ᠨᠠᠭᠠᠳᠤᠮ","roman":"ösbüri-yin olimp-un naγadum","cyrillic":["Өсвөрийн олимпын наадам"],"en":"Youth Olympic Games","kind":"name","names":["event"],"status":"unchecked"}
 {"id":9340,"lang":"mn","bichig":"ᠥᠰᠬᠡ","roman":"ösqe","cyrillic":["өсгө"],"kind":"form","pos":["verb"],"status":"unchecked"}
 {"id":9341,"lang":"mn","bichig":"ᠥᠰᠬᠡᠨ","roman":"ösqen","cyrillic":["өсгөн"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9342,"lang":"mn","bichig":"ᠥᠰᠬᠡᠪᠦᠷᠢ","roman":"ösqebüri","cyrillic":["өсгөвөр"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1526,6 +1653,7 @@
 {"id":210292,"lang":"mn","bichig":"ᠥᠰᠬᠦ᠆ᠤᠶᠠᠩᠭ\u180Eᠠ","roman":"öskü=uyangg-a","cyrillic":["Өсөх-Уянга"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":210294,"lang":"mn","bichig":"ᠥᠰᠬᠦ᠆ᠥᠷᠨᠢᠯ","roman":"öskü=örnil","cyrillic":["Өсөх-Өрнөл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":159278,"lang":"mn","bichig":"ᠥᠰᠬᠦ᠆ᠦᠵᠢᠨ","roman":"öskü=üǰin","cyrillic":["Өсөх-Үжин"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":212954,"lang":"mn","bichig":"ᠥᠰᠬᠦ\u180Eᠳᠦ ᠰᠢᠳᠦ ᠴᠠᠭᠠᠨ᠂ ᠥᠲᠡᠯᠬᠦ\u180Eᠳᠦ ᠦᠰᠦ ᠴᠠᠭᠠᠨ᠂ ᠦᠬᠦᠬᠦ\u180Eᠳᠦ ᠶᠠᠰᠤ ᠴᠠᠭᠠᠨ","roman":"öskü-dü sidü čaγan, ötelkü-dü üsü čaγan, ükükü-dü yasu čaγan","cyrillic":["өсөхөд шүд цагаан, өтлөхөд үс цагаан, үхэхэд яс цагаан"],"kind":"proverb","status":"unchecked"}
 {"id":210310,"lang":"mn","bichig":"ᠥᠰᠬᠦᠨᠠᠮᠵᠠᠯ","roman":"öskünamǰal","cyrillic":["Өсөхнамжил"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127052,"lang":"mn","bichig":"ᠥᠰᠬᠦᠨᠠᠰᠤᠨ","roman":"öskünasun","cyrillic":["Өсөхнасан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":210311,"lang":"mn","bichig":"ᠥᠰᠬᠦᠨᠠᠴᠢᠨ","roman":"öskünačin","cyrillic":["Өсөхначин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1603,10 +1731,13 @@
 {"id":210281,"lang":"mn","bichig":"ᠥᠰᠭᠡᠭᠦᠨ","roman":"ösgegün","cyrillic":["Өсгүүн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200003,"lang":"mn","bichig":"ᠥᠰᠲ\u180Bᠠᠸ","roman":"öst1aw","cyrillic":["Устав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":157514,"lang":"mn","bichig":"ᠥᠰᠲ\u180Bᠠᠽ","roman":"öst1az","cyrillic":["Устаз"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":212955,"lang":"mn","bichig":"ᠥᠰᠲᠦ ᠬᠦᠮᠦᠨ ᠥᠯᠢ\u180Eᠶᠢᠨ ᠳᠠᠪᠠᠭᠠᠨ ᠳᠡᠭᠡᠷ\u180Eᠡ","roman":"östü kümün öli-yin dabaγan deger-e","cyrillic":["өст хүн өлийн даваан дээр"],"kind":"proverb","status":"unchecked"}
 {"id":9356,"lang":"mn","bichig":"ᠥᠰᠴᠡ","roman":"ösče","cyrillic":["өсөц"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212956,"lang":"mn","bichig":"ᠥᠰᠴᠦ ᠲᠣᠷᠨᠢᠬᠤ","roman":"ösčü torniqu","cyrillic":["өсөж торних"],"en":"to grow up","kind":"pair","pos":["verb"],"status":"unchecked"}
 {"id":210284,"lang":"mn","bichig":"ᠥᠰᠷ","roman":"ösr","cyrillic":["Өср"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":210285,"lang":"mn","bichig":"ᠥᠰᠷᠦᠦ","roman":"ösrüü","cyrillic":["Өсрүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200265,"lang":"mn","bichig":"ᠥᠰᠻᠢᠨ","roman":"öskhin","cyrillic":["Ушкын"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212957,"lang":"mn","bichig":"ᠥᠰᠻᠧᠮᠧᠨ\u180B","roman":"öskhēmēn1","cyrillic":["Өскемен"],"en":"Oskemen","kind":"name","names":["city"],"within":{"city":[109056]},"status":"unchecked"}
 {"id":210282,"lang":"mn","bichig":"ᠥᠰᠻᠸᠨ","roman":"öskhwn","cyrillic":["Өскен"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":147313,"lang":"mn","bichig":"ᠥᠱᠾᠢᠨ","roman":"öšhin","cyrillic":["Ушхын"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":143066,"lang":"mn","bichig":"ᠥᠲ\u180Bᠥᠨ","roman":"öt1ön","cyrillic":["Өтөн"],"kind":"name","names":["person"],"status":"unchecked"}
@@ -1619,6 +1750,7 @@
 {"id":9358,"lang":"mn","bichig":"ᠥᠲᠡᠭᠦᠰ","roman":"öteγüs","cyrillic":["өтгөс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104544,"lang":"mn","bichig":"ᠥᠲᠡᠭᠦᠰ ᠡᠪᠦᠭᠡᠳ","roman":"ötegüs ebüged","cyrillic":["өтгөс өвгөд"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104543,"lang":"mn","bichig":"ᠥᠲᠡᠭᠦᠰ ᠨᠢᠯᠬᠠᠰ","roman":"ötegüs nilqas","cyrillic":["өтгөс нялхас"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212958,"lang":"mn","bichig":"ᠥᠲᠡᠭᠦᠰ ᠪᠤᠭᠤᠷᠤᠯ","roman":"ötegüs buγurul","cyrillic":["өтгөс буурал"],"en":"the elderly","kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104546,"lang":"mn","bichig":"ᠥᠲᠡᠭᠦᠰ ᠬᠠᠭᠤᠴᠢᠳ","roman":"ötegüs qaγučid","cyrillic":["өтгөс хуучид"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104545,"lang":"mn","bichig":"ᠥᠲᠡᠭᠦᠰ ᠬᠥᠭᠰᠢᠳ","roman":"ötegüs kögsid","cyrillic":["өтгөс хөгшид"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":9359,"lang":"mn","bichig":"ᠥᠲᠡᠯ\u180Eᠡ","roman":"ötel-e","cyrillic":["өтөл"],"kind":"word","pos":["adjective"],"status":"checked","reviews":[{"by":1,"date":"2026-11-30","basis":"reviewed"}]}
@@ -1692,6 +1824,7 @@
 {"id":9401,"lang":"mn","bichig":"ᠥᠳᠬᠡᠵᠢᠬᠦ","roman":"ödqeǰiqü","cyrillic":["өтгөжих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9402,"lang":"mn","bichig":"ᠥᠳᠬᠡᠷᠡᠬᠦ","roman":"ödqereqü","cyrillic":["өтгөрөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9403,"lang":"mn","bichig":"ᠥᠳᠬᠡᠷᠡᠭᠦᠯ","roman":"ödqereγül","cyrillic":["өтгөрүүл"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212959,"lang":"mn","bichig":"ᠥᠳᠬᠡᠷᠡᠭᠦᠯᠦᠭᠰᠡᠨ ᠰᠦᠨ","roman":"ödkeregülügsen sün","cyrillic":["өтгөрүүлсэн сүү"],"en":"condensed milk","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":9404,"lang":"mn","bichig":"ᠥᠳᠬᠡᠷᠡᠭᠦᠯᠦᠭᠴᠢ","roman":"ödqereγülüγči","cyrillic":["өтгөрүүлэгч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9405,"lang":"mn","bichig":"ᠥᠳᠬᠡᠷᠡᠭᠦᠯᠬᠦ","roman":"ödqereγülqü","cyrillic":["өтгөрүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9406,"lang":"mn","bichig":"ᠥᠳᠬᠡᠷᠡᠯ","roman":"ödqerel","cyrillic":["өтгөрөл"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1750,6 +1883,7 @@
 {"id":9450,"lang":"mn","bichig":"ᠥᠵᠢᠮᠡᠲᠡᠭᠡᠢ","roman":"öǰimeteγei","cyrillic":["өжимтгий"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9451,"lang":"mn","bichig":"ᠥᠵᠢᠯᠲᠡ","roman":"öǰilte","cyrillic":["өжилт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9452,"lang":"mn","bichig":"ᠥᠵᠢᠷᠡᠬᠦ","roman":"öǰireqü","cyrillic":["өжрөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212960,"lang":"mn","bichig":"ᠥᠵᠦᠪᠡᠭ ᠬᠠᠨ","roman":"öǰübeg qan","cyrillic":["Өзбег хан"],"en":"Öz Beg Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":209841,"lang":"mn","bichig":"ᠥᠶᠠᠯᠡᠮ\u180Eᠡ","roman":"öyalem-e","cyrillic":["Үелмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":209842,"lang":"mn","bichig":"ᠥᠶᠡᠮ\u180Eᠠ","roman":"öyem-a","cyrillic":["Үемаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":9453,"lang":"mn","bichig":"ᠥᠶᠦᠬᠡ","roman":"öyüqe","cyrillic":["өех"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1785,6 +1919,7 @@
 {"id":9470,"lang":"mn","bichig":"ᠥᠷᠢ","roman":"öri","cyrillic":["өр"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":210019,"lang":"mn","bichig":"ᠥᠷᠢ","roman":"öri","cyrillic":["Үри"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":104461,"lang":"mn","bichig":"ᠥᠷᠢ ᠠᠪᠤᠯᠭ\u180Eᠠ","roman":"öri abulγ-a","cyrillic":["өр авлага"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212961,"lang":"mn","bichig":"ᠥᠷᠢ ᠦᠭᠡᠢ ᠪᠣᠯ ᠪᠠᠶᠠᠨ᠂ ᠡᠪᠡᠳᠴᠢᠨ ᠦᠭᠡᠢ ᠪᠣᠯ ᠵᠢᠷᠭᠠᠯ","roman":"öri ügei bol bayan, ebedčin ügei bol ǰirγal","cyrillic":["өргүй бол баян, өвчингүй бол жаргал"],"kind":"proverb","status":"unchecked"}
 {"id":104466,"lang":"mn","bichig":"ᠥᠷᠢ ᠰᠢᠷᠢ","roman":"öri siri","cyrillic":["өр шир"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104464,"lang":"mn","bichig":"ᠥᠷᠢ ᠲᠥᠯᠦᠪᠦᠷᠢ","roman":"öri tölübüri","cyrillic":["өр төлбөр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104465,"lang":"mn","bichig":"ᠥᠷᠢ ᠲᠥᠯᠦᠭᠡᠰᠦ","roman":"öri tölügesü","cyrillic":["өр төлөөс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
@@ -1807,6 +1942,7 @@
 {"id":9479,"lang":"mn","bichig":"ᠥᠷᠢᠰᠦᠯᠴᠡᠬᠦ","roman":"örisülčeqü","cyrillic":["өрсөлцөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9480,"lang":"mn","bichig":"ᠥᠷᠢᠰᠬᠦ","roman":"örisqü","cyrillic":["өрсөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9481,"lang":"mn","bichig":"ᠥᠷᠢᠲᠡᠢ","roman":"öritei","cyrillic":["өртэй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212962,"lang":"mn","bichig":"ᠥᠷᠢᠲᠡᠢ ᠬᠦᠮᠦᠨ ᠥᠭᠡᠳᠡᠯᠡᠳᠡᠭ ᠦᠭᠡᠢ᠂ ᠥᠲᠦᠲᠡᠢ ᠮᠠᠯ ᠲᠠᠷᠭᠤᠯᠠᠳᠠᠭ ᠦᠭᠡᠢ","roman":"öritei kümün ögedeledeg ügei, ötütei mal tarγuladaγ ügei","cyrillic":["өртэй хүн өөдөлдөггүй, өттэй мал таргалдаггүй"],"kind":"proverb","status":"unchecked"}
 {"id":104514,"lang":"mn","bichig":"ᠥᠷᠢᠲᠡᠢ ᠵᠢᠭᠡᠯᠡᠲᠡᠢ","roman":"öritei ǰigeletei","cyrillic":["өртэй зээлтэй"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":9482,"lang":"mn","bichig":"ᠥᠷᠢᠲᠡᠨ","roman":"öriten","cyrillic":["өртөн"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9483,"lang":"mn","bichig":"ᠥᠷᠢᠲᠦ","roman":"öritü","cyrillic":["өрт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -1822,9 +1958,19 @@
 {"id":107999,"lang":"mn","bichig":"ᠥᠷᠦ","roman":"örü","cyrillic":["өр"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104462,"lang":"mn","bichig":"ᠥᠷᠦ ᠵᠢᠷᠦᠬᠡ","roman":"örü ǰirüke","cyrillic":["өр зүрх"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":9490,"lang":"mn","bichig":"ᠥᠷᠦᠨ\u180Eᠡ","roman":"örün-e","cyrillic":["өрнө"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212963,"lang":"mn","bichig":"ᠥᠷᠦᠨ\u180Eᠡ ᠭᠠᠲ","roman":"örün-e γat","cyrillic":["Өрнө Гат"],"en":"Western Ghats","kind":"name","names":["range"],"within":{"range":[109014]},"status":"unchecked"}
+{"id":212964,"lang":"mn","bichig":"ᠥᠷᠦᠨ\u180Eᠡ ᠳᠠᠬᠢᠨ","roman":"örün-e daqin","cyrillic":["Өрнө дахин"],"en":"the West","kind":"name","names":["region"],"status":"unchecked"}
 {"id":104491,"lang":"mn","bichig":"ᠥᠷᠦᠨ\u180Eᠡ ᠳᠣᠷᠤᠨ\u180Eᠠ","roman":"örün-e dorun-a","cyrillic":["өрнө дорно"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212965,"lang":"mn","bichig":"ᠥᠷᠦᠨ\u180Eᠡ ᠵᠦᠭ","roman":"örün-e ǰüg","cyrillic":["өрнө зүг"],"en":"west","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":108000,"lang":"mn","bichig":"ᠥᠷᠦᠨᠡᠬᠢ","roman":"örüneki","cyrillic":["өрнөх"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9491,"lang":"mn","bichig":"ᠥᠷᠦᠨᠡᠳᠦ","roman":"örünedü","cyrillic":["өрнөд"],"kind":"word","pos":["noun","adjective"],"status":"unchecked"}
+{"id":212966,"lang":"mn","bichig":"ᠥᠷᠦᠨᠡᠳᠦ ᠠᠹᠷᠢᠻᠠ","roman":"örünedü afrikha","cyrillic":["Өрнөд Африк"],"en":"West Africa","kind":"name","names":["region"],"status":"unchecked"}
+{"id":212967,"lang":"mn","bichig":"ᠥᠷᠦᠨᠡᠳᠦ ᠠᠽᠢ","roman":"örünedü azi","cyrillic":["Өрнөд Ази"],"en":"West Asia","kind":"name","names":["region"],"status":"unchecked"}
+{"id":212968,"lang":"mn","bichig":"ᠥᠷᠦᠨᠡᠳᠦ ᠧᠦ\u180Bᠷᠣᠫᠠ","roman":"örünedü ēü1ropa","cyrillic":["Өрнөд Европ"],"en":"Western Europe","kind":"name","names":["region"],"status":"unchecked"}
+{"id":212969,"lang":"mn","bichig":"ᠥᠷᠦᠨᠡᠳᠦ ᠪᠧᠩᠭᠠᠯ","roman":"örünedü bēnggal","cyrillic":["Өрнөд Бенгал"],"en":"West Bengal","kind":"name","names":["province"],"within":{"province":[109014]},"status":"unchecked"}
+{"id":212970,"lang":"mn","bichig":"ᠥᠷᠦᠩᠭᠡ ᠨᠠᠭᠤᠷ","roman":"örüngge naγur","cyrillic":["Өрөнгө нуур","Өлөнгөр нуур"],"en":"Ulungur Lake","kind":"name","names":["lake"],"within":{"lake":[218852]},"status":"unchecked"}
+{"id":212971,"lang":"mn","bichig":"ᠥᠷᠦᠩᠭᠡ ᠭᠣᠣᠯ","roman":"örüngge γool","cyrillic":["Өрөнгө гол","Өлөнгөр гол"],"en":"Ulungur River","kind":"name","names":["river"],"within":{"river":[218852]},"status":"unchecked"}
+{"id":212972,"lang":"mn","bichig":"ᠥᠷᠦᠩᠳᠠᠰᠢ","roman":"örüngdasi","cyrillic":["Өрөндаш"],"en":"Ürüng Tash","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":9492,"lang":"mn","bichig":"ᠥᠷᠦᠪ","roman":"örüb","cyrillic":["өрөв"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":9493,"lang":"mn","bichig":"ᠥᠷᠦᠪᠲᠦᠯᠳᠡᠬᠦ","roman":"örübtüldeqü","cyrillic":["өрөвтөлдөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9494,"lang":"mn","bichig":"ᠥᠷᠦᠪᠲᠦᠰᠦ","roman":"örübtüsü","cyrillic":["өрөвтөс"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1869,12 +2015,16 @@
 {"id":210280,"lang":"mn","bichig":"ᠥᠷᠦᠭᠦ","roman":"örügü","cyrillic":["Өрөх"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":9523,"lang":"mn","bichig":"ᠥᠷᠦᠭᠦᠯ","roman":"örüγül","cyrillic":["өрүүл"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9524,"lang":"mn","bichig":"ᠥᠷᠦᠭᠦᠯᠬᠦ","roman":"örüγülqü","cyrillic":["өрүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212973,"lang":"mn","bichig":"ᠥᠷᠦᠭᠲᠡᠮᠦᠷ ᠬᠠᠭᠠᠨ","roman":"örügtemür qaγan","cyrillic":["Өрөгтөмөр хаан"],"en":"Örüg Temür Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":9525,"lang":"mn","bichig":"ᠥᠷᠦᠭᠴᠢ","roman":"örüγči","cyrillic":["өрөгч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":108001,"lang":"mn","bichig":"ᠥᠷᠦᠮ","roman":"örüm","cyrillic":["өрөм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9526,"lang":"mn","bichig":"ᠥᠷᠦᠮ\u180Eᠡ","roman":"örüm-e","cyrillic":["өрөм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":210247,"lang":"mn","bichig":"ᠥᠷᠦᠮ\u180Eᠡ","roman":"örüm-e","cyrillic":["Өрмөө"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":104499,"lang":"mn","bichig":"ᠥᠷᠦᠮ\u180Eᠡ ᠪᠢᠰᠢᠯᠠᠭ","roman":"örüm-e bisilaγ","cyrillic":["өрөм бяслаг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104500,"lang":"mn","bichig":"ᠥᠷᠦᠮ\u180Eᠡ ᠵᠥᠭᠡᠬᠡᠢ","roman":"örüm-e ǰögekei","cyrillic":["өрөм зөөхий"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212974,"lang":"mn","bichig":"ᠥᠷᠦᠮ\u180Eᠡ\u180Eᠶᠢᠨ ᠴᠠᠭᠠᠨ ᠨᠠᠭᠤᠷ","roman":"örüm-e-yin čaγan naγur","cyrillic":["Өрмийн цагаан нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
+{"id":212975,"lang":"mn","bichig":"ᠥᠷᠦᠮ\u180Eᠦᠨ ᠭᠣᠣᠯ","roman":"örüm-ün γool","cyrillic":["Өрмийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212976,"lang":"mn","bichig":"ᠥᠷᠦᠮ\u180Eᠦᠨ ᠮᠠᠱ\u180Cᠢᠨ\u180B","roman":"örüm-ün mašin1","cyrillic":["өрмийн машин"],"en":"drilling rig","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":9527,"lang":"mn","bichig":"ᠥᠷᠦᠮᠡᠨᠴᠢᠷ","roman":"örümenčir","cyrillic":["өрмөнцөр"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9528,"lang":"mn","bichig":"ᠥᠷᠦᠮᠡᠯ","roman":"örümel","cyrillic":["өрмөл"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9529,"lang":"mn","bichig":"ᠥᠷᠦᠮᠡᠯᠡᠬᠦ","roman":"örümeleqü","cyrillic":["өрөмлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1891,6 +2041,7 @@
 {"id":9540,"lang":"mn","bichig":"ᠥᠷᠦᠮᠳᠡᠯ","roman":"örümdel","cyrillic":["өрөмдөл"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9541,"lang":"mn","bichig":"ᠥᠷᠦᠮᠳᠡᠯᠭᠡ","roman":"örümdelγe","cyrillic":["өрөмдлөг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9542,"lang":"mn","bichig":"ᠥᠷᠦᠮᠴᠢ","roman":"örümči","cyrillic":["өрөмч"],"kind":"word","pos":["noun"],"status":"unchecked","unstableN":true}
+{"id":212977,"lang":"mn","bichig":"ᠥᠷᠦᠮᠴᠢ","roman":"örümči","cyrillic":["Өрөмч","Урумчи","Үрүмчи","Өрөмчи"],"en":"Urumqi","kind":"name","names":["city"],"within":{"city":[108904,218852]},"status":"unchecked"}
 {"id":9543,"lang":"mn","bichig":"ᠥᠷᠦᠮᠴᠢᠨ","roman":"örümčin","cyrillic":["өрөмчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":9544,"lang":"mn","bichig":"ᠥᠷᠦᠯᠡᠬᠦ","roman":"örüleqü","cyrillic":["өрлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9545,"lang":"mn","bichig":"ᠥᠷᠦᠯᠡᠭᠡ","roman":"örüleγe","cyrillic":["өрлөгөө"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -2042,7 +2193,10 @@
 {"id":127001,"lang":"mn","bichig":"ᠥᠷᠭᠡᠨ","roman":"örgen","cyrillic":["Өргөн"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":104484,"lang":"mn","bichig":"ᠥᠷᠭᠡᠨ ᠠᠭᠤᠳᠠᠮ","roman":"örgen aγudam","cyrillic":["өргөн уудам"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":104482,"lang":"mn","bichig":"ᠥᠷᠭᠡᠨ ᠣᠯᠠᠨ","roman":"örgen olan","cyrillic":["өргөн олон"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
+{"id":212978,"lang":"mn","bichig":"ᠥᠷᠭᠡᠨ ᠨᠠᠷᠢᠨ","roman":"örgen narin","cyrillic":["өргөн нарийн"],"en":"width","kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212979,"lang":"mn","bichig":"ᠥᠷᠭᠡᠨ ᠰᠢᠷᠢᠭᠢ ᠭᠣᠣᠯ","roman":"örgen sirigi γool","cyrillic":["Өргөн ширэг гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":104483,"lang":"mn","bichig":"ᠥᠷᠭᠡᠨ ᠲᠦᠮᠡᠨ","roman":"örgen tümen","cyrillic":["өргөн түмэн"],"kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212980,"lang":"mn","bichig":"ᠥᠷᠭᠡᠨ ᠳᠡᠯᠭᠡᠷ","roman":"örgen delger","cyrillic":["өргөн дэлгэр"],"en":"broad, extensive","kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":210234,"lang":"mn","bichig":"ᠥᠷᠭᠡᠨᠪᠠᠭᠠᠲᠤᠷ","roman":"örgenbagatur","cyrillic":["Өргөнбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":210235,"lang":"mn","bichig":"ᠥᠷᠭᠡᠨᠪᠠᠲᠤ","roman":"örgenbatu","cyrillic":["Өргөнбат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127002,"lang":"mn","bichig":"ᠥᠷᠭᠡᠨᠪᠠᠶᠠᠷ","roman":"örgenbayar","cyrillic":["Өргөнбаяр"],"kind":"name","names":["person"],"bearers":11,"status":"unchecked"}
@@ -2068,11 +2222,13 @@
 {"id":9604,"lang":"mn","bichig":"ᠥᠷᠭᠡᠬᠡᠨ","roman":"örγeqen","cyrillic":["өргөхөн"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9605,"lang":"mn","bichig":"ᠥᠷᠭᠡᠭᠡᠰᠢ","roman":"örγeγesi","cyrillic":["өргөөш"],"kind":"word","status":"unchecked"}
 {"id":9606,"lang":"mn","bichig":"ᠥᠷᠭᠡᠰᠦ","roman":"örγesü","cyrillic":["өргөс"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212981,"lang":"mn","bichig":"ᠥᠷᠭᠡᠰᠦ ᠠᠪᠤᠭᠰᠠᠨ ᠮᠡᠲᠦ","roman":"örgesü abuγsan metü","cyrillic":["өргөс авсан мэт"],"kind":"idiom","pos":["adverb"],"status":"unchecked"}
 {"id":104488,"lang":"mn","bichig":"ᠥᠷᠭᠡᠰᠦ ᠵᠠᠩᠭᠤᠤ","roman":"örgesü ǰangγuu","cyrillic":["өргөс зангуу"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":9607,"lang":"mn","bichig":"ᠥᠷᠭᠡᠰᠦᠭᠰᠡᠨ","roman":"örγesüγsen","cyrillic":["өргөссөн"],"kind":"form","pos":["verb"],"status":"unchecked"}
 {"id":9608,"lang":"mn","bichig":"ᠥᠷᠭᠡᠰᠦᠯᠢᠭ","roman":"örγesüliγ","cyrillic":["өргөслөг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9609,"lang":"mn","bichig":"ᠥᠷᠭᠡᠰᠦᠲᠡᠢ","roman":"örγesütei","cyrillic":["өргөстэй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":9610,"lang":"mn","bichig":"ᠥᠷᠭᠡᠰᠦᠲᠦ","roman":"örγesütü","cyrillic":["өргөст"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212982,"lang":"mn","bichig":"ᠥᠷᠭᠡᠰᠦᠲᠦ ᠬᠡᠮᠬᠡ","roman":"örgesütü kemke","cyrillic":["өргөст хэмх"],"en":"cucumber","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":9611,"lang":"mn","bichig":"ᠥᠷᠭᠡᠰᠬᠡᠬᠦ","roman":"örγesqeqü","cyrillic":["өргөсгөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9612,"lang":"mn","bichig":"ᠥᠷᠭᠡᠰᠬᠦ","roman":"örγesqü","cyrillic":["өргөсөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9613,"lang":"mn","bichig":"ᠥᠷᠭᠡᠳᠡᠬᠦ","roman":"örγedeqü","cyrillic":["өргөдөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -2092,9 +2248,11 @@
 {"id":147786,"lang":"mn","bichig":"ᠥᠷᠭᠥᠭᠡ","roman":"örgöge","cyrillic":["Өргөө"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":9624,"lang":"mn","bichig":"ᠥᠷᠭᠦᠭᠡ","roman":"örγüγe","cyrillic":["өргөө"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104485,"lang":"mn","bichig":"ᠥᠷᠭᠦᠭᠡ ᠭᠡᠷ","roman":"örgüge ger","cyrillic":["өргөө гэр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212983,"lang":"mn","bichig":"ᠥᠷᠭᠦᠭᠡ ᠻᠢᠨᠣᠲ\u180Bᠢᠶᠠᠲ\u180Bᠷ","roman":"örgüge khinot1iyat1r","cyrillic":["Өргөө кинотеатр","Өргөө кино театр"],"en":"Urgoo Cinema","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":9625,"lang":"mn","bichig":"ᠥᠷᠭᠦᠭᠡᠨ","roman":"örγüγen","cyrillic":["өргөөн"],"kind":"word","status":"unchecked"}
 {"id":9626,"lang":"mn","bichig":"ᠥᠷᠭᠦᠭᠡᠯᠡᠬᠦ","roman":"örγüγeleqü","cyrillic":["өргөөлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":104486,"lang":"mn","bichig":"ᠥᠷᠭᠦᠭᠡᠯᠡᠬᠦ ᠭᠡᠷᠯᠡᠬᠦ","roman":"örgügelekü gerlekü","cyrillic":["өргөөлөх гэрлэх"],"kind":"pair","pos":["verb"],"status":"unchecked"}
+{"id":212984,"lang":"mn","bichig":"ᠥᠷᠭᠦᠭᠡᠲᠦ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"örgügetü-yin γool","cyrillic":["Өргөөтийн гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":210013,"lang":"mn","bichig":"ᠥᠷᠭᠦᠯᠵᠢ","roman":"örgülǰi","cyrillic":["Үргэлж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":210034,"lang":"mn","bichig":"ᠥᠷᠮ\u180Eᠡ","roman":"örm-e","cyrillic":["Үрэм"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":9627,"lang":"mn","bichig":"ᠥᠷᠮᠦᠭ","roman":"örmüγ","cyrillic":["өрмөг"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -2108,6 +2266,11 @@
 {"id":104312,"lang":"mn","bichig":"ᠥᠷᠯᠦᠭᠡ ᠣᠷᠤᠢ","roman":"örlüge orui","cyrillic":["өглөө орой"],"kind":"pair","pos":["adverb","noun"],"status":"unchecked"}
 {"id":104313,"lang":"mn","bichig":"ᠥᠷᠯᠦᠭᠡ ᠦᠳᠡᠰᠢ","roman":"örlüge üdesi","cyrillic":["өглөө үдэш"],"kind":"pair","pos":["adverb","noun"],"status":"unchecked"}
 {"id":210246,"lang":"mn","bichig":"ᠥᠷᠯᠦᠭᠡᠨ","roman":"örlügen","cyrillic":["Өрлөөн"],"kind":"name","names":["person"],"status":"unchecked"}
+{"id":212985,"lang":"mn","bichig":"ᠥᠷᠯᠦᠭᠡᠨ\u180Eᠦ ᠬᠣᠭᠤᠯᠠ","roman":"örlügen-ü qoγula","cyrillic":["өглөөний хоол"],"en":"breakfast","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212986,"lang":"mn","bichig":"ᠥᠷᠯᠦᠭᠡᠨ\u180Eᠦ ᠭᠢᠮᠨᠠᠰᠲ\u180Bᠢᠻ","roman":"örlügen-ü γimnast1ikh","cyrillic":["өглөөний гимнастик"],"en":"morning exercises","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212987,"lang":"mn","bichig":"ᠥᠷᠯᠦᠭᠡᠨ\u180Eᠦ ᠮᠡᠨᠳᠦ","roman":"örlügen-ü mendü","cyrillic":["өглөөний мэнд"],"en":"good morning","kind":"phrase","pos":["interjection"],"status":"unchecked"}
+{"id":212988,"lang":"mn","bichig":"ᠥᠷᠯᠦᠭᠡᠨ\u180Eᠦ ᠰᠣᠨᠢᠨ","roman":"örlügen-ü sonin","cyrillic":["Өглөөний сонин"],"en":"Morning News","kind":"name","names":["press"],"status":"unchecked"}
+{"id":212989,"lang":"mn","bichig":"ᠥᠷᠯᠦᠭᠡᠨ\u180Eᠦ ᠴᠠᠢ","roman":"örlügen-ü čai","cyrillic":["өглөөний цай"],"en":"breakfast","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":9630,"lang":"mn","bichig":"ᠥᠷᠯᠦᠭᠡᠭᠦᠷ","roman":"örlüγeγür","cyrillic":["өглөөгүүр","өрлөөгүүр"],"kind":"word","pos":["adverb"],"status":"unchecked"}
 {"id":9631,"lang":"mn","bichig":"ᠥᠷᠯᠦᠭᠡᠯᠡᠬᠦ","roman":"örlüγeleqü","cyrillic":["өглөөлөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":9632,"lang":"mn","bichig":"ᠥᠷᠯᠦᠭᠡᠯᠢᠭ","roman":"örlüγeliγ","cyrillic":["өглөөлөг"],"kind":"form","status":"unchecked"}
@@ -2116,6 +2279,7 @@
 {"id":210024,"lang":"mn","bichig":"ᠥᠷᠰᠦ\u180Bᠨ","roman":"örsü1n","cyrillic":["Үрсүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":9635,"lang":"mn","bichig":"ᠥᠷᠲᠡᠭ","roman":"örteγ","cyrillic":["өртөг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104510,"lang":"mn","bichig":"ᠥᠷᠲᠡᠭ ᠱᠠᠩ","roman":"örteg šang","cyrillic":["өртөг шан"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212990,"lang":"mn","bichig":"ᠥᠷᠲᠡᠭ ᠵᠠᠷᠤᠳᠠᠯ","roman":"örteg ǰarudal","cyrillic":["өртөг зардал"],"en":"cost","kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":9636,"lang":"mn","bichig":"ᠥᠷᠲᠡᠭᠡ","roman":"örteγe","cyrillic":["өртөө"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104512,"lang":"mn","bichig":"ᠥᠷᠲᠡᠭᠡ ᠤᠯᠠᠭ\u180Eᠠ","roman":"örtege ulaγ-a","cyrillic":["өртөө улаа"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104511,"lang":"mn","bichig":"ᠥᠷᠲᠡᠭᠡ ᠪᠠᠭᠤᠳᠠᠯ","roman":"örtege baγudal","cyrillic":["өртөө буудал"],"kind":"pair","pos":["noun"],"status":"unchecked"}

@@ -4,7 +4,10 @@
 {"id":200370,"lang":"mn","bichig":"ᠹᠠᠢᠢᠳᠣᠯᠳᠠ","roman":"faiidolda","cyrillic":["Файдолда"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200374,"lang":"mn","bichig":"ᠹᠠᠢᠢᠻ","roman":"faiikh","cyrillic":["Файк"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200373,"lang":"mn","bichig":"ᠹᠠᠢᠢᠽᠤᠯᠯᠠ","roman":"faiizulla","cyrillic":["Файзолла"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223035,"lang":"mn","bichig":"ᠹᠠᠢᠨᠧᠨ\u180Bᠱᠯ ᠲᠠᠢᠮᠰ","roman":"fainēn1šl taims","cyrillic":["Файнэншл Таймс"],"en":"Financial Times","kind":"name","names":["press"],"status":"unchecked"}
 {"id":53361,"lang":"mn","bichig":"ᠹᠠᠢᠯ","roman":"fail","cyrillic":["файл"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223036,"lang":"mn","bichig":"ᠹᠠᠦ\u180Bᠰᠲ","roman":"faü1st","cyrillic":["Фауст"],"en":"Faust","kind":"name","names":["book"],"status":"unchecked"}
+{"id":223037,"lang":"mn","bichig":"ᠹᠠᠨ\u180Bᠲ\u180Bᠣᠮᠠᠰ","roman":"fan1t1omas","cyrillic":["Фантомас"],"en":"Fantômas","kind":"name","names":["book"],"status":"unchecked"}
 {"id":53362,"lang":"mn","bichig":"ᠹᠠᠨᠠᠲ","roman":"fanat","cyrillic":["фанат"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53363,"lang":"mn","bichig":"ᠹᠠᠨᠠᠲᠢᠬ","roman":"fanatiq","cyrillic":["фанатик"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":200378,"lang":"mn","bichig":"ᠹᠠᠨᠠᠷᠭᠦᠢᠯ","roman":"fanarγüil","cyrillic":["Фанаргүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -22,12 +25,14 @@
 {"id":200377,"lang":"mn","bichig":"ᠹᠠᠮᠢᠨᠠ","roman":"famina","cyrillic":["Фамина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200376,"lang":"mn","bichig":"ᠹᠠᠯᠢᠮᠢᠷᠠ","roman":"falimira","cyrillic":["Фальмира"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200435,"lang":"mn","bichig":"ᠹᠠᠯᠢᠻᠰᠪᠠᠯᠲ\u180Bᠠᠬᠠᠰᠠᠷᠭᠠᠩ","roman":"falikhsbalt1aqasarγang","cyrillic":["Фэликсбалтхас-Арган"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223038,"lang":"mn","bichig":"ᠹᠠᠯᠧᠰ","roman":"falēs","cyrillic":["Фалес"],"en":"Thales","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":53370,"lang":"mn","bichig":"ᠹᠠᠱ\u180Cᠢᠰᠮ","roman":"fašism","cyrillic":["фашизм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53371,"lang":"mn","bichig":"ᠹᠠᠱ\u180Cᠢᠰᠲ","roman":"fašist","cyrillic":["фашист"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":137813,"lang":"mn","bichig":"ᠹᠠᠲ\u180Bᠢᠬᠠ","roman":"fat1iqa","cyrillic":["Фатиха"],"kind":"name","names":["person"],"bearers":76,"status":"unchecked"}
 {"id":200394,"lang":"mn","bichig":"ᠹᠠᠲ\u180Bᠢᠬᠠᠯᠢ","roman":"fat1iqali","cyrillic":["Фатихали"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":132226,"lang":"mn","bichig":"ᠹᠠᠲ\u180Bᠢᠮᠠ","roman":"fat1ima","cyrillic":["Фатима"],"kind":"name","names":["person"],"origin":["kk"],"bearers":194,"status":"unchecked"}
 {"id":200388,"lang":"mn","bichig":"ᠹᠠᠲ\u180Bᠢᠮᠠ","roman":"fat1ima","cyrillic":["Фатимаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223039,"lang":"mn","bichig":"ᠹᠠᠲ\u180Bᠢᠮᠠ","roman":"fat1ima","cyrillic":["Фатима"],"en":"Fátima","kind":"name","names":["city"],"within":{"city":[109169]},"status":"unchecked"}
 {"id":200390,"lang":"mn","bichig":"ᠹᠠᠲ\u180Bᠢᠮᠠᠬᠦ\u180Bᠯ","roman":"fat1imaqü1l","cyrillic":["Фатимагүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200389,"lang":"mn","bichig":"ᠹᠠᠲ\u180Bᠢᠮᠠᠰᠧᠯᠵᠠᠨ","roman":"fat1imasēlǰan","cyrillic":["Фатимааселжан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200391,"lang":"mn","bichig":"ᠹᠠᠲ\u180Bᠢᠮᠠᠽᠠᠻᠢᠷᠠ","roman":"fat1imazakhira","cyrillic":["Фатимазакира"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -43,19 +48,27 @@
 {"id":200385,"lang":"mn","bichig":"ᠹᠠᠲᠧᠮᠠ","roman":"fatēma","cyrillic":["Фатемаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":142181,"lang":"mn","bichig":"ᠹᠠᠲᠮᠠ","roman":"fatma","cyrillic":["Фатма"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
 {"id":157597,"lang":"mn","bichig":"ᠹᠠᠲᠮᠠᠨᠤᠢᠷ","roman":"fatmanuir","cyrillic":["Фатманур"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":223040,"lang":"mn","bichig":"ᠹᠠᠳ\u180Cᠧᠶᠧᠸ","roman":"fad2ēyēw","cyrillic":["Фадеев"],"en":"Alexander Fadeyev","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":200372,"lang":"mn","bichig":"ᠹᠠᠶᠢᠽᠤᠯ","roman":"fayizul","cyrillic":["Файзол"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200379,"lang":"mn","bichig":"ᠹᠠᠷᠠᠪᠢ","roman":"farabi","cyrillic":["Фараби"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200380,"lang":"mn","bichig":"ᠹᠠᠷᠠᠳ\u180B","roman":"farad1","cyrillic":["Фарад"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223041,"lang":"mn","bichig":"ᠹᠠᠷᠠᠳᠧᠢ","roman":"faradēi","cyrillic":["Фарадей"],"en":"Michael Faraday","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223042,"lang":"mn","bichig":"ᠹᠠᠷᠠᠾ ᠮᠤᠵᠢ","roman":"farah muǰi","cyrillic":["Фарах муж"],"en":"Farah","kind":"name","names":["province"],"within":{"province":[108819]},"status":"unchecked"}
 {"id":200383,"lang":"mn","bichig":"ᠹᠠᠷᠢᠯᠠ","roman":"farila","cyrillic":["Фарила"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53372,"lang":"mn","bichig":"ᠹᠠᠷᠢᠱ","roman":"fariš","cyrillic":["фариш"],"kind":"word","status":"unchecked"}
 {"id":132224,"lang":"mn","bichig":"ᠹᠠᠷᠢᠳ\u180Bᠠ","roman":"farid1a","cyrillic":["Фарида"],"kind":"name","names":["person"],"origin":["kk"],"bearers":167,"status":"unchecked"}
 {"id":200381,"lang":"mn","bichig":"ᠹᠠᠷᠢᠳᠠ","roman":"farida","cyrillic":["Фаридаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223043,"lang":"mn","bichig":"ᠹᠠᠷᠢᠳᠠᠪᠠᠳ","roman":"faridabad","cyrillic":["Фаридабад"],"en":"Faridabad","kind":"name","names":["city"],"within":{"city":[109014]},"status":"unchecked"}
 {"id":200382,"lang":"mn","bichig":"ᠹᠠᠷᠢᠳᠠᠱ","roman":"faridaš","cyrillic":["Фаридаш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":132225,"lang":"mn","bichig":"ᠹᠠᠷᠢᠽᠠ","roman":"fariza","cyrillic":["Фариза"],"kind":"name","names":["person"],"origin":["kk"],"bearers":89,"status":"unchecked"}
 {"id":143865,"lang":"mn","bichig":"ᠹᠠᠷᠤᠻ","roman":"farukh","cyrillic":["Фарук"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":140546,"lang":"mn","bichig":"ᠹᠠᠷᠤᠾ","roman":"faruh","cyrillic":["Фарух"],"kind":"name","names":["person"],"bearers":12,"status":"unchecked"}
+{"id":223044,"lang":"mn","bichig":"ᠹᠠᠷᠧᠩᠭᠧᠢᠲ\u180Eᠦᠨ ᠬᠡᠮ","roman":"farēngγēit-ün kem","cyrillic":["фаренгейтийн хэм"],"en":"degree Fahrenheit","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":223045,"lang":"mn","bichig":"ᠹᠠᠷᠧᠷ","roman":"farēr","cyrillic":["фарер"],"en":"Faroese","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":108957,"lang":"mn","bichig":"ᠹᠠᠷᠧᠷ\u180Eᠤᠨ ᠠᠷᠠᠯ\u180Eᠤᠳ","roman":"farēr-un aral-ud","cyrillic":["Фарерын арлууд"],"en":"Faroe Islands","kind":"name","names":["country"],"code":"FO","status":"unchecked"}
 {"id":140041,"lang":"mn","bichig":"ᠹᠠᠷᠬᠠᠳ\u180B","roman":"farqad1","cyrillic":["Фархад"],"kind":"name","names":["person"],"bearers":14,"status":"unchecked"}
+{"id":223046,"lang":"mn","bichig":"ᠹᠠᠷᠭᠣ\u180B","roman":"farγo1","cyrillic":["Фарго"],"en":"Fargo","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":223047,"lang":"mn","bichig":"ᠹᠠᠷᠮᠠᠻᠣᠯᠣᠭᠢ","roman":"farmakholoγi","cyrillic":["фармакологи"],"en":"pharmacology","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":200384,"lang":"mn","bichig":"ᠹᠠᠷᠯ","roman":"farl","cyrillic":["Фарл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200367,"lang":"mn","bichig":"ᠹᠠᠸᠠᠽᠮᠶᠠᠨᠬᠠᠢ","roman":"fawazmyanqai","cyrillic":["Фавазмянхай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53373,"lang":"mn","bichig":"ᠹᠠᠻᠰ","roman":"fakhs","cyrillic":["факс"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -72,120 +85,231 @@
 {"id":53380,"lang":"mn","bichig":"ᠹᠡᠯᠢᠳᠮᠠᠷᠱ\u180Cᠢᠯ","roman":"felidmaršil","cyrillic":["фельдмаршил"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":157608,"lang":"mn","bichig":"ᠹᠡᠯᠢᠻᠰ","roman":"felikhs","cyrillic":["Фэликс"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":53381,"lang":"mn","bichig":"ᠹᠡᠷᠮᠡᠷ","roman":"fermer","cyrillic":["фермер"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223048,"lang":"mn","bichig":"ᠹᠢᠠᠲ","roman":"fiat","cyrillic":["Фиат"],"en":"Fiat","kind":"name","names":["company"],"status":"unchecked"}
 {"id":200412,"lang":"mn","bichig":"ᠹᠢᠤᠨᠠ","roman":"fiuna","cyrillic":["Фиона"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200411,"lang":"mn","bichig":"ᠹᠢᠤᠳᠣᠷ","roman":"fiudor","cyrillic":["Фиодор"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223049,"lang":"mn","bichig":"ᠹᠢᠨ\u180B","roman":"fin1","cyrillic":["фин"],"en":"Finnish","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":223050,"lang":"mn","bichig":"ᠹᠢᠨ\u180B᠆ᠤᠭᠤᠷ","roman":"fin1=uγur","cyrillic":["фин-угор"],"en":"Finno-Ugric","kind":"word","pos":["noun"],"names":["language"],"status":"unchecked"}
+{"id":223051,"lang":"mn","bichig":"ᠹᠢᠨ\u180B\u180Eᠦ ᠪᠤᠯᠤᠩ","roman":"fin1-ü bulung","cyrillic":["Финийн булан"],"en":"Gulf of Finland","kind":"name","names":["sea"],"within":{"sea":[108936,108948,109182]},"status":"unchecked"}
 {"id":53382,"lang":"mn","bichig":"ᠹᠢᠨ\u180Bᠯᠠᠨ\u180Bᠳ\u180B","roman":"fin1lan1d1","cyrillic":["финланд","финлянд"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":108948,"lang":"mn","bichig":"ᠹᠢᠨ\u180Bᠯᠠᠨ\u180Bᠳ\u180B","roman":"fin1lan1d1","cyrillic":["Финланд","Финлянд"],"en":"Finland","kind":"name","names":["country"],"code":"FI","status":"unchecked"}
 {"id":53383,"lang":"mn","bichig":"ᠹᠢᠨᠠᠨᠰ","roman":"finans","cyrillic":["финанс"],"kind":"word","pos":["noun"],"status":"unchecked"}
-{"id":53384,"lang":"mn","bichig":"ᠹᠢᠨᠢᠬ","roman":"finiq","cyrillic":["финик"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223052,"lang":"mn","bichig":"ᠹᠢᠨᠠᠯ","roman":"final","cyrillic":["финал"],"en":"final","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":53384,"lang":"mn","bichig":"ᠹᠢᠨᠢᠬ","roman":"finiq","cyrillic":["финик"],"en":"Phoenician","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":223053,"lang":"mn","bichig":"ᠹᠢᠨᠢᠬ","roman":"finik","cyrillic":["Финик"],"en":"Phoenicia","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":223054,"lang":"mn","bichig":"ᠹᠢᠨᠢᠻᠰ","roman":"finikhs","cyrillic":["Финикс"],"en":"Phoenix","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":223055,"lang":"mn","bichig":"ᠹᠢᠭᠠᠷᠣ\u180B","roman":"fiγaro1","cyrillic":["Фигаро"],"en":"Le Figaro","kind":"name","names":["press"],"status":"unchecked"}
 {"id":200408,"lang":"mn","bichig":"ᠹᠢᠭᠦ","roman":"figü","cyrillic":["Фигү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223056,"lang":"mn","bichig":"ᠹᠢᠯᠠᠳᠧᠯᠹᠢ","roman":"filadēlfi","cyrillic":["Филадельфи","Филадельфия"],"en":"Philadelphia","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":53385,"lang":"mn","bichig":"ᠹᠢᠯᠠᠷᠮᠣᠨ","roman":"filarmon","cyrillic":["филармон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53386,"lang":"mn","bichig":"ᠹᠢᠯᠠᠷᠮᠣᠨᠢ","roman":"filarmoni","cyrillic":["филармони"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53387,"lang":"mn","bichig":"ᠹᠢᠯᠠᠷᠮᠣᠨᠢ\u180Eᠳᠤ","roman":"filarmoni-du","cyrillic":["филармонид"],"kind":"form","pos":["noun"],"status":"checked","reviews":[{"by":1,"date":"2026-08-10","basis":"reviewed"}]}
 {"id":109158,"lang":"mn","bichig":"ᠹᠢᠯᠢᠫᠫᠢᠨ\u180B","roman":"filippin1","cyrillic":["Филиппин"],"en":"Philippines","kind":"name","names":["country"],"code":"PH","status":"unchecked"}
+{"id":223057,"lang":"mn","bichig":"ᠹᠢᠯᠢᠫᠫᠢᠨ\u180B","roman":"filippin1","cyrillic":["филиппин"],"en":"Filipino","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":223058,"lang":"mn","bichig":"ᠹᠢᠯᠢᠫᠫᠢᠨ\u180B᠆ᠠᠮᠧᠷᠢᠻᠠ\u180Eᠶᠢᠨ ᠳᠠᠢᠨ","roman":"filippin1=amērikha-yin dain","cyrillic":["Филиппин-Америкийн дайн"],"en":"Philippine-American War","kind":"name","names":["event"],"status":"unchecked"}
+{"id":223059,"lang":"mn","bichig":"ᠹᠢᠯᠢᠫᠫᠢᠨ\u180B\u180Eᠦ ᠠᠷᠠᠯ\u180Eᠤᠳ","roman":"filippin1-ü aral-ud","cyrillic":["Филиппиний арлууд"],"en":"Philippines","kind":"name","names":["island"],"within":{"island":[109158]},"status":"unchecked"}
+{"id":223060,"lang":"mn","bichig":"ᠹᠢᠯᠢᠫᠫᠢᠨ\u180B\u180Eᠦ ᠲᠡᠩᠭᠢᠰ","roman":"filippin1-ü tenggis","cyrillic":["Филиппиний тэнгис"],"en":"Philippine Sea","kind":"name","names":["sea"],"status":"unchecked"}
+{"id":223061,"lang":"mn","bichig":"ᠹᠢᠯᠢᠫᠰ","roman":"filips","cyrillic":["Филипс"],"en":"Philips","kind":"name","names":["company"],"status":"unchecked"}
+{"id":223062,"lang":"mn","bichig":"ᠹᠢᠯᠢᠰᠲ","roman":"filist","cyrillic":["филист"],"en":"Philistine","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":223063,"lang":"mn","bichig":"ᠹᠢᠯᠣᠯᠣᠭᠢ","roman":"filoloγi","cyrillic":["филологи"],"en":"philology","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53388,"lang":"mn","bichig":"ᠹᠢᠯᠣᠰᠣᠹᠢ","roman":"filosofi","cyrillic":["философи"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223064,"lang":"mn","bichig":"ᠹᠢᠯᠣᠰᠣᠹᠢ᠂ ᠰᠣᠼᠢᠣᠯᠣᠭᠢ᠂ ᠡᠷᠬᠡ\u180Eᠶᠢᠨ ᠬᠦᠷᠢᠶᠡᠯᠡᠩ","roman":"filosofi, socioloγi, erke-yin küriyeleng","cyrillic":["Философи, социологи, эрхийн хүрээлэн"],"short":["ФСЭХ"],"kind":"name","names":["school"],"status":"unchecked"}
+{"id":223065,"lang":"mn","bichig":"ᠹᠢᠯᠣᠰᠣᠹᠢ᠂ ᠱᠠᠰᠢᠨ ᠰᠤᠳᠤᠯᠤᠯ","roman":"filosofi, šasin sudulul","cyrillic":["Философи, шашин судлал"],"kind":"name","names":["press"],"status":"unchecked"}
+{"id":223066,"lang":"mn","bichig":"ᠹᠢᠯᠣᠰᠣᠹᠢ\u180Eᠶᠢᠨ ᠬᠦᠷᠢᠶᠡᠯᠡᠩ","roman":"filosofi-yin küriyeleng","cyrillic":["Философийн хүрээлэн"],"en":"Institute of Philosophy","kind":"name","names":["school"],"status":"unchecked"}
 {"id":53389,"lang":"mn","bichig":"ᠹᠢᠯᠣᠰᠣᠹᠢᠴᠢ","roman":"filosofiči","cyrillic":["философич"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":200409,"lang":"mn","bichig":"ᠹᠢᠯᠧᠨᠠ","roman":"filēna","cyrillic":["Филена"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53390,"lang":"mn","bichig":"ᠹᠢᠯᠮ","roman":"film","cyrillic":["фильм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":200410,"lang":"mn","bichig":"ᠹᠢᠯᠯᠢᠫᠫ","roman":"fillipp","cyrillic":["Филлипп"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223067,"lang":"mn","bichig":"ᠹᠢᠯᠳ\u180Bᠰ\u180Eᠦᠨ ᠮᠧᠳᠠᠯ","roman":"fild1s-ün mēdal","cyrillic":["Фильдсийн медаль"],"en":"Fields Medal","kind":"name","names":["award"],"status":"unchecked"}
+{"id":223068,"lang":"mn","bichig":"ᠹᠢᠲ\u180Bᠨᠧᠰ","roman":"fit1nēs","cyrillic":["фитнес"],"en":"fitness training","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223069,"lang":"mn","bichig":"ᠹᠢᠲ\u180Bᠨᠧᠰᠰ ᠻᠯᠦ\u180Bᠪ","roman":"fit1nēss khlü1b","cyrillic":["фитнесс клуб"],"en":"fitness club","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":223070,"lang":"mn","bichig":"ᠹᠢᠲ\u180Bᠴ","roman":"fit1č","cyrillic":["Фитч"],"en":"Fitch","kind":"name","names":["company"],"status":"unchecked"}
 {"id":108950,"lang":"mn","bichig":"ᠹᠢᠵᠢ","roman":"fiǰi","cyrillic":["Фижи"],"en":"Fiji","kind":"name","names":["country"],"code":"FJ","status":"unchecked"}
+{"id":223071,"lang":"mn","bichig":"ᠹᠢᠵᠢ","roman":"fiǰi","cyrillic":["фижи"],"en":"Fijian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":223072,"lang":"mn","bichig":"ᠹᠢᠶᠠᠩᠭᠤ","roman":"fiyangγu","cyrillic":["Фиянгу"],"en":"Fiyanggu","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":200413,"lang":"mn","bichig":"ᠹᠢᠷᠠᠳ\u180B","roman":"firad1","cyrillic":["Фирад"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":138903,"lang":"mn","bichig":"ᠹᠢᠷᠦ\u180Bᠽᠠ","roman":"firü1za","cyrillic":["Фируза"],"kind":"name","names":["person"],"bearers":23,"status":"unchecked"}
 {"id":53391,"lang":"mn","bichig":"ᠹᠢᠷᠮ","roman":"firm","cyrillic":["фирм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":142899,"lang":"mn","bichig":"ᠹᠢᠷᠳᠠᠤᠢᠰ","roman":"firdauis","cyrillic":["Фирдаус"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
 {"id":200414,"lang":"mn","bichig":"ᠹᠢᠷᠳᠠᠦ\u180Bᠸᠢᠰ","roman":"firdaü1wis","cyrillic":["Фирдауыс"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223073,"lang":"mn","bichig":"ᠹᠢᠷᠳᠣᠦ\u180Bᠰᠢ","roman":"firdoü1si","cyrillic":["Фирдоуси"],"en":"Ferdowsi","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":157606,"lang":"mn","bichig":"ᠹᠢᠷᠳᠶᠧᠦ\u180Bᠰ","roman":"firdyēü1s","cyrillic":["Фирдеус"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":223074,"lang":"mn","bichig":"ᠹᠢᠸ","roman":"fiw","cyrillic":["Фив"],"en":"Thebes","kind":"name","names":["city","monument"],"within":{"city":[108938,108987],"monument":[108938]},"status":"unchecked"}
 {"id":53392,"lang":"mn","bichig":"ᠹᠢᠽᠢᠣᠯᠣᠭᠢ","roman":"fizioloγi","cyrillic":["физиологи"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53393,"lang":"mn","bichig":"ᠹᠢᠽᠢᠣᠯᠣᠭᠢᠴᠢ","roman":"fizioloγiči","cyrillic":["физиологич"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53394,"lang":"mn","bichig":"ᠹᠢᠽᠢᠣᠯᠣᠭᠴᠢ","roman":"fizioloγči","cyrillic":["физиологч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53395,"lang":"mn","bichig":"ᠹᠢᠽᠢᠬ","roman":"fiziq","cyrillic":["физик"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223075,"lang":"mn","bichig":"ᠹᠢᠽᠢᠬ ᠡᠮᠴᠢᠯᠡᠭᠡ","roman":"fizik emčilege","cyrillic":["физик эмчилгээ"],"en":"physiotherapy","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":223076,"lang":"mn","bichig":"ᠹᠢᠽᠢᠬ᠂ ᠲᠧᠬᠨᠣᠯᠣᠭᠢ\u180Eᠶᠢᠨ ᠬᠦᠷᠢᠶᠡᠯᠡᠩ","roman":"fizik, tēknologi-yin küriyeleng","cyrillic":["Физик, технологийн хүрээлэн"],"en":"Institute of Physics and Technology","kind":"name","names":["school"],"status":"unchecked"}
 {"id":53396,"lang":"mn","bichig":"ᠹᠢᠽᠢᠬᠴᠢ","roman":"fiziqči","cyrillic":["физикч"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223077,"lang":"mn","bichig":"ᠹᠢᠾᠲ\u180Bᠧ","roman":"fiht1ē","cyrillic":["Фихте"],"en":"Johann Gottlieb Fichte","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223078,"lang":"mn","bichig":"ᠹᠣᠨ\u180B","roman":"fon1","cyrillic":["фон"],"en":"Fon","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":53397,"lang":"mn","bichig":"ᠹᠣᠨ\u180Bᠲ","roman":"fon1t","cyrillic":["фонт"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223079,"lang":"mn","bichig":"ᠹᠣᠨ\u180Bᠲ\u180Bᠧᠨ\u180Bᠪᠯᠣ\u180B","roman":"fon1t1ēn1blo1","cyrillic":["Фонтенбло"],"en":"Fontainebleau","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
+{"id":223080,"lang":"mn","bichig":"ᠹᠣᠨᠧᠮ","roman":"fonēm","cyrillic":["фонем"],"en":"phoneme","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223081,"lang":"mn","bichig":"ᠹᠣᠨᠧᠲ\u180Bᠢᠻ","roman":"fonēt1ikh","cyrillic":["фонетик"],"en":"phonetics","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53398,"lang":"mn","bichig":"ᠹᠣᠨᠳ","roman":"fond","cyrillic":["фонд"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223082,"lang":"mn","bichig":"ᠹᠣᠪᠣᠰ","roman":"fobos","cyrillic":["Фобос"],"en":"Phobos","kind":"name","names":["planet"],"status":"unchecked"}
+{"id":223083,"lang":"mn","bichig":"ᠹᠣᠯᠢ\u180Eᠶᠢᠨ ᠬᠦᠴᠢᠯ","roman":"foli-yin küčil","cyrillic":["фолийн хүчил"],"en":"folic acid","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":223084,"lang":"mn","bichig":"ᠹᠣᠯᠻᠨᠧᠷ","roman":"folkhnēr","cyrillic":["Фолкнер"],"en":"William Faulkner","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":108952,"lang":"mn","bichig":"ᠹᠣᠯᠻᠯᠧᠨ\u180Bᠳ\u180B\u180Eᠤᠨ ᠠᠷᠠᠯ\u180Eᠤᠳ","roman":"folkhlēn1d1-un aral-ud","cyrillic":["Фолклендын арлууд","Фолклендийн арлууд"],"en":"Falkland Islands","kind":"name","names":["country"],"code":"FK","status":"unchecked"}
+{"id":223085,"lang":"mn","bichig":"ᠹᠣᠯᠻᠯᠧᠨ\u180Bᠳ\u180B\u180Eᠤᠨ ᠳᠠᠢᠨ","roman":"folkhlēn1d1-un dain","cyrillic":["Фолклендын дайн"],"en":"Falklands War","kind":"name","names":["event"],"status":"unchecked"}
+{"id":223086,"lang":"mn","bichig":"ᠹᠣᠯᠻᠰᠸᠠᠭᠧᠨ\u180B","roman":"folkhswaγēn1","cyrillic":["Фолксваген"],"en":"Volkswagen","kind":"name","names":["company"],"status":"unchecked"}
 {"id":53399,"lang":"mn","bichig":"ᠹᠣᠰᠹᠠᠲ","roman":"fosfat","cyrillic":["фосфат"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53400,"lang":"mn","bichig":"ᠹᠣᠰᠹᠣᠷ","roman":"fosfor","cyrillic":["фосфор"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223087,"lang":"mn","bichig":"ᠹᠣᠰᠹᠣᠷ\u180Eᠤᠨ ᠬᠦᠴᠢᠯ","roman":"fosfor-un küčil","cyrillic":["фосфорын хүчил"],"en":"phosphoric acid","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":53401,"lang":"mn","bichig":"ᠹᠣᠰᠹᠣᠷᠢᠲ","roman":"fosforit","cyrillic":["фосфорит"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53402,"lang":"mn","bichig":"ᠹᠣᠰᠹᠣᠷᠯᠢᠭ","roman":"fosforliγ","cyrillic":["фосфорлог"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":53403,"lang":"mn","bichig":"ᠹᠣᠰᠹᠣᠷᠲᠤ","roman":"fosfortu","cyrillic":["фосфорт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":223088,"lang":"mn","bichig":"ᠹᠣᠱᠠᠨᠢ","roman":"fošani","cyrillic":["Фошань","Фошан"],"en":"Foshan","kind":"name","names":["city"],"within":{"city":[108904]},"status":"unchecked"}
 {"id":53404,"lang":"mn","bichig":"ᠹᠣᠲ\u180Bᠣ\u180B","roman":"fot1o1","cyrillic":["фото"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53405,"lang":"mn","bichig":"ᠹᠣᠲ\u180Bᠣᠧᠯᠧᠮᠧᠨ\u180Bᠲ","roman":"fot1oēlēmēn1t","cyrillic":["фотоэлемент"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223089,"lang":"mn","bichig":"ᠹᠣᠲ\u180Bᠣᠨ\u180B","roman":"fot1on1","cyrillic":["фотон"],"en":"photon","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53406,"lang":"mn","bichig":"ᠹᠣᠲ\u180Bᠣᠰᠢᠨ\u180Bᠲ\u180Bᠧᠽ","roman":"fot1osin1t1ēz","cyrillic":["фотосинтез"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53407,"lang":"mn","bichig":"ᠹᠣᠲ\u180Bᠣᠰᠹᠧᠷ","roman":"fot1osfēr","cyrillic":["фотосфер"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223090,"lang":"mn","bichig":"ᠹᠣᠷᠠᠷᠯᠢᠪᠧᠷᠭ","roman":"forarlibērγ","cyrillic":["Форарльберг"],"en":"Vorarlberg","kind":"name","names":["province"],"within":{"province":[108834]},"status":"unchecked"}
+{"id":223091,"lang":"mn","bichig":"ᠹᠣᠷᠢᠨ\u180Bᠲ","roman":"forin1t","cyrillic":["форинт"],"en":"forint","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53408,"lang":"mn","bichig":"ᠹᠣᠷᠦ\u180Bᠮ","roman":"forü1m","cyrillic":["форум"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223092,"lang":"mn","bichig":"ᠹᠣᠷᠪᠰ","roman":"forbs","cyrillic":["Форбс"],"en":"Forbes","kind":"name","names":["press"],"status":"unchecked"}
 {"id":53409,"lang":"mn","bichig":"ᠹᠣᠷᠮ","roman":"form","cyrillic":["форм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53410,"lang":"mn","bichig":"ᠹᠣᠷᠮᠠᠯᠢᠨ\u180B","roman":"formalin1","cyrillic":["формалин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53411,"lang":"mn","bichig":"ᠹᠣᠷᠮᠠᠯᠢᠰᠮ","roman":"formalism","cyrillic":["формализм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53412,"lang":"mn","bichig":"ᠹᠣᠷᠮᠠᠯᠢᠰᠲ","roman":"formalist","cyrillic":["формалист"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53413,"lang":"mn","bichig":"ᠹᠣᠷᠮᠠᠯᠳᠠᠬᠤ","roman":"formaldaqu","cyrillic":["формалдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":53414,"lang":"mn","bichig":"ᠹᠣᠷᠮᠠᠲ\u180Bᠯᠠᠬᠤ","roman":"format1laqu","cyrillic":["форматлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":223093,"lang":"mn","bichig":"ᠹᠣᠷᠮᠣᠽᠠ","roman":"formoza","cyrillic":["Формоза"],"en":"Formosa","kind":"name","names":["island"],"within":{"island":[109258]},"status":"unchecked"}
+{"id":223094,"lang":"mn","bichig":"ᠹᠣᠷᠲ\u180Bᠠᠯᠧᠽᠠ","roman":"fort1alēza","cyrillic":["Форталеза"],"en":"Fortaleza","kind":"name","names":["city"],"within":{"city":[108868]},"status":"unchecked"}
 {"id":53415,"lang":"mn","bichig":"ᠹᠣᠷᠲ\u180Bᠷᠠᠨ\u180B","roman":"fort1ran1","cyrillic":["фортран"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223095,"lang":"mn","bichig":"ᠹᠣᠷᠳ\u180B","roman":"ford1","cyrillic":["Форд"],"en":"Ford","kind":"name","names":["company"],"status":"unchecked"}
 {"id":53416,"lang":"mn","bichig":"ᠹᠣᠻᠦ\u180Bᠰ","roman":"fokhü1s","cyrillic":["фокус"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53417,"lang":"mn","bichig":"ᠹᠣᠻᠰᠲ\u180Bᠧᠷᠢᠶᠧᠷ","roman":"fokhst1ēriyēr","cyrillic":["фокстерьер"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":200431,"lang":"mn","bichig":"ᠹᠤᠢᠩ","roman":"fuing","cyrillic":["Фунг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200430,"lang":"mn","bichig":"ᠹᠤᠢᠮᠠ","roman":"fuima","cyrillic":["Фума"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200419,"lang":"mn","bichig":"ᠹᠤᠨᠢᠶᠠᠳᠣᠷᠵᠢ","roman":"funiyadorǰi","cyrillic":["Фониадорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53418,"lang":"mn","bichig":"ᠹᠤᠨᠲ","roman":"funt","cyrillic":["фунт"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223096,"lang":"mn","bichig":"ᠹᠤᠨᠲ ᠰᠲ\u180Bᠧᠷᠯᠢᠩ","roman":"funt st1ērling","cyrillic":["фунт стерлинг"],"en":"pound sterling","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":53419,"lang":"mn","bichig":"ᠹᠤᠲᠤᠷᠢᠰᠮ","roman":"futurism","cyrillic":["футуризм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53420,"lang":"mn","bichig":"ᠹᠤᠲᠤᠷᠢᠰᠲ","roman":"futurist","cyrillic":["футурист"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223097,"lang":"mn","bichig":"ᠹᠦᠨ\u180Bᠱᠠᠯ","roman":"fün1šal","cyrillic":["Фуншал"],"en":"Funchal","kind":"name","names":["city"],"within":{"city":[109169]},"status":"unchecked"}
 {"id":53421,"lang":"mn","bichig":"ᠹᠦᠨᠲᠦᠵᠡ","roman":"füntüǰe","cyrillic":["фүнтүүз"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53422,"lang":"mn","bichig":"ᠹᠦᠩᠯᠦ","roman":"fünglü","cyrillic":["фүнлүү"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53423,"lang":"mn","bichig":"ᠹᠦᠩᠻᠼᠢ","roman":"füngkhci","cyrillic":["функц"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223098,"lang":"mn","bichig":"ᠹᠦᠯᠠ","roman":"füla","cyrillic":["фула"],"en":"Fula","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":223099,"lang":"mn","bichig":"ᠹᠦᠯᠳᠠ","roman":"fülda","cyrillic":["Фулда"],"en":"Fulda","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
+{"id":223100,"lang":"mn","bichig":"ᠹᠦᠯᠾᠧᠨ\u180Bᠰᠢᠣ\u180B ᠪᠠᠲ\u180Bᠢᠰᠲ\u180Bᠠ","roman":"fül.hēn1sio1 bat1ist1a","cyrillic":["Фульхенсио Батиста"],"en":"Fulgencio Batista","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223101,"lang":"mn","bichig":"ᠹᠦᠰᠢᠨᠢ","roman":"füsini","cyrillic":["Фүшинь","Фүшин"],"en":"Fuxin","kind":"name","names":["city","district"],"within":{"city":[218269],"district":[218269]},"status":"unchecked"}
+{"id":223102,"lang":"mn","bichig":"ᠹᠦᠱᠦ\u180Bᠨᠢ","roman":"füšü1ni","cyrillic":["Фушунь","Фүшүнь"],"en":"Fushun","kind":"name","names":["city"],"within":{"city":[218269]},"status":"unchecked"}
+{"id":223103,"lang":"mn","bichig":"ᠹᠦᠲ","roman":"füt","cyrillic":["фут"],"en":"foot, unit of length","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53424,"lang":"mn","bichig":"ᠹᠦᠲ\u180Bᠪᠣᠯᠻ","roman":"füt1bolkh","cyrillic":["футболк"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53425,"lang":"mn","bichig":"ᠹᠦᠴᠡᠦ","roman":"füčeü","cyrillic":["фүүчүү"],"kind":"word","status":"unchecked"}
+{"id":223104,"lang":"mn","bichig":"ᠹᠦᠵᠢ","roman":"füǰi","cyrillic":["Фүжи","Фужи"],"en":"Mount Fuji","kind":"name","names":["mountain"],"within":{"mountain":[109030]},"status":"unchecked"}
+{"id":223105,"lang":"mn","bichig":"ᠹᠦᠵᠢᠶᠠᠨ\u180B","roman":"füǰiyan1","cyrillic":["Фужянь"],"en":"Fujian","kind":"name","names":["province"],"within":{"province":[108904]},"status":"unchecked"}
+{"id":223106,"lang":"mn","bichig":"ᠹᠦᠵᠣ\u180B","roman":"füǰo1","cyrillic":["Фужоу"],"en":"Fuzhou","kind":"name","names":["city"],"within":{"city":[108904]},"status":"unchecked"}
 {"id":53426,"lang":"mn","bichig":"ᠹᠦᠷᠭᠣᠨ\u180B","roman":"fürγon1","cyrillic":["фургон"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223107,"lang":"mn","bichig":"ᠹᠦᠻᠦ\u180Bᠣᠻ","roman":"fükhü1okh","cyrillic":["Фукуок"],"en":"Phú Quốc","kind":"name","names":["city","island"],"within":{"city":[109280],"island":[109280]},"status":"unchecked"}
+{"id":223108,"lang":"mn","bichig":"ᠹᠦᠻᠦ\u180Bᠣᠻᠠ","roman":"fükhü1okha","cyrillic":["Фүкүока","Фукуока"],"en":"Fukuoka","kind":"name","names":["city","province"],"within":{"city":[109030],"province":[109030]},"status":"unchecked"}
+{"id":223109,"lang":"mn","bichig":"ᠹᠦᠻᠦ\u180Bᠱ\u180Cᠢᠮᠠ","roman":"fükhü1šima","cyrillic":["Фүкүшима","Фукушима"],"en":"Fukushima","kind":"name","names":["city","province"],"within":{"city":[109030],"province":[109030]},"status":"unchecked"}
 {"id":53427,"lang":"mn","bichig":"ᠹᠦᠼ","roman":"füc","cyrillic":["фүз"],"kind":"word","status":"unchecked"}
 {"id":200432,"lang":"mn","bichig":"ᠹᠧᠢ","roman":"fēi","cyrillic":["Фэй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223110,"lang":"mn","bichig":"ᠹᠧᠣᠳᠣᠰᠢᠶ\u180Eᠠ","roman":"fēodosiy-a","cyrillic":["Феодосия"],"en":"Feodosia","kind":"name","names":["city"],"within":{"city":[109261]},"status":"unchecked"}
 {"id":157598,"lang":"mn","bichig":"ᠹᠧᠧᠷᠡᠯᠢ","roman":"fēēreli","cyrillic":["Февраль"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":223111,"lang":"mn","bichig":"ᠹᠧᠨᠢ","roman":"fēni","cyrillic":["фэнь"],"en":"fen, hundredth of a yuan","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":157599,"lang":"mn","bichig":"ᠹᠧᠯᠢᠳ\u180Bᠱᠢᠷ","roman":"fēlid1š.ir","cyrillic":["Фельдшир"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":157601,"lang":"mn","bichig":"ᠹᠧᠯᠢᠴᠢᠷ","roman":"fēličir","cyrillic":["Фельчир"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":157600,"lang":"mn","bichig":"ᠹᠧᠯᠢᠴᠧᠷ","roman":"fēličēr","cyrillic":["Фельчер"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":223112,"lang":"mn","bichig":"ᠹᠧᠯᠢᠶᠧᠲ\u180Bᠣᠨ\u180B","roman":"fēliyēt1on1","cyrillic":["фельетон"],"en":"satirical article","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":200434,"lang":"mn","bichig":"ᠹᠧᠯᠢᠻᠰᠠᠵᠠᠵᠢᠷᠭᠠᠯ","roman":"fēlikhsaǰaǰirgal","cyrillic":["Фэликсазжаргал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53428,"lang":"mn","bichig":"ᠹᠧᠯᠳ\u180Bᠮᠠᠷᠱ\u180Cᠢᠠᠯ","roman":"fēld1maršial","cyrillic":["фельдмаршиал"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223113,"lang":"mn","bichig":"ᠹᠧᠰ","roman":"fēs","cyrillic":["Фес"],"en":"Fez","kind":"name","names":["city"],"within":{"city":[109081]},"status":"unchecked"}
 {"id":53429,"lang":"mn","bichig":"ᠹᠧᠰᠲ\u180Bᠢᠸᠠᠯ","roman":"fēst1iwal","cyrillic":["фестиваль"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":200436,"lang":"mn","bichig":"ᠹᠧᠲ\u180Bᠢᠾᠬᠠᠭᠠᠨ","roman":"fēt1ihkagan","cyrillic":["Фэтиххаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":100950,"lang":"mn","bichig":"ᠹᠧᠳ\u180Bᠳ\u180B\u180Eᠦᠨ ᠠᠷᠭᠠᠮᠵᠢᠨ ᠴᠡᠴᠡᠭ","roman":"fēd1d1-ün arγamǰin čečeg","cyrillic":["феддийн аргамжин цэцэг"],"kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":223114,"lang":"mn","bichig":"ᠹᠧᠳᠧᠷᠢᠻᠣ ᠭᠠᠷᠰᠢᠶ\u180Eᠠ ᠯᠣᠷᠻᠠ","roman":"fēdērikho γarsiy-a lorkha","cyrillic":["Федерико Гарсиа Лорка"],"en":"Federico García Lorca","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223115,"lang":"mn","bichig":"ᠹᠧᠶᠧᠷᠪᠠᠾ","roman":"fēyērbah","cyrillic":["Фейербах"],"en":"Ludwig Feuerbach","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":150573,"lang":"mn","bichig":"ᠹᠧᠷᠢᠬᠠ","roman":"fērika","cyrillic":["Фериха"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":200406,"lang":"mn","bichig":"ᠹᠧᠷᠦ\u180Bᠾ","roman":"fērü1h","cyrillic":["Ферух"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223116,"lang":"mn","bichig":"ᠹᠧᠷᠧᠨ\u180Bᠼ ᠯᠢᠰᠲ","roman":"fērēn1c list","cyrillic":["Ференц Лист"],"en":"Franz Liszt","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223117,"lang":"mn","bichig":"ᠹᠧᠷᠭᠠᠨ\u180B\u180Eᠤ ᠬᠥᠨᠳᠡᠢ","roman":"fērgan1-u köndei","cyrillic":["Ферганы хөндий"],"en":"Fergana Valley","kind":"name","names":["region","valley"],"within":{"region":[109034,109239,109270],"valley":[109034,109239,109270]},"status":"unchecked"}
+{"id":223118,"lang":"mn","bichig":"ᠹᠧᠷᠭᠠᠨᠠ","roman":"fērgana","cyrillic":["Фергана"],"en":"Fergana","kind":"name","names":["city"],"within":{"city":[109270]},"status":"unchecked"}
 {"id":53430,"lang":"mn","bichig":"ᠹᠧᠷᠮ","roman":"fērm","cyrillic":["ферм","фэрм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":132227,"lang":"mn","bichig":"ᠹᠧᠷᠮ","roman":"fērm","cyrillic":["Ферм"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
+{"id":223119,"lang":"mn","bichig":"ᠹᠧᠷᠮᠢ","roman":"fērmi","cyrillic":["ферми"],"en":"fermium","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53431,"lang":"mn","bichig":"ᠹᠧᠷᠮᠧᠨ\u180Bᠲ","roman":"fērmēn1t","cyrillic":["фермент"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223120,"lang":"mn","bichig":"ᠹᠧᠷᠮᠧᠷ\u180Eᠦᠨ ᠠᠵᠤ ᠠᠬᠤᠢ","roman":"fērmēr-ün aǰu aqui","cyrillic":["фермерийн аж ахуй"],"en":"farm","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":200400,"lang":"mn","bichig":"ᠹᠧᠷᠲᠤᠰ","roman":"fērtus","cyrillic":["Фердос"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":157603,"lang":"mn","bichig":"ᠹᠧᠷᠳᠠᠦ\u180Bᠰ","roman":"fērdaü1s","cyrillic":["Фердаус"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":223121,"lang":"mn","bichig":"ᠹᠧᠷᠳᠢᠨᠠᠨ\u180Bᠳ\u180B ᠮᠠᠷᠻᠣᠰ","roman":"fērdinan1d1 markhos","cyrillic":["Фердинанд Маркос"],"en":"Ferdinand Marcos","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223122,"lang":"mn","bichig":"ᠹᠧᠷᠷᠠᠷᠠ","roman":"fērrara","cyrillic":["Феррара"],"en":"Ferrara","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
+{"id":223123,"lang":"mn","bichig":"ᠹᠧᠷᠷᠠᠷᠢ","roman":"fērrari","cyrillic":["Феррари"],"en":"Ferrari","kind":"name","names":["company"],"status":"unchecked"}
 {"id":200404,"lang":"mn","bichig":"ᠹᠧᠷᠷᠦ\u180Bᠾ","roman":"fērrü1h","cyrillic":["Феррух"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223124,"lang":"mn","bichig":"ᠹᠯᠠᠨ\u180Bᠳ\u180Bᠷ","roman":"flan1d1r","cyrillic":["Фландр","Фландри"],"en":"Flanders","kind":"name","names":["region","province"],"within":{"region":[108849],"province":[108849]},"status":"unchecked"}
+{"id":223125,"lang":"mn","bichig":"ᠹᠯᠠᠮᠢᠩᠭᠣ\u180B","roman":"flamingγo1","cyrillic":["фламинго"],"en":"flamingo","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53432,"lang":"mn","bichig":"ᠹᠯᠠᠱ","roman":"flaš","cyrillic":["флаш"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53433,"lang":"mn","bichig":"ᠹᠯᠠᠸᠢᠠᠴᠤᠳ","roman":"flawiačud","cyrillic":["флавиачууд"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223126,"lang":"mn","bichig":"ᠹᠯᠢᠨ\u180Bᠲ","roman":"flin1t","cyrillic":["Флинт"],"en":"Flint","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":223127,"lang":"mn","bichig":"ᠹᠯᠣᠪᠧᠷ","roman":"flobēr","cyrillic":["Флобер"],"en":"Gustave Flaubert","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":53434,"lang":"mn","bichig":"ᠹᠯᠣᠲ","roman":"flot","cyrillic":["флот"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":200418,"lang":"mn","bichig":"ᠹᠯᠣᠷᠠᠨ\u180Bᠰ","roman":"floran1s","cyrillic":["Флоранс"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200417,"lang":"mn","bichig":"ᠹᠯᠣᠷᠠᠨᠠᠨᠳᠢᠨ","roman":"floranandin","cyrillic":["Флоранандин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223128,"lang":"mn","bichig":"ᠹᠯᠣᠷᠢᠳᠠ","roman":"florida","cyrillic":["Флорида"],"en":"Florida","kind":"name","names":["province"],"within":{"province":[109266]},"status":"unchecked"}
+{"id":223129,"lang":"mn","bichig":"ᠹᠯᠣᠷᠢᠳᠠ\u180Eᠶᠢᠨ ᠬᠣᠭᠤᠯᠠᠢ","roman":"florida-yin qoγulai","cyrillic":["Флоридагийн хоолой"],"en":"Straits of Florida","kind":"name","names":["water"],"within":{"water":[108910,109266]},"status":"unchecked"}
+{"id":223130,"lang":"mn","bichig":"ᠹᠯᠣᠷᠧᠨ\u180Bᠼ","roman":"florēn1c","cyrillic":["Флоренц"],"en":"Florence","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
+{"id":223131,"lang":"mn","bichig":"ᠹᠯᠣᠷᠧᠰ","roman":"florēs","cyrillic":["Флорес"],"en":"Flores","kind":"name","names":["island"],"within":{"island":[109007]},"status":"unchecked"}
 {"id":200415,"lang":"mn","bichig":"ᠹᠯᠤᠶᠢᠳ\u180B","roman":"fluyid1","cyrillic":["Флойд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200416,"lang":"mn","bichig":"ᠹᠯᠥᠷᠠ","roman":"flöra","cyrillic":["Флора"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223132,"lang":"mn","bichig":"ᠹᠯᠧᠢᠲ","roman":"flēit","cyrillic":["флейт"],"en":"flute","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223133,"lang":"mn","bichig":"ᠹᠯᠧᠨ\u180Bᠰᠪᠦ\u180Bᠷᠭ","roman":"flēn1sbü1rg","cyrillic":["Фленсбург"],"en":"Flensburg","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
 {"id":53435,"lang":"mn","bichig":"ᠹᠯᠶᠤᠭᠡᠷ","roman":"flyuγer","cyrillic":["флюгер"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223134,"lang":"mn","bichig":"ᠹᠯᠶᠦ\u180Bᠣᠷᠢᠲ","roman":"flyü1orit","cyrillic":["флюорит"],"en":"fluorite","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53436,"lang":"mn","bichig":"ᠹᠲ\u180Bᠤᠷ","roman":"ft1ur","cyrillic":["фтор"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53437,"lang":"mn","bichig":"ᠹᠲ\u180Bᠤᠷᠢᠳ\u180B","roman":"ft1urid1","cyrillic":["фторид"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223135,"lang":"mn","bichig":"ᠹᠷᠠᠢᠪᠦ\u180Bᠷᠭ\u180B","roman":"fraibü1rγ1","cyrillic":["Фрайбург"],"en":"Freiburg im Breisgau","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
+{"id":223136,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠰ ᠫᠷᠧᠰᠰ","roman":"fran1s prēss","cyrillic":["Франс Пресс"],"en":"Agence France-Presse","kind":"name","names":["press"],"status":"unchecked"}
 {"id":200422,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠰᠢᠰ","roman":"fran1sis","cyrillic":["Франсис"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223137,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠰᠢᠻᠣ ᠭᠣᠢᠶ\u180Eᠠ","roman":"fran1sikho γoiy-a","cyrillic":["Франсиско Гойя"],"en":"Francisco Goya","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223138,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠰᠢᠻᠣ ᠹᠷᠠᠨ\u180Bᠻᠣ","roman":"fran1sikho fran1kho","cyrillic":["Франсиско Франко"],"en":"Francisco Franco","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":200423,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠲ\u180Bᠢᠰᠧᠻ","roman":"fran1t1isēkh","cyrillic":["Франтисэк"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223139,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠴᠠᠢᠽ","roman":"fran1čaiz","cyrillic":["франчайз"],"en":"franchise","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":200424,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠴᠧᠰᠻᠠ","roman":"fran1čēskha","cyrillic":["Франческа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200421,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠻ","roman":"fran1kh","cyrillic":["Франк"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53438,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠼ","roman":"fran1c","cyrillic":["франц"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":223140,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠻ","roman":"fran1kh","cyrillic":["франк"],"en":"Frank","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":223141,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠻᠯᠢᠨ\u180B ᠷᠦᠽᠸᠧᠯᠲ","roman":"fran1khlin1 rüzwēlt","cyrillic":["Франклин Рузвельт"],"en":"Franklin D. Roosevelt","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223142,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠻᠹᠦ\u180Bᠷᠲ","roman":"fran1khfü1rt","cyrillic":["Франкфурт"],"en":"Frankfurt","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
+{"id":53438,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠼ","roman":"fran1c","cyrillic":["франц"],"en":"French","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":108958,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠼ","roman":"fran1c","cyrillic":["Франц"],"en":"France","kind":"name","names":["country"],"code":"FR","status":"unchecked"}
+{"id":223143,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠼ᠆ᠫᠷᠦ\u180Bᠰᠰ\u180Eᠦᠨ ᠳᠠᠢᠨ","roman":"fran1c=prü1ss-ün dain","cyrillic":["Франц-Пруссийн дайн"],"en":"Franco-Prussian War","kind":"name","names":["event"],"status":"unchecked"}
+{"id":223144,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠼ\u180Eᠤᠨ ᠡᠨᠡᠳᠬᠡᠭ᠆ᠬᠢᠲᠠᠳ","roman":"fran1c-un enedkeg=kitad","cyrillic":["Францын Энэтхэг-Хятад"],"en":"French Indochina","kind":"name","names":["realm"],"status":"unchecked"}
 {"id":109234,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠼ\u180Eᠤᠨ ᠡᠮᠦᠨᠡᠳᠦ ᠨᠤᠲᠤᠭ ᠳᠡᠪᠢᠰᠬᠡᠷ","roman":"fran1c-un emünedü nutuγ debisker","cyrillic":["Францын өмнөд нутаг дэвсгэр"],"en":"French Southern Territories","kind":"name","names":["country"],"code":"TF","status":"unchecked"}
 {"id":109155,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠼ\u180Eᠤᠨ ᠫᠣᠯᠢᠨᠧᠽ","roman":"fran1c-un polinēz","cyrillic":["Францын Полинез"],"en":"French Polynesia","kind":"name","names":["country"],"code":"PF","status":"unchecked"}
+{"id":223145,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠼ\u180Eᠤᠨ ᠬᠤᠪᠢᠰᠬᠠᠯ","roman":"fran1c-un qubisqal","cyrillic":["Францын хувьсгал"],"en":"French Revolution","kind":"name","names":["event"],"status":"unchecked"}
 {"id":108973,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠼ\u180Eᠤᠨ ᠭᠸᠢᠠᠨᠠ","roman":"fran1c-un γwiana","cyrillic":["Францын Гвиана"],"en":"French Guiana","kind":"name","names":["country"],"code":"GF","status":"unchecked"}
+{"id":223146,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠼ\u180Eᠤᠨ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"fran1c-un tululduγan","cyrillic":["Францын тулалдаан"],"en":"Battle of France","kind":"name","names":["event"],"status":"unchecked"}
+{"id":223147,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠼᠢ","roman":"fran1ci","cyrillic":["франци"],"en":"francium","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53439,"lang":"mn","bichig":"ᠹᠷᠠᠨ\u180Bᠼᠴᠤᠳ","roman":"fran1cčud","cyrillic":["францчууд"],"kind":"form","pos":["noun"],"status":"unchecked"}
 {"id":53440,"lang":"mn","bichig":"ᠹᠷᠠᠬᠼᠯᠠᠬᠤ","roman":"fraqclaqu","cyrillic":["фракцлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":53441,"lang":"mn","bichig":"ᠹᠷᠠᠻ","roman":"frakh","cyrillic":["фрак"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53442,"lang":"mn","bichig":"ᠹᠷᠠᠻᠼ","roman":"frakhc","cyrillic":["фракц"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53443,"lang":"mn","bichig":"ᠹᠷᠠᠻᠼᠢ","roman":"frakhci","cyrillic":["фракци"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":200420,"lang":"mn","bichig":"ᠹᠷᠡᠢᠢᠹᠷᠠᠦᠢᠹᠦᠨ\u180Bᠱᠲ\u180Bᠠᠻᠠᠯᠪᠡᠷᠭ","roman":"freiifraüifün1št1akhalberg","cyrillic":["Фрайфрауфонштакэлбэрг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223148,"lang":"mn","bichig":"ᠹᠷᠢᠦ\u180Bᠯᠢ","roman":"friü1li","cyrillic":["Фриули"],"en":"Friuli","kind":"name","names":["region"],"within":{"region":[109023]},"status":"unchecked"}
+{"id":223149,"lang":"mn","bichig":"ᠹᠷᠢᠪᠦ\u180Bᠷᠭ","roman":"fribü1rg","cyrillic":["Фрибург"],"en":"Fribourg","kind":"name","names":["city","province"],"within":{"city":[108893],"province":[108893]},"status":"unchecked"}
+{"id":223150,"lang":"mn","bichig":"ᠹᠷᠢᠲ\u180Bᠠᠦ\u180Bᠨ\u180B","roman":"frit1aü1n1","cyrillic":["Фритаун"],"en":"Freetown","kind":"name","names":["capital"],"within":{"capital":[109207]},"status":"unchecked"}
+{"id":223151,"lang":"mn","bichig":"ᠹᠷᠢᠳ\u180Bᠷᠢᠾ ᠧᠪᠧᠷᠲ\u180Eᠦᠨ ᠰᠠᠩ","roman":"frid1rih ēbērt-ün sang","cyrillic":["Фридрих Эбертийн Сан"],"en":"Friedrich Ebert Foundation","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":157607,"lang":"mn","bichig":"ᠹᠷᠢᠳᠠ","roman":"frida","cyrillic":["Фрида"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":200427,"lang":"mn","bichig":"ᠹᠷᠢᠳᠤᠯᠢᠨ\u180Bᠪᠢᠯᠢᠭᠦᠨ","roman":"fridulin1biliγün","cyrillic":["Фридолинбилгүүн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223152,"lang":"mn","bichig":"ᠹᠷᠢᠽ","roman":"friz","cyrillic":["фриз"],"en":"Frisian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":223153,"lang":"mn","bichig":"ᠹᠷᠣᠢᠳ\u180B","roman":"froid1","cyrillic":["Фройд","Фрейд"],"en":"Sigmund Freud","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":53444,"lang":"mn","bichig":"ᠹᠷᠣᠢᠳᠢᠰᠲ","roman":"froidist","cyrillic":["фройдист"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53445,"lang":"mn","bichig":"ᠹᠷᠣᠨ\u180Bᠲ","roman":"fron1t","cyrillic":["фронт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":200428,"lang":"mn","bichig":"ᠹᠷᠣᠨ\u180Bᠽ","roman":"fron1z","cyrillic":["Фрунз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200429,"lang":"mn","bichig":"ᠹᠷᠣᠨ\u180Bᠽᠧ","roman":"fron1zē","cyrillic":["Фрунзе"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223154,"lang":"mn","bichig":"ᠹᠷᠦ\u180Bᠨ\u180Bᠽᠧ","roman":"frü1n1zē","cyrillic":["Фрунзе"],"en":"Mikhail Frunze","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223155,"lang":"mn","bichig":"ᠹᠷᠦ\u180Bᠻᠲ\u180Bᠣᠽ","roman":"frü1kht1oz","cyrillic":["фруктоз"],"en":"fructose","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223156,"lang":"mn","bichig":"ᠹᠷᠧᠨ\u180Bᠰᠢᠰ ᠪᠧᠻᠣᠨ\u180B","roman":"frēn1sis bēkhon1","cyrillic":["Фрэнсис Бэкон"],"en":"Francis Bacon","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223157,"lang":"mn","bichig":"ᠹᠷᠧᠰᠨᠣ\u180B","roman":"frēsno1","cyrillic":["Фресно"],"en":"Fresno","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":200425,"lang":"mn","bichig":"ᠹᠷᠧᠳ\u180Bᠳᠢᠶ\u180Bᠢᠰᠥᠨᠳᠡᠢ","roman":"frēd1diy1isöndei","cyrillic":["Фреддыесөнтэй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200426,"lang":"mn","bichig":"ᠹᠷᠧᠳᠧᠷᠢᠻᠠ","roman":"frēdērikha","cyrillic":["Фредерика"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223158,"lang":"mn","bichig":"ᠹᠷᠧᠽᠧᠷᠴᠢᠨ","roman":"frēzērčin","cyrillic":["фрезерчин"],"en":"milling machine operator","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":150571,"lang":"mn","bichig":"ᠹᠸᠢᠢᠽᠠ","roman":"fwiiza","cyrillic":["Фейза"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":157602,"lang":"mn","bichig":"ᠹᠸᠦᠳᠠᠷ","roman":"fwüdar","cyrillic":["Феодар"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":145276,"lang":"mn","bichig":"ᠹᠸᠦᠳᠤᠷ","roman":"fwüdur","cyrillic":["Феодор"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}

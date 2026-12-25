@@ -3,6 +3,7 @@
 {"id":170185,"lang":"mn","bichig":"ᠸᠠᠡᠰᠢᠻ","roman":"waesikh","cyrillic":["Варсик"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170064,"lang":"mn","bichig":"ᠸᠠᠢᠢᠯᠢᠨᠴᠢᠢ","roman":"waiilinčii","cyrillic":["Вайлинчий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53237,"lang":"mn","bichig":"ᠸᠠᠢᠪᠷᠠᠨᠽ","roman":"waibranz","cyrillic":["вайбранз"],"kind":"word","status":"unchecked"}
+{"id":222850,"lang":"mn","bichig":"ᠸᠠᠢᠮᠠᠷ","roman":"waimar","cyrillic":["Ваймар","Веймар"],"en":"Weimar","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
 {"id":53238,"lang":"mn","bichig":"ᠸᠠᠢᠯᠠᠩ","roman":"wailang","cyrillic":["вайлан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53239,"lang":"mn","bichig":"ᠸᠠᠢᠯᠢᠩᠵᠠ","roman":"wailingǰa","cyrillic":["вайланз"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53240,"lang":"mn","bichig":"ᠸᠠᠢᠳᠠᠷᠪᠠ","roman":"waidarba","cyrillic":["вайдарба"],"kind":"word","status":"unchecked"}
@@ -11,16 +12,26 @@
 {"id":53243,"lang":"mn","bichig":"ᠸᠠᠢᠳᠤᠷᠢᠶ\u180Eᠠ","roman":"waiduriy-a","cyrillic":["вайдурьяа"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":170203,"lang":"mn","bichig":"ᠸᠠᠢᠶᠠᠯᠧᠲ","roman":"waiyalēt","cyrillic":["Ваялет"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170067,"lang":"mn","bichig":"ᠸᠠᠢᠷᠾᠠᠨ","roman":"wairhan","cyrillic":["Вайрхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222851,"lang":"mn","bichig":"ᠸᠠᠦ\u180Bᠴᠧᠷ","roman":"waü1čēr","cyrillic":["ваучер"],"en":"voucher","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222852,"lang":"mn","bichig":"ᠸᠠᠨ\u180B ᠨᠠᠭᠤᠷ","roman":"wan1 naγur","cyrillic":["Ван нуур"],"en":"Lake Van","kind":"name","names":["lake"],"within":{"lake":[109252]},"status":"unchecked"}
+{"id":222853,"lang":"mn","bichig":"ᠸᠠᠨ\u180B\u180Aᠨ\u180B","roman":"wan1_n1","cyrillic":["ванн"],"en":"bathtub","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":170092,"lang":"mn","bichig":"ᠸᠠᠨ\u180B\u180Aᠭ\u180Eᠠ","roman":"wan1_γ-a","cyrillic":["Ванга"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222854,"lang":"mn","bichig":"ᠸᠠᠨ\u180Bᠲ\u180Bᠠ","roman":"wan1t1a","cyrillic":["Вантаа"],"en":"Vantaa","kind":"name","names":["city"],"within":{"city":[108948]},"status":"unchecked"}
 {"id":170101,"lang":"mn","bichig":"ᠸᠠᠨ\u180Bᠳᠠ","roman":"wan1da","cyrillic":["Ванда"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170135,"lang":"mn","bichig":"ᠸᠠᠨ\u180Bᠻᠢᠨ","roman":"wan1khin","cyrillic":["Ванкин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222855,"lang":"mn","bichig":"ᠸᠠᠨ\u180Bᠻᠦ\u180Bᠸᠧᠷ","roman":"wan1khü1wēr","cyrillic":["Ванкувер"],"en":"Vancouver","kind":"name","names":["city","island"],"within":{"city":[108883],"island":[108883]},"status":"unchecked"}
+{"id":222856,"lang":"mn","bichig":"ᠸᠠᠨ\u180Bᠻᠦ\u180Bᠸᠧᠷ ᠠᠷᠠᠯ","roman":"wan1khü1wēr aral","cyrillic":["Ванкувер арал"],"en":"Vancouver Island","kind":"name","names":["island"],"within":{"island":[108883]},"status":"unchecked"}
+{"id":222857,"lang":"mn","bichig":"ᠸᠠᠨᠠᠳᠢ","roman":"wanadi","cyrillic":["ванади"],"en":"vanadium","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":170132,"lang":"mn","bichig":"ᠸᠠᠨᠢᠢᠬᠦ\u180Bᠦ","roman":"waniiqü1ü","cyrillic":["Ванийхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170134,"lang":"mn","bichig":"ᠸᠠᠨᠢᠦ\u180Bᠱᠻᠠ","roman":"waniü1škha","cyrillic":["Ваниушка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222858,"lang":"mn","bichig":"ᠸᠠᠨᠢᠯᠢ","roman":"wanili","cyrillic":["Ваньли"],"en":"Wanli Emperor","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222859,"lang":"mn","bichig":"ᠸᠠᠨᠢᠯᠢ","roman":"wanili","cyrillic":["ваниль"],"en":"vanilla","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53244,"lang":"mn","bichig":"ᠸᠠᠨᠢᠯᠢᠨ","roman":"wanilin","cyrillic":["ванилин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53245,"lang":"mn","bichig":"ᠸᠠᠨᠢᠯᠯᠠ","roman":"wanilla","cyrillic":["ванилла"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":170133,"lang":"mn","bichig":"ᠸᠠᠨᠢᠰᠠ","roman":"wanisa","cyrillic":["Ваниса"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":115120,"lang":"mn","bichig":"ᠸᠠᠨᠢᠶ\u180Eᠠ","roman":"waniy-a","cyrillic":["Ваня","Ваньяа"],"kind":"name","names":["person"],"origin":["ru"],"bearers":96,"status":"unchecked"}
 {"id":170179,"lang":"mn","bichig":"ᠸᠠᠨᠢᠶ\u180Eᠠ","roman":"waniy-a","cyrillic":["Ванья"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222860,"lang":"mn","bichig":"ᠸᠠᠨᠢᠶᠠᠨ ᠶᠦᠩᠵᠢ","roman":"waniyan yüngǰi","cyrillic":["Ваньянь Юнжи"],"en":"Wanyan Yongji","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":115121,"lang":"mn","bichig":"ᠸᠠᠨᠢᠶᠠᠪᠠᠭᠠᠲᠤᠷ","roman":"waniyabaγatur","cyrillic":["Ванябаатар"],"kind":"name","names":["person"],"origin":["mn","ru"],"bearers":1,"status":"unchecked"}
 {"id":115123,"lang":"mn","bichig":"ᠸᠠᠨᠢᠶᠠᠬᠦ\u180Bᠦ","roman":"waniyaqü1ü","cyrillic":["Ваняхүү"],"kind":"name","names":["person"],"origin":["mn","ru"],"bearers":1,"status":"unchecked"}
 {"id":115122,"lang":"mn","bichig":"ᠸᠠᠨᠢᠶᠠᡀᠠᠭᠪᠠ","roman":"waniyalhaγba","cyrillic":["Ванялхагва"],"kind":"name","names":["person"],"origin":["bo","ru"],"bearers":1,"status":"unchecked"}
@@ -32,9 +43,15 @@
 {"id":148586,"lang":"mn","bichig":"ᠸᠠᠨᠧᠰᠰᠡ","roman":"wanēsse","cyrillic":["Ванэсса"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":170124,"lang":"mn","bichig":"ᠸᠠᠨᠧᠰᠰᠡ","roman":"wanēsse","cyrillic":["Ванесса"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170180,"lang":"mn","bichig":"ᠸᠠᠨᠧᠰᠰᠡᠪᠣᠯᠣᠷᠲᠤᠶᠠᠭ\u180Eᠠ","roman":"wanēssebolortuyaγ-a","cyrillic":["Ванэссаболортуяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222861,"lang":"mn","bichig":"ᠸᠠᠨᠳᠠᠯ","roman":"wandal","cyrillic":["вандал"],"en":"Vandal","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":53246,"lang":"mn","bichig":"ᠸᠠᠩ","roman":"wang","cyrillic":["ван"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":114983,"lang":"mn","bichig":"ᠸᠠᠩ","roman":"wang","cyrillic":["Ван"],"kind":"name","names":["person"],"origin":["zh"],"status":"unchecked"}
+{"id":222862,"lang":"mn","bichig":"ᠸᠠᠩ ᠬᠠᠨ","roman":"wang qan","cyrillic":["Ван хан"],"en":"Ong Khan","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222863,"lang":"mn","bichig":"ᠸᠠᠩ ᠭᠣᠨ","roman":"wang γon","cyrillic":["Ван Гон"],"en":"Wang Geon","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222864,"lang":"mn","bichig":"ᠸᠠᠩ ᠮᠠᠩ","roman":"wang mang","cyrillic":["Ван Ман"],"en":"Wang Mang","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":170090,"lang":"mn","bichig":"ᠸᠠᠩ᠆ᠡᠷᠳᠡᠨᠢ","roman":"wang=erdeni","cyrillic":["Ван-Эрдэнэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222865,"lang":"mn","bichig":"ᠸᠠᠩ\u180Eᠤᠨ ᠰᠦᠮ\u180Eᠡ","roman":"wang-un süm-e","cyrillic":["Вангийн сүм"],"en":"Wangiin Süm (Wangyemiao)","kind":"name","names":["city","temple"],"within":{"city":[21142],"temple":[21142,210800]},"status":"unchecked"}
+{"id":222866,"lang":"mn","bichig":"ᠸᠠᠩ\u180Eᠤᠨ ᠴᠠᠭᠠᠨ ᠠᠭᠤᠯᠠ","roman":"wang-un čaγan aγula","cyrillic":["Вангийн цагаан уул"],"en":"Vangiin Tsagaan Uul","kind":"name","names":["mountain"],"within":{"mountain":[108458]},"status":"unchecked"}
 {"id":165614,"lang":"mn","bichig":"ᠸᠠᠩᠪᠠᠨᡀᠠᠮᠤ","roman":"wangbanlhamu","cyrillic":["Банданлхам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170091,"lang":"mn","bichig":"ᠸᠠᠩᠪᠠᠶᠠᠷ","roman":"wangbayar","cyrillic":["Ванбаяр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":115058,"lang":"mn","bichig":"ᠸᠠᠩᠬᠠᠭᠠᠨ","roman":"wangqaγan","cyrillic":["Ванхаан"],"kind":"name","names":["person"],"origin":["mn","zh"],"status":"unchecked"}
@@ -70,6 +87,7 @@
 {"id":53250,"lang":"mn","bichig":"ᠸᠠᠩᠰᠡᠮᠪᠡᠷᠦ","roman":"wangsemberü","cyrillic":["вансэмбэрүү"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":115056,"lang":"mn","bichig":"ᠸᠠᠩᠰᠡᠮᠪᠡᠷᠦ","roman":"wangsemberü","cyrillic":["Вансэмбэрүү"],"kind":"name","names":["person"],"origin":["bo"],"bearers":87,"status":"unchecked"}
 {"id":165655,"lang":"mn","bichig":"ᠸᠠᠩᠰᠡᠮᠪᠡᠷᠦ","roman":"wangsemberü","cyrillic":["Бансэмбэрүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222867,"lang":"mn","bichig":"ᠸᠠᠩᠰᠡᠮᠪᠡᠷᠦ ᠴᠡᠴᠡᠭ","roman":"wangsemberü čečeg","cyrillic":["вансэмбэрүү цэцэг"],"en":"snow lotus","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":115118,"lang":"mn","bichig":"ᠸᠠᠩᠰᠢ","roman":"wangsi","cyrillic":["Ванши","Ванший"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":115119,"lang":"mn","bichig":"ᠸᠠᠩᠰᠢᠷᠨᠡᠩ","roman":"wangsirneng","cyrillic":["Ванширнэн"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
 {"id":170140,"lang":"mn","bichig":"ᠸᠠᠩᠰᠦ\u180Bᠮᠪᠦᠷ","roman":"wangsü1mbür","cyrillic":["Вансүмбэр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -81,6 +99,7 @@
 {"id":115057,"lang":"mn","bichig":"ᠸᠠᠩᠲᠡᠮᠦᠷ","roman":"wangtemür","cyrillic":["Вантөмөр"],"kind":"name","names":["person"],"origin":["mn","zh"],"bearers":11,"status":"unchecked"}
 {"id":170123,"lang":"mn","bichig":"ᠸᠠᠩᠲᠣᠭᠣᠰᠢ","roman":"wangtoγosi","cyrillic":["Вандууш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53251,"lang":"mn","bichig":"ᠸᠠᠩᠲᠤ","roman":"wangtu","cyrillic":["вант"],"kind":"word","status":"unchecked"}
+{"id":222868,"lang":"mn","bichig":"ᠸᠠᠩᠲᠤ ᠤᠯᠤᠰ","roman":"wangtu ulus","cyrillic":["вант улс"],"en":"principality, kingdom","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":170102,"lang":"mn","bichig":"ᠸᠠᠩᠳᠠ","roman":"wangda","cyrillic":["Вандаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53252,"lang":"mn","bichig":"ᠸᠠᠩᠳᠠᠨ","roman":"wangdan","cyrillic":["вандан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":114998,"lang":"mn","bichig":"ᠸᠠᠩᠳᠠᠨ","roman":"wangdan","cyrillic":["Вандан","Ваандан"],"kind":"name","names":["person"],"origin":["bo"],"bearers":82,"status":"unchecked"}
@@ -192,6 +211,7 @@
 {"id":115094,"lang":"mn","bichig":"ᠸᠠᠩᠴᠢᠨᠨᠣᠷᠪᠤ","roman":"wangčinnorbu","cyrillic":["Ванчинноров"],"kind":"name","names":["person"],"origin":["bo"],"bearers":6,"status":"unchecked"}
 {"id":170157,"lang":"mn","bichig":"ᠸᠠᠩᠴᠢᠨᠪᠠᠭᠠᠲᠤᠷ","roman":"wangčinbaγatur","cyrillic":["Ванчинбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":115079,"lang":"mn","bichig":"ᠸᠠᠩᠴᠢᠨᠪᠠᠯ","roman":"wangčinbal","cyrillic":["Ванчинбал"],"kind":"name","names":["person"],"origin":["bo"],"bearers":4,"status":"unchecked"}
+{"id":222869,"lang":"mn","bichig":"ᠸᠠᠩᠴᠢᠨᠪᠠᠯ\u180Eᠤᠨ ᠭᠤᠯᠠᠷᠠᠩᠰᠠ","roman":"wangčinbal-un γularangsa","cyrillic":["Ванчинбалын Гуларанс"],"en":"Vanchinbalyn Gularans","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":115080,"lang":"mn","bichig":"ᠸᠠᠩᠴᠢᠨᠪᠠᠯᠪᠠᠷ","roman":"wangčinbalbar","cyrillic":["Ванчинбалбар"],"kind":"name","names":["person"],"origin":["bo"],"bearers":2,"status":"unchecked"}
 {"id":115078,"lang":"mn","bichig":"ᠸᠠᠩᠴᠢᠨᠪᠠᠵᠠᠷ","roman":"wangčinbaǰar","cyrillic":["Ванчинбазар"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":15,"status":"unchecked"}
 {"id":115081,"lang":"mn","bichig":"ᠸᠠᠩᠴᠢᠨᠪᠠᠶᠠᠷ","roman":"wangčinbayar","cyrillic":["Ванчинбаяр"],"kind":"name","names":["person"],"origin":["mn","bo"],"status":"unchecked"}
@@ -276,6 +296,7 @@
 {"id":115072,"lang":"mn","bichig":"ᠸᠠᠩᠴᠤᠭ\u180Cᠷᠢᠨᠴᠢᠨ","roman":"wangčuγ2rinčin","cyrillic":["Ванчигринчэн","Ванчигрэнцэн","Ванчигринчин","Ванчигринчен","Ванчигренчин","Ванчигринцэн","Ваанчигринчэн"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":170152,"lang":"mn","bichig":"ᠸᠠᠩᠴᠤᠭ\u180Cᠷᠢᠨᠴᠢᠨ","roman":"wangčuγ2rinčin","cyrillic":["Ванчигрэнчин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":115066,"lang":"mn","bichig":"ᠸᠠᠩᠴᠤᠭ\u180Cᡀᠠᠮᠤ","roman":"wangčuγ2lhamu","cyrillic":["Ванчиглхам","Ваанчиглхам"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
+{"id":222870,"lang":"mn","bichig":"ᠸᠠᠩᠴᠤᠭ\u180Eᠤᠨ ᠭᠣᠮᠪᠣᠰᠦ\u180Bᠷᠦᠩ","roman":"wangčuγ-un γombosü1rüng","cyrillic":["Ваанчигийн Гомбосүрэн"],"en":"Vaanchigiin Gombosüren","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":170177,"lang":"mn","bichig":"ᠸᠠᠩᠴᠦᠭ\u180Aᠨᠣᠷᠪᠤ","roman":"wangčüγ_norbu","cyrillic":["Ванчугноров"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":164437,"lang":"mn","bichig":"ᠸᠠᠩᠴᠦᠭᠮ\u180Eᠠ","roman":"wangčüγm-a","cyrillic":["Баанчигмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53258,"lang":"mn","bichig":"ᠸᠠᠩᠵᠠ","roman":"wangǰa","cyrillic":["ванз"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -295,12 +316,14 @@
 {"id":170137,"lang":"mn","bichig":"ᠸᠠᠩᠷᠠᠯᠮ\u180Eᠠ","roman":"wangralm-a","cyrillic":["Ванралмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170089,"lang":"mn","bichig":"ᠸᠠᠩᠸᠴᠢᠷ","roman":"wangwčir","cyrillic":["Ван-Очир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53259,"lang":"mn","bichig":"ᠸᠠᠬᠤᠮ","roman":"waqum","cyrillic":["вакуум"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222871,"lang":"mn","bichig":"ᠸᠠᠬᠤᠮ ᠴᠣᠩᠬᠤ","roman":"waqum čongqu","cyrillic":["вакуум цонх"],"en":"double-glazed window","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":53260,"lang":"mn","bichig":"ᠸᠠᠬᠲᠷᠠ","roman":"waqtra","cyrillic":["вактра"],"kind":"word","status":"unchecked"}
 {"id":53261,"lang":"mn","bichig":"ᠸᠠᠬᠼᠢᠨᠵᠢᠬᠤ","roman":"waqcinǰiqu","cyrillic":["вакцинжих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":53262,"lang":"mn","bichig":"ᠸᠠᠬᠼᠢᠨᠵᠢᠭᠤᠯᠤᠯᠲᠠ","roman":"waqcinǰiγululta","cyrillic":["вакцинжуулалт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53263,"lang":"mn","bichig":"ᠸᠠᠬᠼᠢᠨᠵᠢᠭᠤᠯᠬᠤ","roman":"waqcinǰiγulqu","cyrillic":["вакцинжуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":53264,"lang":"mn","bichig":"ᠸᠠᠭ","roman":"waγ","cyrillic":["вааг"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":53265,"lang":"mn","bichig":"ᠸᠠᠭᠠᠯ","roman":"waγal","cyrillic":["ваал"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222872,"lang":"mn","bichig":"ᠸᠠᠭᠠᠯ","roman":"waγal","cyrillic":["Ваал"],"en":"Vaal","kind":"name","names":["river"],"within":{"river":[109292]},"status":"unchecked"}
 {"id":53266,"lang":"mn","bichig":"ᠸᠠᠭᠠᠯᠠᠬᠤ","roman":"waγalaqu","cyrillic":["ваагалах","ваалах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":53267,"lang":"mn","bichig":"ᠸᠠᠭᠠᠲᠤᠬᠤ","roman":"waγatuqu","cyrillic":["ваатах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":53268,"lang":"mn","bichig":"ᠸᠠᠭᠠᠷ","roman":"waγar","cyrillic":["ваар"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -321,6 +344,7 @@
 {"id":170046,"lang":"mn","bichig":"ᠸᠠᠮᠪᠠᠪᠤᠶᠤ","roman":"wambabuyu","cyrillic":["Ваамбабуюу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53278,"lang":"mn","bichig":"ᠸᠠᠮᠫᠢᠷ","roman":"wampir","cyrillic":["вампир"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53279,"lang":"mn","bichig":"ᠸᠠᠮᠯᠢ","roman":"wamli","cyrillic":["вамли"],"kind":"word","status":"unchecked"}
+{"id":222873,"lang":"mn","bichig":"ᠸᠠᠯᠠᠬᠢ","roman":"walaqi","cyrillic":["Валахи","Валах"],"en":"Wallachia","kind":"name","names":["region"],"within":{"region":[109178]},"status":"unchecked"}
 {"id":53280,"lang":"mn","bichig":"ᠸᠠᠯᠡᠨᠲ","roman":"walent","cyrillic":["валент"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53281,"lang":"mn","bichig":"ᠸᠠᠯᠡᠷᠢᠶᠠᠨ","roman":"waleriyan","cyrillic":["валериан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":170043,"lang":"mn","bichig":"ᠸᠠᠯᠢ\u180Eᠠ","roman":"wali-a","cyrillic":["Ваалиа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -329,14 +353,21 @@
 {"id":170086,"lang":"mn","bichig":"ᠸᠠᠯᠢᠨ\u180Bᠲ\u180Bᠢᠨ","roman":"walin1t1in","cyrillic":["Валэнтин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170078,"lang":"mn","bichig":"ᠸᠠᠯᠢᠨ\u180Bᠲ\u180Bᠢᠨᠠ","roman":"walin1t1ina","cyrillic":["Валинтина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170077,"lang":"mn","bichig":"ᠸᠠᠯᠢᠨ\u180Eᠠ","roman":"walin-a","cyrillic":["Валийнаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222874,"lang":"mn","bichig":"ᠸᠠᠯᠢᠫᠠᠷᠠᠢᠰᠣ\u180B","roman":"waliparaiso1","cyrillic":["Вальпараисо"],"en":"Valparaíso","kind":"name","names":["city","province"],"within":{"city":[108900],"province":[108900]},"status":"unchecked"}
 {"id":53282,"lang":"mn","bichig":"ᠸᠠᠯᠢᠰ","roman":"walis","cyrillic":["вальс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":170085,"lang":"mn","bichig":"ᠸᠠᠯᠢᠰ","roman":"walis","cyrillic":["Вальс"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222875,"lang":"mn","bichig":"ᠸᠠᠯᠢᠲ\u180Bᠧᠷ ᠰᠻᠣᠲ\u180Bᠲ","roman":"walit1ēr skhot1t","cyrillic":["Вальтер Скотт"],"en":"Walter Scott","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":170083,"lang":"mn","bichig":"ᠸᠠᠯᠢᠳᠢ","roman":"walidi","cyrillic":["Вальди"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":114980,"lang":"mn","bichig":"ᠸᠠᠯᠢᠶ\u180Eᠠ","roman":"waliy-a","cyrillic":["Валя","Вальяа","Валья","Валиа"],"kind":"name","names":["person"],"origin":["ru"],"bearers":87,"status":"unchecked"}
 {"id":114982,"lang":"mn","bichig":"ᠸᠠᠯᠢᠶᠠᠬᠦ\u180Bᠦ","roman":"waliyaqü1ü","cyrillic":["Валяхүү"],"kind":"name","names":["person"],"origin":["mn","ru"],"bearers":2,"status":"unchecked"}
 {"id":114981,"lang":"mn","bichig":"ᠸᠠᠯᠢᠶᠠᠰᠦ\u180Bᠷᠦᠩ","roman":"waliyasü1rüng","cyrillic":["Валясүрэн"],"kind":"name","names":["person"],"origin":["bo","ru"],"bearers":2,"status":"unchecked"}
+{"id":222876,"lang":"mn","bichig":"ᠸᠠᠯᠢᠶᠠᠳᠣᠯᠢᠳ","roman":"waliyadolid","cyrillic":["Вальядолид"],"en":"Valladolid","kind":"name","names":["city"],"within":{"city":[108943]},"status":"unchecked"}
 {"id":170084,"lang":"mn","bichig":"ᠸᠠᠯᠢᠻᠠ","roman":"walikha","cyrillic":["Валька"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53283,"lang":"mn","bichig":"ᠸᠠᠯᠦ\u180Bᠲ","roman":"walü1t","cyrillic":["валют"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222877,"lang":"mn","bichig":"ᠸᠠᠯᠦ\u180Bᠲ ᠰᠣᠯᠢᠬᠤ","roman":"walü1t soliqu","cyrillic":["валют солих"],"en":"to change currency","kind":"phrase","pos":["verb"],"status":"unchecked"}
+{"id":222878,"lang":"mn","bichig":"ᠸᠠᠯᠦ\u180Bᠲ\u180Eᠤᠨ ᠨᠥᠭᠡᠴᠡ","roman":"walü1t-un nögeče","cyrillic":["валютын нөөц"],"en":"foreign exchange reserves","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222879,"lang":"mn","bichig":"ᠸᠠᠯᠦ\u180Bᠲ\u180Eᠤᠨ ᠬᠠᠩᠰᠢ","roman":"walü1t-un qangsi","cyrillic":["валютын ханш"],"en":"exchange rate","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222880,"lang":"mn","bichig":"ᠸᠠᠯᠧᠨ\u180Bᠰᠢ","roman":"walēn1si","cyrillic":["Валенси","Валенсиа"],"en":"Valencia","kind":"name","names":["city","province"],"within":{"city":[108943],"province":[108943]},"status":"unchecked"}
 {"id":141014,"lang":"mn","bichig":"ᠸᠠᠯᠧᠨ\u180Bᠲ\u180Bᠢᠨᠠ","roman":"walēn1t1ina","cyrillic":["Валентина"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
 {"id":114978,"lang":"mn","bichig":"ᠸᠠᠯᠧᠨᠲ\u180Bᠢᠨ","roman":"walēnt1in","cyrillic":["Валентин"],"kind":"name","names":["person"],"origin":["ru"],"bearers":3,"status":"unchecked"}
 {"id":170073,"lang":"mn","bichig":"ᠸᠠᠯᠧᠨᠲ\u180Bᠢᠨᠡᠲᠤᠶᠠᠭ\u180Eᠠ","roman":"walēnt1inetuyaγ-a","cyrillic":["Валентинатуяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -346,6 +377,8 @@
 {"id":170076,"lang":"mn","bichig":"ᠸᠠᠯᠧᠷᠢᠶ\u180Eᠠ","roman":"walēriy-a","cyrillic":["Валерие"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170075,"lang":"mn","bichig":"ᠸᠠᠯᠧᠷᠢᠶᠠᠨ","roman":"walēriyan","cyrillic":["Валериан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170081,"lang":"mn","bichig":"ᠸᠠᠯᠮᠢᠻᠢ","roman":"walmikhi","cyrillic":["Валмики"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222881,"lang":"mn","bichig":"ᠸᠠᠯᠯᠣᠨᠢ","roman":"walloni","cyrillic":["Валлони"],"en":"Wallonia","kind":"name","names":["region","province"],"within":{"region":[108849],"province":[108849]},"status":"unchecked"}
+{"id":222882,"lang":"mn","bichig":"ᠸᠠᠯᠯᠧᠲ\u180Bᠲ\u180Bᠠ","roman":"wallēt1t1a","cyrillic":["Валлетта"],"en":"Valletta","kind":"name","names":["capital"],"within":{"capital":[109111]},"status":"unchecked"}
 {"id":170068,"lang":"mn","bichig":"ᠸᠠᠯᠲᠠᠨ","roman":"waltan","cyrillic":["Валдан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170071,"lang":"mn","bichig":"ᠸᠠᠯᠳᠢᠢ","roman":"waldii","cyrillic":["Валдий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170072,"lang":"mn","bichig":"ᠸᠠᠯᠳᠢᠷᠮ\u180Eᠠ","roman":"waldirm-a","cyrillic":["Валдирмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -354,25 +387,36 @@
 {"id":170080,"lang":"mn","bichig":"ᠸᠠᠯᠶᠠ","roman":"walya","cyrillic":["Валия"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170087,"lang":"mn","bichig":"ᠸᠠᠯᠶᠦ\u180Bᠲ","roman":"walyü1t","cyrillic":["Валют"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170079,"lang":"mn","bichig":"ᠸᠠᠯᠸᠷᠢᠶ\u180Eᠠ","roman":"walwriy-a","cyrillic":["Валираа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222883,"lang":"mn","bichig":"ᠸᠠᠰᠠ","roman":"wasa","cyrillic":["Вааса"],"en":"Vaasa","kind":"name","names":["city"],"within":{"city":[108948]},"status":"unchecked"}
 {"id":115124,"lang":"mn","bichig":"ᠸᠠᠰᠢᠯᠢ","roman":"wasili","cyrillic":["Василий"],"kind":"name","names":["person"],"origin":["ru"],"bearers":1,"status":"unchecked"}
 {"id":140404,"lang":"mn","bichig":"ᠸᠠᠰᠢᠯᠢ","roman":"wasili","cyrillic":["Василь"],"kind":"name","names":["person"],"bearers":12,"status":"unchecked"}
 {"id":170192,"lang":"mn","bichig":"ᠸᠠᠰᠢᠯᠢ","roman":"wasili","cyrillic":["Васийль"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170193,"lang":"mn","bichig":"ᠸᠠᠰᠢᠯᠢ","roman":"wasili","cyrillic":["Васил"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170194,"lang":"mn","bichig":"ᠸᠠᠰᠢᠯᠢ","roman":"wasili","cyrillic":["Васила"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222884,"lang":"mn","bichig":"ᠸᠠᠰᠢᠯᠢ ᠸᠠᠰᠢᠯᠢᠶᠧᠸ","roman":"wasili wasiliyēw","cyrillic":["Василий Васильев"],"en":"Vasily Vasilyev","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":170195,"lang":"mn","bichig":"ᠸᠠᠰᠢᠯᠢᠰᠠ","roman":"wasilisa","cyrillic":["Василиса"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170196,"lang":"mn","bichig":"ᠸᠠᠰᠢᠯᠢᠶᠧᠧᠨ\u180Eᠠ","roman":"wasiliyēēn-a","cyrillic":["Васильевна"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222885,"lang":"mn","bichig":"ᠸᠠᠰᠢᠯᠧᠸᠰᠻᠢ","roman":"wasilēwskhi","cyrillic":["Василевский"],"en":"Aleksandr Vasilevsky","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":115125,"lang":"mn","bichig":"ᠸᠠᠰᠤᠪᠠᠨᠳᠤ","roman":"wasubandu","cyrillic":["Васубанду"],"kind":"name","names":["person"],"origin":["sa"],"status":"unchecked"}
 {"id":153004,"lang":"mn","bichig":"ᠸᠠᠰᠤᠳᠠᠷᠢ","roman":"wasudari","cyrillic":["Васударь"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":170199,"lang":"mn","bichig":"ᠸᠠᠰᠤᠳᠠᠷᠢ","roman":"wasudari","cyrillic":["Васуударь"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222886,"lang":"mn","bichig":"ᠸᠠᠰᠧᠳᠠ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"wasēda yeke surγaγuli","cyrillic":["Васэда их сургууль","Васеда их сургууль"],"en":"Waseda University","kind":"name","names":["school"],"status":"unchecked"}
+{"id":222887,"lang":"mn","bichig":"ᠸᠠᠰᠨᠧᠼᠣᠸ","roman":"wasnēcow","cyrillic":["Васнецов"],"en":"Viktor Vasnetsov","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":170198,"lang":"mn","bichig":"ᠸᠠᠰᠯᠢ","roman":"wasli","cyrillic":["Васли"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222888,"lang":"mn","bichig":"ᠸᠠᠰᠰᠠᠹ","roman":"wassaf","cyrillic":["Вассаф"],"en":"Wassaf","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":115126,"lang":"mn","bichig":"ᠸᠠᠰᠶᠠ","roman":"wasya","cyrillic":["Вася"],"kind":"name","names":["person"],"origin":["kk"],"bearers":3,"status":"unchecked"}
 {"id":170197,"lang":"mn","bichig":"ᠸᠠᠰᠻᠠ","roman":"waskha","cyrillic":["Васка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222889,"lang":"mn","bichig":"ᠸᠠᠰᠻᠣ ᠳᠠ ᠭᠠᠮᠠ","roman":"waskho da γama","cyrillic":["Васко да Гама"],"en":"Vasco da Gama","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222890,"lang":"mn","bichig":"ᠸᠠᠱ\u180Cᠢᠩᠲ\u180Bᠣᠨ\u180B","roman":"wašingt1on1","cyrillic":["Вашингтон"],"en":"Washington","kind":"name","names":["capital","province"],"within":{"capital":[109266],"province":[109266]},"status":"unchecked"}
+{"id":222891,"lang":"mn","bichig":"ᠸᠠᠱ\u180Cᠢᠩᠲ\u180Bᠣᠨ\u180B ᠫᠣᠰᠲ","roman":"wašingt1on1 post","cyrillic":["Вашингтон Пост"],"en":"The Washington Post","kind":"name","names":["press"],"status":"unchecked"}
 {"id":170056,"lang":"mn","bichig":"ᠸᠠᠱᠠ","roman":"waša","cyrillic":["Вааш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170201,"lang":"mn","bichig":"ᠸᠠᠱᠢᠢ","roman":"waš.ii","cyrillic":["Ваший"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170202,"lang":"mn","bichig":"ᠸᠠᠱᠨᠠᠢ","roman":"wašnai","cyrillic":["Вашнай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170200,"lang":"mn","bichig":"ᠸᠠᠲ\u180Bᠠᠷᠦ","roman":"wat1arü","cyrillic":["Ватарү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":109272,"lang":"mn","bichig":"ᠸᠠᠲ\u180Bᠢᠻᠠᠨ\u180B","roman":"wat1ikhan1","cyrillic":["Ватикан"],"en":"Vatican City","kind":"name","names":["country"],"code":"VA","status":"unchecked"}
+{"id":109272,"lang":"mn","bichig":"ᠸᠠᠲ\u180Bᠢᠻᠠᠨ\u180B","roman":"wat1ikhan1","cyrillic":["Ватикан"],"en":"Vatican City","kind":"name","names":["country","capital"],"code":"VA","within":{"capital":[109272]},"status":"unchecked"}
 {"id":109273,"lang":"mn","bichig":"ᠸᠠᠲ\u180Bᠢᠻᠠᠨ\u180B ᠤᠯᠤᠰ","roman":"wat1ikhan1 ulus","cyrillic":["Ватикан Улс"],"en":"Vatican City State","kind":"name","names":["country"],"code":"VA","status":"unchecked"}
+{"id":222892,"lang":"mn","bichig":"ᠸᠠᠲ\u180Bᠧᠷᠯᠣ\u180B","roman":"wat1ērlo1","cyrillic":["Ватерлоо"],"en":"Waterloo","kind":"name","names":["city"],"within":{"city":[108849]},"status":"unchecked"}
+{"id":222893,"lang":"mn","bichig":"ᠸᠠᠲ\u180Bᠧᠷᠯᠣ\u180B\u180Eᠶᠢᠨ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"wat1ērlo1-yin tululduγan","cyrillic":["Ватерлоогийн тулалдаан"],"en":"Battle of Waterloo","kind":"name","names":["event"],"status":"unchecked"}
 {"id":53284,"lang":"mn","bichig":"ᠸᠠᠲ\u180Bᠲ","roman":"wat1t","cyrillic":["ватт"],"short":["Вт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53285,"lang":"mn","bichig":"ᠸᠠᠲᠠᠢ","roman":"watai","cyrillic":["ваатай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":53286,"lang":"mn","bichig":"ᠸᠠᠲᠤᠮ","roman":"watum","cyrillic":["ватум"],"kind":"word","status":"unchecked"}
@@ -385,6 +429,7 @@
 {"id":170059,"lang":"mn","bichig":"ᠸᠠᠳᠢᠮ","roman":"wadim","cyrillic":["Вадим"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170060,"lang":"mn","bichig":"ᠸᠠᠳᠢᠮ\u180Eᠠ","roman":"wadim-a","cyrillic":["Вадьмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170061,"lang":"mn","bichig":"ᠸᠠᠳᠢᠷᠠᠭᠴᠠ","roman":"wadiraγča","cyrillic":["Вадьрагчаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222894,"lang":"mn","bichig":"ᠸᠠᠳᠦ\u180Bᠼ","roman":"wadü1c","cyrillic":["Вадуц"],"en":"Vaduz","kind":"name","names":["capital"],"within":{"capital":[109064]},"status":"unchecked"}
 {"id":170062,"lang":"mn","bichig":"ᠸᠠᠵᠠ","roman":"waǰa","cyrillic":["Важаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170063,"lang":"mn","bichig":"ᠸᠠᠵᠢᠩᠭ\u180B\u180Eᠠ","roman":"waǰingγ1-a","cyrillic":["Важингаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53293,"lang":"mn","bichig":"ᠸᠠᠵᠢᠭᠢᠨ","roman":"waǰiγin","cyrillic":["важгин"],"kind":"word","status":"unchecked"}
@@ -393,9 +438,11 @@
 {"id":152993,"lang":"mn","bichig":"ᠸᠠᠶᠢᠶᠤᠯᠧᠲ","roman":"wayiyulēt","cyrillic":["Вайлет"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":170066,"lang":"mn","bichig":"ᠸᠠᠶᠢᠶᠤᠯᠧᠲ","roman":"wayiyulēt","cyrillic":["Вайолет"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170065,"lang":"mn","bichig":"ᠸᠠᠶᠢᠶᠤᠯᠸᠲ","roman":"wayiyulwt","cyrillic":["Вайлот"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222895,"lang":"mn","bichig":"ᠸᠠᠶᠣᠮᠢᠩ","roman":"wayoming","cyrillic":["Вайоминг"],"en":"Wyoming","kind":"name","names":["province"],"within":{"province":[109266]},"status":"unchecked"}
 {"id":53296,"lang":"mn","bichig":"ᠸᠠᠶᠤᠤ","roman":"wayuu","cyrillic":["вааюу"],"kind":"word","status":"unchecked"}
 {"id":53297,"lang":"mn","bichig":"ᠸᠠᠷ","roman":"war","cyrillic":["вар"],"kind":"word","status":"unchecked"}
 {"id":53298,"lang":"mn","bichig":"ᠸᠠᠷᠠᠨ","roman":"waran","cyrillic":["варан"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222896,"lang":"mn","bichig":"ᠸᠠᠷᠠᠨᠠᠰᠢ","roman":"waranasi","cyrillic":["Варанаси","Варанас"],"en":"Varanasi","kind":"name","names":["city"],"within":{"city":[109014]},"status":"unchecked"}
 {"id":170183,"lang":"mn","bichig":"ᠸᠠᠷᠢᠨ\u180Eᠠ","roman":"warin-a","cyrillic":["Варийна"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170181,"lang":"mn","bichig":"ᠸᠠᠷᠢᠶᠠᠨ\u180Cᠵᠠᠪ","roman":"wariyan2ǰab","cyrillic":["Варианжав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53299,"lang":"mn","bichig":"ᠸᠠᠷᠢᠶᠠᠨᠲ","roman":"wariyant","cyrillic":["вариант"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -403,19 +450,31 @@
 {"id":53300,"lang":"mn","bichig":"ᠸᠠᠷᠢᠶᠧᠲ\u180Bᠧ","roman":"wariyēt1ē","cyrillic":["варьете"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53301,"lang":"mn","bichig":"ᠸᠠᠷᠣᠣ","roman":"waroo","cyrillic":["вароо"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53302,"lang":"mn","bichig":"ᠸᠠᠷᠤᠨ\u180Eᠠ","roman":"warun-a","cyrillic":["Варуна"],"en":"Varuna","kind":"name","names":["deity"],"status":"unchecked"}
+{"id":222897,"lang":"mn","bichig":"ᠸᠠᠷᠧᠭᠧᠮ","roman":"warēγēm","cyrillic":["Варегем"],"en":"Waregem","kind":"name","names":["city"],"within":{"city":[108849]},"status":"unchecked"}
+{"id":222898,"lang":"mn","bichig":"ᠸᠠᠷᠨᠠ","roman":"warna","cyrillic":["Варна"],"en":"Varna","kind":"name","names":["city","province"],"within":{"city":[108853],"province":[108853]},"status":"unchecked"}
+{"id":222899,"lang":"mn","bichig":"ᠸᠠᠷᠨᠠ\u180Eᠶᠢᠨ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"warna-yin tululduγan","cyrillic":["Варнагийн тулалдаан"],"en":"Battle of Varna","kind":"name","names":["event"],"status":"unchecked"}
 {"id":170184,"lang":"mn","bichig":"ᠸᠠᠷᠨᠢᠱᠻᠠ","roman":"warniškha","cyrillic":["Варнышка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53303,"lang":"mn","bichig":"ᠸᠠᠷᠯᠠᠩ","roman":"warlang","cyrillic":["варлан"],"kind":"word","status":"unchecked"}
 {"id":170191,"lang":"mn","bichig":"ᠸᠠᠷᠱᠠ","roman":"warša","cyrillic":["Варщаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":153003,"lang":"mn","bichig":"ᠸᠠᠷᠱᠠᠪᠠᠵᠠᠷ","roman":"waršabaǰar","cyrillic":["Варшаабазар"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
-{"id":53304,"lang":"mn","bichig":"ᠸᠠᠷᠱᠠᠸ","roman":"waršaw","cyrillic":["Варшав"],"en":"Warsaw","kind":"name","names":["capital"],"status":"unchecked"}
+{"id":53304,"lang":"mn","bichig":"ᠸᠠᠷᠱᠠᠸ","roman":"waršaw","cyrillic":["Варшав"],"en":"Warsaw","kind":"name","names":["capital"],"within":{"capital":[109162]},"status":"unchecked"}
 {"id":170187,"lang":"mn","bichig":"ᠸᠠᠷᠱᠠᠸ","roman":"waršaw","cyrillic":["Варшав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222900,"lang":"mn","bichig":"ᠸᠠᠷᠱᠠᠸ\u180Eᠤᠨ ᠪᠣᠰᠤᠯᠭ\u180Eᠠ","roman":"waršaw-un bosulγ-a","cyrillic":["Варшавын бослого"],"en":"Warsaw Uprising","kind":"name","names":["event"],"status":"unchecked"}
+{"id":222901,"lang":"mn","bichig":"ᠸᠠᠷᠱᠠᠸ\u180Eᠤᠨ ᠭᠡᠷ\u180Eᠡ","roman":"waršaw-un ger-e","cyrillic":["Варшавын гэрээ"],"en":"Warsaw Pact","kind":"name","names":["event"],"status":"unchecked"}
+{"id":222902,"lang":"mn","bichig":"ᠸᠠᠷᠱᠠᠸ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"waršaw-un yeke surγaγuli","cyrillic":["Варшавын их сургууль"],"en":"University of Warsaw","kind":"name","names":["school"],"status":"unchecked"}
 {"id":170188,"lang":"mn","bichig":"ᠸᠠᠷᠱᠢᠢᠬᠦ\u180Bᠦ","roman":"warš.iiqü1ü","cyrillic":["Варшийхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170189,"lang":"mn","bichig":"ᠸᠠᠷᠱᠢᠯ","roman":"warš.il","cyrillic":["Варшил"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170190,"lang":"mn","bichig":"ᠸᠠᠷᠱᠢᠯᠣᠸ","roman":"warš.ilow","cyrillic":["Варшилов"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222903,"lang":"mn","bichig":"ᠸᠠᠷᠲ\u180Bᠠ","roman":"wart1a","cyrillic":["Варта"],"en":"Warta","kind":"name","names":["river"],"within":{"river":[109162]},"status":"unchecked"}
+{"id":222904,"lang":"mn","bichig":"ᠸᠠᠷᠳᠠᠷ","roman":"wardar","cyrillic":["Вардар"],"en":"Vardar","kind":"name","names":["river"],"within":{"river":[108987,109096]},"status":"unchecked"}
 {"id":170186,"lang":"mn","bichig":"ᠸᠠᠷᠴᠢᠨ","roman":"warčin","cyrillic":["Варчин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222905,"lang":"mn","bichig":"ᠸᠠᠸᠢᠯᠣᠨ\u180B","roman":"wawilon1","cyrillic":["Вавилон"],"en":"Babylonia","kind":"name","names":["realm","city","monument"],"within":{"city":[109017],"monument":[109017]},"status":"unchecked"}
+{"id":222906,"lang":"mn","bichig":"ᠸᠠᠸᠢᠯᠣᠨ\u180B","roman":"wawilon1","cyrillic":["вавилон"],"en":"Babylonian","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":53305,"lang":"mn","bichig":"ᠸᠠᠸᠢᠯᠣᠨ\u180Bᠴᠤᠳ","roman":"wawilon1čud","cyrillic":["вавилончууд"],"kind":"form","pos":["noun"],"status":"unchecked"}
-{"id":53306,"lang":"mn","bichig":"ᠸᠠᠹᠯᠢ","roman":"wafli","cyrillic":["вафли"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":53306,"lang":"mn","bichig":"ᠸᠠᠹᠯᠢ","roman":"wafli","cyrillic":["вафль","вафли"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222907,"lang":"mn","bichig":"ᠸᠠᠻᠠᠶᠠᠮᠠ","roman":"wakhayama","cyrillic":["Вакаяма"],"en":"Wakayama","kind":"name","names":["city","province"],"within":{"city":[109030],"province":[109030]},"status":"unchecked"}
 {"id":53307,"lang":"mn","bichig":"ᠸᠠᠻᠴᠢᠨ\u180B","roman":"wakhčin1","cyrillic":["вакцин"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222908,"lang":"mn","bichig":"ᠸᠠᠻᠴᠢᠨ\u180B ᠬᠢᠬᠦ","roman":"wakhčin1 kikü","cyrillic":["вакцин хийх"],"en":"to vaccinate","kind":"phrase","pos":["verb"],"status":"unchecked"}
 {"id":53308,"lang":"mn","bichig":"ᠸᠠᠻᠻᠦ\u180Bᠮ","roman":"wakhkhü1m","cyrillic":["ваккум"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":170042,"lang":"mn","bichig":"ᠸᠠᠽ","roman":"waz","cyrillic":["Вааз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53309,"lang":"mn","bichig":"ᠸᠠᠽᠡᠯᠢᠨᠳᠠᠬᠤ","roman":"wazelindaqu","cyrillic":["вазелиндах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -429,15 +488,29 @@
 {"id":53317,"lang":"mn","bichig":"ᠸᠡᠭᠠᠲᠠᠲᠢᠸ","roman":"weγatatiw","cyrillic":["вегататив"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":53318,"lang":"mn","bichig":"ᠸᠡᠳ","roman":"wed","cyrillic":["Вэд"],"en":"Vedas","kind":"name","names":["book"],"status":"unchecked"}
 {"id":53319,"lang":"mn","bichig":"ᠸᠡᠷᠲᠣᠯᠶᠣᠲ","roman":"wertolyot","cyrillic":["вертолёт"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222909,"lang":"mn","bichig":"ᠸᠢᠣᠯᠣᠨ\u180Bᠴᠧᠯ","roman":"wiolon1čēl","cyrillic":["виолончель"],"en":"cello","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":170244,"lang":"mn","bichig":"ᠸᠢᠤᠯᠠ","roman":"wiula","cyrillic":["Виола"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170245,"lang":"mn","bichig":"ᠸᠢᠦᠯᠧᠲ\u180Bᠠ","roman":"wiülēt1a","cyrillic":["Виолета"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53320,"lang":"mn","bichig":"ᠸᠢᠧᠲ\u180Bᠨᠠᠮ","roman":"wiēt1nam","cyrillic":["вьетнам"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":222910,"lang":"mn","bichig":"ᠸᠢᠧᠨ\u180Bᠲ\u180Bᠢᠶᠠᠨ\u180B","roman":"wiēn1t1iyan1","cyrillic":["Вьентьян"],"en":"Vientiane","kind":"name","names":["capital"],"within":{"capital":[109058]},"status":"unchecked"}
+{"id":222911,"lang":"mn","bichig":"ᠸᠢᠧᠲ","roman":"wiēt","cyrillic":["вьет"],"en":"Viet","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":53320,"lang":"mn","bichig":"ᠸᠢᠧᠲ\u180Bᠨᠠᠮ","roman":"wiēt1nam","cyrillic":["вьетнам"],"en":"Vietnamese","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":109280,"lang":"mn","bichig":"ᠸᠢᠧᠲ\u180Bᠨᠠᠮ","roman":"wiēt1nam","cyrillic":["Вьетнам"],"en":"Vietnam","kind":"name","names":["country"],"code":"VN","status":"unchecked"}
+{"id":222912,"lang":"mn","bichig":"ᠸᠢᠧᠲ\u180Bᠨᠠᠮ ᠳ\u180Bᠣᠩ","roman":"wiēt1nam d1ong","cyrillic":["вьетнам донг"],"en":"Vietnamese dong","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222913,"lang":"mn","bichig":"ᠸᠢᠧᠲ\u180Bᠨᠠᠮ\u180Eᠤᠨ ᠳᠠᠢᠨ","roman":"wiēt1nam-un dain","cyrillic":["Вьетнамын дайн"],"en":"Vietnam War","kind":"name","names":["event"],"status":"unchecked"}
+{"id":222914,"lang":"mn","bichig":"ᠸᠢᠧᠲ\u180Bᠨᠠᠮ\u180Eᠤᠨ ᠻᠣᠮᠮᠦ\u180Bᠨᠢᠰᠲ ᠨᠠᠮ","roman":"wiēt1nam-un khommü1nist nam","cyrillic":["Вьетнамын Коммунист нам"],"short":["ВКН"],"en":"Communist Party of Vietnam","kind":"name","names":["party"],"status":"unchecked"}
+{"id":222915,"lang":"mn","bichig":"ᠸᠢᠨ\u180B\u180Aᠨᠢᠫᠧᠭ","roman":"win1_nipēg","cyrillic":["Виннипег"],"en":"Winnipeg","kind":"name","names":["city"],"within":{"city":[108883]},"status":"unchecked"}
+{"id":222916,"lang":"mn","bichig":"ᠸᠢᠨ\u180B\u180Aᠨᠢᠼᠠ","roman":"win1_nica","cyrillic":["Винница"],"en":"Vinnytsia","kind":"name","names":["city","province"],"within":{"city":[109261],"province":[109261]},"status":"unchecked"}
+{"id":222917,"lang":"mn","bichig":"ᠸᠢᠨ\u180Bᠰᠣᠨ\u180B","roman":"win1son1","cyrillic":["Винсон"],"en":"Vinson Massif","kind":"name","names":["mountain"],"status":"unchecked"}
+{"id":222918,"lang":"mn","bichig":"ᠸᠢᠨ\u180Bᠰᠧᠨ\u180Bᠲ ᠸᠠᠨ\u180B ᠭᠣᠭ","roman":"win1sēn1t wan1 γoγ","cyrillic":["Винсент ван Гог","Ван Гог"],"en":"Vincent van Gogh","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":148587,"lang":"mn","bichig":"ᠸᠢᠨ\u180Bᠰᠧᠨ\u180Bᠲ\u180B","roman":"win1sēn1t1","cyrillic":["Винсэнт"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":170243,"lang":"mn","bichig":"ᠸᠢᠨ\u180Bᠲ\u180Bᠣᠯᠣᠸ","roman":"win1t1olow","cyrillic":["Винтолов"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53321,"lang":"mn","bichig":"ᠸᠢᠨ\u180Bᠲ\u180Bᠣᠸ","roman":"win1t1ow","cyrillic":["винтов"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":144451,"lang":"mn","bichig":"ᠸᠢᠨ\u180Bᠲ\u180Bᠦᠸ","roman":"win1t1üw","cyrillic":["Винтов"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
+{"id":222919,"lang":"mn","bichig":"ᠸᠢᠨ\u180Bᠲ\u180Bᠧᠷᠲ\u180Bᠦ\u180Bᠷ","roman":"win1t1ērt1ü1r","cyrillic":["Винтертур"],"en":"Winterthur","kind":"name","names":["city"],"within":{"city":[108893]},"status":"unchecked"}
 {"id":53322,"lang":"mn","bichig":"ᠸᠢᠨ\u180Bᠳ\u180Bᠰᠣᠷᠴᠤᠳ","roman":"win1d1sorčud","cyrillic":["виндсорчууд"],"kind":"word","status":"unchecked"}
+{"id":222920,"lang":"mn","bichig":"ᠸᠢᠨ\u180Bᠳ\u180Bᠽᠣᠷ","roman":"win1d1zor","cyrillic":["Виндзор"],"en":"Windsor","kind":"name","names":["city"],"within":{"city":[108962]},"status":"unchecked"}
+{"id":222921,"lang":"mn","bichig":"ᠸᠢᠨ\u180Bᠳ\u180Bᠽᠣᠷ ᠴᠠᠢᠵᠠ","roman":"win1d1zor čaiǰa","cyrillic":["Виндзор цайз"],"en":"Windsor Castle","kind":"name","names":["monument"],"within":{"monument":[108962]},"status":"unchecked"}
+{"id":222922,"lang":"mn","bichig":"ᠸᠢᠨ\u180Bᠳ\u180Bᠾᠦ\u180Bᠻ","roman":"win1d1hü1kh","cyrillic":["Виндхук"],"en":"Windhoek","kind":"name","names":["capital"],"within":{"capital":[109125]},"status":"unchecked"}
 {"id":170240,"lang":"mn","bichig":"ᠸᠢᠨ\u180Bᠽᠧᠯ","roman":"win1zēl","cyrillic":["Винзэл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53323,"lang":"mn","bichig":"ᠸᠢᠨᠠᠢ","roman":"winai","cyrillic":["винай"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":170239,"lang":"mn","bichig":"ᠸᠢᠨᠠᠢ","roman":"winai","cyrillic":["Винай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -445,10 +518,15 @@
 {"id":53324,"lang":"mn","bichig":"ᠸᠢᠨᠣ\u180B","roman":"wino1","cyrillic":["вино"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":170241,"lang":"mn","bichig":"ᠸᠢᠨᠤ\u180B","roman":"winu1","cyrillic":["Вино"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170242,"lang":"mn","bichig":"ᠸᠢᠨᠤ\u180Bᠭᠷᠠᠳ\u180B","roman":"winu1γrad1","cyrillic":["Виноград"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222923,"lang":"mn","bichig":"ᠸᠢᠨᠧᠭᠷᠧᠲ","roman":"winēgrēt","cyrillic":["винегрет"],"en":"beetroot salad","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222924,"lang":"mn","bichig":"ᠸᠢᠪᠣᠷᠭ\u180B","roman":"wiborγ1","cyrillic":["Выборг"],"en":"Vyborg","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
 {"id":53325,"lang":"mn","bichig":"ᠸᠢᠪᠷᠠᠲᠣᠷ","roman":"wibrator","cyrillic":["вибратор"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53326,"lang":"mn","bichig":"ᠸᠢᠬᠠᠷ","roman":"wiqar","cyrillic":["вихар"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222925,"lang":"mn","bichig":"ᠸᠢᠭᠣ\u180B","roman":"wiγo1","cyrillic":["Виго"],"en":"Vigo","kind":"name","names":["city"],"within":{"city":[108943]},"status":"unchecked"}
+{"id":222926,"lang":"mn","bichig":"ᠸᠢᠯᠢᠶᠠᠷᠷᠧᠠᠯ","roman":"wiliyarrēal","cyrillic":["Вильярреал"],"en":"Villarreal","kind":"name","names":["city"],"within":{"city":[108943]},"status":"unchecked"}
 {"id":170236,"lang":"mn","bichig":"ᠸᠢᠯᠢᠶᠡᠮᠳᠦ\u180Bᠷᠦᠭᠦ\u180Bᠨ","roman":"wiliyemdü1rügü1n","cyrillic":["Вильямтөргүн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170237,"lang":"mn","bichig":"ᠸᠢᠯᠧᠮ","roman":"wilēm","cyrillic":["Вилэм"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222927,"lang":"mn","bichig":"ᠸᠢᠯᠨ\u180Bᠶᠦ\u180Bᠰ","roman":"wiln1yü1s","cyrillic":["Вильнюс"],"en":"Vilnius","kind":"name","names":["capital"],"within":{"capital":[109073]},"status":"unchecked"}
 {"id":170234,"lang":"mn","bichig":"ᠸᠢᠯᠮᠤᠱ","roman":"wilmuš","cyrillic":["Вилмош"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53327,"lang":"mn","bichig":"ᠸᠢᠯᠯᠠ","roman":"willa","cyrillic":["вилла"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":142504,"lang":"mn","bichig":"ᠸᠢᠯᠯᠢᠶᠠᠮ","roman":"williyam","cyrillic":["Виллиам"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
@@ -456,19 +534,31 @@
 {"id":199532,"lang":"mn","bichig":"ᠸᠢᠯᠯᠢᠶᠠᠮ","roman":"williyam","cyrillic":["Уильяам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170232,"lang":"mn","bichig":"ᠸᠢᠯᠯᠢᠶᠡᠮᠪᠢᠯᠢᠭ","roman":"williyembilig","cyrillic":["Виллиамбилэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170233,"lang":"mn","bichig":"ᠸᠢᠯᠯᠧᠮ","roman":"willēm","cyrillic":["Виллэм"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222928,"lang":"mn","bichig":"ᠸᠢᠯᠯᠧᠮ ᠪᠠᠷᠧᠨ\u180Bᠼ","roman":"willēm barēn1c","cyrillic":["Виллем Баренц"],"en":"Willem Barentsz","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":170238,"lang":"mn","bichig":"ᠸᠢᠯᠶᠠ","roman":"wilya","cyrillic":["Виля"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222929,"lang":"mn","bichig":"ᠸᠢᠯᠶᠦ\u180Bᠢ","roman":"wilyü1i","cyrillic":["Вилюй"],"en":"Vilyuy","kind":"name","names":["river"],"within":{"river":[109182]},"status":"unchecked"}
 {"id":170231,"lang":"mn","bichig":"ᠸᠢᠯᠽᠤᠤ","roman":"wilzuu","cyrillic":["Вилзуу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53328,"lang":"mn","bichig":"ᠸᠢᠰᠠ","roman":"wisa","cyrillic":["виз"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":170248,"lang":"mn","bichig":"ᠸᠢᠰᠠᠷᠠᠳᠠ","roman":"wisarada","cyrillic":["Висарада"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222930,"lang":"mn","bichig":"ᠸᠢᠰᠪᠠᠳᠧᠨ\u180B","roman":"wisbadēn1","cyrillic":["Висбаден"],"en":"Wiesbaden","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
 {"id":53329,"lang":"mn","bichig":"ᠸᠢᠰᠬᠢ","roman":"wisqi","cyrillic":["виски"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222931,"lang":"mn","bichig":"ᠸᠢᠰᠯᠠ","roman":"wisla","cyrillic":["Висла"],"en":"Vistula","kind":"name","names":["river"],"within":{"river":[109162]},"status":"unchecked"}
+{"id":222932,"lang":"mn","bichig":"ᠸᠢᠰᠻᠣᠨ\u180Bᠰᠢᠨ\u180B","roman":"wiskhon1sin1","cyrillic":["Висконсин"],"en":"Wisconsin","kind":"name","names":["province"],"within":{"province":[109266]},"status":"unchecked"}
+{"id":222933,"lang":"mn","bichig":"ᠸᠢᠱ\u180Cᠢ","roman":"wiši","cyrillic":["Виши"],"en":"Vichy","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
 {"id":53330,"lang":"mn","bichig":"ᠸᠢᠱᠠᠢ","roman":"wišai","cyrillic":["вишай"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":170254,"lang":"mn","bichig":"ᠸᠢᠱᠠᠢᠢᠪᠠᠵᠠᠷ","roman":"wišaiibaǰar","cyrillic":["Вишаабазар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53331,"lang":"mn","bichig":"ᠸᠢᠱᠠᠢᠲᠤ","roman":"wišaitu","cyrillic":["вишайт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":222934,"lang":"mn","bichig":"ᠸᠢᠱᠧᠭᠷᠠᠳ\u180B","roman":"wišēgrad1","cyrillic":["Вишеград"],"en":"Visegrád","kind":"name","names":["city"],"within":{"city":[109005]},"status":"unchecked"}
 {"id":53332,"lang":"mn","bichig":"ᠸᠢᠱᠨᠦ","roman":"wišnü","cyrillic":["Вишнү"],"en":"Vishnu","kind":"name","names":["deity"],"status":"unchecked"}
 {"id":170249,"lang":"mn","bichig":"ᠸᠢᠲ\u180Bᠠ","roman":"wit1a","cyrillic":["Вита"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53333,"lang":"mn","bichig":"ᠸᠢᠲ\u180Bᠠᠮᠢᠨ\u180B","roman":"wit1amin1","cyrillic":["витамин"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222935,"lang":"mn","bichig":"ᠸᠢᠲ\u180Bᠠᠹᠢᠲ","roman":"wit1afit","cyrillic":["Витафит"],"en":"Vitafit","kind":"name","names":["company"],"status":"unchecked"}
+{"id":222936,"lang":"mn","bichig":"ᠸᠢᠲ\u180Bᠢᠮ","roman":"wit1im","cyrillic":["Витим"],"en":"Vitim","kind":"name","names":["river"],"within":{"river":[109182]},"status":"unchecked"}
 {"id":170252,"lang":"mn","bichig":"ᠸᠢᠲ\u180Bᠢᠶ\u180Eᠠ","roman":"wit1iy-a","cyrillic":["Витяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170250,"lang":"mn","bichig":"ᠸᠢᠲ\u180Bᠣᠷᠢᠨᠤ","roman":"wit1orinu","cyrillic":["Виторино"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222937,"lang":"mn","bichig":"ᠸᠢᠲ\u180Bᠣᠷᠢᠶ\u180Eᠠ\u180Eᠶᠢᠨ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"wit1oriy-a-yin tululduγan","cyrillic":["Виториагийн тулалдаан"],"en":"Battle of Vitoria","kind":"name","names":["event"],"status":"unchecked"}
+{"id":222938,"lang":"mn","bichig":"ᠸᠢᠲ\u180Bᠦ\u180Bᠰ ᠪᠧᠷᠢᠩ","roman":"wit1ü1s bēring","cyrillic":["Витус Беринг"],"en":"Vitus Bering","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222939,"lang":"mn","bichig":"ᠸᠢᠲ\u180Bᠧᠪᠰᠻ","roman":"wit1ēbskh","cyrillic":["Витебск"],"en":"Vitebsk","kind":"name","names":["city"],"within":{"city":[108879]},"status":"unchecked"}
 {"id":53334,"lang":"mn","bichig":"ᠸᠢᠲᠠᠮᠢᠨᠯᠢᠭ","roman":"witaminliγ","cyrillic":["витаминлаг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":53335,"lang":"mn","bichig":"ᠸᠢᠲᠠᠮᠢᠨᠵᠢᠬᠤ","roman":"witaminǰiqu","cyrillic":["витаминжих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":53336,"lang":"mn","bichig":"ᠸᠢᠲᠠᠷ","roman":"witar","cyrillic":["витар"],"kind":"word","status":"unchecked"}
@@ -476,24 +566,39 @@
 {"id":53337,"lang":"mn","bichig":"ᠸᠢᠲᠷᠢᠨ","roman":"witrin","cyrillic":["витрин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53338,"lang":"mn","bichig":"ᠸᠢᠳᠠᠷ","roman":"widar","cyrillic":["видар"],"kind":"word","status":"unchecked"}
 {"id":53339,"lang":"mn","bichig":"ᠸᠢᠳᠧᠣ\u180B","roman":"widēo1","cyrillic":["видео"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222940,"lang":"mn","bichig":"ᠸᠢᠳᠧᠣ\u180B ᠬᠤᠷᠠᠯ","roman":"widēo1 qural","cyrillic":["видео хурал"],"en":"video conference","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222941,"lang":"mn","bichig":"ᠸᠢᠳᠧᠣ\u180B ᠲᠣᠭᠯᠠᠭᠠᠮ","roman":"widēo1 toγlaγam","cyrillic":["видео тоглоом"],"en":"video game","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222942,"lang":"mn","bichig":"ᠸᠢᠳᠧᠣ\u180B ᠳᠠᠭᠤᠳᠠᠯᠭ\u180Eᠠ","roman":"widēo1 daγudalγ-a","cyrillic":["видео дуудлага"],"en":"video call","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":170275,"lang":"mn","bichig":"ᠸᠢᠴᠧᠰᠯᠦᠧ","roman":"wičēslüē","cyrillic":["Вычеслов"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170219,"lang":"mn","bichig":"ᠸᠢᠵᠠᠢ\u180Eᠠ","roman":"wiǰai-a","cyrillic":["Вижаяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170220,"lang":"mn","bichig":"ᠸᠢᠵᠧᠢ","roman":"wiǰēi","cyrillic":["Вижэй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222943,"lang":"mn","bichig":"ᠸᠢᠶᠠᠲ\u180Bᠻᠠ","roman":"wiyat1kha","cyrillic":["Вятка"],"en":"Vyatka","kind":"name","names":["river"],"within":{"river":[109182]},"status":"unchecked"}
+{"id":222944,"lang":"mn","bichig":"ᠸᠢᠶᠠᠽᠢᠮᠠ","roman":"wiyazima","cyrillic":["Вязьма"],"en":"Vyazma","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
 {"id":170246,"lang":"mn","bichig":"ᠸᠢᠷᠠ","roman":"wira","cyrillic":["Вира"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53340,"lang":"mn","bichig":"ᠸᠢᠷᠦ\u180Bᠰ","roman":"wirü1s","cyrillic":["вирус"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222945,"lang":"mn","bichig":"ᠸᠢᠷᠦ\u180Bᠰ ᠰᠤᠳᠤᠯᠤᠯ","roman":"wirü1s sudulul","cyrillic":["вирус судлал"],"en":"virology","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222946,"lang":"mn","bichig":"ᠸᠢᠷᠦ\u180Bᠰ\u180Eᠤᠨ ᠡᠰᠡᠷᠭᠦ ᠫᠷᠣᠭᠷᠠᠮᠮ","roman":"wirü1s-un esergü proγramm","cyrillic":["вирусын эсрэг программ"],"en":"antivirus program","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":53341,"lang":"mn","bichig":"ᠸᠢᠷᠦ\u180Bᠰᠲᠦ","roman":"wirü1stü","cyrillic":["вируст"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":222947,"lang":"mn","bichig":"ᠸᠢᠷᠦ\u180Bᠰᠲᠦ ᠭᠧᠫᠠᠲ\u180Bᠢᠲ","roman":"wirü1stü gēpat1it","cyrillic":["вируст гепатит"],"en":"viral hepatitis","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222948,"lang":"mn","bichig":"ᠸᠢᠷᠲ\u180Bᠦ\u180Bᠸᠠᠯ ᠣᠷᠴᠢᠨ","roman":"wirt1ü1wal orčin","cyrillic":["виртуал орчин"],"en":"virtual environment","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222949,"lang":"mn","bichig":"ᠸᠢᠷᠵᠢᠨᠢ","roman":"wirǰini","cyrillic":["Виржини","Виржиниа"],"en":"Virginia","kind":"name","names":["province"],"within":{"province":[109266]},"status":"unchecked"}
 {"id":170247,"lang":"mn","bichig":"ᠸᠢᠷᠵᠢᠨᠢᠶ\u180Eᠠ","roman":"wirǰiniy-a","cyrillic":["Виржиниа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53342,"lang":"mn","bichig":"ᠸᠢᠸᠠᠩᠭᠢᠷᠢᠳ","roman":"wiwangγirid","cyrillic":["вивангирид"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53343,"lang":"mn","bichig":"ᠸᠢᠸᠠᠩᠭᠢᠷᠢᠳᠯᠡᠬᠦ","roman":"wiwangγiridleqü","cyrillic":["вивангиридлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":53344,"lang":"mn","bichig":"ᠸᠢᠸᠠᠩᠭᠢᠷᠢᠳᠴᠢ","roman":"wiwangγiridči","cyrillic":["вивангиридич"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222950,"lang":"mn","bichig":"ᠸᠢᠸᠠᠯᠳᠢ","roman":"wiwaldi","cyrillic":["Вивальди"],"en":"Antonio Vivaldi","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":170217,"lang":"mn","bichig":"ᠸᠢᠸᠢᠳ\u180B","roman":"wiwid1","cyrillic":["Вивид"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170216,"lang":"mn","bichig":"ᠸᠢᠸᠢᠶᠠᠨ\u180Bᠬᠡᠭᠡ","roman":"wiwiyan1qeγe","cyrillic":["Вивиангэгээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170218,"lang":"mn","bichig":"ᠸᠢᠸᠢᠶᠧᠨᠮᠡᠨᠳᠤᠬᠠᠢ","roman":"wiwiyēnmendukai","cyrillic":["Вивиэнмандухай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170223,"lang":"mn","bichig":"ᠸᠢᠻᠠ","roman":"wikha","cyrillic":["Вика"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222951,"lang":"mn","bichig":"ᠸᠢᠻᠢᠩ","roman":"wikhing","cyrillic":["викинг"],"en":"Viking","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":222952,"lang":"mn","bichig":"ᠸᠢᠻᠢᠫᠧᠳᠢ","roman":"wikhipēdi","cyrillic":["Википеди"],"en":"Wikipedia","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":53345,"lang":"mn","bichig":"ᠸᠢᠻᠢᠫᠧᠳᠢᠠ","roman":"wikhipēdia","cyrillic":["Википедиа"],"en":"Wikipedia","kind":"name","names":["book"],"status":"unchecked"}
 {"id":170224,"lang":"mn","bichig":"ᠸᠢᠻᠣᠯᠢᠶᠠᠨ","roman":"wikholiyan","cyrillic":["Виколиан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":115129,"lang":"mn","bichig":"ᠸᠢᠻᠲ\u180Bᠣᠷ","roman":"wikht1or","cyrillic":["Виктор"],"kind":"name","names":["person"],"origin":["ru"],"bearers":40,"status":"unchecked"}
 {"id":138864,"lang":"mn","bichig":"ᠸᠢᠻᠲ\u180Bᠣᠷᠢᠶ\u180Eᠠ","roman":"wikht1oriy-a","cyrillic":["Виктория"],"kind":"name","names":["person"],"bearers":23,"status":"unchecked"}
+{"id":222953,"lang":"mn","bichig":"ᠸᠢᠻᠲ\u180Bᠣᠷᠢᠶ\u180Eᠠ","roman":"wikht1oriy-a","cyrillic":["Викториа","Виктория"],"en":"Victoria","kind":"name","names":["capital","city","province"],"within":{"capital":[109191],"city":[108883],"province":[108836]},"status":"unchecked"}
+{"id":222954,"lang":"mn","bichig":"ᠸᠢᠻᠲ\u180Bᠣᠷᠢᠶ\u180Eᠠ ᠬᠠᠲᠤᠨ","roman":"wikht1oriy-a qatun","cyrillic":["Викториа хатан","Виктория хатан"],"en":"Queen Victoria","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":170227,"lang":"mn","bichig":"ᠸᠢᠻᠲ\u180Bᠣᠷᠢᠶ\u180Eᠠ᠆ᠠᠵᠠᠳᠠᠶ","roman":"wikht1oriy-a=aǰaday","cyrillic":["Виктория-Азтай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170225,"lang":"mn","bichig":"ᠸᠢᠻᠲ\u180Bᠣᠷᠢᠶᠠᠪᠢᠯᠢᠭᠦᠨ","roman":"wikht1oriyabiliγün","cyrillic":["Викториабэлгүүн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170226,"lang":"mn","bichig":"ᠸᠢᠻᠲ\u180Bᠣᠷᠢᠶᠡᠮᠠᠷᠠᠯ᠆ᠡᠷᠳᠡᠨᠢ","roman":"wikht1oriyemaral=erdeni","cyrillic":["Викториамарал-Эрдэнэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -504,14 +609,35 @@
 {"id":170221,"lang":"mn","bichig":"ᠸᠢᠽᠠ","roman":"wiza","cyrillic":["Виза"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170222,"lang":"mn","bichig":"ᠸᠢᠽᠠᠢ\u180Eᠠ","roman":"wizai-a","cyrillic":["Визаяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53346,"lang":"mn","bichig":"ᠸᠢᠽᠠᠨ\u180Bᠲ\u180Bᠢ","roman":"wizan1t1i","cyrillic":["Византи"],"en":"Byzantium","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":222955,"lang":"mn","bichig":"ᠸᠢᠽᠠᠨ\u180Bᠲ\u180Eᠤᠨ ᠡᠵᠡᠨᠲᠦ ᠭᠦᠷᠦᠨ","roman":"wizan1t-un eǰentü gürün","cyrillic":["Византын эзэнт гүрэн"],"en":"Byzantine Empire","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":222956,"lang":"mn","bichig":"ᠸᠣᠧᠸᠣᠳᠢᠨᠠ","roman":"woēwodina","cyrillic":["Воеводина","Воеводин"],"en":"Vojvodina","kind":"name","names":["region","province"],"within":{"region":[109180],"province":[109180]},"status":"unchecked"}
+{"id":222957,"lang":"mn","bichig":"ᠸᠣᠨ\u180B","roman":"won1","cyrillic":["вон"],"en":"won","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222958,"lang":"mn","bichig":"ᠸᠣᠨ\u180Bᠰᠠᠨ\u180B","roman":"won1san1","cyrillic":["Вонсан","Воньсань"],"en":"Wonsan","kind":"name","names":["city"],"within":{"city":[109047]},"status":"unchecked"}
 {"id":170265,"lang":"mn","bichig":"ᠸᠣᠨ\u180Bᠵᠧ","roman":"won1ǰē","cyrillic":["Вонжэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53347,"lang":"mn","bichig":"ᠸᠣᠬᠽᠠᠯ","roman":"woqzal","cyrillic":["вокзал"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222959,"lang":"mn","bichig":"ᠸᠣᠯᠢᠨᠢ","roman":"wolini","cyrillic":["Волынь"],"en":"Volhynia","kind":"name","names":["region","province"],"within":{"region":[109261],"province":[109261]},"status":"unchecked"}
 {"id":53348,"lang":"mn","bichig":"ᠸᠣᠯᠢᠹᠷᠠᠮ","roman":"wolifram","cyrillic":["вольфрам"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222960,"lang":"mn","bichig":"ᠸᠣᠯᠣᠭᠳᠠ","roman":"woloγda","cyrillic":["Вологда"],"en":"Vologda","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
 {"id":115131,"lang":"mn","bichig":"ᠸᠣᠯᠣᠳᠢᠶ\u180Eᠠ","roman":"wolodiy-a","cyrillic":["Володя","Володъя","Володия"],"kind":"name","names":["person"],"origin":["ru"],"bearers":73,"status":"unchecked"}
+{"id":222961,"lang":"mn","bichig":"ᠸᠣᠯᠣᠹ","roman":"wolof","cyrillic":["волоф"],"en":"Wolof","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":53349,"lang":"mn","bichig":"ᠸᠣᠯᠧᠢᠪᠣᠯ","roman":"wolēibol","cyrillic":["волейбол"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222962,"lang":"mn","bichig":"ᠸᠣᠯᠭ\u180Eᠠ","roman":"wolγ-a","cyrillic":["Волга"],"en":"Volga","kind":"name","names":["river"],"within":{"river":[109182]},"status":"unchecked"}
+{"id":222963,"lang":"mn","bichig":"ᠸᠣᠯᠭᠣᠭᠷᠠᠳ\u180B","roman":"wolγoγrad1","cyrillic":["Волгоград"],"en":"Volgograd","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
+{"id":222964,"lang":"mn","bichig":"ᠸᠣᠯᠯ ᠰᠲ\u180Bᠷᠢᠲ","roman":"woll st1rit","cyrillic":["Уолл Стрит","Уолл-стрит"],"en":"Wall Street","kind":"name","names":["street"],"within":{"street":[109266]},"status":"unchecked"}
 {"id":109284,"lang":"mn","bichig":"ᠸᠣᠯᠯᠢᠰ ᠪᠠ ᠹᠦᠲ\u180Bᠦ\u180Bᠨᠠ","roman":"wollis ba füt1ü1na","cyrillic":["Уоллис ба Футуна"],"en":"Wallis and Futuna","kind":"name","names":["country"],"code":"WF","status":"unchecked"}
+{"id":222965,"lang":"mn","bichig":"ᠸᠣᠯᠲ ᠳ\u180Bᠢᠰᠨᠧᠢ","roman":"wolt d1isnēi","cyrillic":["Уолт Дисней"],"en":"Walt Disney","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":53350,"lang":"mn","bichig":"ᠸᠣᠯᠲ\u180Bᠠ","roman":"wolt1a","cyrillic":["вольт"],"short":["В"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222966,"lang":"mn","bichig":"ᠸᠣᠯᠲ\u180Bᠠ","roman":"wolt1a","cyrillic":["Вольта"],"en":"Volta","kind":"name","names":["river"],"within":{"river":[108975]},"status":"unchecked"}
+{"id":222967,"lang":"mn","bichig":"ᠸᠣᠯᠲ\u180Bᠧᠷ","roman":"wolt1ēr","cyrillic":["Вольтер"],"en":"Voltaire","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":53351,"lang":"mn","bichig":"ᠸᠣᠯᠲᠠᠮᠡᠲᠷ","roman":"woltametr","cyrillic":["вольтметр"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222968,"lang":"mn","bichig":"ᠸᠣᠯᠹᠭᠠᠩ ᠫᠠᠦ\u180Bᠯᠢ","roman":"wolfγang paü1li","cyrillic":["Вольфганг Паули"],"en":"Wolfgang Pauli","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222969,"lang":"mn","bichig":"ᠸᠣᠯᠹᠰᠪᠦ\u180Bᠷᠭ\u180B","roman":"wolfsbü1rγ1","cyrillic":["Вольфсбург"],"en":"Wolfsburg","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
+{"id":222970,"lang":"mn","bichig":"ᠸᠣᠯᠾᠣᠸ","roman":"wol.how","cyrillic":["Волхов"],"en":"Volkhov","kind":"name","names":["river"],"within":{"river":[109182]},"status":"unchecked"}
+{"id":222971,"lang":"mn","bichig":"ᠸᠣᠳ\u180Bᠻᠠ","roman":"wod1kha","cyrillic":["водка"],"en":"vodka","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222972,"lang":"mn","bichig":"ᠸᠣᠷᠣᠨᠧᠵ","roman":"woronēǰ","cyrillic":["Воронеж"],"en":"Voronezh","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
+{"id":222973,"lang":"mn","bichig":"ᠸᠣᠷᠣᠱ\u180Cᠢᠯᠣᠸ","roman":"worošilow","cyrillic":["Ворошилов"],"en":"Kliment Voroshilov","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222974,"lang":"mn","bichig":"ᠸᠣᠷᠰᠻᠯᠠ","roman":"worskhla","cyrillic":["Ворскла"],"en":"Vorskla","kind":"name","names":["river"],"within":{"river":[109182,109261]},"status":"unchecked"}
+{"id":222975,"lang":"mn","bichig":"ᠸᠣᠷᠰᠻᠯᠠ ᠭᠣᠣᠯ\u180Eᠤᠨ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"worskhla γool-un tululduγan","cyrillic":["Ворскла голын тулалдаан"],"en":"Battle of the Vorskla River","kind":"name","names":["event"],"status":"unchecked"}
 {"id":170266,"lang":"mn","bichig":"ᠸᠤᠤᠯᠤᠭᠮ\u180Eᠠ","roman":"wuuluγm-a","cyrillic":["Воологмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170264,"lang":"mn","bichig":"ᠸᠤᠨ\u180Bᠵᠢᠨ","roman":"wun1ǰin","cyrillic":["Вонжин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170262,"lang":"mn","bichig":"ᠸᠤᠯᠢᠶᠠᠳᠠ","roman":"wuliyada","cyrillic":["Волъяадаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -538,35 +664,85 @@
 {"id":170279,"lang":"mn","bichig":"ᠸᠦᠨᠰᠦᠭ","roman":"wünsüg","cyrillic":["Вөнсөг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170278,"lang":"mn","bichig":"ᠸᠦᠭᠦ\u180Bᠨ","roman":"wügü1n","cyrillic":["Вүгүн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170277,"lang":"mn","bichig":"ᠸᠦᠭᠦᠵᠢᠨ","roman":"wügüǰin","cyrillic":["Вүгүжин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222976,"lang":"mn","bichig":"ᠸᠦᠯᠭᠠᠲ","roman":"wülgat","cyrillic":["Вулгат"],"en":"Vulgate","kind":"name","names":["book"],"status":"unchecked"}
+{"id":222977,"lang":"mn","bichig":"ᠸᠦᠳ\u180Bᠷᠣ\u180B ᠸᠢᠯᠰᠣᠨ\u180B","roman":"wüd1ro1 wilson1","cyrillic":["Вудро Вилсон"],"en":"Woodrow Wilson","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222978,"lang":"mn","bichig":"ᠸᠧᠢᠴᠠᠩ","roman":"wēičang","cyrillic":["Вэйчан"],"en":"Weichang Manchu and Mongol Autonomous County","kind":"name","names":["district"],"within":{"district":[221497]},"status":"unchecked"}
 {"id":170209,"lang":"mn","bichig":"ᠸᠧᠨ\u180Bᠻᠠ","roman":"wēn1kha","cyrillic":["Венка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170206,"lang":"mn","bichig":"ᠸᠧᠨ\u180Eᠠ","roman":"wēn-a","cyrillic":["Вена"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222979,"lang":"mn","bichig":"ᠸᠧᠨᠠ","roman":"wēna","cyrillic":["Вена"],"en":"Vienna","kind":"name","names":["capital","province"],"within":{"capital":[108834],"province":[108834]},"status":"unchecked"}
+{"id":222980,"lang":"mn","bichig":"ᠸᠧᠨᠠ\u180Eᠶᠢᠨ ᠬᠣᠨᠭᠷᠡᠰᠰ","roman":"wēna-yin qon.γress","cyrillic":["Венийн конгресс"],"en":"Congress of Vienna","kind":"name","names":["event"],"status":"unchecked"}
+{"id":222981,"lang":"mn","bichig":"ᠸᠧᠨᠠ\u180Eᠶᠢᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"wēna-yin yeke surγaγuli","cyrillic":["Венийн их сургууль"],"en":"University of Vienna","kind":"name","names":["school"],"status":"unchecked"}
+{"id":222982,"lang":"mn","bichig":"ᠸᠧᠨᠢ ᠲᠢᠶᠠᠨᠰᠢᠶᠠᠩ","roman":"wēni tiyansiyang","cyrillic":["Вэнь Тяньшян"],"en":"Wen Tianxiang","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222983,"lang":"mn","bichig":"ᠸᠧᠨᠢ\u180Eᠶᠢᠨ ᠰᠤᠳᠠᠰᠤ","roman":"wēni-yin sudasu","cyrillic":["венийн судас"],"en":"vein","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222984,"lang":"mn","bichig":"ᠸᠧᠨᠢᠴᠡᠩ ᠭᠦᠩᠵᠦ","roman":"wēničeng güngǰü","cyrillic":["Вэньчэн гүнж"],"en":"Princess Wencheng","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222985,"lang":"mn","bichig":"ᠸᠧᠨᠢᠵᠣ\u180B","roman":"wēniǰo1","cyrillic":["Вэньжоу"],"en":"Wenzhou","kind":"name","names":["city"],"within":{"city":[108904]},"status":"unchecked"}
 {"id":170208,"lang":"mn","bichig":"ᠸᠧᠨᠢᠶᠡᠮᠢᠨ","roman":"wēniyemin","cyrillic":["Вениамин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170210,"lang":"mn","bichig":"ᠸᠧᠨᠦ\u180Bᠰ","roman":"wēnü1s","cyrillic":["Венус"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222986,"lang":"mn","bichig":"ᠸᠧᠨᠦ\u180Bᠰ","roman":"wēnü1s","cyrillic":["Венус"],"en":"Venus","kind":"name","names":["deity"],"status":"unchecked"}
 {"id":109276,"lang":"mn","bichig":"ᠸᠧᠨᠧᠰᠦ\u180Bᠧᠯᠠ","roman":"wēnēsü1ēla","cyrillic":["Венесуэл","Венесуэль"],"en":"Venezuela","kind":"name","names":["country"],"code":"VE","status":"unchecked"}
+{"id":222987,"lang":"mn","bichig":"ᠸᠧᠨᠧᠰᠦ\u180Bᠧᠯᠠ","roman":"wēnēsü1ēla","cyrillic":["венесуэл"],"en":"Venezuelan","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":222988,"lang":"mn","bichig":"ᠸᠧᠨᠧᠲ\u180Bᠣ\u180B","roman":"wēnēt1o1","cyrillic":["Венето"],"en":"Veneto","kind":"name","names":["province"],"within":{"province":[109023]},"status":"unchecked"}
 {"id":141395,"lang":"mn","bichig":"ᠸᠧᠨᠧᠷᠠ","roman":"wēnēra","cyrillic":["Венера"],"kind":"name","names":["person"],"bearers":9,"status":"unchecked"}
 {"id":170207,"lang":"mn","bichig":"ᠸᠧᠨᠧᠷᠠ","roman":"wēnēra","cyrillic":["Венара"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222989,"lang":"mn","bichig":"ᠸᠧᠨᠧᠼ","roman":"wēnēc","cyrillic":["Венец","Венеци"],"en":"Venice","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
+{"id":222990,"lang":"mn","bichig":"ᠸᠧᠨᠧᠼᠢᠶ\u180Eᠠ\u180Eᠶᠢᠨ ᠪᠤᠯᠤᠩ","roman":"wēnēciy-a-yin bulung","cyrillic":["Венецийн булан"],"en":"Gulf of Venice","kind":"name","names":["sea"],"within":{"sea":[109023]},"status":"unchecked"}
+{"id":222991,"lang":"mn","bichig":"ᠸᠧᠨᠧᠼᠢᠶ\u180Eᠠ\u180Eᠶᠢᠨ ᠻᠢᠨᠣ\u180B ᠨᠠᠭᠠᠳᠤᠮ","roman":"wēnēciy-a-yin khino1 naγadum","cyrillic":["Венецийн кино наадам"],"en":"Venice Film Festival","kind":"name","names":["event"],"status":"unchecked"}
 {"id":53352,"lang":"mn","bichig":"ᠸᠧᠪ","roman":"wēb","cyrillic":["веб","вэб"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222992,"lang":"mn","bichig":"ᠸᠧᠫᠰ","roman":"wēps","cyrillic":["вепс"],"en":"Veps","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":170276,"lang":"mn","bichig":"ᠸᠧᠭ\u180Eᠠ","roman":"wēg-a","cyrillic":["Вэга"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222993,"lang":"mn","bichig":"ᠸᠧᠯᠠᠰᠻᠧᠰ","roman":"wēlaskhēs","cyrillic":["Веласкес"],"en":"Diego Velázquez","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222994,"lang":"mn","bichig":"ᠸᠧᠯᠯᠢᠩᠲ\u180Bᠣᠨ\u180B","roman":"wēllingt1on1","cyrillic":["Веллингтон"],"en":"Duke of Wellington","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222995,"lang":"mn","bichig":"ᠸᠧᠯᠯᠢᠩᠲ\u180Bᠣᠨ\u180B","roman":"wēllingt1on1","cyrillic":["Веллингтон"],"en":"Duke of Wellington","kind":"name","names":["capital"],"within":{"capital":[109147]},"status":"unchecked"}
+{"id":222996,"lang":"mn","bichig":"ᠸᠧᠰᠫᠷᠧᠮ","roman":"wēsprēm","cyrillic":["Веспрем"],"en":"Veszprém","kind":"name","names":["city"],"within":{"city":[109005]},"status":"unchecked"}
 {"id":170215,"lang":"mn","bichig":"ᠸᠧᠰᠲ\u180Bᠦᠨᠶᠢᠰᠣᠯᠠᠨ","roman":"wēst1ünyisolan","cyrillic":["Вестонесүлэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222997,"lang":"mn","bichig":"ᠸᠧᠰᠲ\u180Bᠮᠢᠨ\u180Bᠰᠲ\u180Bᠧᠷ","roman":"wēst1min1st1ēr","cyrillic":["Вестминстер"],"en":"Westminster","kind":"name","names":["district"],"within":{"district":[30838]},"status":"unchecked"}
+{"id":222998,"lang":"mn","bichig":"ᠸᠧᠰᠲ\u180Bᠮᠢᠨ\u180Bᠰᠲ\u180Bᠧᠷ\u180Eᠦᠨ ᠣᠷᠳᠤᠨ","roman":"wēst1min1st1ēr-ün ordun","cyrillic":["Вестминстерийн ордон"],"en":"Palace of Westminster","kind":"name","names":["monument"],"within":{"monument":[108962]},"status":"unchecked"}
+{"id":222999,"lang":"mn","bichig":"ᠸᠧᠰᠲ\u180Bᠹᠠᠯ","roman":"wēst1fal","cyrillic":["Вестфал","Вестфаль"],"en":"Westphalia","kind":"name","names":["region"],"within":{"region":[108921]},"status":"unchecked"}
+{"id":223000,"lang":"mn","bichig":"ᠸᠧᠰᠲ\u180Bᠹᠠᠯᠢ\u180Eᠶᠢᠨ ᠡᠩᠬᠡ\u180Eᠶᠢᠨ ᠭᠡᠷ\u180Eᠡ","roman":"wēst1fali-yin engke-yin ger-e","cyrillic":["Вестфалийн энхийн гэрээ"],"en":"Peace of Westphalia","kind":"name","names":["event"],"status":"unchecked"}
+{"id":223001,"lang":"mn","bichig":"ᠸᠧᠲ\u180Bᠣ\u180B","roman":"wēt1o1","cyrillic":["вето"],"en":"veto","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":170205,"lang":"mn","bichig":"ᠸᠧᠳ\u180Bᠷᠣ\u180B","roman":"wēd1ro1","cyrillic":["Ведро"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170204,"lang":"mn","bichig":"ᠸᠧᠳᠢᠶ\u180Eᠠ","roman":"wēdiy-a","cyrillic":["Ведия"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":115128,"lang":"mn","bichig":"ᠸᠧᠷᠠ","roman":"wēra","cyrillic":["Вера"],"kind":"name","names":["person"],"origin":["ru"],"bearers":28,"status":"unchecked"}
 {"id":170211,"lang":"mn","bichig":"ᠸᠧᠷᠠᠳᠠᠮᠪᠠ","roman":"wēradamba","cyrillic":["Верадамба"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223002,"lang":"mn","bichig":"ᠸᠧᠷᠠᠻᠷᠦ\u180Bᠽ","roman":"wērakhrü1z","cyrillic":["Веракруз","Веракрус"],"en":"Veracruz","kind":"name","names":["city","province"],"within":{"city":[109119],"province":[109119]},"status":"unchecked"}
+{"id":223003,"lang":"mn","bichig":"ᠸᠧᠷᠣᠨᠠ","roman":"wērona","cyrillic":["Верона"],"en":"Verona","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
 {"id":144450,"lang":"mn","bichig":"ᠸᠧᠷᠦᠨᠢᠻᠠ","roman":"wērünikha","cyrillic":["Вероника"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":170212,"lang":"mn","bichig":"ᠸᠧᠷᠦᠨᠢᠻᠠᠮᠢᠰᠢᠶᠡᠯ","roman":"wērünikhamisiyel","cyrillic":["Вероникамишээл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223004,"lang":"mn","bichig":"ᠸᠧᠷᠧᠱᠠᠭᠢᠨ\u180B","roman":"wērēšagin1","cyrillic":["Верещагин"],"en":"Vasily Vereshchagin","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223005,"lang":"mn","bichig":"ᠸᠧᠷᠨᠠᠳ\u180Bᠰᠻᠢ","roman":"wērnad1skhi","cyrillic":["Вернадский"],"en":"Vladimir Vernadsky","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223006,"lang":"mn","bichig":"ᠸᠧᠷᠨᠧᠷ ᠹᠣᠨ\u180B ᠪᠷᠠᠦ\u180Bᠨ\u180B","roman":"wērnēr fon1 braü1n1","cyrillic":["Вернер фон Браун"],"en":"Wernher von Braun","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223007,"lang":"mn","bichig":"ᠸᠧᠷᠭᠢᠯᠢ","roman":"wērgili","cyrillic":["Вергилий"],"en":"Virgil","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223008,"lang":"mn","bichig":"ᠸᠧᠷᠮᠠᠾᠲ","roman":"wērmaht","cyrillic":["Вермахт"],"en":"Wehrmacht","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":223009,"lang":"mn","bichig":"ᠸᠧᠷᠮᠣᠨ\u180Bᠲ","roman":"wērmon1t","cyrillic":["Вермонт"],"en":"Vermont","kind":"name","names":["province"],"within":{"province":[109266]},"status":"unchecked"}
 {"id":53353,"lang":"mn","bichig":"ᠸᠧᠷᠮᠦ\u180Bᠲ","roman":"wērmü1t","cyrillic":["вермут"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223010,"lang":"mn","bichig":"ᠸᠧᠷᠰᠠᠯ","roman":"wērsal","cyrillic":["Версаль"],"en":"Versailles","kind":"name","names":["city","monument"],"within":{"city":[108958],"monument":[108958]},"status":"unchecked"}
+{"id":223011,"lang":"mn","bichig":"ᠸᠧᠷᠰᠠᠯᠢ\u180Eᠶᠢᠨ ᠭᠡᠷ\u180Eᠡ","roman":"wērsali-yin ger-e","cyrillic":["Версалийн гэрээ"],"en":"Treaty of Versailles","kind":"name","names":["event"],"status":"unchecked"}
+{"id":223012,"lang":"mn","bichig":"ᠸᠧᠷᠰᠠᠴᠧ","roman":"wērsačē","cyrillic":["Версаче"],"en":"Versace","kind":"name","names":["company"],"status":"unchecked"}
 {"id":170214,"lang":"mn","bichig":"ᠸᠧᠷᠱᠢᠨᠠ","roman":"wērš.ina","cyrillic":["Вершина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":170213,"lang":"mn","bichig":"ᠸᠧᠷᠲ\u180Bᠣᠯᠶᠤᠲ","roman":"wērt1olyut","cyrillic":["Вертолёт"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223013,"lang":"mn","bichig":"ᠸᠧᠷᠳᠢ","roman":"wērdi","cyrillic":["Верди"],"en":"Giuseppe Verdi","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223014,"lang":"mn","bichig":"ᠸᠧᠷᠳᠦ\u180Bᠨ\u180B\u180Eᠦ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"wērdü1n1-ü tululduγan","cyrillic":["Вердуний тулалдаан"],"en":"Battle of Verdun","kind":"name","names":["event"],"status":"unchecked"}
+{"id":223015,"lang":"mn","bichig":"ᠸᠧᠷᠾᠣᠶᠠᠨ\u180B\u180Eᠤ ᠨᠢᠷᠤᠭᠤ","roman":"wērhoyan1-u niruγu","cyrillic":["Верхояны нуруу"],"en":"Verkhoyansk Range","kind":"name","names":["range"],"within":{"range":[109182]},"status":"unchecked"}
+{"id":223016,"lang":"mn","bichig":"ᠸᠧᠷᠾᠨᠧᠦ\u180Bᠳᠢᠨ\u180Bᠰᠻ","roman":"wērhnēü1din1skh","cyrillic":["Верхнеудинск"],"en":"Verkhneudinsk (Ulan-Ude)","kind":"name","names":["city"],"within":{"city":[214650]},"status":"unchecked"}
+{"id":223017,"lang":"mn","bichig":"ᠸᠧᠽᠦ\u180Bᠸᠢ","roman":"wēzü1wi","cyrillic":["Везуви","Везувий"],"en":"Vesuvius","kind":"name","names":["mountain"],"within":{"mountain":[109023]},"status":"unchecked"}
+{"id":223018,"lang":"mn","bichig":"ᠸᠧᠽᠧᠷ","roman":"wēzēr","cyrillic":["Везер"],"en":"Weser","kind":"name","names":["river"],"within":{"river":[108921]},"status":"unchecked"}
 {"id":115130,"lang":"mn","bichig":"ᠸᠯᠠᠳᠢᠮᠢᠷ","roman":"wladimir","cyrillic":["Владимир","Владимер","Владимар","Владиймар"],"kind":"name","names":["person"],"origin":["ru"],"bearers":36,"status":"unchecked"}
 {"id":152994,"lang":"mn","bichig":"ᠸᠯᠠᠳᠢᠮᠢᠷ","roman":"wladimir","cyrillic":["Валдимир"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":170255,"lang":"mn","bichig":"ᠸᠯᠠᠳᠢᠮᠢᠷ","roman":"wladimir","cyrillic":["Владимор"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53354,"lang":"mn","bichig":"ᠸᠯᠠᠳᠢᠸᠣᠰᠲ\u180Bᠣᠻ","roman":"wladiwost1okh","cyrillic":["Владивосток"],"en":"Vladivostok","kind":"name","names":["city"],"status":"unchecked"}
+{"id":223019,"lang":"mn","bichig":"ᠸᠯᠠᠳᠢᠮᠢᠷ","roman":"wladimir","cyrillic":["Владимир"],"en":"Vladimir","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
+{"id":223020,"lang":"mn","bichig":"ᠸᠯᠠᠳᠢᠮᠢᠷᠼᠣᠸ","roman":"wladimircow","cyrillic":["Владимирцов"],"en":"Boris Vladimirtsov","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":53354,"lang":"mn","bichig":"ᠸᠯᠠᠳᠢᠸᠣᠰᠲ\u180Bᠣᠻ","roman":"wladiwost1okh","cyrillic":["Владивосток"],"en":"Vladivostok","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
+{"id":223021,"lang":"mn","bichig":"ᠸᠯᠠᠳᠢᠻᠠᠸᠻᠠᠽ","roman":"wladikhawkhaz","cyrillic":["Владикавказ"],"en":"Vladikavkaz","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
 {"id":170256,"lang":"mn","bichig":"ᠸᠯᠧᠷᠻᠠ","roman":"wlērkha","cyrillic":["Влерка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223022,"lang":"mn","bichig":"ᠸᠯᠲ\u180Bᠠᠸᠠ","roman":"wlt1awa","cyrillic":["Влтава"],"en":"Vltava","kind":"name","names":["river"],"within":{"river":[108919]},"status":"unchecked"}
 {"id":170273,"lang":"mn","bichig":"ᠸᠰᠧᠧᠦᠯᠤᠳ\u180B","roman":"wsēēülud1","cyrillic":["Всеволод"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53355,"lang":"mn","bichig":"ᠸᠴᠢᠷ","roman":"wčir","cyrillic":["очир"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":126358,"lang":"mn","bichig":"ᠸᠴᠢᠷ","roman":"wčir","cyrillic":["Очир","Очироо"],"kind":"name","names":["person"],"bearers":1129,"status":"unchecked"}
 {"id":191010,"lang":"mn","bichig":"ᠸᠴᠢᠷ","roman":"wčir","cyrillic":["Очираа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191136,"lang":"mn","bichig":"ᠸᠴᠢᠷ","roman":"wčir","cyrillic":["Очроо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223023,"lang":"mn","bichig":"ᠸᠴᠢᠷ ᠠᠯᠮᠠᠰ","roman":"wčir almas","cyrillic":["очир алмаз"],"en":"diamond","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":223024,"lang":"mn","bichig":"ᠸᠴᠢᠷ ᠡᠷᠳᠡᠨᠢ","roman":"wčir erdeni","cyrillic":["очир эрдэнэ"],"en":"diamond","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":223025,"lang":"mn","bichig":"ᠸᠴᠢᠷ ᠬᠠᠢᠷᠬᠠᠨ","roman":"wčir qairqan","cyrillic":["Очир хайрхан"],"en":"Ochir Khairkhan","kind":"name","names":["mountain"],"within":{"mountain":[108454]},"status":"unchecked"}
 {"id":142752,"lang":"mn","bichig":"ᠸᠴᠢᠷ᠆ᠠᠨᠠᠨᠳᠠ","roman":"wčir=ananda","cyrillic":["Очир-Ананд"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
 {"id":149879,"lang":"mn","bichig":"ᠸᠴᠢᠷ᠆ᠠᠮᠤᠭᠤᠯᠠᠩ","roman":"wčir=amuγulang","cyrillic":["Очир-Амгалан"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":191005,"lang":"mn","bichig":"ᠸᠴᠢᠷ᠆ᠠᠯᠮᠠᠰ","roman":"wčir=almas","cyrillic":["Очир-Алмааз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -583,6 +759,9 @@
 {"id":156012,"lang":"mn","bichig":"ᠸᠴᠢᠷ᠆ᠤᠨᠳᠤᠷᠤᠯ","roman":"wčir=undurul","cyrillic":["Очир-Ундрал"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":142081,"lang":"mn","bichig":"ᠸᠴᠢᠷ᠆ᠤᠨᠳᠤᠷᠬᠤ","roman":"wčir=undurqu","cyrillic":["Очир-Ундрах"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
 {"id":146887,"lang":"mn","bichig":"ᠸᠴᠢᠷ᠆ᠥᠯᠵᠡᠢ","roman":"wčir=ölǰei","cyrillic":["Очир-Өлзий"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
+{"id":223026,"lang":"mn","bichig":"ᠸᠴᠢᠷ\u180Eᠤᠨ ᠨᠠᠮᠨᠠᠩᠳᠣᠷᠵᠢ","roman":"wčir-un namnangdorǰi","cyrillic":["Очирын Намнандорж"],"en":"Ochiryn Namnandorj","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223027,"lang":"mn","bichig":"ᠸᠴᠢᠷ\u180Eᠤᠨ ᠨᠣᠮᠲᠤ","roman":"wčir-un nomtu","cyrillic":["Очирын Номт"],"en":"Nomto Ochirov","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223028,"lang":"mn","bichig":"ᠸᠴᠢᠷ\u180Eᠤᠨ ᠴᠡᠪᠡᠭᠵᠠᠪ","roman":"wčir-un čebegǰab","cyrillic":["Очирын Цэвэгжав"],"en":"Ochiryn Tsevegjav","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":191073,"lang":"mn","bichig":"ᠸᠴᠢᠷᠤᠰ","roman":"wčirus","cyrillic":["Очирос"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191070,"lang":"mn","bichig":"ᠸᠴᠢᠷᠨᠠᠰᠤᠨ","roman":"wčirnasun","cyrillic":["Очирнасан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126407,"lang":"mn","bichig":"ᠸᠴᠢᠷᠨᠠᠷᠠᠨ","roman":"wčirnaran","cyrillic":["Очирнаран"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
@@ -628,6 +807,7 @@
 {"id":191018,"lang":"mn","bichig":"ᠸᠴᠢᠷᠪᠣᠯᠣᠷ","roman":"wčirbolor","cyrillic":["Очирболор"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191020,"lang":"mn","bichig":"ᠸᠴᠢᠷᠪᠣᠯᠤᠩ","roman":"wčirbolung","cyrillic":["Очирбулан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126370,"lang":"mn","bichig":"ᠸᠴᠢᠷᠪᠣᠯᠤᠳ","roman":"wčirbolud","cyrillic":["Очирболд"],"kind":"name","names":["person"],"bearers":119,"status":"unchecked"}
+{"id":223029,"lang":"mn","bichig":"ᠸᠴᠢᠷᠪᠣᠯᠤᠳ","roman":"wčirbolud","cyrillic":["Очирболд"],"en":"Ochirbolad","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":191021,"lang":"mn","bichig":"ᠸᠴᠢᠷᠪᠤᠩᠳᠠ","roman":"wčirbungda","cyrillic":["Очирбунд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126372,"lang":"mn","bichig":"ᠸᠴᠢᠷᠪᠤᠮ","roman":"wčirbum","cyrillic":["Очирбум"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":2,"status":"unchecked"}
 {"id":191019,"lang":"mn","bichig":"ᠸᠴᠢᠷᠪᠤᠯᠠᠭ","roman":"wčirbulaγ","cyrillic":["Очирбулаг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -646,6 +826,7 @@
 {"id":156022,"lang":"mn","bichig":"ᠸᠴᠢᠷᠫᠤᠨᠴᠤᠭ","roman":"wčirpunčuγ","cyrillic":["Очирпунцаг"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":126412,"lang":"mn","bichig":"ᠸᠴᠢᠷᠫᠦ\u180Bᠷᠪᠦ","roman":"wčirpü1rbü","cyrillic":["Очирпүрэв"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":531,"status":"unchecked"}
 {"id":191074,"lang":"mn","bichig":"ᠸᠴᠢᠷᠫᠦ\u180Bᠷᠪᠦᠰᠦ\u180Bᠷᠦᠩ","roman":"wčirpü1rbüsü1rüng","cyrillic":["Очирпүрэвсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223030,"lang":"mn","bichig":"ᠸᠴᠢᠷᠬᠠᠢᠷᠬᠠᠨ","roman":"wčirqairqan","cyrillic":["Очирхайрхан"],"en":"Ochirkhairkhan","kind":"name","names":["mountain"],"within":{"mountain":[108450]},"status":"unchecked"}
 {"id":126437,"lang":"mn","bichig":"ᠸᠴᠢᠷᠬᠠᠩᠳᠤ","roman":"wčirqangdu","cyrillic":["Очирханд"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":41,"status":"unchecked"}
 {"id":191111,"lang":"mn","bichig":"ᠸᠴᠢᠷᠬᠠᠪᠬ\u180Eᠠ","roman":"wčirqabq-a","cyrillic":["Очирхавх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":146893,"lang":"mn","bichig":"ᠸᠴᠢᠷᠬᠠᠰ","roman":"wčirqas","cyrillic":["Очирхас"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
@@ -745,6 +926,7 @@
 {"id":126431,"lang":"mn","bichig":"ᠸᠴᠢᠷᠲᠣᠭᠲᠠᠬᠤ","roman":"wčirtoγtaqu","cyrillic":["Очиртогтох"],"kind":"name","names":["person"],"bearers":29,"status":"unchecked"}
 {"id":53357,"lang":"mn","bichig":"ᠸᠴᠢᠷᠲᠤ","roman":"wčirtu","cyrillic":["очирт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":126426,"lang":"mn","bichig":"ᠸᠴᠢᠷᠲᠤ","roman":"wčirtu","cyrillic":["Очирт"],"kind":"name","names":["person"],"bearers":48,"status":"unchecked"}
+{"id":223031,"lang":"mn","bichig":"ᠸᠴᠢᠷᠲᠤ ᠰᠡᠴᠡᠨ ᠬᠠᠨ","roman":"wčirtu sečen qan","cyrillic":["Очирт сэцэн хан"],"en":"Ochirtu Setsen Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":144981,"lang":"mn","bichig":"ᠸᠴᠢᠷᠲᠤ᠆ᠣᠳᠤ","roman":"wčirtu=odu","cyrillic":["Очирт-Од"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":156029,"lang":"mn","bichig":"ᠸᠴᠢᠷᠲᠤᠤᠯᠠ","roman":"wčirtuula","cyrillic":["Очирт-Уул","Очиртуул"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":191100,"lang":"mn","bichig":"ᠸᠴᠢᠷᠲᠤᠨᠠᠷᠠᠨ","roman":"wčirtunaran","cyrillic":["Очиртнаран"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -866,4 +1048,7 @@
 {"id":191063,"lang":"mn","bichig":"ᠸᠴᠢᠷᡀᠠᠭᠪᠠ","roman":"wčirlhaγba","cyrillic":["Очирлхавга"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126402,"lang":"mn","bichig":"ᠸᠴᠢᠷᡀᠠᠮᠤ","roman":"wčirlhamu","cyrillic":["Очирлхам"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":17,"status":"unchecked"}
 {"id":153009,"lang":"mn","bichig":"ᠸᠶᠠᠴᠧᠰᠯᠠᠧ","roman":"wyačēslaē","cyrillic":["Вячеслав"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":223032,"lang":"mn","bichig":"ᠸᠶᠦ\u180Bᠷᠼᠪᠦ\u180Bᠷᠭ","roman":"wyü1rcbü1rg","cyrillic":["Вюрцбург"],"en":"Würzburg","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
 {"id":170272,"lang":"mn","bichig":"ᠸᠷᠠᠢ","roman":"wrai","cyrillic":["Врай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223033,"lang":"mn","bichig":"ᠸᠷᠠᠩᠭᠧᠯ\u180Eᠤᠨ ᠠᠷᠠᠯ","roman":"wrangγēl-un aral","cyrillic":["Врангелийн арал"],"en":"Wrangel Island","kind":"name","names":["island"],"within":{"island":[109182]},"status":"unchecked"}
+{"id":223034,"lang":"mn","bichig":"ᠸᠷᠣᠼᠯᠠᠸ","roman":"wroclaw","cyrillic":["Вроцлав"],"en":"Wrocław","kind":"name","names":["city"],"within":{"city":[109162]},"status":"unchecked"}

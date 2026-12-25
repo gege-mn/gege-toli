@@ -1,4 +1,5 @@
 {"id":147333,"lang":"mn","bichig":"ᠾᠠᠢᠨᠡᠷᠪᠸᠻ","roman":"hainerbwkh","cyrillic":["Хайнарбек"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
+{"id":223693,"lang":"mn","bichig":"ᠾᠠᠢᠨᠧ","roman":"hainē","cyrillic":["Хайне","Гейне"],"en":"Heinrich Heine","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":200821,"lang":"mn","bichig":"ᠾᠠᠢᠮᠣᠯᠳᠠ","roman":"haimolda","cyrillic":["Хаймолда"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":109003,"lang":"mn","bichig":"ᠾᠠᠢᠲ\u180Bᠢ","roman":"hait1i","cyrillic":["Хаити","Гаити"],"en":"Haiti","kind":"name","names":["country"],"code":"HT","status":"unchecked"}
 {"id":200806,"lang":"mn","bichig":"ᠾᠠᠢᠳᠣᠯᠳᠠ","roman":"haidolda","cyrillic":["Хайдолда"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -10,23 +11,36 @@
 {"id":200856,"lang":"mn","bichig":"ᠾᠠᠢᠷᠭᠠᠯᠢᠮ","roman":"hairγalim","cyrillic":["Хайргалым"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200860,"lang":"mn","bichig":"ᠾᠠᠢᠷᠻᠸᠯᠳᠢ","roman":"hairkhwldi","cyrillic":["Хайркелди"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200790,"lang":"mn","bichig":"ᠾᠠᠢᠸᠠᠷ","roman":"haiwar","cyrillic":["Хайвар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223694,"lang":"mn","bichig":"ᠾᠠᠦ\u180Bᠮᠧᠶᠠ","roman":"haü1mēya","cyrillic":["Хаумеа"],"en":"Haumea","kind":"name","names":["planet"],"status":"unchecked"}
+{"id":223695,"lang":"mn","bichig":"ᠾᠠᠦ\u180Bᠰᠠ","roman":"haü1sa","cyrillic":["хауса"],"en":"Hausa","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":201702,"lang":"mn","bichig":"ᠾᠠᠦ\u180Bᠸᠠ","roman":"haü1wa","cyrillic":["Хаууа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201693,"lang":"mn","bichig":"ᠾᠠᠧᠦ\u180Bᠮᠧᠲᠪᠸᠻ","roman":"haēü1mētbwkh","cyrillic":["Хауметбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200598,"lang":"mn","bichig":"ᠾᠠᠧᠮᠧᠲ","roman":"haēmēt","cyrillic":["Хавмет"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":157622,"lang":"mn","bichig":"ᠾᠠᠧᠯᠠᠨ\u180Bᠪᠸᠻ","roman":"haēlan1bwkh","cyrillic":["Хавланбек"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":223696,"lang":"mn","bichig":"ᠾᠠᠨ\u180B\u180Aᠨ\u180Bᠰ ᠽᠠᠢᠳᠧᠯ\u180Eᠦᠨ ᠰᠠᠩ","roman":"han1_n1s zaidēl-ün sang","cyrillic":["Ханнс Зайделийн Сан","Ханнс-Зайделийн Сан"],"en":"Hanns Seidel Foundation","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":157611,"lang":"mn","bichig":"ᠾᠠᠨ\u180B\u180Aᠨᠠ","roman":"han1_na","cyrillic":["Хаанна"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":201260,"lang":"mn","bichig":"ᠾᠠᠨ\u180B\u180Aᠨᠠᠨᠠᠮᠤᠭᠤᠨ","roman":"han1_nanamuγun","cyrillic":["Ханнанамуун"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223697,"lang":"mn","bichig":"ᠾᠠᠨ\u180B\u180Aᠨᠢᠪᠠᠯ","roman":"han1_nibal","cyrillic":["Ханнибал","Ганнибал"],"en":"Hannibal","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223698,"lang":"mn","bichig":"ᠾᠠᠨ\u180B\u180Aᠨᠣᠸᠧᠷ","roman":"han1_nowēr","cyrillic":["Ханновер","Ганновер"],"en":"Hanover","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
+{"id":223699,"lang":"mn","bichig":"ᠾᠠᠨ\u180Bᠰ ᠾᠷᠢᠰᠲ\u180Bᠢᠠᠨ\u180B ᠠᠨ\u180Bᠳᠧᠷᠰᠧᠨ\u180B","roman":"han1s hrist1ian1 an1dērsēn1","cyrillic":["Ханс Христиан Андерсен"],"en":"Hans Christian Andersen","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223700,"lang":"mn","bichig":"ᠾᠠᠨ\u180Bᠲ\u180Bᠧᠯ","roman":"han1t1ēl","cyrillic":["гантель"],"en":"dumbbell","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223701,"lang":"mn","bichig":"ᠾᠠᠨ\u180Bᠳ\u180Bᠪᠣᠯ","roman":"han1d1bol","cyrillic":["гандбол"],"en":"handball","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":201090,"lang":"mn","bichig":"ᠾᠠᠨᠠᠨᠢᠶᠠ","roman":"hananiya","cyrillic":["Хананиа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201086,"lang":"mn","bichig":"ᠾᠠᠨᠠᠳ\u180Bᠬᠠᠭᠠᠨ","roman":"hanad1qaγan","cyrillic":["Ханадхаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201097,"lang":"mn","bichig":"ᠾᠠᠨᠠᠶᠧ","roman":"hanayē","cyrillic":["Ханаэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201092,"lang":"mn","bichig":"ᠾᠠᠨᠠᠷᠢ","roman":"hanari","cyrillic":["Ханари"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201353,"lang":"mn","bichig":"ᠾᠠᠨᠢᠪᠸᠻ","roman":"hanibwkh","cyrillic":["Ханыбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223702,"lang":"mn","bichig":"ᠾᠠᠨᠣᠢ","roman":"hanoi","cyrillic":["Ханой"],"en":"Hanoi","kind":"name","names":["capital"],"within":{"capital":[109280]},"status":"unchecked"}
 {"id":140840,"lang":"mn","bichig":"ᠾᠠᠪᠢᠪ","roman":"habib","cyrillic":["Хабиб"],"kind":"name","names":["person"],"bearers":11,"status":"unchecked"}
 {"id":157620,"lang":"mn","bichig":"ᠾᠠᠪᠢᠳᠠᠱ","roman":"habidaš","cyrillic":["Хавидаш"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":200565,"lang":"mn","bichig":"ᠾᠠᠪᠳ\u180Bᠷᠠᠰᠣᠯᠢ","roman":"habd1rasoli","cyrillic":["Хавдрасоль"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200483,"lang":"mn","bichig":"ᠾᠠᠪᠳᠢᠯᠠᠨ","roman":"habdilan","cyrillic":["Хабдилан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200569,"lang":"mn","bichig":"ᠾᠠᠪᠳᠦ\u180Bᠯ","roman":"habdü1l","cyrillic":["Хавдул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223703,"lang":"mn","bichig":"ᠾᠠᠭᠧᠨ\u180B","roman":"haγēn1","cyrillic":["Хаген"],"en":"Hagen","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
 {"id":201058,"lang":"mn","bichig":"ᠾᠠᠮᠢᠲᠪᠸᠻ","roman":"hamitbwkh","cyrillic":["Хамитбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223704,"lang":"mn","bichig":"ᠾᠠᠮᠧᠯᠧᠣᠨ","roman":"hamēlēon","cyrillic":["хамелеон"],"en":"chameleon","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223705,"lang":"mn","bichig":"ᠾᠠᠮᠪᠦ\u180Bᠷᠭ\u180B","roman":"hambü1rγ1","cyrillic":["Хамбург","Гамбург"],"en":"Hamburg","kind":"name","names":["city","province"],"within":{"city":[108921],"province":[108921]},"status":"unchecked"}
+{"id":223706,"lang":"mn","bichig":"ᠾᠠᠮᠪᠦ\u180Bᠷᠭᠧᠷ","roman":"hambü1rγēr","cyrillic":["гамбургер"],"en":"hamburger","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":200934,"lang":"mn","bichig":"ᠾᠠᠯᠠᠸᠦ\u180Bᠶ\u180Bᠢᠲ","roman":"halawü1y1it","cyrillic":["Халауыт"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":139157,"lang":"mn","bichig":"ᠾᠠᠯᠢᠮᠠ","roman":"halima","cyrillic":["Халима"],"kind":"name","names":["person"],"bearers":20,"status":"unchecked"}
 {"id":200965,"lang":"mn","bichig":"ᠾᠠᠯᠢᠮᠪᠸᠻ","roman":"halimbwkh","cyrillic":["Халимбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -48,9 +62,11 @@
 {"id":150660,"lang":"mn","bichig":"ᠾᠠᠰᠲᠧᠷ","roman":"hastēr","cyrillic":["Хастер"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":201742,"lang":"mn","bichig":"ᠾᠠᠱᠠᠭᠠᠨ","roman":"hašaγan","cyrillic":["Хашаган"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":147385,"lang":"mn","bichig":"ᠾᠠᠱᠭᠠᠨ\u180Bᠪᠠᠢ","roman":"hašγan1bai","cyrillic":["Хашганбай"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
+{"id":223707,"lang":"mn","bichig":"ᠾᠠᠱᠲ\u180Bᠠᠭ","roman":"hašt1aγ","cyrillic":["хаштаг"],"en":"hashtag","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":150676,"lang":"mn","bichig":"ᠾᠠᠱᠾᠢᠨ\u180Bᠪᠠᠢ","roman":"hašhin1bai","cyrillic":["Хашхынбай"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":201679,"lang":"mn","bichig":"ᠾᠠᠲ\u180Bᠢᠷᠬᠠᠭᠠᠨ","roman":"hat1irqaγan","cyrillic":["Хатырхаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":141219,"lang":"mn","bichig":"ᠾᠠᠲᠦ\u180Bᠨ","roman":"hatü1n","cyrillic":["Хадун"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
+{"id":223708,"lang":"mn","bichig":"ᠾᠠᠳ\u180Bᠰᠣᠨ\u180B ᠪᠤᠯᠤᠩ","roman":"had1son1 bulung","cyrillic":["Хадсон булан"],"en":"Hudson Bay","kind":"name","names":["sea"],"within":{"sea":[108883]},"status":"unchecked"}
 {"id":200674,"lang":"mn","bichig":"ᠾᠠᠳᠢᠷᠪᠸᠻ","roman":"hadirbwkh","cyrillic":["Хадирбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200693,"lang":"mn","bichig":"ᠾᠠᠳᠢᠷᠮᠠᠨ","roman":"hadirman","cyrillic":["Хадырман"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":150591,"lang":"mn","bichig":"ᠾᠠᠵᠠᠢᠸ","roman":"haǰaiw","cyrillic":["Хажайв"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
@@ -73,11 +89,17 @@
 {"id":157718,"lang":"mn","bichig":"ᠾᠠᠷᠦ\u180Bᠲ\u180Bᠣ\u180B","roman":"harü1t1o1","cyrillic":["Харүто"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":201491,"lang":"mn","bichig":"ᠾᠠᠷᠦ\u180Bᠻᠠ","roman":"harü1kha","cyrillic":["Харүка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":147366,"lang":"mn","bichig":"ᠾᠠᠷᠯᠢᠭ\u180Eᠠ","roman":"harliγ-a","cyrillic":["Харлига"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
+{"id":223709,"lang":"mn","bichig":"ᠾᠠᠷᠯᠧᠮ","roman":"harlēm","cyrillic":["Хаарлем"],"en":"Haarlem","kind":"name","names":["city"],"within":{"city":[109136]},"status":"unchecked"}
+{"id":223710,"lang":"mn","bichig":"ᠾᠠᠷᠯᠧᠮ","roman":"harlēm","cyrillic":["Харлем"],"en":"Harlem","kind":"name","names":["district"],"within":{"district":[213891]},"status":"unchecked"}
 {"id":201456,"lang":"mn","bichig":"ᠾᠠᠷᠰᠠᠾᠪᠠᠢ","roman":"harsahbai","cyrillic":["Харсахбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223711,"lang":"mn","bichig":"ᠾᠠᠷᠲ\u180Bᠦ\u180Bᠮ","roman":"hart1ü1m","cyrillic":["Хартум"],"en":"Khartoum","kind":"name","names":["capital"],"within":{"capital":[109194]},"status":"unchecked"}
+{"id":223712,"lang":"mn","bichig":"ᠾᠠᠷᠲ\u180Bᠹᠣᠷᠳ\u180B","roman":"hart1ford1","cyrillic":["Хартфорд"],"en":"Hartford","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":223713,"lang":"mn","bichig":"ᠾᠠᠷᠲ\u180Bᠹᠣᠷᠳ\u180Bᠱ\u180Cᠢᠷ","roman":"hart1ford1šir","cyrillic":["Хартфордшир"],"en":"Hertfordshire","kind":"name","names":["province"],"within":{"province":[108962]},"status":"unchecked"}
 {"id":201423,"lang":"mn","bichig":"ᠾᠠᠷᠳᠢᠾᠠᠨ","roman":"hardihan","cyrillic":["Хардыхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201426,"lang":"mn","bichig":"ᠾᠠᠷᠵᠠᠸᠦ\u180Bᠬᠠᠨ","roman":"harǰawü1qan","cyrillic":["Харжаухан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201454,"lang":"mn","bichig":"ᠾᠠᠷᠷᠢᠬᠠᠨᠲᠤᠯᠭ\u180Eᠠ","roman":"harriqantulγ-a","cyrillic":["Харрихантулга"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201453,"lang":"mn","bichig":"ᠾᠠᠷᠷᠢᠮᠡᠷᠭᠡᠨ","roman":"harrimerγen","cyrillic":["Харримэргэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223714,"lang":"mn","bichig":"ᠾᠠᠸᠠᠨᠠ","roman":"hawana","cyrillic":["Хавана","Гавана"],"en":"Havana","kind":"name","names":["capital"],"within":{"capital":[108910]},"status":"unchecked"}
 {"id":200522,"lang":"mn","bichig":"ᠾᠠᠸᠠᠯᠠᠱ","roman":"hawalaš","cyrillic":["Хавалаш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":150583,"lang":"mn","bichig":"ᠾᠠᠸᠠᠯᠪᠸᠻ","roman":"hawalbwkh","cyrillic":["Хавалбек"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":157615,"lang":"mn","bichig":"ᠾᠠᠸᠠᡀᠠᠭ","roman":"hawalhaγ","cyrillic":["Хавалхаг"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -93,17 +115,28 @@
 {"id":200543,"lang":"mn","bichig":"ᠾᠠᠸᠳᠠᠯᠮᠦ\u180Bᠯᠢᠻ","roman":"hawdalmü1likh","cyrillic":["Хавдалмулик"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":147327,"lang":"mn","bichig":"ᠾᠠᠸᠳᠠᡀᠠᠨ","roman":"hawdalhan","cyrillic":["Хавдалхан"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":200570,"lang":"mn","bichig":"ᠾᠠᠸᠳᠦ\u180Bᠯᠠᠢᠨ","roman":"hawdü1lain","cyrillic":["Хавдулайн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223715,"lang":"mn","bichig":"ᠾᠠᠹᠦᠩᠭ\u180Eᠠ","roman":"hafüngγ-a","cyrillic":["Хафунга"],"en":"Hafungaa","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223716,"lang":"mn","bichig":"ᠾᠠᠹᠨᠢ","roman":"hafni","cyrillic":["гафни"],"en":"hafnium","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100259,"lang":"mn","bichig":"ᠾᠠᠹᠨᠢᠢ","roman":"hafnii","cyrillic":["гафний"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223717,"lang":"mn","bichig":"ᠾᠠᠻᠧᠷ","roman":"hakhēr","cyrillic":["хакер"],"en":"hacker","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223718,"lang":"mn","bichig":"ᠾᠠᠻᠧᠷᠳᠠᠬᠤ","roman":"hakhērdaqu","cyrillic":["хакердах"],"en":"to hack","kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":140042,"lang":"mn","bichig":"ᠾᠠᠽᠢᠨᠧ","roman":"hazinē","cyrillic":["Хазине"],"kind":"name","names":["person"],"bearers":14,"status":"unchecked"}
 {"id":200778,"lang":"mn","bichig":"ᠾᠠᠽᠦ\u180Bᠻᠢ","roman":"hazü1khi","cyrillic":["Хазуки"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200787,"lang":"mn","bichig":"ᠾᠠᠽᠦ\u180Bᠻᠢ","roman":"hazü1khi","cyrillic":["Хазүки"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":147340,"lang":"mn","bichig":"ᠾᠠᡀᠠᠮᠠᠨ","roman":"halhaman","cyrillic":["Халхаман"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":203088,"lang":"mn","bichig":"ᠾᠢᠦᠩᠨᠤᠪᠠᠭᠠᠲᠤᠷ","roman":"hiüngnubagatur","cyrillic":["Хүннүүбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":108765,"lang":"mn","bichig":"ᠾᠢᠦᠩᠨᠦ","roman":"hiüngnü","cyrillic":["Хүннү"],"en":"Khünnü","kind":"name","names":["city"],"within":{"city":[108466]},"status":"unchecked"}
+{"id":108765,"lang":"mn","bichig":"ᠾᠢᠦᠩᠨᠦ","roman":"hiüngnü","cyrillic":["Хүннү"],"en":"Khünnü","kind":"name","names":["realm","city"],"within":{"city":[108466]},"status":"unchecked"}
 {"id":142937,"lang":"mn","bichig":"ᠾᠢᠦᠩᠨᠦ","roman":"hiüngnü","cyrillic":["Хүннү"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
+{"id":223719,"lang":"mn","bichig":"ᠾᠢᠦᠩᠨᠦ","roman":"hiüngnü","cyrillic":["хүннү"],"en":"Xiongnu","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":223720,"lang":"mn","bichig":"ᠾᠢᠦᠩᠨᠦ ᠤᠯᠤᠰ","roman":"hiüngnü ulus","cyrillic":["Хүннү улс"],"en":"Xiongnu","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":223721,"lang":"mn","bichig":"ᠾᠢᠦᠩᠨᠦ ᠧᠢᠷ","roman":"hiüngnü ēir","cyrillic":["Хүннү эйр","Хүннү Эйр"],"en":"Hunnu Air","kind":"name","names":["company"],"status":"unchecked"}
+{"id":223722,"lang":"mn","bichig":"ᠾᠢᠦᠩᠨᠦ᠆ᠬᠠᠨᠢ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠳᠠᠢᠨ","roman":"hiüngnü=kani ulus-un dain","cyrillic":["Хүннү-Хань улсын дайн"],"en":"Han-Xiongnu War","kind":"name","names":["event"],"status":"unchecked"}
 {"id":147439,"lang":"mn","bichig":"ᠾᠢᠦᠩᠨᠦᠵᠢᠡ","roman":"hiüngnüǰie","cyrillic":["Хүннүжин"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":203089,"lang":"mn","bichig":"ᠾᠢᠦᠩᠨᠦᠵᠢᠡ","roman":"hiüngnüǰie","cyrillic":["Хүннүүжин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202854,"lang":"mn","bichig":"ᠾᠢᠨ\u180Bᠪᠠᠲ\u180B","roman":"hin1bat1","cyrillic":["Хынбат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223723,"lang":"mn","bichig":"ᠾᠢᠨ\u180Bᠳᠢ","roman":"hin1di","cyrillic":["хинди"],"en":"Hindi","kind":"word","pos":["noun"],"names":["language"],"status":"unchecked"}
+{"id":223724,"lang":"mn","bichig":"ᠾᠢᠨ\u180Bᠳᠦ\u180B","roman":"hin1dü1","cyrillic":["хинду"],"en":"Hindu","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223725,"lang":"mn","bichig":"ᠾᠢᠨ\u180Bᠳᠦ\u180B ᠱᠠᠰᠢᠨ","roman":"hin1dü1 šasin","cyrillic":["хинду шашин"],"en":"Hinduism","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":157782,"lang":"mn","bichig":"ᠾᠢᠨᠠᠲ\u180Bᠠ","roman":"hinat1a","cyrillic":["Хината"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":115945,"lang":"mn","bichig":"ᠾᠢᠮᠠᠯᠠᠢ","roman":"himalai","cyrillic":["Гималай","Гимлай"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":171388,"lang":"mn","bichig":"ᠾᠢᠮᠠᠯᠠᠢᠨᠠᠮᠪᠠᠷ","roman":"himalainambar","cyrillic":["Гимлайнамбар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -198,12 +231,17 @@
 {"id":202837,"lang":"mn","bichig":"ᠾᠢᠽᠵᠢᠪᠸᠻ","roman":"hizǰibwkh","cyrillic":["Хызжибек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202839,"lang":"mn","bichig":"ᠾᠢᠽᠻᠸᠨ","roman":"hizkhwn","cyrillic":["Хызкен"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":108999,"lang":"mn","bichig":"ᠾᠣᠨ\u180Bᠳᠦ\u180Bᠷᠠᠰ","roman":"hon1dü1ras","cyrillic":["Хондурас","Гондурас"],"en":"Honduras","kind":"name","names":["country"],"code":"HN","status":"unchecked"}
+{"id":223726,"lang":"mn","bichig":"ᠾᠣᠨᠣᠯᠦ\u180Bᠯᠦ","roman":"honolü1lü","cyrillic":["Хонолулу"],"en":"Honolulu","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":150697,"lang":"mn","bichig":"ᠾᠣᠭᠠᠮᠪᠸᠻ","roman":"hoγambwkh","cyrillic":["Хогамбек"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":101059,"lang":"mn","bichig":"ᠾᠣᠯᠧᠰᠲ\u180Bᠧᠷᠢᠨ","roman":"holēst1ērin","cyrillic":["холестерин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":101058,"lang":"mn","bichig":"ᠾᠣᠯᠧᠷ","roman":"holēr","cyrillic":["холер"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":109138,"lang":"mn","bichig":"ᠾᠣᠯᠯᠠᠨ\u180Bᠳ\u180B","roman":"hollan1d1","cyrillic":["Голланд"],"en":"Holland","kind":"name","names":["country"],"code":"NL","status":"unchecked"}
+{"id":223727,"lang":"mn","bichig":"ᠾᠣᠯᠯᠠᠨ\u180Bᠳ\u180B","roman":"hollan1d1","cyrillic":["голланд"],"en":"Dutch","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":109001,"lang":"mn","bichig":"ᠾᠣᠷᠸᠠᠲ","roman":"horwat","cyrillic":["Хорват"],"en":"Croatia","kind":"name","names":["country"],"code":"HR","status":"unchecked"}
+{"id":223728,"lang":"mn","bichig":"ᠾᠣᠷᠸᠠᠲ","roman":"horwat","cyrillic":["хорват"],"en":"Croatian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":223729,"lang":"mn","bichig":"ᠾᠣᠹᠹᠧᠨ\u180Bᠾᠠᠢᠮ","roman":"hoffēn1haim","cyrillic":["Хоффенхайм"],"en":"Hoffenheim","kind":"name","names":["village"],"within":{"village":[108921]},"status":"unchecked"}
 {"id":202095,"lang":"mn","bichig":"ᠾᠣᠻᠦᠲ\u180Bᠣ\u180B","roman":"hokhüt1o1","cyrillic":["Хокүто"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223730,"lang":"mn","bichig":"ᠾᠣᠾᠧᠨ\u180Bᠹᠷᠢᠳ\u180Bᠪᠧᠷᠭ\u180Eᠦᠨ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"hohēn1frid1bērγ-ün tululduγan","cyrillic":["Хохенфридбергийн тулалдаан"],"en":"Battle of Hohenfriedberg","kind":"name","names":["event"],"status":"unchecked"}
 {"id":202094,"lang":"mn","bichig":"ᠾᠤᠢᠱᠢᠪᠣᠯ","roman":"huiš.ibol","cyrillic":["Хойшыбол"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":157834,"lang":"mn","bichig":"ᠾᠤᠤᠨᠤᠢ","roman":"huunui","cyrillic":["Хооной"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":157829,"lang":"mn","bichig":"ᠾᠤᠨᠢᠷᠠᠲ","roman":"hunirat","cyrillic":["Хонырат"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -237,31 +275,60 @@
 {"id":157921,"lang":"mn","bichig":"ᠾᠦᠷᠮᠠᠩᠬᠠᠭᠠᠨ","roman":"hürmangkagan","cyrillic":["Хурманхаан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":145314,"lang":"mn","bichig":"ᠾᠦᠷᠮᠠᠩᠭᠠᠽ","roman":"hürmanggaz","cyrillic":["Хурмангаз"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":202393,"lang":"mn","bichig":"ᠾᠦᠸᠠᠨᠠᠷᠪᠸᠻ","roman":"hüwanarbwkh","cyrillic":["Хуанарбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223731,"lang":"mn","bichig":"ᠾᠦᠽᠧᠰᠲ\u180Bᠠᠨ\u180B","roman":"hüzēst1an1","cyrillic":["Хузестан"],"en":"Khuzestan","kind":"name","names":["province"],"within":{"province":[109019]},"status":"unchecked"}
 {"id":202887,"lang":"mn","bichig":"ᠾᠧ\u180Bᠨ\u180Bᠵᠧᠭᠦ\u180Bᠯ","roman":"hē1n1ǰēgü1l","cyrillic":["Хэнжэгүль"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223732,"lang":"mn","bichig":"ᠾᠧᠣᠫᠰ","roman":"hēops","cyrillic":["Хеопс"],"en":"Cheops","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":202878,"lang":"mn","bichig":"ᠾᠧᠨ\u180Bᠪᠥᠻ","roman":"hēn1bökh","cyrillic":["Хэнбок"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223733,"lang":"mn","bichig":"ᠾᠧᠨ\u180Bᠳᠧᠯ","roman":"hēn1dēl","cyrillic":["Хендэл","Гендель"],"en":"George Frideric Handel","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":147388,"lang":"mn","bichig":"ᠾᠧᠨ\u180Bᠷᠢ","roman":"hēn1ri","cyrillic":["Хенри"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":147426,"lang":"mn","bichig":"ᠾᠧᠨ\u180Bᠷᠢ","roman":"hēn1ri","cyrillic":["Хэнри"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
+{"id":223734,"lang":"mn","bichig":"ᠾᠧᠨ\u180Bᠷᠢ ᠹᠣᠷᠳ\u180B","roman":"hēn1ri ford1","cyrillic":["Хенри Форд","Генри Форд"],"en":"Henry Ford","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":202897,"lang":"mn","bichig":"ᠾᠧᠨ\u180Bᠷᠢ᠆ᠣᠷᠭᠢᠯ","roman":"hēn1ri=orgil","cyrillic":["Хэнри-Оргил"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202898,"lang":"mn","bichig":"ᠾᠧᠨ\u180Bᠷᠢᠪᠠᠲᠤᠲᠦ\u180Bᠰᠢᠭ","roman":"hēn1ribatutü1sig","cyrillic":["Хэнрибаттүшиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201821,"lang":"mn","bichig":"ᠾᠧᠨ\u180Bᠷᠢᠯᠤᠪᠰᠠᠩ","roman":"hēn1rilubsang","cyrillic":["Хенрилувсан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223735,"lang":"mn","bichig":"ᠾᠧᠮᠢᠩᠭᠦ\u180Bᠧᠢ","roman":"hēminggü1ēi","cyrillic":["Хемингуэй"],"en":"Ernest Hemingway","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223736,"lang":"mn","bichig":"ᠾᠧᠮᠨᠢᠼ","roman":"hēmnic","cyrillic":["Хемниц","Кемниц"],"en":"Chemnitz","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
+{"id":223737,"lang":"mn","bichig":"ᠾᠧᠯᠢ","roman":"hēli","cyrillic":["гели"],"en":"helium","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100266,"lang":"mn","bichig":"ᠾᠧᠯᠢᠢ","roman":"hēlii","cyrillic":["гелий"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":201818,"lang":"mn","bichig":"ᠾᠧᠯᠢᠧᠰ","roman":"hēliēs","cyrillic":["Хелиос"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202872,"lang":"mn","bichig":"ᠾᠧᠯᠧᠨᠠ","roman":"hēlēna","cyrillic":["Хэлэна"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201817,"lang":"mn","bichig":"ᠾᠧᠯᠧᠨᠠᠬᠣᠩᠭᠣᠷᠵᠤᠯᠠ","roman":"hēlēnakonggorǰula","cyrillic":["Хеленахонгорзул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223738,"lang":"mn","bichig":"ᠾᠧᠯᠮ","roman":"hēlm","cyrillic":["Хелм"],"en":"Chełm","kind":"name","names":["city"],"within":{"city":[109162]},"status":"unchecked"}
+{"id":223739,"lang":"mn","bichig":"ᠾᠧᠯᠯᠣ\u180Aᠦ\u180Bᠢᠨ\u180B","roman":"hēllo_ü1in1","cyrillic":["Хэллоуин"],"en":"Halloween","kind":"name","names":["holiday"],"status":"unchecked"}
+{"id":223740,"lang":"mn","bichig":"ᠾᠧᠯᠰᠢᠨ\u180Bᠻᠢ","roman":"hēlsin1khi","cyrillic":["Хельсинки"],"en":"Helsinki","kind":"name","names":["capital"],"within":{"capital":[108948]},"status":"unchecked"}
+{"id":223741,"lang":"mn","bichig":"ᠾᠧᠯᠰᠢᠩᠪᠣᠷᠭ\u180B","roman":"hēlsingborg1","cyrillic":["Хельсингборг"],"en":"Helsingborg","kind":"name","names":["city"],"within":{"city":[109196]},"status":"unchecked"}
+{"id":223742,"lang":"mn","bichig":"ᠾᠧᠰᠰᠧᠨ\u180B","roman":"hēssēn1","cyrillic":["Хессен"],"en":"Hesse","kind":"name","names":["province"],"within":{"province":[108921]},"status":"unchecked"}
+{"id":223743,"lang":"mn","bichig":"ᠾᠧᠲ\u180Bᠠᠹᠧ","roman":"hēt1afē","cyrillic":["Хетафе"],"en":"Getafe","kind":"name","names":["city"],"within":{"city":[108943]},"status":"unchecked"}
+{"id":223744,"lang":"mn","bichig":"ᠾᠧᠲ\u180Bᠲ","roman":"hēt1t","cyrillic":["хетт"],"en":"Hittite","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":223745,"lang":"mn","bichig":"ᠾᠧᠵᠦ","roman":"hēǰü","cyrillic":["Хэжу","Хэжү"],"en":"Haeju","kind":"name","names":["city"],"within":{"city":[109047]},"status":"unchecked"}
 {"id":202868,"lang":"mn","bichig":"ᠾᠧᠶᠢᠯᠢᠨᠠᠮᠤᠭᠤᠨ","roman":"hēyilinamugun","cyrillic":["Хэйлинамуун"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202865,"lang":"mn","bichig":"ᠾᠧᠶᠢᠳᠢ","roman":"hēyidi","cyrillic":["Хэиди"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202867,"lang":"mn","bichig":"ᠾᠧᠶᠢᠽᠧᠯ","roman":"hēyizēl","cyrillic":["Хэйзел"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223746,"lang":"mn","bichig":"ᠾᠧᠷᠠᠲ","roman":"hērat","cyrillic":["Херат","Герат"],"en":"Herat","kind":"name","names":["city","province"],"within":{"city":[108819],"province":[108819]},"status":"unchecked"}
 {"id":133707,"lang":"mn","bichig":"ᠾᠧᠷᠤᠭ\u180Eᠠ","roman":"hērug-a","cyrillic":["Хээруугаа"],"kind":"name","names":["person"],"origin":["sa"],"bearers":1,"status":"unchecked"}
 {"id":202935,"lang":"mn","bichig":"ᠾᠧᠷᠦᠭ\u180B\u180Eᠠ","roman":"hērüg1-a","cyrillic":["Хэруугаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":157948,"lang":"mn","bichig":"ᠾᠧᠷᠦᠭ\u180Eᠠ","roman":"hērüg-a","cyrillic":["Хэрүга"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":202941,"lang":"mn","bichig":"ᠾᠧᠷᠦᠭ\u180Eᠠ","roman":"hērüg-a","cyrillic":["Хэрүүга"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223747,"lang":"mn","bichig":"ᠾᠧᠷᠧᠨ\u180Bᠸᠧᠨ\u180B","roman":"hērēn1wēn1","cyrillic":["Херенвен"],"en":"Heerenveen","kind":"name","names":["city"],"within":{"city":[109136]},"status":"unchecked"}
+{"id":223748,"lang":"mn","bichig":"ᠾᠧᠷᠧᠰ","roman":"hērēs","cyrillic":["Херес"],"en":"Jerez","kind":"name","names":["city"],"within":{"city":[108943]},"status":"unchecked"}
 {"id":201822,"lang":"mn","bichig":"ᠾᠧᠷᠨᠡᠨ\u180Bᠳᠣ\u180B","roman":"hērnen1do1","cyrillic":["Хернандо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223749,"lang":"mn","bichig":"ᠾᠧᠷᠪᠧᠷᠲ ᠾᠦᠸᠧᠷ","roman":"hērbērt hüwēr","cyrillic":["Херберт Хувер"],"en":"Herbert Hoover","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223750,"lang":"mn","bichig":"ᠾᠧᠷᠮᠣᠨ\u180B ᠠᠭᠤᠯᠠ","roman":"hērmon1 aγula","cyrillic":["Хермон уул"],"en":"Mount Hermon","kind":"name","names":["mountain"],"within":{"mountain":[109011,109060,109226]},"status":"unchecked"}
+{"id":223751,"lang":"mn","bichig":"ᠾᠧᠷᠰᠣᠨ\u180B","roman":"hērson1","cyrillic":["Херсон"],"en":"Kherson","kind":"name","names":["city","province"],"within":{"city":[109261],"province":[109261]},"status":"unchecked"}
 {"id":108998,"lang":"mn","bichig":"ᠾᠧᠷᠳ\u180B ᠪᠠ ᠮᠠᠻᠳᠣᠨᠠᠯᠢᠳ\u180B\u180Eᠤᠨ ᠠᠷᠠᠯ\u180Eᠤᠳ","roman":"hērd1 ba makhdonalid1-un aral-ud","cyrillic":["Херд ба Макдональдын арлууд"],"en":"Heard Island and McDonald Islands","kind":"name","names":["country"],"code":"HM","status":"unchecked"}
+{"id":223752,"lang":"mn","bichig":"ᠾᠧᠷᠻᠦ\u180Bᠯᠧᠰ","roman":"hērkhü1lēs","cyrillic":["Херкулес"],"en":"Hercules","kind":"name","names":["legend"],"status":"unchecked"}
 {"id":100267,"lang":"mn","bichig":"ᠾᠧᠷᠼ","roman":"hērc","cyrillic":["герц"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223753,"lang":"mn","bichig":"ᠾᠧᠷᠼᠧᠭᠣᠸᠢᠨ\u180B","roman":"hērcēgowin1","cyrillic":["Херцеговин","Херцеговина"],"en":"Herzegovina","kind":"name","names":["region"],"within":{"region":[108842]},"status":"unchecked"}
+{"id":223754,"lang":"mn","bichig":"ᠾᠧᠹᠧᠢ","roman":"hēfēi","cyrillic":["Хэфэй","Хөфэй"],"en":"Hefei","kind":"name","names":["city"],"within":{"city":[108904]},"status":"unchecked"}
 {"id":100265,"lang":"mn","bichig":"ᠾᠧᠻᠲ\u180Bᠠᠷ","roman":"hēkht1ar","cyrillic":["гектар"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223755,"lang":"mn","bichig":"ᠾᠧᠽᠪᠣᠯᠯᠠ","roman":"hēzbolla","cyrillic":["Хезболла"],"en":"Hezbollah","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":223756,"lang":"mn","bichig":"ᠾᠮᠣᠩ","roman":"hmong","cyrillic":["хмонг"],"en":"Hmong","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":223757,"lang":"mn","bichig":"ᠾᠮᠧᠯᠨᠢᠼᠻᠢ","roman":"hmēlnickhi","cyrillic":["Хмельницкий"],"en":"Khmelnytskyi","kind":"name","names":["city","province"],"within":{"city":[109261],"province":[109261]},"status":"unchecked"}
 {"id":202005,"lang":"mn","bichig":"ᠾᠯᠠᠰ","roman":"hlas","cyrillic":["Хлас"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223758,"lang":"mn","bichig":"ᠾᠯᠣᠳ\u180Bᠸᠢᠭ","roman":"hlod1wiγ","cyrillic":["Хлодвиг"],"en":"Clovis","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":101039,"lang":"mn","bichig":"ᠾᠯᠣᠷ","roman":"hlor","cyrillic":["хлор"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":101040,"lang":"mn","bichig":"ᠾᠯᠣᠷᠠᠮᠢᠨ\u180B","roman":"hloramin1","cyrillic":["хлорамин"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223759,"lang":"mn","bichig":"ᠾᠯᠣᠷᠢᠳ\u180B","roman":"hlorid1","cyrillic":["хлорид"],"en":"chloride","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":101045,"lang":"mn","bichig":"ᠾᠯᠣᠷᠲᠠᠢ","roman":"hlortai","cyrillic":["хлортой"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":101044,"lang":"mn","bichig":"ᠾᠯᠣᠷᠲᠤ","roman":"hlortu","cyrillic":["хлорт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":101041,"lang":"mn","bichig":"ᠾᠯᠣᠷᠵᠢᠬᠤ","roman":"hlorǰiqu","cyrillic":["хлоржих"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -269,12 +336,19 @@
 {"id":101043,"lang":"mn","bichig":"ᠾᠯᠣᠷᠵᠢᠭᠤᠯᠤᠯᠲᠠ","roman":"hlorǰiγululta","cyrillic":["хлоржуулалт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":163853,"lang":"mn","bichig":"ᠾᠳᠠᠷᠢᠶᠠ","roman":"hdariya","cyrillic":["Ахдария"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202983,"lang":"mn","bichig":"ᠾᠶᠣᠨ\u180Bᠵᠢ","roman":"hyon1ǰi","cyrillic":["Хёнжи"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223760,"lang":"mn","bichig":"ᠾᠶᠣᠭᠣ\u180B","roman":"hyoγo1","cyrillic":["Хёго"],"en":"Hyogo","kind":"name","names":["province"],"within":{"province":[109030]},"status":"unchecked"}
 {"id":202981,"lang":"mn","bichig":"ᠾᠶᠣᠭᠭᠣᠰᠧ","roman":"hyoγγosē","cyrillic":["Хёггосэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223761,"lang":"mn","bichig":"ᠾᠶᠦ\u180Bᠨ\u180Bᠳᠠᠢ","roman":"hyü1n1dai","cyrillic":["Хьюндай"],"en":"Hyundai","kind":"name","names":["company"],"status":"unchecked"}
+{"id":223762,"lang":"mn","bichig":"ᠾᠶᠦ\u180Bᠭᠣ\u180B","roman":"hyü1go1","cyrillic":["Хюго","Гюго"],"en":"Victor Hugo","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223763,"lang":"mn","bichig":"ᠾᠶᠦ\u180Bᠰᠲ\u180Bᠣᠨ\u180B","roman":"hyü1st1on1","cyrillic":["Хьюстон"],"en":"Houston","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":202861,"lang":"mn","bichig":"ᠾᠶᠦᠭᠤ","roman":"hyügu","cyrillic":["Хьюго"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202969,"lang":"mn","bichig":"ᠾᠶᠦᠭᠤᠴᠢᠩᠪᠢᠯᠢᠭᠲᠤ","roman":"hyügučingbiligtu","cyrillic":["Хюгочинбилэгт"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202387,"lang":"mn","bichig":"ᠾᠷᠠᠨ\u180Bᠪᠠᠢ","roman":"hran1bai","cyrillic":["Хранбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202388,"lang":"mn","bichig":"ᠾᠷᠢᠰᠲ\u180Bᠢᠶᠠᠨ","roman":"hrist1iyan","cyrillic":["Христиан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":101097,"lang":"mn","bichig":"ᠾᠷᠢᠰᠲ\u180Bᠣᠰ","roman":"hrist1os","cyrillic":["Христос"],"en":"Christ","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223764,"lang":"mn","bichig":"ᠾᠷᠢᠰᠲ\u180Eᠦᠨ ᠠᠷᠠᠳᠴᠢᠯᠠᠭᠰᠠᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"hrist-ün aradčilaγsan qolbuγ-a","cyrillic":["Христийн ардчилсан холбоо","Христосын ардчилсан холбоо"],"en":"Christian Democratic Union","kind":"name","names":["party"],"status":"unchecked"}
+{"id":223765,"lang":"mn","bichig":"ᠾᠷᠢᠰᠲ\u180Eᠦᠨ ᠱᠠᠰᠢᠨ","roman":"hrist-ün šasin","cyrillic":["христийн шашин"],"en":"Christianity","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":101099,"lang":"mn","bichig":"ᠾᠷᠣᠨᠣᠮᠧᠲ\u180Bᠷ","roman":"hronomēt1r","cyrillic":["хронометр"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":101098,"lang":"mn","bichig":"ᠾᠷᠣᠮ","roman":"hrom","cyrillic":["хром"],"kind":"word","pos":["noun"],"status":"unchecked","unstableN":true}
+{"id":223766,"lang":"mn","bichig":"ᠾᠷᠣᠮᠣᠰᠣᠮ","roman":"hromosom","cyrillic":["хромосом"],"en":"chromosome","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":202389,"lang":"mn","bichig":"ᠾᠷᠦᠱᠧᠧ","roman":"hrüšēē","cyrillic":["Хрущев"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}

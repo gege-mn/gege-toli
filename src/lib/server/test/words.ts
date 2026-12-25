@@ -44,7 +44,11 @@ export function realWords(ids: readonly number[], starts: readonly string[] = []
 	);
 	const missing = ids.filter((id) => !out.some((w) => w.id === id));
 	if (missing.length > 0) throw new Error(`not in data/words: ${missing.join(', ')}`);
-	return out.map(({ pos: _pos, ...word }) => word);
+	return out.map((w) => {
+		const word = { ...w };
+		delete word.pos;
+		return word;
+	});
 }
 
 /**

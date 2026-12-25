@@ -2,16 +2,35 @@
 {"id":208775,"lang":"mn","bichig":"ᠧ\u180Bᠨ\u180Bᠶᠠᠮᠢᠨᠠ","roman":"ē1n1yamina","cyrillic":["Эняаамина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176170,"lang":"mn","bichig":"ᠧᠠᠰᠠᠹᠶᠠᠰᠰᠢᠨ","roman":"ēasafyassin","cyrillic":["Еасэфяассин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176200,"lang":"mn","bichig":"ᠧᠢᠢᠶᠦᠢᠧ","roman":"ēiiyüiē","cyrillic":["Ейюв"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":109310,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠠᠽᠢ","roman":"ēü1razi","cyrillic":["Еврази"],"en":"Eurasia","kind":"name","names":["region"],"status":"unchecked"}
-{"id":109642,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠠᠽᠢ\u180Eᠶᠢᠨ ᠡᠳ\u180B\u180Eᠦᠨ ᠵᠠᠰᠠᠭ\u180Eᠤᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"ēü1razi-yin ed1-ün ǰasaγ-un qolbuγ-a","cyrillic":["Евразийн Эдийн Засгийн Холбоо"],"short":["ЕАЭЗХ"],"en":"Eurasian Economic Union","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109302,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ","roman":"ēü1ropa","cyrillic":["Европ"],"en":"Europe","kind":"name","names":["region"],"status":"unchecked"}
-{"id":109633,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠠᠶᠤᠯ ᠦᠭᠡᠢ ᠪᠠᠢᠳᠠᠯ᠂ ᠬᠠᠮᠲᠤ\u180Eᠶᠢᠨ ᠠᠵᠢᠯᠯᠠᠭᠠᠨ\u180Eᠤ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"ēü1ropa-yin ayul ügei baidal, qamtu-yin aǰillaγan-u baiγululγ-a","cyrillic":["Европын Аюулгүй Байдал, Хамтын Ажиллагааны Байгууллага"],"short":["ЕАБХАБ"],"en":"Organization for Security and Co-operation in Europe","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109630,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"ēü1ropa-yin qolbuγ-a","cyrillic":["Европын Холбоо"],"short":["ЕХ"],"en":"European Union","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109623,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠰᠡᠷᠭᠦᠭᠡᠨ ᠪᠣᠰᠬᠠᠯᠲᠠ᠂ ᠬᠥᠭᠵᠢᠯ\u180Eᠦᠨ ᠪᠠᠩᠻᠢ","roman":"ēü1ropa-yin sergügen bosqalta, kögǰil-ün bangkhi","cyrillic":["Европын Сэргээн Босголт, Хөгжлийн Банк"],"short":["ЕСБХБ"],"en":"European Bank for Reconstruction and Development","kind":"name","names":["body"],"status":"unchecked"}
+{"id":213223,"lang":"mn","bichig":"ᠧᠢᠨ\u180Bᠱᠲ\u180Bᠧᠢᠨ\u180B","roman":"ēin1št1ēin1","cyrillic":["Эйнштейн"],"en":"Albert Einstein","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":213224,"lang":"mn","bichig":"ᠧᠢᠨ\u180Bᠱᠲ\u180Bᠧᠢᠨᠢ","roman":"ēin1št1ēini","cyrillic":["эйнштейни"],"en":"einsteinium","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":213225,"lang":"mn","bichig":"ᠧᠢᠨ\u180Bᠳ\u180Bᠾᠣᠸᠧᠨ\u180B","roman":"ēin1d1howēn1","cyrillic":["Эйндховен"],"en":"Eindhoven","kind":"name","names":["city"],"within":{"city":[109136]},"status":"unchecked"}
+{"id":213226,"lang":"mn","bichig":"ᠧᠢᠯᠧᠷ","roman":"ēilēr","cyrillic":["Эйлер"],"en":"Leonhard Euler","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":213227,"lang":"mn","bichig":"ᠧᠢᠹᠧᠯ\u180Eᠦᠨ ᠴᠠᠮᠬᠠᠭ","roman":"ēifēl-ün čamqaγ","cyrillic":["Эйфелийн цамхаг"],"en":"Eiffel Tower","kind":"name","names":["monument"],"within":{"monument":[108958]},"status":"unchecked"}
+{"id":213228,"lang":"mn","bichig":"ᠧᠦ\u180Bᠭᠧᠨ\u180B ᠣᠨᠧᠭᠢᠨ\u180B","roman":"ēü1gēn1 onēγin1","cyrillic":["Евгений Онегин"],"en":"Eugene Onegin","kind":"name","names":["book"],"status":"unchecked"}
+{"id":109310,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠠᠽᠢ","roman":"ēü1razi","cyrillic":["Еврази"],"en":"Eurasia","kind":"name","names":["continent","region"],"status":"unchecked"}
+{"id":109642,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠠᠽᠢ\u180Eᠶᠢᠨ ᠡᠳ\u180B\u180Eᠦᠨ ᠵᠠᠰᠠᠭ\u180Eᠤᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"ēü1razi-yin ed1-ün ǰasaγ-un qolbuγ-a","cyrillic":["Евразийн Эдийн Засгийн Холбоо"],"short":["ЕАЭЗХ"],"en":"Eurasian Economic Union","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":213229,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠢᠫᠢᠳ\u180B","roman":"ēü1ripid1","cyrillic":["Еврипид"],"en":"Euripides","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":109302,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ","roman":"ēü1ropa","cyrillic":["Европ"],"en":"Europe","kind":"name","names":["continent","region"],"status":"unchecked"}
+{"id":109633,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠠᠶᠤᠯ ᠦᠭᠡᠢ ᠪᠠᠢᠳᠠᠯ᠂ ᠬᠠᠮᠲᠤ\u180Eᠶᠢᠨ ᠠᠵᠢᠯᠯᠠᠭᠠᠨ\u180Eᠤ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"ēü1ropa-yin ayul ügei baidal, qamtu-yin aǰillaγan-u baiγululγ-a","cyrillic":["Европын Аюулгүй Байдал, Хамтын Ажиллагааны Байгууллага"],"short":["ЕАБХАБ"],"en":"Organization for Security and Co-operation in Europe","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":213230,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠣᠷᠤᠰ","roman":"ēü1ropa-yin orus","cyrillic":["Европын Орос"],"en":"European Russia","kind":"name","names":["region"],"within":{"region":[109182]},"status":"unchecked"}
+{"id":213231,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠫᠠᠷᠯᠠᠮᠧᠨ\u180Bᠲ","roman":"ēü1ropa-yin parlamēn1t","cyrillic":["Европын Парламент"],"en":"European Parliament","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":109630,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"ēü1ropa-yin qolbuγ-a","cyrillic":["Европын Холбоо"],"short":["ЕХ"],"en":"European Union","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":213232,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠬᠥᠯᠪᠡᠮᠪᠦᠭᠡ\u180Eᠶᠢᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"ēü1ropa-yin kölbembüge-yin qolbuγ-a","cyrillic":["Европын Хөлбөмбөгийн Холбоо"],"short":["УЕФА"],"en":"Union of European Football Associations","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":213233,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠬᠥᠷᠦᠩᠭᠡ ᠣᠷᠤᠭᠤᠯᠤᠯᠲᠠ\u180Eᠶᠢᠨ ᠪᠠᠩᠻᠢ","roman":"ēü1ropa-yin körüngge oruγululta-yin bangkhi","cyrillic":["Европын Хөрөнгө Оруулалтын Банк"],"short":["ЕХОБ"],"en":"European Investment Bank","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":213234,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠬᠦᠮᠦᠨ\u180Eᠦ ᠡᠷᠬᠡ\u180Eᠶᠢᠨ ᠰᠢᠭᠦᠬᠦ","roman":"ēü1ropa-yin kümün-ü erke-yin sigükü","cyrillic":["Европын Хүний Эрхийн Шүүх"],"en":"European Court of Human Rights","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":213235,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠰᠠᠨᠰᠠᠷ\u180Eᠤᠨ ᠠᠭᠧᠨ\u180Bᠲ\u180Bᠯᠢᠭ","roman":"ēü1ropa-yin sansar-un aγēn1t1liγ","cyrillic":["Европын Сансрын Агентлаг"],"en":"European Space Agency","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":109623,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠰᠡᠷᠭᠦᠭᠡᠨ ᠪᠣᠰᠬᠠᠯᠲᠠ᠂ ᠬᠥᠭᠵᠢᠯ\u180Eᠦᠨ ᠪᠠᠩᠻᠢ","roman":"ēü1ropa-yin sergügen bosqalta, kögǰil-ün bangkhi","cyrillic":["Европын Сэргээн Босголт, Хөгжлийн Банк"],"short":["ЕСБХБ"],"en":"European Bank for Reconstruction and Development","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":213236,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠲᠥᠪ ᠪᠠᠩᠻᠢ","roman":"ēü1ropa-yin töb bangkhi","cyrillic":["Европын Төв Банк"],"short":["ЕТБ"],"en":"European Central Bank","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":213237,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠵᠥᠪᠯᠡᠯ","roman":"ēü1ropa-yin ǰöblel","cyrillic":["Европын Зөвлөл"],"en":"Council of Europe","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":213238,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠻᠣᠮᠢᠰᠰ","roman":"ēü1ropa-yin khomiss","cyrillic":["Европын Комисс"],"en":"European Commission","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":213239,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠣᠯ","roman":"ēü1ropol","cyrillic":["Европол"],"en":"Europol","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":10566,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠸᠢᠳᠧᠢᠨ\u180B","roman":"ēü1rowidēin1","cyrillic":["Евровидение"],"en":"Eurovision","kind":"name","names":["event"],"status":"unchecked"}
 {"id":10567,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠤ\u180B","roman":"ēü1ru1","cyrillic":["евро"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":10568,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠤᠫᠠᠴᠤᠳ","roman":"ēü1rupačud","cyrillic":["европчууд"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":10569,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠤᠫᠠᠵᠢᠭᠤᠯᠬᠤ","roman":"ēü1rupaǰiγulqu","cyrillic":["европжуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":213240,"lang":"mn","bichig":"ᠧᠦ\u180Bᠻᠯᠢᠳ\u180B","roman":"ēü1khlid1","cyrillic":["Евклид"],"en":"Euclid","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":213241,"lang":"mn","bichig":"ᠧᠦᠹᠷᠠᠲ","roman":"ēüfrat","cyrillic":["Евфрат","Ефрат"],"en":"Euphrates","kind":"name","names":["river"],"within":{"river":[109017,109226,109252]},"status":"unchecked"}
 {"id":176172,"lang":"mn","bichig":"ᠧᠧᠠᠨ","roman":"ēēan","cyrillic":["Еваан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176173,"lang":"mn","bichig":"ᠧᠧᠠᠮᠠᠷᠢᠶᠠ","roman":"ēēamariya","cyrillic":["Евамария"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":158704,"lang":"mn","bichig":"ᠧᠧᠦᠯᠧᠲ","roman":"ēēülēt","cyrillic":["Эволет"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -62,6 +81,8 @@
 {"id":119445,"lang":"mn","bichig":"ᠧᠨᠢᠯᠢᠻ","roman":"ēnilikh","cyrillic":["Енилик"],"kind":"name","names":["person"],"origin":["kk"],"bearers":6,"status":"unchecked"}
 {"id":176284,"lang":"mn","bichig":"ᠧᠨᠢᠰᠠᠢ\u180Eᠠ","roman":"ēnisai-a","cyrillic":["Енисая"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176285,"lang":"mn","bichig":"ᠧᠨᠢᠰᠧᠢ","roman":"ēnisēi","cyrillic":["Енисей"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213242,"lang":"mn","bichig":"ᠧᠨᠢᠰᠧᠢ","roman":"ēnisēi","cyrillic":["Енисей"],"en":"Yenisei","kind":"name","names":["river"],"within":{"river":[109182]},"status":"unchecked"}
+{"id":213243,"lang":"mn","bichig":"ᠧᠨᠢᠰᠧᠢ\u180Eᠶᠢᠨ ᠪᠤᠯᠤᠩ","roman":"ēnisēi-yin bulung","cyrillic":["Енисейн булан"],"en":"Yenisei Gulf","kind":"name","names":["sea"],"within":{"sea":[109182]},"status":"unchecked"}
 {"id":176287,"lang":"mn","bichig":"ᠧᠨᠦᠾ","roman":"ēnüh","cyrillic":["Енох"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":158790,"lang":"mn","bichig":"ᠧᠨᠧᠰ","roman":"ēnēs","cyrillic":["Энес"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":176278,"lang":"mn","bichig":"ᠧᠨᠬᠦ\u180Bᠭᠦᠽ","roman":"ēnkü1güz","cyrillic":["Енгүүз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -69,9 +90,12 @@
 {"id":176171,"lang":"mn","bichig":"ᠧᠪᠠᠮᠥ\u180Bᠰᠯᠢᠮ","roman":"ēbamö1slim","cyrillic":["Ебамүслим"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207758,"lang":"mn","bichig":"ᠧᠪᠪᠢᠮᠠᠷᠠᠯ","roman":"ēbbimaral","cyrillic":["Эббимарал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176292,"lang":"mn","bichig":"ᠧᠫᠡᠨ","roman":"ēpen","cyrillic":["Епэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213244,"lang":"mn","bichig":"ᠧᠫᠢᠻᠦ\u180Bᠷ","roman":"ēpikhü1r","cyrillic":["Эпикур"],"en":"Epicurus","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":10570,"lang":"mn","bichig":"ᠧᠫᠤᠨᠢᠮ","roman":"ēpunim","cyrillic":["эпоним"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":176291,"lang":"mn","bichig":"ᠧᠫᠧ","roman":"ēpē","cyrillic":["Епе"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213245,"lang":"mn","bichig":"ᠧᠫᠫᠯ","roman":"ēppl","cyrillic":["Эппл","Апл"],"en":"Apple","kind":"name","names":["company"],"status":"unchecked"}
 {"id":209497,"lang":"mn","bichig":"ᠧᠬᠤ","roman":"ēku","cyrillic":["Эхо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213246,"lang":"mn","bichig":"ᠧᠭᠡᠢ\u180Eᠶᠢᠨ ᠲᠡᠩᠭᠢᠰ","roman":"ēgei-yin tenggis","cyrillic":["Эгейн тэнгис"],"en":"Aegean Sea","kind":"name","names":["sea"],"within":{"sea":[108987,109252]},"status":"unchecked"}
 {"id":176183,"lang":"mn","bichig":"ᠧᠭᠡᠶᠡᠷ","roman":"ēgeyer","cyrillic":["Егээр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176182,"lang":"mn","bichig":"ᠧᠭᠢᠨ","roman":"ēgin","cyrillic":["Егын"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176180,"lang":"mn","bichig":"ᠧᠭᠢᠮ\u180Eᠠ","roman":"ēgim-a","cyrillic":["Егиймаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -107,14 +131,17 @@
 {"id":208123,"lang":"mn","bichig":"ᠧᠮᠢᠷᠢ","roman":"ēmiri","cyrillic":["Эмири"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":153889,"lang":"mn","bichig":"ᠧᠮᠢᠷᠰᠦ\u180Bᠯᠲ\u180Bᠠᠨ","roman":"ēmirsü1lt1an","cyrillic":["Емирсултан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":176274,"lang":"mn","bichig":"ᠧᠮᠢᠷᠵᠠᠨ","roman":"ēmirǰan","cyrillic":["Емиржан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213247,"lang":"mn","bichig":"ᠧᠮᠣᠵᠢ","roman":"ēmoǰi","cyrillic":["эможи"],"en":"emoji","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":158761,"lang":"mn","bichig":"ᠧᠮᠦᠭᠦᠨ","roman":"ēmügün","cyrillic":["Эмүгүн"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":176265,"lang":"mn","bichig":"ᠧᠮᠧᠢᠾᠠᠨ","roman":"ēmēihan","cyrillic":["Емейхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176267,"lang":"mn","bichig":"ᠧᠮᠧᠨ\u180Bᠪᠧᠻ","roman":"ēmēn1bēkh","cyrillic":["Еменбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176268,"lang":"mn","bichig":"ᠧᠮᠧᠨ\u180Bᠭᠦᠢᠯ","roman":"ēmēn1güil","cyrillic":["Еменгүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176266,"lang":"mn","bichig":"ᠧᠮᠧᠯᠢᠶᠠᠨ","roman":"ēmēliyan","cyrillic":["Емельян"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213248,"lang":"mn","bichig":"ᠧᠮᠧᠯᠢᠶᠠᠨ\u180B ᠫᠦᠭᠠᠴᠶᠣᠸ","roman":"ēmēliyan1 pügačyow","cyrillic":["Емельян Пугачёв"],"en":"Yemelyan Pugachev","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":119197,"lang":"mn","bichig":"ᠧᠮᠧᠯᠪᠧᠻ","roman":"ēmēlbēkh","cyrillic":["Емелбек"],"kind":"name","names":["person"],"origin":["kk"],"bearers":2,"status":"unchecked"}
 {"id":119198,"lang":"mn","bichig":"ᠧᠮᠧᠯᠬᠠᠨ","roman":"ēmēlkan","cyrillic":["Емелхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":10,"status":"unchecked"}
 {"id":136390,"lang":"mn","bichig":"ᠧᠮᠧᠾᠣ","roman":"ēmēho","cyrillic":["Эмээхоо","Эмохоо"],"kind":"name","names":["person"],"origin":["sa"],"bearers":5,"status":"unchecked"}
+{"id":213249,"lang":"mn","bichig":"ᠧᠮᠨᠧᠰᠲ\u180Bᠢ ᠢᠨ\u180Bᠲ\u180Bᠧᠷᠨᠧᠱ\u180Cᠢᠨ\u180Bᠯ","roman":"ēmnēst1i in1t1ērnēšin1l","cyrillic":["Эмнести Интернэшнл"],"en":"Amnesty International","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":176264,"lang":"mn","bichig":"ᠧᠮᠭ\u180Bᠠᠷᠪᠤ","roman":"ēmg1arbu","cyrillic":["Емгарав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":208127,"lang":"mn","bichig":"ᠧᠮᠮᠠᠮᠠᠨᠳᠤᠬᠤ","roman":"ēmmamanduku","cyrillic":["Эммамандах"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":208126,"lang":"mn","bichig":"ᠧᠮᠮᠠᠵᠦᠸᠠᠨ\u180Bᠵᠢᠪᠵᠤᠨᠰᠦ\u180Bᠷᠦᠩ","roman":"ēmmaǰüwan1ǰibǰunsü1rüng","cyrillic":["Эммажоанжавзансүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -140,6 +167,7 @@
 {"id":142273,"lang":"mn","bichig":"ᠧᠯᠢᠨᠠ","roman":"ēlina","cyrillic":["Элина"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
 {"id":208035,"lang":"mn","bichig":"ᠧᠯᠢᠪᠠᠲ","roman":"ēlibat","cyrillic":["Элибат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":208083,"lang":"mn","bichig":"ᠧᠯᠢᠪᠦ\u180Bᠷᠰ","roman":"ēlibü1rs","cyrillic":["Эльбурс"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213250,"lang":"mn","bichig":"ᠧᠯᠢᠪᠷᠦ\u180Bᠰ","roman":"ēlibrü1s","cyrillic":["Эльбрус"],"en":"Mount Elbrus","kind":"name","names":["mountain"],"within":{"mountain":[109182]},"status":"unchecked"}
 {"id":176232,"lang":"mn","bichig":"ᠧᠯᠢᠬᠢᠮ","roman":"ēlikim","cyrillic":["Елигим"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":143435,"lang":"mn","bichig":"ᠧᠯᠢᠭᠠᠢ","roman":"ēligai","cyrillic":["Елигай"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":176231,"lang":"mn","bichig":"ᠧᠯᠢᠭᠵᠠᠨ","roman":"ēligǰan","cyrillic":["Елигжан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -172,6 +200,7 @@
 {"id":208039,"lang":"mn","bichig":"ᠧᠯᠢᠽᠠᠪᠧᠲᠻᠷᠢᠰᠲ\u180Bᠢᠨ","roman":"ēlizabētkhrist1in","cyrillic":["Элизабеткристин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":139540,"lang":"mn","bichig":"ᠧᠯᠢᠽᠠᠪᠸᠲ\u180B","roman":"ēlizabwt1","cyrillic":["Элизабет"],"kind":"name","names":["person"],"bearers":17,"status":"unchecked"}
 {"id":176235,"lang":"mn","bichig":"ᠧᠯᠢᠽᠠᠸᠧᠲ\u180Bᠠ","roman":"ēlizawēt1a","cyrillic":["Елизавета"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213251,"lang":"mn","bichig":"ᠧᠯᠢᠽᠠᠸᠧᠲ\u180Bᠠ ᠫᠧᠲ\u180Bᠷᠣᠸᠨᠠ","roman":"ēlizawēt1a pēt1rowna","cyrillic":["Елизавета Петровна"],"en":"Elizabeth of Russia","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":176236,"lang":"mn","bichig":"ᠧᠯᠢᠽᠢᠶᠠᠭᠮᠥ\u180Bᠷ","roman":"ēliziyagmö1r","cyrillic":["Елизягмүр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":208099,"lang":"mn","bichig":"ᠧᠯᠤᠪᠡᠢ","roman":"ēlubei","cyrillic":["Элүбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":10572,"lang":"mn","bichig":"ᠧᠯᠤᠳ\u180Bᠷᠤᠮ","roman":"ēlud1rum","cyrillic":["елодром"],"kind":"word","status":"unchecked"}
@@ -214,6 +243,7 @@
 {"id":119186,"lang":"mn","bichig":"ᠧᠯᠪᠠᠾᠢᠲ","roman":"ēlbahit","cyrillic":["Елбахыт"],"kind":"name","names":["person"],"origin":["kk"],"bearers":2,"status":"unchecked"}
 {"id":153882,"lang":"mn","bichig":"ᠧᠯᠪᠣᠯ","roman":"ēlbol","cyrillic":["Елбол"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":153883,"lang":"mn","bichig":"ᠧᠯᠪᠣᠯᠰᠢᠨ","roman":"ēlbolsin","cyrillic":["Елболсын"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":213252,"lang":"mn","bichig":"ᠧᠯᠪᠧᠷᠲ ᠠᠭᠤᠯᠠ","roman":"ēlbērt aγula","cyrillic":["Элберт уул"],"en":"Mount Elbert","kind":"name","names":["mountain"],"within":{"mountain":[109266]},"status":"unchecked"}
 {"id":176207,"lang":"mn","bichig":"ᠧᠯᠭᠠᠽᠢ","roman":"ēlgazi","cyrillic":["Елгазы"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176250,"lang":"mn","bichig":"ᠧᠯᠮᠢᠷᠽᠠ","roman":"ēlmirza","cyrillic":["Елмырза"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176248,"lang":"mn","bichig":"ᠧᠯᠮᠢᠽᠠᠾ","roman":"ēlmizah","cyrillic":["Елмизах"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -315,6 +345,7 @@
 {"id":119320,"lang":"mn","bichig":"ᠧᠰᠧᠨ\u180Bᠻᠧᠯᠳᠢ","roman":"ēsēn1khēldi","cyrillic":["Есенкелди"],"kind":"name","names":["person"],"origin":["kk"],"bearers":47,"status":"unchecked"}
 {"id":153931,"lang":"mn","bichig":"ᠧᠰᠧᠨ\u180Bᠻᠧᠯᠳᠢ","roman":"ēsēn1khēldi","cyrillic":["Есенкельд"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":176521,"lang":"mn","bichig":"ᠧᠰᠧᠨ\u180Bᠻᠧᠯᠳᠢ","roman":"ēsēn1khēldi","cyrillic":["Есенкелдь"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213253,"lang":"mn","bichig":"ᠧᠰᠧᠨᠢᠨ\u180B","roman":"ēsēnin1","cyrillic":["Есенин"],"en":"Sergei Yesenin","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":146306,"lang":"mn","bichig":"ᠧᠰᠧᠨᠪᠣᠯᠲᠢ","roman":"ēsēnbolti","cyrillic":["Есенболды"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":119319,"lang":"mn","bichig":"ᠧᠰᠧᠨᠻᠧᠯᠳ\u180B","roman":"ēsēnkhēld1","cyrillic":["Есенкелд"],"kind":"name","names":["person"],"origin":["kk"],"bearers":10,"status":"unchecked"}
 {"id":148971,"lang":"mn","bichig":"ᠧᠰᠧᠯ","roman":"ēsēl","cyrillic":["Есел"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
@@ -347,12 +378,15 @@
 {"id":176537,"lang":"mn","bichig":"ᠧᠰᠯᠦ\u180B","roman":"ēslü1","cyrillic":["Еслүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":143437,"lang":"mn","bichig":"ᠧᠰᠯᠦ\u180Bᠨ","roman":"ēslü1n","cyrillic":["Еслүн"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":148974,"lang":"mn","bichig":"ᠧᠰᠯᠦ\u180Bᠨ","roman":"ēslü1n","cyrillic":["Еслөн"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
+{"id":213254,"lang":"mn","bichig":"ᠧᠰᠰᠧ","roman":"ēssē","cyrillic":["эссэ"],"en":"essay","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":119356,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠠᠢ","roman":"ēst1ai","cyrillic":["Естай"],"kind":"name","names":["person"],"origin":["kk"],"bearers":62,"status":"unchecked"}
 {"id":209463,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠠᠨ","roman":"ēst1an","cyrillic":["Эстан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176546,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠢ","roman":"ēst1i","cyrillic":["Естий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176547,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠢᠶᠠᠷ","roman":"ēst1iyar","cyrillic":["Естияр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":108936,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠣᠨᠢ","roman":"ēst1oni","cyrillic":["Эстони"],"en":"Estonia","kind":"name","names":["country"],"code":"EE","status":"unchecked"}
-{"id":10573,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠤᠨ\u180B","roman":"ēst1un1","cyrillic":["эстон"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":10573,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠤᠨ\u180B","roman":"ēst1un1","cyrillic":["эстон"],"en":"Estonian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":213255,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠧᠷᠭᠣᠮ","roman":"ēst1ērgom","cyrillic":["Эстергом"],"en":"Esztergom","kind":"name","names":["city"],"within":{"city":[109005]},"status":"unchecked"}
+{"id":213256,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠧᠷᠰᠦ\u180Bᠨ\u180Bᠳ\u180B","roman":"ēst1ērsü1n1d1","cyrillic":["Эстерсунд"],"en":"Östersund","kind":"name","names":["city"],"within":{"city":[109196]},"status":"unchecked"}
 {"id":176544,"lang":"mn","bichig":"ᠧᠰᠲᠧᠨ\u180Bᠪᠧᠻ","roman":"ēstēn1bēkh","cyrillic":["Естенбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":138665,"lang":"mn","bichig":"ᠧᠰᠲᠧᠷ","roman":"ēstēr","cyrillic":["Естер"],"kind":"name","names":["person"],"bearers":26,"status":"unchecked"}
 {"id":147745,"lang":"mn","bichig":"ᠧᠰᠲᠧᠷ","roman":"ēstēr","cyrillic":["Эстэр"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
@@ -365,6 +399,7 @@
 {"id":159089,"lang":"mn","bichig":"ᠧᠰᠷᠠ","roman":"ēsra","cyrillic":["Эсра"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":109228,"lang":"mn","bichig":"ᠧᠰᠸᠠᠲ\u180Bᠢᠨᠢ","roman":"ēswat1ini","cyrillic":["Эсватини"],"en":"Eswatini","kind":"name","names":["country"],"code":"SZ","status":"unchecked"}
 {"id":109229,"lang":"mn","bichig":"ᠧᠰᠸᠠᠲ\u180Bᠢᠨᠢ\u180Eᠶᠢᠨ ᠬᠠᠭᠠᠨᠲᠤ ᠤᠯᠤᠰ","roman":"ēswat1ini-yin qaγantu ulus","cyrillic":["Эсватинигийн Хаант Улс"],"en":"Kingdom of Eswatini","kind":"name","names":["country"],"code":"SZ","status":"unchecked"}
+{"id":213257,"lang":"mn","bichig":"ᠧᠰᠻᠢᠮᠣᠰ","roman":"ēskhimos","cyrillic":["эскимос"],"en":"Eskimo","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":176532,"lang":"mn","bichig":"ᠧᠰᠻᠧᠢ","roman":"ēskhēi","cyrillic":["Ескей"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":119332,"lang":"mn","bichig":"ᠧᠰᠻᠧᠨ","roman":"ēskhēn","cyrillic":["Ескен"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":119333,"lang":"mn","bichig":"ᠧᠰᠻᠧᠨ\u180Bᠳᠢᠷ","roman":"ēskhēn1dir","cyrillic":["Ескендир"],"kind":"name","names":["person"],"origin":["kk"],"bearers":44,"status":"unchecked"}
@@ -383,13 +418,18 @@
 {"id":209504,"lang":"mn","bichig":"ᠧᠱᠯᠧᠢ","roman":"ēšlēi","cyrillic":["Эшлей"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":147746,"lang":"mn","bichig":"ᠧᠲ\u180Bᠠᠨ","roman":"ēt1an","cyrillic":["Этан"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":108945,"lang":"mn","bichig":"ᠧᠲ\u180Bᠢᠣᠫ","roman":"ēt1iop","cyrillic":["Этиоп"],"en":"Ethiopia","kind":"name","names":["country"],"code":"ET","status":"unchecked"}
+{"id":213258,"lang":"mn","bichig":"ᠧᠲ\u180Bᠢᠣᠫ","roman":"ēt1iop","cyrillic":["этиоп"],"en":"Ethiopian","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":213259,"lang":"mn","bichig":"ᠧᠲ\u180Bᠢᠣᠫ\u180Eᠤᠨ ᠥᠨᠳᠦᠷᠯᠢᠭ","roman":"ēt1iop-un öndürlig","cyrillic":["Этиопын өндөрлөг"],"en":"Ethiopian Highlands","kind":"name","names":["plain"],"within":{"plain":[108941,108945]},"status":"unchecked"}
 {"id":176680,"lang":"mn","bichig":"ᠧᠲᠧᠻᠪᠠᠢ","roman":"ētēkhbai","cyrillic":["Етекбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":148941,"lang":"mn","bichig":"ᠧᠳ\u180Bᠭᠧ","roman":"ēd1gē","cyrillic":["Едге"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
+{"id":213260,"lang":"mn","bichig":"ᠧᠳ\u180Bᠮᠣᠨ\u180Bᠲ\u180Bᠣᠨ\u180B","roman":"ēd1mon1t1on1","cyrillic":["Эдмонтон"],"en":"Edmonton","kind":"name","names":["city"],"within":{"city":[108883]},"status":"unchecked"}
 {"id":207890,"lang":"mn","bichig":"ᠧᠳ\u180Bᠸᠠᠷᠳ\u180Bᠭᠣᠩᠭ\u180Bᠦᠷ","roman":"ēd1ward1gongg1ür","cyrillic":["Эдвардхонгор"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207898,"lang":"mn","bichig":"ᠧᠳ\u180Bᠸᠠᠷᠳ\u180Bᠵᠧᠶᠢᠮᠰ","roman":"ēd1ward1ǰēyims","cyrillic":["Эдуарджеймс"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207902,"lang":"mn","bichig":"ᠧᠳᠡᠨ\u180B\u180Aᠨᠡᠭᠦᠨ","roman":"ēden1_negün","cyrillic":["Эдэннэгүүн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176198,"lang":"mn","bichig":"ᠧᠳᠡᠮᠵᠠᠪ","roman":"ēdemǰab","cyrillic":["Едэмжав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":158727,"lang":"mn","bichig":"ᠧᠳᠢ","roman":"ēdi","cyrillic":["Эди"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":213261,"lang":"mn","bichig":"ᠧᠳᠢᠨ\u180Bᠪᠦ\u180Bᠷᠭ","roman":"ēdin1bü1rg","cyrillic":["Эдинбург"],"en":"Edinburgh","kind":"name","names":["city"],"within":{"city":[108962]},"status":"unchecked"}
+{"id":213262,"lang":"mn","bichig":"ᠧᠳᠢᠨ\u180Bᠪᠦ\u180Bᠷᠭ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"ēdin1bü1rg-un yeke surγaγuli","cyrillic":["Эдинбургийн их сургууль"],"en":"University of Edinburgh","kind":"name","names":["school"],"status":"unchecked"}
 {"id":176192,"lang":"mn","bichig":"ᠧᠳᠢᠭ\u180Eᠠ","roman":"ēdig-a","cyrillic":["Едигаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":141052,"lang":"mn","bichig":"ᠧᠳᠢᠭᠧ","roman":"ēdigē","cyrillic":["Едиге"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
 {"id":119180,"lang":"mn","bichig":"ᠧᠳᠢᠯᠬᠠᠨ","roman":"ēdilkan","cyrillic":["Едилхан","Еделхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":9,"status":"unchecked"}
@@ -406,6 +446,7 @@
 {"id":176197,"lang":"mn","bichig":"ᠧᠳᠦ\u180Bᠾᠠᠨ","roman":"ēdü1han","cyrillic":["Едухан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176191,"lang":"mn","bichig":"ᠧᠳᠧᠨ","roman":"ēdēn","cyrillic":["Еден"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":209501,"lang":"mn","bichig":"ᠧᠴᠢᠻ","roman":"ēčikh","cyrillic":["Эчик"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213263,"lang":"mn","bichig":"ᠧᠴᠮᠢᠶᠠᠳ\u180Bᠽᠢᠨ\u180B","roman":"ēčmiyad1zin1","cyrillic":["Эчмиадзин"],"en":"Etchmiadzin","kind":"name","names":["temple"],"within":{"temple":[108826]},"status":"unchecked"}
 {"id":119181,"lang":"mn","bichig":"ᠧᠵᠧᠨ\u180Bᠬᠠᠨ","roman":"ēǰēn1kan","cyrillic":["Еженхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":7,"status":"unchecked"}
 {"id":207941,"lang":"mn","bichig":"ᠧᠶᠢᠨᠠ","roman":"ēyina","cyrillic":["Эина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207945,"lang":"mn","bichig":"ᠧᠶᠢᠮᠧᠨ","roman":"ēyimēn","cyrillic":["Эймэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -445,6 +486,7 @@
 {"id":176348,"lang":"mn","bichig":"ᠧᠷᠢᠻᠭᠦᠢᠯ","roman":"ērikhgüil","cyrillic":["Ерикгүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176350,"lang":"mn","bichig":"ᠧᠷᠢᠻᠲᠧᠰ","roman":"ērikhtēs","cyrillic":["Ериктес"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176349,"lang":"mn","bichig":"ᠧᠷᠢᠻᠵᠠᠨ","roman":"ērikhǰan","cyrillic":["Ерикжан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213264,"lang":"mn","bichig":"ᠧᠷᠢᠾ ᠹᠷᠣᠮᠮ","roman":"ērih fromm","cyrillic":["Эрих Фромм"],"en":"Erich Fromm","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":119292,"lang":"mn","bichig":"ᠧᠷᠤᠯᠠᠨ","roman":"ērulan","cyrillic":["Ерулан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":21,"status":"unchecked"}
 {"id":176312,"lang":"mn","bichig":"ᠧᠷᠧᠠᠯᠤᠲ","roman":"ērēalut","cyrillic":["Ервалот"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":119233,"lang":"mn","bichig":"ᠧᠷᠧᠨ","roman":"ērēn","cyrillic":["Ерен"],"kind":"name","names":["person"],"origin":["kk"],"bearers":5,"status":"unchecked"}
@@ -563,6 +605,8 @@
 {"id":141930,"lang":"mn","bichig":"ᠧᠷᠮᠠᠾᠠᠨ","roman":"ērmahan","cyrillic":["Ермахан"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
 {"id":176393,"lang":"mn","bichig":"ᠧᠷᠮᠡᠨ","roman":"ērmen","cyrillic":["Ерман"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176406,"lang":"mn","bichig":"ᠧᠷᠮᠡᠻ","roman":"ērmekh","cyrillic":["Ермэк"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213265,"lang":"mn","bichig":"ᠧᠷᠮᠢᠲ\u180Bᠠᠵᠢ","roman":"ērmit1aǰi","cyrillic":["Эрмитаж"],"en":"Hermitage Museum","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":213266,"lang":"mn","bichig":"ᠧᠷᠮᠢᠲ\u180Bᠠᠵᠢ","roman":"ērmit1aǰi","cyrillic":["Эрмитаж"],"en":"Hermitage Museum","kind":"name","names":["monument"],"within":{"monument":[109182]},"status":"unchecked"}
 {"id":176405,"lang":"mn","bichig":"ᠧᠷᠮᠢᠷᠽᠠ","roman":"ērmirza","cyrillic":["Ермырза"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":159022,"lang":"mn","bichig":"ᠧᠷᠮᠥ\u180Bᠨ","roman":"ērmö1n","cyrillic":["Эрмөн"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":209199,"lang":"mn","bichig":"ᠧᠷᠮᠥ\u180Bᠳᠧ","roman":"ērmö1dē","cyrillic":["Эрмүдэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -700,6 +744,7 @@
 {"id":176345,"lang":"mn","bichig":"ᠧᠷᠵᠦ\u180Bᠷᠧᠻ","roman":"ērǰü1rēkh","cyrillic":["Ержурек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176344,"lang":"mn","bichig":"ᠧᠷᠵᠧᠲ","roman":"ērǰēt","cyrillic":["Ержет"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176416,"lang":"mn","bichig":"ᠧᠷᠷᠠᠰᠦ\u180Bᠯ","roman":"ērrasü1l","cyrillic":["Еррасул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213267,"lang":"mn","bichig":"ᠧᠷᠹᠦ\u180Bᠷᠲ","roman":"ērfü1rt","cyrillic":["Эрфурт"],"en":"Erfurt","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
 {"id":209241,"lang":"mn","bichig":"ᠧᠷᠹᠦᠯᠤᠲ\u180B","roman":"ērfülut1","cyrillic":["Эрфолот"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":209256,"lang":"mn","bichig":"ᠧᠷᠺᠧᠪᠣᠯ","roman":"ērḳēbol","cyrillic":["Эрхебол"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":209179,"lang":"mn","bichig":"ᠧᠷᠺᠧᠪᠣᠯᠠᠲ","roman":"ērḳēbolat","cyrillic":["Эркэболот"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -807,6 +852,9 @@
 {"id":148999,"lang":"mn","bichig":"ᠧᠹᠧ","roman":"ēfē","cyrillic":["Ефе"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":159096,"lang":"mn","bichig":"ᠧᠹᠧ","roman":"ēfē","cyrillic":["Эфе"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":209488,"lang":"mn","bichig":"ᠧᠹᠧ","roman":"ēfē","cyrillic":["Эфэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213268,"lang":"mn","bichig":"ᠧᠹᠧᠰ","roman":"ēfēs","cyrillic":["Эфес"],"en":"Ephesus","kind":"name","names":["city","monument"],"within":{"city":[109252],"monument":[109252]},"status":"unchecked"}
+{"id":213269,"lang":"mn","bichig":"ᠧᠹᠲ\u180Bᠠᠯᠢᠲ","roman":"ēft1alit","cyrillic":["эфталит"],"en":"Hephthalite","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":213270,"lang":"mn","bichig":"ᠧᠻᠠᠲ\u180Bᠧᠷᠢᠨ\u180Bᠪᠦ\u180Bᠷᠭ\u180B","roman":"ēkhat1ērin1bü1rg1","cyrillic":["Екатеринбург"],"en":"Yekaterinburg","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
 {"id":119183,"lang":"mn","bichig":"ᠧᠻᠢᠪᠠᠢ","roman":"ēkhibai","cyrillic":["Екибай"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":176201,"lang":"mn","bichig":"ᠧᠻᠧᠢ","roman":"ēkhēi","cyrillic":["Екей"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":153881,"lang":"mn","bichig":"ᠧᠻᠧᠢᠢᠬᠠᠨ","roman":"ēkhēiikan","cyrillic":["Екейхан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -815,5 +863,6 @@
 {"id":176203,"lang":"mn","bichig":"ᠧᠻᠷᠧᠮ","roman":"ēkhrēm","cyrillic":["Екрем"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":108934,"lang":"mn","bichig":"ᠧᠻᠸᠠᠳᠣᠷ","roman":"ēkhwador","cyrillic":["Эквадор"],"en":"Ecuador","kind":"name","names":["country"],"code":"EC","status":"unchecked"}
 {"id":207919,"lang":"mn","bichig":"ᠧᠽᠠᠸᠢᠸᠴᠡᠩᠭᠥᠨ","roman":"ēzawiwčenggön","cyrillic":["Эзавиечингүүн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":213271,"lang":"mn","bichig":"ᠧᠽᠣᠫ","roman":"ēzop","cyrillic":["Эзоп"],"en":"Aesop","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":176199,"lang":"mn","bichig":"ᠧᠽᠷᠠ","roman":"ēzra","cyrillic":["Езра"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176681,"lang":"mn","bichig":"ᠧᠾᠻᠧᠵᠠᠨ","roman":"ēhkhēǰan","cyrillic":["Ехкежан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}

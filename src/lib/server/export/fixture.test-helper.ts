@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { Word } from '../../words.ts';
 import { seed } from '../seed.ts';
 
 const data = join(import.meta.dirname, '../../../../data');
@@ -15,7 +16,7 @@ export function repositoryData() {
 
 /**
  * A small slice of data/: from a few files, their first lines and some of each status, with every
- * entry a rejected one points to, each file keeping its lines in the repository's order.
+ * entry one of them points to, each file keeping its lines in the repository's order.
  */
 export function fixture(perFile = 25) {
 	const all = repositoryData();
@@ -24,8 +25,9 @@ export function fixture(perFile = 25) {
 			.trimEnd()
 			.split('\n')
 			.map((line) => {
-				const w = JSON.parse(line) as { id: number; status: string; replacedBy?: number };
-				return { file, line, id: w.id, status: w.status, replacedBy: w.replacedBy };
+				const { id, status, replacedBy, variantOf, within = {} } = JSON.parse(line) as Word;
+				const to = [replacedBy, variantOf, ...Object.values(within).flat()];
+				return { file, line, id, status, to: to.filter((one) => one !== undefined) };
 			})
 	);
 	const byId = new Map(lines.map((l) => [l.id, l]));
@@ -40,12 +42,8 @@ export function fixture(perFile = 25) {
 				.forEach((l) => chosen.add(l.id));
 		}
 	}
-	for (const id of [...chosen]) {
-		for (let t = byId.get(id)?.replacedBy; t !== undefined && !chosen.has(t);) {
-			chosen.add(t);
-			t = byId.get(t)?.replacedBy;
-		}
-	}
+	// A set goes on to what is added to it on the way.
+	for (const id of chosen) for (const to of byId.get(id)?.to ?? []) chosen.add(to);
 	const words = new Map<string, string>();
 	for (const l of lines) {
 		if (chosen.has(l.id)) words.set(l.file, (words.get(l.file) ?? '') + l.line + '\n');

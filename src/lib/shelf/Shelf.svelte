@@ -6,6 +6,8 @@
 	const PHRASES = new Set<WordSet>(['bodies', 'others']);
 	/** The widest a column is, in rem. */
 	const WIDEST = 15;
+	/** What one line of script takes across at its largest, in rem. */
+	const LINE = 2.5;
 </script>
 
 <script lang="ts">
@@ -128,7 +130,8 @@
 		{@attach strip((side) => void near(side))}
 	>
 		{#each held.words as word (word.id)}
-			<li style:--needs="{Math.min(WIDEST, captionNeeds(word.cyrillic)).toFixed(2)}rem">
+			{@const needs = Math.min(WIDEST, captionNeeds(word.cyrillic))}
+			<li style:--needs="{needs.toFixed(2)}rem">
 				<a
 					href={localize(`/w/${word.id}`)}
 					data-id={word.id}
@@ -139,7 +142,7 @@
 						bichig={word.bichig}
 						caption={word.cyrillic}
 						marked={word.id === current}
-						columns={wide ? 3 : 2}
+						columns={Math.max(wide ? 3 : 2, Math.floor(needs / LINE))}
 					/>
 				</a>
 			</li>

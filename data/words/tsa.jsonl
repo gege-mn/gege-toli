@@ -1,9 +1,12 @@
+{"id":223647,"lang":"mn","bichig":"ᠼᠠᠣ\u180B ᠸᠡᠢ ᠤᠯᠤᠰ","roman":"cao1 wei ulus","cyrillic":["Цао Вэй улс"],"en":"Cao Wei","kind":"name","names":["realm"],"status":"unchecked"}
 {"id":53585,"lang":"mn","bichig":"ᠼᠡᠨᠲᠨᠡᠷ","roman":"centner","cyrillic":["центнер"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53586,"lang":"mn","bichig":"ᠼᠡᠬᠡ","roman":"ceqe","cyrillic":["цех"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53587,"lang":"mn","bichig":"ᠼᠡᠮᠡᠨᠲᠯᠡᠬᠦ","roman":"cementleqü","cyrillic":["цементлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":53588,"lang":"mn","bichig":"ᠼᠡᠮᠡᠨᠲᠵᠢᠭᠦᠯᠬᠦ","roman":"cementǰiγülqü","cyrillic":["цементжүүлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":205006,"lang":"mn","bichig":"ᠼᠡᠲᠧᠷ","roman":"cetēr","cyrillic":["Цэтер"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53589,"lang":"mn","bichig":"ᠼᠡᠽᠢ","roman":"cezi","cyrillic":["цези"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223648,"lang":"mn","bichig":"ᠼᠢᠣᠯᠻᠣᠸᠰᠻᠢ","roman":"ciolkhowskhi","cyrillic":["Циолковский"],"en":"Konstantin Tsiolkovsky","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":223649,"lang":"mn","bichig":"ᠼᠢᠨ\u180Bᠼᠢᠨ\u180B\u180Aᠨᠠᠲ\u180Bᠢ","roman":"cin1cin1_nat1i","cyrillic":["Цинциннати","Синсиннати"],"en":"Cincinnati","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":203862,"lang":"mn","bichig":"ᠼᠢᠨ\u180Eᠠ","roman":"cin-a","cyrillic":["Цина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":203834,"lang":"mn","bichig":"ᠼᠢᠪᠤᠢᠳᠡᠢ","roman":"cibuidei","cyrillic":["Цибүүдэй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":204191,"lang":"mn","bichig":"ᠼᠢᠫᠢᠯᠮ\u180Eᠠ","roman":"cipilm-a","cyrillic":["Цыпилмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -17,6 +20,7 @@
 {"id":53593,"lang":"mn","bichig":"ᠼᠢᠰᠲᠡᠷᠨ","roman":"cistern","cyrillic":["цистерн"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53594,"lang":"mn","bichig":"ᠼᠢᠲ\u180Bᠷᠣᠨ\u180B","roman":"cit1ron1","cyrillic":["цитрон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53595,"lang":"mn","bichig":"ᠼᠢᠲ\u180Bᠷᠦ\u180Bᠰ","roman":"cit1rü1s","cyrillic":["цитрус"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223650,"lang":"mn","bichig":"ᠼᠢᠲ\u180Bᠷᠦ\u180Bᠰ ᠵᠢᠮᠢᠰ","roman":"cit1rü1s ǰimis","cyrillic":["цитрус жимс"],"en":"citrus fruit","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":53596,"lang":"mn","bichig":"ᠼᠢᠲᠣᠫᠯᠠᠽᠮ","roman":"citoplazm","cyrillic":["цитоплазм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53597,"lang":"mn","bichig":"ᠼᠢᠲᠣᠭᠡᠨᠡᠲᠢᠬᠠ","roman":"citoγenetiqa","cyrillic":["цитогенетика"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":204190,"lang":"mn","bichig":"ᠼᠢᠳᠧᠨ","roman":"cidēn","cyrillic":["Цыден"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -25,11 +29,16 @@
 {"id":53600,"lang":"mn","bichig":"ᠼᠢᠶᠠᠨᠵᠢᠭᠤᠯᠬᠤ","roman":"ciyanǰiγulqu","cyrillic":["цианжуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":53601,"lang":"mn","bichig":"ᠼᠢᠷᠬᠣᠨ","roman":"cirqon","cyrillic":["циркон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53602,"lang":"mn","bichig":"ᠼᠢᠷᠬᠣᠨᠢ","roman":"cirqoni","cyrillic":["циркони"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223651,"lang":"mn","bichig":"ᠼᠢᠷᠷᠣᠽ","roman":"cirroz","cyrillic":["цирроз"],"en":"cirrhosis","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53603,"lang":"mn","bichig":"ᠼᠢᠷᠻ","roman":"cirkh","cyrillic":["цирк"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":133907,"lang":"mn","bichig":"ᠼᠢᠷᠻ","roman":"cirkh","cyrillic":["Цирк"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
+{"id":223652,"lang":"mn","bichig":"ᠼᠢᠷᠻ\u180Eᠦᠨ ᠤᠷᠠᠯᠢᠭ","roman":"cirkh-ün uraliγ","cyrillic":["циркийн урлаг"],"en":"circus art","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":223653,"lang":"mn","bichig":"ᠼᠢᠷᠻᠦ\u180Bᠯᠢ","roman":"cirkhü1li","cyrillic":["циркуль"],"en":"pair of compasses","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223654,"lang":"mn","bichig":"ᠼᠢᠷᠻᠴᠢᠨ","roman":"cirkhčin","cyrillic":["циркчин"],"en":"circus performer","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":203835,"lang":"mn","bichig":"ᠼᠢᠸᠠᠮ\u180Eᠠ","roman":"ciwam-a","cyrillic":["Циваамаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53604,"lang":"mn","bichig":"ᠼᠢᠹᠷ","roman":"cifr","cyrillic":["цифр"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53605,"lang":"mn","bichig":"ᠼᠢᠻᠯ","roman":"cikhl","cyrillic":["цикл"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223655,"lang":"mn","bichig":"ᠼᠢᠼᠧᠷᠣᠨ\u180B","roman":"cicēron1","cyrillic":["Цицерон"],"en":"Cicero","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":204157,"lang":"mn","bichig":"ᠼᠤᠢᠢᠯᠠᠨ","roman":"cuiilan","cyrillic":["Цуйлан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":204158,"lang":"mn","bichig":"ᠼᠥᠢᠮᠢᠽ","roman":"cöimiz","cyrillic":["Цуймийз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":204153,"lang":"mn","bichig":"ᠼᠥᠪᠠᠰᠠ","roman":"cöbasa","cyrillic":["Цубаса"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -37,15 +46,29 @@
 {"id":204154,"lang":"mn","bichig":"ᠼᠦᠪᠠᠰᠠᠵᠢᠭᠦᠷ","roman":"cübasaǰigür","cyrillic":["Цубасажигүүр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":205296,"lang":"mn","bichig":"ᠼᠦᠪᠠᠰᠡ","roman":"cübase","cyrillic":["Цүбаса"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":205298,"lang":"mn","bichig":"ᠼᠦᠭᠦ\u180Bᠮᠢ","roman":"cügü1mi","cyrillic":["Цүгүми"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223656,"lang":"mn","bichig":"ᠼᠦᠱ\u180Cᠢᠮᠠ","roman":"cüšima","cyrillic":["Цүшима","Цушима","Цусима"],"en":"Tsushima","kind":"name","names":["island"],"within":{"island":[109030]},"status":"unchecked"}
 {"id":203832,"lang":"mn","bichig":"ᠼᠧᠠᠮ\u180Eᠠ","roman":"cēam-a","cyrillic":["Цеэмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":203833,"lang":"mn","bichig":"ᠼᠧᠡᠷᠢᠭᠽᠢᠨ","roman":"cēerigzin","cyrillic":["Цеэригзэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223657,"lang":"mn","bichig":"ᠼᠧᠢᠯᠣᠨ\u180B","roman":"cēilon1","cyrillic":["Цейлон"],"en":"Ceylon","kind":"name","names":["island"],"within":{"island":[109067]},"status":"unchecked"}
+{"id":223658,"lang":"mn","bichig":"ᠼᠧᠣᠯᠢᠲ","roman":"cēolit","cyrillic":["цеолит"],"en":"zeolite","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53607,"lang":"mn","bichig":"ᠼᠧᠨ\u180Bᠲ\u180Bᠷᠢᠹᠦ\u180Bᠭ","roman":"cēn1t1rifü1γ","cyrillic":["центрифуг"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223659,"lang":"mn","bichig":"ᠼᠧᠨ\u180Bᠽᠦ\u180Bᠷ","roman":"cēn1zü1r","cyrillic":["цензур"],"en":"censorship","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223660,"lang":"mn","bichig":"ᠼᠧᠨᠲ","roman":"cēnt","cyrillic":["цент"],"en":"cent","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":203830,"lang":"mn","bichig":"ᠼᠧᠨᠴᠡᠴᠡᠭ","roman":"cēnčečeg","cyrillic":["Ценцэцэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53608,"lang":"mn","bichig":"ᠼᠧᠮᠧᠨ\u180Bᠲ","roman":"cēmēn1t","cyrillic":["цемент"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223661,"lang":"mn","bichig":"ᠼᠧᠯᠢᠨᠣᠭ\u180Cᠷᠠᠳ\u180B","roman":"cēlinog2rad1","cyrillic":["Целиноград"],"en":"Tselinograd","kind":"name","names":["city"],"within":{"city":[109056]},"status":"unchecked"}
+{"id":223662,"lang":"mn","bichig":"ᠼᠧᠯᠢᠰ\u180Eᠦᠨ ᠬᠡᠮ","roman":"cēlis-ün kem","cyrillic":["цельсийн хэм"],"en":"degree Celsius","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":108421,"lang":"mn","bichig":"ᠼᠧᠯᠢᠰ\u180Eᠦᠨ ᠭᠷᠠᠳᠦ\u180Bᠰ","roman":"cēlis-ün γradü1s","cyrillic":["цельсийн градус"],"en":"degree Celsius","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":53609,"lang":"mn","bichig":"ᠼᠧᠯᠯᠶᠦ\u180Bᠯᠦᠽ","roman":"cēllyü1lüz","cyrillic":["целлюлоз"],"kind":"word","pos":["noun"],"status":"checked","reviews":[{"by":1,"date":"2026-08-10","basis":"reviewed"}]}
 {"id":53610,"lang":"mn","bichig":"ᠼᠧᠰᠧ","roman":"cēsē","cyrillic":["цэс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":107063,"lang":"mn","bichig":"ᠼᠧᠰᠧ ᠳᠠᠩᠰᠠ","roman":"cēsē dangsa","cyrillic":["цэс данс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":223663,"lang":"mn","bichig":"ᠼᠧᠷᠢ","roman":"cēri","cyrillic":["цери"],"en":"cerium","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":223664,"lang":"mn","bichig":"ᠼᠧᠷᠧᠷᠠ","roman":"cērēra","cyrillic":["Церера"],"en":"Ceres","kind":"name","names":["planet"],"status":"unchecked"}
 {"id":203831,"lang":"mn","bichig":"ᠼᠧᠷᠧᠻᠵᠠᠨ","roman":"cērēkhǰan","cyrillic":["Церекжан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53611,"lang":"mn","bichig":"ᠼᠧᠷᠷᠣᠽᠢ","roman":"cērrozi","cyrillic":["церрози"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":205033,"lang":"mn","bichig":"ᠼᠧᠼᠢᠯᠢᠶᠠᠨᠤ","roman":"cēciliyanu","cyrillic":["Цэцилиаану"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223665,"lang":"mn","bichig":"ᠼᠶᠦ\u180Bᠷᠢᠾ","roman":"cyü1rih","cyrillic":["Цюрих"],"en":"Zurich","kind":"name","names":["city"],"within":{"city":[108893]},"status":"unchecked"}
+{"id":223666,"lang":"mn","bichig":"ᠼᠶᠦ\u180Bᠷᠢᠾ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"cyü1rih-un yeke surγaγuli","cyrillic":["Цюрихийн их сургууль"],"en":"University of Zurich","kind":"name","names":["school"],"status":"unchecked"}
+{"id":223667,"lang":"mn","bichig":"ᠼᠸᠢᠻᠠᠦ\u180B","roman":"cwikhaü1","cyrillic":["Цвикау"],"en":"Zwickau","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
+{"id":223668,"lang":"mn","bichig":"ᠼᠹᠠᠲ","roman":"cfat","cyrillic":["Цфат"],"en":"Safed","kind":"name","names":["city"],"within":{"city":[109011]},"status":"unchecked"}
+{"id":223669,"lang":"mn","bichig":"ᠼᠾᠢᠨ\u180Bᠸᠠᠯ","roman":"chin1wal","cyrillic":["Цхинвал","Цхинвали"],"en":"Tskhinvali","kind":"name","names":["city"],"within":{"city":[108971]},"status":"unchecked"}

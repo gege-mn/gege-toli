@@ -2,18 +2,27 @@
 {"id":104153,"lang":"mn","bichig":"ᠣ ᠡᠩᠭᠡᠰᠬᠡ","roman":"o enggeske","cyrillic":["оо энгэсэг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104151,"lang":"mn","bichig":"ᠣ ᠰᠠᠪᠤᠩ","roman":"o sabung","cyrillic":["оо саван"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104152,"lang":"mn","bichig":"ᠣ ᠱᠤᠸᠠᠵᠠ","roman":"o šuwaǰa","cyrillic":["оо сойз"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212097,"lang":"mn","bichig":"ᠣ᠆ᠳ\u180Bᠧ᠆ᠹᠷᠠᠨ\u180Bᠰ","roman":"o=d1ē=fran1s","cyrillic":["О-де-Франс"],"en":"Hauts-de-France","kind":"name","names":["province"],"within":{"province":[108958]},"status":"unchecked"}
+{"id":212098,"lang":"mn","bichig":"ᠣᠠᠻᠯᠠᠨ\u180Bᠳ\u180B","roman":"oakhlan1d1","cyrillic":["Оакланд","Окланд"],"en":"Oakland","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":5991,"lang":"mn","bichig":"ᠣᠢ","roman":"oi","cyrillic":["ой"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104054,"lang":"mn","bichig":"ᠣᠢ ᠤᠬᠠᠭᠠᠨ","roman":"oi uqaγan","cyrillic":["ой ухаан"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":100645,"lang":"mn","bichig":"ᠣᠢ ᠦᠭᠡᠢ","roman":"oi ügei","cyrillic":["ойгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104049,"lang":"mn","bichig":"ᠣᠢ ᠪᠢᠯᠢᠭ","roman":"oi bilig","cyrillic":["ой билиг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212099,"lang":"mn","bichig":"ᠣᠢ ᠬᠡᠭᠡᠷ\u180Eᠡ\u180Eᠶᠢᠨ ᠲᠦᠢᠮᠡᠷ","roman":"oi keger-e-yin tüimer","cyrillic":["ой хээрийн түймэр"],"en":"forest and steppe fire","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104055,"lang":"mn","bichig":"ᠣᠢ ᠬᠥᠪᠴᠢ","roman":"oi köbči","cyrillic":["ой хөвч"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212100,"lang":"mn","bichig":"ᠣᠢ ᠭᠤᠲᠤᠬᠤ","roman":"oi γutuqu","cyrillic":["ой гутах"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":104050,"lang":"mn","bichig":"ᠣᠢ ᠮᠣᠳᠤ","roman":"oi modu","cyrillic":["ой мод"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104056,"lang":"mn","bichig":"ᠣᠢ ᠰᠢᠭᠤᠢ","roman":"oi siγui","cyrillic":["ой шугуй"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104051,"lang":"mn","bichig":"ᠣᠢ ᠲᠠᠢᠭ\u180Eᠠ","roman":"oi taiγ-a","cyrillic":["ой тайга"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104053,"lang":"mn","bichig":"ᠣᠢ ᠲᠣᠢ","roman":"oi toi","cyrillic":["ой той"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104052,"lang":"mn","bichig":"ᠣᠢ ᠲᠣᠭᠲᠠᠭᠠᠯᠲᠠ","roman":"oi toγtaγalta","cyrillic":["ой тогтоолт"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":190027,"lang":"mn","bichig":"ᠣᠢ\u180Cᠪᠠᠳᠠᠷᠠᠬᠤ","roman":"oi2badaraqu","cyrillic":["Ойбадрах"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212101,"lang":"mn","bichig":"ᠣᠢ\u180Eᠶᠢᠨ ᠠᠵᠤ ᠠᠬᠤᠢ","roman":"oi-yin aǰu aqui","cyrillic":["ойн аж ахуй"],"en":"forestry","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":109404,"lang":"mn","bichig":"ᠣᠢ\u180Eᠶᠢᠨ ᠭᠠᠵᠠᠷ","roman":"oi-yin γaǰar","cyrillic":["Ойн газар"],"en":"Forest Department","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212102,"lang":"mn","bichig":"ᠣᠢ\u180Eᠶᠢᠨ ᠰᠠᠩ","roman":"oi-yin sang","cyrillic":["ойн сан"],"en":"forest reserves","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212103,"lang":"mn","bichig":"ᠣᠢ\u180Eᠶᠢᠨ ᠲᠦᠢᠮᠡᠷ","roman":"oi-yin tüimer","cyrillic":["ойн түймэр"],"en":"forest fire","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212104,"lang":"mn","bichig":"ᠣᠢ\u180Eᠶᠢᠨ ᠴᠣᠭᠤᠷᠬᠠᠢ","roman":"oi-yin čoγurqai","cyrillic":["ойн цоорхой"],"en":"forest clearing","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212105,"lang":"mn","bichig":"ᠣᠢ\u180Eᠶᠢᠨ ᠵᠤᠷᠪᠤᠰ","roman":"oi-yin ǰurbus","cyrillic":["ойн зурвас"],"en":"forest belt","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":190079,"lang":"mn","bichig":"ᠣᠢᠢᠨ\u180C\u180Eᠠ","roman":"oiin2-a","cyrillic":["Ойноо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190072,"lang":"mn","bichig":"ᠣᠢᠢᠨ\u180Cᠪᠠᠭᠠᠲᠤᠷ","roman":"oiin2baγatur","cyrillic":["Ойнбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190078,"lang":"mn","bichig":"ᠣᠢᠢᠨᠢᠶᠤ","roman":"oiiniyu","cyrillic":["Ойнио"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -94,10 +103,12 @@
 {"id":104079,"lang":"mn","bichig":"ᠣᠢᠬᠤ ᠴᠣᠯᠭᠢᠬᠤ","roman":"oiqu čolγiqu","cyrillic":["ойх цолгих"],"kind":"pair","pos":["verb"],"status":"unchecked"}
 {"id":190091,"lang":"mn","bichig":"ᠣᠢᠬᠤᠨ","roman":"oiqun","cyrillic":["Ойхон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125751,"lang":"mn","bichig":"ᠣᠢᠬᠦ\u180Bᠦ","roman":"oiqü1ü","cyrillic":["Ойхүү"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
+{"id":212106,"lang":"mn","bichig":"ᠣᠢᠭᠠᠨ ᠨᠠᠭᠤᠷ","roman":"oiγan naγur","cyrillic":["Ойгон нуур"],"en":"Oigon","kind":"name","names":["lake"],"within":{"lake":[108460]},"status":"unchecked"}
 {"id":125722,"lang":"mn","bichig":"ᠣᠢᠭᠣᠨᠳᠡᠯᠭᠡᠷ","roman":"oiγondelγer","cyrillic":["Ойгондэлгэр"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":146838,"lang":"mn","bichig":"ᠣᠢᠭᠤᠨ\u180Cᠵᠠᠶᠠᠭ\u180Eᠠ","roman":"oiγun2ǰayaγ-a","cyrillic":["Ойгонзаяа"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":149816,"lang":"mn","bichig":"ᠣᠢᠭᠤᠨᠭᠡᠷᠡᠯ","roman":"oiγun.γerel","cyrillic":["Ойгонгэрэл"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":5996,"lang":"mn","bichig":"ᠣᠢᠭᠤᠷ","roman":"oiγur","cyrillic":["ойгор"],"kind":"form","status":"unchecked"}
+{"id":212107,"lang":"mn","bichig":"ᠣᠢᠭᠤᠷ ᠭᠣᠣᠯ","roman":"oiγur γool","cyrillic":["Ойгор гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":100644,"lang":"mn","bichig":"ᠣᠢᠭᠤᠷᠭ\u180Eᠠ ᠦᠭᠡᠢ","roman":"oiγurγ-a ügei","cyrillic":["ойгоргогүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":5997,"lang":"mn","bichig":"ᠣᠢᠭᠦᠢᠳᠡᠯ","roman":"oiγüidel","cyrillic":["ойгүйдэл"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":125743,"lang":"mn","bichig":"ᠣᠢᠮᠠᠨᠳᠤᠬᠤ","roman":"oimanduqu","cyrillic":["Оймандах"],"kind":"name","names":["person"],"bearers":17,"status":"unchecked"}
@@ -175,12 +186,15 @@
 {"id":6046,"lang":"mn","bichig":"ᠣᠢᠰᠤ","roman":"oisu","cyrillic":["ойс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":190087,"lang":"mn","bichig":"ᠣᠢᠰᠤᠪ","roman":"oisub","cyrillic":["Ойсов"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6047,"lang":"mn","bichig":"ᠣᠢᠰᠤᠯᠠᠬᠤ","roman":"oisulaqu","cyrillic":["ойслох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212108,"lang":"mn","bichig":"ᠣᠢᠲ\u180Bᠠ","roman":"oit1a","cyrillic":["Ойта","Оита"],"en":"Oita","kind":"name","names":["city","province"],"within":{"city":[109030],"province":[109030]},"status":"unchecked"}
 {"id":200012,"lang":"mn","bichig":"ᠣᠢᠲ\u180Bᠠᠻᠤ","roman":"oit1akhu","cyrillic":["Утако"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125750,"lang":"mn","bichig":"ᠣᠢᠲ\u180Bᠣᠯᠾᠢᠨ","roman":"oit1ol.hin","cyrillic":["Ойтолхын"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
 {"id":190090,"lang":"mn","bichig":"ᠣᠢᠲ\u180Bᠣᡀᠢᠨ","roman":"oit1olhin","cyrillic":["Ойтолхин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6048,"lang":"mn","bichig":"ᠣᠢᠲᠠᠢ","roman":"oitai","cyrillic":["ойтой"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6049,"lang":"mn","bichig":"ᠣᠢᠲᠠᠨ","roman":"oitan","cyrillic":["ойтон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6050,"lang":"mn","bichig":"ᠣᠢᠲᠤ","roman":"oitu","cyrillic":["ойт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212109,"lang":"mn","bichig":"ᠣᠢᠲᠤ ᠬᠡᠭᠡᠷ\u180Eᠡ","roman":"oitu keger-e","cyrillic":["ойт хээр"],"en":"forest steppe","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212110,"lang":"mn","bichig":"ᠣᠢᠲᠤ ᠬᠡᠭᠡᠷ\u180Eᠡ\u180Eᠶᠢᠨ ᠪᠦᠰᠡ","roman":"oitu keger-e-yin büse","cyrillic":["ойт хээрийн бүс"],"en":"forest steppe zone","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":6051,"lang":"mn","bichig":"ᠣᠢᠳ","roman":"oid","cyrillic":["ойд"],"kind":"form","status":"unchecked"}
 {"id":104057,"lang":"mn","bichig":"ᠣᠢᠳ ᠴᠣᠢᠳ","roman":"oid čoid","cyrillic":["ойд цойд"],"kind":"pair","status":"unchecked"}
 {"id":190061,"lang":"mn","bichig":"ᠣᠢᠳᠡᠯᠭᠡᠷ","roman":"oidelγer","cyrillic":["Ойдэлгэр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -226,6 +240,7 @@
 {"id":190054,"lang":"mn","bichig":"ᠣᠢᠳᠤᠪᠷᠢᠨᠴᠢᠨ","roman":"oidubrinčin","cyrillic":["Ойдовринчен"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190050,"lang":"mn","bichig":"ᠣᠢᠳᠤᠪᡀᠠᠮᠤ","roman":"oidublhamu","cyrillic":["Ойдовлхам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6052,"lang":"mn","bichig":"ᠣᠢᠴᠢ","roman":"oiči","cyrillic":["ойч"],"kind":"word","status":"unchecked"}
+{"id":212111,"lang":"mn","bichig":"ᠣᠢᠴᠢᠨ","roman":"oičin","cyrillic":["ойчин"],"en":"forester","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6053,"lang":"mn","bichig":"ᠣᠢᠴᠢᠬᠤ","roman":"oičiqu","cyrillic":["ойчих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6054,"lang":"mn","bichig":"ᠣᠢᠴᠢᠭᠢ","roman":"oičiγi","cyrillic":["ойчиг"],"kind":"form","status":"unchecked"}
 {"id":6055,"lang":"mn","bichig":"ᠣᠢᠴᠤᠩ","roman":"oičung","cyrillic":["ойцон"],"kind":"word","status":"unchecked"}
@@ -248,6 +263,8 @@
 {"id":104066,"lang":"mn","bichig":"ᠣᠢᠷ\u180Eᠠ ᠳᠥᠲᠡ","roman":"oir-a döte","cyrillic":["ойр дөт"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":104068,"lang":"mn","bichig":"ᠣᠢᠷ\u180Eᠠ ᠵᠡᠷᠭᠡᠯᠡᠯᠳᠦᠭᠡ","roman":"oir-a ǰergeleldüge","cyrillic":["ойр зэргэлдээ"],"kind":"pair","pos":["adjective","adverb"],"status":"unchecked"}
 {"id":6061,"lang":"mn","bichig":"ᠣᠢᠷ\u180Eᠠ\u180Eᠳᠤ\u180Eᠪᠠᠨ","roman":"oir-a-du-ban","cyrillic":["ойрдоо"],"kind":"word","pos":["adverb"],"status":"unchecked"}
+{"id":212112,"lang":"mn","bichig":"ᠣᠢᠷ\u180Eᠠ\u180Eᠶᠢᠨ ᠬᠠᠷᠠᠭ\u180Eᠠ","roman":"oir-a-yin qaraγ-a","cyrillic":["ойрын хараа"],"en":"near-sightedness","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212113,"lang":"mn","bichig":"ᠣᠢᠷ\u180Eᠠ\u180Eᠶᠢᠨ ᠲᠥᠷᠦᠯ","roman":"oir-a-yin törül","cyrillic":["ойрын төрөл"],"en":"close relative","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":125748,"lang":"mn","bichig":"ᠣᠢᠷᠠᠨ","roman":"oiran","cyrillic":["Ойран"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":6062,"lang":"mn","bichig":"ᠣᠢᠷᠠᠪᠲᠤᠷ","roman":"oirabtur","cyrillic":["ойровтор"],"kind":"word","pos":["adjective","adverb"],"status":"unchecked"}
 {"id":6063,"lang":"mn","bichig":"ᠣᠢᠷᠠᠬᠠᠨ","roman":"oiraqan","cyrillic":["ойрхон"],"kind":"word","pos":["adjective","adverb"],"status":"unchecked"}
@@ -256,13 +273,16 @@
 {"id":6065,"lang":"mn","bichig":"ᠣᠢᠷᠠᠮᠠᠭ","roman":"oiramaγ","cyrillic":["ойрмог"],"kind":"word","pos":["adverb"],"status":"unchecked"}
 {"id":6066,"lang":"mn","bichig":"ᠣᠢᠷᠠᠮᠠᠭᠬᠠᠨ","roman":"oiramaγqan","cyrillic":["ойрмогхон"],"kind":"word","pos":["adverb"],"status":"unchecked"}
 {"id":6067,"lang":"mn","bichig":"ᠣᠢᠷᠠᠯᠴᠠᠭ\u180Eᠠ","roman":"oiralčaγ-a","cyrillic":["ойролцоо"],"kind":"word","pos":["adjective","adverb"],"status":"unchecked"}
+{"id":212114,"lang":"mn","bichig":"ᠣᠢᠷᠠᠯᠴᠠᠭ\u180Eᠠ ᠤᠳᠬᠠᠲᠠᠢ ᠦᠭᠡ","roman":"oiralčaγ-a udqatai üge","cyrillic":["ойролцоо утгатай үг"],"en":"synonym","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":6068,"lang":"mn","bichig":"ᠣᠢᠷᠠᠰᠢᠶᠠᠬᠤ","roman":"oirasiyaqu","cyrillic":["ойршоох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6069,"lang":"mn","bichig":"ᠣᠢᠷᠠᠲᠤᠭᠤᠯᠤᠭᠴᠢ","roman":"oiratuγuluγči","cyrillic":["ойртуулагч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6070,"lang":"mn","bichig":"ᠣᠢᠷᠠᠲᠤᠭᠤᠯᠤᠯᠲᠠ","roman":"oiratuγululta","cyrillic":["ойртуулалт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6071,"lang":"mn","bichig":"ᠣᠢᠷᠠᠲᠤᠯ","roman":"oiratul","cyrillic":["ойртол"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6072,"lang":"mn","bichig":"ᠣᠢᠷᠠᠲᠤᠯᠲᠠ","roman":"oiratulta","cyrillic":["ойртолт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100648,"lang":"mn","bichig":"ᠣᠢᠷᠠᠲᠤᠰᠢ ᠦᠭᠡᠢ","roman":"oiratusi ügei","cyrillic":["ойртошгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
-{"id":6073,"lang":"mn","bichig":"ᠣᠢᠷᠠᠳ","roman":"oirad","cyrillic":["ойрад"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":6073,"lang":"mn","bichig":"ᠣᠢᠷᠠᠳ","roman":"oirad","cyrillic":["ойрад"],"en":"Oirat","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":212115,"lang":"mn","bichig":"ᠣᠢᠷᠠᠳ᠆ᠬᠠᠯᠬ\u180Eᠠ\u180Eᠶᠢᠨ ᠳᠠᠢᠨ\u180Eᠨᠤᠭᠤᠳ","roman":"oirad=qalq-a-yin dain-nuγud","cyrillic":["Ойрад-Халхын дайнууд"],"en":"Oirat-Khalkha Wars","kind":"name","names":["event"],"status":"unchecked"}
+{"id":212116,"lang":"mn","bichig":"ᠣᠢᠷᠠᠳᠠᠢ ᠬᠠᠭᠠᠨ","roman":"oiradai qaγan","cyrillic":["Ойрадай хаан"],"en":"Oyiradai Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":6074,"lang":"mn","bichig":"ᠣᠢᠷᠠᠳᠠᠬᠤ","roman":"oiradaqu","cyrillic":["ойрдох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6075,"lang":"mn","bichig":"ᠣᠢᠷᠠᠳᠠᠭᠤᠬᠠᠨ","roman":"oiradaγuqan","cyrillic":["ойрдуухан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6076,"lang":"mn","bichig":"ᠣᠢᠷᠠᠳᠬᠠᠬᠤ","roman":"oiradqaqu","cyrillic":["ойртгох"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -292,17 +312,23 @@
 {"id":6092,"lang":"mn","bichig":"ᠣᠣᠷᠴᠤᠭ","roman":"oorčuγ","cyrillic":["оорцог"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104155,"lang":"mn","bichig":"ᠣᠣᠷᠴᠤᠭ ᠰᠣᠨᠳᠤᠭᠤᠢ","roman":"oorčuγ sonduγui","cyrillic":["оорцог сондгой"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":6093,"lang":"mn","bichig":"ᠣᠣᠷᠴᠤᠭᠯᠠᠬᠤ","roman":"oorčuγlaqu","cyrillic":["оорцоглох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212117,"lang":"mn","bichig":"ᠣᠦ\u180Bᠯᠦ\u180B","roman":"oü1lü1","cyrillic":["Оулу"],"en":"Oulu","kind":"name","names":["city"],"within":{"city":[108948]},"status":"unchecked"}
 {"id":208809,"lang":"mn","bichig":"ᠣᠧᠷᠭᠠᠽᠢ","roman":"oērγazi","cyrillic":["Эргазы"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6094,"lang":"mn","bichig":"ᠣᠨ","roman":"on","cyrillic":["он"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212118,"lang":"mn","bichig":"ᠣᠨ ᠭᠠᠷᠬᠤ","roman":"on γarqu","cyrillic":["он гарах"],"en":"to enter the new year","kind":"phrase","pos":["verb"],"status":"unchecked"}
 {"id":104115,"lang":"mn","bichig":"ᠣᠨ ᠰᠠᠷ\u180Eᠠ","roman":"on sar-a","cyrillic":["он сар"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104116,"lang":"mn","bichig":"ᠣᠨ ᠲᠣᠭᠠᠯᠠᠯ","roman":"on toγalal","cyrillic":["он тоолол"],"kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104117,"lang":"mn","bichig":"ᠣᠨ ᠴᠠᠭ","roman":"on čaγ","cyrillic":["он цаг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212119,"lang":"mn","bichig":"ᠣᠨ ᠴᠠᠭ\u180Eᠤᠨ ᠬᠡᠯᠬᠢᠶᠡᠰᠦ","roman":"on čaγ-un kelkiyesü","cyrillic":["он цагийн хэлхээс"],"en":"chronology","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104114,"lang":"mn","bichig":"ᠣᠨ ᠵᠢᠯ","roman":"on ǰil","cyrillic":["он жил"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":190294,"lang":"mn","bichig":"ᠣᠨ\u180Aᠨᠠᠮᠡᠬᠦ","roman":"on_nameqü","cyrillic":["Оннэмэх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190257,"lang":"mn","bichig":"ᠣᠨ\u180B\u180Aᠭᠣᠷᠭᠠᠨ","roman":"on1_γorγan","cyrillic":["Онгоргаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125826,"lang":"mn","bichig":"ᠣᠨ\u180Bᠭᠠᠷ","roman":"on1γar","cyrillic":["Онгар"],"kind":"name","names":["person"],"origin":["kk"],"bearers":49,"status":"unchecked"}
 {"id":125827,"lang":"mn","bichig":"ᠣᠨ\u180Bᠭᠠᠷᠪᠠᠢ","roman":"on1γarbai","cyrillic":["Онгарбай"],"kind":"name","names":["person"],"origin":["kk"],"bearers":7,"status":"unchecked"}
-{"id":6095,"lang":"mn","bichig":"ᠣᠨ\u180Bᠲ\u180Bᠠᠷᠢᠤ\u180B","roman":"on1t1ariu1","cyrillic":["Онтарио"],"en":"Ontario","kind":"name","names":["province"],"status":"unchecked"}
+{"id":212120,"lang":"mn","bichig":"ᠣᠨ\u180Bᠯᠠᠢᠨ\u180B","roman":"on1lain1","cyrillic":["онлайн"],"en":"online","kind":"word","pos":["adjective","adverb"],"status":"unchecked"}
+{"id":212121,"lang":"mn","bichig":"ᠣᠨ\u180Bᠯᠠᠢᠨ\u180B ᠳᠡᠯᠭᠡᠭᠦᠷ","roman":"on1lain1 delgegür","cyrillic":["онлайн дэлгүүр"],"en":"online shop","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":6095,"lang":"mn","bichig":"ᠣᠨ\u180Bᠲ\u180Bᠠᠷᠢᠤ\u180B","roman":"on1t1ariu1","cyrillic":["Онтарио"],"en":"Ontario","kind":"name","names":["province"],"within":{"province":[108883]},"status":"unchecked"}
+{"id":212122,"lang":"mn","bichig":"ᠣᠨ\u180Bᠲ\u180Bᠠᠷᠢᠤ\u180B ᠨᠠᠭᠤᠷ","roman":"on1t1ariu1 naγur","cyrillic":["Онтарио нуур"],"en":"Lake Ontario","kind":"name","names":["lake"],"within":{"lake":[108883,109266]},"status":"unchecked"}
 {"id":190265,"lang":"mn","bichig":"ᠣᠨ\u180Bᠳ\u180B","roman":"on1d1","cyrillic":["Онд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190276,"lang":"mn","bichig":"ᠣᠨ\u180Bᠳ\u180Bᠭᠣᠢ","roman":"on1d1γoi","cyrillic":["Ондхой"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190275,"lang":"mn","bichig":"ᠣᠨ\u180Bᠳ\u180Bᠷᠢ","roman":"on1d1ri","cyrillic":["Ондрий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -375,6 +401,7 @@
 {"id":6119,"lang":"mn","bichig":"ᠣᠨᠢᠰᠤ","roman":"onisu","cyrillic":["оньс"],"kind":"word","pos":["noun"],"status":"unchecked","unstableN":true}
 {"id":125903,"lang":"mn","bichig":"ᠣᠨᠢᠰᠤ","roman":"onisu","cyrillic":["Оньс","Оньсоо"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":6120,"lang":"mn","bichig":"ᠣᠨᠢᠰᠤᠨ","roman":"onisun","cyrillic":["оньсон"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212123,"lang":"mn","bichig":"ᠣᠨᠢᠰᠤᠨ ᠲᠣᠭᠯᠠᠭᠠᠮ","roman":"onisun toγlaγam","cyrillic":["оньсон тоглоом"],"en":"puzzle toy","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":155920,"lang":"mn","bichig":"ᠣᠨᠢᠰᠤᠪᠠᠭᠠᠲᠤᠷ","roman":"onisubaγatur","cyrillic":["Оньсбаатар"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":190373,"lang":"mn","bichig":"ᠣᠨᠢᠰᠤᠪᠢᠯᠢᠭ\u180C","roman":"onisubiliγ2","cyrillic":["Оньсбилиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190374,"lang":"mn","bichig":"ᠣᠨᠢᠰᠤᠭ\u180B\u180Eᠠ","roman":"onisuγ1-a","cyrillic":["Оньсго"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -494,7 +521,9 @@
 {"id":125842,"lang":"mn","bichig":"ᠣᠨᠣᠯᠵᠠᠪ","roman":"onolǰab","cyrillic":["Онолжав"],"kind":"name","names":["person"],"origin":["mn","bo"],"status":"unchecked"}
 {"id":155906,"lang":"mn","bichig":"ᠣᠨᠣᠯᠷᠠᠭᠴᠠ","roman":"onolraγča","cyrillic":["Онолрагчаа"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":125883,"lang":"mn","bichig":"ᠣᠨᠣᠴᠢᠮᠡᠭ","roman":"onočimeγ","cyrillic":["Оночимэг"],"kind":"name","names":["person"],"status":"unchecked"}
-{"id":108791,"lang":"mn","bichig":"ᠣᠨᠤᠨ","roman":"onun","cyrillic":["Онон"],"en":"Onon","kind":"name","names":["river"],"status":"unchecked"}
+{"id":108791,"lang":"mn","bichig":"ᠣᠨᠤᠨ","roman":"onun","cyrillic":["Онон"],"en":"Onon","kind":"name","names":["river"],"within":{"river":[108470,109182]},"status":"unchecked"}
+{"id":212124,"lang":"mn","bichig":"ᠣᠨᠤᠨ᠆ᠪᠠᠯᠵᠢ\u180Eᠶᠢᠨ ᠪᠠᠢᠭᠠᠯᠢ\u180Eᠶᠢᠨ ᠴᠣᠭᠴᠠᠯᠠᠪᠤᠷᠢᠲᠤ ᠭᠠᠵᠠᠷ","roman":"onun=balǰi-yin baiγali-yin čoγčalaburitu γaǰar","cyrillic":["Онон-Балжийн байгалийн цогцолборт газар"],"en":"Onon-Balj National Park","kind":"name","names":["park"],"within":{"park":[108458,108470]},"status":"unchecked"}
+{"id":212125,"lang":"mn","bichig":"ᠣᠨᠤᠨ\u180Eᠤ ᠬᠠᠯᠠᠭᠤᠨ ᠷᠠᠰᠢᠶᠠᠨ","roman":"onun-u qalaγun rasiyan","cyrillic":["Ононгийн халуун рашаан"],"kind":"name","names":["spring"],"within":{"spring":[108470]},"status":"unchecked"}
 {"id":6130,"lang":"mn","bichig":"ᠣᠨᠤᠨᠳᠠᠢ","roman":"onundai","cyrillic":["онондой"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":190296,"lang":"mn","bichig":"ᠣᠨᠤᠪᠠᠶᠠᠷ","roman":"onubayar","cyrillic":["Онобаяр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6131,"lang":"mn","bichig":"ᠣᠨᠤᠪᠤᠷᠢ","roman":"onuburi","cyrillic":["оновор"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -509,6 +538,7 @@
 {"id":104136,"lang":"mn","bichig":"ᠣᠨᠤᠭ\u180Eᠠ ᠯᠠᠢ","roman":"onuγ-a lai","cyrillic":["оноо лай"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104135,"lang":"mn","bichig":"ᠣᠨᠤᠭ\u180Eᠠ ᠵᠠᠶᠠᠭ\u180Eᠠ","roman":"onuγ-a ǰayaγ-a","cyrillic":["оноо заяа"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":6138,"lang":"mn","bichig":"ᠣᠨᠤᠭᠠᠬᠤ","roman":"onuγaqu","cyrillic":["оноох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212126,"lang":"mn","bichig":"ᠣᠨᠤᠭᠠᠭᠰᠠᠨ ᠨᠡᠷ\u180Eᠡ","roman":"onuγaγsan ner-e","cyrillic":["оноосон нэр"],"en":"proper noun","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":6139,"lang":"mn","bichig":"ᠣᠨᠤᠭᠠᠯᠠᠬᠤ","roman":"onuγalaqu","cyrillic":["оноолох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6140,"lang":"mn","bichig":"ᠣᠨᠤᠭᠠᠯᠲᠠ","roman":"onuγalta","cyrillic":["оноолт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6141,"lang":"mn","bichig":"ᠣᠨᠤᠭᠠᠲᠤ","roman":"onuγatu","cyrillic":["оноот"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -541,6 +571,7 @@
 {"id":6162,"lang":"mn","bichig":"ᠣᠨᠤᠰᠢ","roman":"onusi","cyrillic":["онош"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6163,"lang":"mn","bichig":"ᠣᠨᠤᠰᠢᠯᠠᠬᠤ","roman":"onusilaqu","cyrillic":["оношлох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6164,"lang":"mn","bichig":"ᠣᠨᠤᠰᠢᠯᠠᠭ\u180Eᠠ","roman":"onusilaγ-a","cyrillic":["оношлогоо","оношилгоо"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212127,"lang":"mn","bichig":"ᠣᠨᠤᠰᠢᠯᠠᠭ\u180Eᠠ ᠰᠢᠨᠵᠢᠯᠡᠭᠡ","roman":"onusilaγ-a sinǰilege","cyrillic":["оношилгоо шинжилгээ"],"en":"diagnostics and tests","kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":6165,"lang":"mn","bichig":"ᠣᠨᠤᠰᠢᠯᠠᠭᠤᠷ","roman":"onusilaγur","cyrillic":["оношлуур"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6166,"lang":"mn","bichig":"ᠣᠨᠤᠰᠢᠯᠠᠭᠳᠠᠬᠤᠢᠴᠠ","roman":"onusilaγdaquiča","cyrillic":["оношлогдохуйц"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6167,"lang":"mn","bichig":"ᠣᠨᠤᠰᠢᠯᠠᠭᠴᠢ","roman":"onusilaγči","cyrillic":["оношлогч"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -551,6 +582,7 @@
 {"id":6171,"lang":"mn","bichig":"ᠣᠨᠤᠴᠠ","roman":"onuča","cyrillic":["оноц"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6172,"lang":"mn","bichig":"ᠣᠨᠤᠴᠠᠲᠠᠢ","roman":"onučatai","cyrillic":["оноцтой"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":190331,"lang":"mn","bichig":"ᠣᠨᠤᠴᠦᠳᠡᠢ","roman":"onučüdei","cyrillic":["Оночүүдэй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212128,"lang":"mn","bichig":"ᠣᠨᠧᠭ\u180Eᠠ ᠨᠠᠭᠤᠷ","roman":"onēγ-a naγur","cyrillic":["Онега нуур","Онег нуур"],"en":"Lake Onega","kind":"name","names":["lake"],"within":{"lake":[109182]},"status":"unchecked"}
 {"id":125837,"lang":"mn","bichig":"ᠣᠨᠭᠡᠷᠡᠯ","roman":"on.γerel","cyrillic":["Онгэрэл"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":125901,"lang":"mn","bichig":"ᠣᠨᠰᠢᠷᠡᠭᠡᠲᠦ","roman":"onsireγetü","cyrillic":["Онширээт"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":190334,"lang":"mn","bichig":"ᠣᠨᠰᠦ\u180Bᠷᠦᠩ","roman":"onsü1rüng","cyrillic":["Онсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -588,7 +620,11 @@
 {"id":6203,"lang":"mn","bichig":"ᠣᠨᠳᠤᠷᠬᠤ","roman":"ondurqu","cyrillic":["ондрох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6204,"lang":"mn","bichig":"ᠣᠨᠴᠠ","roman":"onča","cyrillic":["онц"],"kind":"word","pos":["adjective","adverb"],"status":"unchecked"}
 {"id":125899,"lang":"mn","bichig":"ᠣᠨᠴᠠ","roman":"onča","cyrillic":["Онцоо","Онц"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
+{"id":212129,"lang":"mn","bichig":"ᠣᠨᠴᠠ ᠪᠠᠢᠳᠠᠯ","roman":"onča baidal","cyrillic":["онц байдал"],"en":"state of emergency","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212130,"lang":"mn","bichig":"ᠣᠨᠴᠠ ᠪᠥᠭᠡᠳ ᠪᠦᠷᠢᠨ ᠡᠷᠬᠡᠲᠦ ᠡᠯᠴᠢᠨ ᠰᠠᠢᠳ","roman":"onča böged bürin erketü elčin said","cyrillic":["онц бөгөөд бүрэн эрхт элчин сайд"],"en":"ambassador extraordinary and plenipotentiary","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104146,"lang":"mn","bichig":"ᠣᠨᠴᠠ ᠭᠣᠢᠳᠠ","roman":"onča γoida","cyrillic":["онц гойд"],"kind":"pair","pos":["adjective","adverb"],"status":"unchecked"}
+{"id":212131,"lang":"mn","bichig":"ᠣᠨᠴᠠ ᠰᠤᠷᠤᠯᠭᠠᠲᠠᠨ","roman":"onča surulγatan","cyrillic":["онц сурлагатан"],"en":"excellent pupil","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212132,"lang":"mn","bichig":"ᠣᠨᠴᠠ ᠳ\u180Bᠦᠩ","roman":"onča d1üng","cyrillic":["онц дүн"],"en":"top mark","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":190349,"lang":"mn","bichig":"ᠣᠨᠴᠠ᠆ᠡᠷᠳᠡᠨᠢ","roman":"onča=erdeni","cyrillic":["Онц-Эрдэнэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190351,"lang":"mn","bichig":"ᠣᠨᠴᠠᠪᠠᠭᠠᠲᠤᠷ","roman":"ončabaγatur","cyrillic":["Онцбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125890,"lang":"mn","bichig":"ᠣᠨᠴᠠᠪᠠᠲᠤ","roman":"ončabatu","cyrillic":["Онцбат"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -645,6 +681,8 @@
 {"id":155915,"lang":"mn","bichig":"ᠣᠨᠴᠤᠭᠣᠢᠴᠢᠯᠠᠭᠤᠨ","roman":"ončuγoičilaγun","cyrillic":["Онцгойчулуун"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":6217,"lang":"mn","bichig":"ᠣᠨᠴᠤᠭᠤᠢ","roman":"ončuγui","cyrillic":["онцгой"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":108303,"lang":"mn","bichig":"ᠣᠨᠴᠤᠭᠤᠢ ᠠᠯᠪᠠᠨ ᠲᠠᠲᠠᠪᠤᠷᠢ","roman":"ončuγui alban tataburi","cyrillic":["онцгой албан татвар"],"short":["ОАТ"],"en":"excise tax","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212133,"lang":"mn","bichig":"ᠣᠨᠴᠤᠭᠤᠢ ᠪᠠᠢᠳᠠᠯ","roman":"ončuγui baidal","cyrillic":["онцгой байдал"],"en":"emergency","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212134,"lang":"mn","bichig":"ᠣᠨᠴᠤᠭᠤᠢ ᠪᠠᠢᠳᠠᠯ\u180Eᠤᠨ ᠠᠯᠪᠠᠨ\u180Eᠤ ᠡᠳᠦᠷ","roman":"ončuγui baidal-un alban-u edür","cyrillic":["Онцгой байдлын албаны өдөр"],"en":"Emergency Service Day","kind":"name","names":["holiday"],"status":"unchecked"}
 {"id":108373,"lang":"mn","bichig":"ᠣᠨᠴᠤᠭᠤᠢ ᠪᠠᠢᠳᠠᠯ\u180Eᠤᠨ ᠬᠡᠯᠲᠡᠰ","roman":"ončuγui baidal-un keltes","cyrillic":["онцгой байдлын хэлтэс"],"short":["ОБХ"],"en":"emergency management division","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":109380,"lang":"mn","bichig":"ᠣᠨᠴᠤᠭᠤᠢ ᠪᠠᠢᠳᠠᠯ\u180Eᠤᠨ ᠶᠡᠷᠦᠩᠬᠡᠢ ᠭᠠᠵᠠᠷ","roman":"ončuγui baidal-un yerüngkei γaǰar","cyrillic":["Онцгой байдлын ерөнхий газар"],"short":["ОБЕГ"],"en":"National Emergency Management Agency","kind":"name","names":["body"],"status":"unchecked"}
 {"id":6218,"lang":"mn","bichig":"ᠣᠨᠴᠤᠭᠤᠢᠬᠠᠨ","roman":"ončuγuiqan","cyrillic":["онцгойхон"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -663,7 +701,9 @@
 {"id":141147,"lang":"mn","bichig":"ᠣᠩᠨᠠᠭᠠᠨ","roman":"ongnaγan","cyrillic":["Огноон"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
 {"id":6228,"lang":"mn","bichig":"ᠣᠩᠨᠠᠭᠠᠯᠠᠬᠤ","roman":"ongnaγalaqu","cyrillic":["огноолох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":189783,"lang":"mn","bichig":"ᠣᠩᠨᠠᠭᠣᠽ","roman":"ongnaγoz","cyrillic":["Огнууз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":6229,"lang":"mn","bichig":"ᠣᠩᠨᠢᠭᠤᠳ","roman":"ongniγud","cyrillic":["онниуд"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":6229,"lang":"mn","bichig":"ᠣᠩᠨᠢᠭᠤᠳ","roman":"ongniγud","cyrillic":["онниуд"],"en":"Ongniud","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":212135,"lang":"mn","bichig":"ᠣᠩᠨᠢᠭᠤᠳ","roman":"ongniγud","cyrillic":["Огниуд"],"kind":"name","names":["clan"],"status":"unchecked"}
+{"id":212136,"lang":"mn","bichig":"ᠣᠩᠨᠢᠭᠤᠳ ᠬᠣᠰᠢᠭᠤ","roman":"ongniγud qosiγu","cyrillic":["Онниуд хошуу","Оннигуд хошуу"],"en":"Ongniud Banner","kind":"name","names":["banner"],"within":{"banner":[212616]},"status":"unchecked"}
 {"id":6230,"lang":"mn","bichig":"ᠣᠩᠨᠤᠢᠬᠤ","roman":"ongnuiqu","cyrillic":["огнойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6231,"lang":"mn","bichig":"ᠣᠩᠨᠤᠢᠯᠭᠠᠬᠤ","roman":"ongnuilγaqu","cyrillic":["огнойлгох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6232,"lang":"mn","bichig":"ᠣᠩᠨᠤᠭᠤᠨᠠᠬᠤ","roman":"ongnuγunaqu","cyrillic":["огногонох"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -708,6 +748,7 @@
 {"id":6251,"lang":"mn","bichig":"ᠣᠩᠬᠤᠰ","roman":"ongqus","cyrillic":["онхос"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":104144,"lang":"mn","bichig":"ᠣᠩᠬᠤᠰ ᠣᠩᠬᠤᠰ","roman":"ongqus ongqus","cyrillic":["онхос онхос"],"kind":"pair","status":"unchecked"}
 {"id":104145,"lang":"mn","bichig":"ᠣᠩᠬᠤᠰ ᠲᠣᠩᠬᠤᠰ","roman":"ongqus tongqus","cyrillic":["онхос тонхос"],"kind":"pair","status":"unchecked"}
+{"id":212137,"lang":"mn","bichig":"ᠣᠩᠬᠤᠳ\u180Eᠤᠨ ᠵᠠᠮᠶᠠᠨ","roman":"ongqud-un ǰamyan","cyrillic":["Онходын Жамъян","Онходын Жамьян"],"en":"Onkhodyn Jamyan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":6252,"lang":"mn","bichig":"ᠣᠩᠬᠤᠷ","roman":"ongqur","cyrillic":["онхор"],"kind":"word","pos":["noun","adjective"],"status":"unchecked"}
 {"id":104142,"lang":"mn","bichig":"ᠣᠩᠬᠤᠷ ᠳᠣᠩᠬᠤᠷ","roman":"ongqur dongqur","cyrillic":["онхор донхор"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":104143,"lang":"mn","bichig":"ᠣᠩᠬᠤᠷ ᠴᠣᠩᠬᠤᠷ","roman":"ongqur čongqur","cyrillic":["онхор цонхор"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
@@ -718,6 +759,7 @@
 {"id":199711,"lang":"mn","bichig":"ᠣᠩᠭᠠᠢ","roman":"ongγai","cyrillic":["Унгай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190245,"lang":"mn","bichig":"ᠣᠩᠭᠠᠷᠳᠢ","roman":"ongγardi","cyrillic":["Онгарды"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6253,"lang":"mn","bichig":"ᠣᠩᠭᠢ","roman":"ongγi","cyrillic":["онги"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212138,"lang":"mn","bichig":"ᠣᠩᠭᠢ","roman":"ongγi","cyrillic":["Онги"],"en":"Ongi","kind":"name","names":["river"],"within":{"river":[108459,108462,108463]},"status":"unchecked"}
 {"id":104118,"lang":"mn","bichig":"ᠣᠩᠭᠢ ᠰᠠᠩᠭᠢ","roman":"ongγi sangγi","cyrillic":["онги санги"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":190246,"lang":"mn","bichig":"ᠣᠩᠭᠢᠮ\u180Eᠠ","roman":"ongγim-a","cyrillic":["Онгимаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6254,"lang":"mn","bichig":"ᠣᠩᠭᠢᠯᠠᠬᠤ","roman":"ongγilaqu","cyrillic":["онгилох"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -766,10 +808,13 @@
 {"id":6273,"lang":"mn","bichig":"ᠣᠩᠭᠤᠤᠳᠠᠢ","roman":"ongγuudai","cyrillic":["онгуудай"],"kind":"word","status":"unchecked"}
 {"id":6274,"lang":"mn","bichig":"ᠣᠩᠭᠤᠨ","roman":"ongγun","cyrillic":["онгон"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":108652,"lang":"mn","bichig":"ᠣᠩᠭᠤᠨ","roman":"ongγun","cyrillic":["Онгон"],"en":"Ongon","kind":"name","names":["soum"],"within":{"soum":[108464]},"status":"unchecked"}
+{"id":212139,"lang":"mn","bichig":"ᠣᠩᠭᠤᠨ ᠡᠯᠡᠰᠦ","roman":"ongγun elesü","cyrillic":["Онгон элс"],"en":"Ongon Els","kind":"name","names":["desert"],"within":{"desert":[108464]},"status":"unchecked"}
 {"id":104125,"lang":"mn","bichig":"ᠣᠩᠭᠤᠨ ᠣᠮᠤᠭ","roman":"ongγun omuγ","cyrillic":["онгон омог"],"kind":"phrase","status":"unchecked"}
 {"id":104124,"lang":"mn","bichig":"ᠣᠩᠭᠤᠨ ᠣᠮᠤᠭᠤᠯᠠᠩ","roman":"ongγun omuγulang","cyrillic":["онгон омголон"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":104126,"lang":"mn","bichig":"ᠣᠩᠭᠤᠨ ᠣᠷᠤᠭ\u180Eᠠ","roman":"ongγun oruγ-a","cyrillic":["онгон ороо"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
+{"id":212140,"lang":"mn","bichig":"ᠣᠩᠭᠤᠨ ᠬᠠᠢᠷᠬᠠᠨ","roman":"ongγun qairqan","cyrillic":["Онгон хайрхан"],"en":"Ongon Khairkhan","kind":"name","names":["mountain"],"within":{"mountain":[108466]},"status":"unchecked"}
 {"id":104127,"lang":"mn","bichig":"ᠣᠩᠭᠤᠨ ᠰᠢᠲᠦᠭᠡᠨ","roman":"ongγun sitügen","cyrillic":["онгон шүтээн"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212141,"lang":"mn","bichig":"ᠣᠩᠭᠤᠨ ᠲᠠᠪᠤᠨ ᠪᠤᠯᠠᠭ\u180Eᠤᠨ ᠪᠠᠢᠭᠠᠯᠢ\u180Eᠶᠢᠨ ᠨᠥᠭᠡᠴᠡ ᠭᠠᠵᠠᠷ","roman":"ongγun tabun bulaγ-un baiγali-yin nögeče γaǰar","cyrillic":["Онгон таван булгийн байгалийн нөөц газар"],"en":"Ongon Tavan Bulag Nature Reserve","kind":"name","names":["park"],"within":{"park":[108464]},"status":"unchecked"}
 {"id":104123,"lang":"mn","bichig":"ᠣᠩᠭᠤᠨ ᠳᠠᠷᠬᠠᠨ","roman":"ongγun darqan","cyrillic":["онгон дархан"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":6275,"lang":"mn","bichig":"ᠣᠩᠭᠤᠬᠤ","roman":"ongγuqu","cyrillic":["онгох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6276,"lang":"mn","bichig":"ᠣᠩᠭᠤᠭ","roman":"ongγuγ","cyrillic":["онгог"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -788,12 +833,18 @@
 {"id":6287,"lang":"mn","bichig":"ᠣᠩᠭᠤᠰᠢᠯ","roman":"ongγusil","cyrillic":["онгошил"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":190262,"lang":"mn","bichig":"ᠣᠩᠭᠤᠱᠪᠠᠢ","roman":"ongγušbai","cyrillic":["Онгошбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6288,"lang":"mn","bichig":"ᠣᠩᠭᠤᠳ","roman":"ongγud","cyrillic":["онгод"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212142,"lang":"mn","bichig":"ᠣᠩᠭᠤᠳ","roman":"ongγud","cyrillic":["Онгуд"],"kind":"name","names":["clan"],"status":"unchecked"}
+{"id":212143,"lang":"mn","bichig":"ᠣᠩᠭᠤᠳ","roman":"ongγud","cyrillic":["онгуд"],"en":"Ongud","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":212144,"lang":"mn","bichig":"ᠣᠩᠭᠤᠳ ᠣᠷᠤᠬᠤ","roman":"ongγud oruqu","cyrillic":["онгод орох"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":104122,"lang":"mn","bichig":"ᠣᠩᠭᠤᠳ ᠰᠢᠲᠦᠭᠡᠨ","roman":"ongγud sitügen","cyrillic":["онгод шүтээн"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104121,"lang":"mn","bichig":"ᠣᠩᠭᠤᠳ ᠴᠠᠯᠢᠭ","roman":"ongγud čaliγ","cyrillic":["онгод цалиг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":6289,"lang":"mn","bichig":"ᠣᠩᠭᠤᠳᠬᠤ","roman":"ongγudqu","cyrillic":["онгодох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6290,"lang":"mn","bichig":"ᠣᠩᠭᠤᠳᠴᠢᠯᠠᠬᠤ","roman":"ongγudčilaqu","cyrillic":["онгодчилох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6291,"lang":"mn","bichig":"ᠣᠩᠭᠤᠴᠠ","roman":"ongγuča","cyrillic":["онгоц"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":190261,"lang":"mn","bichig":"ᠣᠩᠭᠤᠴᠠ","roman":"ongγuča","cyrillic":["Онгоц"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212145,"lang":"mn","bichig":"ᠣᠩᠭᠤᠴᠠᠨ\u180Eᠤ ᠦᠢᠯᠡᠴᠢᠯᠡᠭᠴᠢ","roman":"ongγučan-u üilečilegči","cyrillic":["онгоцны үйлчлэгч"],"en":"flight attendant","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212146,"lang":"mn","bichig":"ᠣᠩᠭᠤᠴᠠᠨ\u180Eᠤ ᠪᠠᠭᠤᠳᠠᠯ","roman":"ongγučan-u baγudal","cyrillic":["онгоцны буудал"],"en":"airport","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212147,"lang":"mn","bichig":"ᠣᠩᠭᠤᠴᠠᠨ\u180Eᠤ ᠲᠠᠰᠤᠯᠪᠤᠷᠢ","roman":"ongγučan-u tasulburi","cyrillic":["онгоцны тасалбар"],"en":"air ticket","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":6292,"lang":"mn","bichig":"ᠣᠩᠭᠤᠴᠠᠴᠢ","roman":"ongγučači","cyrillic":["онгоцоч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6293,"lang":"mn","bichig":"ᠣᠩᠭᠤᠴᠠᠴᠢᠨ","roman":"ongγučačin","cyrillic":["онгоцчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6294,"lang":"mn","bichig":"ᠣᠩᠭᠤᠷ","roman":"ongγur","cyrillic":["онгор"],"kind":"word","status":"unchecked"}
@@ -811,8 +862,9 @@
 {"id":104006,"lang":"mn","bichig":"ᠣᠪ ᠵᠢᠪ","roman":"ob ǰib","cyrillic":["ов жив"],"kind":"pair","status":"unchecked"}
 {"id":104009,"lang":"mn","bichig":"ᠣᠪ ᠶᠠᠪᠤᠭᠤᠯᠭ\u180Eᠠ","roman":"ob yabuγulγ-a","cyrillic":["ов явуулга"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":125905,"lang":"mn","bichig":"ᠣᠪᠠᠶᠠᠷ","roman":"obayar","cyrillic":["Ообаяр"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
-{"id":6300,"lang":"mn","bichig":"ᠣᠪᠢ","roman":"obi","cyrillic":["Обь"],"en":"Ob","kind":"name","names":["river"],"status":"unchecked"}
+{"id":6300,"lang":"mn","bichig":"ᠣᠪᠢ","roman":"obi","cyrillic":["Обь"],"en":"Ob","kind":"name","names":["river"],"within":{"river":[109182]},"status":"unchecked"}
 {"id":189767,"lang":"mn","bichig":"ᠣᠪᠢᠬᠠᠨ","roman":"obiqan","cyrillic":["Обихан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212148,"lang":"mn","bichig":"ᠣᠪᠢᠬᠢᠷᠣ\u180B","roman":"obiqiro1","cyrillic":["Обихиро"],"en":"Obihiro","kind":"name","names":["city"],"within":{"city":[109030]},"status":"unchecked"}
 {"id":189766,"lang":"mn","bichig":"ᠣᠪᠢᠯᠢᠰ","roman":"obilis","cyrillic":["Обилис"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6301,"lang":"mn","bichig":"ᠣᠪᠢᠯᠭ\u180Eᠠ","roman":"obilγ-a","cyrillic":["овилго"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100638,"lang":"mn","bichig":"ᠣᠪᠢᠯᠭ\u180Eᠠ ᠦᠭᠡᠢ","roman":"obilγ-a ügei","cyrillic":["овилгогүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -837,6 +889,7 @@
 {"id":125523,"lang":"mn","bichig":"ᠣᠪᠣᠷᠳᠠᠢ","roman":"obordai","cyrillic":["Овордой","Овордоо"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":6309,"lang":"mn","bichig":"ᠣᠪᠤ","roman":"obu","cyrillic":["ов"],"kind":"word","status":"unchecked"}
 {"id":6310,"lang":"mn","bichig":"ᠣᠪᠤᠢ","roman":"obui","cyrillic":["обой"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212149,"lang":"mn","bichig":"ᠣᠪᠤᠢ","roman":"obui","cyrillic":["Обой"],"en":"Oboi","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":6311,"lang":"mn","bichig":"ᠣᠪᠤᠢᠬᠤ","roman":"obuiqu","cyrillic":["овойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":104017,"lang":"mn","bichig":"ᠣᠪᠤᠢᠬᠤ ᠣᠴᠤᠢᠬᠤ","roman":"obuiqu očuiqu","cyrillic":["овойх оцойх"],"kind":"pair","pos":["verb"],"status":"unchecked"}
 {"id":104018,"lang":"mn","bichig":"ᠣᠪᠤᠢᠬᠤ ᠲᠣᠪᠤᠢᠬᠤ","roman":"obuiqu tobuiqu","cyrillic":["овойх товойх"],"kind":"pair","pos":["verb"],"status":"unchecked"}
@@ -863,7 +916,10 @@
 {"id":104012,"lang":"mn","bichig":"ᠣᠪᠤᠭ ᠨᠡᠷ\u180Eᠡ","roman":"obuγ ner-e","cyrillic":["овог нэр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104013,"lang":"mn","bichig":"ᠣᠪᠤᠭ ᠲᠥᠷᠦᠯ","roman":"obuγ törül","cyrillic":["овог төрөл"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":6326,"lang":"mn","bichig":"ᠣᠪᠤᠭ\u180Eᠠ","roman":"obuγ-a","cyrillic":["овоо","овго"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212150,"lang":"mn","bichig":"ᠣᠪᠤᠭ\u180Eᠠ ᠪᠣᠰᠬᠠᠭ\u180Eᠠ ᠦᠭᠡᠢ ᠪᠣᠯ ᠱᠠᠭᠠᠵᠠᠭᠠᠢ ᠬᠠᠮᠢᠭ\u180Eᠠ\u180Eᠠᠴᠠ ᠰᠠᠭᠤᠬᠤ ᠪᠤᠢ","roman":"obuγ-a bosqaγ-a ügei bol šaγaǰaγai qamiγ-a-ača saγuqu bui","cyrillic":["овоо босгоогүй бол шаазгай хаанаас суух вэ"],"kind":"proverb","status":"unchecked"}
 {"id":104022,"lang":"mn","bichig":"ᠣᠪᠤᠭ\u180Eᠠ ᠬᠠᠷᠠᠭ\u180Eᠠ","roman":"obuγ-a qaraγ-a","cyrillic":["овоо хараа"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212151,"lang":"mn","bichig":"ᠣᠪᠤᠭ\u180Eᠠ ᠲᠠᠬᠢᠬᠤ","roman":"obuγ-a taqiqu","cyrillic":["овоо тахих"],"en":"to worship an ovoo","kind":"phrase","pos":["verb"],"status":"unchecked"}
+{"id":212152,"lang":"mn","bichig":"ᠣᠪᠤᠭ\u180Eᠠ ᠲᠠᠬᠢᠯᠭ\u180Eᠠ","roman":"obuγ-a taqilγ-a","cyrillic":["овоо тахилга"],"en":"worship of an ovoo","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104021,"lang":"mn","bichig":"ᠣᠪᠤᠭ\u180Eᠠ ᠵᠠᠯᠮ\u180Eᠠ","roman":"obuγ-a ǰalm-a","cyrillic":["овоо залам"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":6327,"lang":"mn","bichig":"ᠣᠪᠤᠭᠠᠨᠠᠬᠤ","roman":"obuγanaqu","cyrillic":["овгонох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6328,"lang":"mn","bichig":"ᠣᠪᠤᠭᠠᠨᠠᠭᠤᠷ","roman":"obuγanaγur","cyrillic":["овгонуур"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -880,6 +936,8 @@
 {"id":6337,"lang":"mn","bichig":"ᠣᠪᠤᠭᠠᠯᠵᠠᠬᠤ","roman":"obuγalǰaqu","cyrillic":["овголзох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6338,"lang":"mn","bichig":"ᠣᠪᠤᠭᠠᠰ","roman":"obuγas","cyrillic":["овгос"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":6339,"lang":"mn","bichig":"ᠣᠪᠤᠭᠠᠲᠤ","roman":"obuγatu","cyrillic":["овоот"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212153,"lang":"mn","bichig":"ᠣᠪᠤᠭᠠᠲᠤ ᠨᠠᠭᠤᠷ","roman":"obuγatu naγur","cyrillic":["Овоот нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
+{"id":212154,"lang":"mn","bichig":"ᠣᠪᠤᠭᠠᠲᠤ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"obuγatu-yin γool","cyrillic":["Овоотын гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":6340,"lang":"mn","bichig":"ᠣᠪᠤᠭᠠᠳᠠᠬᠤ","roman":"obuγadaqu","cyrillic":["овоодох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6341,"lang":"mn","bichig":"ᠣᠪᠤᠭᠠᠷ","roman":"obuγar","cyrillic":["овгор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104010,"lang":"mn","bichig":"ᠣᠪᠤᠭᠠᠷ ᠲᠣᠪᠤᠭᠤᠷ","roman":"obuγar tobuγur","cyrillic":["овгор товгор"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
@@ -925,6 +983,7 @@
 {"id":6373,"lang":"mn","bichig":"ᠣᠪᠤᠷᠴᠠᠭᠯᠠᠬᠤ","roman":"oburčaγlaqu","cyrillic":["оворцоглох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6374,"lang":"mn","bichig":"ᠣᠪᠤᠷᠵᠢᠬᠤ","roman":"oburǰiqu","cyrillic":["оворжих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6375,"lang":"mn","bichig":"ᠣᠪᠤᠷᠵᠢᠭᠤ","roman":"oburǰiγu","cyrillic":["оворжуу"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212155,"lang":"mn","bichig":"ᠣᠪᠧᠷᠾᠠᠦ\u180Bᠽᠧᠨ\u180B","roman":"obērhaü1zēn1","cyrillic":["Оберхаузен"],"en":"Oberhausen","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
 {"id":6376,"lang":"mn","bichig":"ᠣᠪᠬᠤᠢᠬᠤ","roman":"obquiqu","cyrillic":["овхойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6377,"lang":"mn","bichig":"ᠣᠪᠬᠤᠭ","roman":"obquγ","cyrillic":["овхго"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":6378,"lang":"mn","bichig":"ᠣᠪᠬᠤᠭᠤᠨᠠᠬᠤ","roman":"obquγunaqu","cyrillic":["овхгонох"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -944,6 +1003,7 @@
 {"id":6389,"lang":"mn","bichig":"ᠣᠪᠯᠢᠭᠠᠼ","roman":"obliγac","cyrillic":["облигац"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":125513,"lang":"mn","bichig":"ᠣᠪᠯᠢᠰᠬᠠᠨ","roman":"oblisqan","cyrillic":["Облысхан"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
 {"id":6390,"lang":"mn","bichig":"ᠣᠪᠰᠡᠷᠸᠠᠲᠣᠷᠢ","roman":"obserwatori","cyrillic":["обсерватори"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212156,"lang":"mn","bichig":"ᠣᠪᠰᠢᠳᠢᠶᠠᠨ","roman":"obsidiyan","cyrillic":["обсидиан"],"en":"obsidian","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":199447,"lang":"mn","bichig":"ᠣᠪᠰᠣᠵᠠᠶᠠᠭ\u180Eᠠ","roman":"obsoǰayaγ-a","cyrillic":["Увсзаяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6391,"lang":"mn","bichig":"ᠣᠪᠰᠤ","roman":"obsu","cyrillic":["овс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":147265,"lang":"mn","bichig":"ᠣᠪᠰᠤᠪᠣᠯᠤᠳ","roman":"obsubolud","cyrillic":["Увсболд"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
@@ -977,14 +1037,20 @@
 {"id":6413,"lang":"mn","bichig":"ᠣᠪᠵᠠᠷᠬᠠᠭ","roman":"obǰarqaγ","cyrillic":["овжирхог"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6414,"lang":"mn","bichig":"ᠣᠪᠵᠢᠨ","roman":"obǰin","cyrillic":["овжин"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6415,"lang":"mn","bichig":"ᠣᠪᠶᠧᠻᠲ","roman":"obyēkht","cyrillic":["объект","обьект"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212157,"lang":"mn","bichig":"ᠣᠪᠷᠦ\u180Bᠴᠧᠸ","roman":"obrü1čēw","cyrillic":["Обручев"],"en":"Vladimir Obruchev","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":212158,"lang":"mn","bichig":"ᠣᠫᠠᠯ","roman":"opal","cyrillic":["опал"],"en":"opal","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212159,"lang":"mn","bichig":"ᠣᠫᠠᠸᠠ","roman":"opawa","cyrillic":["Опава"],"en":"Opava","kind":"name","names":["city"],"within":{"city":[108919]},"status":"unchecked"}
+{"id":212160,"lang":"mn","bichig":"ᠣᠫᠣᠯᠧ","roman":"opolē","cyrillic":["Ополе"],"en":"Opole","kind":"name","names":["city"],"within":{"city":[109162]},"status":"unchecked"}
 {"id":6416,"lang":"mn","bichig":"ᠣᠫᠦ\u180Bᠰ","roman":"opü1s","cyrillic":["опус"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212161,"lang":"mn","bichig":"ᠣᠫᠧᠯ","roman":"opēl","cyrillic":["Опель"],"en":"Opel","kind":"name","names":["company"],"status":"unchecked"}
 {"id":6417,"lang":"mn","bichig":"ᠣᠫᠧᠷ","roman":"opēr","cyrillic":["опер"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6418,"lang":"mn","bichig":"ᠣᠫᠧᠷᠠᠲ\u180Bᠤᠷ","roman":"opērat1ur","cyrillic":["оператор"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212162,"lang":"mn","bichig":"ᠣᠫᠧᠷᠠᠼ","roman":"opērac","cyrillic":["операц"],"en":"surgical operation","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6419,"lang":"mn","bichig":"ᠣᠫᠫᠤᠷᠲ\u180Bᠦ\u180Bᠨᠢᠰᠮ","roman":"oppurt1ü1nism","cyrillic":["оппортунизм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6420,"lang":"mn","bichig":"ᠣᠫᠲ\u180Bᠢᠮᠢᠰᠮ","roman":"opt1imism","cyrillic":["оптимизм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6421,"lang":"mn","bichig":"ᠣᠫᠲᠢᠬ","roman":"optiq","cyrillic":["оптик"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":126317,"lang":"mn","bichig":"ᠣᠬᠠᠢ","roman":"oqai","cyrillic":["Охай"],"kind":"name","names":["person"],"origin":["kk"],"bearers":2,"status":"unchecked"}
-{"id":6422,"lang":"mn","bichig":"ᠣᠬᠠᠢᠤ\u180B","roman":"oqaiu1","cyrillic":["Охайо"],"en":"Ohio","kind":"name","names":["province"],"status":"unchecked"}
+{"id":6422,"lang":"mn","bichig":"ᠣᠬᠠᠢᠤ\u180B","roman":"oqaiu1","cyrillic":["Охайо","Огайо"],"en":"Ohio","kind":"name","names":["province","river"],"within":{"province":[109266],"river":[109266]},"status":"unchecked"}
 {"id":126318,"lang":"mn","bichig":"ᠣᠬᠠᠨ","roman":"oqan","cyrillic":["Охан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":2,"status":"unchecked"}
 {"id":126319,"lang":"mn","bichig":"ᠣᠬᠠᠰ","roman":"oqas","cyrillic":["Охас"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":6423,"lang":"mn","bichig":"ᠣᠬᠢ","roman":"oqi","cyrillic":["охь"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1148,6 +1214,8 @@
 {"id":144984,"lang":"mn","bichig":"ᠣᠭ\u180Cᠶᠤᠸᠴᠢᠷ","roman":"oγ2yuwčir","cyrillic":["Оюу-Очир"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":146897,"lang":"mn","bichig":"ᠣᠭ\u180Cᠶᠤᠻᠠ","roman":"oγ2yukha","cyrillic":["Оюука"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":140788,"lang":"mn","bichig":"ᠣᠭ\u180Cᠶᠤᡀᠠᠮᠤ","roman":"oγ2yulhamu","cyrillic":["Оюулхам"],"kind":"name","names":["person"],"bearers":11,"status":"unchecked"}
+{"id":212163,"lang":"mn","bichig":"ᠣᠭ\u180Cᠶᠦ\u180Bᠰᠲ ᠻᠣᠨ\u180Bᠲ","roman":"oγ2yü1st khon1t","cyrillic":["Огюст Конт"],"en":"Auguste Comte","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":212164,"lang":"mn","bichig":"ᠣᠭᠠᠰᠠᠸᠠᠷᠠ","roman":"oγasawara","cyrillic":["Огасавара"],"en":"Ogasawara Islands","kind":"name","names":["island"],"within":{"island":[109030]},"status":"unchecked"}
 {"id":6441,"lang":"mn","bichig":"ᠣᠭᠢ","roman":"oγi","cyrillic":["огь"],"kind":"form","pos":["verb"],"status":"unchecked"}
 {"id":6442,"lang":"mn","bichig":"ᠣᠭᠢᠤ","roman":"oγiu","cyrillic":["огиу"],"kind":"word","status":"unchecked"}
 {"id":6443,"lang":"mn","bichig":"ᠣᠭᠢᠬᠤ","roman":"oγiqu","cyrillic":["огих"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1177,6 +1245,7 @@
 {"id":6452,"lang":"mn","bichig":"ᠣᠭᠤᠨᠤ","roman":"oγunu","cyrillic":["ооно"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6453,"lang":"mn","bichig":"ᠣᠭᠤᠭᠠᠲᠠ","roman":"oγuγata","cyrillic":["огоот"],"kind":"word","pos":["adverb"],"status":"unchecked"}
 {"id":6454,"lang":"mn","bichig":"ᠣᠭᠤᠭᠢᠯᠠᠬᠤ","roman":"oγuγilaqu","cyrillic":["оогилох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212165,"lang":"mn","bichig":"ᠣᠭᠤᠯ ᠻᠠᠢᠮᠢᠰᠢ","roman":"oγul khaimisi","cyrillic":["Огул Каймиш","Огул Хаймиш"],"en":"Oghul Qaimish","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":6455,"lang":"mn","bichig":"ᠣᠭᠤᠯᠢ","roman":"oγuli","cyrillic":["ооль"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6456,"lang":"mn","bichig":"ᠣᠭᠤᠯᠢᠳᠠᠬᠤ","roman":"oγulidaqu","cyrillic":["оольдох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6457,"lang":"mn","bichig":"ᠣᠭᠤᠯᠭᠠᠷ","roman":"oγulγar","cyrillic":["оолгор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -1221,6 +1290,7 @@
 {"id":6490,"lang":"mn","bichig":"ᠣᠭᠤᠷᠤᠯ","roman":"oγurul","cyrillic":["огоорол","оорол"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6491,"lang":"mn","bichig":"ᠣᠭᠤᠷᠬᠤ","roman":"oγurqu","cyrillic":["огоорох","оорох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6492,"lang":"mn","bichig":"ᠣᠭᠤᠷᠴᠠ","roman":"oγurča","cyrillic":["огурцы"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212166,"lang":"mn","bichig":"ᠣᠭᠤᠽ","roman":"oγuz","cyrillic":["огуз"],"en":"Oghuz","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":6493,"lang":"mn","bichig":"ᠣᠭᠨᠤ","roman":"oγnu","cyrillic":["огно"],"kind":"word","status":"unchecked"}
 {"id":6494,"lang":"mn","bichig":"ᠣᠭᠨᠤᠲᠤᠬᠤ","roman":"oγnutuqu","cyrillic":["огнотох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":155824,"lang":"mn","bichig":"ᠣᠭᠮᠠᠨ\u180Cᠵᠠᠪ","roman":"oγman2ǰab","cyrillic":["Огмонжав"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -1229,6 +1299,7 @@
 {"id":104034,"lang":"mn","bichig":"ᠣᠭᠯᠢ ᠲᠣᠭᠯᠢ","roman":"oγli toγli","cyrillic":["огли тогли"],"kind":"pair","status":"unchecked"}
 {"id":6496,"lang":"mn","bichig":"ᠣᠭᠯᠤ","roman":"oγlu","cyrillic":["огло","оглуу"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":6497,"lang":"mn","bichig":"ᠣᠭᠯᠤᠢᠬᠤ","roman":"oγluiqu","cyrillic":["оглойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212167,"lang":"mn","bichig":"ᠣᠭᠯᠤᠭ\u180Eᠤᠨ ᠭᠣᠣᠯ","roman":"oγluγ-un γool","cyrillic":["Оглогийн гол"],"kind":"name","names":["river"],"within":{"river":[108469]},"status":"unchecked"}
 {"id":6498,"lang":"mn","bichig":"ᠣᠭᠯᠤᠭᠠᠷ","roman":"oγluγar","cyrillic":["оглогор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6499,"lang":"mn","bichig":"ᠣᠭᠯᠤᠯᠠᠬᠤ","roman":"oγlulaqu","cyrillic":["оглолох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6500,"lang":"mn","bichig":"ᠣᠭᠯᠤᠷᠠᠬᠤ","roman":"oγluraqu","cyrillic":["оглорох"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1252,6 +1323,8 @@
 {"id":6514,"lang":"mn","bichig":"ᠣᠭᠲᠠᠷᠭᠤᠢ","roman":"oγtarγui","cyrillic":["огторгуй"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":125530,"lang":"mn","bichig":"ᠣᠭᠲᠠᠷᠭᠤᠢ","roman":"oγtarγui","cyrillic":["Огторгуй"],"kind":"name","names":["person"],"bearers":47,"status":"unchecked"}
 {"id":189787,"lang":"mn","bichig":"ᠣᠭᠲᠠᠷᠭᠤᠢ","roman":"oγtarγui","cyrillic":["Оготоргуу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212168,"lang":"mn","bichig":"ᠣᠭᠲᠠᠷᠭᠤᠢ\u180Eᠶᠢᠨ ᠠᠭᠤᠳᠠᠮ","roman":"oγtarγui-yin aγudam","cyrillic":["огторгуйн уудам"],"en":"outer space","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212169,"lang":"mn","bichig":"ᠣᠭᠲᠠᠷᠭᠤᠢ\u180Eᠶᠢᠨ ᠪᠡᠶᠡᠲᠦ","roman":"oγtarγui-yin beyetü","cyrillic":["огторгуйн биет"],"en":"celestial body","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":149797,"lang":"mn","bichig":"ᠣᠭᠲᠠᠷᠭᠤᠢᠢᠨᠳᠠᠯᠠᠢ","roman":"oγtarγuiindalai","cyrillic":["Огторгуйндалай"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":189794,"lang":"mn","bichig":"ᠣᠭᠲᠠᠷᠭᠤᠢᠢᠨᠴᠢᠮᠡᠭ\u180C","roman":"oγtarγuiinčimeγ2","cyrillic":["Огторгуйнчимэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":189797,"lang":"mn","bichig":"ᠣᠭᠲᠠᠷᠭᠤᠢᠢᠴᠡᠴᠡᠭ","roman":"oγtarγuiičečeγ","cyrillic":["Огторгуйцэцэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1337,17 +1410,25 @@
 {"id":6572,"lang":"mn","bichig":"ᠣᠭᠵᠤᠮᠬᠠᠨ","roman":"oγǰumqan","cyrillic":["огзомхон"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6573,"lang":"mn","bichig":"ᠣᠭᠵᠤᠰᠬᠤ","roman":"oγǰusqu","cyrillic":["огзсох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6574,"lang":"mn","bichig":"ᠣᠭᠶᠤ","roman":"oγyu","cyrillic":["оюу"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212170,"lang":"mn","bichig":"ᠣᠭᠶᠤ ᠲᠣᠯᠤᠭᠠᠢ","roman":"oγyu toluγai","cyrillic":["Оюу Толгой"],"short":["ОТ"],"en":"Oyu Tolgoi","kind":"name","names":["company"],"status":"unchecked"}
+{"id":212171,"lang":"mn","bichig":"ᠣᠭᠶᠤ ᠴᠡᠩᠬᠡᠷ","roman":"oγyu čengker","cyrillic":["оюу цэнхэр"],"en":"turquoise blue","kind":"phrase","pos":["adjective"],"status":"unchecked"}
 {"id":190982,"lang":"mn","bichig":"ᠣᠭᠶᠤᠨᠣᠮᠢᠨ","roman":"oγyunomin","cyrillic":["Охьюуномин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190983,"lang":"mn","bichig":"ᠣᠭᠶᠤᠰᠣᠷ","roman":"oγyusor","cyrillic":["Охьюусор"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6575,"lang":"mn","bichig":"ᠣᠭᠶᠤᠲᠠᠢ","roman":"oγyutai","cyrillic":["оюутай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6576,"lang":"mn","bichig":"ᠣᠮ","roman":"om","cyrillic":["ом"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":157442,"lang":"mn","bichig":"ᠣᠮ᠆ᠡᠷᠳᠡᠨᠢ","roman":"om=erdeni","cyrillic":["Ум-Эрдэнэ"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":109149,"lang":"mn","bichig":"ᠣᠮᠠᠨ\u180B","roman":"oman1","cyrillic":["Оман"],"en":"Oman","kind":"name","names":["country"],"code":"OM","status":"unchecked"}
+{"id":212172,"lang":"mn","bichig":"ᠣᠮᠠᠨ\u180B\u180Eᠤ ᠪᠤᠯᠤᠩ","roman":"oman1-u bulung","cyrillic":["Оманы булан"],"en":"Gulf of Oman","kind":"name","names":["sea"],"within":{"sea":[108816,109019,109149,109160]},"status":"unchecked"}
 {"id":109150,"lang":"mn","bichig":"ᠣᠮᠠᠨ\u180B\u180Eᠤ ᠰᠤᠯᠲᠠᠨᠲᠤ ᠤᠯᠤᠰ","roman":"oman1-u sultantu ulus","cyrillic":["Оманы Султант Улс"],"en":"Sultanate of Oman","kind":"name","names":["country"],"code":"OM","status":"unchecked"}
 {"id":157443,"lang":"mn","bichig":"ᠣᠮᠠᠩᠵᠦᠭ","roman":"omangǰüγ","cyrillic":["Уманжүг"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":199641,"lang":"mn","bichig":"ᠣᠮᠠᠭᠦᠢᠦ","roman":"omaγüiü","cyrillic":["Умаахүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212173,"lang":"mn","bichig":"ᠣᠮᠠᠷ","roman":"omar","cyrillic":["омар"],"en":"lobster","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212174,"lang":"mn","bichig":"ᠣᠮᠠᠷ ᠬᠠᠶᠠᠮ","roman":"omar qayam","cyrillic":["Омар Хаяам"],"en":"Omar Khayyam","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":125814,"lang":"mn","bichig":"ᠣᠮᠠᠷᠪᠧᠻ","roman":"omarbēkh","cyrillic":["Омарбек"],"kind":"name","names":["person"],"origin":["kk"],"bearers":12,"status":"unchecked"}
 {"id":137472,"lang":"mn","bichig":"ᠣᠮᠠᠻᠠ","roman":"omakha","cyrillic":["Омака"],"kind":"name","names":["person"],"status":"unchecked"}
+{"id":212175,"lang":"mn","bichig":"ᠣᠮᠠᠾᠠ","roman":"omaha","cyrillic":["Омаха"],"en":"Omaha","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":212176,"lang":"mn","bichig":"ᠣᠮᠢ","roman":"omi","cyrillic":["Омь"],"en":"Om","kind":"name","names":["river"],"within":{"river":[109182]},"status":"unchecked"}
+{"id":212177,"lang":"mn","bichig":"ᠣᠮᠣᠨᠢᠮ","roman":"omonim","cyrillic":["омоним"],"en":"homonym","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6577,"lang":"mn","bichig":"ᠣᠮᠤᠢᠬᠤ","roman":"omuiqu","cyrillic":["омойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6578,"lang":"mn","bichig":"ᠣᠮᠤᠭ","roman":"omuγ","cyrillic":["омог"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104110,"lang":"mn","bichig":"ᠣᠮᠤᠭ ᠬᠣᠷᠤᠰᠤᠯ","roman":"omuγ qorusul","cyrillic":["омог хорсол"],"kind":"pair","pos":["noun"],"status":"unchecked"}
@@ -1434,7 +1515,9 @@
 {"id":6620,"lang":"mn","bichig":"ᠣᠮᠪᠦ\u180Bᠲ\u180Bᠰᠮᠡᠨ","roman":"ombü1t1smen","cyrillic":["омбудсмэн"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":199662,"lang":"mn","bichig":"ᠣᠮᠪᠦᠳᠡᠯᠯᠠᠧᠢ","roman":"ombüdellaēi","cyrillic":["Умбудаллаей"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6621,"lang":"mn","bichig":"ᠣᠮᠮᠠᠢᠳᠴᠤᠳ","roman":"ommaidčud","cyrillic":["оммайдчууд"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212178,"lang":"mn","bichig":"ᠣᠮᠯᠧᠲ","roman":"omlēt","cyrillic":["омлет"],"en":"omelette","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":199688,"lang":"mn","bichig":"ᠣᠮᠰᠡᠷᠵᠡ","roman":"omserǰe","cyrillic":["Умсэрж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212179,"lang":"mn","bichig":"ᠣᠮᠰᠻ","roman":"omskh","cyrillic":["Омск"],"en":"Omsk","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
 {"id":6622,"lang":"mn","bichig":"ᠣᠮᠲᠤᠭ\u180Eᠠ","roman":"omtuγ-a","cyrillic":["омтго","омтого"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6623,"lang":"mn","bichig":"ᠣᠮᠲᠤᠭᠠᠢ","roman":"omtuγai","cyrillic":["омтгой"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104113,"lang":"mn","bichig":"ᠣᠮᠲᠤᠭᠠᠢ ᠮᠥᠴᠢᠳ","roman":"omtuγai möčid","cyrillic":["омтгой мөчид"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
@@ -1449,21 +1532,71 @@
 {"id":199669,"lang":"mn","bichig":"ᠣᠮᠳᠡᠯᠭᠡᠷ","roman":"omdelγer","cyrillic":["Умдэлгэр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6632,"lang":"mn","bichig":"ᠣᠯ","roman":"ol","cyrillic":["ол"],"kind":"form","pos":["verb"],"status":"unchecked"}
 {"id":6633,"lang":"mn","bichig":"ᠣᠯᠠᠨ","roman":"olan","cyrillic":["олон"],"kind":"word","pos":["adjective","numeral"],"status":"unchecked"}
+{"id":212180,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠠᠩᠭᠢᠲᠤ ᠻᠢᠨᠣ\u180B","roman":"olan angγitu khino1","cyrillic":["олон ангит кино"],"en":"film in several parts, serial","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212181,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ ᠰᠤᠳᠤᠯᠤᠯ\u180Eᠤᠨ ᠬᠦᠷᠢᠶᠡᠯᠡᠩ","roman":"olan ulus sudulul-un küriyeleng","cyrillic":["Олон улс судлалын хүрээлэн"],"short":["ОУСХ"],"en":"Institute of International Studies","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212182,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠠᠭᠠᠷ\u180Eᠤᠨ ᠲᠡᠭᠡᠭᠡᠪᠦᠷᠢ\u180Eᠶᠢᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"olan ulus-un aγar-un tegegebüri-yin qolbuγ-a","cyrillic":["Олон Улсын Агаарын Тээврийн Холбоо"],"short":["ИАТА"],"en":"International Air Transport Association","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212183,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠠᠲ\u180Bᠣᠮ\u180Eᠤᠨ ᠡᠨᠧᠷᠭᠢ\u180Eᠶᠢᠨ ᠠᠭᠧᠨ\u180Bᠲ\u180Bᠯᠢᠭ","roman":"olan ulus-un at1om-un enērgi-yin aγēn1t1liγ","cyrillic":["Олон Улсын Атомын Энергийн Агентлаг"],"short":["ОУАЭА","МАГАТЭ"],"en":"International Atomic Energy Agency","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":109627,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠠᠲ\u180Bᠣᠮ\u180Eᠤᠨ ᠡᠷᠴᠢᠮ ᠬᠦᠴᠦᠨ\u180Eᠦ ᠠᠭᠧᠨ\u180Bᠲ\u180Bᠯᠢᠭ","roman":"olan ulus-un at1om-un erčim küčün-ü aγēn1t1liγ","cyrillic":["Олон Улсын Атомын Эрчим Хүчний Агентлаг"],"short":["ОУАЭХА"],"en":"International Atomic Energy Agency","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109628,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠡᠷᠡᠭᠦᠦ\u180Eᠶᠢᠨ ᠰᠢᠭᠦᠬᠦ","roman":"olan ulus-un eregüü-yin sigükü","cyrillic":["Олон Улсын Эрүүгийн Шүүх"],"short":["ОУЭШ"],"en":"International Criminal Court","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212184,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠡᠬᠡ ᠬᠡᠯᠡᠨ\u180Eᠦ ᠡᠳᠦᠷ","roman":"olan ulus-un eke kelen-ü edür","cyrillic":["Олон улсын эх хэлний өдөр"],"en":"International Mother Language Day","kind":"name","names":["holiday"],"status":"unchecked"}
+{"id":212185,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠡᠮᠡᠭᠲᠡᠢᠴᠦᠳ\u180Eᠦᠨ ᠡᠳᠦᠷ","roman":"olan ulus-un emegteičüd-ün edür","cyrillic":["Олон улсын эмэгтэйчүүдийн өдөр"],"en":"International Women’s Day","kind":"name","names":["holiday"],"status":"unchecked"}
+{"id":109628,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠡᠷᠡᠭᠦᠦ\u180Eᠶᠢᠨ ᠰᠢᠭᠦᠬᠦ","roman":"olan ulus-un eregüü-yin sigükü","cyrillic":["Олон Улсын Эрүүгийн Шүүх"],"short":["ОУЭШ"],"en":"International Criminal Court","kind":"name","names":["body","organization"],"status":"unchecked"}
 {"id":109639,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠡᠷᠡᠭᠦᠦ\u180Eᠶᠢᠨ ᠴᠠᠭᠳᠠᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"olan ulus-un eregüü-yin čaγdaγ-a-yin baiγululγ-a","cyrillic":["Олон Улсын Эрүүгийн Цагдаагийн Байгууллага"],"short":["Интерпол"],"en":"International Criminal Police Organization","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109625,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠣᠯᠢᠮᠫ\u180Eᠤᠨ ᠬᠣᠷᠢᠶ\u180Eᠠ","roman":"olan ulus-un olimp-un qoriy-a","cyrillic":["Олон Улсын Олимпын Хороо"],"short":["ОУОХ"],"en":"International Olympic Committee","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212186,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠡᠷᠬᠡ ᠵᠦᠢ","roman":"olan ulus-un erke ǰüi","cyrillic":["олон улсын эрх зүй"],"en":"international law","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212187,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠡᠷᠴᠢᠮ ᠬᠦᠴᠦᠨ\u180Eᠦ ᠠᠭᠧᠨ\u180Bᠲ\u180Bᠯᠢᠭ","roman":"olan ulus-un erčim küčün-ü aγēn1t1liγ","cyrillic":["Олон Улсын Эрчим Хүчний Агентлаг"],"short":["ОУЭХА"],"en":"International Energy Agency","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212188,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠢᠨᠢᠶᠡᠳᠦᠮ\u180Eᠦᠨ ᠡᠳᠦᠷ","roman":"olan ulus-un iniyedüm-ün edür","cyrillic":["Олон улсын инээдмийн өдөр"],"en":"April Fools’ Day","kind":"name","names":["holiday"],"status":"unchecked"}
+{"id":212189,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠢᠷᠭᠡᠨ\u180Eᠦ ᠨᠢᠰᠬᠦ\u180Eᠶᠢᠨ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"olan ulus-un irgen-ü niskü-yin baiγululγ-a","cyrillic":["Олон Улсын Иргэний Нисэхийн Байгууллага"],"short":["ИКАО"],"en":"International Civil Aviation Organization","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":109625,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠣᠯᠢᠮᠫ\u180Eᠤᠨ ᠬᠣᠷᠢᠶ\u180Eᠠ","roman":"olan ulus-un olimp-un qoriy-a","cyrillic":["Олон Улсын Олимпын Хороо"],"short":["ОУОХ"],"en":"International Olympic Committee","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":212190,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠣᠶᠤᠨ ᠤᠬᠠᠭᠠᠨ\u180Eᠤ ᠮᠦᠽᠧᠢ","roman":"olan ulus-un oyun uqaγan-u müzēi","cyrillic":["Олон улсын оюун ухааны музей"],"en":"International Intellectual Museum","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212191,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠤᠯᠠᠭᠠᠨ ᠵᠠᠭᠠᠯᠮᠠᠢ","roman":"olan ulus-un ulaγan ǰaγalmai","cyrillic":["Олон Улсын Улаан Загалмай"],"short":["ОУУЗХ"],"en":"International Committee of the Red Cross","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212192,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠤᠯᠠᠭᠠᠨᠪᠠᠭᠠᠲᠤᠷ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"olan ulus-un ulaγanbaγatur-un yeke surγaγuli","cyrillic":["Олон улсын улаанбаатарын их сургууль","Олон Улсын Улаанбаатарын Их Сургууль"],"short":["ОУУБИС"],"en":"International University of Ulaanbaatar","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212193,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠪᠣᠻᠰ\u180Eᠤᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"olan ulus-un bokhs-un qolbuγ-a","cyrillic":["Олон Улсын Боксын Холбоо"],"short":["АИБА"],"en":"International Boxing Association","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212194,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠫᠠᠷᠠᠯᠢᠮᠫ\u180Eᠤᠨ ᠬᠣᠷᠢᠶ\u180Eᠠ","roman":"olan ulus-un paralimp-un qoriy-a","cyrillic":["Олон Улсын Паралимпын Хороо"],"short":["ОУПХ"],"en":"International Paralympic Committee","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212195,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠫᠠᠷᠯᠠᠮᠧᠨ\u180Bᠲ\u180Eᠤᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"olan ulus-un parlamēn1t-un qolbuγ-a","cyrillic":["Олон Улсын Парламентын Холбоо"],"short":["ОУПХ"],"en":"Inter-Parliamentary Union","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212196,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠠᠷᠢᠯᠴᠠᠭ\u180Eᠠ","roman":"olan ulus-un qarilčaγ-a","cyrillic":["олон улсын харилцаа"],"en":"international relations","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212197,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠠᠷᠢᠯᠴᠠᠭᠠᠨ\u180Eᠤ ᠬᠦᠷᠢᠶᠡᠯᠡᠩ","roman":"olan ulus-un qarilčaγan-u küriyeleng","cyrillic":["Олон улсын харилцааны хүрээлэн"],"short":["ОУХХ"],"en":"Institute of International Affairs","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212198,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠡᠦᠬᠡᠳ\u180Eᠦᠨ ᠨᠣᠮ\u180Eᠤᠨ ᠡᠳᠦᠷ","roman":"olan ulus-un keüked-ün nom-un edür","cyrillic":["Олон улсын хүүхдийн номын өдөр"],"en":"International Children’s Book Day","kind":"name","names":["holiday"],"status":"unchecked"}
 {"id":108404,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠡᠮᠵᠢᠶᠡᠨ\u180Eᠦ ᠮᠠᠰᠲ\u180Bᠧᠷ","roman":"olan ulus-un kemǰiyen-ü mast1ēr","cyrillic":["олон улсын хэмжээний мастер"],"short":["ОУХМ"],"en":"international master","kind":"phrase","pos":["noun"],"status":"unchecked"}
-{"id":109641,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠥᠯᠪᠡᠮᠪᠦᠭᠡ\u180Eᠶᠢᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"olan ulus-un kölbembüge-yin qolbuγ-a","cyrillic":["Олон Улсын Хөлбөмбөгийн Холбоо"],"short":["ФИФА"],"en":"International Federation of Association Football (FIFA)","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109624,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠥᠳᠡᠯᠮᠦᠷᠢ\u180Eᠶᠢᠨ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"olan ulus-un ködelmüri-yin baiγululγ-a","cyrillic":["Олон Улсын Хөдөлмөрийн Байгууллага"],"short":["ОУХБ"],"en":"International Labour Organization","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212199,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠥᠩᠭᠡᠨ ᠠᠲ\u180Bᠯᠧᠲ\u180Bᠢᠻ\u180Eᠤᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"olan ulus-un könggen at1lēt1ikh-un qolbuγ-a","cyrillic":["Олон Улсын Хөнгөн Атлетикийн Холбоо"],"en":"World Athletics","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212200,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠥᠭᠵᠢᠯ\u180Eᠦᠨ ᠠᠰᠰᠣᠼᠢᠶᠠᠼᠢ","roman":"olan ulus-un kögǰil-ün associyaci","cyrillic":["Олон Улсын Хөгжлийн Ассоциаци"],"short":["ОУХА"],"en":"International Development Association","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":109641,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠥᠯᠪᠡᠮᠪᠦᠭᠡ\u180Eᠶᠢᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"olan ulus-un kölbembüge-yin qolbuγ-a","cyrillic":["Олон Улсын Хөлбөмбөгийн Холбоо"],"short":["ФИФА"],"en":"International Federation of Association Football (FIFA)","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":109624,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠥᠳᠡᠯᠮᠦᠷᠢ\u180Eᠶᠢᠨ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"olan ulus-un ködelmüri-yin baiγululγ-a","cyrillic":["Олон Улсын Хөдөлмөрийн Байгууллага"],"short":["ОУХБ"],"en":"International Labour Organization","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":212201,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠬᠦᠮᠦᠨ\u180Eᠦ ᠡᠷᠬᠡ\u180Eᠶᠢᠨ ᠡᠳᠦᠷ","roman":"olan ulus-un kümün-ü erke-yin edür","cyrillic":["Олон улсын хүний эрхийн өдөр"],"en":"Human Rights Day","kind":"name","names":["holiday"],"status":"unchecked"}
+{"id":212202,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠭᠡᠷ ᠪᠦᠯᠢ\u180Eᠶᠢᠨ ᠡᠳᠦᠷ","roman":"olan ulus-un ger büli-yin edür","cyrillic":["Олон улсын гэр бүлийн өдөр"],"en":"International Day of Families","kind":"name","names":["holiday"],"status":"unchecked"}
+{"id":212203,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠭᠡᠷ\u180Eᠡ","roman":"olan ulus-un ger-e","cyrillic":["олон улсын гэрээ"],"en":"international treaty","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212204,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠮᠣᠩᠭᠤᠯ ᠰᠤᠳᠤᠯᠤᠯ\u180Eᠤᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"olan ulus-un mongγul sudulul-un qolbuγ-a","cyrillic":["Олон Улсын Монгол Судлалын Холбоо"],"short":["ОУМСХ"],"en":"International Association for Mongol Studies","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212205,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠮᠦᠽᠧᠢ\u180Eᠶᠢᠨ ᠡᠳᠦᠷ","roman":"olan ulus-un müzēi-yin edür","cyrillic":["Олон улсын музейн өдөр"],"en":"International Museum Day","kind":"name","names":["holiday"],"status":"unchecked"}
 {"id":108405,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠰᠠᠨᠰᠠᠷ\u180Eᠤᠨ ᠰᠲ\u180Bᠠᠨ\u180Bᠼᠢ","roman":"olan ulus-un sansar-un st1an1ci","cyrillic":["олон улсын сансрын станц"],"short":["ОУСС"],"en":"International Space Station","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212206,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠰᠠᠩᠬᠦᠦ\u180Eᠶᠢᠨ ᠻᠣᠷᠫᠣᠷᠠᠼᠢ","roman":"olan ulus-un sangqüü-yin khorporaci","cyrillic":["Олон Улсын Санхүүгийн Корпораци"],"short":["ОУСК"],"en":"International Finance Corporation","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212207,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠰᠠᠭᠰᠤᠨ ᠪᠥᠮᠪᠦᠭᠡ\u180Eᠶᠢᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"olan ulus-un saγsun bömbüge-yin qolbuγ-a","cyrillic":["Олон Улсын Сагсан Бөмбөгийн Холбоо"],"short":["ФИБА"],"en":"International Basketball Federation","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212208,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠰᠡᠷᠭᠦᠭᠡᠨ ᠪᠣᠰᠬᠠᠯᠲᠠ᠂ ᠬᠥᠭᠵᠢᠯ\u180Eᠦᠨ ᠪᠠᠩᠻᠢ","roman":"olan ulus-un sergügen bosqalta, kögǰil-ün bangkhi","cyrillic":["Олон Улсын Сэргээн Босголт, Хөгжлийн Банк"],"short":["ОУСБХБ"],"en":"International Bank for Reconstruction and Development","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212209,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠰᠡᠷᠭᠦᠭᠡᠭᠳᠡᠬᠦ ᠡᠷᠴᠢᠮ ᠬᠦᠴᠦᠨ\u180Eᠦ ᠠᠭᠧᠨ\u180Bᠲ\u180Bᠯᠢᠭ","roman":"olan ulus-un sergügegdekü erčim küčün-ü aγēn1t1liγ","cyrillic":["Олон Улсын Сэргээгдэх Эрчим Хүчний Агентлаг"],"short":["ИРЕНА"],"en":"International Renewable Energy Agency","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":109629,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠰᠢᠭᠦᠬᠦ","roman":"olan ulus-un sigükü","cyrillic":["Олон Улсын Шүүх"],"short":["ОУШ"],"en":"International Court of Justice","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109626,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠴᠠᠬᠢᠯᠭᠠᠨ ᠬᠣᠯᠪᠤᠭᠠᠨ\u180Eᠤ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"olan ulus-un čaqilγan qolbuγan-u baiγululγ-a","cyrillic":["Олон Улсын Цахилгаан Холбооны Байгууллага"],"short":["ОУЦХБ"],"en":"International Telecommunication Union","kind":"name","names":["body"],"status":"unchecked"}
-{"id":109621,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠸᠠᠯᠦ\u180Bᠲ\u180Eᠤᠨ ᠰᠠᠩ","roman":"olan ulus-un walü1t-un sang","cyrillic":["Олон Улсын Валютын Сан"],"short":["ОУВС"],"en":"International Monetary Fund","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212210,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠰᠢᠯᠵᠢᠯᠲᠡ ᠬᠥᠳᠡᠯᠭᠡᠭᠡᠨ\u180Eᠦ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"olan ulus-un silǰilte ködelgegen-ü baiγululγ-a","cyrillic":["Олон Улсын Шилжилт Хөдөлгөөний Байгууллага"],"short":["ОУШХБ"],"en":"International Organization for Migration","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212211,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠰᠢᠲᠠᠷ\u180Eᠠ\u180Eᠶᠢᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"olan ulus-un sitar-a-yin qolbuγ-a","cyrillic":["Олон Улсын Шатрын Холбоо"],"short":["ФИДЕ"],"en":"International Chess Federation","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212212,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠰᠲ\u180Bᠠᠨ\u180Bᠳᠠᠷᠲ\u180Bᠴᠢᠯᠠᠯ\u180Eᠤᠨ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"olan ulus-un st1an1dart1čilal-un baiγululγ-a","cyrillic":["Олон Улсын Стандартчиллын Байгууллага"],"short":["ИСО"],"en":"International Organization for Standardization","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212213,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠲᠧᠨ\u180B\u180Aᠨᠢᠰ\u180Eᠦᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"olan ulus-un tēn1_nis-ün qolbuγ-a","cyrillic":["Олон Улсын Теннисний Холбоо"],"en":"International Tennis Federation","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212214,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠳᠠᠯᠠᠢ\u180Eᠶᠢᠨ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"olan ulus-un dalai-yin baiγululγ-a","cyrillic":["Олон Улсын Далайн Байгууллага"],"short":["ОУДБ"],"en":"International Maritime Organization","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":109626,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠴᠠᠬᠢᠯᠭᠠᠨ ᠬᠣᠯᠪᠤᠭᠠᠨ\u180Eᠤ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"olan ulus-un čaqilγan qolbuγan-u baiγululγ-a","cyrillic":["Олон Улсын Цахилгаан Холбооны Байгууллага","Олон Улсын Цахилгаан Холбоо"],"short":["ОУЦХБ"],"en":"International Telecommunication Union","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":212215,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠵᠢᠦ\u180Bᠳᠤ\u180B ᠪᠥᠬᠡ\u180Eᠶᠢᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"olan ulus-un ǰiü1du1 böke-yin qolbuγ-a","cyrillic":["Олон Улсын Жүдо Бөхийн Холбоо","Олон Улсын Жүдогийн Холбоо"],"short":["ОУЖБХ"],"en":"International Judo Federation","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212216,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠮᠠᠰᠲ\u180Bᠧᠷ","roman":"olan ulus-un yeke mast1ēr","cyrillic":["олон улсын их мастер"],"en":"international grandmaster","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":109621,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠸᠠᠯᠦ\u180Bᠲ\u180Eᠤᠨ ᠰᠠᠩ","roman":"olan ulus-un walü1t-un sang","cyrillic":["Олон Улсын Валютын Сан"],"short":["ОУВС"],"en":"International Monetary Fund","kind":"name","names":["body","organization"],"status":"unchecked"}
+{"id":212217,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠤᠳᠬᠠᠲᠠᠢ ᠦᠭᠡ","roman":"olan udqatai üge","cyrillic":["олон утгатай үг"],"en":"word of several meanings","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212218,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠥᠨᠴᠦᠭᠲᠦ","roman":"olan önčügtü","cyrillic":["олон өнцөгт"],"en":"polygon","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":108866,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠦᠨᠳᠦᠰᠦᠲᠡᠨ\u180Eᠦ ᠪᠣᠯᠢᠸᠢ ᠤᠯᠤᠰ","roman":"olan ündüsüten-ü boliwi ulus","cyrillic":["Олон Үндэстний Боливи Улс"],"en":"Plurinational State of Bolivia","kind":"name","names":["country"],"code":"BO","status":"unchecked"}
 {"id":100656,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠦᠭᠡᠢ","roman":"olan ügei","cyrillic":["олонгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212219,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠨᠠᠭᠤᠷ","roman":"olan naγur","cyrillic":["Олон нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
+{"id":212220,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠨᠠᠰᠤᠲᠤ ᠤᠷᠭᠤᠮᠠᠯ","roman":"olan nasutu urγumal","cyrillic":["олон наст ургамал"],"en":"perennial plant","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104099,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠨᠡᠢᠲᠡ","roman":"olan neite","cyrillic":["олон нийт"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212221,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠨᠡᠢᠲᠡ\u180Eᠶᠢᠨ ᠬᠠᠷᠢᠯᠴᠠᠭ\u180Eᠠ","roman":"olan neite-yin qarilčaγ-a","cyrillic":["олон нийтийн харилцаа"],"en":"public relations","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212222,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠨᠡᠢᠲᠡ\u180Eᠶᠢᠨ ᠰᠦᠯᠵᠢᠶ\u180Eᠡ","roman":"olan neite-yin sülǰiy-e","cyrillic":["олон нийтийн сүлжээ"],"en":"social network","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212223,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠨᠡᠢᠲᠡ\u180Eᠶᠢᠨ ᠲᠧᠯᠧᠸᠢᠽ","roman":"olan neite-yin tēlēwiz","cyrillic":["олон нийтийн телевиз"],"en":"public television","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212224,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠪᠠᠢᠰᠢᠩᠲᠤ\u180Eᠶᠢᠨ ᠲᠤᠷ\u180Eᠠ","roman":"olan baisingtu-yin tur-a","cyrillic":["Олон байшинтын туурь"],"kind":"name","names":["monument"],"within":{"monument":[108457]},"status":"unchecked"}
+{"id":212225,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠰᠦᠮ\u180Eᠡ","roman":"olan süm-e","cyrillic":["Олон сүм"],"en":"Olon Sume","kind":"name","names":["monument"],"within":{"monument":[108500]},"status":"unchecked"}
+{"id":212226,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠲᠠᠯᠠᠰᠲᠤ","roman":"olan talastu","cyrillic":["олон талст"],"en":"polyhedron","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212227,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠲᠣᠭ\u180Eᠠ","roman":"olan toγ-a","cyrillic":["олон тоо"],"en":"plural number","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104100,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠲᠦᠮᠡᠨ","roman":"olan tümen","cyrillic":["олон түмэн"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212228,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠳᠠᠪᠬᠤᠷ ᠪᠠᠢᠰᠢᠩ","roman":"olan dabqur baising","cyrillic":["олон давхар байшин"],"en":"multi-storey building","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212229,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠴᠡᠭ","roman":"olan čeg","cyrillic":["олон цэг"],"en":"ellipsis","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104101,"lang":"mn","bichig":"ᠣᠯᠠᠨ ᠴᠥᠭᠡᠭᠡᠨ","roman":"olan čögegen","cyrillic":["олон цөөн"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":125812,"lang":"mn","bichig":"ᠣᠯᠠᠨ᠆ᠡᠷᠳᠡᠨᠢ","roman":"olan=erdeni","cyrillic":["Олон-эрдэнэ"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":190177,"lang":"mn","bichig":"ᠣᠯᠠᠨ᠆ᠢᠪᠡᠭᠡᠯᠲᠦ","roman":"olan=ibeγeltü","cyrillic":["Олон-Ивээлт"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1473,6 +1606,9 @@
 {"id":190189,"lang":"mn","bichig":"ᠣᠯᠠᠨ\u180Cᠰᠦ\u180Bᠷᠦᠩ","roman":"olan2sü1rüng","cyrillic":["Олонсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190181,"lang":"mn","bichig":"ᠣᠯᠠᠨ\u180Cᠵᠠᠪ","roman":"olan2ǰab","cyrillic":["Олонжав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6634,"lang":"mn","bichig":"ᠣᠯᠠᠨ\u180Eᠠ","roman":"olan-a","cyrillic":["олноо"],"kind":"form","pos":["noun"],"status":"unchecked"}
+{"id":212230,"lang":"mn","bichig":"ᠣᠯᠠᠨ\u180Eᠠ ᠡᠷᠭᠦᠭᠳᠡᠭᠰᠡᠨ ᠮᠣᠩᠭᠤᠯ ᠤᠯᠤᠰ","roman":"olan-a ergügdegsen mongγul ulus","cyrillic":["Олноо Өргөгдсөн Монгол Улс"],"en":"Bogd Khanate of Mongolia","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":212231,"lang":"mn","bichig":"ᠣᠯᠠᠨ\u180Eᠤ ᠦᠭᠡ ᠣᠷᠤᠲᠠᠢ","roman":"olan-u üge orutai","cyrillic":["олны үг ортой"],"kind":"proverb","status":"unchecked"}
+{"id":212232,"lang":"mn","bichig":"ᠣᠯᠠᠨ\u180Eᠤ ᠬᠦᠴᠦ ᠣᠯᠤᠮ ᠦᠭᠡᠢ ᠳᠠᠯᠠᠢ","roman":"olan-u küčü olum ügei dalai","cyrillic":["олны хүч оломгүй далай"],"kind":"proverb","status":"unchecked"}
 {"id":125791,"lang":"mn","bichig":"ᠣᠯᠠᠨᠤᠬᠦ\u180Bᠦ","roman":"olanuqü1ü","cyrillic":["Олныхүү"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":125804,"lang":"mn","bichig":"ᠣᠯᠠᠨᠨᠠᠭᠤᠷ","roman":"olannaγur","cyrillic":["Олоннуур"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125803,"lang":"mn","bichig":"ᠣᠯᠠᠨᠨᠠᠰᠤᠲᠤ","roman":"olannasutu","cyrillic":["Олоннаст"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -1494,6 +1630,8 @@
 {"id":125802,"lang":"mn","bichig":"ᠣᠯᠠᠨᠮᠥ\u180Bᠩᠬᠡ","roman":"olanmö1ngqe","cyrillic":["Олонмөнх"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":190184,"lang":"mn","bichig":"ᠣᠯᠠᠨᠮᠥ\u180Bᠩᠭᠦ","roman":"olanmö1ngγü","cyrillic":["Олонмөнгө"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6635,"lang":"mn","bichig":"ᠣᠯᠠᠨᠯᠢᠭ","roman":"olanliγ","cyrillic":["олонлог"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212233,"lang":"mn","bichig":"ᠣᠯᠠᠨᠯᠢᠭ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"olanliγ surγaγuli","cyrillic":["Олонлог сургууль","Олонлог академи"],"kind":"name","names":["school"],"status":"unchecked"}
+{"id":212234,"lang":"mn","bichig":"ᠣᠯᠠᠨᠯᠢᠭ\u180Eᠤᠨ ᠣᠨᠤᠯ","roman":"olanliγ-un onul","cyrillic":["олонлогийн онол"],"en":"set theory","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":125806,"lang":"mn","bichig":"ᠣᠯᠠᠨᠰᠠᠢᠬᠠᠨ","roman":"olansaiqan","cyrillic":["Олонсайхан"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":190188,"lang":"mn","bichig":"ᠣᠯᠠᠨᠰᠠᠨᠠᠭ\u180B\u180Eᠠ","roman":"olansanaγ1-a","cyrillic":["Олонсанаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190187,"lang":"mn","bichig":"ᠣᠯᠠᠨᠰᠠᠩ","roman":"olansang","cyrillic":["Олонсан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1519,6 +1657,8 @@
 {"id":190182,"lang":"mn","bichig":"ᠣᠯᠠᠨᠵᠤᠯᠠ","roman":"olanǰula","cyrillic":["Олонзул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6640,"lang":"mn","bichig":"ᠣᠯᠠᠩᠬᠢ","roman":"olangqi","cyrillic":["олонхи","олонх"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104102,"lang":"mn","bichig":"ᠣᠯᠠᠩᠬᠢ ᠵᠣᠩᠬᠢ","roman":"olangqi ǰongqi","cyrillic":["олонх зонхи"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212235,"lang":"mn","bichig":"ᠣᠯᠠᠩᠬᠢ\u180Eᠶᠢᠨ ᠪᠦᠯᠦᠭ","roman":"olangqi-yin bülüg","cyrillic":["олонхын бүлэг"],"en":"majority group in parliament","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212236,"lang":"mn","bichig":"ᠣᠯᠠᠩᠬᠢ\u180Eᠶᠢᠨ ᠰᠠᠨᠠᠯ","roman":"olangqi-yin sanal","cyrillic":["олонхын санал"],"en":"majority vote","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":6641,"lang":"mn","bichig":"ᠣᠯᠠᠪᠲᠤᠷ","roman":"olabtur","cyrillic":["оловтор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6642,"lang":"mn","bichig":"ᠣᠯᠠᠬᠠᠨ","roman":"olaqan","cyrillic":["олхон"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6643,"lang":"mn","bichig":"ᠣᠯᠠᠭᠤᠯᠠ","roman":"olaγula","cyrillic":["олуул"],"kind":"word","pos":["adverb"],"status":"unchecked"}
@@ -1549,6 +1689,7 @@
 {"id":6663,"lang":"mn","bichig":"ᠣᠯᠢᠪᠠ","roman":"oliba","cyrillic":["олив"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":190161,"lang":"mn","bichig":"ᠣᠯᠢᠪᠠ","roman":"oliba","cyrillic":["Олиба"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6664,"lang":"mn","bichig":"ᠣᠯᠢᠬᠠᠢ","roman":"oliqai","cyrillic":["олихой"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212237,"lang":"mn","bichig":"ᠣᠯᠢᠬᠠᠨ","roman":"oliqan","cyrillic":["Ольхон","Ойхон"],"en":"Olkhon Island","kind":"name","names":["island"],"within":{"island":[211782]},"status":"unchecked"}
 {"id":6665,"lang":"mn","bichig":"ᠣᠯᠢᠬᠤ","roman":"oliqu","cyrillic":["олих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6666,"lang":"mn","bichig":"ᠣᠯᠢᠭ","roman":"oliγ","cyrillic":["олиг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100653,"lang":"mn","bichig":"ᠣᠯᠢᠭ ᠦᠭᠡᠢ","roman":"oliγ ügei","cyrillic":["олиггүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -1570,9 +1711,14 @@
 {"id":6676,"lang":"mn","bichig":"ᠣᠯᠢᠭᠳᠠᠬᠤ","roman":"oliγdaqu","cyrillic":["олигдох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6677,"lang":"mn","bichig":"ᠣᠯᠢᠭᠴᠢ","roman":"oliγči","cyrillic":["олигч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6678,"lang":"mn","bichig":"ᠣᠯᠢᠭᠴᠢᠯᠠᠬᠤ","roman":"oliγčilaqu","cyrillic":["олигчлох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212238,"lang":"mn","bichig":"ᠣᠯᠢᠮᠧᠻ","roman":"olimēkh","cyrillic":["ольмек"],"en":"Olmec","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":6679,"lang":"mn","bichig":"ᠣᠯᠢᠮᠫ","roman":"olimp","cyrillic":["Олимп"],"en":"Olympus","kind":"name","names":["mountain"],"status":"unchecked"}
+{"id":212239,"lang":"mn","bichig":"ᠣᠯᠢᠮᠫ ᠠᠭᠤᠯᠠ","roman":"olimp aγula","cyrillic":["Олимп уул"],"en":"Mount Olympus","kind":"name","names":["mountain"],"within":{"mountain":[108987]},"status":"unchecked"}
+{"id":212240,"lang":"mn","bichig":"ᠣᠯᠢᠮᠫ\u180Eᠤᠨ ᠠᠪᠤᠷᠭᠤ","roman":"olimp-un aburγu","cyrillic":["олимпын аварга"],"en":"Olympic champion","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212241,"lang":"mn","bichig":"ᠣᠯᠢᠮᠫ\u180Eᠤᠨ ᠨᠠᠭᠠᠳᠤᠮ","roman":"olimp-un naγadum","cyrillic":["Олимпын наадам","Олимпийн наадам"],"en":"Olympic Games","kind":"name","names":["event"],"status":"unchecked"}
 {"id":149821,"lang":"mn","bichig":"ᠣᠯᠢᠮᠫᠢ","roman":"olimpi","cyrillic":["Олимп"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":190169,"lang":"mn","bichig":"ᠣᠯᠢᠮᠫᠢᠨᠠ","roman":"olimpina","cyrillic":["Олимпина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212242,"lang":"mn","bichig":"ᠣᠯᠢᠮᠫᠢᠶ\u180Eᠠ","roman":"olimpiy-a","cyrillic":["Олимпиа","Олимпи"],"en":"Olympia","kind":"name","names":["city","place","monument"],"within":{"city":[109266],"place":[108987],"monument":[108987]},"status":"unchecked"}
 {"id":6680,"lang":"mn","bichig":"ᠣᠯᠢᠮᠫᠢᠶᠠᠳ","roman":"olimpiyad","cyrillic":["олимпиад"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":125790,"lang":"mn","bichig":"ᠣᠯᠢᠮᠫᠢᠶᠠᠳ\u180B","roman":"olimpiyad1","cyrillic":["Олимпиад"],"kind":"name","names":["person"],"origin":["ru"],"bearers":11,"status":"unchecked"}
 {"id":155889,"lang":"mn","bichig":"ᠣᠯᠢᠮᠫᠢᠶᠠᠳ\u180B","roman":"olimpiyad1","cyrillic":["Олимпияд"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -1583,11 +1729,16 @@
 {"id":190171,"lang":"mn","bichig":"ᠣᠯᠢᠮᠹᠢᠶᠠᠳ\u180B","roman":"olimfiyad1","cyrillic":["Олимфиад"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6681,"lang":"mn","bichig":"ᠣᠯᠢᠯᠵᠠᠬᠤ","roman":"olilǰaqu","cyrillic":["олилзох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6682,"lang":"mn","bichig":"ᠣᠯᠢᠰ","roman":"olis","cyrillic":["олис"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
+{"id":212243,"lang":"mn","bichig":"ᠣᠯᠢᠰᠲ\u180Bᠧᠷ","roman":"olist1ēr","cyrillic":["Ольстер"],"en":"Ulster","kind":"name","names":["region"],"within":{"region":[108962,109009]},"status":"unchecked"}
+{"id":212244,"lang":"mn","bichig":"ᠣᠯᠢᠳᠧᠨ\u180Bᠪᠦ\u180Bᠷᠭ\u180B","roman":"olidēn1bü1rγ1","cyrillic":["Ольденбург"],"en":"Oldenburg","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
 {"id":190205,"lang":"mn","bichig":"ᠣᠯᠢᠴᠢᠳᠮ\u180Eᠠ","roman":"oličidm-a","cyrillic":["Ольчидмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212245,"lang":"mn","bichig":"ᠣᠯᠢᠸ\u180Eᠤᠨ ᠲᠣᠰᠤ","roman":"oliw-un tosu","cyrillic":["оливын тос"],"en":"olive oil","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":190208,"lang":"mn","bichig":"ᠣᠯᠢᠸᠢᠶᠠ","roman":"oliwiya","cyrillic":["Олээвиа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190163,"lang":"mn","bichig":"ᠣᠯᠢᠸᠢᠶᠧᠷ","roman":"oliwiyēr","cyrillic":["Оливиер"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212246,"lang":"mn","bichig":"ᠣᠯᠢᠸᠧᠷ ᠲᠸᠢᠰᠲ","roman":"oliwēr twist","cyrillic":["Оливер Твист"],"en":"Oliver Twist","kind":"name","names":["book"],"status":"unchecked"}
 {"id":125757,"lang":"mn","bichig":"ᠣᠯᠣᠭᠠᠢ","roman":"oloγai","cyrillic":["Олгой"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125758,"lang":"mn","bichig":"ᠣᠯᠣᠭᠠᠢᠬᠦ\u180Bᠦ","roman":"oloγaiqü1ü","cyrillic":["Олгойхүү"],"kind":"name","names":["person"],"status":"unchecked"}
+{"id":212247,"lang":"mn","bichig":"ᠣᠯᠣᠮᠣᠦ\u180Bᠼ","roman":"olomoü1c","cyrillic":["Оломоуц"],"en":"Olomouc","kind":"name","names":["city"],"within":{"city":[108919]},"status":"unchecked"}
 {"id":125792,"lang":"mn","bichig":"ᠣᠯᠣᠮᠪᠠᠶᠠᠷ","roman":"olombayar","cyrillic":["Оломбаяр"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
 {"id":6683,"lang":"mn","bichig":"ᠣᠯᠤᠢᠷ","roman":"oluir","cyrillic":["олойр"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6684,"lang":"mn","bichig":"ᠣᠯᠤᠢᠷᠠᠬᠤ","roman":"oluiraqu","cyrillic":["олойрох"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1609,6 +1760,11 @@
 {"id":6698,"lang":"mn","bichig":"ᠣᠯᠤᠩᠴᠤᠭᠯᠠᠬᠤ","roman":"olungčuγlaqu","cyrillic":["олонцоглох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6699,"lang":"mn","bichig":"ᠣᠯᠤᠩᠴᠤᠷ","roman":"olungčur","cyrillic":["олонцор"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6700,"lang":"mn","bichig":"ᠣᠯᠤᠭᠠᠢ","roman":"oluγai","cyrillic":["олгой"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212248,"lang":"mn","bichig":"ᠣᠯᠤᠭᠠᠢ ᠨᠠᠭᠤᠷ","roman":"oluγai naγur","cyrillic":["Олгой нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
+{"id":212249,"lang":"mn","bichig":"ᠣᠯᠤᠭᠠᠢ ᠨᠠᠭᠤᠷ\u180Eᠤᠨ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"oluγai naγur-un tululduγan","cyrillic":["Олгой нуурын тулалдаан"],"en":"Battle of Olgoi Nuur","kind":"name","names":["event"],"status":"unchecked"}
+{"id":212250,"lang":"mn","bichig":"ᠣᠯᠤᠭᠠᠢ ᠬᠠᠭᠠᠷᠠᠪᠠᠴᠤ ᠲᠣᠭᠤᠭᠠᠨ\u180Eᠳᠤ\u180Eᠪᠠᠨ᠂ ᠲᠣᠯᠤᠭᠠᠢ ᠬᠠᠭᠠᠷᠠᠪᠠᠴᠤ ᠮᠠᠯᠠᠭᠠᠢ\u180Eᠳᠤ\u180Eᠪᠠᠨ","roman":"oluγai qaγarabaču toγuγan-du-ban, toluγai qaγarabaču malaγai-du-ban","cyrillic":["олгой хагаравч тогоондоо, толгой хагаравч малгайндаа"],"kind":"proverb","status":"unchecked"}
+{"id":212251,"lang":"mn","bichig":"ᠣᠯᠤᠭᠠᠢ ᠬᠣᠷᠤᠬᠠᠢ","roman":"oluγai qoruqai","cyrillic":["Олгой хорхой"],"en":"Mongolian Death Worm","kind":"name","names":["legend"],"status":"unchecked"}
+{"id":212252,"lang":"mn","bichig":"ᠣᠯᠤᠭᠠᠢ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"oluγai-yin γool","cyrillic":["Олгойн гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":6701,"lang":"mn","bichig":"ᠣᠯᠤᠭᠠᠢᠨᠴᠢᠷ","roman":"oluγainčir","cyrillic":["олгойнцор"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6702,"lang":"mn","bichig":"ᠣᠯᠤᠭᠠᠢᠯᠠᠬᠤ","roman":"oluγailaqu","cyrillic":["олгойлох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6703,"lang":"mn","bichig":"ᠣᠯᠤᠭᠠᠢᠰᠬᠤ","roman":"oluγaisqu","cyrillic":["олгойсох"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1632,6 +1788,7 @@
 {"id":100658,"lang":"mn","bichig":"ᠣᠯᠤᠰᠢ ᠦᠭᠡᠢ","roman":"olusi ügei","cyrillic":["олшгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6717,"lang":"mn","bichig":"ᠣᠯᠤᠰᠤ","roman":"olusu","cyrillic":["олс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104104,"lang":"mn","bichig":"ᠣᠯᠤᠰᠤ ᠲᠠᠲᠠᠯᠭ\u180Eᠠ","roman":"olusu tatalγ-a","cyrillic":["олс татлага"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212253,"lang":"mn","bichig":"ᠣᠯᠤᠰᠤ ᠲᠠᠲᠠᠯᠴᠠᠬᠤ","roman":"olusu tatalčaqu","cyrillic":["олс таталцах"],"en":"to have a tug of war","kind":"phrase","pos":["verb"],"status":"unchecked"}
 {"id":104103,"lang":"mn","bichig":"ᠣᠯᠤᠰᠤ ᠳᠡᠭᠡᠰᠦ","roman":"olusu degesü","cyrillic":["олс дээс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":6718,"lang":"mn","bichig":"ᠣᠯᠤᠰᠤᠯᠢᠭ","roman":"olusuliγ","cyrillic":["олслог"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6719,"lang":"mn","bichig":"ᠣᠯᠤᠰᠤᠴᠢᠨ","roman":"olusučin","cyrillic":["олсчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1639,6 +1796,7 @@
 {"id":144953,"lang":"mn","bichig":"ᠣᠯᠧᠬ","roman":"olēq","cyrillic":["Олег"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":190128,"lang":"mn","bichig":"ᠣᠯᠧᠭᠤᠧᠨᠠ","roman":"olēγuēna","cyrillic":["Олеговна"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":155885,"lang":"mn","bichig":"ᠣᠯᠧᠰᠢᠶ\u180Eᠠ","roman":"olēsiy-a","cyrillic":["Олеся"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":212254,"lang":"mn","bichig":"ᠣᠯᠪᠠᠨᠢ","roman":"olbani","cyrillic":["Олбани"],"en":"Albany","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":199595,"lang":"mn","bichig":"ᠣᠯᠪᠠᠯᠰᠠᠩ","roman":"olbalsang","cyrillic":["Улбалсан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190109,"lang":"mn","bichig":"ᠣᠯᠪᠠᠲ","roman":"olbat","cyrillic":["Олбат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125756,"lang":"mn","bichig":"ᠣᠯᠪᠠᠶᠠᠷ","roman":"olbayar","cyrillic":["Олбаяр"],"kind":"name","names":["person"],"status":"unchecked"}
@@ -1818,6 +1976,9 @@
 {"id":190156,"lang":"mn","bichig":"ᠣᠯᠵᠤᠲᠰᠠᠨ","roman":"olǰutsan","cyrillic":["Олзотсан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190136,"lang":"mn","bichig":"ᠣᠯᠵᠥᠪᠧᠻ","roman":"olǰöbēkh","cyrillic":["Олжобек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125789,"lang":"mn","bichig":"ᠣᠯᠽᠢᠪᠠᠢ","roman":"olzibai","cyrillic":["Олзыбай"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
+{"id":212255,"lang":"mn","bichig":"ᠣᠰᠠᠻᠠ","roman":"osakha","cyrillic":["Осака"],"en":"Osaka","kind":"name","names":["city","province"],"within":{"city":[109030],"province":[109030]},"status":"unchecked"}
+{"id":212256,"lang":"mn","bichig":"ᠣᠰᠠᠻᠠ\u180Eᠶᠢᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"osakha-yin yeke surγaγuli","cyrillic":["Осакагийн их сургууль"],"en":"Osaka University","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212257,"lang":"mn","bichig":"ᠣᠰᠢ","roman":"osi","cyrillic":["Ош"],"en":"Osh","kind":"name","names":["city","province"],"within":{"city":[109034],"province":[109034]},"status":"unchecked"}
 {"id":191149,"lang":"mn","bichig":"ᠣᠰᠢᠨ","roman":"osin","cyrillic":["Ошин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190658,"lang":"mn","bichig":"ᠣᠰᠢᠶᠠᠨ","roman":"osiyan","cyrillic":["Осеан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190698,"lang":"mn","bichig":"ᠣᠰᠢᠶᠤ","roman":"osiyu","cyrillic":["Осёо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1914,8 +2075,12 @@
 {"id":126071,"lang":"mn","bichig":"ᠣᠰᠤᠷᠪᠠᠷᠠᠩᠮ\u180Eᠠ","roman":"osurbarangm-a","cyrillic":["Осорбарам"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":190664,"lang":"mn","bichig":"ᠣᠰᠤᠸ","roman":"osuw","cyrillic":["Осоов"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190697,"lang":"mn","bichig":"ᠣᠰᠦᠷᠵᠠᠨᠮ\u180Eᠠ","roman":"osürǰanm-a","cyrillic":["Осэржанма"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212258,"lang":"mn","bichig":"ᠣᠰᠧᠲ","roman":"osēt","cyrillic":["осет","осети","осетин"],"en":"Ossetian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":212259,"lang":"mn","bichig":"ᠣᠰᠧᠲ\u180Bᠢ","roman":"osēt1i","cyrillic":["Осети","Осет"],"en":"Ossetia","kind":"name","names":["region"],"within":{"region":[108971,109182]},"status":"unchecked"}
+{"id":212260,"lang":"mn","bichig":"ᠣᠰᠨᠠᠪᠷᠶᠦ\u180Bᠻ","roman":"osnabryü1kh","cyrillic":["Оснабрюк"],"en":"Osnabrück","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
 {"id":190662,"lang":"mn","bichig":"ᠣᠰᠨᠤ","roman":"osnu","cyrillic":["Осно"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126104,"lang":"mn","bichig":"ᠣᠰᠫᠠᠨ","roman":"ospan","cyrillic":["Оспан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":14,"status":"unchecked"}
+{"id":212261,"lang":"mn","bichig":"ᠣᠰᠫᠠᠨ\u180B","roman":"ospan1","cyrillic":["Оспан"],"en":"Osman Batur","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":190693,"lang":"mn","bichig":"ᠣᠰᠫᠠᠨ\u180B\u180Aᠬᠠᠨ","roman":"ospan1_qan","cyrillic":["Оспанхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190692,"lang":"mn","bichig":"ᠣᠰᠫᠠᠨ\u180Bᠪᠧᠻ","roman":"ospan1bēkh","cyrillic":["Оспанбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6790,"lang":"mn","bichig":"ᠣᠰᠬᠠᠨ","roman":"osqan","cyrillic":["осгон"],"kind":"word","status":"unchecked"}
@@ -1968,21 +2133,39 @@
 {"id":6794,"lang":"mn","bichig":"ᠣᠰᠬᠤᠷᠤᠤ","roman":"osquruu","cyrillic":["осгоруу"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6795,"lang":"mn","bichig":"ᠣᠰᠬᠤᠷᠤᠤᠲᠤᠬᠤ","roman":"osquruutuqu","cyrillic":["осгоруутах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6796,"lang":"mn","bichig":"ᠣᠰᠬᠤᠷᠲᠤᠬᠤ","roman":"osqurtuqu","cyrillic":["осгортох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212262,"lang":"mn","bichig":"ᠣᠰᠮᠠᠨ\u180B","roman":"osman1","cyrillic":["осман"],"en":"Ottoman","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":212263,"lang":"mn","bichig":"ᠣᠰᠮᠠᠨ\u180B\u180Eᠤ ᠡᠵᠡᠨᠲᠦ ᠭᠦᠷᠦᠨ","roman":"osman1-u eǰentü gürün","cyrillic":["Османы эзэнт гүрэн"],"en":"Ottoman Empire","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":212264,"lang":"mn","bichig":"ᠣᠰᠮᠢ","roman":"osmi","cyrillic":["осми"],"en":"osmium","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":190661,"lang":"mn","bichig":"ᠣᠰᠯᠠᠨ","roman":"oslan","cyrillic":["Ослон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212265,"lang":"mn","bichig":"ᠣᠰᠯᠣ\u180B","roman":"oslo1","cyrillic":["Осло"],"en":"Oslo","kind":"name","names":["capital"],"within":{"capital":[109139]},"status":"unchecked"}
 {"id":190660,"lang":"mn","bichig":"ᠣᠰᠯᠣᠢᠢᠵᠠᠪ","roman":"osloiiǰab","cyrillic":["Ослойжав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190694,"lang":"mn","bichig":"ᠣᠰᠰᠢᠨ","roman":"ossin","cyrillic":["Оссин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212266,"lang":"mn","bichig":"ᠣᠰᠰᠧᠨ\u180Bᠳᠣᠸᠰᠻᠢ","roman":"ossēn1dowskhi","cyrillic":["Оссендовский"],"en":"Ferdynand Ossendowski","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":190695,"lang":"mn","bichig":"ᠣᠰᠲ\u180Bᠢᠨ","roman":"ost1in","cyrillic":["Остин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212267,"lang":"mn","bichig":"ᠣᠰᠲ\u180Bᠢᠨ\u180B","roman":"ost1in1","cyrillic":["Остин"],"en":"Austin","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":212268,"lang":"mn","bichig":"ᠣᠰᠲ\u180Bᠧᠣᠫᠣᠷᠣᠽ","roman":"ost1ēoporoz","cyrillic":["остеопороз"],"en":"osteoporosis","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212269,"lang":"mn","bichig":"ᠣᠰᠲ\u180Bᠧᠣᠾᠣᠨ\u180Bᠳ\u180Bᠷᠣᠽ","roman":"ost1ēohon1d1roz","cyrillic":["остеохондроз"],"en":"osteochondrosis","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212270,"lang":"mn","bichig":"ᠣᠰᠲ\u180Bᠷᠠᠸᠠ","roman":"ost1rawa","cyrillic":["Острава"],"en":"Ostrava","kind":"name","names":["city"],"within":{"city":[108919]},"status":"unchecked"}
 {"id":190696,"lang":"mn","bichig":"ᠣᠰᠶᠧᠠᠨᠠᠰᠤᠪᠤᠳ","roman":"osyēanasubud","cyrillic":["Осэанасувд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6797,"lang":"mn","bichig":"ᠣᠰᠷᠤᠤ","roman":"osruu","cyrillic":["осруу"],"kind":"word","status":"unchecked"}
 {"id":190640,"lang":"mn","bichig":"ᠣᠰᠸᠠᠩ","roman":"oswang","cyrillic":["Освоон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212271,"lang":"mn","bichig":"ᠣᠰᠸᠧᠨ\u180Bᠼᠢᠮ","roman":"oswēn1cim","cyrillic":["Освенцим"],"en":"Auschwitz","kind":"name","names":["city","monument"],"within":{"city":[109162],"monument":[109162]},"status":"unchecked"}
 {"id":142076,"lang":"mn","bichig":"ᠣᠰᠻᠠᠷ","roman":"oskhar","cyrillic":["Оскар"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
+{"id":212272,"lang":"mn","bichig":"ᠣᠰᠻᠠᠷ ᠦᠸᠠᠢᠯᠳ\u180B","roman":"oskhar üwaild1","cyrillic":["Оскар Уайльд"],"en":"Oscar Wilde","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":212273,"lang":"mn","bichig":"ᠣᠰᠻᠠᠷ\u180Eᠤᠨ ᠱᠠᠩᠨᠠᠯ","roman":"oskhar-un šangnal","cyrillic":["Оскарын шагнал"],"en":"Academy Awards","kind":"name","names":["award"],"status":"unchecked"}
 {"id":190659,"lang":"mn","bichig":"ᠣᠰᠻᠠᠷᠳᠠᠮᠳᠢᠨ","roman":"oskhardamdin","cyrillic":["Оскардамдин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126105,"lang":"mn","bichig":"ᠣᠲ\u180Bᠠᠨ","roman":"ot1an","cyrillic":["Отан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":3,"status":"unchecked"}
 {"id":143665,"lang":"mn","bichig":"ᠣᠲ\u180Bᠠᠨ\u180Bᠪᠧᠻ","roman":"ot1an1bēkh","cyrillic":["Отанбек"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
+{"id":212274,"lang":"mn","bichig":"ᠣᠲ\u180Bᠠᠭᠣ\u180B","roman":"ot1aγo1","cyrillic":["Отаго"],"en":"Otago","kind":"name","names":["province"],"within":{"province":[109147]},"status":"unchecked"}
 {"id":144964,"lang":"mn","bichig":"ᠣᠲ\u180Bᠠᠷᠪᠠᠢ","roman":"ot1arbai","cyrillic":["Отарбай"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":126106,"lang":"mn","bichig":"ᠣᠲ\u180Bᠠᠷᠬᠠᠨ","roman":"ot1arqan","cyrillic":["Отархан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":3,"status":"unchecked"}
 {"id":190958,"lang":"mn","bichig":"ᠣᠲ\u180Bᠢᠽᠪᠠᠢ","roman":"ot1izbai","cyrillic":["Отызбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212275,"lang":"mn","bichig":"ᠣᠲ\u180Bᠧᠯᠯᠣ\u180B","roman":"ot1ēllo1","cyrillic":["Отелло"],"en":"Othello","kind":"name","names":["book"],"status":"unchecked"}
+{"id":212276,"lang":"mn","bichig":"ᠣᠲ\u180Bᠲ\u180Bᠠᠸᠠ","roman":"ot1t1awa","cyrillic":["Оттава"],"en":"Ottawa","kind":"name","names":["capital"],"within":{"capital":[108883]},"status":"unchecked"}
 {"id":6798,"lang":"mn","bichig":"ᠣᠲ\u180Bᠲ\u180Bᠤᠮᠠᠨ\u180Bᠴᠤᠳ","roman":"ot1t1uman1čud","cyrillic":["оттоманчууд"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212277,"lang":"mn","bichig":"ᠣᠲ\u180Bᠷᠠᠨᠲ\u180Bᠣ\u180B\u180Eᠶᠢᠨ ᠬᠣᠭᠤᠯᠠᠢ","roman":"ot1rant1o1-yin qoγulai","cyrillic":["Отрантогийн хоолой"],"en":"Strait of Otranto","kind":"name","names":["water"],"within":{"water":[108824,109023]},"status":"unchecked"}
+{"id":212278,"lang":"mn","bichig":"ᠣᠲ\u180Bᠷᠠᠷ","roman":"ot1rar","cyrillic":["Отрар"],"en":"Otrar","kind":"name","names":["city"],"within":{"city":[109056]},"status":"unchecked"}
+{"id":212279,"lang":"mn","bichig":"ᠣᠲ\u180Bᠷᠠᠷ\u180Eᠤᠨ ᠪᠦᠰᠡᠯᠡᠯᠲᠡ","roman":"ot1rar-un büselelte","cyrillic":["Отрарын бүслэлт"],"en":"Siege of Otrar","kind":"name","names":["event"],"status":"unchecked"}
 {"id":6799,"lang":"mn","bichig":"ᠣᠲ\u180Bᠷᠢᠶᠠᠳ\u180B","roman":"ot1riyad1","cyrillic":["отряд"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":126315,"lang":"mn","bichig":"ᠣᠲ\u180Bᠷᠢᠶᠠᠳ\u180B","roman":"ot1riyad1","cyrillic":["Отряд","Отряад","Отрьяд"],"kind":"name","names":["person"],"origin":["ru"],"bearers":3,"status":"unchecked"}
 {"id":190946,"lang":"mn","bichig":"ᠣᠲ\u180Bᠷᠢᠶᠠᠳ\u180Bᠾᠠᠨ","roman":"ot1riyad1han","cyrillic":["Отрядхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2008,8 +2191,10 @@
 {"id":104249,"lang":"mn","bichig":"ᠣᠲᠤᠭ ᠠᠢᠮᠠᠭ","roman":"otuγ aimaγ","cyrillic":["отог аймаг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104251,"lang":"mn","bichig":"ᠣᠲᠤᠭ ᠣᠮᠤᠭ","roman":"otuγ omuγ","cyrillic":["отог омог"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104250,"lang":"mn","bichig":"ᠣᠲᠤᠭ ᠪᠠᠭᠤᠳᠠᠯ","roman":"otuγ baγudal","cyrillic":["отог буудал"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212280,"lang":"mn","bichig":"ᠣᠲᠤᠭ ᠬᠣᠰᠢᠭᠤ","roman":"otuγ qosiγu","cyrillic":["Отог хошуу"],"en":"Otog Banner","kind":"name","names":["banner"],"within":{"banner":[212404]},"status":"unchecked"}
 {"id":6805,"lang":"mn","bichig":"ᠣᠲᠤᠭ\u180Eᠠ","roman":"otuγ-a","cyrillic":["отго"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104248,"lang":"mn","bichig":"ᠣᠲᠤᠭ\u180Eᠠ ᠵᠢᠩᠰᠡ","roman":"otuγ-a ǰingse","cyrillic":["отго жинс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212281,"lang":"mn","bichig":"ᠣᠲᠤᠭ\u180Eᠤᠨ ᠡᠮᠦᠨᠡᠳᠦ ᠬᠣᠰᠢᠭᠤ","roman":"otuγ-un emünedü qosiγu","cyrillic":["Отгийн өмнөд хошуу"],"en":"Otog Front Banner","kind":"name","names":["banner"],"within":{"banner":[212404]},"status":"unchecked"}
 {"id":6806,"lang":"mn","bichig":"ᠣᠲᠤᠭᠠᠯᠠᠬᠤ","roman":"otuγalaqu","cyrillic":["отголох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6807,"lang":"mn","bichig":"ᠣᠲᠤᠭᠠᠲᠠᠨ","roman":"otuγatan","cyrillic":["отготон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6808,"lang":"mn","bichig":"ᠣᠲᠤᠭᠠᠴᠢ","roman":"otuγači","cyrillic":["отооч"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -2024,6 +2209,9 @@
 {"id":6817,"lang":"mn","bichig":"ᠣᠲᠤᠯᠲᠠ","roman":"otulta","cyrillic":["отолт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6818,"lang":"mn","bichig":"ᠣᠲᠤᠷ","roman":"otur","cyrillic":["отор"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104253,"lang":"mn","bichig":"ᠣᠲᠤᠷ ᠨᠡᠭᠦᠳᠡᠯ","roman":"otur negüdel","cyrillic":["отор нүүдэл"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212282,"lang":"mn","bichig":"ᠣᠲᠤᠷ ᠬᠢᠬᠦ","roman":"otur kikü","cyrillic":["отор хийх"],"en":"to go on distant pasture","kind":"phrase","pos":["verb"],"status":"unchecked"}
+{"id":212283,"lang":"mn","bichig":"ᠣᠲᠤᠷ\u180Eᠤᠨ ᠤᠯᠠᠭᠠᠨ ᠨᠠᠭᠤᠷ","roman":"otur-un ulaγan naγur","cyrillic":["Отрын улаан нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
+{"id":212284,"lang":"mn","bichig":"ᠣᠲᠤᠷ\u180Eᠤᠨ ᠪᠡᠯᠴᠢᠭᠡᠷ","roman":"otur-un belčiger","cyrillic":["отрын бэлчээр"],"en":"distant reserve pasture","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":6819,"lang":"mn","bichig":"ᠣᠲᠤᠷᠯᠠᠬᠤ","roman":"oturlaqu","cyrillic":["оторлох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6820,"lang":"mn","bichig":"ᠣᠲᠤᠷᠯᠠᠭᠴᠢ","roman":"oturlaγči","cyrillic":["оторлогч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6821,"lang":"mn","bichig":"ᠣᠲᠤᠷᠴᠢᠨ","roman":"oturčin","cyrillic":["оторчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -2042,6 +2230,7 @@
 {"id":189953,"lang":"mn","bichig":"ᠣᠳ\u180Bᠷᠧᠢ","roman":"od1rēi","cyrillic":["Одрей"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190950,"lang":"mn","bichig":"ᠣᠳ\u180Cᠰᠦ\u180Bᠷᠦᠩ","roman":"od2sü1rüng","cyrillic":["Отсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199513,"lang":"mn","bichig":"ᠣᠳ\u180Cᠵᠠᠪ","roman":"od2ǰab","cyrillic":["Уджав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212285,"lang":"mn","bichig":"ᠣᠳᠠ ᠨᠣᠪᠦ\u180Bᠨᠠᠭ\u180Eᠠ","roman":"oda nobü1naγ-a","cyrillic":["Ода Нобүнага"],"en":"Oda Nobunaga","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":189812,"lang":"mn","bichig":"ᠣᠳᠠᠢ","roman":"odai","cyrillic":["Одай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125537,"lang":"mn","bichig":"ᠣᠳᠠᠨ\u180Bᠬᠠᠨ","roman":"odan1qan","cyrillic":["Оданхан"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
 {"id":199522,"lang":"mn","bichig":"ᠣᠳᠡᠮᠦᠢᠩᠬᠡ","roman":"odemüingqe","cyrillic":["Удмөнх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2052,6 +2241,8 @@
 {"id":125581,"lang":"mn","bichig":"ᠣᠳᠢᠭᠮᠡᠳ","roman":"odiγmed","cyrillic":["Одигмэд"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":125582,"lang":"mn","bichig":"ᠣᠳᠢᠮ\u180Eᠠ","roman":"odim-a","cyrillic":["Одиймаа"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":199514,"lang":"mn","bichig":"ᠣᠳᠢᠯᠮ\u180Eᠠ","roman":"odilm-a","cyrillic":["Удилмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212286,"lang":"mn","bichig":"ᠣᠳᠢᠰᠰᠧᠢ","roman":"odissēi","cyrillic":["Одиссей"],"en":"Odyssey","kind":"name","names":["book"],"status":"unchecked"}
+{"id":212287,"lang":"mn","bichig":"ᠣᠳᠢᠱᠠ","roman":"odiša","cyrillic":["Одиша","Орисса"],"en":"Odisha","kind":"name","names":["province"],"within":{"province":[109014]},"status":"unchecked"}
 {"id":189859,"lang":"mn","bichig":"ᠣᠳᠢᠶᠠᠨ\u180Eᠠ","roman":"odiyan-a","cyrillic":["Одияана"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199515,"lang":"mn","bichig":"ᠣᠳᠢᠷᠠ","roman":"odira","cyrillic":["Удира"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199516,"lang":"mn","bichig":"ᠣᠳᠢᠷᠠ","roman":"odira","cyrillic":["Удираа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2072,10 +2263,13 @@
 {"id":125612,"lang":"mn","bichig":"ᠣᠳᠣᠭᠴᠢᠮᠡᠭ","roman":"odoγčimeγ","cyrillic":["Одогчимэг"],"kind":"name","names":["person"],"origin":["mn","bo"],"status":"unchecked"}
 {"id":6823,"lang":"mn","bichig":"ᠣᠳᠤ","roman":"odu","cyrillic":["од","одоо"],"kind":"word","pos":["noun"],"status":"unchecked","unstableN":true}
 {"id":125534,"lang":"mn","bichig":"ᠣᠳᠤ","roman":"odu","cyrillic":["Од"],"kind":"name","names":["person"],"bearers":701,"status":"unchecked"}
+{"id":212288,"lang":"mn","bichig":"ᠣᠳᠤ ᠡᠷᠬᠡᠰ","roman":"odu erkes","cyrillic":["од эрхэс"],"en":"stars and planets","kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104038,"lang":"mn","bichig":"ᠣᠳᠤ ᠣᠪᠤᠭ\u180Eᠠ","roman":"odu obuγ-a","cyrillic":["од овоо"],"kind":"phrase","status":"unchecked"}
 {"id":100643,"lang":"mn","bichig":"ᠣᠳᠤ ᠦᠭᠡᠢ","roman":"odu ügei","cyrillic":["одгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212289,"lang":"mn","bichig":"ᠣᠳᠤ ᠬᠠᠷᠪᠤᠬᠤ","roman":"odu qarbuqu","cyrillic":["од харвах"],"en":"to shoot (a star)","kind":"phrase","pos":["verb"],"status":"unchecked"}
 {"id":104036,"lang":"mn","bichig":"ᠣᠳᠤ ᠭᠠᠷᠠᠭ","roman":"odu γaraγ","cyrillic":["од гараг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104037,"lang":"mn","bichig":"ᠣᠳᠤ ᠮᠡᠴᠢᠳ","roman":"odu mečid","cyrillic":["од мичид"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212290,"lang":"mn","bichig":"ᠣᠳᠤ ᠴᠠᠭ","roman":"odu čaγ","cyrillic":["одоо цаг"],"en":"present tense, present time","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":189802,"lang":"mn","bichig":"ᠣᠳᠤ᠆ᠠᠨᠵᠧᠯ","roman":"odu=anǰēl","cyrillic":["Од-Анжел"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125536,"lang":"mn","bichig":"ᠣᠳᠤ᠆ᠠᠩᠭᠠᠷᠠᠭ","roman":"odu=angγaraγ","cyrillic":["Од-Ангараг"],"kind":"name","names":["person"],"origin":["mn","sa"],"bearers":1,"status":"unchecked"}
 {"id":146826,"lang":"mn","bichig":"ᠣᠳᠤ᠆ᠡᠨᠡᠷᠢᠯ","roman":"odu=eneril","cyrillic":["Од-Энэрэл"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
@@ -2104,8 +2298,14 @@
 {"id":104039,"lang":"mn","bichig":"ᠣᠳᠤᠢᠯᠠᠢ ᠲᠣᠳᠤᠢᠯᠠᠢ","roman":"oduilai toduilai","cyrillic":["одойлой тодойлой"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":6829,"lang":"mn","bichig":"ᠣᠳᠤᠨ","roman":"odun","cyrillic":["одон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":125613,"lang":"mn","bichig":"ᠣᠳᠤᠨ","roman":"odun","cyrillic":["Одон"],"kind":"name","names":["person"],"bearers":98,"status":"unchecked"}
+{"id":212291,"lang":"mn","bichig":"ᠣᠳᠤᠨ ᠣᠷᠤᠨ","roman":"odun orun","cyrillic":["одон орон"],"en":"astronomy","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212292,"lang":"mn","bichig":"ᠣᠳᠤᠨ ᠣᠷᠤᠨ ᠰᠤᠳᠤᠯᠤᠭᠠᠴᠢ","roman":"odun orun suduluγači","cyrillic":["одон орон судлаач"],"en":"astronomer","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212293,"lang":"mn","bichig":"ᠣᠳᠤᠨ ᠣᠷᠤᠨ ᠰᠤᠳᠤᠯᠤᠯ","roman":"odun orun sudulul","cyrillic":["одон орон судлал"],"en":"astronomy","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212294,"lang":"mn","bichig":"ᠣᠳᠤᠨ ᠣᠷᠤᠨ᠂ ᠭᠧᠣᠹᠢᠽᠢᠻ\u180Eᠦᠨ ᠬᠦᠷᠢᠶᠡᠯᠡᠩ","roman":"odun orun, gēofizikh-ün küriyeleng","cyrillic":["Одон орон, геофизикийн хүрээлэн"],"en":"Institute of Astronomy and Geophysics","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212295,"lang":"mn","bichig":"ᠣᠳᠤᠨ ᠣᠷᠤᠨ\u180Eᠤ ᠳᠤᠷᠠᠨ","roman":"odun orun-u duran","cyrillic":["одон орны дуран"],"en":"astronomical telescope","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104040,"lang":"mn","bichig":"ᠣᠳᠤᠨ ᠮᠧᠳᠠᠯ","roman":"odun mēdal","cyrillic":["одон медаль"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104041,"lang":"mn","bichig":"ᠣᠳᠤᠨ ᠲᠡᠮᠳᠡᠭ","roman":"odun temdeg","cyrillic":["одон тэмдэг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212296,"lang":"mn","bichig":"ᠣᠳᠤᠨ ᠲᠧᠯᠧᠸᠢᠽ","roman":"odun tēlēwiz","cyrillic":["Одон телевиз"],"short":["ОДТВ"],"kind":"name","names":["press"],"status":"unchecked"}
 {"id":189884,"lang":"mn","bichig":"ᠣᠳᠤᠨ᠆ᠠᠭᠤᠯᠠ","roman":"odun=aγula","cyrillic":["Одон-Уул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":189883,"lang":"mn","bichig":"ᠣᠳᠤᠨ᠆ᠠᠮᠤᠷ","roman":"odun=amur","cyrillic":["Одон-Амар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":189885,"lang":"mn","bichig":"ᠣᠳᠤᠨ᠆ᠡᠩᠬᠡ","roman":"odun=engqe","cyrillic":["Одон-Энх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2118,6 +2318,7 @@
 {"id":125605,"lang":"mn","bichig":"ᠣᠳᠤᠨ\u180Eᠠ","roman":"odun-a","cyrillic":["Одноо"],"kind":"name","names":["person"],"bearers":48,"status":"unchecked"}
 {"id":144947,"lang":"mn","bichig":"ᠣᠳᠤᠨ\u180Eᠠ","roman":"odun-a","cyrillic":["Одоноо"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":189872,"lang":"mn","bichig":"ᠣᠳᠤᠨ\u180Eᠠ","roman":"odun-a","cyrillic":["Однаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212297,"lang":"mn","bichig":"ᠣᠳᠤᠨ\u180Eᠤ ᠣᠷᠳᠤ","roman":"odun-u ordu","cyrillic":["одны орд"],"en":"constellation","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":189873,"lang":"mn","bichig":"ᠣᠳᠤᠨᠠᠮᠤᠷ","roman":"odunamur","cyrillic":["Однамар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125602,"lang":"mn","bichig":"ᠣᠳᠤᠨᠠᠰᠤᠨ","roman":"odunasun","cyrillic":["Однасан"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
 {"id":125600,"lang":"mn","bichig":"ᠣᠳᠤᠨᠠᠷᠠ","roman":"odunara","cyrillic":["Однар"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
@@ -2395,6 +2596,7 @@
 {"id":6842,"lang":"mn","bichig":"ᠣᠳᠤᠯᠯᠠᠬᠤ","roman":"odullaqu","cyrillic":["одоллох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6843,"lang":"mn","bichig":"ᠣᠳᠤᠯᠵᠢᠨ","roman":"odulǰin","cyrillic":["одолжин"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6844,"lang":"mn","bichig":"ᠣᠳᠤᠰ","roman":"odus","cyrillic":["одос"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212298,"lang":"mn","bichig":"ᠣᠳᠤᠰ ᠦᠬᠡᠷ","roman":"odus üker","cyrillic":["одос үхэр"],"en":"water buffalo","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":125687,"lang":"mn","bichig":"ᠣᠳᠤᠰᠠᠢᠬᠠᠨ","roman":"odusaiqan","cyrillic":["Одсайхан"],"kind":"name","names":["person"],"bearers":157,"status":"unchecked"}
 {"id":189959,"lang":"mn","bichig":"ᠣᠳᠤᠰᠠᠨᠰᠠᠷ","roman":"odusansar","cyrillic":["Одсансар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":189994,"lang":"mn","bichig":"ᠣᠳᠤᠰᠠᠴᠤᠷᠠᠬᠤ","roman":"odusačuraqu","cyrillic":["Одцацрах"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2431,6 +2633,7 @@
 {"id":125701,"lang":"mn","bichig":"ᠣᠳᠤᠲᠤᠶᠠᠭ\u180Eᠠ","roman":"odutuyaγ-a","cyrillic":["Одтуяа"],"kind":"name","names":["person"],"bearers":71,"status":"unchecked"}
 {"id":139132,"lang":"mn","bichig":"ᠣᠳᠤᠲᠦ\u180Bᠰᠢᠭ","roman":"odutü1siγ","cyrillic":["Одтүшиг"],"kind":"name","names":["person"],"bearers":20,"status":"unchecked"}
 {"id":6849,"lang":"mn","bichig":"ᠣᠳᠤᠳ","roman":"odud","cyrillic":["одод"],"kind":"form","pos":["noun"],"status":"checked","reviews":[{"by":1,"date":"2026-10-23","basis":"reviewed"}]}
+{"id":212299,"lang":"mn","bichig":"ᠣᠳᠤᠳ\u180Eᠤᠨ ᠪᠥᠭᠡᠭᠡᠨᠡᠷᠡᠯ","roman":"odud-un bögegenerel","cyrillic":["оддын бөөгнөрөл"],"en":"star cluster","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":189978,"lang":"mn","bichig":"ᠣᠳᠤᠳᠠ","roman":"oduda","cyrillic":["Одто"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":189979,"lang":"mn","bichig":"ᠣᠳᠤᠳᠠᠢᠢᠰᠠᠷᠠᠨ᠆ᠡᠷᠳᠡᠨᠢ","roman":"odudaiisaran=erdeni","cyrillic":["Одтойсаран-Эрдэнэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":149804,"lang":"mn","bichig":"ᠣᠳᠤᠳᠠᠯᠠᠢ","roman":"odudalai","cyrillic":["Оддалай"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
@@ -2495,7 +2698,10 @@
 {"id":199491,"lang":"mn","bichig":"ᠣᠳᠦᠮᠴᠡᠴᠡᠭ","roman":"odümčečeγ","cyrillic":["Удамцэцэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":189950,"lang":"mn","bichig":"ᠣᠳᠦᠳᠦᠲᠩᠷᠢ","roman":"odüdütngri","cyrillic":["Одоттэнгэр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":189879,"lang":"mn","bichig":"ᠣᠳᠦᠳᠬᠦᠨᠵᠢ","roman":"odüdqünǰi","cyrillic":["Ододгүнж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212300,"lang":"mn","bichig":"ᠣᠳᠧᠨ\u180Bᠰᠧ","roman":"odēn1sē","cyrillic":["Оденсе"],"en":"Odense","kind":"name","names":["city"],"within":{"city":[108926]},"status":"unchecked"}
 {"id":190005,"lang":"mn","bichig":"ᠣᠳᠧᠯᠢᠶᠠ","roman":"odēliya","cyrillic":["Одэлиа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212301,"lang":"mn","bichig":"ᠣᠳᠧᠰᠰᠠ","roman":"odēssa","cyrillic":["Одесса"],"en":"Odesa","kind":"name","names":["city","province"],"within":{"city":[109261],"province":[109261]},"status":"unchecked"}
+{"id":212302,"lang":"mn","bichig":"ᠣᠳᠧᠷ","roman":"odēr","cyrillic":["Одер"],"en":"Oder","kind":"name","names":["river"],"within":{"river":[108919,108921,109162]},"status":"unchecked"}
 {"id":189871,"lang":"mn","bichig":"ᠣᠳᠨ\u180C\u180Eᠠ","roman":"odn2-a","cyrillic":["Одна"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":155843,"lang":"mn","bichig":"ᠣᠳᠨᠠᠭ\u180Bᠠᠷᠪᠤ","roman":"odnaγ1arbu","cyrillic":["Одногарав"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":125603,"lang":"mn","bichig":"ᠣᠳᠨᠠᠮ","roman":"odnam","cyrillic":["Одном"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
@@ -2529,6 +2735,8 @@
 {"id":126108,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨ","roman":"odqan","cyrillic":["Отгон","Отгоноо","Отхон"],"kind":"name","names":["person"],"bearers":3143,"status":"unchecked"}
 {"id":162774,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨ","roman":"odqan","cyrillic":["Аотгон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":189986,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨ","roman":"odqan","cyrillic":["Одхон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212303,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨ ᠥᠬᠢᠨ","roman":"odqan ökin","cyrillic":["отгон охин"],"en":"youngest daughter","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212304,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨ ᠬᠦᠦ","roman":"odqan küü","cyrillic":["отгон хүү"],"en":"youngest son","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":190705,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨ᠆ᠠᠪᠢᠷ","roman":"odqan=abir","cyrillic":["Отгон-Авир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126267,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨ᠆ᠠᠭᠤᠯᠠ","roman":"odqan=aγula","cyrillic":["Отгон-Уул"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":190709,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨ᠆ᠠᠮᠢᠳᠤᠷᠠᠯ","roman":"odqan=amidural","cyrillic":["Отгон-Амьдрал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2849,8 +3057,10 @@
 {"id":190929,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠱᠢᠷᠦ","roman":"odqanš.irü","cyrillic":["Отгоншүрээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126302,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠱᠣᠩᠬᠣᠷ","roman":"odqanšongqor","cyrillic":["Отгоншонхор"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":126237,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠱᠤᠭᠠᠷ\u180Eᠠ","roman":"odqanšuγar-a","cyrillic":["Отгонсугир","Отгонсугар"],"kind":"name","names":["person"],"origin":["mn","sa"],"bearers":10,"status":"unchecked"}
-{"id":108774,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲ\u180Cᠩᠷᠢ","roman":"odqant2ngri","cyrillic":["Отгонтэнгэр"],"en":"Otgontenger","kind":"name","names":["mountain"],"status":"unchecked"}
+{"id":108774,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲ\u180Cᠩᠷᠢ","roman":"odqant2ngri","cyrillic":["Отгонтэнгэр"],"en":"Otgontenger","kind":"name","names":["mountain"],"within":{"mountain":[108460]},"status":"unchecked"}
 {"id":126266,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲ\u180Cᠩᠷᠢ","roman":"odqant2ngri","cyrillic":["Отгонтэнгэр"],"kind":"name","names":["person"],"bearers":145,"status":"unchecked"}
+{"id":212305,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲ\u180Cᠩᠷᠢ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"odqant2ngri yeke surγaγuli","cyrillic":["Отгонтэнгэр их сургууль"],"short":["ОТИС"],"en":"Otgontenger University","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212306,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲ\u180Cᠩᠷᠢ\u180Eᠶᠢᠨ ᠷᠠᠰᠢᠶᠠᠨ","roman":"odqant2ngri-yin rasiyan","cyrillic":["Отгонтэнгэрийн рашаан"],"kind":"name","names":["spring"],"within":{"spring":[108460]},"status":"unchecked"}
 {"id":126249,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲᠠᠢᠪᠤᠩ","roman":"odqantaibung","cyrillic":["Отгонтайван"],"kind":"name","names":["person"],"origin":["mn","zh"],"bearers":9,"status":"unchecked"}
 {"id":190795,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲᠠᠪᠠᠭᠡ","roman":"odqantabaγe","cyrillic":["Отгондэвээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126250,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲᠠᠮᠢᠷ","roman":"odqantamir","cyrillic":["Отгонтамир"],"kind":"name","names":["person"],"bearers":199,"status":"unchecked"}
@@ -2892,6 +3102,7 @@
 {"id":126264,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲᠦ\u180Bᠯᠬᠢᠭᠦᠷ","roman":"odqantü1lqiγür","cyrillic":["Отгонтүлхүүр"],"kind":"name","names":["person"],"bearers":13,"status":"unchecked"}
 {"id":140242,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲᠦ\u180Bᠰᠢᠭ","roman":"odqantü1siγ","cyrillic":["Отгонтүшиг"],"kind":"name","names":["person"],"bearers":13,"status":"unchecked"}
 {"id":190806,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲᠦ\u180Bᠵᠡ","roman":"odqantü1ǰe","cyrillic":["Отгондүзээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212307,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲᠩᠷᠢ\u180Eᠶᠢᠨ ᠳᠠᠷᠬᠠᠨ ᠴᠠᠭᠠᠵᠠᠲᠤ ᠭᠠᠵᠠᠷ","roman":"odqantngri-yin darqan čaγaǰatu γaǰar","cyrillic":["Отгонтэнгэрийн дархан цаазат газар"],"en":"Otgontenger Strictly Protected Area","kind":"name","names":["park"],"within":{"park":[108460]},"status":"unchecked"}
 {"id":190880,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲᠩᠷᠢᠯᠢᠭ","roman":"odqantngriliγ","cyrillic":["Отгонтэнгэрлиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190881,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠲᠩᠷᠢᠯᠢᠭ","roman":"odqantngriliγ","cyrillic":["Отгонтэнгэрлэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190788,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᠳ\u180Bᠣᠳᠢ","roman":"odqand1odi","cyrillic":["Отгондодь"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -3062,6 +3273,7 @@
 {"id":155981,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᡀᠠᠭᠪᠠ","roman":"odqanlhaγba","cyrillic":["Отгонлхагваа"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":190832,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᡀᠠᠭᠪᠠᠰᠦ\u180Bᠷᠦᠩ","roman":"odqanlhaγbasü1rüng","cyrillic":["Отгонлхагвасүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":126191,"lang":"mn","bichig":"ᠣᠳᠬᠠᠨᡀᠠᠮᠤ","roman":"odqanlhamu","cyrillic":["Отгонлхам"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":82,"status":"unchecked"}
+{"id":212308,"lang":"mn","bichig":"ᠣᠳᠬᠠᠩᠬᠠᠢᠷᠬᠠᠨ","roman":"odqangqairqan","cyrillic":["Отгонхайрхан"],"en":"Otgonkhairkhan","kind":"name","names":["mountain"],"within":{"mountain":[108460]},"status":"unchecked"}
 {"id":143655,"lang":"mn","bichig":"ᠣᠳᠬᠠᠩᠳᠤ","roman":"odqangdu","cyrillic":["Одханд"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":190699,"lang":"mn","bichig":"ᠣᠳᠬᠠᠭᠪᠠᠶᠠᠷ","roman":"odqaγbayar","cyrillic":["Отгогбаяр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":142077,"lang":"mn","bichig":"ᠣᠳᠬᠠᠮ\u180Eᠠ","roman":"odqam-a","cyrillic":["Отгомаа"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
@@ -3298,15 +3510,18 @@
 {"id":190984,"lang":"mn","bichig":"ᠣᠴᠣᠯ","roman":"očol","cyrillic":["Оцол"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6873,"lang":"mn","bichig":"ᠣᠴᠤᠢᠬᠤ","roman":"očuiqu","cyrillic":["оцойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6874,"lang":"mn","bichig":"ᠣᠴᠤᠩ","roman":"očung","cyrillic":["оцон"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212309,"lang":"mn","bichig":"ᠣᠴᠤᠩ ᠰᠢᠪᠠᠭᠤ","roman":"očung sibaγu","cyrillic":["оцон шувуу"],"en":"penguin","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":6875,"lang":"mn","bichig":"ᠣᠴᠤᠭ","roman":"očuγ","cyrillic":["оцго","оцог","очог"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6876,"lang":"mn","bichig":"ᠣᠴᠤᠭᠤᠨᠠᠬᠤ","roman":"očuγunaqu","cyrillic":["оцгонох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6877,"lang":"mn","bichig":"ᠣᠴᠤᠭᠤᠷ","roman":"očuγur","cyrillic":["оцгор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6878,"lang":"mn","bichig":"ᠣᠴᠤᠭᠤᠷᠬᠠᠨ","roman":"očuγurqan","cyrillic":["оцгорхон"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6879,"lang":"mn","bichig":"ᠣᠴᠤᠭᠤᠷᠳᠠᠬᠤ","roman":"očuγurdaqu","cyrillic":["оцгордох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6880,"lang":"mn","bichig":"ᠣᠴᠤᠭᠯᠠᠬᠤ","roman":"očuγlaqu","cyrillic":["очоглох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212310,"lang":"mn","bichig":"ᠣᠴᠤᠯ ᠠᠭᠤᠯᠠ","roman":"očul aγula","cyrillic":["Оцол уул"],"en":"Otsol Uul","kind":"name","names":["mountain"],"within":{"mountain":[108457]},"status":"unchecked"}
 {"id":6881,"lang":"mn","bichig":"ᠣᠴᠤᠯᠵᠠᠬᠤ","roman":"očulǰaqu","cyrillic":["оцолзох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6882,"lang":"mn","bichig":"ᠣᠴᠤᠰ","roman":"očus","cyrillic":["оцос"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":190985,"lang":"mn","bichig":"ᠣᠴᠤᠷᠤᠨ","roman":"očurun","cyrillic":["Оцрон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212311,"lang":"mn","bichig":"ᠣᠴᠦ","roman":"očü","cyrillic":["Оцү"],"en":"Ōtsu-shi","kind":"name","names":["city"],"within":{"city":[109030]},"status":"unchecked"}
 {"id":190362,"lang":"mn","bichig":"ᠣᠴᠨᠢᠪᠢᠯᠢᠭ\u180C","roman":"očnibiliγ2","cyrillic":["Ончбилиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191126,"lang":"mn","bichig":"ᠣᠴᠻᠣᠸᠠ","roman":"očkhowa","cyrillic":["Очкова"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190007,"lang":"mn","bichig":"ᠣᠵᠠᠬᠦ\u180Bᠯ","roman":"oǰaqü1l","cyrillic":["Ожагүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -3345,6 +3560,7 @@
 {"id":104262,"lang":"mn","bichig":"ᠣᠶᠤᠨ ᠮᠡᠳᠡᠯ","roman":"oyun medel","cyrillic":["оюун мэдэл"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104261,"lang":"mn","bichig":"ᠣᠶᠤᠨ ᠮᠡᠳᠡᠯᠭᠡ","roman":"oyun medelge","cyrillic":["оюун мэдлэг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104263,"lang":"mn","bichig":"ᠣᠶᠤᠨ ᠰᠠᠨᠠᠭ\u180Eᠠ","roman":"oyun sanaγ-a","cyrillic":["оюун санаа"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212312,"lang":"mn","bichig":"ᠣᠶᠤᠨ ᠲᠦᠯᠬᠢᠭᠦᠷ","roman":"oyun tülkigür","cyrillic":["Оюун түлхүүр"],"en":"Key to Wisdom","kind":"name","names":["book"],"status":"unchecked"}
 {"id":126495,"lang":"mn","bichig":"ᠣᠶᠤᠨ᠆ᠠᠮᠤᠭᠤᠯᠠᠩ","roman":"oyun=amuγulang","cyrillic":["Оюун-Амгалан"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
 {"id":191178,"lang":"mn","bichig":"ᠣᠶᠤᠨ᠆ᠠᠮᠤᠷ","roman":"oyun=amur","cyrillic":["Оюун-Амар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191177,"lang":"mn","bichig":"ᠣᠶᠤᠨ᠆ᠠᠯᠢᠮ\u180Eᠠ","roman":"oyun=alim-a","cyrillic":["Оюун-Алим"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -3382,7 +3598,10 @@
 {"id":139828,"lang":"mn","bichig":"ᠣᠶᠤᠨ᠆ᠥᠯᠵᠡᠢ","roman":"oyun=ölǰei","cyrillic":["Оюун-Өлзий"],"kind":"name","names":["person"],"bearers":15,"status":"unchecked"}
 {"id":139355,"lang":"mn","bichig":"ᠣᠶᠤᠨ᠆ᠦᠵᠢᠨ","roman":"oyun=üǰin","cyrillic":["Оюун-Үжин"],"kind":"name","names":["person"],"bearers":18,"status":"unchecked"}
 {"id":149903,"lang":"mn","bichig":"ᠣᠶᠤᠨ\u180Aᠨᠠᠨ\u180C\u180Eᠠ","roman":"oyun_nan2-a","cyrillic":["Оюуннанаа"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
+{"id":212313,"lang":"mn","bichig":"ᠣᠶᠤᠨ\u180Eᠤ ᠥᠮᠴᠢ","roman":"oyun-u ömči","cyrillic":["оюуны өмч"],"en":"intellectual property","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212314,"lang":"mn","bichig":"ᠣᠶᠤᠨ\u180Eᠤ ᠥᠮᠴᠢ\u180Eᠶᠢ ᠬᠠᠮᠠᠭᠠᠯᠠᠬᠤ ᠡᠳᠦᠷ","roman":"oyun-u ömči-yi qamaγalaqu edür","cyrillic":["Оюуны өмчийг хамгаалах өдөр"],"en":"Intellectual Property Day","kind":"name","names":["holiday"],"status":"unchecked"}
 {"id":109389,"lang":"mn","bichig":"ᠣᠶᠤᠨ\u180Eᠤ ᠥᠮᠴᠢ\u180Eᠶᠢᠨ ᠭᠠᠵᠠᠷ","roman":"oyun-u ömči-yin γaǰar","cyrillic":["Оюуны өмчийн газар"],"en":"Intellectual Property Office","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212315,"lang":"mn","bichig":"ᠣᠶᠤᠨ\u180Eᠤ ᠰᠫᠣᠷᠲ","roman":"oyun-u sport","cyrillic":["оюуны спорт"],"en":"mind sport","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":149895,"lang":"mn","bichig":"ᠣᠶᠤᠨᠠᠨᠠᠢ","roman":"oyunanai","cyrillic":["Оюунанаа"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":126574,"lang":"mn","bichig":"ᠣᠶᠤᠨᠨᠠᠪᠴᠢ","roman":"oyunnabči","cyrillic":["Оюуннавч"],"kind":"name","names":["person"],"bearers":9,"status":"unchecked"}
 {"id":126575,"lang":"mn","bichig":"ᠣᠶᠤᠨᠨᠠᠮ","roman":"oyunnam","cyrillic":["Оюуннам"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":1,"status":"unchecked"}
@@ -3754,6 +3973,10 @@
 {"id":6911,"lang":"mn","bichig":"ᠣᠶᠤᠲᠠᠨ","roman":"oyutan","cyrillic":["оюутан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":126673,"lang":"mn","bichig":"ᠣᠶᠤᠲᠠᠨ","roman":"oyutan","cyrillic":["Оюутан"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
 {"id":104265,"lang":"mn","bichig":"ᠣᠶᠤᠲᠠᠨ ᠰᠡᠬᠡᠭᠡᠲᠡᠨ","roman":"oyutan sekegeten","cyrillic":["оюутан сэхээтэн"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212316,"lang":"mn","bichig":"ᠣᠶᠤᠲᠠᠨ\u180Eᠤ ᠡᠳᠦᠷ","roman":"oyutan-u edür","cyrillic":["Оюутны өдөр"],"en":"Students’ Day","kind":"name","names":["holiday"],"status":"unchecked"}
+{"id":212317,"lang":"mn","bichig":"ᠣᠶᠤᠲᠠᠨ\u180Eᠤ ᠦᠨᠡᠮᠯᠡᠬᠦ","roman":"oyutan-u ünemlekü","cyrillic":["оюутны үнэмлэх"],"en":"student card","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212318,"lang":"mn","bichig":"ᠣᠶᠤᠲᠠᠨ\u180Eᠤ ᠪᠠᠢᠷᠢ","roman":"oyutan-u bairi","cyrillic":["оюутны байр"],"en":"student hostel","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212319,"lang":"mn","bichig":"ᠣᠶᠤᠲᠠᠨ\u180Eᠤ ᠲᠡᠳᠬᠦᠯᠭᠡ","roman":"oyutan-u tedkülge","cyrillic":["оюутны тэтгэлэг"],"en":"student grant","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":156092,"lang":"mn","bichig":"ᠣᠶᠤᠲᠠᠨᠪᠠᠭᠠᠲᠤᠷ","roman":"oyutanbaγatur","cyrillic":["Оюутанбаатар"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":191315,"lang":"mn","bichig":"ᠣᠶᠤᠲᠠᠨᠰᠡᠴᠡᠨ","roman":"oyutansečen","cyrillic":["Оюутанцэцэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191314,"lang":"mn","bichig":"ᠣᠶᠤᠲᠠᠮᠢᠷ","roman":"oyutamir","cyrillic":["Оюутамир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -3787,15 +4010,24 @@
 {"id":191322,"lang":"mn","bichig":"ᠣᠶᠤᠲᠤᠵᠤᠯᠠ","roman":"oyutuǰula","cyrillic":["Оюутзул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191324,"lang":"mn","bichig":"ᠣᠶᠤᠳᠠᠨ","roman":"oyudan","cyrillic":["Оюутнаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6913,"lang":"mn","bichig":"ᠣᠶᠤᠳᠠᠯ","roman":"oyudal","cyrillic":["оёдол"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212320,"lang":"mn","bichig":"ᠣᠶᠤᠳᠠᠯ ᠡᠰᠬᠡᠭᠦᠷ","roman":"oyudal eskegür","cyrillic":["оёдол эсгүүр"],"en":"sewing and cutting","kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104043,"lang":"mn","bichig":"ᠣᠶᠤᠳᠠᠯ ᠦᠢᠯᠡ","roman":"oyudal üile","cyrillic":["оёдол үйл"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104042,"lang":"mn","bichig":"ᠣᠶᠤᠳᠠᠯ ᠵᠦᠢᠳᠡᠯ","roman":"oyudal ǰüidel","cyrillic":["оёдол зүйдэл"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212321,"lang":"mn","bichig":"ᠣᠶᠤᠳᠠᠯ\u180Eᠤᠨ ᠤᠲᠠᠰᠤ","roman":"oyudal-un utasu","cyrillic":["оёдлын утас"],"en":"sewing thread","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212322,"lang":"mn","bichig":"ᠣᠶᠤᠳᠠᠯ\u180Eᠤᠨ ᠦᠢᠯᠡᠳᠪᠦᠷᠢ","roman":"oyudal-un üiledbüri","cyrillic":["оёдлын үйлдвэр"],"en":"sewing factory","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212323,"lang":"mn","bichig":"ᠣᠶᠤᠳᠠᠯ\u180Eᠤᠨ ᠮᠠᠱ\u180Cᠢᠨ\u180B","roman":"oyudal-un mašin1","cyrillic":["оёдлын машин"],"en":"sewing machine","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212324,"lang":"mn","bichig":"ᠣᠶᠤᠳᠠᠯ\u180Eᠤᠨ ᠵᠡᠭᠦᠦ","roman":"oyudal-un ǰegüü","cyrillic":["оёдлын зүү"],"en":"sewing needle","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":6914,"lang":"mn","bichig":"ᠣᠶᠤᠳᠠᠯᠲᠤ","roman":"oyudaltu","cyrillic":["оёдолт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":6915,"lang":"mn","bichig":"ᠣᠶᠤᠳᠠᠯᠴᠢ","roman":"oyudalči","cyrillic":["оёдолч"],"kind":"word","pos":["noun"],"status":"unchecked","unstableN":true}
 {"id":6916,"lang":"mn","bichig":"ᠣᠶᠤᠳᠠᠯᠴᠢᠨ","roman":"oyudalčin","cyrillic":["оёдолчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191316,"lang":"mn","bichig":"ᠣᠶᠤᠳᠡᠲᠤᠰᠡᠴᠨᠨ","roman":"oyudetusečnn","cyrillic":["Оюутатцэцэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191313,"lang":"mn","bichig":"ᠣᠶᠤᠳᠤ","roman":"oyudu","cyrillic":["Оюута"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":157474,"lang":"mn","bichig":"ᠣᠷ\u180Eᠠ᠆ᠤᠨᠳᠤᠷᠭ\u180Eᠠ","roman":"or-a=undurγ-a","cyrillic":["Ур-Ундарга"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":212325,"lang":"mn","bichig":"ᠣᠷᠠᠨ\u180B","roman":"oran1","cyrillic":["Оран"],"en":"Oran","kind":"name","names":["city"],"within":{"city":[108932]},"status":"unchecked"}
+{"id":212326,"lang":"mn","bichig":"ᠣᠷᠠᠨᠣ\u180B","roman":"orano1","cyrillic":["Орано"],"en":"Orano","kind":"name","names":["company"],"status":"unchecked"}
+{"id":212327,"lang":"mn","bichig":"ᠣᠷᠠᠩᠭᠤᠲᠠᠨ","roman":"orangγutan","cyrillic":["орангутан"],"en":"orangutan","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":125919,"lang":"mn","bichig":"ᠣᠷᠠᠯ","roman":"oral","cyrillic":["Орал"],"kind":"name","names":["person"],"origin":["kk"],"bearers":42,"status":"unchecked"}
+{"id":212328,"lang":"mn","bichig":"ᠣᠷᠠᠯ","roman":"oral","cyrillic":["Орал"],"en":"Oral","kind":"name","names":["city"],"within":{"city":[109056]},"status":"unchecked"}
 {"id":190417,"lang":"mn","bichig":"ᠣᠷᠠᠯᠠᠢ","roman":"oralai","cyrillic":["Оралай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":145254,"lang":"mn","bichig":"ᠣᠷᠠᠯᠢᠭ","roman":"oraliγ","cyrillic":["Урлаг"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":150521,"lang":"mn","bichig":"ᠣᠷᠠᠯᠢᠭᠪᠠᠶᠠᠷ","roman":"oraliγbayar","cyrillic":["Урлагбаяр"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
@@ -3816,6 +4048,7 @@
 {"id":190422,"lang":"mn","bichig":"ᠣᠷᠠᠯᠳᠢᠾ","roman":"oraldih","cyrillic":["Оралдых"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":142071,"lang":"mn","bichig":"ᠣᠷᠠᠯᠵᠠᠨ","roman":"oralǰan","cyrillic":["Оралжан"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
 {"id":190418,"lang":"mn","bichig":"ᠣᠷᠠᠯᠸᠠᠢ","roman":"oralwai","cyrillic":["Оралвай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212329,"lang":"mn","bichig":"ᠣᠷᠠᠻᠯ","roman":"orakhl","cyrillic":["Оракл"],"en":"Oracle","kind":"name","names":["company"],"status":"unchecked"}
 {"id":125912,"lang":"mn","bichig":"ᠣᠷᠠᠽ","roman":"oraz","cyrillic":["Ораз"],"kind":"name","names":["person"],"origin":["kk"],"bearers":6,"status":"unchecked"}
 {"id":125913,"lang":"mn","bichig":"ᠣᠷᠠᠽᠠ","roman":"oraza","cyrillic":["Ораза"],"kind":"name","names":["person"],"origin":["kk"],"bearers":24,"status":"unchecked"}
 {"id":125914,"lang":"mn","bichig":"ᠣᠷᠠᠽᠠᠢ","roman":"orazai","cyrillic":["Оразай"],"kind":"name","names":["person"],"origin":["kk"],"bearers":64,"status":"unchecked"}
@@ -3840,6 +4073,7 @@
 {"id":190415,"lang":"mn","bichig":"ᠣᠷᠠᠽᠮᠦ\u180Bᠬᠠᠮᠧᠲ","roman":"orazmü1qamēt","cyrillic":["Оразмухамет"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125978,"lang":"mn","bichig":"ᠣᠷᠡᠭᠦᠢᠪᠠᠲᠤ","roman":"oreγüibatu","cyrillic":["Оргүйбат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6917,"lang":"mn","bichig":"ᠣᠷᠢ","roman":"ori","cyrillic":["орь"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212330,"lang":"mn","bichig":"ᠣᠷᠢ ᠳᠠᠭᠤ ᠲᠠᠯᠪᠢᠬᠤ","roman":"ori daγu talbiqu","cyrillic":["орь дуу тавих"],"kind":"idiom","pos":["verb"],"status":"unchecked"}
 {"id":104234,"lang":"mn","bichig":"ᠣᠷᠢ ᠳᠠᠭᠤᠤ","roman":"ori daγuu","cyrillic":["орь дуу"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104235,"lang":"mn","bichig":"ᠣᠷᠢ ᠵᠠᠯᠠᠭᠤ","roman":"ori ǰalaγu","cyrillic":["орь залуу"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":155961,"lang":"mn","bichig":"ᠣᠷᠢ᠆ᠡᠷᠳᠡᠮ","roman":"ori=erdem","cyrillic":["Орь-Эрдэм"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -3852,6 +4086,7 @@
 {"id":190498,"lang":"mn","bichig":"ᠣᠷᠢᠨ\u180Bᠭᠦ\u180Bᠯ","roman":"orin1γü1l","cyrillic":["Орингүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190638,"lang":"mn","bichig":"ᠣᠷᠢᠨ\u180Bᠲ\u180Bᠠᠢ","roman":"orin1t1ai","cyrillic":["Орынтай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190637,"lang":"mn","bichig":"ᠣᠷᠢᠨ\u180Bᠳᠢ","roman":"orin1di","cyrillic":["Орынды"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212331,"lang":"mn","bichig":"ᠣᠷᠢᠨᠣᠻᠣ","roman":"orinokho","cyrillic":["Ориноко"],"en":"Orinoco","kind":"name","names":["river"],"within":{"river":[108906,109276]},"status":"unchecked"}
 {"id":6918,"lang":"mn","bichig":"ᠣᠷᠢᠮᠠ","roman":"orima","cyrillic":["оримоо"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6919,"lang":"mn","bichig":"ᠣᠷᠢᠯᠠ","roman":"orila","cyrillic":["орил"],"kind":"form","pos":["verb"],"status":"unchecked"}
 {"id":6920,"lang":"mn","bichig":"ᠣᠷᠢᠯᠠᠬᠤ","roman":"orilaqu","cyrillic":["орилох"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -3873,6 +4108,7 @@
 {"id":199973,"lang":"mn","bichig":"ᠣᠷᠢᠳᠡᠯᠴᠢᠮᠡᠭ\u180C","roman":"oridelčimeγ2","cyrillic":["Урьдалчимэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199983,"lang":"mn","bichig":"ᠣᠷᠢᠴᠡᠴᠡᠭ","roman":"oričečeγ","cyrillic":["Урьцэцэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":6928,"lang":"mn","bichig":"ᠣᠷᠢᠶ\u180Eᠠ","roman":"oriy-a","cyrillic":["орио"],"kind":"word","status":"unchecked"}
+{"id":212332,"lang":"mn","bichig":"ᠣᠷᠢᠶ\u180Eᠠ","roman":"oriy-a","cyrillic":["ория","ориа"],"en":"Odia","kind":"word","pos":["noun"],"names":["language"],"status":"unchecked"}
 {"id":6929,"lang":"mn","bichig":"ᠣᠷᠢᠶᠠᠩᠭᠢ","roman":"oriyangγi","cyrillic":["ороонги"],"kind":"word","status":"unchecked"}
 {"id":6930,"lang":"mn","bichig":"ᠣᠷᠢᠶᠠᠩᠭᠢᠲᠤᠬᠤ","roman":"oriyangγituqu","cyrillic":["ороонгитох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6931,"lang":"mn","bichig":"ᠣᠷᠢᠶᠠᠩᠭᠤ","roman":"oriyangγu","cyrillic":["ороонго"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -3931,6 +4167,7 @@
 {"id":199791,"lang":"mn","bichig":"ᠣᠷᠣᠭᠪᠠᠬᠢ","roman":"oroγbaqi","cyrillic":["Урагбэх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125991,"lang":"mn","bichig":"ᠣᠷᠣᠭᠮ\u180Eᠠ","roman":"oroγm-a","cyrillic":["Орогмаа"],"kind":"name","names":["person"],"origin":["bo"],"bearers":3,"status":"unchecked"}
 {"id":6957,"lang":"mn","bichig":"ᠣᠷᠣᠭᠰᠠᠨ","roman":"oroγsan","cyrillic":["орсон","орсноос","орсноороо"],"kind":"form","pos":["verb"],"status":"checked","reviews":[{"by":1,"date":"2026-10-23","basis":"rule"}]}
+{"id":212333,"lang":"mn","bichig":"ᠣᠷᠣᠭᠰᠠᠨ ᠪᠣᠷᠤᠭ\u180Eᠠ ᠠᠷᠢᠯᠵᠤ᠂ ᠢᠷᠡᠭᠰᠡᠨ ᠭᠡᠢᠴᠢᠨ ᠪᠤᠴᠠᠳᠠᠭ","roman":"oroγsan boruγ-a arilǰu, iregsen geičin bučadaγ","cyrillic":["орсон бороо арилж, ирсэн гийчин буцдаг"],"kind":"proverb","status":"unchecked"}
 {"id":199793,"lang":"mn","bichig":"ᠣᠷᠣᠭᠴᠡᠴᠡᠭ","roman":"oroγčečeγ","cyrillic":["Урагцэцэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":140785,"lang":"mn","bichig":"ᠣᠷᠣᠯᠠᠩ","roman":"orolang","cyrillic":["Ороолон"],"kind":"name","names":["person"],"bearers":11,"status":"unchecked"}
 {"id":157475,"lang":"mn","bichig":"ᠣᠷᠣᠯᠤᠯᠳᠠᠢ","roman":"oroluldai","cyrillic":["Урал-Алтай"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -3975,14 +4212,22 @@
 {"id":6959,"lang":"mn","bichig":"ᠣᠷᠤ","roman":"oru","cyrillic":["ор"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104164,"lang":"mn","bichig":"ᠣᠷᠤ ᠦᠨᠳᠦᠰᠦ","roman":"oru ündüsü","cyrillic":["ор үндэс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":100662,"lang":"mn","bichig":"ᠣᠷᠤ ᠦᠭᠡᠢ","roman":"oru ügei","cyrillic":["оргүй"],"kind":"word","pos":["adverb","adjective"],"status":"unchecked"}
+{"id":212334,"lang":"mn","bichig":"ᠣᠷᠤ ᠬᠥᠨᠵᠢᠯᠡ","roman":"oru könǰile","cyrillic":["ор хөнжил"],"en":"bed and bedding","kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104160,"lang":"mn","bichig":"ᠣᠷᠤ ᠮᠥᠷ","roman":"oru mör","cyrillic":["ор мөр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104161,"lang":"mn","bichig":"ᠣᠷᠤ ᠰᠤᠷᠠᠭ","roman":"oru suraγ","cyrillic":["ор сураг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212335,"lang":"mn","bichig":"ᠣᠷᠤ ᠰᠤᠷᠠᠭ ᠦᠭᠡᠢ","roman":"oru suraγ ügei","cyrillic":["ор сураггүй","ор мөргүй"],"kind":"idiom","pos":["adverb"],"status":"unchecked"}
 {"id":104162,"lang":"mn","bichig":"ᠣᠷᠤ ᠲᠠᠰᠤ","roman":"oru tasu","cyrillic":["ор тас"],"kind":"pair","pos":["adverb"],"status":"unchecked"}
 {"id":104163,"lang":"mn","bichig":"ᠣᠷᠤ ᠲᠣᠣᠷ","roman":"oru toor","cyrillic":["ор тор"],"kind":"pair","pos":["adverb"],"status":"unchecked"}
 {"id":104158,"lang":"mn","bichig":"ᠣᠷᠤ ᠳᠡᠪᠢᠰᠬᠡᠷ","roman":"oru debisker","cyrillic":["ор дэвсгэр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104159,"lang":"mn","bichig":"ᠣᠷᠤ ᠳᠡᠷ\u180Eᠡ","roman":"oru der-e","cyrillic":["ор дэр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212336,"lang":"mn","bichig":"ᠣᠷᠤ\u180Eᠶᠢᠨ ᠳᠠᠪᠤᠤ","roman":"oru-yin dabuu","cyrillic":["орны даавуу"],"en":"bed sheet","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212337,"lang":"mn","bichig":"ᠣᠷᠤ\u180Eᠶᠢᠨ ᠴᠠᠭᠠᠨ ᠬᠡᠷᠡᠭᠯᠡᠯ","roman":"oru-yin čaγan kereglel","cyrillic":["орны цагаан хэрэглэл"],"en":"bed linen","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":6960,"lang":"mn","bichig":"ᠣᠷᠤᠢ","roman":"orui","cyrillic":["орой"],"kind":"word","pos":["noun","adverb"],"status":"unchecked"}
 {"id":104192,"lang":"mn","bichig":"ᠣᠷᠤᠢ ᠦᠳᠡᠰᠢ","roman":"orui üdesi","cyrillic":["орой үдэш"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212338,"lang":"mn","bichig":"ᠣᠷᠤᠢ\u180Eᠶᠢᠨ ᠬᠣᠭᠤᠯᠠ","roman":"orui-yin qoγula","cyrillic":["оройн хоол"],"en":"supper, dinner","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212339,"lang":"mn","bichig":"ᠣᠷᠤᠢ\u180Eᠶᠢᠨ ᠮᠡᠨᠳᠦ","roman":"orui-yin mendü","cyrillic":["оройн мэнд"],"en":"good evening","kind":"phrase","pos":["interjection"],"status":"unchecked"}
+{"id":212340,"lang":"mn","bichig":"ᠣᠷᠤᠢ\u180Eᠶᠢᠨ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"orui-yin surγaγuli","cyrillic":["оройн сургууль"],"en":"evening school","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212341,"lang":"mn","bichig":"ᠣᠷᠤᠢ\u180Eᠶᠢᠨ ᠵᠣᠭᠤᠭ","roman":"orui-yin ǰoγuγ","cyrillic":["оройн зоог"],"en":"dinner","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":6961,"lang":"mn","bichig":"ᠣᠷᠤᠢᠪᠲᠤᠷ","roman":"oruibtur","cyrillic":["оройвтор"],"kind":"word","pos":["adjective","adverb"],"status":"unchecked"}
 {"id":6962,"lang":"mn","bichig":"ᠣᠷᠤᠢᠪᠴᠢ","roman":"oruibči","cyrillic":["оройвч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":6963,"lang":"mn","bichig":"ᠣᠷᠤᠢᠬᠠᠨ","roman":"oruiqan","cyrillic":["оройхон"],"kind":"word","pos":["adverb"],"status":"unchecked"}
@@ -4005,11 +4250,18 @@
 {"id":104202,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠪᠠᠢᠷᠢ","roman":"orun bairi","cyrillic":["орон байр"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104203,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠪᠠᠢᠷᠢ ᠦᠭᠡᠢ","roman":"orun bairi ügei","cyrillic":["орон байргүй"],"kind":"pair","pos":["adjective"],"status":"unchecked"}
 {"id":104208,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠬᠦᠷᠢᠶ\u180Eᠡ","roman":"orun küriy-e","cyrillic":["орон хүрээ"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212342,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠭᠡᠷ","roman":"orun ger","cyrillic":["орон гэр"],"en":"home","kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104205,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠰᠠᠪᠠ","roman":"orun saba","cyrillic":["орон сав"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104206,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠰᠠᠭᠤᠴᠠ","roman":"orun saγuča","cyrillic":["орон сууц"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212343,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠰᠠᠭᠤᠴᠠ ᠨᠡᠢᠲᠡ\u180Eᠶᠢᠨ ᠠᠵᠤ ᠠᠬᠤᠢ\u180Eᠶᠢᠨ ᠤᠳᠤᠷᠢᠳᠬᠤ ᠭᠠᠵᠠᠷ","roman":"orun saγuča neite-yin aǰu aqui-yin uduridqu γaǰar","cyrillic":["Орон сууц нийтийн аж ахуйн удирдах газар"],"short":["ОСНААУГ"],"kind":"name","names":["company"],"status":"unchecked"}
 {"id":109585,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠰᠠᠭᠤᠴᠠ᠂ ᠨᠡᠢᠲᠡ\u180Eᠶᠢᠨ ᠠᠵᠤ ᠠᠬᠤᠢ\u180Eᠶᠢᠨ ᠤᠳᠤᠷᠢᠳᠬᠤ ᠭᠠᠵᠠᠷ","roman":"orun saγuča, neite-yin aǰu aqui-yin uduridqu γaǰar","cyrillic":["Орон сууц, нийтийн аж ахуйн удирдах газар"],"short":["ОСНААУГ"],"en":"Housing and Public Utilities Authority of Ulaanbaatar","kind":"name","names":["body"],"status":"unchecked"}
+{"id":212344,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠰᠠᠭᠤᠴᠠᠨ\u180Eᠤ ᠪᠠᠢᠷᠢ","roman":"orun saγučan-u bairi","cyrillic":["орон сууцны байр"],"en":"apartment block","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212345,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠰᠠᠭᠤᠴᠠᠨ\u180Eᠤ ᠪᠠᠷᠢᠯᠭ\u180Eᠠ","roman":"orun saγučan-u barilγ-a","cyrillic":["орон сууцны барилга"],"en":"apartment building","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212346,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠰᠠᠭᠤᠴᠠᠨ\u180Eᠤ ᠬᠣᠷᠢᠶᠠᠯᠠᠯ","roman":"orun saγučan-u qoriyalal","cyrillic":["орон сууцны хороолол"],"en":"housing estate","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212347,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠰᠠᠭᠤᠴᠠᠨ\u180Eᠤ ᠵᠢᠭᠡᠯᠡ","roman":"orun saγučan-u ǰigele","cyrillic":["орон сууцны зээл"],"en":"housing loan","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104209,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠱᠣᠷᠤᠩ","roman":"orun šorung","cyrillic":["орон шорон"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104207,"lang":"mn","bichig":"ᠣᠷᠤᠨ ᠲᠣᠭ\u180Eᠠ","roman":"orun toγ-a","cyrillic":["орон тоо"],"kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212348,"lang":"mn","bichig":"ᠣᠷᠤᠨ\u180Eᠤ ᠨᠡᠷ\u180Eᠡ","roman":"orun-u ner-e","cyrillic":["орны нэр"],"en":"noun of place","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":126011,"lang":"mn","bichig":"ᠣᠷᠤᠨᠠᠷ","roman":"orunar","cyrillic":["Орунар"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":6973,"lang":"mn","bichig":"ᠣᠷᠤᠨᠰᠢᠬᠤ","roman":"orunsiqu","cyrillic":["оронших"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6974,"lang":"mn","bichig":"ᠣᠷᠤᠨᠲᠤ","roman":"oruntu","cyrillic":["оронт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -4033,10 +4285,13 @@
 {"id":146852,"lang":"mn","bichig":"ᠣᠷᠤᠪᠢᠰᠢ","roman":"orubisi","cyrillic":["Орбиш"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":6991,"lang":"mn","bichig":"ᠣᠷᠤᠬᠠᠢ","roman":"oruqai","cyrillic":["орхой"],"kind":"word","status":"unchecked"}
 {"id":6992,"lang":"mn","bichig":"ᠣᠷᠤᠬᠤ","roman":"oruqu","cyrillic":["орох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212349,"lang":"mn","bichig":"ᠣᠷᠤᠬᠤ ᠬᠠᠭᠠᠯᠭ\u180Eᠠ","roman":"oruqu qaγalγ-a","cyrillic":["орох хаалга"],"en":"entrance","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104216,"lang":"mn","bichig":"ᠣᠷᠤᠬᠤ ᠭᠠᠷᠬᠤ","roman":"oruqu γarqu","cyrillic":["орох гарах"],"kind":"pair","pos":["verb"],"status":"unchecked"}
 {"id":6993,"lang":"mn","bichig":"ᠣᠷᠤᠭ","roman":"oruγ","cyrillic":["орог"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":125924,"lang":"mn","bichig":"ᠣᠷᠤᠭ","roman":"oruγ","cyrillic":["Орги","Ориг"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":15,"status":"unchecked"}
+{"id":212350,"lang":"mn","bichig":"ᠣᠷᠤᠭ ᠨᠠᠭᠤᠷ","roman":"oruγ naγur","cyrillic":["Орог нуур"],"en":"Orog","kind":"name","names":["lake"],"within":{"lake":[108452]},"status":"unchecked"}
 {"id":6994,"lang":"mn","bichig":"ᠣᠷᠤᠭ\u180Eᠠ","roman":"oruγ-a","cyrillic":["ороо"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212351,"lang":"mn","bichig":"ᠣᠷᠤᠭ\u180Eᠲᠤ ᠭᠣᠣᠯ","roman":"oruγ-tu γool","cyrillic":["Орогт гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":107988,"lang":"mn","bichig":"ᠣᠷᠤᠭᠠᠬᠤ","roman":"oruγaqu","cyrillic":["ороох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":6995,"lang":"mn","bichig":"ᠣᠷᠤᠭᠠᠯᠠᠬᠤ","roman":"oruγalaqu","cyrillic":["ороолох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":104214,"lang":"mn","bichig":"ᠣᠷᠤᠭᠠᠯᠠᠬᠤ ᠵᠢᠭᠤᠲᠠᠬᠤ","roman":"oruγalaqu ǰiγutaqu","cyrillic":["ороолох зугтах"],"kind":"pair","pos":["verb"],"status":"unchecked"}
@@ -4099,6 +4354,8 @@
 {"id":100663,"lang":"mn","bichig":"ᠣᠷᠤᠯᠭ\u180Eᠠ ᠦᠭᠡᠢ","roman":"orulγ-a ügei","cyrillic":["орлогогүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104190,"lang":"mn","bichig":"ᠣᠷᠤᠯᠭ\u180Eᠠ ᠵᠠᠷᠤᠯᠭ\u180Eᠠ","roman":"orulγ-a ǰarulγ-a","cyrillic":["орлого зарлага"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":108304,"lang":"mn","bichig":"ᠣᠷᠤᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠠᠯᠪᠠᠨ ᠲᠠᠲᠠᠪᠤᠷᠢ","roman":"orulγ-a-yin alban tataburi","cyrillic":["орлогын албан татвар"],"short":["ОАТ"],"en":"income tax","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212352,"lang":"mn","bichig":"ᠣᠷᠤᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"orulγ-a-yin γool","cyrillic":["Орлогын гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212353,"lang":"mn","bichig":"ᠣᠷᠤᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠲᠠᠢᠯᠤᠨ","roman":"orulγ-a-yin tailun","cyrillic":["орлогын тайлан"],"en":"income statement","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7034,"lang":"mn","bichig":"ᠣᠷᠤᠯᠭᠠᠲᠠᠢ","roman":"orulγatai","cyrillic":["орлоготой"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7035,"lang":"mn","bichig":"ᠣᠷᠤᠯᠭᠠᠳᠠᠬᠤ","roman":"orulγadaqu","cyrillic":["орлогодох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7036,"lang":"mn","bichig":"ᠣᠷᠤᠯᠭᠠᠵᠢᠬᠤ","roman":"orulγaǰiqu","cyrillic":["орлогожих"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -4123,13 +4380,28 @@
 {"id":7050,"lang":"mn","bichig":"ᠣᠷᠤᠯᠴᠠᠭᠴᠢ","roman":"orulčaγči","cyrillic":["оролцогч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7051,"lang":"mn","bichig":"ᠣᠷᠤᠯᠴᠠᠯᠭ\u180Eᠠ","roman":"orulčalγ-a","cyrillic":["оролцлого"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":199797,"lang":"mn","bichig":"ᠣᠷᠤᠯᠴᠣᠯᠮᠣᠨ","roman":"orulčolmon","cyrillic":["Уралцолмон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":7052,"lang":"mn","bichig":"ᠣᠷᠤᠰ","roman":"orus","cyrillic":["орос"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":7052,"lang":"mn","bichig":"ᠣᠷᠤᠰ","roman":"orus","cyrillic":["орос"],"en":"Russian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":109182,"lang":"mn","bichig":"ᠣᠷᠤᠰ","roman":"orus","cyrillic":["Орос"],"en":"Russia","kind":"name","names":["country"],"code":"RU","status":"unchecked"}
+{"id":212354,"lang":"mn","bichig":"ᠣᠷᠤᠰ ᠷᠦᠪᠯᠢ","roman":"orus rübli","cyrillic":["орос рубль"],"en":"Russian rouble","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212355,"lang":"mn","bichig":"ᠣᠷᠤᠰ᠆ᠦᠻᠷᠠᠢᠨ\u180B\u180Eᠤ ᠳᠠᠢᠨ","roman":"orus=ükhrain1-u dain","cyrillic":["Орос-Украины дайн"],"en":"Russo-Ukrainian War","kind":"name","names":["event"],"status":"unchecked"}
+{"id":212356,"lang":"mn","bichig":"ᠣᠷᠤᠰ᠆ᠫᠧᠷᠰ\u180Eᠦᠨ ᠳᠠᠢᠨ","roman":"orus=pērs-ün dain","cyrillic":["Орос-Персийн дайн"],"en":"Russo-Persian Wars","kind":"name","names":["event"],"status":"unchecked"}
+{"id":212357,"lang":"mn","bichig":"ᠣᠷᠤᠰ᠆ᠭᠦᠷᠵᠢ\u180Eᠶᠢᠨ ᠳᠠᠢᠨ","roman":"orus=γürǰi-yin dain","cyrillic":["Орос-Гүржийн дайн"],"en":"Russo-Georgian War","kind":"name","names":["event"],"status":"unchecked"}
+{"id":212358,"lang":"mn","bichig":"ᠣᠷᠤᠰ᠆ᠶᠠᠫᠣᠨ\u180B\u180Eᠤ ᠳᠠᠢᠨ","roman":"orus=yapon1-u dain","cyrillic":["Орос-Японы дайн"],"en":"Russo-Japanese War","kind":"name","names":["event"],"status":"unchecked"}
+{"id":212359,"lang":"mn","bichig":"ᠣᠷᠤᠰ\u180Eᠤᠨ ᠡᠵᠡᠨᠲᠦ ᠭᠦᠷᠦᠨ","roman":"orus-un eǰentü gürün","cyrillic":["Оросын эзэнт гүрэн"],"en":"Russian Empire","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":212360,"lang":"mn","bichig":"ᠣᠷᠤᠰ\u180Eᠤᠨ ᠢᠷᠭᠡᠨ\u180Eᠦ ᠳᠠᠢᠨ","roman":"orus-un irgen-ü dain","cyrillic":["Оросын иргэний дайн"],"en":"Russian Civil War","kind":"name","names":["event"],"status":"unchecked"}
 {"id":109183,"lang":"mn","bichig":"ᠣᠷᠤᠰ\u180Eᠤᠨ ᠬᠣᠯᠪᠤᠭᠠᠨ\u180Eᠤ ᠤᠯᠤᠰ","roman":"orus-un qolbuγan-u ulus","cyrillic":["Оросын Холбооны Улс"],"short":["ОХУ"],"en":"Russian Federation","kind":"name","names":["country"],"code":"RU","status":"unchecked"}
+{"id":212361,"lang":"mn","bichig":"ᠣᠷᠤᠰ\u180Eᠤᠨ ᠯᠢᠪᠧᠷᠠᠯ ᠠᠷᠠᠳᠴᠢᠯᠠᠭᠰᠠᠨ ᠨᠠᠮ","roman":"orus-un libēral aradčilaγsan nam","cyrillic":["Оросын Либерал ардчилсан нам"],"en":"Liberal Democratic Party of Russia","kind":"name","names":["party"],"status":"unchecked"}
+{"id":212362,"lang":"mn","bichig":"ᠣᠷᠤᠰ\u180Eᠤᠨ ᠰᠢᠨᠵᠢᠯᠡᠬᠦ ᠤᠬᠠᠭᠠᠨ᠂ ᠰᠣᠶᠤᠯ\u180Eᠤᠨ ᠲᠥᠪ","roman":"orus-un sinǰilekü uqaγan, soyul-un töb","cyrillic":["Оросын шинжлэх ухаан, соёлын төв","Оросын Шинжлэх ухаан соёлын төв"],"kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212363,"lang":"mn","bichig":"ᠣᠷᠤᠰ\u180Eᠤᠨ ᠰᠢᠨᠵᠢᠯᠡᠬᠦ ᠤᠬᠠᠭᠠᠨ\u180Eᠤ ᠠᠻᠠᠳᠧᠮᠢ","roman":"orus-un sinǰilekü uqaγan-u akhadēmi","cyrillic":["Оросын Шинжлэх Ухааны Академи"],"short":["ОШУА"],"en":"Russian Academy of Sciences","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212364,"lang":"mn","bichig":"ᠣᠷᠤᠰ\u180Eᠤᠨ ᠲᠡᠮᠦᠷ ᠵᠠᠮ","roman":"orus-un temür ǰam","cyrillic":["Оросын төмөр зам"],"short":["ОТЗ"],"en":"Russian Railways","kind":"name","names":["company"],"status":"unchecked"}
+{"id":212365,"lang":"mn","bichig":"ᠣᠷᠤᠰ\u180Eᠤᠨ ᠳᠠᠭᠤ ᠬᠣᠭᠤᠯᠠᠢ","roman":"orus-un daγu qoγulai","cyrillic":["Оросын дуу хоолой"],"en":"Voice of Russia","kind":"name","names":["press"],"status":"unchecked"}
+{"id":212366,"lang":"mn","bichig":"ᠣᠷᠤᠰ\u180Eᠤᠨ ᠴᠠᠷᠢᠲᠤ ᠤᠯᠤᠰ","roman":"orus-un čaritu ulus","cyrillic":["Оросын царьт улс"],"en":"Tsardom of Russia","kind":"name","names":["realm"],"status":"unchecked"}
 {"id":7053,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢ","roman":"orusi","cyrillic":["орш"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100665,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢ ᠦᠭᠡᠢ","roman":"orusi ügei","cyrillic":["оршгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":104232,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢ ᠭᠠᠷᠤᠰᠢ ᠦᠭᠡᠢ","roman":"orusi γarusi ügei","cyrillic":["орш гаршгүй"],"kind":"pair","pos":["adjective","adverb"],"status":"unchecked"}
 {"id":190619,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢᠨ","roman":"orusin","cyrillic":["Оршин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212367,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢᠨ ᠰᠠᠭᠤᠬᠤ ᠦᠨᠡᠮᠯᠡᠬᠦ","roman":"orusin saγuqu ünemlekü","cyrillic":["оршин суух үнэмлэх"],"en":"residence permit","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212368,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢᠨ ᠰᠠᠭᠤᠭ\u180Eᠠ ᠬᠠᠶᠢᠭ","roman":"orusin saγuγ-a qayiγ","cyrillic":["оршин суугаа хаяг"],"en":"residential address","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":190620,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢᠩᠭᠣᠢ","roman":"orusingγoi","cyrillic":["Оршингуй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7054,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢᠩᠭᠤᠢ","roman":"orusingγui","cyrillic":["оршингуй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7055,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢᠪᠠ","roman":"orusiba","cyrillic":["оршив"],"kind":"form","pos":["verb"],"status":"unchecked"}
@@ -4151,6 +4423,7 @@
 {"id":126045,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢᠬᠤᠵᠢᠷᠭᠠᠯ","roman":"orusiquǰirγal","cyrillic":["Оршихжаргал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190630,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢᠭᠤ","roman":"orusiγu","cyrillic":["Оршуу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":155960,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢᠭᠤᠨ","roman":"orusiγun","cyrillic":["Оршуун"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":212369,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢᠭᠤᠨ ᠭᠣᠣᠯ","roman":"orusiγun γool","cyrillic":["Оршуун гол"],"en":"Orshuun River","kind":"name","names":["river"],"within":{"river":[108580]},"status":"unchecked"}
 {"id":126047,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢᠭᠰᠠᠨᠪᠤᠶᠠᠨ","roman":"orusiγsanbuyan","cyrillic":["Оршсонбуян"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7059,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢᠭᠴᠢ","roman":"orusiγči","cyrillic":["оршигч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":190627,"lang":"mn","bichig":"ᠣᠷᠤᠰᠢᠮᠠᠯ","roman":"orusimal","cyrillic":["Оршмол"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -4175,8 +4448,11 @@
 {"id":7074,"lang":"mn","bichig":"ᠣᠷᠤᠴᠠ","roman":"oruča","cyrillic":["орц"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104225,"lang":"mn","bichig":"ᠣᠷᠤᠴᠠ ᠣᠪᠤᠬᠠᠢ","roman":"oruča obuqai","cyrillic":["орц овоохой"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104226,"lang":"mn","bichig":"ᠣᠷᠤᠴᠠ ᠬᠡᠮᠵᠢᠶ\u180Eᠡ","roman":"oruča kemǰiy-e","cyrillic":["орц хэмжээ"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212370,"lang":"mn","bichig":"ᠣᠷᠤᠴᠠ ᠬᠣᠩᠭᠢᠯ","roman":"oruča qongγil","cyrillic":["орц хонгил"],"en":"stairwells and corridors","kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212371,"lang":"mn","bichig":"ᠣᠷᠤᠴᠠ ᠭᠠᠷᠴᠠ","roman":"oruča γarča","cyrillic":["орц гарц"],"en":"entrances and exits","kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":7075,"lang":"mn","bichig":"ᠣᠷᠤᠵᠠ","roman":"oruǰa","cyrillic":["орз"],"kind":"word","status":"unchecked"}
 {"id":7076,"lang":"mn","bichig":"ᠣᠷᠤᠵᠤ","roman":"oruǰu","cyrillic":["орж"],"kind":"form","pos":["verb"],"status":"unchecked"}
+{"id":212372,"lang":"mn","bichig":"ᠣᠷᠤᠵᠤ ᠭᠠᠷᠬᠤ","roman":"oruǰu γarqu","cyrillic":["орж гарах"],"en":"to go in and out","kind":"pair","pos":["verb"],"status":"unchecked"}
 {"id":7077,"lang":"mn","bichig":"ᠣᠷᠤᠶ\u180Eᠠ","roman":"oruy-a","cyrillic":["оръё"],"kind":"form","pos":["verb"],"status":"unchecked"}
 {"id":190631,"lang":"mn","bichig":"ᠣᠷᠤᠶ\u180Eᠠ","roman":"oruy-a","cyrillic":["Оръёо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199969,"lang":"mn","bichig":"ᠣᠷᠦᠭᠦᠵᠢᠨᠭᠣᠣ\u180Eᠠ","roman":"orüγüǰin.γoo-a","cyrillic":["Уругүжингоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -4186,6 +4462,8 @@
 {"id":190537,"lang":"mn","bichig":"ᠣᠷᠦᠽᠠᠭᠦ\u180Bᠯ","roman":"orüzaγü1l","cyrillic":["Орозагүль"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":144960,"lang":"mn","bichig":"ᠣᠷᠦᠽᠪᠧᠻ","roman":"orüzbēkh","cyrillic":["Орозбек"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":155948,"lang":"mn","bichig":"ᠣᠷᠦᠽᠭᠦ\u180Bᠯ","roman":"orüzγü1l","cyrillic":["Орозгүл"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":212373,"lang":"mn","bichig":"ᠣᠷᠧᠨ\u180Bᠪᠦ\u180Bᠷᠭ\u180B","roman":"orēn1bü1rγ1","cyrillic":["Оренбург"],"en":"Orenburg","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
+{"id":212374,"lang":"mn","bichig":"ᠣᠷᠧᠭᠣᠨ\u180B","roman":"orēγon1","cyrillic":["Орегон"],"en":"Oregon","kind":"name","names":["province"],"within":{"province":[109266]},"status":"unchecked"}
 {"id":190525,"lang":"mn","bichig":"ᠣᠷᠨ\u180Bᠪᠠᠰᠠᠷ","roman":"orn1basar","cyrillic":["Орнбасар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190524,"lang":"mn","bichig":"ᠣᠷᠨᠠᠬᠠᠭᠠᠨ","roman":"ornaqaγan","cyrillic":["Орнахаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190522,"lang":"mn","bichig":"ᠣᠷᠨᠠᠭᠠᠨ","roman":"ornaγan","cyrillic":["Орнаган"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -4199,6 +4477,7 @@
 {"id":190527,"lang":"mn","bichig":"ᠣᠷᠨᠣᠭᠪᠠᠢ","roman":"ornoγbai","cyrillic":["Орногбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":155947,"lang":"mn","bichig":"ᠣᠷᠨᠤᠪᠢᠰᠢ","roman":"ornubisi","cyrillic":["Орнобиш"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":190529,"lang":"mn","bichig":"ᠣᠷᠨᠤᠽ","roman":"ornuz","cyrillic":["Орнууз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212375,"lang":"mn","bichig":"ᠣᠷᠪᠠᠢ","roman":"orbai","cyrillic":["Орбай"],"en":"Orbai","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":190427,"lang":"mn","bichig":"ᠣᠷᠪᠠᠰ","roman":"orbas","cyrillic":["Орбас"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7078,"lang":"mn","bichig":"ᠣᠷᠪᠢᠭᠢᠨᠠᠬᠤ","roman":"orbiγinaqu","cyrillic":["орвигинох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7079,"lang":"mn","bichig":"ᠣᠷᠪᠤᠢᠬᠤ","roman":"orbuiqu","cyrillic":["орвойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -4244,6 +4523,7 @@
 {"id":7113,"lang":"mn","bichig":"ᠣᠷᠬᠢᠷᠠᠬᠤ","roman":"orqiraqu","cyrillic":["орхирох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":104224,"lang":"mn","bichig":"ᠣᠷᠬᠢᠷᠠᠬᠤ ᠪᠠᠷᠬᠢᠷᠠᠬᠤ","roman":"orqiraqu barqiraqu","cyrillic":["орхирох бархирах"],"kind":"pair","pos":["verb"],"status":"unchecked"}
 {"id":7114,"lang":"mn","bichig":"ᠣᠷᠬᠢᠷᠠᠭ\u180Eᠠ","roman":"orqiraγ-a","cyrillic":["орхироо"],"kind":"word","status":"unchecked","unstableN":true}
+{"id":212376,"lang":"mn","bichig":"ᠣᠷᠬᠢᠷᠠᠭ\u180Eᠠ ᠭᠣᠣᠯ","roman":"orqiraγ-a γool","cyrillic":["Орхироо гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":7115,"lang":"mn","bichig":"ᠣᠷᠬᠢᠷᠠᠭᠠᠨ","roman":"orqiraγan","cyrillic":["орхироон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7116,"lang":"mn","bichig":"ᠣᠷᠬᠢᠷᠠᠯ","roman":"orqiral","cyrillic":["орхирол"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7117,"lang":"mn","bichig":"ᠣᠷᠬᠢᠷᠤ","roman":"orqiru","cyrillic":["орхируу"],"kind":"word","status":"unchecked"}
@@ -4305,13 +4585,25 @@
 {"id":7118,"lang":"mn","bichig":"ᠣᠷᠬᠤᠢᠬᠤ","roman":"orquiqu","cyrillic":["орхойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7119,"lang":"mn","bichig":"ᠣᠷᠬᠤᠢᠯᠠᠬᠤ","roman":"orquilaqu","cyrillic":["орхойлох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":108461,"lang":"mn","bichig":"ᠣᠷᠬᠤᠨ","roman":"orqun","cyrillic":["Орхон"],"en":"Orkhon","kind":"name","names":["aimag","soum","river"],"within":{"aimag":[108813],"soum":[108453,108456,108465]},"status":"unchecked"}
+{"id":212377,"lang":"mn","bichig":"ᠣᠷᠬᠤᠨ ᠠᠢᠮᠠᠭ\u180Eᠤᠨ ᠮᠦᠽᠧᠢ","roman":"orqun aimaγ-un müzēi","cyrillic":["Орхон аймгийн музей"],"kind":"name","names":["organization"],"status":"unchecked"}
+{"id":212378,"lang":"mn","bichig":"ᠣᠷᠬᠤᠨ ᠠᠭᠤᠯᠠ","roman":"orqun aγula","cyrillic":["Орхон уул"],"en":"Orkhon Uul","kind":"name","names":["mountain"],"within":{"mountain":[108465]},"status":"unchecked"}
+{"id":212379,"lang":"mn","bichig":"ᠣᠷᠬᠤᠨ ᠭᠣᠣᠯ","roman":"orqun γool","cyrillic":["Орхон гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":212380,"lang":"mn","bichig":"ᠣᠷᠬᠤᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"orqun yeke surγaγuli","cyrillic":["Орхон их сургууль"],"en":"Orkhon University","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212381,"lang":"mn","bichig":"ᠣᠷᠬᠤᠨ᠆ᠲᠤᠤᠯᠠ","roman":"orqun=tuula","cyrillic":["Орхон-Туул"],"kind":"name","names":["press"],"status":"unchecked"}
+{"id":212382,"lang":"mn","bichig":"ᠣᠷᠬᠤᠨ\u180Eᠤ ᠬᠥᠨᠳᠡᠢ","roman":"orqun-u köndei","cyrillic":["Орхоны хөндий"],"en":"Orkhon Valley","kind":"name","names":["valley"],"within":{"valley":[108450,108462]},"status":"unchecked"}
+{"id":212383,"lang":"mn","bichig":"ᠣᠷᠬᠤᠨ\u180Eᠤ ᠬᠥᠨᠳᠡᠢ\u180Eᠶᠢᠨ ᠪᠠᠢᠭᠠᠯᠢ\u180Eᠶᠢᠨ ᠴᠣᠭᠴᠠᠯᠠᠪᠤᠷᠢᠲᠤ ᠭᠠᠵᠠᠷ","roman":"orqun-u köndei-yin baiγali-yin čoγčalaburitu γaǰar","cyrillic":["Орхоны хөндийн байгалийн цогцолборт газар"],"en":"Orkhon Valley National Park","kind":"name","names":["park"],"within":{"park":[108450,108462]},"status":"unchecked"}
 {"id":190606,"lang":"mn","bichig":"ᠣᠷᠬᠤᠨᠪᠧᠭᠢᠮ","roman":"orqunbēγim","cyrillic":["Орхун-Бегим"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":108667,"lang":"mn","bichig":"ᠣᠷᠬᠤᠨᠲᠤᠤᠯᠠ","roman":"orquntuula","cyrillic":["Орхонтуул"],"en":"Orkhontuul","kind":"name","names":["soum"],"within":{"soum":[108465]},"status":"unchecked"}
 {"id":7120,"lang":"mn","bichig":"ᠣᠷᠬᠤᠭᠤᠨᠠᠬᠤ","roman":"orquγunaqu","cyrillic":["орхогнох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7121,"lang":"mn","bichig":"ᠣᠷᠬᠤᠭᠤᠷ","roman":"orquγur","cyrillic":["орхгор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":212384,"lang":"mn","bichig":"ᠣᠷᠬᠤᠰ","roman":"orqus","cyrillic":["Орхус"],"en":"Aarhus","kind":"name","names":["city"],"within":{"city":[108926]},"status":"unchecked"}
 {"id":7122,"lang":"mn","bichig":"ᠣᠷᠬᠤᠳᠠᠢ","roman":"orqudai","cyrillic":["орхоодой"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":190604,"lang":"mn","bichig":"ᠣᠷᠬᠤᠵᠢ","roman":"orquǰi","cyrillic":["Орхоож"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7123,"lang":"mn","bichig":"ᠣᠷᠭᠠᠨ","roman":"orγan","cyrillic":["орган"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212385,"lang":"mn","bichig":"ᠣᠷᠭᠠᠨᠢᠭ ᠪᠣᠳᠠᠰ","roman":"orγaniγ bodas","cyrillic":["органик бодис"],"en":"organic substance","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212386,"lang":"mn","bichig":"ᠣᠷᠭᠠᠨᠢᠭ ᠪᠣᠷᠳᠤᠭ\u180Eᠠ","roman":"orγaniγ borduγ-a","cyrillic":["органик бордоо"],"en":"organic fertilizer","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212387,"lang":"mn","bichig":"ᠣᠷᠭᠠᠨᠢᠭ ᠪᠤᠰᠤ ᠪᠣᠳᠠᠰ","roman":"orγaniγ busu bodas","cyrillic":["органик бус бодис"],"en":"inorganic substance","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212388,"lang":"mn","bichig":"ᠣᠷᠭᠠᠨᠢᠭ ᠬᠦᠴᠢᠯ","roman":"orγaniγ küčil","cyrillic":["органик хүчил"],"en":"organic acid","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7124,"lang":"mn","bichig":"ᠣᠷᠭᠠᠨᠢᠰᠮ","roman":"orγanism","cyrillic":["организм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":200172,"lang":"mn","bichig":"ᠣᠷᠭᠠᠴᠢᠬᠦᠢᠦ","roman":"orγačiqüiü","cyrillic":["Уургачхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125925,"lang":"mn","bichig":"ᠣᠷᠭᠢ","roman":"orγi","cyrillic":["Орги","Ориг"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":15,"status":"unchecked"}
@@ -4320,6 +4612,7 @@
 {"id":125964,"lang":"mn","bichig":"ᠣᠷᠭᠢᠬᠣᠷᠯᠤ","roman":"orγiqorlu","cyrillic":["Оргихорол","Оргихорлоо"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":7125,"lang":"mn","bichig":"ᠣᠷᠭᠢᠬᠤ","roman":"orγiqu","cyrillic":["оргих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":125962,"lang":"mn","bichig":"ᠣᠷᠭᠢᠬᠤ","roman":"orγiqu","cyrillic":["Оргих"],"kind":"name","names":["person"],"bearers":54,"status":"unchecked"}
+{"id":212389,"lang":"mn","bichig":"ᠣᠷᠭᠢᠬᠤ ᠭᠣᠣᠯ","roman":"orγiqu γool","cyrillic":["Оргих гол"],"kind":"name","names":["river"],"status":"unchecked"}
 {"id":149839,"lang":"mn","bichig":"ᠣᠷᠭᠢᠬᠤ᠆ᠡᠷᠳᠡᠮ","roman":"orγiqu=erdem","cyrillic":["Оргих-Эрдэм"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":190470,"lang":"mn","bichig":"ᠣᠷᠭᠢᠬᠤᠨᠠᠢᠷᠠᠮᠳᠠᠯ","roman":"orγiqunairamdal","cyrillic":["Оргихнайрамдал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190471,"lang":"mn","bichig":"ᠣᠷᠭᠢᠬᠤᠨᠠᠷᠠᠨ","roman":"orγiqunaran","cyrillic":["Оргихнаран"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -4339,6 +4632,7 @@
 {"id":125926,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯ","roman":"orγil","cyrillic":["Оргил"],"kind":"name","names":["person"],"bearers":4045,"status":"unchecked"}
 {"id":190450,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯ","roman":"orγil","cyrillic":["Оргилоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":104167,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯ ᠣᠷᠤᠢ","roman":"orγil orui","cyrillic":["оргил орой"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212390,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯ ᠰᠦᠫᠧᠷᠮᠠᠷᠻᠧᠲ","roman":"orγil süpērmarkhēt","cyrillic":["Оргил супермаркет"],"kind":"name","names":["company"],"status":"unchecked"}
 {"id":190430,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯ᠆ᠠᠯᠲᠠᠢ","roman":"orγil=altai","cyrillic":["Оргил-Алтай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190431,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯ᠆ᠠᠷᠢᠭᠤᠨ","roman":"orγil=ariγun","cyrillic":["Оргил-Ариун"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125959,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯ᠆ᠡᠷᠳᠡᠨᠢ","roman":"orγil=erdeni","cyrillic":["Оргил-Эрдэнэ"],"kind":"name","names":["person"],"bearers":310,"status":"unchecked"}
@@ -4366,6 +4660,7 @@
 {"id":7133,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯᠠᠯᠲᠠ","roman":"orγilalta","cyrillic":["оргилолт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7134,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯᠤᠭᠤᠨ","roman":"orγiluγun","cyrillic":["оргилуун"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":125952,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯᠤᠭᠤᠨ","roman":"orγiluγun","cyrillic":["Оргилуун"],"kind":"name","names":["person"],"bearers":78,"status":"unchecked"}
+{"id":212391,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯᠤᠭᠤᠨ ᠳᠠᠷᠠᠰᠤ","roman":"orγiluγun darasu","cyrillic":["оргилуун дарс"],"en":"sparkling wine, champagne","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":190458,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯᠤᠭᠤᠨᠰᠣᠷ","roman":"orγiluγunsor","cyrillic":["Оргилуунсор"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":155937,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯᠤᠭᠤᠨᠲᠡᠩᠭᠢᠰ","roman":"orγiluγuntengγis","cyrillic":["Оргилуунтэнгис"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":190447,"lang":"mn","bichig":"ᠣᠷᠭᠢᠯᠨᠠᠷᠠ","roman":"orγilnara","cyrillic":["Оргилнар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -4494,6 +4789,7 @@
 {"id":142072,"lang":"mn","bichig":"ᠣᠷᠭᠤ","roman":"orγu","cyrillic":["Орго"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
 {"id":7141,"lang":"mn","bichig":"ᠣᠷᠭᠤᠢ","roman":"orγui","cyrillic":["оргой"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7142,"lang":"mn","bichig":"ᠣᠷᠭᠤᠢᠪᠴᠢ","roman":"orγuibči","cyrillic":["оргойвч"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212392,"lang":"mn","bichig":"ᠣᠷᠭᠤᠢᠲᠤ\u180Eᠶᠢᠨ ᠴᠠᠭᠠᠨ ᠨᠠᠭᠤᠷ","roman":"orγuitu-yin čaγan naγur","cyrillic":["Оргойтын цагаан нуур"],"kind":"name","names":["lake"],"status":"unchecked"}
 {"id":199913,"lang":"mn","bichig":"ᠣᠷᠭᠤᠨ\u180Eᠠ","roman":"orγun-a","cyrillic":["Ургана"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":157501,"lang":"mn","bichig":"ᠣᠷᠭᠤᠨᠮᠠᠨᠳᠤᠬᠤ","roman":"orγunmanduqu","cyrillic":["Урганмандах"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":199915,"lang":"mn","bichig":"ᠣᠷᠭᠤᠨᠳᠡᠯᠭᠡᠷᠡᠬᠥ","roman":"orγundelγereqö","cyrillic":["Ургандэлгэрэх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -4516,9 +4812,13 @@
 {"id":125990,"lang":"mn","bichig":"ᠣᠷᠮᠠᠨ\u180Bᠲ\u180Bᠠᠢ","roman":"orman1t1ai","cyrillic":["Ормантай"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":7150,"lang":"mn","bichig":"ᠣᠷᠮᠤᠢᠬᠤ","roman":"ormuiqu","cyrillic":["ормойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7151,"lang":"mn","bichig":"ᠣᠷᠮᠤᠭ","roman":"ormuγ","cyrillic":["ормог"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212393,"lang":"mn","bichig":"ᠣᠷᠮᠤᠽ\u180Eᠤᠨ ᠬᠣᠭᠤᠯᠠᠢ","roman":"ormuz-un qoγulai","cyrillic":["Ормузын хоолой","Хормузын хоолой"],"en":"Strait of Hormuz","kind":"name","names":["water"],"within":{"water":[108816,109019,109149]},"status":"unchecked"}
+{"id":212394,"lang":"mn","bichig":"ᠣᠷᠯᠠᠨ\u180Bᠳᠣ\u180B","roman":"orlan1do1","cyrillic":["Орландо"],"en":"Orlando","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":190500,"lang":"mn","bichig":"ᠣᠷᠯᠠᠮ","roman":"orlam","cyrillic":["Орлам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212395,"lang":"mn","bichig":"ᠣᠷᠯᠧᠠᠨ\u180B","roman":"orlēan1","cyrillic":["Орлеан"],"en":"Orléans","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
 {"id":7152,"lang":"mn","bichig":"ᠣᠷᠰᠢᠭᠤᠯᠬᠤ","roman":"orsiγulqu","cyrillic":["оршуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7153,"lang":"mn","bichig":"ᠣᠷᠰᠢᠭᠤᠯᠭ\u180Eᠠ","roman":"orsiγulγ-a","cyrillic":["оршуулга"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212396,"lang":"mn","bichig":"ᠣᠷᠰᠢᠭᠤᠯᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠭᠠᠵᠠᠷ","roman":"orsiγulγ-a-yin γaǰar","cyrillic":["оршуулгын газар"],"en":"cemetery","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":190628,"lang":"mn","bichig":"ᠣᠷᠰᠢᠶ\u180Eᠠ","roman":"orsiy-a","cyrillic":["Оршоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199955,"lang":"mn","bichig":"ᠣᠷᠰᠣᠯᠠ","roman":"orsola","cyrillic":["Урсула"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7154,"lang":"mn","bichig":"ᠣᠷᠰᠤᠢᠬᠤ","roman":"orsuiqu","cyrillic":["орсойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -4535,32 +4835,42 @@
 {"id":7161,"lang":"mn","bichig":"ᠣᠷᠰᠤᠭᠤᠷᠳᠠᠬᠤ","roman":"orsuγurdaqu","cyrillic":["орсгордох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7162,"lang":"mn","bichig":"ᠣᠷᠰᠤᠭᠤᠷᠳᠠᠭᠤ","roman":"orsuγurdaγu","cyrillic":["орсгордуу"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7163,"lang":"mn","bichig":"ᠣᠷᠰᠤᠯᠵᠠᠬᠤ","roman":"orsulǰaqu","cyrillic":["орсолзох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":212397,"lang":"mn","bichig":"ᠣᠷᠰᠻ","roman":"orskh","cyrillic":["Орск"],"en":"Orsk","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
 {"id":190629,"lang":"mn","bichig":"ᠣᠷᠱᠣᠨ","roman":"oršon","cyrillic":["Оршун"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":155959,"lang":"mn","bichig":"ᠣᠷᠱᠻᠣᠸ","roman":"orškhow","cyrillic":["Оршков"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":212398,"lang":"mn","bichig":"ᠣᠷᠲ\u180Bᠣᠫᠧᠳ\u180B","roman":"ort1opēd1","cyrillic":["ортопед"],"en":"orthopaedist","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212399,"lang":"mn","bichig":"ᠣᠷᠲ\u180Bᠣᠳᠣᠻᠰ","roman":"ort1odokhs","cyrillic":["ортодокс"],"en":"Orthodox","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7164,"lang":"mn","bichig":"ᠣᠷᠲᠤᠤᠮ","roman":"ortuum","cyrillic":["ортоом"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7165,"lang":"mn","bichig":"ᠣᠷᠲᠤᠤᠵᠠ","roman":"ortuuǰa","cyrillic":["ортууз"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7166,"lang":"mn","bichig":"ᠣᠷᠲᠤᠩ","roman":"ortung","cyrillic":["ортоон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7167,"lang":"mn","bichig":"ᠣᠷᠲᠤᠭ","roman":"ortuγ","cyrillic":["ортог"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7168,"lang":"mn","bichig":"ᠣᠷᠲᠤᠰ","roman":"ortus","cyrillic":["ортос"],"kind":"form","status":"unchecked"}
+{"id":212400,"lang":"mn","bichig":"ᠣᠷᠳ\u180Bᠵᠣᠨᠢᠻᠢᠳ\u180Bᠽᠧ","roman":"ord1ǰonikhid1zē","cyrillic":["Орджоникидзе"],"en":"Sergo Ordzhonikidze","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":212401,"lang":"mn","bichig":"ᠣᠷᠳᠢᠨᠠᠲ","roman":"ordinat","cyrillic":["ординат"],"en":"ordinate","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":125979,"lang":"mn","bichig":"ᠣᠷᠳᠣᠰ","roman":"ordos","cyrillic":["Ордос"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
+{"id":212402,"lang":"mn","bichig":"ᠣᠷᠳᠣᠰ\u180Eᠤᠨ ᠥᠨᠳᠦᠷᠯᠢᠭ","roman":"ordos-un öndürlig","cyrillic":["Ордосын өндөрлөг"],"en":"Ordos Plateau","kind":"name","names":["plain"],"within":{"plain":[212404]},"status":"unchecked"}
 {"id":7169,"lang":"mn","bichig":"ᠣᠷᠳᠤ","roman":"ordu","cyrillic":["орд"],"kind":"word","pos":["noun"],"status":"unchecked","unstableN":true}
 {"id":104178,"lang":"mn","bichig":"ᠣᠷᠳᠤ ᠠᠭᠤᠷᠬᠠᠢ","roman":"ordu aγurqai","cyrillic":["орд уурхай"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104177,"lang":"mn","bichig":"ᠣᠷᠳᠤ ᠥᠷᠭᠦᠭᠡ","roman":"ordu örgüge","cyrillic":["орд өргөө"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104176,"lang":"mn","bichig":"ᠣᠷᠳᠤ ᠨᠦᠬᠡ","roman":"ordu nüke","cyrillic":["орд нүх"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212403,"lang":"mn","bichig":"ᠣᠷᠳᠤ ᠬᠠᠨ","roman":"ordu qan","cyrillic":["Орда хан"],"en":"Orda Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":104179,"lang":"mn","bichig":"ᠣᠷᠳᠤ ᠬᠠᠷᠰᠢ","roman":"ordu qarsi","cyrillic":["орд харш"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104180,"lang":"mn","bichig":"ᠣᠷᠳᠤ ᠬᠦᠷᠢᠶᠡᠯᠡᠩ","roman":"ordu küriyeleng","cyrillic":["орд хүрээлэн"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104175,"lang":"mn","bichig":"ᠣᠷᠳᠤ ᠭᠠᠵᠠᠷ","roman":"ordu γaǰar","cyrillic":["орд газар"],"kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104181,"lang":"mn","bichig":"ᠣᠷᠳᠤ ᠰᠢᠯᠲᠦᠭᠡᠨ","roman":"ordu siltügen","cyrillic":["орд шилтгээн"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":7170,"lang":"mn","bichig":"ᠣᠷᠳᠤᠨ","roman":"ordun","cyrillic":["ордон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7171,"lang":"mn","bichig":"ᠣᠷᠳᠤᠪᠢᠨ","roman":"ordubin","cyrillic":["ордовин"],"kind":"word","pos":["noun"],"status":"unchecked"}
-{"id":7172,"lang":"mn","bichig":"ᠣᠷᠳᠤᠰ","roman":"ordus","cyrillic":["ордос"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":7172,"lang":"mn","bichig":"ᠣᠷᠳᠤᠰ","roman":"ordus","cyrillic":["ордос"],"en":"Ordos","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":212404,"lang":"mn","bichig":"ᠣᠷᠳᠤᠰ","roman":"ordus","cyrillic":["Ордос"],"en":"Ordos","kind":"name","names":["region","city"],"within":{"region":[212883],"city":[212883]},"status":"unchecked"}
 {"id":7173,"lang":"mn","bichig":"ᠣᠷᠳᠤᠰᠤ","roman":"ordusu","cyrillic":["ордос"],"kind":"form","status":"unchecked"}
 {"id":7174,"lang":"mn","bichig":"ᠣᠷᠳᠤᠰᠤᠯᠠᠬᠤ","roman":"ordusulaqu","cyrillic":["ордослох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":7175,"lang":"mn","bichig":"ᠣᠷᠳᠤᠰᠤᠲᠠᠢ","roman":"ordusutai","cyrillic":["ордостой"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":7176,"lang":"mn","bichig":"ᠣᠷᠳᠤᠴᠢ","roman":"orduči","cyrillic":["ордоч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7177,"lang":"mn","bichig":"ᠣᠷᠴᠢᠢᠬᠤ","roman":"orčiiqu","cyrillic":["орчийх"],"kind":"word","pos":["verb"],"status":"unchecked"}
-{"id":7178,"lang":"mn","bichig":"ᠣᠷᠴᠢᠨ","roman":"orčin","cyrillic":["орчин","орчон"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":7178,"lang":"mn","bichig":"ᠣᠷᠴᠢᠨ","roman":"orčin","cyrillic":["орчин","орчон"],"en":"Oroqen","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":212405,"lang":"mn","bichig":"ᠣᠷᠴᠢᠨ ᠦᠶ\u180Eᠡ","roman":"orčin üy-e","cyrillic":["орчин үе"],"en":"modern times","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104228,"lang":"mn","bichig":"ᠣᠷᠴᠢᠨ ᠲᠣᠭᠤᠷᠢᠨ","roman":"orčin toγurin","cyrillic":["орчин тойрон"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212406,"lang":"mn","bichig":"ᠣᠷᠴᠢᠨ\u180Eᠤ ᠪᠣᠬᠢᠷᠳᠠᠯ","roman":"orčin-u boqirdal","cyrillic":["орчны бохирдол"],"en":"environmental pollution","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":7179,"lang":"mn","bichig":"ᠣᠷᠴᠢᠨᠤᠭᠤ","roman":"orčinuγu","cyrillic":["орчинуу"],"kind":"word","status":"unchecked"}
 {"id":126041,"lang":"mn","bichig":"ᠣᠷᠴᠢᠨᠰᠦ\u180Bᠷᠦᠩ","roman":"orčinsü1rüng","cyrillic":["Орчинсүрэн"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":1,"status":"unchecked"}
 {"id":7180,"lang":"mn","bichig":"ᠣᠷᠴᠢᠬᠠᠳᠠᠭ","roman":"orčiqadaγ","cyrillic":["орчихдог"],"kind":"form","pos":["verb"],"status":"checked","reviews":[{"by":1,"date":"2026-08-10","basis":"reviewed"}]}
@@ -4582,9 +4892,11 @@
 {"id":126042,"lang":"mn","bichig":"ᠣᠷᠴᠢᠯᠠᠩ","roman":"orčilang","cyrillic":["Орчлон"],"kind":"name","names":["person"],"bearers":226,"status":"unchecked"}
 {"id":190607,"lang":"mn","bichig":"ᠣᠷᠴᠢᠯᠠᠩ","roman":"orčilang","cyrillic":["Орчилон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":104231,"lang":"mn","bichig":"ᠣᠷᠴᠢᠯᠠᠩ ᠬᠣᠷᠸᠠ","roman":"orčilang qorwa","cyrillic":["орчлон хорвоо"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":212407,"lang":"mn","bichig":"ᠣᠷᠴᠢᠯᠠᠩ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"orčilang surγaγuli","cyrillic":["Орчлон сургууль"],"en":"Orchlon School","kind":"name","names":["school"],"status":"unchecked"}
 {"id":104229,"lang":"mn","bichig":"ᠣᠷᠴᠢᠯᠠᠩ ᠳᠡᠯᠡᠬᠡᠢ","roman":"orčilang delekei","cyrillic":["орчлон дэлхий"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":104230,"lang":"mn","bichig":"ᠣᠷᠴᠢᠯᠠᠩ ᠶᠢᠷᠲᠢᠨᠴᠦ","roman":"orčilang yirtinčü","cyrillic":["орчлон ертөнц"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":190608,"lang":"mn","bichig":"ᠣᠷᠴᠢᠯᠠᠩ᠆ᠡᠷᠳᠡᠨᠢ","roman":"orčilang=erdeni","cyrillic":["Орчлон-Эрдэнэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212408,"lang":"mn","bichig":"ᠣᠷᠴᠢᠯᠠᠩ\u180Eᠤᠨ ᠡᠯᠳᠡᠪ ᠰᠣᠨᠢᠨ","roman":"orčilang-un eldeb sonin","cyrillic":["Орчлонгийн элдэв сонин"],"en":"Travels of Marco Polo","kind":"name","names":["book"],"status":"unchecked"}
 {"id":190609,"lang":"mn","bichig":"ᠣᠷᠴᠢᠯᠠᠩᠪᠠᠲᠤ","roman":"orčilangbatu","cyrillic":["Орчлонбат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":149851,"lang":"mn","bichig":"ᠣᠷᠴᠢᠯᠠᠩᠪᠠᠶᠠᠷ","roman":"orčilangbayar","cyrillic":["Орчлонбаяр"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":190616,"lang":"mn","bichig":"ᠣᠷᠴᠢᠯᠠᠩᠬᠣᠯᠪᠣᠭ\u180Eᠠ","roman":"orčilangqolboγ-a","cyrillic":["Орчлонхолбоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -4602,30 +4914,55 @@
 {"id":7195,"lang":"mn","bichig":"ᠣᠷᠴᠢᠯᠲᠠ","roman":"orčilta","cyrillic":["орчилт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7196,"lang":"mn","bichig":"ᠣᠷᠴᠢᠯᠳᠤᠬᠤ","roman":"orčilduqu","cyrillic":["орчилдох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":155955,"lang":"mn","bichig":"ᠣᠷᠴᠢᠳ","roman":"orčid","cyrillic":["Орчид"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":212409,"lang":"mn","bichig":"ᠣᠷᠴᠤᠨ ᠥᠪᠡᠷ\u180Eᠲᠦ\u180Eᠪᠡᠨ ᠵᠠᠰᠠᠬᠤ ᠬᠣᠰᠢᠭᠤ","roman":"orčun öber-tü-ben ǰasaqu qosiγu","cyrillic":["Орчон өөртөө засах хошуу"],"en":"Oroqen Autonomous Banner","kind":"name","names":["banner"],"within":{"banner":[108580]},"status":"unchecked"}
 {"id":199923,"lang":"mn","bichig":"ᠣᠷᠵᠠᠨ","roman":"orǰan","cyrillic":["Уржан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190493,"lang":"mn","bichig":"ᠣᠷᠵᠢ","roman":"orǰi","cyrillic":["Орж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199925,"lang":"mn","bichig":"ᠣᠷᠵᠢᠨᠰᠦᠢᠷᠦᠩ","roman":"orǰinsüirüng","cyrillic":["Уржинсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":188679,"lang":"mn","bichig":"ᠣᠷᠵᠢᠬᠦ\u180Bᠦ","roman":"orǰiqü1ü","cyrillic":["Норжийхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":199924,"lang":"mn","bichig":"ᠣᠷᠵᠢᠭ","roman":"orǰiγ","cyrillic":["Уржиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212410,"lang":"mn","bichig":"ᠣᠷᠶᠣᠯ","roman":"oryol","cyrillic":["Орёл"],"en":"Oryol","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
 {"id":190499,"lang":"mn","bichig":"ᠣᠷᠻᠧᠨ\u180Bᠪᠧᠻ","roman":"orkhēn1bēkh","cyrillic":["Оркенбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212411,"lang":"mn","bichig":"ᠣᠷᠻᠧᠰᠲ\u180Bᠷ","roman":"orkhēst1r","cyrillic":["оркестр"],"en":"orchestra","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212412,"lang":"mn","bichig":"ᠣᠸᠢᠳ\u180B","roman":"owid1","cyrillic":["Овид"],"en":"Ovid","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":212413,"lang":"mn","bichig":"ᠣᠸᠢᠶᠧᠳᠣ\u180B","roman":"owiyēdo1","cyrillic":["Овьедо"],"en":"Oviedo","kind":"name","names":["city"],"within":{"city":[108943]},"status":"unchecked"}
+{"id":212414,"lang":"mn","bichig":"ᠣᠸᠣᠳ\u180B","roman":"owod1","cyrillic":["Овод"],"en":"The Gadfly","kind":"name","names":["book"],"status":"unchecked"}
 {"id":190959,"lang":"mn","bichig":"ᠣᠸᠦ\u180Bᠱᠨ","roman":"owü1šn","cyrillic":["Оушн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212415,"lang":"mn","bichig":"ᠣᠸᠧᠷᠨᠢ","roman":"owērni","cyrillic":["Овернь"],"en":"Auvergne","kind":"name","names":["region","province"],"within":{"region":[108958],"province":[108958]},"status":"unchecked"}
+{"id":212416,"lang":"mn","bichig":"ᠣᠸᠧᠷᠨᠢ᠆ᠷᠣᠨᠠ᠆ᠠᠯᠫ","roman":"owērni=rona=alp","cyrillic":["Овернь-Рона-Альп"],"en":"Auvergne-Rhône-Alpes","kind":"name","names":["province"],"within":{"province":[108958]},"status":"unchecked"}
 {"id":7197,"lang":"mn","bichig":"ᠣᠹᠢᠼᠡᠷ","roman":"oficer","cyrillic":["офицер"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":190960,"lang":"mn","bichig":"ᠣᠹᠢᠼᠧᠷ","roman":"oficēr","cyrillic":["Офицер"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212417,"lang":"mn","bichig":"ᠣᠹᠯᠠᠢᠨ\u180B","roman":"oflain1","cyrillic":["офлайн"],"en":"offline","kind":"word","pos":["adjective","adverb"],"status":"unchecked"}
 {"id":7198,"lang":"mn","bichig":"ᠣᠹᠰᠧᠲ","roman":"ofsēt","cyrillic":["офсэт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":7199,"lang":"mn","bichig":"ᠣᠹᠹᠢᠰ","roman":"offis","cyrillic":["оффис"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212418,"lang":"mn","bichig":"ᠣᠹᠹᠱᠣᠷ","roman":"offšor","cyrillic":["оффшор"],"en":"offshore","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":190095,"lang":"mn","bichig":"ᠣᠻᠠ","roman":"okha","cyrillic":["Окаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212419,"lang":"mn","bichig":"ᠣᠻᠠ","roman":"okha","cyrillic":["Ока"],"en":"Oka","kind":"name","names":["river"],"within":{"river":[109182]},"status":"unchecked"}
+{"id":212420,"lang":"mn","bichig":"ᠣᠻᠠ ᠭᠣᠷᠣᠳᠣᠸᠢᠻᠣᠸ","roman":"okha γorodowikhow","cyrillic":["Ока Городовиков"],"en":"Oka Gorodovikov","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":212421,"lang":"mn","bichig":"ᠣᠻᠠᠶᠠᠮᠠ","roman":"okhayama","cyrillic":["Окаяма"],"en":"Okayama","kind":"name","names":["city","province"],"within":{"city":[109030],"province":[109030]},"status":"unchecked"}
+{"id":212422,"lang":"mn","bichig":"ᠣᠻᠢᠨᠠᠸᠠ","roman":"okhinawa","cyrillic":["Окинава"],"en":"Okinawa","kind":"name","names":["province","island"],"within":{"province":[109030],"island":[109030]},"status":"unchecked"}
 {"id":190099,"lang":"mn","bichig":"ᠣᠻᠢᠨᠡᠨᠧᠲ\u180Bᠢ","roman":"okhinenēt1i","cyrillic":["Окинанэти"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190098,"lang":"mn","bichig":"ᠣᠻᠢᠶᠠᠨ","roman":"okhiyan","cyrillic":["Океан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190096,"lang":"mn","bichig":"ᠣᠻᠪᠠᠢ","roman":"okhbai","cyrillic":["Окбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212423,"lang":"mn","bichig":"ᠣᠻᠯᠠᠾᠣᠮᠠ","roman":"okhlahoma","cyrillic":["Оклахома"],"en":"Oklahoma","kind":"name","names":["province"],"within":{"province":[109266]},"status":"unchecked"}
+{"id":212424,"lang":"mn","bichig":"ᠣᠻᠯᠠᠾᠣᠮᠠ᠆ᠰᠢᠲ\u180Bᠢ","roman":"okhlahoma=sit1i","cyrillic":["Оклахома-Сити","Оклахома Сити"],"en":"Oklahoma City","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":212425,"lang":"mn","bichig":"ᠣᠻᠯᠧᠨ\u180Bᠳ\u180B","roman":"okhlēn1d1","cyrillic":["Окленд","Оклэнд"],"en":"Auckland","kind":"name","names":["city"],"within":{"city":[109147]},"status":"unchecked"}
 {"id":142741,"lang":"mn","bichig":"ᠣᠻᠰᠠᠨ\u180C\u180Eᠠ","roman":"okhsan2-a","cyrillic":["Оксана"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
 {"id":190100,"lang":"mn","bichig":"ᠣᠻᠰᠠᠨᠤ\u180B","roman":"okhsanu1","cyrillic":["Оксано"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212426,"lang":"mn","bichig":"ᠣᠻᠰᠢᠲ\u180Bᠠᠨ\u180B","roman":"okhsit1an1","cyrillic":["окситан"],"en":"Occitan","kind":"word","pos":["noun"],"names":["language"],"status":"unchecked"}
+{"id":212427,"lang":"mn","bichig":"ᠣᠻᠰᠢᠲ\u180Bᠠᠨᠢ","roman":"okhsit1ani","cyrillic":["Окситани"],"en":"Occitania","kind":"name","names":["province"],"within":{"province":[108958]},"status":"unchecked"}
+{"id":212428,"lang":"mn","bichig":"ᠣᠻᠰᠹᠣᠷᠳ\u180B","roman":"okhsford1","cyrillic":["Оксфорд"],"en":"Oxford","kind":"name","names":["city"],"within":{"city":[108962]},"status":"unchecked"}
+{"id":212429,"lang":"mn","bichig":"ᠣᠻᠰᠹᠣᠷᠳ\u180B\u180Eᠤᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"okhsford1-un yeke surγaγuli","cyrillic":["Оксфордын их сургууль","Оксфорд"],"en":"University of Oxford","kind":"name","names":["school"],"status":"unchecked"}
+{"id":212430,"lang":"mn","bichig":"ᠣᠻᠰᠹᠣᠷᠳ\u180Bᠱ\u180Cᠢᠷ","roman":"okhsford1šir","cyrillic":["Оксфордшир"],"en":"Oxfordshire","kind":"name","names":["province"],"within":{"province":[108962]},"status":"unchecked"}
 {"id":190101,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠠᠢ","roman":"okht1ai","cyrillic":["Октай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7200,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠠᠨ\u180B","roman":"okht1an1","cyrillic":["октан"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212431,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠠᠸ","roman":"okht1aw","cyrillic":["октав"],"en":"octave","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212432,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠠᠸᠢᠠᠨ\u180B","roman":"okht1awian1","cyrillic":["Октавиан"],"en":"Octavian","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":125753,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠢᠶᠠᠪᠷᠢ","roman":"okht1iyabri","cyrillic":["Октябрь","Октъябр","Октебрь"],"kind":"name","names":["person"],"bearers":875,"status":"unchecked"}
 {"id":146841,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠢᠶᠠᠪᠷᠢ","roman":"okht1iyabri","cyrillic":["Октябр"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":146842,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠢᠶᠠᠪᠷᠢ","roman":"okht1iyabri","cyrillic":["Октябръ"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":155881,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠢᠶᠠᠪᠷᠢ","roman":"okht1iyabri","cyrillic":["Октябарь"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":190102,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠢᠶᠠᠪᠷᠢ","roman":"okht1iyabri","cyrillic":["Октъябрь"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212433,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠢᠶᠠᠪᠷᠢ\u180Eᠶᠢᠨ ᠬᠤᠪᠢᠰᠬᠠᠯ","roman":"okht1iyabri-yin qubisqal","cyrillic":["Октябрийн хувьсгал"],"en":"October Revolution","kind":"name","names":["event"],"status":"unchecked"}
 {"id":142068,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠢᠶᠠᠪᠷᠢᠢᠨᠲᠤᠶᠠᠭ\u180B\u180Eᠠ","roman":"okht1iyabriintuyaγ1-a","cyrillic":["Октябрийнтуяа"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
 {"id":125754,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠢᠶᠠᠪᠷᠢᠢᠰᠠᠢᠬᠠᠨ","roman":"okht1iyabriisaiqan","cyrillic":["Октябрьсайхан"],"kind":"name","names":["person"],"origin":["mn","ru"],"bearers":1,"status":"unchecked"}
 {"id":125752,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠢᠶᠠᠪᠷᠢᠢᠲᠤᠶᠠᠭ\u180Eᠠ","roman":"okht1iyabriituyaγ-a","cyrillic":["Октябрьтуяа","Октябарьтуяа"],"kind":"name","names":["person"],"origin":["mn","ru"],"bearers":18,"status":"unchecked"}
@@ -4635,6 +4972,7 @@
 {"id":190104,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠢᠶᠠᠪᠷᠢᠰᠦ\u180Bᠷᠦᠩ","roman":"okht1iyabrisü1rüng","cyrillic":["Октябрсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":155882,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠢᠶᠠᠪᠷᠢᠳᠤᠶᠠᠭ\u180B\u180Eᠠ","roman":"okht1iyabriduyaγ1-a","cyrillic":["Октябртуяа"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":190106,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠢᠶᠠᠪᠷᠢᠳᠤᠶᠠᠭ\u180B\u180Eᠠ","roman":"okht1iyabriduyaγ1-a","cyrillic":["Октябрътуяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212434,"lang":"mn","bichig":"ᠣᠻᠲ\u180Bᠣᠪᠧᠷᠹᠧᠰᠲ","roman":"okht1obērfēst","cyrillic":["Октоберфест"],"en":"Oktoberfest","kind":"name","names":["holiday"],"status":"unchecked"}
 {"id":190105,"lang":"mn","bichig":"ᠣᠻᠲᠶᠠᠪᠷᠢᠾᠠᠨ","roman":"okhtyabrihan","cyrillic":["Октябрхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190097,"lang":"mn","bichig":"ᠣᠻᠳᠣᠣ","roman":"okhdoo","cyrillic":["Окдоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":7201,"lang":"mn","bichig":"ᠣᠻᠷᠠ","roman":"okhra","cyrillic":["окра"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -4645,4 +4983,8 @@
 {"id":190022,"lang":"mn","bichig":"ᠣᠽᠠᠷᠪᠧᠻ","roman":"ozarbēkh","cyrillic":["Озарбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":125720,"lang":"mn","bichig":"ᠣᠽᠢᠷᠠ","roman":"ozira","cyrillic":["Озира"],"kind":"name","names":["person"],"origin":["kk"],"bearers":3,"status":"unchecked"}
 {"id":7202,"lang":"mn","bichig":"ᠣᠽᠣᠨ","roman":"ozon","cyrillic":["озон"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":212435,"lang":"mn","bichig":"ᠣᠽᠣᠨ\u180B\u180Eᠤ ᠳᠠᠪᠬᠤᠷᠭ\u180Eᠠ","roman":"ozon1-u dabqurγ-a","cyrillic":["озоны давхарга"],"en":"ozone layer","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":212436,"lang":"mn","bichig":"ᠣᠽᠣᠨ\u180B\u180Eᠤ ᠴᠣᠭᠤᠷᠬᠠᠢ","roman":"ozon1-u čoγurqai","cyrillic":["озоны цоорхой"],"en":"ozone hole","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":190024,"lang":"mn","bichig":"ᠣᠽᠦᠲᠪᠧᠻ","roman":"ozütbēkh","cyrillic":["Озотбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":212437,"lang":"mn","bichig":"ᠣᠽᠮᠢᠱ ᠲᠧᠭᠢᠨ\u180B","roman":"ozmiš tēgin1","cyrillic":["Озмыш тегин"],"en":"Özmiş Khagan","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":212438,"lang":"mn","bichig":"ᠣᠾᠷᠢᠳ","roman":"ohrid","cyrillic":["Охрид"],"en":"Ohrid","kind":"name","names":["city"],"within":{"city":[109096]},"status":"unchecked"}

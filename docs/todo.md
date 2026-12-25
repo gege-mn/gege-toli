@@ -26,6 +26,11 @@ What is open. A line goes when it is done or decided.
   headwords of the first list show it (ам `aman`): should they be written without it, with
   `unstableN`, as морь `mori` is? They are listed in
   [spellings-to-check.md](spellings-to-check.md).
+- **Лувсан and its like in names of history** are `lubsang`, as the name of a person is; `lobsang`
+  is also met. Foreign х is `q` in some names and `h` in others (Харри `qarri`, Хайне `hainē`), and
+  Chinese жоу is `ǰou` as a word and first in a name, `ǰo1` last (Гуанжоу `γuwangǰo1`): which leads?
+- **урд** (3258) is `eurd1`, a slip, while every phrase has `urdu`; тарваган and сувдан show no н where
+  the phrases do (`tarbaγan`, `subudun`).
 - More spellings, each with what else is met: [spellings-to-check.md](spellings-to-check.md).
 
 ## The bichig of the site
@@ -37,6 +42,16 @@ What is open. A line goes when it is done or decided.
 
 ## The data
 
+- [names-to-check.tsv](names-to-check.tsv) has 1,841 names, sayings and terms that wait: little is written
+  of them, or their spelling is not known. What an editor finds right is added and its row taken out.
+- The entries of 2026-12-25 (from 210347 on) were each read once or agreed with a second list, and no editor has seen them: they are unchecked,
+  as nearly all of the dictionary is. A quick queue in which an editor confirms word after word
+  would help most.
+- A term with a name in it (Пифагорын теорем, Шинэ Зеланд доллар) has no place: the format keeps a word
+  that is not a name in lower case.
+- The state register of place names would settle the rivers, springs and mountains of Mongolia, which
+  are written here as the maps have them. The mapping agency has to be asked for it.
+- Entries of a kind that has few so far: streets, stars, caves, passes, villages.
 - Abbreviations the format has no place for: `-р`, `°C`, `см²`, `м²`, `км²`, `см³`, `м³`.
 - No form sets `within`, `code`, `origin`, `bearers` or `variantOf`, or a second thing
   that a name is of: the forms keep what

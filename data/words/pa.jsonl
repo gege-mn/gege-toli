@@ -17,22 +17,29 @@
 {"id":191349,"lang":"mn","bichig":"ᠫᠠᠨ\u180B\u180Aᠭᠦᠢᠦ","roman":"pan1_γüiü","cyrillic":["Паанхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191477,"lang":"mn","bichig":"ᠫᠠᠨ\u180Bᠭᠦ\u180Bᠦ","roman":"pan1γü1ü","cyrillic":["Панхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191475,"lang":"mn","bichig":"ᠫᠠᠨ\u180Bᠲ\u180Bᠦ\u180Bᠦ\u180B","roman":"pan1t1ü1ü1","cyrillic":["Пантуу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214918,"lang":"mn","bichig":"ᠫᠠᠨ\u180Bᠴᠠᠲ\u180Bᠠᠨ\u180Bᠲ\u180Bᠷᠠ","roman":"pan1čat1an1t1ra","cyrillic":["Панчатантра"],"en":"Panchatantra","kind":"name","names":["book"],"status":"unchecked"}
+{"id":214919,"lang":"mn","bichig":"ᠫᠠᠨ\u180Bᠵᠠᠪ","roman":"pan1ǰab","cyrillic":["Панжаб","Пунжаб","Пенжаб"],"en":"Punjab","kind":"name","names":["region","province"],"within":{"region":[109014,109160],"province":[109014,109160]},"status":"unchecked"}
+{"id":214920,"lang":"mn","bichig":"ᠫᠠᠨ\u180Bᠵᠠᠪᠢ","roman":"pan1ǰabi","cyrillic":["панжаби","пунжаби"],"en":"Punjabi","kind":"word","pos":["noun"],"names":["language"],"status":"unchecked"}
 {"id":191478,"lang":"mn","bichig":"ᠫᠠᠨ\u180Bᠶᠢ\u180Eᠠ","roman":"pan1yi-a","cyrillic":["Паня"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191466,"lang":"mn","bichig":"ᠫᠠᠨ\u180Bᠽᠢᠯᠠ","roman":"pan1zila","cyrillic":["Панзила"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191467,"lang":"mn","bichig":"ᠫᠠᠨ\u180Bᠽᠢᠷᠠ","roman":"pan1zira","cyrillic":["Панзира"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191468,"lang":"mn","bichig":"ᠫᠠᠨ\u180Bᠽᠤᠢᠷᠠ","roman":"pan1zuira","cyrillic":["Панзура"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191451,"lang":"mn","bichig":"ᠫᠠᠨᠠ","roman":"pana","cyrillic":["Пана"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":109151,"lang":"mn","bichig":"ᠫᠠᠨᠠᠮᠠ","roman":"panama","cyrillic":["Панам","Панама"],"en":"Panama","kind":"name","names":["country"],"code":"PA","status":"unchecked"}
+{"id":109151,"lang":"mn","bichig":"ᠫᠠᠨᠠᠮᠠ","roman":"panama","cyrillic":["Панам","Панама"],"en":"Panama","kind":"name","names":["country","capital"],"code":"PA","within":{"capital":[109151]},"status":"unchecked"}
+{"id":214921,"lang":"mn","bichig":"ᠫᠠᠨᠠᠮᠠ\u180Eᠶᠢᠨ ᠰᠤᠪᠠᠭ","roman":"panama-yin subaγ","cyrillic":["Панамын суваг"],"en":"Panama Canal","kind":"name","names":["water"],"within":{"water":[109151]},"status":"unchecked"}
 {"id":191453,"lang":"mn","bichig":"ᠫᠠᠨᠠᠯᠢᠾ","roman":"panalih","cyrillic":["Паналых"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214922,"lang":"mn","bichig":"ᠫᠠᠨᠠᠰᠣᠨᠢᠻ","roman":"panasonikh","cyrillic":["Панасоник"],"en":"Panasonic","kind":"name","names":["company"],"status":"unchecked"}
 {"id":143682,"lang":"mn","bichig":"ᠫᠠᠨᠠᠷ","roman":"panar","cyrillic":["Панар"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":191454,"lang":"mn","bichig":"ᠫᠠᠨᠠᠷᠠ","roman":"panara","cyrillic":["Панара"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191455,"lang":"mn","bichig":"ᠫᠠᠨᠠᠷᠭ\u180Bᠦ\u180Bᠯ","roman":"panarγ1ü1l","cyrillic":["Панаргүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191452,"lang":"mn","bichig":"ᠫᠠᠨᠡᠪᠸᠻ","roman":"panebwkh","cyrillic":["Панабек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127133,"lang":"mn","bichig":"ᠫᠠᠨᠢ","roman":"pani","cyrillic":["Пани"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
+{"id":214923,"lang":"mn","bichig":"ᠫᠠᠨᠢᠨᠢ","roman":"panini","cyrillic":["Панини"],"en":"Panini","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":191470,"lang":"mn","bichig":"ᠫᠠᠨᠢᠭᠠᠢ","roman":"paniγai","cyrillic":["Панигай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191469,"lang":"mn","bichig":"ᠫᠠᠨᠢᠶ\u180Eᠠ","roman":"paniy-a","cyrillic":["Паниа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191471,"lang":"mn","bichig":"ᠫᠠᠨᠢᠽᠠ","roman":"paniza","cyrillic":["Паниза"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191476,"lang":"mn","bichig":"ᠫᠠᠨᠦ\u180Bᠱᠻᠠ","roman":"panü1škha","cyrillic":["Пануушка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214924,"lang":"mn","bichig":"ᠫᠠᠨᠧᠸᠧᠵᠢᠰ","roman":"panēwēǰis","cyrillic":["Паневежис"],"en":"Panevėžys","kind":"name","names":["city"],"within":{"city":[109073]},"status":"unchecked"}
 {"id":127118,"lang":"mn","bichig":"ᠫᠠᠨᠮ\u180Eᠠ","roman":"panm-a","cyrillic":["Памаа"],"kind":"name","names":["person"],"origin":["bo"],"bearers":13,"status":"unchecked"}
 {"id":127120,"lang":"mn","bichig":"ᠫᠠᠨᠮᠠᠰᠦ\u180Bᠷᠦᠩ","roman":"panmasü1rüng","cyrillic":["Памаасүрэн"],"kind":"name","names":["person"],"origin":["bo"],"bearers":3,"status":"unchecked"}
 {"id":127119,"lang":"mn","bichig":"ᠫᠠᠨᠮᠠᠵᠠᠪ","roman":"panmaǰab","cyrillic":["Памаажав"],"kind":"name","names":["person"],"origin":["bo"],"bearers":3,"status":"unchecked"}
@@ -47,6 +54,7 @@
 {"id":127134,"lang":"mn","bichig":"ᠫᠠᠨᠰᠠᠯ","roman":"pansal","cyrillic":["Пансал"],"kind":"name","names":["person"],"origin":["bo"],"bearers":3,"status":"unchecked"}
 {"id":127136,"lang":"mn","bichig":"ᠫᠠᠨᠰᠠᠯᠮ\u180Eᠠ","roman":"pansalm-a","cyrillic":["Пансалмаа"],"kind":"name","names":["person"],"origin":["bo"],"bearers":2,"status":"unchecked"}
 {"id":127135,"lang":"mn","bichig":"ᠫᠠᠨᠰᠠᠯᠳᠤᠯᠮ\u180Eᠠ","roman":"pansaldulm-a","cyrillic":["Пансалдулам"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
+{"id":214925,"lang":"mn","bichig":"ᠫᠠᠨᠳᠠ","roman":"panda","cyrillic":["панда"],"en":"panda","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17590,"lang":"mn","bichig":"ᠫᠠᠨᠳᠠᠢᠬᠤ","roman":"pandaiqu","cyrillic":["пандайх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17591,"lang":"mn","bichig":"ᠫᠠᠨᠳᠠᠭᠠᠨᠠᠬᠤ","roman":"pandaγanaqu","cyrillic":["пандганах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17592,"lang":"mn","bichig":"ᠫᠠᠨᠳᠠᠭᠠᠷ","roman":"pandaγar","cyrillic":["пандгар"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -85,12 +93,18 @@
 {"id":191365,"lang":"mn","bichig":"ᠫᠠᠪᠤᠤᠳᠠᠢ","roman":"pabuudai","cyrillic":["Павуудай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127074,"lang":"mn","bichig":"ᠫᠠᠪᠧᠯ","roman":"pabēl","cyrillic":["Павел"],"kind":"name","names":["person"],"origin":["kk"],"bearers":8,"status":"unchecked"}
 {"id":191345,"lang":"mn","bichig":"ᠫᠠᠪᠯᠢᠭ","roman":"pabliγ","cyrillic":["Паавлиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214926,"lang":"mn","bichig":"ᠫᠠᠪᠯᠣ\u180B ᠨᠧᠷᠦ\u180Bᠳᠠ","roman":"pablo1 nērü1da","cyrillic":["Пабло Неруда"],"en":"Pablo Neruda","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":214927,"lang":"mn","bichig":"ᠫᠠᠫ","roman":"pap","cyrillic":["пап"],"en":"pope","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17607,"lang":"mn","bichig":"ᠫᠠᠫᠠᠢᠶ\u180Eᠠ","roman":"papaiy-a","cyrillic":["папайя"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17608,"lang":"mn","bichig":"ᠫᠠᠫᠢᠷᠦ\u180Bᠰ","roman":"papirü1s","cyrillic":["папирүс"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":214928,"lang":"mn","bichig":"ᠫᠠᠫᠦ\u180Bᠸᠠ","roman":"papü1wa","cyrillic":["Папуа"],"en":"Papua","kind":"name","names":["region","province"],"within":{"region":[109007],"province":[109007]},"status":"unchecked"}
+{"id":214929,"lang":"mn","bichig":"ᠫᠠᠫᠦ\u180Bᠸᠠ","roman":"papü1wa","cyrillic":["папуа"],"en":"Papuan","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":109156,"lang":"mn","bichig":"ᠫᠠᠫᠦ\u180Bᠸᠠ ᠰᠢᠨ\u180Eᠡ ᠭᠸᠢᠨᠧᠢ","roman":"papü1wa sin-e gwinēi","cyrillic":["Папуа Шинэ Гвиней"],"en":"Papua New Guinea","kind":"name","names":["country"],"code":"PG","status":"unchecked"}
 {"id":109157,"lang":"mn","bichig":"ᠫᠠᠫᠦ\u180Bᠸᠠ ᠰᠢᠨ\u180Eᠡ ᠭᠸᠢᠨᠧᠢ ᠤᠯᠤᠰ","roman":"papü1wa sin-e gwinēi ulus","cyrillic":["Папуа Шинэ Гвиней Улс"],"en":"Independent State of Papua New Guinea","kind":"name","names":["country"],"code":"PG","status":"unchecked"}
 {"id":17609,"lang":"mn","bichig":"ᠫᠠᠬ\u180Eᠠ","roman":"paq-a","cyrillic":["паах","пах"],"kind":"word","pos":["interjection"],"status":"unchecked"}
 {"id":17610,"lang":"mn","bichig":"ᠫᠠᠭ","roman":"paγ","cyrillic":["паг"],"kind":"word","pos":["adverb"],"status":"unchecked"}
+{"id":214930,"lang":"mn","bichig":"ᠫᠠᠭ ᠵᠣᠩ᠆ᠬᠢ","roman":"paγ ǰong=qi","cyrillic":["Паг Жон-хи","Пак Жон Хи"],"en":"Park Chung-hee","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":214931,"lang":"mn","bichig":"ᠫᠠᠭᠠᠨᠢᠨᠢ","roman":"paγanini","cyrillic":["Паганини"],"en":"Niccolò Paganini","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":17611,"lang":"mn","bichig":"ᠫᠠᠭᠠᠳᠠᠢᠬᠤ","roman":"paγadaiqu","cyrillic":["паадайх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17612,"lang":"mn","bichig":"ᠫᠠᠭᠠᠳᠠᠭ","roman":"paγadaγ","cyrillic":["паадга"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":17613,"lang":"mn","bichig":"ᠫᠠᠭᠠᠳᠠᠭᠠᠨᠠᠬᠤ","roman":"paγadaγanaqu","cyrillic":["паадганах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -116,6 +130,7 @@
 {"id":191412,"lang":"mn","bichig":"ᠫᠠᠭᠨ\u180C\u180Eᠠ","roman":"paγn2-a","cyrillic":["Пагнаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127077,"lang":"mn","bichig":"ᠫᠠᠭᠪᠠ","roman":"paγba","cyrillic":["Пагва","Пагваа"],"kind":"name","names":["person"],"origin":["bo"],"bearers":9,"status":"unchecked"}
 {"id":191354,"lang":"mn","bichig":"ᠫᠠᠭᠪᠠ","roman":"paγba","cyrillic":["Паваг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214932,"lang":"mn","bichig":"ᠫᠠᠭᠪᠠ ᠯᠠᠮ\u180Eᠠ","roman":"paγba lam-a","cyrillic":["Пагва лам"],"en":"Phagpa","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":17629,"lang":"mn","bichig":"ᠫᠠᠭᠪᠠᠢᠬᠤ","roman":"paγbaiqu","cyrillic":["пагвайх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":191387,"lang":"mn","bichig":"ᠫᠠᠭᠪᠠᠨ","roman":"paγban","cyrillic":["Пагваан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191388,"lang":"mn","bichig":"ᠫᠠᠭᠪᠠᠨ\u180Cᠵᠠᠮᠴᠤ","roman":"paγban2ǰamču","cyrillic":["Пагваанжамц"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -214,7 +229,10 @@
 {"id":191348,"lang":"mn","bichig":"ᠫᠠᠮᠠᠵᠠᠪ","roman":"pamaǰab","cyrillic":["Паамаажав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191747,"lang":"mn","bichig":"ᠫᠠᠮᠠᠸᠡᠩᠳᠢ","roman":"pamawengdi","cyrillic":["Пэмавангди"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191448,"lang":"mn","bichig":"ᠫᠠᠮᠢᠷ","roman":"pamir","cyrillic":["Памир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214933,"lang":"mn","bichig":"ᠫᠠᠮᠢᠷ","roman":"pamir","cyrillic":["Памир"],"en":"Pamir","kind":"name","names":["range"],"within":{"range":[108819,108904,109034,109239]},"status":"unchecked"}
+{"id":214934,"lang":"mn","bichig":"ᠫᠠᠮᠢᠷ","roman":"pamir","cyrillic":["памир"],"en":"Pamiri","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":156105,"lang":"mn","bichig":"ᠫᠠᠮᠤᠤ","roman":"pamuu","cyrillic":["Паамуу"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":214935,"lang":"mn","bichig":"ᠫᠠᠮᠦ\u180Bᠻᠻᠠᠯᠧ","roman":"pamü1khkhalē","cyrillic":["Памуккале"],"en":"Pamukkale","kind":"name","names":["place"],"within":{"place":[109252]},"status":"unchecked"}
 {"id":191447,"lang":"mn","bichig":"ᠫᠠᠮᠪᠠ","roman":"pamba","cyrillic":["Памбаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17642,"lang":"mn","bichig":"ᠫᠠᠮᠪᠠᠢᠬᠤ","roman":"pambaiqu","cyrillic":["памбайх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":127121,"lang":"mn","bichig":"ᠫᠠᠮᠪᠠᠭ\u180Eᠠ","roman":"pambaγ-a","cyrillic":["Памбага"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -223,6 +241,8 @@
 {"id":17645,"lang":"mn","bichig":"ᠫᠠᠮᠪᠠᠭᠠᠷᠳᠠᠬᠤ","roman":"pambaγardaqu","cyrillic":["памбагардах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17646,"lang":"mn","bichig":"ᠫᠠᠮᠪᠠᠯᠵᠠᠬᠤ","roman":"pambalǰaqu","cyrillic":["памбалзах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":191450,"lang":"mn","bichig":"ᠫᠠᠮᠫᠠᠷᠭ\u180B\u180Eᠠ","roman":"pamparγ1-a","cyrillic":["Пампаргаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214936,"lang":"mn","bichig":"ᠫᠠᠮᠫᠧᠷᠰ","roman":"pampērs","cyrillic":["памперс"],"en":"disposable nappy","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":214937,"lang":"mn","bichig":"ᠫᠠᠮᠫᠯᠣᠨᠠ","roman":"pamplona","cyrillic":["Памплона"],"en":"Pamplona","kind":"name","names":["city"],"within":{"city":[108943]},"status":"unchecked"}
 {"id":127127,"lang":"mn","bichig":"ᠫᠠᠮᠬᠦ\u180Bᠦ","roman":"pamqü1ü","cyrillic":["Памхүү"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":1,"status":"unchecked"}
 {"id":127126,"lang":"mn","bichig":"ᠫᠠᠮᠰᠦ\u180Bᠷᠦᠩ","roman":"pamsü1rüng","cyrillic":["Памсүрэн"],"kind":"name","names":["person"],"origin":["bo"],"bearers":6,"status":"unchecked"}
 {"id":127122,"lang":"mn","bichig":"ᠫᠠᠮᠳᠠᠨ","roman":"pamdan","cyrillic":["Памдан"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
@@ -262,22 +282,33 @@
 {"id":127113,"lang":"mn","bichig":"ᠫᠠᠯᠠᠮᠴᠣᠣ","roman":"palamčoo","cyrillic":["Паламцоо"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":127108,"lang":"mn","bichig":"ᠫᠠᠯᠠᠮᠵᠠᠪ","roman":"palamǰab","cyrillic":["Паламжав","Палмаажав"],"kind":"name","names":["person"],"origin":["bo"],"bearers":7,"status":"unchecked"}
 {"id":17657,"lang":"mn","bichig":"ᠫᠠᠯᠠᠲ","roman":"palat","cyrillic":["палат"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":214938,"lang":"mn","bichig":"ᠫᠠᠯᠠᠸᠠᠨ\u180B","roman":"palawan1","cyrillic":["Палаван"],"en":"Palawan","kind":"name","names":["province","island"],"within":{"province":[109158],"island":[109158]},"status":"unchecked"}
 {"id":17658,"lang":"mn","bichig":"ᠫᠠᠯᠡᠤᠨᠲᠤᠯᠤᠭᠢ","roman":"paleuntuluγi","cyrillic":["палеонтологи"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17659,"lang":"mn","bichig":"ᠫᠠᠯᠡᠤᠨᠲᠤᠯᠤᠭᠢᠴᠢ","roman":"paleuntuluγiči","cyrillic":["палеонтологич"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17660,"lang":"mn","bichig":"ᠫᠠᠯᠡᠤᠭᠡᠨ","roman":"paleuγen","cyrillic":["палеоген"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191445,"lang":"mn","bichig":"ᠫᠠᠯᠢ","roman":"pali","cyrillic":["Паль"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214939,"lang":"mn","bichig":"ᠫᠠᠯᠢ","roman":"pali","cyrillic":["пали","паали"],"en":"Pali","kind":"word","pos":["noun"],"names":["language"],"status":"unchecked"}
 {"id":17661,"lang":"mn","bichig":"ᠫᠠᠯᠢᠢᠬᠤ","roman":"paliiqu","cyrillic":["палийх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":191439,"lang":"mn","bichig":"ᠫᠠᠯᠢᠨ\u180Eᠠ","roman":"palin-a","cyrillic":["Палийнаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191438,"lang":"mn","bichig":"ᠫᠠᠯᠢᠭ","roman":"paliγ","cyrillic":["Палиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17662,"lang":"mn","bichig":"ᠫᠠᠯᠢᠭᠠᠷ","roman":"paliγar","cyrillic":["палигар"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":17663,"lang":"mn","bichig":"ᠫᠠᠯᠢᠭᠠᠷᠳᠠᠬᠤ","roman":"paliγardaqu","cyrillic":["палигардах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17664,"lang":"mn","bichig":"ᠫᠠᠯᠢᠭᠠᠷᠳᠠᠭᠤ","roman":"paliγardaγu","cyrillic":["палигардуу"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":214940,"lang":"mn","bichig":"ᠫᠠᠯᠢᠮᠠ","roman":"palima","cyrillic":["Пальма"],"en":"Palma","kind":"name","names":["city"],"within":{"city":[108943]},"status":"unchecked"}
+{"id":214941,"lang":"mn","bichig":"ᠫᠠᠯᠢᠮᠢᠷᠠ","roman":"palimira","cyrillic":["Пальмира","Пальмир"],"en":"Palmyra","kind":"name","names":["city","monument"],"within":{"city":[109226],"monument":[109226]},"status":"unchecked"}
 {"id":191446,"lang":"mn","bichig":"ᠫᠠᠯᠢᠱᠠᠭᠳᠤᠷ","roman":"pališaγdur","cyrillic":["Пальшагдар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17665,"lang":"mn","bichig":"ᠫᠠᠯᠢᠲ\u180Bᠤ\u180B","roman":"palit1u1","cyrillic":["пальто"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17666,"lang":"mn","bichig":"ᠫᠠᠯᠢᠲ\u180Bᠤᠨ\u180B","roman":"palit1un1","cyrillic":["пальтон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191440,"lang":"mn","bichig":"ᠫᠠᠯᠢᠶᠤ","roman":"paliyu","cyrillic":["Палиу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214942,"lang":"mn","bichig":"ᠫᠠᠯᠣ\u180B ᠠᠯᠲ\u180Bᠣ\u180B","roman":"palo1 alt1o1","cyrillic":["Пало Алто"],"en":"Palo Alto","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":214943,"lang":"mn","bichig":"ᠫᠠᠯᠦ\u180B","roman":"palü1","cyrillic":["Палу"],"en":"Palu","kind":"name","names":["city"],"within":{"city":[109007]},"status":"unchecked"}
+{"id":214944,"lang":"mn","bichig":"ᠫᠠᠯᠧᠣᠨ\u180Bᠲ\u180Bᠣᠯᠣᠭᠢ\u180Eᠶᠢᠨ ᠬᠦᠷᠢᠶᠡᠯᠡᠩ","roman":"palēon1t1oloγi-yin küriyeleng","cyrillic":["Палеонтологийн хүрээлэн","Палеонтологи, геологийн хүрээлэн"],"en":"Institute of Paleontology","kind":"name","names":["school"],"status":"unchecked"}
+{"id":214945,"lang":"mn","bichig":"ᠫᠠᠯᠧᠮᠪᠠᠩ","roman":"palēmbang","cyrillic":["Палембанг","Палембан"],"en":"Palembang","kind":"name","names":["city"],"within":{"city":[109007]},"status":"unchecked"}
 {"id":109167,"lang":"mn","bichig":"ᠫᠠᠯᠧᠰᠲ\u180Bᠢᠨ\u180B","roman":"palēst1in1","cyrillic":["Палестин"],"en":"Palestine","kind":"name","names":["country"],"code":"PS","status":"unchecked"}
+{"id":214946,"lang":"mn","bichig":"ᠫᠠᠯᠧᠰᠲ\u180Bᠢᠨ\u180B","roman":"palēst1in1","cyrillic":["палестин"],"en":"Palestinian","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":109168,"lang":"mn","bichig":"ᠫᠠᠯᠧᠰᠲ\u180Bᠢᠨ\u180B ᠤᠯᠤᠰ","roman":"palēst1in1 ulus","cyrillic":["Палестин Улс"],"en":"State of Palestine","kind":"name","names":["country"],"code":"PS","status":"unchecked"}
+{"id":214947,"lang":"mn","bichig":"ᠫᠠᠯᠧᠰᠲ\u180Bᠢᠨ\u180B\u180Eᠢ ᠴᠢᠯᠦᠭᠡᠯᠡᠬᠦ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"palēst1in1-i čilügelekü baiγululγ-a","cyrillic":["Палестиныг Чөлөөлөх Байгууллага"],"short":["ПЧБ"],"en":"Palestine Liberation Organization","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":214948,"lang":"mn","bichig":"ᠫᠠᠯᠧᠷᠮᠣ\u180B","roman":"palērmo1","cyrillic":["Палермо"],"en":"Palermo","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
 {"id":17667,"lang":"mn","bichig":"ᠫᠠᠯᠪᠢᠢᠬᠤ","roman":"palbiiqu","cyrillic":["палбийх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17668,"lang":"mn","bichig":"ᠫᠠᠯᠪᠢᠢᠯᠭᠠᠬᠤ","roman":"palbiilγaqu","cyrillic":["палбийлгах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17669,"lang":"mn","bichig":"ᠫᠠᠯᠪᠢᠭᠠᠷ","roman":"palbiγar","cyrillic":["палбигар"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -294,7 +325,11 @@
 {"id":17680,"lang":"mn","bichig":"ᠫᠠᠯᠬᠠᠭᠠᠷᠳᠠᠭᠤ","roman":"palqaγardaγu","cyrillic":["палхгардуу"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":17681,"lang":"mn","bichig":"ᠫᠠᠯᠬᠠᠯᠵᠠᠬᠤ","roman":"palqalǰaqu","cyrillic":["палхалзах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":127114,"lang":"mn","bichig":"ᠫᠠᠯᠬᠦ\u180Bᠦ","roman":"palqü1ü","cyrillic":["Палхүү"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
+{"id":214949,"lang":"mn","bichig":"ᠫᠠᠯᠮ ᠠᠷᠠᠯ","roman":"palm aral","cyrillic":["Палм арал"],"en":"Palm Jumeirah","kind":"name","names":["island"],"within":{"island":[108816]},"status":"unchecked"}
+{"id":214950,"lang":"mn","bichig":"ᠫᠠᠯᠮ ᠪᠢᠴ","roman":"palm bič","cyrillic":["Палм Бич"],"en":"Palm Beach","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":127103,"lang":"mn","bichig":"ᠫᠠᠯᠮᠠ","roman":"palma","cyrillic":["Палам","Палма","Палмаа"],"kind":"name","names":["person"],"origin":["bo"],"bearers":55,"status":"unchecked"}
+{"id":214951,"lang":"mn","bichig":"ᠫᠠᠯᠯᠠᠳᠢ","roman":"palladi","cyrillic":["паллади"],"en":"palladium","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":214952,"lang":"mn","bichig":"ᠫᠠᠯᠯᠠᠳᠢ ᠻᠠᠹᠠᠷᠣᠸ","roman":"palladi khafarow","cyrillic":["Палладий Кафаров","Пётр Кафаров"],"en":"Palladius Kafarov","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":17682,"lang":"mn","bichig":"ᠫᠠᠯᠲᠠᠭ","roman":"paltaγ","cyrillic":["палтга"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":17683,"lang":"mn","bichig":"ᠫᠠᠯᠲᠠᠭᠠᠢ","roman":"paltaγai","cyrillic":["палтгай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":17684,"lang":"mn","bichig":"ᠫᠠᠯᠲᠠᠭᠠᠨᠠᠬᠤ","roman":"paltaγanaqu","cyrillic":["палтганах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -316,6 +351,8 @@
 {"id":17692,"lang":"mn","bichig":"ᠫᠠᠰ","roman":"pas","cyrillic":["пас"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":104566,"lang":"mn","bichig":"ᠫᠠᠰ ᠫᠢᠰ","roman":"pas pis","cyrillic":["пас пис"],"kind":"pair","pos":["mimetic"],"status":"unchecked"}
 {"id":104567,"lang":"mn","bichig":"ᠫᠠᠰ ᠫᠦᠰ","roman":"pas püs","cyrillic":["пас пүс"],"kind":"pair","pos":["mimetic"],"status":"unchecked"}
+{"id":214953,"lang":"mn","bichig":"ᠫᠠᠰᠠᠳᠧᠨᠠ","roman":"pasadēna","cyrillic":["Пасадена"],"en":"Pasadena","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":214954,"lang":"mn","bichig":"ᠫᠠᠰᠠᠷᠭᠠᠳᠠ","roman":"pasarγada","cyrillic":["Пасаргада"],"en":"Pasargadae","kind":"name","names":["monument"],"within":{"monument":[109019]},"status":"unchecked"}
 {"id":17693,"lang":"mn","bichig":"ᠫᠠᠰᠢᠶᠠᠨ\u180Bᠰ","roman":"pasiyan1s","cyrillic":["пасьянс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17694,"lang":"mn","bichig":"ᠫᠠᠰᠫᠤᠷᠲ","roman":"paspurt","cyrillic":["паспорт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17695,"lang":"mn","bichig":"ᠫᠠᠰᠫᠤᠷᠲᠵᠢᠬᠤ","roman":"paspurtǰiqu","cyrillic":["паспортжих"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -324,12 +361,19 @@
 {"id":17698,"lang":"mn","bichig":"ᠫᠠᠰᠰᠣᠸᠧᠷ","roman":"passowēr","cyrillic":["пассовер"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17699,"lang":"mn","bichig":"ᠫᠠᠰᠲ\u180Bᠠ","roman":"past1a","cyrillic":["паста"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17700,"lang":"mn","bichig":"ᠫᠠᠰᠲ\u180Bᠤᠷ","roman":"past1ur","cyrillic":["пастор"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":214955,"lang":"mn","bichig":"ᠫᠠᠰᠲ\u180Bᠧᠷᠨᠠᠻ","roman":"past1ērnakh","cyrillic":["Пастернак"],"en":"Boris Pasternak","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":214956,"lang":"mn","bichig":"ᠫᠠᠰᠻᠠᠯᠢ","roman":"paskhali","cyrillic":["Паскаль"],"en":"Blaise Pascal","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":214957,"lang":"mn","bichig":"ᠫᠠᠰᠾᠠ ᠠᠷᠠᠯ","roman":"pasha aral","cyrillic":["Пасха арал"],"en":"Easter Island","kind":"name","names":["island"],"within":{"island":[108900]},"status":"unchecked"}
 {"id":127150,"lang":"mn","bichig":"ᠫᠠᠱᠻ\u180Eᠠ","roman":"paškh-a","cyrillic":["Пашка"],"kind":"name","names":["person"],"origin":["ru"],"bearers":12,"status":"unchecked"}
 {"id":191352,"lang":"mn","bichig":"ᠫᠠᠱᠻᠠ","roman":"paškha","cyrillic":["Паашка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":149916,"lang":"mn","bichig":"ᠫᠠᠲ\u180Bᠢᠬᠠ","roman":"pat1iqa","cyrillic":["Патиха"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":146908,"lang":"mn","bichig":"ᠫᠠᠲ\u180Bᠢᠮᠠ","roman":"pat1ima","cyrillic":["Патима"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":191495,"lang":"mn","bichig":"ᠫᠠᠲ\u180Bᠢᠮᠠ","roman":"pat1ima","cyrillic":["Патимаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191496,"lang":"mn","bichig":"ᠫᠠᠲ\u180Bᠢᠷᠠᠢ","roman":"pat1irai","cyrillic":["Патирай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214958,"lang":"mn","bichig":"ᠫᠠᠲ\u180Bᠧᠨ\u180Bᠲ","roman":"pat1ēn1t","cyrillic":["патент"],"en":"patent","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":214959,"lang":"mn","bichig":"ᠫᠠᠲ\u180Bᠨᠠ","roman":"pat1na","cyrillic":["Патна"],"en":"Patna","kind":"name","names":["city"],"within":{"city":[109014]},"status":"unchecked"}
+{"id":214960,"lang":"mn","bichig":"ᠫᠠᠲ\u180Bᠲ\u180Bᠠᠶ\u180Eᠠ","roman":"pat1t1ay-a","cyrillic":["Паттая"],"en":"Pattaya","kind":"name","names":["city"],"within":{"city":[109237]},"status":"unchecked"}
+{"id":214961,"lang":"mn","bichig":"ᠫᠠᠲ\u180Bᠷᠠ","roman":"pat1ra","cyrillic":["Патра","Патрас"],"en":"Patras","kind":"name","names":["city"],"within":{"city":[108987]},"status":"unchecked"}
 {"id":191499,"lang":"mn","bichig":"ᠫᠠᠲᠬᠠᠨ","roman":"patqan","cyrillic":["Патхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":149917,"lang":"mn","bichig":"ᠫᠠᠲᠱᠠ","roman":"patša","cyrillic":["Патша"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":191500,"lang":"mn","bichig":"ᠫᠠᠲᠱᠠᠬᠠᠨ","roman":"patšaqan","cyrillic":["Патшахан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -345,6 +389,8 @@
 {"id":156104,"lang":"mn","bichig":"ᠫᠠᠳᠠᠮᠪᠠ","roman":"padamba","cyrillic":["Паадамба"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":191415,"lang":"mn","bichig":"ᠫᠠᠳᠠᠵᠢ","roman":"padaǰi","cyrillic":["Падаж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17704,"lang":"mn","bichig":"ᠫᠠᠳᠠᠷ","roman":"padar","cyrillic":["падар"],"kind":"word","status":"unchecked"}
+{"id":214962,"lang":"mn","bichig":"ᠫᠠᠳᠦ\u180Bᠸᠠ","roman":"padü1wa","cyrillic":["Падуа","Падова"],"en":"Padua","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
+{"id":214963,"lang":"mn","bichig":"ᠫᠠᠳᠧᠷᠪᠣᠷᠨ\u180B","roman":"padērborn1","cyrillic":["Падерборн"],"en":"Paderborn","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
 {"id":191416,"lang":"mn","bichig":"ᠫᠠᠳᠮᠢ","roman":"padmi","cyrillic":["Падмэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":146907,"lang":"mn","bichig":"ᠫᠠᠴᠠᠢ","roman":"pačai","cyrillic":["Паацай"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":17705,"lang":"mn","bichig":"ᠫᠠᠴᠢᠭᠢ","roman":"pačiγi","cyrillic":["пачиг"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
@@ -361,12 +407,22 @@
 {"id":191501,"lang":"mn","bichig":"ᠫᠠᠶᠠᠨ","roman":"payan","cyrillic":["Паян"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17710,"lang":"mn","bichig":"ᠫᠠᠷ","roman":"par","cyrillic":["пар"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":191480,"lang":"mn","bichig":"ᠫᠠᠷᠠᠨ\u180Bᠴᠣᠣ","roman":"paran1čoo","cyrillic":["Паранцоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214964,"lang":"mn","bichig":"ᠫᠠᠷᠠᠨᠠ","roman":"parana","cyrillic":["Парана"],"en":"Paraná","kind":"name","names":["city","province","river"],"within":{"city":[108831],"province":[108868],"river":[108831,108868,109173]},"status":"unchecked"}
+{"id":214965,"lang":"mn","bichig":"ᠫᠠᠷᠠᠪᠣᠯ","roman":"parabol","cyrillic":["парабол"],"en":"parabola","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":109173,"lang":"mn","bichig":"ᠫᠠᠷᠠᠭᠸᠠᠢ","roman":"paraγwai","cyrillic":["Парагвай"],"en":"Paraguay","kind":"name","names":["country"],"code":"PY","status":"unchecked"}
+{"id":214966,"lang":"mn","bichig":"ᠫᠠᠷᠠᠮᠠᠷᠢᠪᠣ","roman":"paramaribo","cyrillic":["Парамарибо"],"en":"Paramaribo","kind":"name","names":["capital"],"within":{"capital":[109216]},"status":"unchecked"}
 {"id":17711,"lang":"mn","bichig":"ᠫᠠᠷᠠᠮᠡᠲᠷ","roman":"parametr","cyrillic":["параметр"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":127073,"lang":"mn","bichig":"ᠫᠠᠷᠠᠯ","roman":"paral","cyrillic":["Паарал"],"kind":"name","names":["person"],"origin":["kk"],"bearers":2,"status":"unchecked"}
+{"id":214967,"lang":"mn","bichig":"ᠫᠠᠷᠠᠯᠢᠮᠫ\u180Eᠤᠨ ᠨᠠᠭᠠᠳᠤᠮ","roman":"paralimp-un naγadum","cyrillic":["Паралимпын наадам"],"en":"Paralympic Games","kind":"name","names":["event"],"status":"unchecked"}
+{"id":214968,"lang":"mn","bichig":"ᠫᠠᠷᠠᠯᠯᠧᠯ","roman":"parallēl","cyrillic":["параллель"],"en":"parallel","kind":"word","pos":["noun","adjective"],"status":"unchecked"}
+{"id":214969,"lang":"mn","bichig":"ᠫᠠᠷᠠᠯᠯᠧᠯ ᠰᠢᠯᠤᠭᠤᠨ","roman":"parallēl siluγun","cyrillic":["параллель шулуун"],"en":"parallel lines","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":214970,"lang":"mn","bichig":"ᠫᠠᠷᠠᠯᠯᠧᠯᠣᠭ\u180Cᠷᠠᠮᠮ","roman":"parallēloγ2ramm","cyrillic":["параллелограмм"],"en":"parallelogram","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":127142,"lang":"mn","bichig":"ᠫᠠᠷᠠᠰᠠᠲ","roman":"parasat","cyrillic":["Парасат"],"kind":"name","names":["person"],"origin":["kk"],"bearers":43,"status":"unchecked"}
+{"id":214971,"lang":"mn","bichig":"ᠫᠠᠷᠠᠰᠧᠯ","roman":"parasēl","cyrillic":["Парасел"],"en":"Paracel Islands","kind":"name","names":["island"],"status":"unchecked"}
 {"id":127143,"lang":"mn","bichig":"ᠫᠠᠷᠠᠲ\u180Bᠬᠠᠨ","roman":"parat1qan","cyrillic":["Паратхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":2,"status":"unchecked"}
 {"id":191479,"lang":"mn","bichig":"ᠫᠠᠷᠠᠲᠾᠠᠨ","roman":"parathan","cyrillic":["Парадхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214972,"lang":"mn","bichig":"ᠫᠠᠷᠠᠹᠢᠨ\u180B","roman":"parafin1","cyrillic":["парафин"],"en":"paraffin","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":214973,"lang":"mn","bichig":"ᠫᠠᠷᠠᠼᠧᠲ\u180Bᠠᠮᠣᠯ","roman":"paracēt1amol","cyrillic":["парацетамол"],"en":"paracetamol","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17712,"lang":"mn","bichig":"ᠫᠠᠷᠠᠽᠢᠲ","roman":"parazit","cyrillic":["паразит"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191485,"lang":"mn","bichig":"ᠫᠠᠷᠢᠨᠠ","roman":"parina","cyrillic":["Парина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191559,"lang":"mn","bichig":"ᠫᠠᠷᠢᠨᠯᠠᠢ","roman":"parinlai","cyrillic":["Пирлай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -383,8 +439,13 @@
 {"id":191481,"lang":"mn","bichig":"ᠫᠠᠷᠢᠭ\u180Eᠠ","roman":"pariγ-a","cyrillic":["Парига"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191482,"lang":"mn","bichig":"ᠫᠠᠷᠢᠭᠠᠲ","roman":"pariγat","cyrillic":["Паригат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156110,"lang":"mn","bichig":"ᠫᠠᠷᠢᠯᠠᠱ","roman":"parilaš","cyrillic":["Парилаш"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
-{"id":17716,"lang":"mn","bichig":"ᠫᠠᠷᠢᠰ","roman":"paris","cyrillic":["Парис"],"en":"Paris","kind":"name","names":["capital"],"status":"unchecked"}
+{"id":17716,"lang":"mn","bichig":"ᠫᠠᠷᠢᠰ","roman":"paris","cyrillic":["Парис"],"en":"Paris","kind":"name","names":["capital"],"within":{"capital":[108958]},"status":"unchecked"}
 {"id":191486,"lang":"mn","bichig":"ᠫᠠᠷᠢᠰ","roman":"paris","cyrillic":["Парис"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214974,"lang":"mn","bichig":"ᠫᠠᠷᠢᠰ\u180Eᠤᠨ ᠣᠯᠢᠮᠫ","roman":"paris-un olimp","cyrillic":["Парисын олимп"],"en":"Paris Olympics","kind":"name","names":["event"],"status":"unchecked"}
+{"id":214975,"lang":"mn","bichig":"ᠫᠠᠷᠢᠰ\u180Eᠤᠨ ᠬᠡᠯᠡᠯᠴᠡᠭᠡᠷ","roman":"paris-un kelelčeger","cyrillic":["Парисын хэлэлцээр"],"en":"Paris Agreement","kind":"name","names":["event"],"status":"unchecked"}
+{"id":214976,"lang":"mn","bichig":"ᠫᠠᠷᠢᠰ\u180Eᠤᠨ ᠳ\u180Bᠠᠷ\u180Eᠠ ᠡᠬᠡ\u180Eᠶᠢᠨ ᠰᠦᠮ\u180Eᠡ","roman":"paris-un d1ar-a eke-yin süm-e","cyrillic":["Парисын Дарь эхийн сүм"],"en":"Notre-Dame de Paris","kind":"name","names":["temple"],"within":{"temple":[108958]},"status":"unchecked"}
+{"id":214977,"lang":"mn","bichig":"ᠫᠠᠷᠢᠰ\u180Eᠤᠨ ᠳᠠᠷᠢ ᠡᠬᠡ\u180Eᠶᠢᠨ ᠰᠦᠮ\u180Eᠡ","roman":"paris-un dari eke-yin süm-e","cyrillic":["Парисын дарь эхийн сүм"],"en":"The Hunchback of Notre-Dame","kind":"name","names":["book"],"status":"unchecked"}
+{"id":214978,"lang":"mn","bichig":"ᠫᠠᠷᠢᠰ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"paris-un yeke surγaγuli","cyrillic":["Парисын их сургууль"],"en":"University of Paris","kind":"name","names":["school"],"status":"unchecked"}
 {"id":191484,"lang":"mn","bichig":"ᠫᠠᠷᠢᠳᠠ","roman":"parida","cyrillic":["Парийдаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191483,"lang":"mn","bichig":"ᠫᠠᠷᠢᠳᠠᠱ","roman":"paridaš","cyrillic":["Паридаш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17717,"lang":"mn","bichig":"ᠫᠠᠷᠢᠻ","roman":"parikh","cyrillic":["парик"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -393,6 +454,7 @@
 {"id":127147,"lang":"mn","bichig":"ᠫᠠᠷᠤᠸᠠᠷ","roman":"paruwar","cyrillic":["Паруар"],"kind":"name","names":["person"],"origin":["kk"],"bearers":2,"status":"unchecked"}
 {"id":191491,"lang":"mn","bichig":"ᠫᠠᠷᠦ\u180Bᠽᠠ","roman":"parü1za","cyrillic":["Паруза"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191492,"lang":"mn","bichig":"ᠫᠠᠷᠦ\u180Bᠾᠢ","roman":"parü1hi","cyrillic":["Парухи"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214979,"lang":"mn","bichig":"ᠫᠠᠷᠨᠠᠰ","roman":"parnas","cyrillic":["Парнас"],"en":"Parnassus","kind":"name","names":["mountain"],"within":{"mountain":[108987]},"status":"unchecked"}
 {"id":191490,"lang":"mn","bichig":"ᠫᠠᠷᠫᠢᠨ","roman":"parpin","cyrillic":["Парпин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127148,"lang":"mn","bichig":"ᠫᠠᠷᠬᠠᠲ","roman":"parqat","cyrillic":["Пархат"],"kind":"name","names":["person"],"origin":["kk"],"bearers":4,"status":"unchecked"}
 {"id":17718,"lang":"mn","bichig":"ᠫᠠᠷᠭᠢᠬᠤ","roman":"parγiqu","cyrillic":["паргих"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -400,6 +462,7 @@
 {"id":17720,"lang":"mn","bichig":"ᠫᠠᠷᠭᠢᠶᠠᠲᠤᠬᠤ","roman":"parγiyatuqu","cyrillic":["паргиатах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17721,"lang":"mn","bichig":"ᠫᠠᠷᠭᠢᠶᠠᠳᠠᠭᠤ","roman":"parγiyadaγu","cyrillic":["паргиадуу"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":191350,"lang":"mn","bichig":"ᠫᠠᠷᠮ\u180Eᠠ","roman":"parm-a","cyrillic":["Паарам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214980,"lang":"mn","bichig":"ᠫᠠᠷᠮᠠ","roman":"parma","cyrillic":["Парма"],"en":"Parma","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
 {"id":127144,"lang":"mn","bichig":"ᠫᠠᠷᠮᠧᠨ","roman":"parmēn","cyrillic":["Пармен"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":17722,"lang":"mn","bichig":"ᠫᠠᠷᠯᠠᠮᠧᠨ\u180Bᠲ","roman":"parlamēn1t","cyrillic":["парламент"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17723,"lang":"mn","bichig":"ᠫᠠᠷᠯᠢᠢᠬᠤ","roman":"parliiqu","cyrillic":["парлийх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -414,23 +477,33 @@
 {"id":17729,"lang":"mn","bichig":"ᠫᠠᠷᠴᠢᠭᠢ","roman":"parčiγi","cyrillic":["парчиг"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":17730,"lang":"mn","bichig":"ᠫᠠᠷᠴᠢᠭᠢᠨᠠᠬᠤ","roman":"parčiγinaqu","cyrillic":["парчигнах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17731,"lang":"mn","bichig":"ᠫᠠᠷᠵᠢᠭᠢᠨᠠᠬᠤ","roman":"parǰiγinaqu","cyrillic":["паржигнах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":214981,"lang":"mn","bichig":"ᠫᠠᠷᠹ","roman":"parf","cyrillic":["парф"],"en":"Parthian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":214982,"lang":"mn","bichig":"ᠫᠠᠷᠹ\u180Eᠤᠨ ᠤᠯᠤᠰ","roman":"parf-un ulus","cyrillic":["Парфын улс"],"en":"Parthian Empire","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":214983,"lang":"mn","bichig":"ᠫᠠᠷᠹᠧᠨᠣᠨ\u180B","roman":"parfēnon1","cyrillic":["Парфенон"],"en":"Parthenon","kind":"name","names":["temple","monument"],"within":{"temple":[108987],"monument":[108987]},"status":"unchecked"}
 {"id":17732,"lang":"mn","bichig":"ᠫᠠᠷᠻ","roman":"parkh","cyrillic":["парк"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":214984,"lang":"mn","bichig":"ᠫᠠᠷᠻᠧᠲ\u180Bᠠᠨ\u180B ᠱᠠᠯᠠ","roman":"parkhēt1an1 šala","cyrillic":["паркетан шал"],"en":"parquet floor","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":191493,"lang":"mn","bichig":"ᠫᠠᠷᠾᠠᠳ\u180B","roman":"parhad1","cyrillic":["Пархад"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191353,"lang":"mn","bichig":"ᠫᠠᠸᠠ","roman":"pawa","cyrillic":["Паваа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191366,"lang":"mn","bichig":"ᠫᠠᠸᠢᠯ","roman":"pawil","cyrillic":["Павыл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17733,"lang":"mn","bichig":"ᠫᠠᠸᠢᠯᠢᠶᠣᠨ","roman":"pawiliyon","cyrillic":["павильон"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":214985,"lang":"mn","bichig":"ᠫᠠᠸᠢᠶ\u180Eᠠ","roman":"pawiy-a","cyrillic":["Павиа"],"en":"Pavia","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
 {"id":127075,"lang":"mn","bichig":"ᠫᠠᠸᠧᠯ","roman":"pawēl","cyrillic":["Павел"],"kind":"name","names":["person"],"origin":["ru"],"bearers":8,"status":"unchecked"}
 {"id":191362,"lang":"mn","bichig":"ᠫᠠᠸᠧᠯᠬᠡᠰᠢᠭ","roman":"pawēlqesiγ","cyrillic":["Павелхишиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191361,"lang":"mn","bichig":"ᠫᠠᠸᠧᠳ\u180B","roman":"pawēd1","cyrillic":["Павед"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191363,"lang":"mn","bichig":"ᠫᠠᠸᠯᠢᠻ","roman":"pawlikh","cyrillic":["Павлик"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191364,"lang":"mn","bichig":"ᠫᠠᠸᠯᠣᠰ","roman":"pawlos","cyrillic":["Павлос"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214986,"lang":"mn","bichig":"ᠫᠠᠸᠯᠣᠳᠠᠷ","roman":"pawlodar","cyrillic":["Павлодар"],"en":"Pavlodar","kind":"name","names":["city","province"],"within":{"city":[109056],"province":[109056]},"status":"unchecked"}
 {"id":127076,"lang":"mn","bichig":"ᠫᠠᠸᠯᠣᠸ","roman":"pawlow","cyrillic":["Павлов"],"kind":"name","names":["person"],"origin":["ru"],"bearers":3,"status":"unchecked"}
+{"id":214987,"lang":"mn","bichig":"ᠫᠠᠹᠣᠰ","roman":"pafos","cyrillic":["Пафос"],"en":"Paphos","kind":"name","names":["city"],"within":{"city":[108917]},"status":"unchecked"}
 {"id":191428,"lang":"mn","bichig":"ᠫᠠᠻ","roman":"pakh","cyrillic":["Пак"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":109160,"lang":"mn","bichig":"ᠫᠠᠻᠢᠰᠲ\u180Bᠠᠨ\u180B","roman":"pakhist1an1","cyrillic":["Пакистан"],"en":"Pakistan","kind":"name","names":["country"],"code":"PK","status":"unchecked"}
+{"id":214988,"lang":"mn","bichig":"ᠫᠠᠻᠢᠰᠲ\u180Bᠠᠨ\u180B","roman":"pakhist1an1","cyrillic":["пакистан"],"en":"Pakistani","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":214989,"lang":"mn","bichig":"ᠫᠠᠻᠲ\u180Bᠢᠻᠠ","roman":"pakht1ikha","cyrillic":["Пактика"],"en":"Paktika Province","kind":"name","names":["province"],"within":{"province":[108819]},"status":"unchecked"}
 {"id":191420,"lang":"mn","bichig":"ᠫᠠᠽᠠᠯ","roman":"pazal","cyrillic":["Пазал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191421,"lang":"mn","bichig":"ᠫᠠᠽᠢᠯᠠ","roman":"pazila","cyrillic":["Пазила"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191423,"lang":"mn","bichig":"ᠫᠠᠽᠢᠯᠠ","roman":"pazila","cyrillic":["Пазыла"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191422,"lang":"mn","bichig":"ᠫᠠᠽᠢᠷᠠ","roman":"pazira","cyrillic":["Пазира"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214990,"lang":"mn","bichig":"ᠫᠠᠽᠢᠷᠢᠻ","roman":"pazirikh","cyrillic":["Пазырык"],"en":"Pazyryk","kind":"name","names":["monument"],"within":{"monument":[108507]},"status":"unchecked"}
 {"id":191441,"lang":"mn","bichig":"ᠫᠠᡀᠠ","roman":"palha","cyrillic":["Палхаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17735,"lang":"mn","bichig":"ᠫᠡ","roman":"pe","cyrillic":["пэ","пээ"],"kind":"word","pos":["interjection"],"status":"unchecked"}
 {"id":17736,"lang":"mn","bichig":"ᠫᠡᠢ","roman":"pei","cyrillic":["пэй"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -438,12 +511,15 @@
 {"id":17738,"lang":"mn","bichig":"ᠫᠡᠨᠳᠡᠢᠬᠦ","roman":"pendeiqü","cyrillic":["пэндийх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17739,"lang":"mn","bichig":"ᠫᠡᠨᠳᠡᠭᠡᠨᠡᠬᠦ","roman":"pendeγeneqü","cyrillic":["пэндэгнэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17740,"lang":"mn","bichig":"ᠫᠡᠨᠳᠡᠭᠡᠷ","roman":"pendeγer","cyrillic":["пэндгэр"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":214991,"lang":"mn","bichig":"ᠫᠡᠩ ᠳᠡᠬᠦᠸᠠᠢ","roman":"peng deküwai","cyrillic":["Пэн Дэхуай"],"en":"Peng Dehuai","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":214992,"lang":"mn","bichig":"ᠫᠡᠩᠬᠤ","roman":"pengku","cyrillic":["Пэнху"],"en":"Penghu","kind":"name","names":["island"],"within":{"island":[109258]},"status":"unchecked"}
 {"id":17741,"lang":"mn","bichig":"ᠫᠡᠩᠰᠡ","roman":"pengse","cyrillic":["пэнс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17742,"lang":"mn","bichig":"ᠫᠡᠩᠰᠡᠯᠳᠡᠢ","roman":"pengseldei","cyrillic":["пэнсэлдэй"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17743,"lang":"mn","bichig":"ᠫᠡᠩᠳᠤᠸᠠᠨ","roman":"pengduwan","cyrillic":["пендуан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17744,"lang":"mn","bichig":"ᠫᠡᠬᠡ","roman":"peqe","cyrillic":["пээх"],"kind":"word","pos":["interjection"],"status":"unchecked"}
 {"id":191351,"lang":"mn","bichig":"ᠫᠡᠬᠦ\u180Bᠦ","roman":"pekü1ü","cyrillic":["Паахүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17745,"lang":"mn","bichig":"ᠫᠡᠭᠡᠳᠡᠭᠡᠷ","roman":"peγedeγer","cyrillic":["пээдгэр"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":214993,"lang":"mn","bichig":"ᠫᠡᠭᠵᠡ","roman":"pegǰe","cyrillic":["Пэгжэ"],"en":"Baekje","kind":"name","names":["realm"],"status":"unchecked"}
 {"id":17746,"lang":"mn","bichig":"ᠫᠡᠮᠪᠡᠢᠬᠦ","roman":"pembeiqü","cyrillic":["пэмбийх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17747,"lang":"mn","bichig":"ᠫᠡᠮᠪᠡᠭ","roman":"pembeγ","cyrillic":["пэмбэг"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":17748,"lang":"mn","bichig":"ᠫᠡᠮᠪᠡᠭᠡᠨᠡᠬᠦ","roman":"pembeγeneqü","cyrillic":["пэмбэгнэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -484,6 +560,7 @@
 {"id":127433,"lang":"mn","bichig":"ᠫᠡᠯᠵᠢᠳ","roman":"pelǰid","cyrillic":["Пэлжид","Пилжид","Пэлзэд"],"kind":"name","names":["person"],"origin":["bo"],"bearers":55,"status":"unchecked"}
 {"id":156121,"lang":"mn","bichig":"ᠫᠡᠯᠵᠢᠳ","roman":"pelǰid","cyrillic":["Пилжэд"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":191738,"lang":"mn","bichig":"ᠫᠡᠯᠵᠢᠳ᠆ᠡᠷᠳᠡᠨᠢ","roman":"pelǰid=erdeni","cyrillic":["Пэлжид-Эрдэнэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214994,"lang":"mn","bichig":"ᠫᠡᠯᠵᠢᠳ\u180Eᠦᠨ ᠭᠡᠨᠳᠡᠨ","roman":"pelǰid-ün genden","cyrillic":["Пэлжидийн Гэндэн"],"en":"Peljidiin Genden","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":127435,"lang":"mn","bichig":"ᠫᠡᠯᠵᠢᠳᠨᠢᠮ\u180Eᠠ","roman":"pelǰidnim-a","cyrillic":["Пэлжидням","Пилжидням"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":127434,"lang":"mn","bichig":"ᠫᠡᠯᠵᠢᠳᠮ\u180Eᠠ","roman":"pelǰidm-a","cyrillic":["Пэлжидмаа","Пилжидмаа"],"kind":"name","names":["person"],"origin":["bo"],"bearers":35,"status":"unchecked"}
 {"id":127436,"lang":"mn","bichig":"ᠫᠡᠯᠵᠢᠳᠰᠦ\u180Bᠷᠦᠩ","roman":"pelǰidsü1rüng","cyrillic":["Пэлжидсүрэн","Пилжидсүрэн"],"kind":"name","names":["person"],"origin":["bo"],"bearers":4,"status":"unchecked"}
@@ -533,11 +610,12 @@
 {"id":191487,"lang":"mn","bichig":"ᠫᠡᠷᠢᠰ᠆ᠣᠶᠤᠨᠳᠡᠯᠭᠡᠷ","roman":"peris=oyundelger","cyrillic":["Парис-Оюундэлгэр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191489,"lang":"mn","bichig":"ᠫᠡᠷᠫᠠᠸᠧᠠ","roman":"perpawēa","cyrillic":["Парпаева"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191752,"lang":"mn","bichig":"ᠫᠡᠷᠮ\u180Eᠠ","roman":"perm-a","cyrillic":["Пэрмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":17759,"lang":"mn","bichig":"ᠫᠡᠷᠮᠢ","roman":"permi","cyrillic":["Пермь"],"en":"Perm","kind":"name","names":["city"],"status":"unchecked"}
+{"id":17759,"lang":"mn","bichig":"ᠫᠡᠷᠮᠢ","roman":"permi","cyrillic":["Пермь"],"en":"Perm","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
 {"id":156111,"lang":"mn","bichig":"ᠫᠡᠷᠯᠠᠮᠧᠨ\u180Bᠲ","roman":"perlamēn1t","cyrillic":["Парламент"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":191488,"lang":"mn","bichig":"ᠫᠡᠷᠻᠥ\u180Bᠯ","roman":"perkhö1l","cyrillic":["Паркөл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191763,"lang":"mn","bichig":"ᠫᠡᡀᠠᠮᠤ","roman":"pelhamu","cyrillic":["Пээлхам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191528,"lang":"mn","bichig":"ᠫᠢ","roman":"pi","cyrillic":["Пи"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214995,"lang":"mn","bichig":"ᠫᠢ ᠲᠣᠭ\u180Eᠠ","roman":"pi toγ-a","cyrillic":["пи тоо"],"en":"the number pi","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":17760,"lang":"mn","bichig":"ᠫᠢᠢ","roman":"pii","cyrillic":["пий"],"kind":"word","pos":["interjection"],"status":"unchecked"}
 {"id":191531,"lang":"mn","bichig":"ᠫᠢᠢᠪᠧᠷ","roman":"piibēr","cyrillic":["Пийвэр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191534,"lang":"mn","bichig":"ᠫᠢᠢᠯᠡᠠ","roman":"piilea","cyrillic":["Пийлэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -547,6 +625,7 @@
 {"id":17761,"lang":"mn","bichig":"ᠫᠢᠢᠴᠡᠦ","roman":"piičeü","cyrillic":["пийцүү"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191535,"lang":"mn","bichig":"ᠫᠢᠢᠷᠰ","roman":"piirs","cyrillic":["Пийрс"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127159,"lang":"mn","bichig":"ᠫᠢᠣᠨᠧᠷ","roman":"pionēr","cyrillic":["Пионер"],"kind":"name","names":["person"],"origin":["kk","ru"],"bearers":36,"status":"unchecked"}
+{"id":214996,"lang":"mn","bichig":"ᠫᠢᠣᠨᠧᠷ\u180Eᠦᠨ ᠦᠨᠡᠨ","roman":"pionēr-ün ünen","cyrillic":["Пионерийн үнэн"],"kind":"name","names":["press"],"status":"unchecked"}
 {"id":191554,"lang":"mn","bichig":"ᠫᠢᠣᠨᠧᠷᠦᠪ","roman":"pionērüb","cyrillic":["Пионеров"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17762,"lang":"mn","bichig":"ᠫᠢᠤ","roman":"piu","cyrillic":["пиу"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17763,"lang":"mn","bichig":"ᠫᠢᠤᠨᠡᠷ","roman":"piuner","cyrillic":["пионер"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -556,18 +635,24 @@
 {"id":108005,"lang":"mn","bichig":"ᠫᠢᠨ","roman":"pin","cyrillic":["пин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17764,"lang":"mn","bichig":"ᠫᠢᠨ\u180Bᠪᠤᠯᠯ","roman":"pin1bull","cyrillic":["пинболл"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191551,"lang":"mn","bichig":"ᠫᠢᠨ\u180Bᠯᠢᠨ","roman":"pin1lin","cyrillic":["Пинлин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214997,"lang":"mn","bichig":"ᠫᠢᠨ\u180Bᠰᠻ","roman":"pin1skh","cyrillic":["Пинск"],"en":"Pinsk","kind":"name","names":["city"],"within":{"city":[108879]},"status":"unchecked"}
 {"id":17765,"lang":"mn","bichig":"ᠫᠢᠨ\u180Bᠽᠠ","roman":"pin1za","cyrillic":["пянз"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191549,"lang":"mn","bichig":"ᠫᠢᠨᠠ","roman":"pina","cyrillic":["Пина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214998,"lang":"mn","bichig":"ᠫᠢᠨᠠᠲ\u180Bᠦ\u180Bᠪᠣ","roman":"pinat1ü1bo","cyrillic":["Пинатубо"],"en":"Mount Pinatubo","kind":"name","names":["mountain"],"within":{"mountain":[109158]},"status":"unchecked"}
 {"id":191553,"lang":"mn","bichig":"ᠫᠢᠨᠠᠵᠠᠪ","roman":"pinaǰab","cyrillic":["Пинээжав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191550,"lang":"mn","bichig":"ᠫᠢᠨᠠᠷ","roman":"pinar","cyrillic":["Пинар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":214999,"lang":"mn","bichig":"ᠫᠢᠨᠣᠻᠻᠢᠣ\u180B","roman":"pinokhkhio1","cyrillic":["Пиноккио"],"en":"Pinocchio","kind":"name","names":["book"],"status":"unchecked"}
 {"id":191552,"lang":"mn","bichig":"ᠫᠢᠨᠦ\u180B","roman":"pinü1","cyrillic":["Пину"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17766,"lang":"mn","bichig":"ᠫᠢᠨᠲᠦᠦ","roman":"pintüü","cyrillic":["пинтүү"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17767,"lang":"mn","bichig":"ᠫᠢᠩ","roman":"ping","cyrillic":["пин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":104568,"lang":"mn","bichig":"ᠫᠢᠩ ᠰᠠᠷᠠᠪᠴᠢ","roman":"ping sarabči","cyrillic":["пин саравч"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":215000,"lang":"mn","bichig":"ᠫᠢᠩ ᠻᠣᠳ\u180B","roman":"ping khod1","cyrillic":["пин код"],"en":"PIN code","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":17768,"lang":"mn","bichig":"ᠫᠢᠩᠰᠠᠢᠬᠤ","roman":"pingsaiqu","cyrillic":["пянсайх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17769,"lang":"mn","bichig":"ᠫᠢᠩᠰᠠᠭᠠᠷ","roman":"pingsaγar","cyrillic":["пянсгар"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":17770,"lang":"mn","bichig":"ᠫᠢᠩᠰᠡ","roman":"pingse","cyrillic":["пинс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17771,"lang":"mn","bichig":"ᠫᠢᠩᠰᠡᠯᠡᠬᠦ","roman":"pingseleqü","cyrillic":["пинслэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":215001,"lang":"mn","bichig":"ᠫᠢᠩᠸᠢᠨ\u180B","roman":"pingwin1","cyrillic":["пингвин"],"en":"penguin","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215002,"lang":"mn","bichig":"ᠫᠢᠪᠣᠳᠢ ᠡᠨᠧᠷᠵᠢ","roman":"pibodi enērǰi","cyrillic":["Пибоди энержи","Пибоди","Пибоди Энержи"],"en":"Peabody Energy","kind":"name","names":["company"],"status":"unchecked"}
 {"id":17772,"lang":"mn","bichig":"ᠫᠢᠫᠠ","roman":"pipa","cyrillic":["пийпаа"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17773,"lang":"mn","bichig":"ᠫᠢᠭ","roman":"pig","cyrillic":["пиг"],"kind":"word","pos":["adverb"],"status":"unchecked"}
 {"id":17774,"lang":"mn","bichig":"ᠫᠢᠭᠦᠵᠢ","roman":"piγüǰi","cyrillic":["пигүүж"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -585,6 +670,7 @@
 {"id":17780,"lang":"mn","bichig":"ᠫᠢᠯᠪᠠᠭᠠᠷ","roman":"pilbaγar","cyrillic":["пялбагар"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":17781,"lang":"mn","bichig":"ᠫᠢᠯᠬᠠᠢᠬᠤ","roman":"pilqaiqu","cyrillic":["пялхайх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17782,"lang":"mn","bichig":"ᠫᠢᠯᠬᠠᠭᠠᠷ","roman":"pilqaγar","cyrillic":["пялхгар"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":215003,"lang":"mn","bichig":"ᠫᠢᠯᠰᠦ\u180Bᠳ\u180Bᠰᠻᠢ","roman":"pilsü1d1skhi","cyrillic":["Пилсудски"],"en":"Józef Piłsudski","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":191546,"lang":"mn","bichig":"ᠫᠢᠯᠱᠢᠨ","roman":"pilš.in","cyrillic":["Пилшин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127157,"lang":"mn","bichig":"ᠫᠢᠯᠳᠤᠯᠮ\u180Eᠠ","roman":"pildulm-a","cyrillic":["Пилдулам"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":191764,"lang":"mn","bichig":"ᠫᠢᠯᠵᠠ","roman":"pilǰa","cyrillic":["Пялзаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -601,7 +687,9 @@
 {"id":17786,"lang":"mn","bichig":"ᠫᠢᠰᠦᠦ","roman":"pisüü","cyrillic":["пийсүү"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191538,"lang":"mn","bichig":"ᠫᠢᠱᠻᠠ","roman":"piškha","cyrillic":["Пийшка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191571,"lang":"mn","bichig":"ᠫᠢᠱᠻᠠ","roman":"piškha","cyrillic":["Пишка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215004,"lang":"mn","bichig":"ᠫᠢᠲ\u180Bᠣᠨ\u180B","roman":"pit1on1","cyrillic":["питон"],"en":"python","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17787,"lang":"mn","bichig":"ᠫᠢᠲ\u180Bᠧᠷ","roman":"pit1ēr","cyrillic":["Питэр"],"kind":"name","names":["person"],"status":"unchecked"}
+{"id":215005,"lang":"mn","bichig":"ᠫᠢᠲ\u180Bᠲ\u180Bᠰᠪᠦ\u180Bᠷᠭ","roman":"pit1t1sbü1rg","cyrillic":["Питтсбург"],"en":"Pittsburgh","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":109165,"lang":"mn","bichig":"ᠫᠢᠲ\u180Bᠻᠧᠷᠨ\u180B\u180Eᠦ ᠠᠷᠠᠯ\u180Eᠤᠳ","roman":"pit1khērn1-ü aral-ud","cyrillic":["Питкэрний арлууд"],"en":"Pitcairn Islands","kind":"name","names":["country"],"code":"PN","status":"unchecked"}
 {"id":17788,"lang":"mn","bichig":"ᠫᠢᠲᠦᠯᠡᠭᠡ","roman":"pitüleγe","cyrillic":["питлээ"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191568,"lang":"mn","bichig":"ᠫᠢᠲᠻᠠ","roman":"pitkha","cyrillic":["Питка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -620,7 +708,10 @@
 {"id":17797,"lang":"mn","bichig":"ᠫᠢᠵᠢᠭᠢᠨᠡᠯᠳᠦᠬᠦ","roman":"piǰiγineldüqü","cyrillic":["пижигнэлдэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17798,"lang":"mn","bichig":"ᠫᠢᠵᠦᠦ","roman":"piǰüü","cyrillic":["пийжүү"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191769,"lang":"mn","bichig":"ᠫᠢᠶᠠᠲᠶᠢ\u180Eᠠ","roman":"piyatyi-a","cyrillic":["Пятя"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215006,"lang":"mn","bichig":"ᠫᠢᠶᠠᠴᠧᠨ\u180Bᠼᠠ","roman":"piyačēn1ca","cyrillic":["Пьяченца"],"en":"Piacenza","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
 {"id":191509,"lang":"mn","bichig":"ᠫᠢᠶᠦᠩᠰᠦᠧ","roman":"piyüngsüē","cyrillic":["Пеонгсоб"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215007,"lang":"mn","bichig":"ᠫᠢᠶᠧᠮᠣᠨ\u180Bᠲ","roman":"piyēmon1t","cyrillic":["Пьемонт"],"en":"Piedmont","kind":"name","names":["region","province"],"within":{"region":[109023],"province":[109023]},"status":"unchecked"}
+{"id":215008,"lang":"mn","bichig":"ᠫᠢᠶᠧᠷ ᠬᠢᠶᠤᠷᠢ","roman":"piyēr qiyuri","cyrillic":["Пьер Кюри"],"en":"Pierre Curie","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":191572,"lang":"mn","bichig":"ᠫᠢᠶᠧᠷᠷᠧ","roman":"piyērrē","cyrillic":["Пиэррэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17799,"lang":"mn","bichig":"ᠫᠢᠷ","roman":"pir","cyrillic":["пир"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":191557,"lang":"mn","bichig":"ᠫᠢᠷᠠᠦ\u180Bᠯᠢᠶᠧ","roman":"piraü1liyē","cyrillic":["Пираулие"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -629,22 +720,34 @@
 {"id":191555,"lang":"mn","bichig":"ᠫᠢᠷᠠᠯᠢ","roman":"pirali","cyrillic":["Пирали"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191734,"lang":"mn","bichig":"ᠫᠢᠷᠠᠰᠢᠯ","roman":"pirasil","cyrillic":["Пырасыл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191558,"lang":"mn","bichig":"ᠫᠢᠷᠢᠮ","roman":"pirim","cyrillic":["Пирим"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215009,"lang":"mn","bichig":"ᠫᠢᠷᠢᠲ","roman":"pirit","cyrillic":["пирит"],"en":"pyrite","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17801,"lang":"mn","bichig":"ᠫᠢᠷᠤᠭ","roman":"piruγ","cyrillic":["пирог"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":156123,"lang":"mn","bichig":"ᠫᠢᠷᠤᠸ","roman":"piruw","cyrillic":["Пиров"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":191566,"lang":"mn","bichig":"ᠫᠢᠷᠦ\u180Bᠱ","roman":"pirü1š","cyrillic":["Пирүүш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215010,"lang":"mn","bichig":"ᠫᠢᠷᠧᠢ","roman":"pirēi","cyrillic":["Пирей"],"en":"Piraeus","kind":"name","names":["city"],"within":{"city":[108987]},"status":"unchecked"}
+{"id":215011,"lang":"mn","bichig":"ᠫᠢᠷᠧᠨᠧᠢ","roman":"pirēnēi","cyrillic":["Пиреней"],"en":"Pyrenees","kind":"name","names":["range"],"within":{"range":[108814,108943,108958]},"status":"unchecked"}
+{"id":215012,"lang":"mn","bichig":"ᠫᠢᠷᠧᠨᠧᠢ\u180Eᠶᠢᠨ ᠬᠣᠢᠭ","roman":"pirēnēi-yin qoiγ","cyrillic":["Пиренейн хойг"],"en":"Iberian Peninsula","kind":"name","names":["island"],"within":{"island":[108943,109169]},"status":"unchecked"}
 {"id":191561,"lang":"mn","bichig":"ᠫᠢᠷᠮ","roman":"pirm","cyrillic":["Пирм"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191562,"lang":"mn","bichig":"ᠫᠢᠷᠮ\u180Eᠠ","roman":"pirm-a","cyrillic":["Пирмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191563,"lang":"mn","bichig":"ᠫᠢᠷᠮᠠᠮ\u180Eᠠ","roman":"pirmam-a","cyrillic":["Пирмаамаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17802,"lang":"mn","bichig":"ᠫᠢᠷᠵᠢᠭᠢ","roman":"pirǰiγi","cyrillic":["пиржиг"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":17803,"lang":"mn","bichig":"ᠫᠢᠷᠵᠢᠭᠢᠨᠡᠬᠦ","roman":"pirǰiγineqü","cyrillic":["пиржигнэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":215013,"lang":"mn","bichig":"ᠫᠢᠷᠷ","roman":"pirr","cyrillic":["Пирр"],"en":"Pierre","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":215014,"lang":"mn","bichig":"ᠫᠢᠷᠷ ᠬᠠᠭᠠᠨ","roman":"pirr qaγan","cyrillic":["Пирр хаан"],"en":"Pyrrhus","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":17804,"lang":"mn","bichig":"ᠫᠢᠸᠣ\u180B","roman":"piwo1","cyrillic":["пиво"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191529,"lang":"mn","bichig":"ᠫᠢᠸᠤ","roman":"piwu","cyrillic":["Пиво"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215015,"lang":"mn","bichig":"ᠫᠢᠹᠠᠭᠣᠷ","roman":"pifaγor","cyrillic":["Пифагор"],"en":"Pythagoras","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":215016,"lang":"mn","bichig":"ᠫᠢᠻᠠᠫ","roman":"pikhap","cyrillic":["пикап"],"en":"pickup truck","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17805,"lang":"mn","bichig":"ᠫᠢᠻᠠᠯᠢᠯᠯᠢ","roman":"pikhalilli","cyrillic":["пикалилли"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215017,"lang":"mn","bichig":"ᠫᠢᠻᠠᠰᠰᠣ\u180B","roman":"pikhasso1","cyrillic":["Пикассо"],"en":"Pablo Picasso","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":149918,"lang":"mn","bichig":"ᠫᠢᠻᠢᠷᠬᠠᠨ","roman":"pikhirqan","cyrillic":["Пикирхан"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":17806,"lang":"mn","bichig":"ᠫᠢᠼᠼᠠ","roman":"picca","cyrillic":["пицца"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215018,"lang":"mn","bichig":"ᠫᠢᠼᠼᠠ ᠾᠠᠲ","roman":"picca hat","cyrillic":["Пицца Хат","Пицца хат"],"en":"Pizza Hut","kind":"name","names":["company"],"status":"unchecked"}
 {"id":17807,"lang":"mn","bichig":"ᠫᠢᠼᠼᠠᠨ\u180B","roman":"piccan1","cyrillic":["пиццан"],"kind":"word","status":"unchecked"}
 {"id":191537,"lang":"mn","bichig":"ᠫᠢᠽᠠ","roman":"piza","cyrillic":["Пийчаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215019,"lang":"mn","bichig":"ᠫᠢᠽᠠ","roman":"piza","cyrillic":["Пиза"],"en":"Pisa","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
 {"id":17808,"lang":"mn","bichig":"ᠫᠢᠽᠳᠠ","roman":"pizda","cyrillic":["пизда"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215020,"lang":"mn","bichig":"ᠫᠣ ᠭᠣᠣᠯ","roman":"po γool","cyrillic":["По гол"],"en":"Po","kind":"name","names":["river"],"within":{"river":[109023]},"status":"unchecked"}
 {"id":191770,"lang":"mn","bichig":"ᠫᠣᠢᠧᠡᠳᠡᠮᠪᠡᠷᠢᠯ","roman":"poiēedemberil","cyrillic":["Пүвээдэмбэрэл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17809,"lang":"mn","bichig":"ᠫᠣᠢᠨ\u180Bᠲ\u180Bᠠᠯᠢᠰᠮ","roman":"poin1t1alism","cyrillic":["поинтализм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":156148,"lang":"mn","bichig":"ᠫᠣᠢᠩᠰᠡᠯ","roman":"poingsel","cyrillic":["Пүнсэл"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -658,7 +761,11 @@
 {"id":17813,"lang":"mn","bichig":"ᠫᠣᠣᠷᠴᠠ","roman":"poorča","cyrillic":["поорц"],"kind":"word","status":"unchecked"}
 {"id":191577,"lang":"mn","bichig":"ᠫᠣᠧᠭᠦ\u180Bᠦ","roman":"poēγü1ü","cyrillic":["Повхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127161,"lang":"mn","bichig":"ᠫᠣᠪᠧᠳᠠ","roman":"pobēda","cyrillic":["Победа"],"kind":"name","names":["person"],"origin":["ru"],"bearers":2,"status":"unchecked"}
+{"id":215021,"lang":"mn","bichig":"ᠫᠣᠫ","roman":"pop","cyrillic":["поп"],"en":"pop music","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215022,"lang":"mn","bichig":"ᠫᠣᠫ ᠳᠠᠭᠤᠤ","roman":"pop daγuu","cyrillic":["поп дуу"],"en":"pop song","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":17814,"lang":"mn","bichig":"ᠫᠣᠫᠦ\u180Bᠯᠢᠰᠲ","roman":"popü1list","cyrillic":["популист"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215023,"lang":"mn","bichig":"ᠫᠣᠫᠻᠣᠷᠨ\u180B","roman":"popkhorn1","cyrillic":["попкорн"],"en":"popcorn","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215024,"lang":"mn","bichig":"ᠫᠣᠬᠠᠩ","roman":"poqang","cyrillic":["Похан"],"en":"Pohang","kind":"name","names":["city"],"within":{"city":[109050]},"status":"unchecked"}
 {"id":17815,"lang":"mn","bichig":"ᠫᠣᠭ","roman":"poγ","cyrillic":["пог"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":17816,"lang":"mn","bichig":"ᠫᠣᠭᠳᠤᠢᠬᠤ","roman":"poγduiqu","cyrillic":["погдойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17817,"lang":"mn","bichig":"ᠫᠣᠭᠳᠤᠭ","roman":"poγduγ","cyrillic":["погдго"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
@@ -667,33 +774,60 @@
 {"id":17820,"lang":"mn","bichig":"ᠫᠣᠭᠳᠤᠭᠤᠷᠳᠠᠬᠤ","roman":"poγduγurdaqu","cyrillic":["погдгордох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17821,"lang":"mn","bichig":"ᠫᠣᠭᠳᠤᠭᠤᠷᠳᠠᠭᠤ","roman":"poγduγurdaγu","cyrillic":["погдгордуу"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":17822,"lang":"mn","bichig":"ᠫᠣᠭᠳᠤᠯᠵᠠᠬᠤ","roman":"poγdulǰaqu","cyrillic":["погдолзох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":215025,"lang":"mn","bichig":"ᠫᠣᠮᠢᠳᠣᠷ","roman":"pomidor","cyrillic":["помидор"],"en":"tomato","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17823,"lang":"mn","bichig":"ᠫᠣᠮᠧᠴᠢᠻ","roman":"pomēčikh","cyrillic":["помещик"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215026,"lang":"mn","bichig":"ᠫᠣᠮᠧᠷᠠᠨ\u180B","roman":"pomēran1","cyrillic":["Померан"],"en":"Pomerania","kind":"name","names":["region"],"within":{"region":[108921,109162]},"status":"unchecked"}
 {"id":17824,"lang":"mn","bichig":"ᠫᠣᠮᠪᠤᠢᠬᠤ","roman":"pombuiqu","cyrillic":["помбойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17825,"lang":"mn","bichig":"ᠫᠣᠮᠪᠤᠢᠯᠭᠠᠬᠤ","roman":"pombuilγaqu","cyrillic":["помбойлгох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17826,"lang":"mn","bichig":"ᠫᠣᠮᠪᠤᠭᠤᠷ","roman":"pombuγur","cyrillic":["помбогор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":215027,"lang":"mn","bichig":"ᠫᠣᠮᠫᠧᠢ","roman":"pompēi","cyrillic":["Помпей"],"en":"Pompey","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":215028,"lang":"mn","bichig":"ᠫᠣᠮᠫᠧᠢ","roman":"pompēi","cyrillic":["Помпей"],"en":"Pompey","kind":"name","names":["city","monument"],"within":{"city":[109023],"monument":[109023]},"status":"unchecked"}
 {"id":17827,"lang":"mn","bichig":"ᠫᠣᠯ","roman":"pol","cyrillic":["пол"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
+{"id":215029,"lang":"mn","bichig":"ᠫᠣᠯᠢ ᠭᠣᠭᠧᠨ\u180B","roman":"poli γoγēn1","cyrillic":["Поль Гоген"],"en":"Paul Gauguin","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":17828,"lang":"mn","bichig":"ᠫᠣᠯᠢᠡᠲ\u180Bᠢᠯᠧᠨ\u180B","roman":"poliet1ilēn1","cyrillic":["полиэтилен"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215030,"lang":"mn","bichig":"ᠫᠣᠯᠢᠣᠮᠢᠧᠯᠢᠲ","roman":"poliomiēlit","cyrillic":["полиомиелит"],"en":"polio","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215031,"lang":"mn","bichig":"ᠫᠣᠯᠢᠨᠧᠽ","roman":"polinēz","cyrillic":["Полинез","Полинези"],"en":"Polynesia","kind":"name","names":["region","island"],"status":"unchecked"}
+{"id":215032,"lang":"mn","bichig":"ᠫᠣᠯᠢᠨᠧᠽ","roman":"polinēz","cyrillic":["полинез"],"en":"Polynesian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":215033,"lang":"mn","bichig":"ᠫᠣᠯᠢᠫᠷᠣᠫᠢᠯᠧᠨ\u180B","roman":"polipropilēn1","cyrillic":["полипропилен"],"en":"polypropylene","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17829,"lang":"mn","bichig":"ᠫᠣᠯᠢᠮᠧᠷ","roman":"polimēr","cyrillic":["полимер"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17830,"lang":"mn","bichig":"ᠫᠣᠯᠢᠰᠲ\u180Bᠢᠷᠤᠯ","roman":"polist1irul","cyrillic":["полистирол"],"kind":"word","pos":["noun"],"status":"unchecked"}
-{"id":17831,"lang":"mn","bichig":"ᠫᠣᠯᠢᠱ","roman":"poliš","cyrillic":["польш"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":17831,"lang":"mn","bichig":"ᠫᠣᠯᠢᠱ","roman":"poliš","cyrillic":["польш"],"en":"Polish","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":109162,"lang":"mn","bichig":"ᠫᠣᠯᠢᠱ","roman":"poliš","cyrillic":["Польш"],"en":"Poland","kind":"name","names":["country"],"code":"PL","status":"unchecked"}
+{"id":215034,"lang":"mn","bichig":"ᠫᠣᠯᠢᠲ\u180Bᠧᠬᠨᠢᠻ\u180Eᠦᠨ ᠳᠡᠭᠡᠳᠦ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"polit1ēqnikh-ün degedü surγaγuli","cyrillic":["Политехникийн дээд сургууль"],"short":["ПДС"],"en":"Polytechnic Institute","kind":"name","names":["school"],"status":"unchecked"}
+{"id":215035,"lang":"mn","bichig":"ᠫᠣᠯᠣᠨᠢ","roman":"poloni","cyrillic":["полони"],"en":"polonium","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215036,"lang":"mn","bichig":"ᠫᠣᠯᠣᠸᠼ","roman":"polowc","cyrillic":["половц"],"en":"Cuman","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":215037,"lang":"mn","bichig":"ᠫᠣᠯᠣᠼᠻ","roman":"polockh","cyrillic":["Полоцк"],"en":"Polotsk","kind":"name","names":["city"],"within":{"city":[108879]},"status":"unchecked"}
 {"id":17832,"lang":"mn","bichig":"ᠫᠣᠯᠤ","roman":"polu","cyrillic":["поло"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17833,"lang":"mn","bichig":"ᠫᠣᠯᠤᠭ","roman":"poluγ","cyrillic":["полог"],"kind":"word","status":"unchecked"}
 {"id":17834,"lang":"mn","bichig":"ᠫᠣᠯᠤᠭᠲᠤᠬᠤ","roman":"poluγtuqu","cyrillic":["пологтох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":215038,"lang":"mn","bichig":"ᠫᠣᠯᠲ\u180Bᠠᠸ\u180Eᠤᠨ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"polt1aw-un tululduγan","cyrillic":["Полтавын тулалдаан"],"en":"Battle of Poltava","kind":"name","names":["event"],"status":"unchecked"}
+{"id":215039,"lang":"mn","bichig":"ᠫᠣᠯᠲ\u180Bᠠᠸᠠ","roman":"polt1awa","cyrillic":["Полтава"],"en":"Poltava","kind":"name","names":["city","province"],"within":{"city":[109261],"province":[109261]},"status":"unchecked"}
 {"id":17835,"lang":"mn","bichig":"ᠫᠣᠯᠳᠤᠢᠬᠤ","roman":"polduiqu","cyrillic":["полдойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17836,"lang":"mn","bichig":"ᠫᠣᠯᠳᠤᠭᠤᠷ","roman":"polduγur","cyrillic":["полдгор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":17837,"lang":"mn","bichig":"ᠫᠣᠯᠳᠤᠭᠤᠷᠬᠠᠨ","roman":"polduγurqan","cyrillic":["полдгорхон"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":17838,"lang":"mn","bichig":"ᠫᠣᠯᠳᠤᠭᠤᠷᠳᠠᠬᠤ","roman":"polduγurdaqu","cyrillic":["полдгордох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17839,"lang":"mn","bichig":"ᠫᠣᠯᠳᠤᠭᠤᠷᠳᠠᠭᠤ","roman":"polduγurdaγu","cyrillic":["полдгордуу"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":17840,"lang":"mn","bichig":"ᠫᠣᠯᠳᠤᠯᠵᠠᠬᠤ","roman":"poldulǰaqu","cyrillic":["полдолзох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":215040,"lang":"mn","bichig":"ᠫᠣᠯᠻ","roman":"polkh","cyrillic":["полк"],"en":"regiment","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215041,"lang":"mn","bichig":"ᠫᠣᠰᠧᠢᠳᠣᠨ\u180B","roman":"posēidon1","cyrillic":["Посейдон"],"en":"Poseidon","kind":"name","names":["deity"],"status":"unchecked"}
 {"id":17841,"lang":"mn","bichig":"ᠫᠣᠰᠲ","roman":"post","cyrillic":["пост"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17842,"lang":"mn","bichig":"ᠫᠣᠰᠲ\u180Bᠮᠤᠳᠧᠷᠨᠢᠰᠲ","roman":"post1mudērnist","cyrillic":["постмодернист"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191626,"lang":"mn","bichig":"ᠫᠣᠱᠢ","roman":"poš.i","cyrillic":["Поший"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":149919,"lang":"mn","bichig":"ᠫᠣᠱᠣᠯ","roman":"pošol","cyrillic":["Пошоол"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
+{"id":215042,"lang":"mn","bichig":"ᠫᠣᠲ\u180Bᠠᠨᠢᠨ\u180B","roman":"pot1anin1","cyrillic":["Потанин"],"en":"Grigory Potanin","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":215043,"lang":"mn","bichig":"ᠫᠣᠲ\u180Bᠣᠮᠠᠻ","roman":"pot1omakh","cyrillic":["Потомак"],"en":"Potomac","kind":"name","names":["river"],"within":{"river":[109266]},"status":"unchecked"}
+{"id":215044,"lang":"mn","bichig":"ᠫᠣᠲ\u180Bᠰᠳᠠᠮ","roman":"pot1sdam","cyrillic":["Потсдам"],"en":"Potsdam","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
+{"id":215045,"lang":"mn","bichig":"ᠫᠣᠲ\u180Bᠰᠳᠠᠮ\u180Eᠤᠨ ᠪᠠᠭ\u180Eᠠ ᠬᠤᠷᠠᠯ","roman":"pot1sdam-un baγ-a qural","cyrillic":["Потсдамын бага хурал"],"en":"Potsdam Conference","kind":"name","names":["event"],"status":"unchecked"}
+{"id":215046,"lang":"mn","bichig":"ᠫᠣᠲ\u180Bᠰᠳᠠᠮ\u180Eᠤᠨ ᠲᠠᠯᠠᠪᠠᠢ","roman":"pot1sdam-un talabai","cyrillic":["Потсдамын талбай"],"en":"Potsdamer Platz","kind":"name","names":["street"],"within":{"street":[108921]},"status":"unchecked"}
+{"id":215047,"lang":"mn","bichig":"ᠫᠣᠲ\u180Bᠰᠳᠠᠮ\u180Eᠤᠨ ᠲᠤᠩᠬᠠᠭ","roman":"pot1sdam-un tungqaγ","cyrillic":["Потсдамын тунхаг"],"en":"Potsdam Declaration","kind":"name","names":["event"],"status":"unchecked"}
 {"id":17843,"lang":"mn","bichig":"ᠫᠣᠳ","roman":"pod","cyrillic":["под"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
+{"id":215048,"lang":"mn","bichig":"ᠫᠣᠳ\u180Bᠭᠣᠷᠢᠼᠠ","roman":"pod1γorica","cyrillic":["Подгорица"],"en":"Podgorica","kind":"name","names":["capital"],"within":{"capital":[109089]},"status":"unchecked"}
+{"id":215049,"lang":"mn","bichig":"ᠫᠣᠳ\u180Bᠸᠠᠯ","roman":"pod1wal","cyrillic":["подвал"],"en":"basement","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17844,"lang":"mn","bichig":"ᠫᠣᠳ\u180Bᠸᠣᠯᠻ","roman":"pod1wolkh","cyrillic":["подволк","подвоолк"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215050,"lang":"mn","bichig":"ᠫᠣᠳ\u180Bᠻᠠᠰᠲ","roman":"pod1khast","cyrillic":["подкаст"],"en":"podcast","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17845,"lang":"mn","bichig":"ᠫᠣᠳᠠᠨᠢ","roman":"podani","cyrillic":["подань"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17846,"lang":"mn","bichig":"ᠫᠣᠳᠠᠭᠷᠠ","roman":"podaγra","cyrillic":["подагра"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215051,"lang":"mn","bichig":"ᠫᠣᠳᠣᠯᠢᠰᠻ","roman":"podoliskh","cyrillic":["Подольск"],"en":"Podolsk","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
 {"id":17847,"lang":"mn","bichig":"ᠫᠣᠳᠤᠢᠬᠤ","roman":"poduiqu","cyrillic":["поодойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17848,"lang":"mn","bichig":"ᠫᠣᠳᠤᠭᠤᠷ","roman":"poduγur","cyrillic":["поодгор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":191586,"lang":"mn","bichig":"ᠫᠣᠳᠤᠰᠦ\u180Bᠷᠦᠩ","roman":"podusü1rüng","cyrillic":["Подоосүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -701,13 +835,27 @@
 {"id":17850,"lang":"mn","bichig":"ᠫᠣᠷ","roman":"por","cyrillic":["пор"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":17851,"lang":"mn","bichig":"ᠫᠣᠷᠨᠣᠭᠷᠠᠹᠢ","roman":"pornoγrafi","cyrillic":["порнографи"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17852,"lang":"mn","bichig":"ᠫᠣᠷᠨᠤ\u180B","roman":"pornu1","cyrillic":["порно"],"kind":"word","pos":["noun"],"status":"unchecked"}
-{"id":17853,"lang":"mn","bichig":"ᠫᠣᠷᠲ\u180Bᠦ\u180Bᠭᠠᠯ","roman":"port1ü1γal","cyrillic":["португал"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":215052,"lang":"mn","bichig":"ᠫᠣᠷᠱᠧ","roman":"poršē","cyrillic":["Порше"],"en":"Porsche","kind":"name","names":["company"],"status":"unchecked"}
+{"id":215053,"lang":"mn","bichig":"ᠫᠣᠷᠲ᠆ᠠᠷᠲ\u180Bᠦ\u180Bᠷ","roman":"port=art1ü1r","cyrillic":["Порт-Артур","Порт Артур"],"en":"Port Arthur (Lüshun)","kind":"name","names":["city"],"within":{"city":[108904,218269]},"status":"unchecked"}
+{"id":215054,"lang":"mn","bichig":"ᠫᠣᠷᠲ᠆ᠠᠷᠲ\u180Bᠦ\u180Bᠷ\u180Eᠤᠨ ᠬᠡᠷᠡᠭ","roman":"port=art1ü1r-un kereg","cyrillic":["Порт-Артурын хэрэг"],"en":"Port Arthur Case","kind":"name","names":["event"],"status":"unchecked"}
+{"id":215055,"lang":"mn","bichig":"ᠫᠣᠷᠲ᠆ᠣ᠆ᠫᠷᠧᠨ\u180Bᠰ","roman":"port=o=prēn1s","cyrillic":["Порт-о-Пренс","Порт-о-Принс"],"en":"Port-au-Prince","kind":"name","names":["capital"],"within":{"capital":[109003]},"status":"unchecked"}
+{"id":215056,"lang":"mn","bichig":"ᠫᠣᠷᠲ\u180Bᠦ\u180B","roman":"port1ü1","cyrillic":["Порту","Порто"],"en":"Porto","kind":"name","names":["city"],"within":{"city":[109169]},"status":"unchecked"}
+{"id":215057,"lang":"mn","bichig":"ᠫᠣᠷᠲ\u180Bᠦ\u180B᠆ᠠᠯᠧᠭᠷᠢ","roman":"port1ü1=alēγri","cyrillic":["Порту-Алегри","Порту Алегри","Порто Алегре"],"en":"Porto Alegre","kind":"name","names":["city"],"within":{"city":[108868]},"status":"unchecked"}
+{"id":17853,"lang":"mn","bichig":"ᠫᠣᠷᠲ\u180Bᠦ\u180Bᠭᠠᠯ","roman":"port1ü1γal","cyrillic":["португал"],"en":"Portuguese","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":109169,"lang":"mn","bichig":"ᠫᠣᠷᠲ\u180Bᠦ\u180Bᠭᠠᠯ","roman":"port1ü1γal","cyrillic":["Португал"],"en":"Portugal","kind":"name","names":["country"],"code":"PT","status":"unchecked"}
+{"id":215058,"lang":"mn","bichig":"ᠫᠣᠷᠲ\u180Bᠯᠧᠨ\u180Bᠳ\u180B","roman":"port1lēn1d1","cyrillic":["Портлэнд","Портланд","Портленд"],"en":"Portland","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":215059,"lang":"mn","bichig":"ᠫᠣᠷᠲ\u180Bᠰᠮᠦ\u180Bᠲ","roman":"port1smü1t","cyrillic":["Портсмут"],"en":"Portsmouth","kind":"name","names":["city"],"within":{"city":[108962,109266]},"status":"unchecked"}
+{"id":215060,"lang":"mn","bichig":"ᠫᠣᠷᠲ\u180Bᠰᠮᠦ\u180Bᠲ\u180Eᠦᠨ ᠡᠩᠬᠡ ᠲᠠᠢᠪᠤᠩ\u180Eᠤᠨ ᠭᠡᠷ\u180Eᠡ","roman":"port1smü1t-ün engke taibung-un ger-e","cyrillic":["Портсмутийн энх тайвны гэрээ"],"en":"Treaty of Portsmouth","kind":"name","names":["event"],"status":"unchecked"}
 {"id":17854,"lang":"mn","bichig":"ᠫᠣᠷᠴᠢᠭᠢᠨᠠᠬᠤ","roman":"porčiγinaqu","cyrillic":["порчигнох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17855,"lang":"mn","bichig":"ᠫᠣᠷᠵᠢᠭᠢᠨᠠᠬᠤ","roman":"porǰiγinaqu","cyrillic":["поржигнох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":215061,"lang":"mn","bichig":"ᠫᠣᠷᠼ","roman":"porc","cyrillic":["порц"],"en":"portion","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17856,"lang":"mn","bichig":"ᠫᠣᠸᠠᠷᠢ","roman":"powari","cyrillic":["поваарь"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191575,"lang":"mn","bichig":"ᠫᠣᠸᠧᠲ\u180B","roman":"powēt1","cyrillic":["Повет"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127162,"lang":"mn","bichig":"ᠫᠣᠸᠧᠳᠢ","roman":"powēdi","cyrillic":["Поведь"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
+{"id":215062,"lang":"mn","bichig":"ᠫᠣᠻᠧᠷ","roman":"pokhēr","cyrillic":["покер"],"en":"poker","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215063,"lang":"mn","bichig":"ᠫᠣᠻᠷᠣᠸᠰᠻ","roman":"pokhrowskh","cyrillic":["Покровск"],"en":"Pokrovsk","kind":"name","names":["city"],"within":{"city":[109261]},"status":"unchecked"}
+{"id":215064,"lang":"mn","bichig":"ᠫᠣᠽᠨᠠᠨᠢ","roman":"poznani","cyrillic":["Познань"],"en":"Poznań","kind":"name","names":["city"],"within":{"city":[109162]},"status":"unchecked"}
+{"id":215065,"lang":"mn","bichig":"ᠫᠣᠽᠳ\u180Bᠨᠧᠶᠧᠸ","roman":"pozd1nēyēw","cyrillic":["Позднеев"],"en":"Aleksey Pozdneev","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":17857,"lang":"mn","bichig":"ᠫᠤᠢ","roman":"pui","cyrillic":["пуй"],"kind":"word","pos":["interjection"],"status":"unchecked"}
 {"id":191653,"lang":"mn","bichig":"ᠫᠤᠢᠨ\u180Bᠯᠠᠢ","roman":"puin1lai","cyrillic":["Пунлай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191651,"lang":"mn","bichig":"ᠫᠤᠢᠨᠠᠭ","roman":"puinaγ","cyrillic":["Пунаг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -758,6 +906,7 @@
 {"id":127240,"lang":"mn","bichig":"ᠫᠤᠤᠵᠢᠨᠳᠡᠯᠭᠡᠷ","roman":"puuǰindelγer","cyrillic":["Пуужиндэлгэр"],"kind":"name","names":["person"],"origin":["mn","zh"],"status":"unchecked"}
 {"id":127239,"lang":"mn","bichig":"ᠫᠤᠤᠵᠢᠨᠳᠣᠷᠵᠢ","roman":"puuǰindorǰi","cyrillic":["Пуужиндорж"],"kind":"name","names":["person"],"origin":["bo","zh"],"bearers":2,"status":"unchecked"}
 {"id":17859,"lang":"mn","bichig":"ᠫᠤᠤᠵᠢᠩ","roman":"puuǰing","cyrillic":["пуужин"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215066,"lang":"mn","bichig":"ᠫᠤᠤᠵᠢᠩ\u180Eᠤᠨ ᠬᠥᠳᠡᠯᠭᠡᠭᠦᠷ","roman":"puuǰing-un ködelgegür","cyrillic":["пуужингийн хөдөлгүүр"],"en":"rocket engine","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":191724,"lang":"mn","bichig":"ᠫᠤᠤᠵᠢᠩᠭᠦ\u180Bᠦ","roman":"puuǰingγü1ü","cyrillic":["Пуужинхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17860,"lang":"mn","bichig":"ᠫᠤᠤᠵᠢᠩᠲᠤ","roman":"puuǰingtu","cyrillic":["пуужинт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":17861,"lang":"mn","bichig":"ᠫᠤᠤᠵᠢᠩᠳᠠᠬᠤ","roman":"puuǰingdaqu","cyrillic":["пуужиндах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -768,6 +917,7 @@
 {"id":191605,"lang":"mn","bichig":"ᠫᠤᠨ\u180Bᠶᠢ\u180Eᠠ","roman":"pun1yi-a","cyrillic":["Поня"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156136,"lang":"mn","bichig":"ᠫᠤᠨ\u180Cᠴᠣᠭ","roman":"pun2čoγ","cyrillic":["Пунцог"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":191650,"lang":"mn","bichig":"ᠫᠤᠨᠠ","roman":"puna","cyrillic":["Пунаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215067,"lang":"mn","bichig":"ᠫᠤᠨᠢ\u180Eᠶᠢᠨ ᠳᠠᠢᠨ","roman":"puni-yin dain","cyrillic":["Пунийн дайн"],"en":"Punic Wars","kind":"name","names":["event"],"status":"unchecked"}
 {"id":191601,"lang":"mn","bichig":"ᠫᠤᠨᠢᠤ","roman":"puniu","cyrillic":["Пониу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191672,"lang":"mn","bichig":"ᠫᠤᠨᠰᠣᠨᠮ\u180Eᠠ","roman":"punsonm-a","cyrillic":["Пунсмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156128,"lang":"mn","bichig":"ᠫᠤᠨᠰᠣᠨᠴᠥᠭᠪᠠ","roman":"punsončöγba","cyrillic":["Пунсанцогва"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -790,6 +940,7 @@
 {"id":144999,"lang":"mn","bichig":"ᠫᠤᠨᠰᠤᠮᠴᠣᠭᠪᠠ","roman":"punsumčoγba","cyrillic":["Пунсанцогво"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":191678,"lang":"mn","bichig":"ᠫᠤᠨᠰᠤᠮᠴᠣᠭᠪᠠ","roman":"punsumčoγba","cyrillic":["Пунсүмцогвоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191680,"lang":"mn","bichig":"ᠫᠤᠨᠳᠤ","roman":"pundu","cyrillic":["Пунтуу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215068,"lang":"mn","bichig":"ᠫᠤᠨᠴᠣᠭ ᠬᠠᠨ","roman":"punčoγ qan","cyrillic":["Пунцаг хан"],"en":"Puntsuk","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":127179,"lang":"mn","bichig":"ᠫᠤᠨᠴᠤᠭ","roman":"punčuγ","cyrillic":["Пунцаг","Пунцагаа"],"kind":"name","names":["person"],"origin":["bo"],"bearers":308,"status":"unchecked"}
 {"id":191682,"lang":"mn","bichig":"ᠫᠤᠨᠴᠤᠭ᠆ᠡᠷᠳᠡᠨᠢ","roman":"punčuγ=erdeni","cyrillic":["Пунцаг-Эрдэнэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127218,"lang":"mn","bichig":"ᠫᠤᠨᠴᠤᠭ᠆ᠣᠰᠣᠷ","roman":"punčuγ=osor","cyrillic":["Пунцаг-Осор"],"kind":"name","names":["person"],"origin":["bo"],"bearers":4,"status":"unchecked"}
@@ -923,6 +1074,7 @@
 {"id":142757,"lang":"mn","bichig":"ᠫᠤᠪᠷᠠᠩ","roman":"pubrang","cyrillic":["Поврон"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
 {"id":191621,"lang":"mn","bichig":"ᠫᠤᠫᠠ","roman":"pupa","cyrillic":["Попа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156125,"lang":"mn","bichig":"ᠫᠤᠫᠤᠸ","roman":"pupuw","cyrillic":["Попов"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":215069,"lang":"mn","bichig":"ᠫᠤᠭᠠᠴᠶᠣᠸ\u180Eᠤᠨ ᠪᠣᠰᠤᠯᠭ\u180Eᠠ","roman":"puγačyow-un bosulγ-a","cyrillic":["Пугачёвын бослого"],"en":"Pugachev’s Rebellion","kind":"name","names":["event"],"status":"unchecked"}
 {"id":191580,"lang":"mn","bichig":"ᠫᠤᠭᠨᠣᠭᠣᠷ","roman":"puγnoγor","cyrillic":["Погногор"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191581,"lang":"mn","bichig":"ᠫᠤᠭᠨᠤᠢ","roman":"puγnui","cyrillic":["Погной"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191579,"lang":"mn","bichig":"ᠫᠤᠭᠯᠣᠮ","roman":"puγlom","cyrillic":["Поглоом"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -932,6 +1084,7 @@
 {"id":191598,"lang":"mn","bichig":"ᠫᠤᠮᠪᠣᠳᠣᠭ","roman":"pumbodoγ","cyrillic":["Помбоодог"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191599,"lang":"mn","bichig":"ᠫᠤᠮᠪᠣᠷ","roman":"pumbor","cyrillic":["Помбор"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191587,"lang":"mn","bichig":"ᠫᠤᠯ","roman":"pul","cyrillic":["Пол"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215070,"lang":"mn","bichig":"ᠫᠤᠯᠠ","roman":"pula","cyrillic":["Пула"],"en":"Pula","kind":"name","names":["city"],"within":{"city":[109001]},"status":"unchecked"}
 {"id":191588,"lang":"mn","bichig":"ᠫᠤᠯᠠᠲ","roman":"pulat","cyrillic":["Полат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191595,"lang":"mn","bichig":"ᠫᠤᠯᠢ","roman":"puli","cyrillic":["Поль"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191589,"lang":"mn","bichig":"ᠫᠤᠯᠢᠫᠤ","roman":"pulipu","cyrillic":["Полипо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -942,6 +1095,7 @@
 {"id":191593,"lang":"mn","bichig":"ᠫᠤᠯᠤᠵᠠ","roman":"puluǰa","cyrillic":["Полооз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":141155,"lang":"mn","bichig":"ᠫᠤᠯᠤᠵᠢ","roman":"puluǰi","cyrillic":["Полоож"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
 {"id":191590,"lang":"mn","bichig":"ᠫᠤᠯᠤᠵᠢ","roman":"puluǰi","cyrillic":["Полож"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215071,"lang":"mn","bichig":"ᠫᠤᠲᠤᠩᠬᠤᠸᠠ","roman":"putungquwa","cyrillic":["путунхуа"],"en":"Putonghua","kind":"word","pos":["noun"],"names":["language"],"status":"unchecked"}
 {"id":191582,"lang":"mn","bichig":"ᠫᠤᠳ\u180Bᠪᠠᠭᠠᠲᠤᠷ","roman":"pud1baγatur","cyrillic":["Подбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191643,"lang":"mn","bichig":"ᠫᠤᠳ\u180Bᠭ\u180Eᠠ","roman":"pud1γ-a","cyrillic":["Пудгаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191584,"lang":"mn","bichig":"ᠫᠤᠳ\u180Bᠭᠢᠤ","roman":"pud1γiu","cyrillic":["Подгио"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -964,7 +1118,9 @@
 {"id":17873,"lang":"mn","bichig":"ᠫᠥᠮᠪᠦᠢᠬᠦ","roman":"pömbüiqü","cyrillic":["пөмбийх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17874,"lang":"mn","bichig":"ᠫᠥᠮᠪᠦᠭᠡᠨᠡᠬᠦ","roman":"pömbüγeneqü","cyrillic":["пөмбөгөнөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17875,"lang":"mn","bichig":"ᠫᠥᠮᠪᠦᠭᠡᠷ","roman":"pömbüγer","cyrillic":["пөмбөгөр"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":215072,"lang":"mn","bichig":"ᠫᠦᠠᠲ\u180Bᠢᠶᠧ","roman":"püat1iyē","cyrillic":["Пуатье"],"en":"Poitiers","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
 {"id":17876,"lang":"mn","bichig":"ᠫᠦᠢ","roman":"püi","cyrillic":["пүй"],"kind":"word","pos":["interjection"],"status":"unchecked"}
+{"id":215073,"lang":"mn","bichig":"ᠫᠦᠢ","roman":"püi","cyrillic":["Пүи","Пу И","Пү И"],"en":"Puyi","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":17877,"lang":"mn","bichig":"ᠫᠦᠦ","roman":"püü","cyrillic":["пүү"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191936,"lang":"mn","bichig":"ᠫᠦᠦᠭᠡ","roman":"püüge","cyrillic":["Пүүгээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17878,"lang":"mn","bichig":"ᠫᠦᠦᠭᠡᠭᠡ","roman":"püüγeγe","cyrillic":["пүүгээ"],"kind":"word","status":"unchecked"}
@@ -980,11 +1136,14 @@
 {"id":17888,"lang":"mn","bichig":"ᠫᠦᠦᠵᠡ","roman":"püüǰe","cyrillic":["пүүз"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191946,"lang":"mn","bichig":"ᠫᠦᠦᠵᠡ","roman":"püüǰe","cyrillic":["Пүүз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191935,"lang":"mn","bichig":"ᠫᠦᠧᠠ","roman":"püēa","cyrillic":["Пүүвээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215074,"lang":"mn","bichig":"ᠫᠦᠧᠪᠯᠠ","roman":"püēbla","cyrillic":["Пуэбла"],"en":"Puebla","kind":"name","names":["city","province"],"within":{"city":[109119],"province":[109119]},"status":"unchecked"}
 {"id":109166,"lang":"mn","bichig":"ᠫᠦᠧᠷᠲ\u180Bᠣ\u180B᠆ᠷᠢᠻᠣ","roman":"püērt1o1=rikho","cyrillic":["Пуэрто-Рико"],"en":"Puerto Rico","kind":"name","names":["country"],"code":"PR","status":"unchecked"}
 {"id":17889,"lang":"mn","bichig":"ᠫᠦᠨ","roman":"pün","cyrillic":["пүн"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191781,"lang":"mn","bichig":"ᠫᠦᠨ\u180Bᠲ\u180Bᠡᠢ","roman":"pün1t1ei","cyrillic":["Пүнтэй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191951,"lang":"mn","bichig":"ᠫᠦᠨ\u180Bᠻᠸ","roman":"pün1khw","cyrillic":["Пөнке"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215075,"lang":"mn","bichig":"ᠫᠦᠨᠦ ᠱᠠᠨᠢᠶᠤᠢ","roman":"pünü šaniyui","cyrillic":["Пүнү шаньюй"],"en":"Punu","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":191952,"lang":"mn","bichig":"ᠫᠦᠨᠦᠩᠭᠥ\u180Bᠯᠥᠭᠡ","roman":"pününggö1löge","cyrillic":["Пөөнөнгөлөг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215076,"lang":"mn","bichig":"ᠫᠦᠨᠧ","roman":"pünē","cyrillic":["Пуне","Пуна"],"en":"Pune","kind":"name","names":["city"],"within":{"city":[109014]},"status":"unchecked"}
 {"id":191780,"lang":"mn","bichig":"ᠫᠦᠨᠰᠡᠩ","roman":"pünseng","cyrillic":["Пүнсэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191783,"lang":"mn","bichig":"ᠫᠦᠨᠱᠢᠷᠲᠤᠯᠮ\u180Eᠠ","roman":"pünš.irtulm-a","cyrillic":["Пүнширдулам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17890,"lang":"mn","bichig":"ᠫᠦᠨᠲᠦᠵᠡ","roman":"püntüǰe","cyrillic":["пүнтүүз"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1000,11 +1159,14 @@
 {"id":17898,"lang":"mn","bichig":"ᠫᠦᠭ","roman":"püγ","cyrillic":["пүг"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":156177,"lang":"mn","bichig":"ᠫᠦᠭᠦᠽ","roman":"pügüz","cyrillic":["Пүүгүүз"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":17899,"lang":"mn","bichig":"ᠫᠦᠭᠰᠢᠬᠦ","roman":"püγsiqü","cyrillic":["пүгших"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":215077,"lang":"mn","bichig":"ᠫᠦᠮᠠ","roman":"püma","cyrillic":["Пума"],"en":"Puma","kind":"name","names":["company"],"status":"unchecked"}
+{"id":215078,"lang":"mn","bichig":"ᠫᠦᠮᠠ","roman":"püma","cyrillic":["пума"],"en":"puma","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17900,"lang":"mn","bichig":"ᠫᠦᠯ","roman":"pül","cyrillic":["пүл"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":104570,"lang":"mn","bichig":"ᠫᠦᠯ ᠫᠠᠯ","roman":"pül pal","cyrillic":["пүл пал"],"kind":"pair","pos":["mimetic"],"status":"unchecked"}
 {"id":17901,"lang":"mn","bichig":"ᠫᠦᠯᠠᠰᠠᠩ","roman":"pülasang","cyrillic":["пуласан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191948,"lang":"mn","bichig":"ᠫᠦᠯᠡ","roman":"püle","cyrillic":["Пүүлээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191775,"lang":"mn","bichig":"ᠫᠦᠯᠢᠰᠬᠠᠨ","roman":"püliskan","cyrillic":["Пүлисхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215079,"lang":"mn","bichig":"ᠫᠦᠯᠢᠲ\u180Bᠼᠧᠷ\u180Eᠤᠨ ᠱᠠᠩᠨᠠᠯ","roman":"pülit1cēr-un šangnal","cyrillic":["Пулитцерын шагнал"],"en":"Pulitzer Prize","kind":"name","names":["award"],"status":"unchecked"}
 {"id":17902,"lang":"mn","bichig":"ᠫᠦᠯᠧᠮᠶᠤᠲ","roman":"pülēmyut","cyrillic":["пулемёт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191776,"lang":"mn","bichig":"ᠫᠦᠯᠮ\u180Eᠠ","roman":"pülm-a","cyrillic":["Пүлмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127244,"lang":"mn","bichig":"ᠫᠦᠯᠵᠦᠩ","roman":"pülǰüng","cyrillic":["Пүлжин"],"kind":"name","names":["person"],"origin":["bo"],"bearers":14,"status":"unchecked"}
@@ -1016,12 +1178,17 @@
 {"id":17903,"lang":"mn","bichig":"ᠫᠦᠰ","roman":"püs","cyrillic":["пүс"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":17904,"lang":"mn","bichig":"ᠫᠦᠰᠡ","roman":"püse","cyrillic":["пүүс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":100701,"lang":"mn","bichig":"ᠫᠦᠰᠡ ᠦᠭᠡᠢ","roman":"püse ügei","cyrillic":["пүүсгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":215080,"lang":"mn","bichig":"ᠫᠦᠱᠲ\u180Bᠦ\u180Bᠨ\u180B","roman":"püšt1ü1n1","cyrillic":["пуштун","паштун"],"en":"Pashtun","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":215081,"lang":"mn","bichig":"ᠫᠦᠱᠲᠦ\u180B","roman":"püštü1","cyrillic":["пушту","пашто"],"en":"Pashto","kind":"word","pos":["noun"],"names":["language"],"status":"unchecked"}
 {"id":127241,"lang":"mn","bichig":"ᠫᠦᠱᠻᠢᠨ","roman":"püškhin","cyrillic":["Пушкин"],"kind":"name","names":["person"],"origin":["ru"],"bearers":20,"status":"unchecked"}
+{"id":215082,"lang":"mn","bichig":"ᠫᠦᠱᠻᠢᠨ\u180B","roman":"püškhin1","cyrillic":["Пушкин"],"en":"Alexander Pushkin","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":127242,"lang":"mn","bichig":"ᠫᠦᠱᠻᠢᠨᠨᠢᠮ\u180Eᠠ","roman":"püškhinnim-a","cyrillic":["Пушкинням"],"kind":"name","names":["person"],"origin":["bo","ru"],"bearers":1,"status":"unchecked"}
 {"id":191950,"lang":"mn","bichig":"ᠫᠦᠲᠦ","roman":"pütü","cyrillic":["Пүүтүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17905,"lang":"mn","bichig":"ᠫᠦᠳ","roman":"püd","cyrillic":["пүд"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":191937,"lang":"mn","bichig":"ᠫᠦᠳᠣᠷᠵᠢ","roman":"püdorǰi","cyrillic":["Пүүдорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17906,"lang":"mn","bichig":"ᠫᠦᠳᠧᠷ","roman":"püdēr","cyrillic":["пудр"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215083,"lang":"mn","bichig":"ᠫᠦᠴᠣᠨᠢ","roman":"püčoni","cyrillic":["Пүчонь","Бүчон"],"en":"Bucheon","kind":"name","names":["city"],"within":{"city":[109050]},"status":"unchecked"}
+{"id":215084,"lang":"mn","bichig":"ᠫᠦᠴᠴᠢᠨᠢ","roman":"püččini","cyrillic":["Пуччини"],"en":"Giacomo Puccini","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":191938,"lang":"mn","bichig":"ᠫᠦᠵᠠᠪ","roman":"püǰab","cyrillic":["Пүүжав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127430,"lang":"mn","bichig":"ᠫᠦᠵᠡ","roman":"püǰe","cyrillic":["Пүүжээ"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":191772,"lang":"mn","bichig":"ᠫᠦᠵᠡ","roman":"püǰe","cyrillic":["Пүжээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1035,17 +1202,20 @@
 {"id":191943,"lang":"mn","bichig":"ᠫᠦᠵᠢᠮ\u180Eᠠ","roman":"püǰim-a","cyrillic":["Пүүжмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127243,"lang":"mn","bichig":"ᠫᠦᠵᠢᠳᠮ\u180Eᠠ","roman":"püǰidm-a","cyrillic":["Пүжидмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191939,"lang":"mn","bichig":"ᠫᠦᠵᠢᠳᠮ\u180Eᠠ","roman":"püǰidm-a","cyrillic":["Пүүжидмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215085,"lang":"mn","bichig":"ᠫᠦᠶᠤ ᠤᠯᠤᠰ","roman":"püyu ulus","cyrillic":["Пүё улс"],"en":"Buyeo","kind":"name","names":["realm"],"status":"unchecked"}
 {"id":17907,"lang":"mn","bichig":"ᠫᠦᠷ","roman":"pür","cyrillic":["пүр"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":191930,"lang":"mn","bichig":"ᠫᠦᠷᠠᠭᠪᠠ","roman":"püragba","cyrillic":["Пүрэгва"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191931,"lang":"mn","bichig":"ᠫᠦᠷᠠᠭᠪᠠ","roman":"püragba","cyrillic":["Пүрэгваа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191949,"lang":"mn","bichig":"ᠫᠦᠷᠡ","roman":"püre","cyrillic":["Пүүрээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127429,"lang":"mn","bichig":"ᠫᠦᠷᠡᠢ","roman":"pürei","cyrillic":["Пүрээ"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":191933,"lang":"mn","bichig":"ᠫᠦᠷᠡᠨ\u180Bᠽ","roman":"püren1z","cyrillic":["Пүрэнз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215086,"lang":"mn","bichig":"ᠫᠦᠷᠢ","roman":"püri","cyrillic":["Пури"],"en":"Puri","kind":"name","names":["city"],"within":{"city":[109014]},"status":"unchecked"}
 {"id":191932,"lang":"mn","bichig":"ᠫᠦᠷᠦᠯᠮ\u180Eᠠ","roman":"pürülm-a","cyrillic":["Пүрэлмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191934,"lang":"mn","bichig":"ᠫᠦᠷᠦᠱᠻᠠ","roman":"pürüškha","cyrillic":["Пүрүүшка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156159,"lang":"mn","bichig":"ᠫᠦᠷᠪᠤᠬᠦ\u180Bᠨᠯᠡᠭᠮ\u180Eᠠ","roman":"pürbukü1nlegm-a","cyrillic":["Пүрэвгүнлэгмаа"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":17908,"lang":"mn","bichig":"ᠫᠦᠷᠪᠦ","roman":"pürbü","cyrillic":["пүрэв"],"short":["Пү"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":127248,"lang":"mn","bichig":"ᠫᠦᠷᠪᠦ","roman":"pürbü","cyrillic":["Пүрэв","Пүрэвээ","Пүрвээ"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1649,"status":"unchecked"}
+{"id":215087,"lang":"mn","bichig":"ᠫᠦᠷᠪᠦ ᠭᠠᠷᠠᠭ","roman":"pürbü γaraγ","cyrillic":["пүрэв гараг"],"short":["Пү"],"en":"Thursday","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":127249,"lang":"mn","bichig":"ᠫᠦᠷᠪᠦ᠆ᠠᠮᠤᠭᠤᠯᠠᠩ","roman":"pürbü=amugulang","cyrillic":["Пүрэв-Амгалан"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":5,"status":"unchecked"}
 {"id":191787,"lang":"mn","bichig":"ᠫᠦᠷᠪᠦ᠆ᠠᠯᠳᠠᠷ","roman":"pürbü=aldar","cyrillic":["Пүрэв-Алдар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156149,"lang":"mn","bichig":"ᠫᠦᠷᠪᠦ᠆ᠠᠳᠢᠶ\u180Eᠠ","roman":"pürbü=adiy-a","cyrillic":["Пүрэв-Адъяа"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -1457,48 +1627,102 @@
 {"id":191717,"lang":"mn","bichig":"ᠫᠦᠸᠠᠢ","roman":"püwai","cyrillic":["Пуувэй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191947,"lang":"mn","bichig":"ᠫᠦᠽᠡᠠ","roman":"püzea","cyrillic":["Пүүзэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17913,"lang":"mn","bichig":"ᠫᠧᠢᠵᠧᠷ","roman":"pēiǰēr","cyrillic":["пейжер"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215088,"lang":"mn","bichig":"ᠫᠧᠢᠽᠠᠵᠢ","roman":"pēizaǰi","cyrillic":["пейзаж"],"en":"landscape painting","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215089,"lang":"mn","bichig":"ᠫᠧᠨ\u180B\u180Aᠨ\u180Bᠰᠢᠯᠸᠠᠨᠢ","roman":"pēn1_n1silwani","cyrillic":["Пеннсилвани","Пенсильвани"],"en":"Pennsylvania","kind":"name","names":["province"],"within":{"province":[109266]},"status":"unchecked"}
 {"id":191508,"lang":"mn","bichig":"ᠫᠧᠨ\u180Bᠰᠢᠶᠠ","roman":"pēn1siya","cyrillic":["Пенсия"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215090,"lang":"mn","bichig":"ᠫᠧᠨ\u180Bᠲ\u180Bᠠᠭᠣᠨ\u180B","roman":"pēn1t1agon1","cyrillic":["Пентагон"],"en":"Pentagon","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":215091,"lang":"mn","bichig":"ᠫᠧᠨ\u180Bᠲ\u180Bᠧᠻᠣᠰᠲ","roman":"pēn1t1ēkhost","cyrillic":["Пентекост"],"en":"Pentecost","kind":"name","names":["holiday"],"status":"unchecked"}
+{"id":215092,"lang":"mn","bichig":"ᠫᠧᠨ\u180Bᠵᠠᠪ","roman":"pēn1ǰab","cyrillic":["пенжаб","панжаб"],"en":"Punjabi","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":215093,"lang":"mn","bichig":"ᠫᠧᠨ\u180Bᠽᠠ","roman":"pēn1za","cyrillic":["Пенза"],"en":"Penza","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
+{"id":215094,"lang":"mn","bichig":"ᠫᠧᠨᠠᠯᠲ\u180Bᠢ","roman":"pēnalt1i","cyrillic":["пенальти"],"en":"penalty","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191750,"lang":"mn","bichig":"ᠫᠧᠨᠢᠶᠠᠨ\u180Bᠴᠢᠯᠠᠭᠣᠠ","roman":"pēniyan1čilagoa","cyrillic":["Пэнъянчулуун"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215095,"lang":"mn","bichig":"ᠫᠧᠨᠢᠼᠢᠯᠯᠢᠨ\u180B","roman":"pēnicillin1","cyrillic":["пенициллин"],"en":"penicillin","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17914,"lang":"mn","bichig":"ᠫᠧᠩᠬᠠᠦ\u180Bᠰ","roman":"pēngqaü1s","cyrillic":["пенхаус"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215096,"lang":"mn","bichig":"ᠫᠧᠫᠰᠢ","roman":"pēpsi","cyrillic":["Пепси"],"en":"Pepsi","kind":"name","names":["company"],"status":"unchecked"}
 {"id":191746,"lang":"mn","bichig":"ᠫᠧᠮᠠ","roman":"pēma","cyrillic":["Пэма"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191748,"lang":"mn","bichig":"ᠫᠧᠮᠠᠨᠣᠷᠪᠤ","roman":"pēmanorbu","cyrillic":["Пэманоров"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191749,"lang":"mn","bichig":"ᠫᠧᠮᠡᠲ\u180Bᠠᠷᠠ","roman":"pēmet1ara","cyrillic":["Пэматара"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191742,"lang":"mn","bichig":"ᠫᠧᠯᠢᠨ","roman":"pēlin","cyrillic":["Пэлин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191507,"lang":"mn","bichig":"ᠫᠧᠯᠢᠴᠢᠷ","roman":"pēličir","cyrillic":["Пельчир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191506,"lang":"mn","bichig":"ᠫᠧᠯᠢᠴᠧᠷ","roman":"pēličēr","cyrillic":["Пельчер"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215097,"lang":"mn","bichig":"ᠫᠧᠯᠣᠫᠣᠨ\u180B\u180Aᠨᠧᠰ","roman":"pēlopon1_nēs","cyrillic":["Пелопоннес"],"en":"Peloponnese","kind":"name","names":["region","province","island"],"within":{"region":[108987],"province":[108987],"island":[108987]},"status":"unchecked"}
+{"id":215098,"lang":"mn","bichig":"ᠫᠧᠯᠣᠫᠣᠨ\u180B\u180Aᠨᠧᠰ\u180Eᠦᠨ ᠳᠠᠢᠨ","roman":"pēlopon1_nēs-ün dain","cyrillic":["Пелопоннесийн дайн"],"en":"Peloponnesian War","kind":"name","names":["event"],"status":"unchecked"}
+{"id":215099,"lang":"mn","bichig":"ᠫᠧᠯᠯᠢᠣ\u180B","roman":"pēllio1","cyrillic":["Пеллио"],"en":"Paul Pelliot","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":215100,"lang":"mn","bichig":"ᠫᠧᠰᠣ\u180B","roman":"pēso1","cyrillic":["песо"],"en":"peso","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215101,"lang":"mn","bichig":"ᠫᠧᠰᠧᠲ","roman":"pēsēt","cyrillic":["песет"],"en":"peseta","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215102,"lang":"mn","bichig":"ᠫᠧᠰᠲ\u180Bᠠᠯᠣᠼᠼᠢ","roman":"pēst1alocci","cyrillic":["Песталоцци"],"en":"Johann Heinrich Pestalozzi","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":215103,"lang":"mn","bichig":"ᠫᠧᠰᠲ\u180Bᠢᠼᠢᠳ\u180B","roman":"pēst1icid1","cyrillic":["пестицид"],"en":"pesticide","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215104,"lang":"mn","bichig":"ᠫᠧᠰᠻᠠᠷᠠ","roman":"pēskhara","cyrillic":["Пескара"],"en":"Pescara","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
+{"id":215105,"lang":"mn","bichig":"ᠫᠧᠱᠠᠸᠠᠷ","roman":"pēšawar","cyrillic":["Пешавар"],"en":"Peshawar","kind":"name","names":["city"],"within":{"city":[109160]},"status":"unchecked"}
+{"id":215106,"lang":"mn","bichig":"ᠫᠧᠱᠲ","roman":"pēšt","cyrillic":["Пешт"],"en":"Pest","kind":"name","names":["city","province"],"within":{"city":[109005],"province":[109005]},"status":"unchecked"}
+{"id":215107,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠠᠾ᠆ᠲᠢᠻᠸᠠ","roman":"pēt1ah=tikhwa","cyrillic":["Петах-Тиква"],"en":"Petah Tikva","kind":"name","names":["city"],"within":{"city":[109011]},"status":"unchecked"}
 {"id":127156,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷ","roman":"pēt1r","cyrillic":["Петр"],"kind":"name","names":["person"],"origin":["kk"],"bearers":8,"status":"unchecked"}
+{"id":215108,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷᠠᠷᠻᠠ","roman":"pēt1rarkha","cyrillic":["Петрарка"],"en":"Petrarch","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":215109,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷᠣ\u180B ᠮᠠᠲᠠᠳ","roman":"pēt1ro1 matad","cyrillic":["Петро матад","Петро Матад"],"en":"Petro Matad","kind":"name","names":["company"],"status":"unchecked"}
+{"id":215110,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷᠣᠫᠠᠸᠯᠣᠸ\u180Eᠤᠨ ᠴᠠᠢᠵᠠ","roman":"pēt1ropawlow-un čaiǰa","cyrillic":["Петропавловын цайз"],"en":"Peter and Paul Fortress","kind":"name","names":["monument"],"within":{"monument":[109182]},"status":"unchecked"}
+{"id":215111,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷᠣᠫᠠᠸᠯᠣᠸᠰᠻ","roman":"pēt1ropawlowskh","cyrillic":["Петропавловск"],"en":"Petropavl","kind":"name","names":["city"],"within":{"city":[109056]},"status":"unchecked"}
+{"id":215112,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷᠣᠫᠠᠸᠯᠣᠸᠰᠻ᠆ᠻᠠᠮᠴᠠᠲ\u180Bᠰᠻᠢ","roman":"pēt1ropawlowskh=khamčat1skhi","cyrillic":["Петропавловск-Камчатский"],"en":"Petropavlovsk-Kamchatsky","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
+{"id":215113,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷᠣᠭ\u180Cᠷᠠᠳ\u180B","roman":"pēt1rog2rad1","cyrillic":["Петроград"],"en":"Petrograd","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
+{"id":215114,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷᠣᠴᠠᠢᠨᠠ","roman":"pēt1ročaina","cyrillic":["Петрочайна","Петро Чайна"],"en":"PetroChina","kind":"name","names":["company"],"status":"unchecked"}
+{"id":215115,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷᠣᠴᠠᠢᠨᠠ ᠳ\u180Bᠠᠴᠢᠩ ᠲᠠᠮᠰᠤᠭ","roman":"pēt1ročaina d1ačing tamsuγ","cyrillic":["Петрочайна Дачин Тамсаг","Петро Чайна Дачин Тамсаг"],"en":"PetroChina Daqing Tamsag","kind":"name","names":["company"],"status":"unchecked"}
+{"id":215116,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷᠣᠸᠢᠰ","roman":"pēt1rowis","cyrillic":["Петровис"],"en":"Petrovis","kind":"name","names":["company"],"status":"unchecked"}
+{"id":215117,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷᠣᠸᠰᠻ᠆ᠽᠠᠪᠠᠢᠻᠠᠯᠢᠰᠻᠢ","roman":"pēt1rowskh=zabaikhaliskhi","cyrillic":["Петровск-Забайкальский"],"en":"Petrovsk-Zabaykalsky","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
+{"id":215118,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷᠣᠽᠠᠸᠣᠳ\u180Bᠰᠻ","roman":"pēt1rozawod1skh","cyrillic":["Петрозаводск"],"en":"Petrozavodsk","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
 {"id":156119,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷᠦᠧ","roman":"pēt1rüē","cyrillic":["Петров"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":191526,"lang":"mn","bichig":"ᠫᠧᠲ\u180Bᠷᠲᠠᠮᠢᠷ","roman":"pēt1rtamir","cyrillic":["Петртамир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191524,"lang":"mn","bichig":"ᠫᠧᠲᠧᠷ","roman":"pētēr","cyrillic":["Петер"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156118,"lang":"mn","bichig":"ᠫᠧᠲᠷᠠ","roman":"pētra","cyrillic":["Петра"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":191758,"lang":"mn","bichig":"ᠫᠧᠲᠷᠢᠻ","roman":"pētrikh","cyrillic":["Пэтрик"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191525,"lang":"mn","bichig":"ᠫᠧᠲᠷᠮᠡᠷᠭᠡᠨ","roman":"pētrmergen","cyrillic":["Петермэргэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215119,"lang":"mn","bichig":"ᠫᠧᠳ\u180Bᠷᠣ\u180B ᠠᠯᠸᠠᠷᠧᠱ ᠻᠠᠪᠷᠠᠯ","roman":"pēd1ro1 alwarēš khabral","cyrillic":["Педро Алвареш Кабрал"],"en":"Pedro Álvares Cabral","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":191504,"lang":"mn","bichig":"ᠫᠧᠳ\u180Bᠷᠦ","roman":"pēd1rü","cyrillic":["Педро"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215120,"lang":"mn","bichig":"ᠫᠧᠳᠢᠠᠲ\u180Bᠷ","roman":"pēdiat1r","cyrillic":["педиатр"],"en":"paediatrician","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17916,"lang":"mn","bichig":"ᠫᠧᠳᠢᠮᠧᠨ\u180Bᠲ","roman":"pēdimēn1t","cyrillic":["педимент"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191505,"lang":"mn","bichig":"ᠫᠧᠳᠢᠶ\u180Eᠠ","roman":"pēdiy-a","cyrillic":["Педя"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191503,"lang":"mn","bichig":"ᠫᠧᠳᠦᠷ","roman":"pēdür","cyrillic":["Педор"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191502,"lang":"mn","bichig":"ᠫᠧᠳᠧᠷᠬᠠᠭᠠᠨ","roman":"pēdērkagan","cyrillic":["Педерхаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215121,"lang":"mn","bichig":"ᠫᠧᠴ","roman":"pēč","cyrillic":["Печ"],"en":"Pécs","kind":"name","names":["city"],"within":{"city":[109005,109287]},"status":"unchecked"}
+{"id":215122,"lang":"mn","bichig":"ᠫᠧᠴᠣᠷ\u180Eᠤᠨ ᠲᠡᠩᠭᠢᠰ","roman":"pēčor-un tenggis","cyrillic":["Печорын тэнгис"],"en":"Pechora Sea","kind":"name","names":["sea"],"within":{"sea":[109182]},"status":"unchecked"}
+{"id":215123,"lang":"mn","bichig":"ᠫᠧᠴᠣᠷᠠ","roman":"pēčora","cyrillic":["Печора"],"en":"Pechora","kind":"name","names":["river"],"within":{"river":[109182]},"status":"unchecked"}
 {"id":191527,"lang":"mn","bichig":"ᠫᠧᠴᠦᠰᠻᠠ","roman":"pēčüskha","cyrillic":["Печоска"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215124,"lang":"mn","bichig":"ᠫᠧᠴᠧᠨᠢ","roman":"pēčēni","cyrillic":["печень"],"en":"biscuit","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215125,"lang":"mn","bichig":"ᠫᠧᠴᠧᠨᠧᠭ","roman":"pēčēnēg","cyrillic":["печенег"],"en":"Pecheneg","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":215126,"lang":"mn","bichig":"ᠫᠧᠵᠣ\u180B","roman":"pēǰo1","cyrillic":["Пежо"],"en":"Peugeot","kind":"name","names":["company"],"status":"unchecked"}
 {"id":156114,"lang":"mn","bichig":"ᠫᠧᠶᠢᠵᠦᠢ","roman":"pēyiǰüi","cyrillic":["Пейжуи"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":215127,"lang":"mn","bichig":"ᠫᠧᠷᠠᠻ","roman":"pērakh","cyrillic":["Перак"],"en":"Perak","kind":"name","names":["province"],"within":{"province":[109121]},"status":"unchecked"}
 {"id":191514,"lang":"mn","bichig":"ᠫᠧᠷᠢᠭᠦ\u180Bᠯ","roman":"pērigü1l","cyrillic":["Перигүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17917,"lang":"mn","bichig":"ᠫᠧᠷᠢᠮᠧᠲ\u180Bᠧᠷ","roman":"pērimēt1ēr","cyrillic":["периметер"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215128,"lang":"mn","bichig":"ᠫᠧᠷᠢᠮᠧᠲ\u180Bᠷ","roman":"pērimēt1r","cyrillic":["периметр"],"en":"perimeter","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":127152,"lang":"mn","bichig":"ᠫᠧᠷᠢᠰᠲ\u180Bᠠᠨ","roman":"pērist1an","cyrillic":["Перистан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":17918,"lang":"mn","bichig":"ᠫᠧᠷᠢᠰᠻᠣᠫ","roman":"pēriskhop","cyrillic":["перископ"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191515,"lang":"mn","bichig":"ᠫᠧᠷᠢᠳᠧ","roman":"pēridē","cyrillic":["Периде"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215129,"lang":"mn","bichig":"ᠫᠧᠷᠢᠻᠯ","roman":"pērikhl","cyrillic":["Перикл"],"en":"Pericles","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":127151,"lang":"mn","bichig":"ᠫᠧᠷᠢᠽᠠᠲ","roman":"pērizat","cyrillic":["Перизат"],"kind":"name","names":["person"],"origin":["kk"],"bearers":175,"status":"unchecked"}
 {"id":191517,"lang":"mn","bichig":"ᠫᠧᠷᠢᠽᠠᠲ","roman":"pērizat","cyrillic":["Перйзат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191516,"lang":"mn","bichig":"ᠫᠧᠷᠢᠽᠢᠶᠠᠲ","roman":"pēriziyat","cyrillic":["Перизят"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":109153,"lang":"mn","bichig":"ᠫᠧᠷᠦ\u180B","roman":"pērü1","cyrillic":["Перу"],"en":"Peru","kind":"name","names":["country"],"code":"PE","status":"unchecked"}
+{"id":215130,"lang":"mn","bichig":"ᠫᠧᠷᠦ\u180B","roman":"pērü1","cyrillic":["перу"],"en":"Peruvian","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":215131,"lang":"mn","bichig":"ᠫᠧᠷᠦ\u180Bᠵᠠ","roman":"pērü1ǰa","cyrillic":["Перужа","Перуджа"],"en":"Perugia","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
 {"id":191522,"lang":"mn","bichig":"ᠫᠧᠷᠦᠳᠠᠮᠪᠠ","roman":"pērüdamba","cyrillic":["Перодамба"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191510,"lang":"mn","bichig":"ᠫᠧᠷᠧᠦ\u180Bᠻᠢᠠ","roman":"pērēü1khia","cyrillic":["Первукин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215132,"lang":"mn","bichig":"ᠫᠧᠷᠧᠶᠠᠰᠯᠠᠸ","roman":"pērēyaslaw","cyrillic":["Переяслав"],"en":"Pereiaslav","kind":"name","names":["city"],"within":{"city":[109261]},"status":"unchecked"}
+{"id":215133,"lang":"mn","bichig":"ᠫᠧᠷᠧᠼ","roman":"pērēc","cyrillic":["перец"],"en":"pepper","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":127153,"lang":"mn","bichig":"ᠫᠧᠷᠨᠧᠪᠧᠻ","roman":"pērnēbēkh","cyrillic":["Пернебек"],"kind":"name","names":["person"],"origin":["kk"],"bearers":13,"status":"unchecked"}
 {"id":127154,"lang":"mn","bichig":"ᠫᠧᠷᠨᠧᠭᠦ\u180Bᠯ","roman":"pērnēgü1l","cyrillic":["Пернегүл"],"kind":"name","names":["person"],"origin":["kk"],"bearers":60,"status":"unchecked"}
 {"id":191521,"lang":"mn","bichig":"ᠫᠧᠷᠨᠧᠭᠦ\u180Bᠯ","roman":"pērnēgü1l","cyrillic":["Пернегүль"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215134,"lang":"mn","bichig":"ᠫᠧᠷᠫᠢᠨᠢᠶᠠᠨ\u180B","roman":"pērpiniyan1","cyrillic":["Перпиньян"],"en":"Perpignan","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
+{"id":215135,"lang":"mn","bichig":"ᠫᠧᠷᠫᠧᠨ\u180Bᠳᠢᠻᠦ\u180Bᠯᠶᠠᠷ","roman":"pērpēn1dikhü1lyar","cyrillic":["перпендикуляр"],"en":"perpendicular","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191520,"lang":"mn","bichig":"ᠫᠧᠷᠮ\u180Eᠠ","roman":"pērm-a","cyrillic":["Пермаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191518,"lang":"mn","bichig":"ᠫᠧᠷᠯᠠ","roman":"pērla","cyrillic":["Перла"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191519,"lang":"mn","bichig":"ᠫᠧᠷᠯᠧᠠ","roman":"pērlēa","cyrillic":["Перлен"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":17919,"lang":"mn","bichig":"ᠫᠧᠷᠰ","roman":"pērs","cyrillic":["перс"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":17919,"lang":"mn","bichig":"ᠫᠧᠷᠰ","roman":"pērs","cyrillic":["перс"],"en":"Persian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":215136,"lang":"mn","bichig":"ᠫᠧᠷᠰ\u180Eᠦᠨ ᠡᠵᠡᠨᠲᠦ ᠭᠦᠷᠦᠨ","roman":"pērs-ün eǰentü gürün","cyrillic":["Персийн эзэнт гүрэн"],"en":"Achaemenid Empire","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":215137,"lang":"mn","bichig":"ᠫᠧᠷᠰ\u180Eᠦᠨ ᠪᠤᠯᠤᠩ","roman":"pērs-ün bulung","cyrillic":["Персийн булан"],"en":"Persian Gulf","kind":"name","names":["sea"],"status":"unchecked"}
+{"id":215138,"lang":"mn","bichig":"ᠫᠧᠷᠰ\u180Eᠦᠨ ᠪᠤᠯᠤᠩ\u180Eᠤᠨ ᠣᠷᠤᠨ\u180Eᠨᠤᠭᠤᠳ","roman":"pērs-ün bulung-un orun-nuγud","cyrillic":["Персийн булангийн орнууд"],"en":"Persian Gulf states","kind":"name","names":["region"],"status":"unchecked"}
+{"id":215139,"lang":"mn","bichig":"ᠫᠧᠷᠰ\u180Eᠦᠨ ᠪᠤᠯᠤᠩ\u180Eᠤᠨ ᠳᠠᠢᠨ","roman":"pērs-ün bulung-un dain","cyrillic":["Персийн булангийн дайн"],"en":"Gulf War","kind":"name","names":["event"],"status":"unchecked"}
 {"id":191523,"lang":"mn","bichig":"ᠫᠧᠷᠰᠢ","roman":"pērsi","cyrillic":["Перси"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215140,"lang":"mn","bichig":"ᠫᠧᠷᠰᠧᠫᠣᠯᠢ","roman":"pērsēpoli","cyrillic":["Персеполь","Персеполис"],"en":"Persepolis","kind":"name","names":["city","monument"],"within":{"city":[109019],"monument":[109019]},"status":"unchecked"}
+{"id":215141,"lang":"mn","bichig":"ᠫᠧᠷᠲ","roman":"pērt","cyrillic":["Перт"],"en":"Perth","kind":"name","names":["city"],"within":{"city":[108836,108962]},"status":"unchecked"}
 {"id":127155,"lang":"mn","bichig":"ᠫᠧᠷᠲ\u180Bᠣᠯᠶᠣᠲ","roman":"pērt1olyot","cyrillic":["Пертолёт"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
 {"id":191512,"lang":"mn","bichig":"ᠫᠧᠷᠳᠠᠦ\u180Bᠸᠢᠰ","roman":"pērdaü1wis","cyrillic":["Пердауыс"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191511,"lang":"mn","bichig":"ᠫᠧᠷᠳᠠᠦᠻᠧ","roman":"pērdaükhē","cyrillic":["Пердауке"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1508,52 +1732,127 @@
 {"id":191513,"lang":"mn","bichig":"ᠫᠧᠷᠳᠶᠧᠦ\u180Bᠰ","roman":"pērdyēü1s","cyrillic":["Пердеус"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17920,"lang":"mn","bichig":"ᠫᠧᠷᠹᠣᠻᠠᠷᠲ","roman":"pērfokhart","cyrillic":["перфокарт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17921,"lang":"mn","bichig":"ᠫᠧᠷᠼ","roman":"pērc","cyrillic":["перц"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215142,"lang":"mn","bichig":"ᠫᠧᠸᠼᠣᠸ","roman":"pēwcow","cyrillic":["Певцов"],"en":"Mikhail Pevtsov","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":215143,"lang":"mn","bichig":"ᠫᠨᠣᠮᠫᠧᠨ\u180B","roman":"pnompēn1","cyrillic":["Пномпень","Пномпен"],"en":"Phnom Penh","kind":"name","names":["capital"],"within":{"capital":[109037]},"status":"unchecked"}
 {"id":17922,"lang":"mn","bichig":"ᠫᠯᠠᠨ\u180Bᠲ\u180Bᠠᠭᠧᠨᠧᠲ\u180Bᠴᠤᠳ","roman":"plan1t1aγēnēt1čud","cyrillic":["плантагенетчууд"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215144,"lang":"mn","bichig":"ᠫᠯᠠᠨᠢᠮᠧᠲ\u180Bᠷ","roman":"planimēt1r","cyrillic":["планиметр"],"en":"plane geometry","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215145,"lang":"mn","bichig":"ᠫᠯᠠᠨᠣ\u180B","roman":"plano1","cyrillic":["Плано"],"en":"Plano","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":215146,"lang":"mn","bichig":"ᠫᠯᠠᠨᠣ\u180B ᠻᠠᠷᠫᠢᠨᠢ","roman":"plano1 kharpini","cyrillic":["Плано Карпини"],"en":"Giovanni da Pian del Carpine","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":17923,"lang":"mn","bichig":"ᠫᠯᠠᠰᠮ","roman":"plasm","cyrillic":["плазм"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215147,"lang":"mn","bichig":"ᠫᠯᠠᠰᠲ\u180Bᠢᠻ","roman":"plast1ikh","cyrillic":["пластик"],"en":"plastic","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215148,"lang":"mn","bichig":"ᠫᠯᠠᠰᠲ\u180Bᠮᠠᠰ","roman":"plast1mas","cyrillic":["пластмасс"],"en":"plastic","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215149,"lang":"mn","bichig":"ᠫᠯᠠᠲ\u180Bᠢᠨ\u180B","roman":"plat1in1","cyrillic":["платин"],"en":"platinum","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215150,"lang":"mn","bichig":"ᠫᠯᠠᠲ\u180Bᠣᠨ\u180B","roman":"plat1on1","cyrillic":["Платон"],"en":"Plato","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":17924,"lang":"mn","bichig":"ᠫᠯᠠᠲᠢᠶᠡ","roman":"platiye","cyrillic":["платье"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191573,"lang":"mn","bichig":"ᠫᠯᠠᠻᠠ","roman":"plakha","cyrillic":["Плака"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215151,"lang":"mn","bichig":"ᠫᠯᠠᠻᠠᠲ","roman":"plakhat","cyrillic":["плакат"],"en":"poster, placard","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17925,"lang":"mn","bichig":"ᠫᠯᠡᠲᠬᠠ","roman":"pletqa","cyrillic":["плетка"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215152,"lang":"mn","bichig":"ᠫᠯᠢᠨᠢ","roman":"plini","cyrillic":["Плиний","Плини"],"en":"Pliny","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":215153,"lang":"mn","bichig":"ᠫᠯᠢᠮᠦ\u180Bᠲ","roman":"plimü1t","cyrillic":["Плимут"],"en":"Plymouth","kind":"name","names":["city"],"within":{"city":[108962]},"status":"unchecked"}
+{"id":215154,"lang":"mn","bichig":"ᠫᠯᠢᠽᠧᠨ\u180B","roman":"plizēn1","cyrillic":["Пльзень"],"en":"Plzeň","kind":"name","names":["city"],"within":{"city":[108919]},"status":"unchecked"}
+{"id":215155,"lang":"mn","bichig":"ᠫᠯᠣᠸᠳᠢᠸ","roman":"plowdiw","cyrillic":["Пловдив"],"en":"Plovdiv","kind":"name","names":["city","province"],"within":{"city":[108853],"province":[108853]},"status":"unchecked"}
+{"id":215156,"lang":"mn","bichig":"ᠫᠯᠣᠼᠻ","roman":"plockh","cyrillic":["Плоцк"],"en":"Płock","kind":"name","names":["city"],"within":{"city":[109162]},"status":"unchecked"}
 {"id":17926,"lang":"mn","bichig":"ᠫᠯᠦ\u180Bᠮᠻᠣᠲ","roman":"plü1mkhot","cyrillic":["плумкот"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215157,"lang":"mn","bichig":"ᠫᠯᠦ\u180Bᠲ\u180Bᠠᠷᠾ","roman":"plü1t1arh","cyrillic":["Плутарх"],"en":"Plutarch","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":17927,"lang":"mn","bichig":"ᠫᠯᠦ\u180Bᠲ\u180Bᠤᠨᠢ","roman":"plü1t1uni","cyrillic":["плутони"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":127160,"lang":"mn","bichig":"ᠫᠯᠧᠨᠤᠮ","roman":"plēnum","cyrillic":["Пленум"],"kind":"name","names":["person"],"origin":["kk"],"bearers":2,"status":"unchecked"}
+{"id":215158,"lang":"mn","bichig":"ᠫᠯᠧᠸᠧᠨ\u180B","roman":"plēwēn1","cyrillic":["Плевен"],"en":"Pleven","kind":"name","names":["city","province"],"within":{"city":[108853],"province":[108853]},"status":"unchecked"}
 {"id":17928,"lang":"mn","bichig":"ᠫᠯᠧᠻᠰᠢᠭᠯᠠᠰ","roman":"plēkhsiγlas","cyrillic":["плексиглас"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215159,"lang":"mn","bichig":"ᠫᠯᠧᠾᠠᠨᠣᠸ","roman":"plēhanow","cyrillic":["Плеханов"],"en":"Georgi Plekhanov","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":17929,"lang":"mn","bichig":"ᠫᠯᠶᠦ\u180Bᠷᠠᠯᠢᠰᠮ","roman":"plyü1ralism","cyrillic":["плюрализм"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215160,"lang":"mn","bichig":"ᠫᠰᠢᠾᠢᠠᠲ\u180Bᠷ","roman":"psihiat1r","cyrillic":["психиатр"],"en":"psychiatrist","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215161,"lang":"mn","bichig":"ᠫᠰᠢᠾᠣᠯᠣᠭᠢ","roman":"psiholoγi","cyrillic":["психологи"],"en":"psychology","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215162,"lang":"mn","bichig":"ᠫᠰᠣᠷᠢᠠᠽ","roman":"psoriaz","cyrillic":["псориаз"],"en":"psoriasis","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215163,"lang":"mn","bichig":"ᠫᠰᠻᠣᠸ","roman":"pskhow","cyrillic":["Псков"],"en":"Pskov","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
 {"id":17930,"lang":"mn","bichig":"ᠫᠲ\u180Bᠣᠯᠤᠮᠧᠢᠢᠴᠤᠳ","roman":"pt1olumēiičud","cyrillic":["птоломейчууд"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215164,"lang":"mn","bichig":"ᠫᠲ\u180Bᠣᠯᠧᠮᠧᠢ","roman":"pt1olēmēi","cyrillic":["Птолемей"],"en":"Ptolemy","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":156145,"lang":"mn","bichig":"ᠫᠶᠠᠯᠽᠠᠳ\u180Bᠮ\u180Eᠠ","roman":"pyalzad1m-a","cyrillic":["Пялзадмаа"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":215165,"lang":"mn","bichig":"ᠫᠶᠣᠨ\u180Bᠲ\u180Bᠧᠻ","roman":"pyon1t1ēkh","cyrillic":["Пёнтэк"],"en":"Pyeongtaek","kind":"name","names":["city"],"within":{"city":[109050]},"status":"unchecked"}
+{"id":215166,"lang":"mn","bichig":"ᠫᠶᠣᠨ\u180Bᠴᠠᠨ\u180B","roman":"pyon1čan1","cyrillic":["Пёнчан","Пёнчань"],"en":"Pyeongchang County","kind":"name","names":["city"],"within":{"city":[109050]},"status":"unchecked"}
 {"id":17931,"lang":"mn","bichig":"ᠫᠶᠣᠨ\u180Bᠶᠠᠩ","roman":"pyon1yang","cyrillic":["Пёнъян"],"en":"Pyongyang","kind":"name","names":["capital"],"status":"unchecked"}
+{"id":215167,"lang":"mn","bichig":"ᠫᠶᠣᠨᠢᠶᠠᠨ","roman":"pyoniyan","cyrillic":["Пёньян","Пхеньян"],"en":"Pyongyang","kind":"name","names":["capital"],"within":{"capital":[109047]},"status":"unchecked"}
 {"id":127163,"lang":"mn","bichig":"ᠫᠷᠠᠪᠳᠠ","roman":"prabda","cyrillic":["Правда"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
+{"id":215168,"lang":"mn","bichig":"ᠫᠷᠠᠭ\u180Eᠠ","roman":"praγ-a","cyrillic":["Прага","Праг"],"en":"Prague","kind":"name","names":["capital"],"within":{"capital":[108919]},"status":"unchecked"}
+{"id":215169,"lang":"mn","bichig":"ᠫᠷᠠᠭ\u180Eᠤᠨ ᠬᠠᠪᠤᠷ","roman":"praγ-un qabur","cyrillic":["Прагийн хавар"],"en":"Prague Spring","kind":"name","names":["event"],"status":"unchecked"}
+{"id":215170,"lang":"mn","bichig":"ᠫᠷᠠᠳᠠ","roman":"prada","cyrillic":["Прада"],"en":"Prada","kind":"name","names":["company"],"status":"unchecked"}
+{"id":215171,"lang":"mn","bichig":"ᠫᠷᠠᠳᠣ\u180B ᠮᠦᠽᠧᠢ","roman":"prado1 müzēi","cyrillic":["Прадо музей"],"en":"Prado Museum","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":215172,"lang":"mn","bichig":"ᠫᠷᠠᠶ\u180Eᠠ","roman":"pray-a","cyrillic":["Прая"],"en":"Praia","kind":"name","names":["capital"],"within":{"capital":[108912]},"status":"unchecked"}
 {"id":191627,"lang":"mn","bichig":"ᠫᠷᠠᠸᠳᠢᠶ\u180Eᠠ","roman":"prawdiy-a","cyrillic":["Правдия"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215173,"lang":"mn","bichig":"ᠫᠷᠠᠻᠲ\u180Bᠢᠻᠠᠯ ᠳᠠᠭᠠᠳᠬᠠᠯ","roman":"prakht1ikhal daγadqal","cyrillic":["Практикал даатгал"],"en":"Practical Insurance","kind":"name","names":["company"],"status":"unchecked"}
+{"id":215174,"lang":"mn","bichig":"ᠫᠷᠠᠽᠧᠣᠳᠢᠮ","roman":"prazēodim","cyrillic":["празеодим"],"en":"praseodymium","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191634,"lang":"mn","bichig":"ᠫᠷᠢᠨ\u180Bᠰ","roman":"prin1s","cyrillic":["Принс"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215175,"lang":"mn","bichig":"ᠫᠷᠢᠨ\u180Bᠰᠲ\u180Bᠣᠨ\u180B","roman":"prin1st1on1","cyrillic":["Принстон"],"en":"Princeton","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":215176,"lang":"mn","bichig":"ᠫᠷᠢᠨ\u180Bᠰᠲ\u180Bᠣᠨ\u180B\u180Eᠤ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"prin1st1on1-u yeke surγaγuli","cyrillic":["Принстоны их сургууль","Принстон"],"en":"Princeton University","kind":"name","names":["school"],"status":"unchecked"}
 {"id":17933,"lang":"mn","bichig":"ᠫᠷᠢᠨ\u180Bᠲ\u180Bᠧᠷ","roman":"prin1t1ēr","cyrillic":["принтер"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191635,"lang":"mn","bichig":"ᠫᠷᠢᠨ\u180Bᠼᠧᠰᠰ","roman":"prin1cēss","cyrillic":["Принцесс"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215177,"lang":"mn","bichig":"ᠫᠷᠢᠪᠠᠯᠲ\u180Bᠢᠻ","roman":"pribalt1ikh","cyrillic":["Прибалтик"],"en":"Baltics","kind":"name","names":["region"],"within":{"region":[108936,109073,109077]},"status":"unchecked"}
+{"id":215178,"lang":"mn","bichig":"ᠫᠷᠢᠫᠢᠶᠠᠲ\u180Bᠢ","roman":"pripiyat1i","cyrillic":["Припять"],"en":"Pripyat","kind":"name","names":["city","river"],"within":{"city":[109261],"river":[108879,109261]},"status":"unchecked"}
+{"id":215179,"lang":"mn","bichig":"ᠫᠷᠢᠮᠣᠷᠢ\u180Eᠶᠢᠨ ᠬᠢᠵᠠᠭᠠᠷ","roman":"primori-yin qiǰaγar","cyrillic":["Приморийн хязгаар","Приморскийн хязгаар"],"en":"Primorsky Krai","kind":"name","names":["province"],"within":{"province":[109182]},"status":"unchecked"}
+{"id":215180,"lang":"mn","bichig":"ᠫᠷᠢᠮᠣᠷᠶᠧ","roman":"primoryē","cyrillic":["Приморье"],"en":"Primorye","kind":"name","names":["region"],"within":{"region":[109182]},"status":"unchecked"}
 {"id":17934,"lang":"mn","bichig":"ᠫᠷᠢᠰᠮ","roman":"prism","cyrillic":["призм"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215181,"lang":"mn","bichig":"ᠫᠷᠢᠱᠲ\u180Bᠢᠨᠠ","roman":"prišt1ina","cyrillic":["Приштина","Пристина"],"en":"Pristina","kind":"name","names":["capital"],"within":{"capital":[109287]},"status":"unchecked"}
 {"id":191636,"lang":"mn","bichig":"ᠫᠷᠢᠲᠭᠢᠪᠢ","roman":"pritgibi","cyrillic":["Притхиби"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215182,"lang":"mn","bichig":"ᠫᠷᠢᠳᠨᠧᠰᠲ\u180Bᠷᠣᠸᠢᠶᠧ","roman":"pridnēst1rowiyē","cyrillic":["Приднестровье","Приднестр"],"en":"Transnistria","kind":"name","names":["region"],"within":{"region":[109086]},"status":"unchecked"}
 {"id":191637,"lang":"mn","bichig":"ᠫᠷᠢᠶᠠ","roman":"priya","cyrillic":["Прияа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191630,"lang":"mn","bichig":"ᠫᠷᠢᠻᠠᠽ","roman":"prikhaz","cyrillic":["Приказ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191629,"lang":"mn","bichig":"ᠫᠷᠢᠽᠠᠲ","roman":"prizat","cyrillic":["Призат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215183,"lang":"mn","bichig":"ᠫᠷᠢᠽᠷᠧᠨ\u180B","roman":"prizrēn1","cyrillic":["Призрен"],"en":"Prizren","kind":"name","names":["city"],"within":{"city":[109287]},"status":"unchecked"}
+{"id":215184,"lang":"mn","bichig":"ᠫᠷᠣᠧᠻᠲ\u180Bᠣᠷ","roman":"proēkht1or","cyrillic":["проектор"],"en":"projector","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215185,"lang":"mn","bichig":"ᠫᠷᠣᠫᠠᠨ\u180B","roman":"propan1","cyrillic":["пропан"],"en":"propane","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215186,"lang":"mn","bichig":"ᠫᠷᠣᠫᠠᠭᠠᠨ\u180Bᠳ\u180B","roman":"propaγan1d1","cyrillic":["пропаганд"],"en":"propaganda","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215187,"lang":"mn","bichig":"ᠫᠷᠣᠫᠣᠷᠼ","roman":"proporc","cyrillic":["пропорц"],"en":"proportion","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215188,"lang":"mn","bichig":"ᠫᠷᠣᠭ\u180Cᠷᠧᠰᠰ","roman":"proγ2rēss","cyrillic":["прогресс"],"en":"progression, progress","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17935,"lang":"mn","bichig":"ᠫᠷᠣᠭᠷᠠᠮᠮ","roman":"proγramm","cyrillic":["програм","программ"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":108395,"lang":"mn","bichig":"ᠫᠷᠣᠭᠷᠠᠮᠮ ᠬᠠᠩᠭᠠᠮᠵᠢ","roman":"proγramm qangγamǰi","cyrillic":["программ хангамж"],"short":["ПХ"],"en":"software","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":215189,"lang":"mn","bichig":"ᠫᠷᠣᠭᠷᠠᠮᠮ ᠬᠥᠭᠵᠢᠭᠦᠯᠦᠭᠴᠢ","roman":"proγramm kögǰigülügči","cyrillic":["программ хөгжүүлэгч"],"en":"software developer","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":17936,"lang":"mn","bichig":"ᠫᠷᠣᠭᠷᠠᠮᠮᠢᠰᠲ","roman":"proγrammist","cyrillic":["программист"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215190,"lang":"mn","bichig":"ᠫᠷᠣᠭᠷᠠᠮᠮᠢᠰᠲ\u180Eᠤᠳ\u180Eᠤᠨ ᠡᠳᠦᠷ","roman":"proγrammist-ud-un edür","cyrillic":["Программистуудын өдөр"],"en":"Day of the Programmer","kind":"name","names":["holiday"],"status":"unchecked"}
 {"id":17937,"lang":"mn","bichig":"ᠫᠷᠣᠭᠷᠠᠮᠮᠴᠢ","roman":"proγrammči","cyrillic":["программч"],"kind":"word","pos":["noun"],"status":"unchecked"}
-{"id":17938,"lang":"mn","bichig":"ᠫᠷᠣᠭᠷᠠᠮᠮᠴᠢᠯᠠᠬᠤ","roman":"proγrammčilaqu","cyrillic":["программчилах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":17938,"lang":"mn","bichig":"ᠫᠷᠣᠭᠷᠠᠮᠮᠴᠢᠯᠠᠬᠤ","roman":"proγrammčilaqu","cyrillic":["программчлах","программчилах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":215191,"lang":"mn","bichig":"ᠫᠷᠣᠭᠷᠠᠮᠮᠴᠢᠯᠠᠯ","roman":"proγrammčilal","cyrillic":["программчлал"],"en":"programming","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215192,"lang":"mn","bichig":"ᠫᠷᠣᠭᠷᠠᠮᠮᠴᠢᠯᠠᠯ\u180Eᠤᠨ ᠬᠡᠯᠡ","roman":"proγrammčilal-un kele","cyrillic":["программчлалын хэл"],"en":"programming language","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":215193,"lang":"mn","bichig":"ᠫᠷᠣᠮᠢᠯᠯ","roman":"promill","cyrillic":["промилл"],"en":"per mille","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215194,"lang":"mn","bichig":"ᠫᠷᠣᠮᠧᠲ\u180Bᠢ","roman":"promēt1i","cyrillic":["промети"],"en":"promethium","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17939,"lang":"mn","bichig":"ᠫᠷᠣᠯᠡᠲᠠᠷᠢ","roman":"proletari","cyrillic":["пролетари"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17940,"lang":"mn","bichig":"ᠫᠷᠣᠯᠡᠲᠠᠷᠢᠰᠢᠬᠤ","roman":"proletarisiqu","cyrillic":["пролетариших"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17941,"lang":"mn","bichig":"ᠫᠷᠣᠯᠡᠲᠠᠷᠢᠵᠢᠬᠤ","roman":"proletariǰiqu","cyrillic":["пролетарижих"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":17942,"lang":"mn","bichig":"ᠫᠷᠣᠯᠢᠲ\u180Bᠠᠷ","roman":"prolit1ar","cyrillic":["пролитар"],"kind":"word","status":"unchecked"}
 {"id":191640,"lang":"mn","bichig":"ᠫᠷᠣᠱᠤᠳ\u180Bᠮ\u180Eᠠ","roman":"prošud1m-a","cyrillic":["Прошодмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215195,"lang":"mn","bichig":"ᠫᠷᠣᠲ\u180Bᠠᠻᠲ\u180Bᠢᠨᠢ","roman":"prot1akht1ini","cyrillic":["протактини"],"en":"protactinium","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215196,"lang":"mn","bichig":"ᠫᠷᠣᠲ\u180Bᠣᠨ\u180B","roman":"prot1on1","cyrillic":["протон"],"en":"proton","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17943,"lang":"mn","bichig":"ᠫᠷᠣᠲ\u180Bᠣᠻᠣᠯ","roman":"prot1okhol","cyrillic":["протокол"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215197,"lang":"mn","bichig":"ᠫᠷᠣᠲ\u180Bᠧᠰᠲ\u180Bᠠᠨ\u180Bᠲ","roman":"prot1ēst1an1t","cyrillic":["протестант"],"en":"Protestant","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215198,"lang":"mn","bichig":"ᠫᠷᠣᠲ\u180Bᠧᠰᠲ\u180Bᠠᠨ\u180Bᠲ ᠰᠢᠨᠡᠴᠢᠯᠡᠯ","roman":"prot1ēst1an1t sinečilel","cyrillic":["Протестант шинэчлэл"],"en":"Reformation","kind":"name","names":["event"],"status":"unchecked"}
+{"id":215199,"lang":"mn","bichig":"ᠫᠷᠣᠲ\u180Bᠧᠽ","roman":"prot1ēz","cyrillic":["протез"],"en":"prosthesis","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17944,"lang":"mn","bichig":"ᠫᠷᠣᠲᠤᠫᠯᠠᠰᠮ","roman":"protuplasm","cyrillic":["протоплазм"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215200,"lang":"mn","bichig":"ᠫᠷᠣᠳ\u180Bᠶᠦ\u180Bᠰᠧᠷ","roman":"prod1yü1sēr","cyrillic":["продюсер"],"en":"producer","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17945,"lang":"mn","bichig":"ᠫᠷᠣᠳᠠᠻᠱ\u180Cᠢᠨ\u180B","roman":"prodakhšin1","cyrillic":["продакшн"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17946,"lang":"mn","bichig":"ᠫᠷᠣᠵᠧᠻᠲ\u180Bᠣᠷ","roman":"proǰēkht1or","cyrillic":["прожектор"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17947,"lang":"mn","bichig":"ᠫᠷᠣᠶᠧᠻᠼᠯᠠᠭᠴᠢ","roman":"proyēkhclaγči","cyrillic":["проекцлогч"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215201,"lang":"mn","bichig":"ᠫᠷᠣᠸᠠᠨ\u180Bᠰ","roman":"prowan1s","cyrillic":["Прованс"],"en":"Provence","kind":"name","names":["region"],"within":{"region":[108958]},"status":"unchecked"}
+{"id":215202,"lang":"mn","bichig":"ᠫᠷᠣᠸᠠᠨ\u180Bᠰ᠆ᠠᠯᠫ᠆ᠨᠣᠮᠢᠨ ᠡᠷᠭᠢ","roman":"prowan1s=alp=nomin ergi","cyrillic":["Прованс-Альп-Номин эрэг"],"en":"Provence-Alpes-Côte d’Azur","kind":"name","names":["province"],"within":{"province":[108958]},"status":"unchecked"}
+{"id":215203,"lang":"mn","bichig":"ᠫᠷᠣᠸᠢᠳᠧᠨ\u180Bᠰ","roman":"prowidēn1s","cyrillic":["Провиденс"],"en":"Providence","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":17948,"lang":"mn","bichig":"ᠫᠷᠣᠹᠧᠰᠰᠣᠷ","roman":"profēssor","cyrillic":["профессор"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215204,"lang":"mn","bichig":"ᠫᠷᠣᠻᠣᠹᠢᠶᠧᠸ","roman":"prokhofiyēw","cyrillic":["Прокофьев"],"en":"Sergei Prokofiev","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":17949,"lang":"mn","bichig":"ᠫᠷᠣᠻᠦ\u180Bᠷᠣᠷ","roman":"prokhü1ror","cyrillic":["прокурор"],"kind":"word","pos":["noun"],"status":"checked","reviews":[{"by":1,"date":"2026-12-24","basis":"reviewed"}]}
+{"id":215205,"lang":"mn","bichig":"ᠫᠷᠣᠻᠦ\u180Bᠷᠣᠷ\u180Eᠤᠨ ᠠᠯᠪᠠᠨ\u180Eᠤ ᠡᠳᠦᠷ","roman":"prokhü1ror-un alban-u edür","cyrillic":["Прокурорын албаны өдөр"],"en":"Prosecutors’ Day","kind":"name","names":["holiday"],"status":"unchecked"}
+{"id":215206,"lang":"mn","bichig":"ᠫᠷᠣᠼᠧᠨ\u180Bᠲ","roman":"procēn1t","cyrillic":["процент"],"en":"per cent, percentage","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17950,"lang":"mn","bichig":"ᠫᠷᠣᠼᠧᠰᠰ","roman":"procēss","cyrillic":["процесс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":17951,"lang":"mn","bichig":"ᠫᠷᠣᠼᠧᠰᠰᠣᠷ","roman":"procēssor","cyrillic":["процессор"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191638,"lang":"mn","bichig":"ᠫᠷᠤᠫᠦ\u180Bᠰᠻ","roman":"prupü1skh","cyrillic":["Пропуск"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191639,"lang":"mn","bichig":"ᠫᠷᠤᠲ\u180Bᠢᠻᠴᠠ","roman":"prut1ikhča","cyrillic":["Протикча"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215207,"lang":"mn","bichig":"ᠫᠷᠦ\u180Bᠰᠰ","roman":"prü1ss","cyrillic":["Прусс"],"en":"Prussia","kind":"name","names":["realm","region"],"within":{"region":[108921,109162,109182]},"status":"unchecked"}
+{"id":215208,"lang":"mn","bichig":"ᠫᠷᠦ\u180Bᠰᠰ","roman":"prü1ss","cyrillic":["прусс"],"en":"Prussian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":215209,"lang":"mn","bichig":"ᠫᠷᠦ\u180Bᠲ","roman":"prü1t","cyrillic":["Прут"],"en":"Prut","kind":"name","names":["river"],"within":{"river":[109086,109178,109261]},"status":"unchecked"}
+{"id":215210,"lang":"mn","bichig":"ᠫᠷᠦ\u180Bᠳᠣᠨ\u180B","roman":"prü1don1","cyrillic":["Прудон"],"en":"Pierre-Joseph Proudhon","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":191641,"lang":"mn","bichig":"ᠫᠷᠦᠳᠧᠨ\u180Bᠰᠧ","roman":"prüdēn1sē","cyrillic":["Прүденсе"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191628,"lang":"mn","bichig":"ᠫᠷᠧᠰᠯᠢᠭᠠᠨ\u180Bᠳᠤᠶᠠᠭ\u180Eᠠ","roman":"prēsligan1duyag-a","cyrillic":["Преслигантуяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":17952,"lang":"mn","bichig":"ᠫᠷᠧᠰᠰ","roman":"prēss","cyrillic":["пресс"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":215211,"lang":"mn","bichig":"ᠫᠷᠧᠰᠲ\u180Bᠣᠨ\u180B","roman":"prēst1on1","cyrillic":["Престон"],"en":"Preston","kind":"name","names":["city"],"within":{"city":[108962]},"status":"unchecked"}
+{"id":215212,"lang":"mn","bichig":"ᠫᠷᠧᠱᠣᠸ","roman":"prēšow","cyrillic":["Прешов"],"en":"Prešov","kind":"name","names":["city"],"within":{"city":[109205]},"status":"unchecked"}
+{"id":215213,"lang":"mn","bichig":"ᠫᠷᠧᠲ\u180Bᠣᠷᠢᠶ\u180Eᠠ","roman":"prēt1oriy-a","cyrillic":["Преториа"],"en":"Pretoria","kind":"name","names":["capital"],"within":{"capital":[109292]},"status":"unchecked"}
+{"id":215214,"lang":"mn","bichig":"ᠫᠷᠵᠧᠸᠠᠯᠰᠻ","roman":"prǰēwalskh","cyrillic":["Пржевальск"],"en":"Przhevalsk","kind":"name","names":["city"],"within":{"city":[109034]},"status":"unchecked"}
+{"id":215215,"lang":"mn","bichig":"ᠫᠷᠵᠧᠸᠠᠯᠰᠻᠢ","roman":"prǰēwalskhi","cyrillic":["Пржевальский"],"en":"Nikolay Przhevalsky","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":191759,"lang":"mn","bichig":"ᠫᠸᠲᠧᠷ","roman":"pwtēr","cyrillic":["Пэтэр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":215216,"lang":"mn","bichig":"ᠫᠹᠧᠨ\u180B\u180Aᠨᠢᠭ","roman":"pfēn1_nig","cyrillic":["пфенниг"],"en":"pfennig","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191733,"lang":"mn","bichig":"ᠫᠾᠦ\u180B","roman":"phü1","cyrillic":["Пху"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}

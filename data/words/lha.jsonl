@@ -14,6 +14,8 @@
 {"id":154794,"lang":"mn","bichig":"ᡀᠠᠨᠢᠮᠪᠤᠤ","roman":"lhanimbuu","cyrillic":["Лхаанямбуу"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":121763,"lang":"mn","bichig":"ᡀᠠᠨᠣᠷᠪᠤ","roman":"lhanorbu","cyrillic":["Лхааноров"],"kind":"name","names":["person"],"origin":["bo"],"bearers":4,"status":"unchecked"}
 {"id":141493,"lang":"mn","bichig":"ᡀᠠᠨᠣᠷᠪᠤ","roman":"lhanorbu","cyrillic":["Лханоров"],"kind":"name","names":["person"],"bearers":9,"status":"unchecked"}
+{"id":223770,"lang":"mn","bichig":"ᡀᠠᠨᠴᠢᠨᠸᠠᠨᠳᠠᠳ ᠠᠭᠤᠯᠠ","roman":"lhančinwandad aγula","cyrillic":["Лхачинвандад уул"],"en":"Lkhachinvandad Uul","kind":"name","names":["mountain"],"within":{"mountain":[108464]},"status":"unchecked"}
+{"id":223771,"lang":"mn","bichig":"ᡀᠠᠨᠴᠢᠨᠸᠠᠨᠳᠠᠳ ᠠᠭᠤᠯᠠ\u180Eᠶᠢᠨ ᠪᠠᠢᠭᠠᠯᠢ\u180Eᠶᠢᠨ ᠨᠥᠭᠡᠴᠡ ᠭᠠᠵᠠᠷ","roman":"lhančinwandad aγula-yin baiγali-yin nögeče γaǰar","cyrillic":["Лхачинвандад уулын байгалийн нөөц газар"],"en":"Lkhachinvandad Uul Nature Reserve","kind":"name","names":["park"],"within":{"park":[108464]},"status":"unchecked"}
 {"id":138263,"lang":"mn","bichig":"ᡀᠠᠩᠨᠠ","roman":"lhangna","cyrillic":["Лханаа"],"kind":"name","names":["person"],"bearers":37,"status":"unchecked"}
 {"id":183289,"lang":"mn","bichig":"ᡀᠠᠩᠨᠠᠢ","roman":"lhangnai","cyrillic":["Лханай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183291,"lang":"mn","bichig":"ᡀᠠᠩᠨᠠᠮ\u180Eᠠ","roman":"lhangnam-a","cyrillic":["Лханамаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -60,6 +62,7 @@
 {"id":121772,"lang":"mn","bichig":"ᡀᠠᠭᠪᠠ","roman":"lhaγba","cyrillic":["Лхагва","Лхагваа","Лхавгаа"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1770,"status":"unchecked"}
 {"id":138286,"lang":"mn","bichig":"ᡀᠠᠭᠪᠠ","roman":"lhaγba","cyrillic":["Лхавга"],"kind":"name","names":["person"],"bearers":36,"status":"unchecked"}
 {"id":182915,"lang":"mn","bichig":"ᡀᠠᠭᠪᠠ","roman":"lhaγba","cyrillic":["Лхаваг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223772,"lang":"mn","bichig":"ᡀᠠᠭᠪᠠ ᠭᠠᠷᠠᠭ","roman":"lhaγba γaraγ","cyrillic":["лхагва гараг"],"short":["Лх"],"en":"Wednesday","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":182955,"lang":"mn","bichig":"ᡀᠠᠭᠪᠠ᠆ᠠᠮᠤᠭᠤᠯᠠᠩ","roman":"lhaγba=amuγulang","cyrillic":["Лхагва-Амгалан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182954,"lang":"mn","bichig":"ᡀᠠᠭᠪᠠ᠆ᠠᠳᠠᠯᠢᠪᠢᠰᠢ","roman":"lhaγba=adalibisi","cyrillic":["Лхагва-Адилбиш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182956,"lang":"mn","bichig":"ᡀᠠᠭᠪᠠ᠆ᠠᠷᠢᠭᠤᠨ","roman":"lhaγba=ariγun","cyrillic":["Лхагва-Ариун"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -442,6 +445,7 @@
 {"id":183204,"lang":"mn","bichig":"ᡀᠠᠮᠢᠰᠦ\u180Bᠷᠦᠩ","roman":"lhamisü1rüng","cyrillic":["Лхамийсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182895,"lang":"mn","bichig":"ᡀᠠᠮᠢᠳᠤᠭ","roman":"lhamiduγ","cyrillic":["Лхаамядаг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183205,"lang":"mn","bichig":"ᡀᠠᠮᠢᠷᠠᠨ","roman":"lhamiran","cyrillic":["Лхамиран"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223773,"lang":"mn","bichig":"ᡀᠠᠮᠣ\u180Eᠶᠢᠨ ᠷᠠᠰᠢᠶᠠᠨ","roman":"lhamo-yin rasiyan","cyrillic":["Лхамын рашаан"],"kind":"name","names":["spring"],"within":{"spring":[108452]},"status":"unchecked"}
 {"id":183283,"lang":"mn","bichig":"ᡀᠠᠮᠣᠢ\u180Eᠠ","roman":"lhamoi-a","cyrillic":["Лхамъяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":149373,"lang":"mn","bichig":"ᡀᠠᠮᠣᠨᠣᠷᠵᠤᠨᠮ\u180Eᠠ","roman":"lhamonorǰunm-a","cyrillic":["Лхамноржүнма"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":154835,"lang":"mn","bichig":"ᡀᠠᠮᠣᡀᠠᠭᠪᠢ","roman":"lhamolhaγbi","cyrillic":["Лхамаалхагвий"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -737,6 +741,7 @@
 {"id":154841,"lang":"mn","bichig":"ᡀᠠᠮᠦᠵᠦ\u180Bᠩᠫᠦᠷᠤᠯ","roman":"lhamüǰü1ngpürul","cyrillic":["Лхамзүмпрэл"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":183145,"lang":"mn","bichig":"ᡀᠠᠮᠦᠶᠦ\u180Bᠮᠫᠡᠷᠢᠯ","roman":"lhamüyü1mperil","cyrillic":["Лхам-Юмпэрэл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":154844,"lang":"mn","bichig":"ᡀᠠᠮᠦᡀᠦ\u180Bᠨᠳᠦᠪ","roman":"lhamülhü1ndüb","cyrillic":["Лхамхүндэв"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":223774,"lang":"mn","bichig":"ᡀᠠᠰᠠ","roman":"lhasa","cyrillic":["Лхас","Лхаса"],"en":"Lhasa","kind":"name","names":["city"],"within":{"city":[108904,220271]},"status":"unchecked"}
 {"id":183303,"lang":"mn","bichig":"ᡀᠠᠰᠠᠢ","roman":"lhasai","cyrillic":["Лхасай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182901,"lang":"mn","bichig":"ᡀᠠᠰᠠᠩ","roman":"lhasang","cyrillic":["Лхаасан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182902,"lang":"mn","bichig":"ᡀᠠᠰᠠᠩᠬᠦ\u180Bᠦ","roman":"lhasangqü1ü","cyrillic":["Лхаасанхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -888,6 +893,7 @@
 {"id":154802,"lang":"mn","bichig":"ᡀᠠᠸᠤᠣᠳᠣᠷᠵᠢ","roman":"lhawuodorǰi","cyrillic":["Лхавуудорж"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":122002,"lang":"mn","bichig":"ᡀᠠᠸᠴᠢᠷ","roman":"lhawčir","cyrillic":["Лха-Очир"],"kind":"name","names":["person"],"origin":["mn","bo"],"bearers":53,"status":"unchecked"}
 {"id":182906,"lang":"mn","bichig":"ᡀᠡᠲᠤᠯᠭ\u180Eᠠ","roman":"lhetulg-a","cyrillic":["Лхаатулга"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223775,"lang":"mn","bichig":"ᡀᠣᠻᠠ","roman":"lhokha","cyrillic":["Лхока"],"en":"Lhoka (Shannan)","kind":"name","names":["city","district"],"within":{"city":[220271],"district":[220271]},"status":"unchecked"}
 {"id":149378,"lang":"mn","bichig":"ᡀᠦᠨᠪᠤᠤ","roman":"lhünbuu","cyrillic":["Лхүмбүү"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":154855,"lang":"mn","bichig":"ᡀᠦᠨᠪᠤᠩᠭ\u180Bᠠᠷᠪᠤ","roman":"lhünbungg1arbu","cyrillic":["Лхүмбэнгарав"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":183343,"lang":"mn","bichig":"ᡀᠦᠨᠪᠤᠩᠭ\u180Bᠠᠷᠪᠤ","roman":"lhünbungg1arbu","cyrillic":["Лхүнбэнгарав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -896,6 +902,7 @@
 {"id":183342,"lang":"mn","bichig":"ᡀᠦᠨᠪᠦ","roman":"lhünbü","cyrillic":["Лхүнбэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183344,"lang":"mn","bichig":"ᡀᠦᠨᠪᠦ","roman":"lhünbü","cyrillic":["Лхүнбээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183339,"lang":"mn","bichig":"ᡀᠦᠨᠪᠦ᠆ᠣᠢᠢᠳᠤᠪ","roman":"lhünbü=oiidub","cyrillic":["Лхүмбэ-Ойдов"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223776,"lang":"mn","bichig":"ᡀᠦᠨᠪᠦ\u180Eᠶᠢᠨ ᠬᠡᠷᠡᠭ","roman":"lhünbü-yin kereg","cyrillic":["Лхүмбийн хэрэг"],"en":"Lhümbe Case","kind":"name","names":["event"],"status":"unchecked"}
 {"id":183340,"lang":"mn","bichig":"ᡀᠦᠨᠪᠦᠳᠣᠷᠵᠢ","roman":"lhünbüdorǰi","cyrillic":["Лхүмбэдорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183341,"lang":"mn","bichig":"ᡀᠦᠨᠫᠦᠷᠦᠯ","roman":"lhünpürül","cyrillic":["Лхүмпэрэл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183353,"lang":"mn","bichig":"ᡀᠦᠨᠳᠣᠭ\u180Cᠳᠣᠷᠵᠢ","roman":"lhündog2dorǰi","cyrillic":["Лхүндэгдорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -922,5 +929,6 @@
 {"id":122029,"lang":"mn","bichig":"ᡀᠦᠨᠳᠦᠪᠷᠢᠭ\u180Cᠽᠢᠨ","roman":"lhündübrig2zin","cyrillic":["Лхүндэврэгзэн","Лхүндэвригзин"],"kind":"name","names":["person"],"origin":["bo"],"bearers":3,"status":"unchecked"}
 {"id":183351,"lang":"mn","bichig":"ᡀᠦᠨᠳᠦᠪᠸᠴᠢᠷ","roman":"lhündübwčir","cyrillic":["Лхүндэвочир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183350,"lang":"mn","bichig":"ᡀᠦᠨᠳᠦᠪᡀᠠᠮᠤ","roman":"lhündüblhamu","cyrillic":["Лхүндэвлхам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":223777,"lang":"mn","bichig":"ᡀᠦᠨᠷᠡᠪ\u180Eᠦᠨ ᠳᠠᠸᠠᠳᠣᠷᠵᠢ","roman":"lhünreb-ün dawadorǰi","cyrillic":["Лхүнрэвийн Даваадорж"],"en":"Lkhünreviin Davaadorj","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":146547,"lang":"mn","bichig":"ᡀᠦᠨᠷᠦᠪ","roman":"lhünrüb","cyrillic":["Лхүнрэв"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":183357,"lang":"mn","bichig":"ᡀᠦᠨᠷᠦᠮ\u180Eᠠ","roman":"lhünrüm-a","cyrillic":["Лхүнрүүмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}

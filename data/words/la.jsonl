@@ -1,13 +1,21 @@
 {"id":30440,"lang":"mn","bichig":"ᠯ","roman":"l","cyrillic":["л"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30441,"lang":"mn","bichig":"ᠯᠠ","roman":"la","cyrillic":["лаа"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":107970,"lang":"mn","bichig":"ᠯᠠ","roman":"la","cyrillic":["л"],"kind":"word","pos":["particle"],"status":"unchecked"}
+{"id":218165,"lang":"mn","bichig":"ᠯᠠ ᠫᠯᠠᠲ\u180Bᠠ","roman":"la plat1a","cyrillic":["Ла Плата","Ла-Плата"],"en":"La Plata","kind":"name","names":["city"],"within":{"city":[108831]},"status":"unchecked"}
+{"id":218166,"lang":"mn","bichig":"ᠯᠠ ᠰᠻᠠᠯᠠ","roman":"la skhala","cyrillic":["Ла Скала"],"en":"La Scala","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":103599,"lang":"mn","bichig":"ᠯᠠ ᠳ\u180Bᠧᠩᠯᠦ","roman":"la d1ēnglü","cyrillic":["лаа дэнлүү"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":218167,"lang":"mn","bichig":"ᠯᠠ ᠷᠢᠣᠾᠠ","roman":"la rioha","cyrillic":["Ла Риоха"],"en":"La Rioja","kind":"name","names":["province"],"within":{"province":[108943]},"status":"unchecked"}
+{"id":218168,"lang":"mn","bichig":"ᠯᠠ᠆ᠮᠠᠨᠱᠠ","roman":"la=manša","cyrillic":["Ла-Манш"],"en":"English Channel","kind":"name","names":["water"],"within":{"water":[108958,108962]},"status":"unchecked"}
+{"id":218169,"lang":"mn","bichig":"ᠯᠠ᠆ᠮᠠᠨᠱᠠ\u180Eᠶᠢᠨ ᠬᠣᠭᠤᠯᠠᠢ","roman":"la=manša-yin qoγulai","cyrillic":["Ла-Маншийн хоолой"],"en":"English Channel","kind":"name","names":["water"],"within":{"water":[108958,108962]},"status":"unchecked"}
+{"id":218170,"lang":"mn","bichig":"ᠯᠠ᠆ᠻᠣᠷᠦ\u180Bᠨᠢᠶ\u180Eᠠ","roman":"la=khorü1niy-a","cyrillic":["Ла-Корунья","Корунья"],"en":"A Coruña","kind":"name","names":["city"],"within":{"city":[108943]},"status":"unchecked"}
 {"id":182429,"lang":"mn","bichig":"ᠯᠠ\u180Aᠦ\u180Bᠬᠠᠯ","roman":"la_ü1qal","cyrillic":["Лаухал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":154730,"lang":"mn","bichig":"ᠯᠠ\u180Aᠦ\u180Bᠯᠠᠷᠢᠰ","roman":"la_ü1laris","cyrillic":["Лауларыс"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":121413,"lang":"mn","bichig":"ᠯᠠ\u180Aᠦ\u180Bᠷᠠ","roman":"la_ü1ra","cyrillic":["Лаура"],"kind":"name","names":["person"],"origin":["kk"],"bearers":179,"status":"unchecked"}
 {"id":154731,"lang":"mn","bichig":"ᠯᠠ\u180Aᠦ\u180Bᠷᠠ\u180Aᠨᠣᠮᠢᠨ᠆ᠡᠷᠳᠡᠨᠢ","roman":"la_ü1ra_nomin=erdeni","cyrillic":["Лаураномин-Эрдэнэ"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":182427,"lang":"mn","bichig":"ᠯᠠ\u180Aᠦ\u180Bᠷᠠᠲᠤᠶᠠᠭ\u180Eᠠ","roman":"la_ü1ratuyaγ-a","cyrillic":["Лауратуяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182428,"lang":"mn","bichig":"ᠯᠠ\u180Aᠦ\u180Bᠷᠦ\u180Bᠱᠠ","roman":"la_ü1rü1ša","cyrillic":["Лауруша"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218171,"lang":"mn","bichig":"ᠯᠠ\u180Eᠶᠢᠨ ᠭᠡᠷᠡᠯ","roman":"la-yin gerel","cyrillic":["лааны гэрэл"],"en":"candlelight","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":218172,"lang":"mn","bichig":"ᠯᠠ\u180Eᠶᠢᠨ ᠰᠠᠭᠤᠷᠢ","roman":"la-yin saγuri","cyrillic":["лааны суурь"],"en":"candlestick","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":30442,"lang":"mn","bichig":"ᠯᠠᠢ","roman":"lai","cyrillic":["лай"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":103603,"lang":"mn","bichig":"ᠯᠠᠢ ᠣᠨᠤᠭ\u180Eᠠ","roman":"lai onuγ-a","cyrillic":["лай оноо"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":103602,"lang":"mn","bichig":"ᠯᠠᠢ ᠪᠠᠷᠴᠢᠳ","roman":"lai barčid","cyrillic":["лай барчид"],"kind":"pair","pos":["noun"],"status":"unchecked"}
@@ -34,8 +42,11 @@
 {"id":182305,"lang":"mn","bichig":"ᠯᠠᠢᠢᠽᠠᠬᠠᠩᠳᠤ","roman":"laiizaqangdu","cyrillic":["Лайзханд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182317,"lang":"mn","bichig":"ᠯᠠᠢᠢᠾ","roman":"laiih","cyrillic":["Лайх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30443,"lang":"mn","bichig":"ᠯᠠᠢᠪᠤᠷᠠᠬᠤ","roman":"laiburaqu","cyrillic":["лайврах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":218173,"lang":"mn","bichig":"ᠯᠠᠢᠫᠼᠢᠭ","roman":"laipciγ","cyrillic":["Лайпциг","Лейпциг"],"en":"Leipzig","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
+{"id":218174,"lang":"mn","bichig":"ᠯᠠᠢᠫᠼᠢᠭ\u180Eᠤᠨ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"laipciγ-un tululduγan","cyrillic":["Лайпцигийн тулалдаан"],"en":"Battle of Leipzig","kind":"name","names":["event"],"status":"unchecked"}
 {"id":141090,"lang":"mn","bichig":"ᠯᠠᠢᠬᠠᠨ\u180Cᠵᠠᠪ","roman":"laiqan2ǰab","cyrillic":["Лайханжав"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
 {"id":143540,"lang":"mn","bichig":"ᠯᠠᠢᠬᠠᠨᠰᠦ\u180Bᠷᠦᠩ","roman":"laiqansü1rüng","cyrillic":["Лайхансүрэн"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
+{"id":218175,"lang":"mn","bichig":"ᠯᠠᠢᠬᠤᠷ ᠬᠠᠨ","roman":"laiqur qan","cyrillic":["Лайхур хан"],"en":"Laikhur Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":30444,"lang":"mn","bichig":"ᠯᠠᠢᠮ","roman":"laim","cyrillic":["лайм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30445,"lang":"mn","bichig":"ᠯᠠᠢᠮᠤᠤᠰ","roman":"laimuus","cyrillic":["лаймуус"],"kind":"word","status":"unchecked"}
 {"id":30446,"lang":"mn","bichig":"ᠯᠠᠢᠮᠤᠤᠰᠯᠠᠬᠤ","roman":"laimuuslaqu","cyrillic":["лаймууслах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -62,18 +73,32 @@
 {"id":121369,"lang":"mn","bichig":"ᠯᠠᠢᠵᠢᠬᠠᠩᠳᠤ","roman":"laiǰiqangdu","cyrillic":["Лайжийханд","Лайжханд"],"kind":"name","names":["person"],"origin":["bo"],"bearers":8,"status":"unchecked"}
 {"id":182323,"lang":"mn","bichig":"ᠯᠠᠢᠶ\u180Bᠢᠻ","roman":"laiy1ikh","cyrillic":["Лайык"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30461,"lang":"mn","bichig":"ᠯᠠᠢᠷ","roman":"lair","cyrillic":["лайр"],"kind":"word","status":"unchecked"}
+{"id":218176,"lang":"mn","bichig":"ᠯᠠᠢᠻ","roman":"laikh","cyrillic":["лайк"],"en":"like, on social networks","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218177,"lang":"mn","bichig":"ᠯᠠᠣ\u180B","roman":"lao1","cyrillic":["лао"],"en":"Lao","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":109058,"lang":"mn","bichig":"ᠯᠠᠣᠰ","roman":"laos","cyrillic":["Лаос"],"en":"Laos","kind":"name","names":["country"],"code":"LA","status":"unchecked"}
+{"id":218178,"lang":"mn","bichig":"ᠯᠠᠣᠰ","roman":"laos","cyrillic":["лаос"],"en":"Lao","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":218179,"lang":"mn","bichig":"ᠯᠠᠣᠰ\u180Eᠤᠨ ᠢᠷᠭᠡᠨ\u180Eᠦ ᠳᠠᠢᠨ","roman":"laos-un irgen-ü dain","cyrillic":["Лаосын иргэний дайн"],"en":"Laotian Civil War","kind":"name","names":["event"],"status":"unchecked"}
+{"id":218180,"lang":"mn","bichig":"ᠯᠠᠣᠱᠠᠩ ᠱᠠᠨᠢᠶᠤᠢ","roman":"laošang šaniyui","cyrillic":["Лаошан шаньюй"],"en":"Laoshang","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218181,"lang":"mn","bichig":"ᠯᠠᠣᠵᠠ","roman":"laoǰa","cyrillic":["Лаоз","Лаозы","Лао-цзы"],"en":"Laozi","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":30462,"lang":"mn","bichig":"ᠯᠠᠤᠬ\u180Eᠠ","roman":"lauq-a","cyrillic":["луух"],"kind":"word","status":"unchecked"}
 {"id":107972,"lang":"mn","bichig":"ᠯᠠᠤᠰ","roman":"laus","cyrillic":["луус"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182426,"lang":"mn","bichig":"ᠯᠠᠦ\u180Bᠷᠠ","roman":"laü1ra","cyrillic":["Лаураа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":154729,"lang":"mn","bichig":"ᠯᠠᠧᠦ\u180Bᠯᠠᠬᠦ\u180Bᠯ","roman":"laēü1laqü1l","cyrillic":["Лаулагүл"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":30464,"lang":"mn","bichig":"ᠯᠠᠨ","roman":"lan","cyrillic":["лан"],"kind":"word","status":"unchecked"}
 {"id":182373,"lang":"mn","bichig":"ᠯᠠᠨ","roman":"lan","cyrillic":["Лан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218182,"lang":"mn","bichig":"ᠯᠠᠨ\u180Bᠰᠠᠩ","roman":"lan1sang","cyrillic":["Лансанг"],"en":"Lan Xang","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":218183,"lang":"mn","bichig":"ᠯᠠᠨ\u180Bᠰᠢᠩ","roman":"lan1sing","cyrillic":["Лансинг"],"en":"Lansing","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":218184,"lang":"mn","bichig":"ᠯᠠᠨ\u180Bᠲ\u180Bᠠᠦ\u180B","roman":"lan1t1aü1","cyrillic":["Лантау"],"en":"Lantau","kind":"name","names":["island"],"within":{"island":[108997]},"status":"unchecked"}
 {"id":30465,"lang":"mn","bichig":"ᠯᠠᠨ\u180Bᠲ\u180Bᠠᠨᠤᠢᠳ\u180B","roman":"lan1t1anuid1","cyrillic":["лантаноид"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218185,"lang":"mn","bichig":"ᠯᠠᠨ\u180Bᠳ\u180B ᠷᠣᠸᠧᠷ","roman":"lan1d1 rowēr","cyrillic":["Ланд Ровер","Лэнд Ровер"],"en":"Land Rover","kind":"name","names":["company"],"status":"unchecked"}
+{"id":218186,"lang":"mn","bichig":"ᠯᠠᠨ\u180Bᠻᠠᠰᠲ\u180Bᠧᠷ","roman":"lan1khast1ēr","cyrillic":["Ланкастер"],"en":"Lancaster","kind":"name","names":["city"],"within":{"city":[108962]},"status":"unchecked"}
+{"id":218187,"lang":"mn","bichig":"ᠯᠠᠨ\u180Bᠻᠠᠱ\u180Cᠢᠷ","roman":"lan1khašir","cyrillic":["Ланкашир"],"en":"Lancashire","kind":"name","names":["province"],"within":{"province":[108962]},"status":"unchecked"}
 {"id":182386,"lang":"mn","bichig":"ᠯᠠᠨ\u180Bᠻᠢᠱ","roman":"lan1khiš","cyrillic":["Ланкиш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182374,"lang":"mn","bichig":"ᠯᠠᠨᠠ","roman":"lana","cyrillic":["Лана"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182375,"lang":"mn","bichig":"ᠯᠠᠨᠠ","roman":"lana","cyrillic":["Ланаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218188,"lang":"mn","bichig":"ᠯᠠᠨᠢᠵᠣ\u180B","roman":"laniǰo1","cyrillic":["Ланьжоу","Ланжоу","Ланьжөү"],"en":"Lanzhou","kind":"name","names":["city"],"within":{"city":[108904,216703]},"status":"unchecked"}
 {"id":182395,"lang":"mn","bichig":"ᠯᠠᠨᠣᠤ","roman":"lanou","cyrillic":["Лануу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218189,"lang":"mn","bichig":"ᠯᠠᠨᠦ\u180Bᠰ","roman":"lanü1s","cyrillic":["Ланус"],"en":"Lanús","kind":"name","names":["city"],"within":{"city":[108831]},"status":"unchecked"}
 {"id":182392,"lang":"mn","bichig":"ᠯᠠᠨᠲ\u180Bᠠᠷ","roman":"lant1ar","cyrillic":["Лантар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30466,"lang":"mn","bichig":"ᠯᠠᠨᠲᠠᠨ","roman":"lantan","cyrillic":["лантан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30467,"lang":"mn","bichig":"ᠯᠠᠨᠲᠠᠨᠵᠠ","roman":"lantanǰa","cyrillic":["лантанз"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -105,6 +130,7 @@
 {"id":182401,"lang":"mn","bichig":"ᠯᠠᠨᠴᠢᠰᠠᠳ","roman":"lančisad","cyrillic":["Ланчисад"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30488,"lang":"mn","bichig":"ᠯᠠᠨᠵᠠ","roman":"lanǰa","cyrillic":["ланз"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182382,"lang":"mn","bichig":"ᠯᠠᠨᠵᠠ","roman":"lanǰa","cyrillic":["Ланжаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218190,"lang":"mn","bichig":"ᠯᠠᠨᠵᠠ ᠦᠰᠦᠭ","roman":"lanǰa üsüg","cyrillic":["ланз үсэг"],"en":"Lantsa script","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":30489,"lang":"mn","bichig":"ᠯᠠᠨᠵᠠᠮ\u180Eᠠ","roman":"lanǰam-a","cyrillic":["ланзмаа"],"kind":"word","status":"unchecked"}
 {"id":30490,"lang":"mn","bichig":"ᠯᠠᠨᠵᠠᠲᠤ","roman":"lanǰatu","cyrillic":["ланзат"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":30491,"lang":"mn","bichig":"ᠯᠠᠨᠵᠢ","roman":"lanǰi","cyrillic":["ланж"],"kind":"word","status":"unchecked"}
@@ -241,7 +267,12 @@
 {"id":30572,"lang":"mn","bichig":"ᠯᠠᠪᠴᠠᠭ","roman":"labčaγ","cyrillic":["лавцаг"],"kind":"word","status":"unchecked"}
 {"id":30573,"lang":"mn","bichig":"ᠯᠠᠪᠴᠢᠨ","roman":"labčin","cyrillic":["лавчин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182247,"lang":"mn","bichig":"ᠯᠠᠪᠵᠢᠷᠭᠠᠯ","roman":"labǰirγal","cyrillic":["Лавжаргал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218191,"lang":"mn","bichig":"ᠯᠠᠪᠷᠠᠳᠣᠷ\u180Eᠤᠨ ᠤᠷᠤᠰᠬᠠᠯ","roman":"labrador-un urusqal","cyrillic":["Лабрадорын урсгал"],"en":"Labrador Current","kind":"name","names":["water"],"status":"unchecked"}
+{"id":218192,"lang":"mn","bichig":"ᠯᠠᠪᠷᠠᠳᠣᠷ\u180Eᠤᠨ ᠲᠡᠩᠭᠢᠰ","roman":"labrador-un tenggis","cyrillic":["Лабрадорын тэнгис"],"en":"Labrador Sea","kind":"name","names":["sea"],"within":{"sea":[108883,108978]},"status":"unchecked"}
 {"id":30574,"lang":"mn","bichig":"ᠯᠠᠪᠷᠢ","roman":"labri","cyrillic":["лавир"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218193,"lang":"mn","bichig":"ᠯᠠᠫᠯᠠᠨ\u180Bᠳ\u180B","roman":"laplan1d1","cyrillic":["Лапланд"],"en":"Lapland","kind":"name","names":["region"],"within":{"region":[108948,109139,109182,109196]},"status":"unchecked"}
+{"id":218194,"lang":"mn","bichig":"ᠯᠠᠫᠯᠠᠰ","roman":"laplas","cyrillic":["Лаплас"],"en":"Pierre-Simon Laplace","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218195,"lang":"mn","bichig":"ᠯᠠᠫᠲ\u180Bᠧᠸ\u180Eᠤᠨ ᠲᠡᠩᠭᠢᠰ","roman":"lapt1ēw-un tenggis","cyrillic":["Лаптевын тэнгис"],"en":"Laptev Sea","kind":"name","names":["sea"],"within":{"sea":[109182]},"status":"unchecked"}
 {"id":30575,"lang":"mn","bichig":"ᠯᠠᠬ\u180Eᠠ","roman":"laq-a","cyrillic":["лах"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30576,"lang":"mn","bichig":"ᠯᠠᠬᠠᠢ","roman":"laqai","cyrillic":["лаахай"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30577,"lang":"mn","bichig":"ᠯᠠᠬᠠᠢᠬᠤ","roman":"laqaiqu","cyrillic":["лаахайх","лахайх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -255,6 +286,7 @@
 {"id":30585,"lang":"mn","bichig":"ᠯᠠᠬᠠᠭᠠᠷᠳᠠᠭᠤᠬᠠᠨ","roman":"laqaγardaγuqan","cyrillic":["лахгардуухан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":182433,"lang":"mn","bichig":"ᠯᠠᠬᠠᠮ","roman":"laqam","cyrillic":["Лахам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182432,"lang":"mn","bichig":"ᠯᠠᠬᠠᠳ","roman":"laqad","cyrillic":["Лахад"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218196,"lang":"mn","bichig":"ᠯᠠᠬᠣᠷ","roman":"laqor","cyrillic":["Лахор"],"en":"Lahore","kind":"name","names":["city"],"within":{"city":[109160]},"status":"unchecked"}
 {"id":30586,"lang":"mn","bichig":"ᠯᠠᠬᠤ","roman":"laqu","cyrillic":["лах"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182230,"lang":"mn","bichig":"ᠯᠠᠬᠤᠸᠠᠷ","roman":"laquwar","cyrillic":["Лаахуар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30587,"lang":"mn","bichig":"ᠯᠠᠬᠮᠤᠰ","roman":"laqmus","cyrillic":["лакмус"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -263,6 +295,7 @@
 {"id":182258,"lang":"mn","bichig":"ᠯᠠᠭ\u180B\u180Eᠠ","roman":"laγ1-a","cyrillic":["Лагаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183385,"lang":"mn","bichig":"ᠯᠠᠭ\u180Cᠴᠣᠭ","roman":"laγ2čoγ","cyrillic":["Лэгцог"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30590,"lang":"mn","bichig":"ᠯᠠᠭᠠᠢ","roman":"laγai","cyrillic":["лагай"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218197,"lang":"mn","bichig":"ᠯᠠᠭᠠᠨ","roman":"laγan","cyrillic":["Лааган","Лагань"],"en":"Lagan","kind":"name","names":["city","district"],"within":{"city":[215470],"district":[215470]},"status":"unchecked"}
 {"id":182259,"lang":"mn","bichig":"ᠯᠠᠭᠠᠭᠠᠳᠢᠩ","roman":"laγaγading","cyrillic":["Лагаагадин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30591,"lang":"mn","bichig":"ᠯᠠᠭᠠᠷ","roman":"laγar","cyrillic":["лагар"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182260,"lang":"mn","bichig":"ᠯᠠᠭᠠᠷᠱᠠᠱᠢ","roman":"laγaršaš.i","cyrillic":["Лагаршаш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -271,6 +304,7 @@
 {"id":182266,"lang":"mn","bichig":"ᠯᠠᠭᠢᠮᠠᠰᠢ","roman":"laγimasi","cyrillic":["Лагимаш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":138397,"lang":"mn","bichig":"ᠯᠠᠭᠢᠯ","roman":"laγil","cyrillic":["Лагыл"],"kind":"name","names":["person"],"bearers":32,"status":"unchecked"}
 {"id":141088,"lang":"mn","bichig":"ᠯᠠᠭᠢᠯ","roman":"laγil","cyrillic":["Лагал"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
+{"id":218198,"lang":"mn","bichig":"ᠯᠠᠭᠣᠰ","roman":"laγos","cyrillic":["Лагос"],"en":"Lagos","kind":"name","names":["city"],"within":{"city":[109132]},"status":"unchecked"}
 {"id":30593,"lang":"mn","bichig":"ᠯᠠᠭᠤ","roman":"laγu","cyrillic":["лага","лагуу"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30594,"lang":"mn","bichig":"ᠯᠠᠭᠤᠢ","roman":"laγui","cyrillic":["лагуй"],"kind":"word","status":"unchecked"}
 {"id":30595,"lang":"mn","bichig":"ᠯᠠᠭᠤᠤ","roman":"laγuu","cyrillic":["лаагуу"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -342,6 +376,7 @@
 {"id":182274,"lang":"mn","bichig":"ᠯᠠᠭᠴᠢᠮᠭᠠᠷᠤᠭ\u180Eᠠ","roman":"laγčimγaruγ-a","cyrillic":["Лагчимгараа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182263,"lang":"mn","bichig":"ᠯᠠᠭᠵᠠᠪ","roman":"laγǰab","cyrillic":["Лагжав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182264,"lang":"mn","bichig":"ᠯᠠᠭᠵᠠᠳᠮ\u180Eᠠ","roman":"laγǰadm-a","cyrillic":["Лагзадмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218199,"lang":"mn","bichig":"ᠯᠠᠭᠷᠠᠨ\u180Bᠵ","roman":"laγran1ǰ","cyrillic":["Лагранж"],"en":"Joseph-Louis Lagrange","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":30641,"lang":"mn","bichig":"ᠯᠠᠮ\u180Eᠠ","roman":"lam-a","cyrillic":["лам"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":121373,"lang":"mn","bichig":"ᠯᠠᠮ\u180Eᠠ","roman":"lam-a","cyrillic":["Ламаа"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
 {"id":182227,"lang":"mn","bichig":"ᠯᠠᠮ\u180Eᠠ","roman":"lam-a","cyrillic":["Лаамаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -352,6 +387,7 @@
 {"id":30642,"lang":"mn","bichig":"ᠯᠠᠮᠠᠪᠠᠭᠠᠳᠠᠢ","roman":"lamabaγadai","cyrillic":["ламбаадай"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182339,"lang":"mn","bichig":"ᠯᠠᠮᠠᠪᠠᠵᠠᠷ","roman":"lamabaǰar","cyrillic":["Ламбазар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30643,"lang":"mn","bichig":"ᠯᠠᠮᠠᠪᠤᠭᠠᠢ","roman":"lamabuγai","cyrillic":["ламбугай"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218200,"lang":"mn","bichig":"ᠯᠠᠮᠠᠪᠤᠭᠠᠢ\u180Eᠶᠢᠨ ᠨᠢᠯᠪᠤᠰᠤ","roman":"lamabuγai-yin nilbusu","cyrillic":["Ламбугайн нулимс"],"en":"Tears of the Venerable Lama","kind":"name","names":["book"],"status":"unchecked"}
 {"id":182353,"lang":"mn","bichig":"ᠯᠠᠮᠠᠫᠠᠷᠮ\u180Eᠠ","roman":"lamaparm-a","cyrillic":["Лампармаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182354,"lang":"mn","bichig":"ᠯᠠᠮᠠᠫᠢᠷᠢᠨ","roman":"lamapirin","cyrillic":["Лампран"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121395,"lang":"mn","bichig":"ᠯᠠᠮᠠᠫᠦ\u180Bᠷᠪᠦ","roman":"lamapü1rbü","cyrillic":["Лампүрэв"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
@@ -379,6 +415,7 @@
 {"id":30649,"lang":"mn","bichig":"ᠯᠠᠮᠠᠳᠠᠬᠤ","roman":"lamadaqu","cyrillic":["ламдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":121384,"lang":"mn","bichig":"ᠯᠠᠮᠠᠳᠠᠯᠠᠢ","roman":"lamadalai","cyrillic":["Ламдалай"],"kind":"name","names":["person"],"origin":["mn","bo"],"status":"unchecked"}
 {"id":121385,"lang":"mn","bichig":"ᠯᠠᠮᠠᠳᠠᠰᠢ","roman":"lamadasi","cyrillic":["Ламдаш"],"kind":"name","names":["person"],"origin":["bo"],"bearers":2,"status":"unchecked"}
+{"id":218201,"lang":"mn","bichig":"ᠯᠠᠮᠠᠳᠠᠷᠵᠠᠢ","roman":"lamadarǰai","cyrillic":["Ламдаржаа"],"en":"Lamdarja","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":121383,"lang":"mn","bichig":"ᠯᠠᠮᠠᠳᠠᠸᠠ","roman":"lamadawa","cyrillic":["Ламдаваа"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":121387,"lang":"mn","bichig":"ᠯᠠᠮᠠᠳᠡᠨᠳᠦᠪ","roman":"lamadendüb","cyrillic":["Ламдэндэв"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":182344,"lang":"mn","bichig":"ᠯᠠᠮᠠᠳᠡᠭᠳᠠ","roman":"lamadeγda","cyrillic":["Ламдэгд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -400,6 +437,7 @@
 {"id":121388,"lang":"mn","bichig":"ᠯᠠᠮᠠᠵᠠ","roman":"lamaǰa","cyrillic":["Ламжаа"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":121389,"lang":"mn","bichig":"ᠯᠠᠮᠠᠵᠠᠪ","roman":"lamaǰab","cyrillic":["Ламжав","Ламаажав"],"kind":"name","names":["person"],"origin":["bo"],"bearers":126,"status":"unchecked"}
 {"id":138437,"lang":"mn","bichig":"ᠯᠠᠮᠠᠵᠠᠪ","roman":"lamaǰab","cyrillic":["Ламзав"],"kind":"name","names":["person"],"bearers":31,"status":"unchecked"}
+{"id":218202,"lang":"mn","bichig":"ᠯᠠᠮᠠᠵᠠᠪ\u180Eᠤᠨ ᠸᠠᠩᠭᠠᠨ","roman":"lamaǰab-un wangγan","cyrillic":["Ламжавын Ванган"],"en":"Lamjavyn Vangan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":182346,"lang":"mn","bichig":"ᠯᠠᠮᠠᠵᠠᠪᠳᠣᠷᠵᠢ","roman":"lamaǰabdorǰi","cyrillic":["Ламжавдорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182348,"lang":"mn","bichig":"ᠯᠠᠮᠠᠵᠠᠮ","roman":"lamaǰam","cyrillic":["Ламжам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182345,"lang":"mn","bichig":"ᠯᠠᠮᠠᠵᠠᠮ\u180Eᠠ","roman":"lamaǰam-a","cyrillic":["Ламжаамаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -413,6 +451,7 @@
 {"id":30650,"lang":"mn","bichig":"ᠯᠠᠮᠠᠷᠢᠮ","roman":"lamarim","cyrillic":["Ламрим"],"en":"Lamrim","kind":"name","names":["book"],"status":"unchecked"}
 {"id":30651,"lang":"mn","bichig":"ᠯᠠᠮᠠᠷᠬᠠᠬᠤ","roman":"lamarqaqu","cyrillic":["ламархах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30652,"lang":"mn","bichig":"ᠯᠠᠮᠠᠷᠬᠠᠭ","roman":"lamarqaγ","cyrillic":["ламархаг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":218203,"lang":"mn","bichig":"ᠯᠠᠮᠠᠷᠻ","roman":"lamarkh","cyrillic":["Ламарк"],"en":"Jean-Baptiste Lamarck","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":182352,"lang":"mn","bichig":"ᠯᠠᠮᠠᠸᠴᠢᠷ","roman":"lamawčir","cyrillic":["Ламочир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30653,"lang":"mn","bichig":"ᠯᠠᠮᠢᠨᠠᠲᠣᠷ","roman":"laminator","cyrillic":["ламинатор"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":121391,"lang":"mn","bichig":"ᠯᠠᠮᠢᠳ","roman":"lamid","cyrillic":["Ламид"],"kind":"name","names":["person"],"origin":["bo"],"bearers":2,"status":"unchecked"}
@@ -430,6 +469,7 @@
 {"id":30654,"lang":"mn","bichig":"ᠯᠠᠮᠪᠠᠳᠠ","roman":"lambada","cyrillic":["ламбада"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182341,"lang":"mn","bichig":"ᠯᠠᠮᠪᠠᠷᠠᠨ\u180Bᠮ\u180Eᠠ","roman":"lambaran1m-a","cyrillic":["Ламбранмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182340,"lang":"mn","bichig":"ᠯᠠᠮᠪᠠᠷᠠᠮ","roman":"lambaram","cyrillic":["Ламбарам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218204,"lang":"mn","bichig":"ᠯᠠᠮᠪᠣᠷᠭᠢᠨᠢ","roman":"lamborγini","cyrillic":["Ламборгини","Ламборжини"],"en":"Lamborghini","kind":"name","names":["company"],"status":"unchecked"}
 {"id":30655,"lang":"mn","bichig":"ᠯᠠᠮᠫ","roman":"lamp","cyrillic":["ламп"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182368,"lang":"mn","bichig":"ᠯᠠᠮᠱᠠᠷᠢᠹ","roman":"lamšarif","cyrillic":["Ламшарив"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183403,"lang":"mn","bichig":"ᠯᠠᠮᠱᠠᠷᠢᠹ","roman":"lamšarif","cyrillic":["Лэмшариф"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -446,9 +486,14 @@
 {"id":182331,"lang":"mn","bichig":"ᠯᠠᠯᠢᠳᠠ","roman":"lalida","cyrillic":["Лалида"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182333,"lang":"mn","bichig":"ᠯᠠᠯᠢᠳᠠ","roman":"lalida","cyrillic":["Лальдаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30661,"lang":"mn","bichig":"ᠯᠠᠯᠤ","roman":"lalu","cyrillic":["лал"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218205,"lang":"mn","bichig":"ᠯᠠᠯᠤ\u180Eᠶᠢᠨ ᠰᠦᠮ\u180Eᠡ","roman":"lalu-yin süm-e","cyrillic":["лалын сүм"],"en":"mosque","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":218206,"lang":"mn","bichig":"ᠯᠠᠯᠤ\u180Eᠶᠢᠨ ᠱᠠᠰᠢᠨ","roman":"lalu-yin šasin","cyrillic":["лалын шашин"],"en":"Islam","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":218207,"lang":"mn","bichig":"ᠯᠠᠯᠤ\u180Eᠶᠢᠨ ᠶᠢᠷᠲᠢᠨᠴᠦ","roman":"lalu-yin yirtinčü","cyrillic":["Лалын ертөнц"],"en":"Muslim world","kind":"name","names":["region"],"status":"unchecked"}
 {"id":30662,"lang":"mn","bichig":"ᠯᠠᠯᠬᠠᠢᠬᠤ","roman":"lalqaiqu","cyrillic":["лалхайх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30663,"lang":"mn","bichig":"ᠯᠠᠯᠬᠠᠢᠯᠭᠠᠬᠤ","roman":"lalqailγaqu","cyrillic":["лалхайлгах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30664,"lang":"mn","bichig":"ᠯᠠᠯᠬᠠᠭᠠᠷ","roman":"lalqaγar","cyrillic":["лалхгар"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":218208,"lang":"mn","bichig":"ᠯᠠᠰ ᠫᠠᠯᠢᠮᠠᠰ","roman":"las palimas","cyrillic":["Лас Пальмас","Лас-Пальмас"],"en":"Las Palmas","kind":"name","names":["city"],"within":{"city":[108943]},"status":"unchecked"}
+{"id":218209,"lang":"mn","bichig":"ᠯᠠᠰ᠆ᠸᠧᠭᠠᠰ","roman":"las=wēγas","cyrillic":["Лас-Вегас","Лас Вегас"],"en":"Las Vegas","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":30665,"lang":"mn","bichig":"ᠯᠠᠰᠠ","roman":"lasa","cyrillic":["лас"],"kind":"word","status":"unchecked"}
 {"id":30666,"lang":"mn","bichig":"ᠯᠠᠰᠠᠭ","roman":"lasaγ","cyrillic":["лаасаг"],"kind":"word","status":"unchecked"}
 {"id":30667,"lang":"mn","bichig":"ᠯᠠᠰᠠᠯᠠᠬᠤ","roman":"lasalaqu","cyrillic":["ласлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -468,6 +513,7 @@
 {"id":182447,"lang":"mn","bichig":"ᠯᠠᠱᠬᠠᠨ","roman":"lašqan","cyrillic":["Лашхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182445,"lang":"mn","bichig":"ᠯᠠᠱᠳ\u180Bᠮᠠ","roman":"lašd1ma","cyrillic":["Лашдма"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182444,"lang":"mn","bichig":"ᠯᠠᠱᠳᠠᠪᠵᠠᠷ","roman":"lašdabǰar","cyrillic":["Лашдабазар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218210,"lang":"mn","bichig":"ᠯᠠᠲ\u180Bᠠᠻᠢᠶ\u180Eᠠ","roman":"lat1akhiy-a","cyrillic":["Латакия"],"en":"Latakia","kind":"name","names":["city"],"within":{"city":[109226]},"status":"unchecked"}
 {"id":182421,"lang":"mn","bichig":"ᠯᠠᠲ\u180Bᠢᠢᠮ\u180Eᠠ","roman":"lat1iim-a","cyrillic":["Латиймаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182422,"lang":"mn","bichig":"ᠯᠠᠲ\u180Bᠢᠨ","roman":"lat1in","cyrillic":["Латин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":109312,"lang":"mn","bichig":"ᠯᠠᠲ\u180Bᠢᠨ\u180B ᠠᠮᠧᠷᠢᠻᠠ","roman":"lat1in1 amērikha","cyrillic":["Латин Америк"],"en":"Latin America","kind":"name","names":["region"],"status":"unchecked"}
@@ -478,8 +524,13 @@
 {"id":121412,"lang":"mn","bichig":"ᠯᠠᠲ\u180Bᠢᠹ","roman":"lat1if","cyrillic":["Латиф"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":146515,"lang":"mn","bichig":"ᠯᠠᠲ\u180Bᠢᠹᠠ","roman":"lat1ifa","cyrillic":["Латифа"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":182420,"lang":"mn","bichig":"ᠯᠠᠲ\u180Bᠢᠽᠠ","roman":"lat1iza","cyrillic":["Латиза"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218211,"lang":"mn","bichig":"ᠯᠠᠲ\u180Bᠧᠷᠠᠨ\u180B\u180Eᠤ ᠭᠡᠷ\u180Eᠡ","roman":"lat1ēran1-u ger-e","cyrillic":["Латераны гэрээ"],"en":"Lateran Treaty","kind":"name","names":["event"],"status":"unchecked"}
+{"id":218212,"lang":"mn","bichig":"ᠯᠠᠲ\u180Bᠲ\u180Bᠢᠮᠣᠷ","roman":"lat1t1imor","cyrillic":["Латтимор"],"en":"Owen Lattimore","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218213,"lang":"mn","bichig":"ᠯᠠᠲ\u180Bᠲ\u180Bᠧ","roman":"lat1t1ē","cyrillic":["латте"],"en":"latte","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":109077,"lang":"mn","bichig":"ᠯᠠᠲ\u180Bᠸᠢ","roman":"lat1wi","cyrillic":["Латви"],"en":"Latvia","kind":"name","names":["country"],"code":"LV","status":"unchecked"}
-{"id":30672,"lang":"mn","bichig":"ᠯᠠᠲᠢᠨ","roman":"latin","cyrillic":["латин"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218214,"lang":"mn","bichig":"ᠯᠠᠲ\u180Bᠸᠢ","roman":"lat1wi","cyrillic":["латви"],"en":"Latvian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":30672,"lang":"mn","bichig":"ᠯᠠᠲᠢᠨ","roman":"latin","cyrillic":["латин"],"en":"Latin","kind":"word","pos":["noun"],"names":["language"],"status":"unchecked"}
+{"id":218215,"lang":"mn","bichig":"ᠯᠠᠲᠢᠨ ᠦᠰᠦᠭ","roman":"latin üsüg","cyrillic":["латин үсэг"],"en":"Latin letters, Latin alphabet","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":30673,"lang":"mn","bichig":"ᠯᠠᠲᠢᠨᠴᠢᠯᠠᠬᠤ","roman":"latinčilaqu","cyrillic":["латинчлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30674,"lang":"mn","bichig":"ᠯᠠᠲᠢᠨᠴᠢᠯᠠᠯ","roman":"latinčilal","cyrillic":["латинчлал"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30675,"lang":"mn","bichig":"ᠯᠠᠲᠤ","roman":"latu","cyrillic":["лаат","лат"],"kind":"word","pos":["adjective"],"status":"unchecked"}
@@ -488,8 +539,10 @@
 {"id":182225,"lang":"mn","bichig":"ᠯᠠᠳᠠᠨ","roman":"ladan","cyrillic":["Лаадан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30677,"lang":"mn","bichig":"ᠯᠠᠳᠠᠬᠤ","roman":"ladaqu","cyrillic":["лаадах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30678,"lang":"mn","bichig":"ᠯᠠᠳᠠᠷᠠᠬᠤ","roman":"ladaraqu","cyrillic":["ладрах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":218216,"lang":"mn","bichig":"ᠯᠠᠳᠠᠻ","roman":"ladakh","cyrillic":["Ладак","Ладакх"],"en":"Ladakh","kind":"name","names":["region","province"],"within":{"region":[109014],"province":[109014]},"status":"unchecked"}
 {"id":182280,"lang":"mn","bichig":"ᠯᠠᠳᠢᠢ","roman":"ladii","cyrillic":["Ладий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182281,"lang":"mn","bichig":"ᠯᠠᠳᠢᠢᠮᠠᠷ","roman":"ladiimar","cyrillic":["Ладиймар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218217,"lang":"mn","bichig":"ᠯᠠᠳᠣᠭ\u180Eᠠ ᠨᠠᠭᠤᠷ","roman":"ladoγ-a naγur","cyrillic":["Ладога нуур","Ладог нуур"],"en":"Lake Ladoga","kind":"name","names":["lake"],"within":{"lake":[109182]},"status":"unchecked"}
 {"id":30679,"lang":"mn","bichig":"ᠯᠠᠳᠤ","roman":"ladu","cyrillic":["ладуу"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30680,"lang":"mn","bichig":"ᠯᠠᠳᠤᠤ","roman":"laduu","cyrillic":["ладоо"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182282,"lang":"mn","bichig":"ᠯᠠᠳᠬᠦ\u180Bᠦ","roman":"ladqü1ü","cyrillic":["Ладхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -499,6 +552,7 @@
 {"id":30682,"lang":"mn","bichig":"ᠯᠠᠴᠠᠲᠠᠢ","roman":"lačatai","cyrillic":["лацтай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":30683,"lang":"mn","bichig":"ᠯᠠᠴᠠᠳᠠᠬᠤ","roman":"lačadaqu","cyrillic":["лацдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":182436,"lang":"mn","bichig":"ᠯᠠᠴᠠᡀᠠᠭᠪᠠ","roman":"lačalhaγba","cyrillic":["Лацлхагва"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218218,"lang":"mn","bichig":"ᠯᠠᠴᠢᠨ","roman":"lačin","cyrillic":["Лачин"],"en":"Lachin","kind":"name","names":["city"],"within":{"city":[108840]},"status":"unchecked"}
 {"id":182231,"lang":"mn","bichig":"ᠯᠠᠴᠢᠬᠠᠩᠳᠤ","roman":"lačiqangdu","cyrillic":["Лаачханд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182438,"lang":"mn","bichig":"ᠯᠠᠴᠢᠳ","roman":"lačid","cyrillic":["Лачид"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30684,"lang":"mn","bichig":"ᠯᠠᠵᠠ","roman":"laǰa","cyrillic":["лааз"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -508,6 +562,9 @@
 {"id":30688,"lang":"mn","bichig":"ᠯᠠᠵᠠᠩᠲᠤᠬᠤ","roman":"laǰangtuqu","cyrillic":["лазантах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30689,"lang":"mn","bichig":"ᠯᠠᠵᠠᠯᠠᠬᠤ","roman":"laǰalaqu","cyrillic":["лаазлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30690,"lang":"mn","bichig":"ᠯᠠᠵᠠᠯᠠᠭᠰᠠᠨ","roman":"laǰalaγsan","cyrillic":["лаазалсан"],"kind":"word","status":"unchecked"}
+{"id":218219,"lang":"mn","bichig":"ᠯᠠᠵᠠᠯᠠᠭᠰᠠᠨ ᠬᠦᠨᠡᠰᠦ","roman":"laǰalaγsan künesü","cyrillic":["лаазалсан хүнс"],"en":"canned food","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":218220,"lang":"mn","bichig":"ᠯᠠᠵᠠᠯᠠᠭᠰᠠᠨ ᠮᠢᠬ\u180Eᠠ","roman":"laǰalaγsan miq-a","cyrillic":["лаазалсан мах"],"en":"canned meat","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":218221,"lang":"mn","bichig":"ᠯᠠᠵᠠᠯᠠᠭᠰᠠᠨ ᠵᠢᠭᠠᠰᠤ","roman":"laǰalaγsan ǰiγasu","cyrillic":["лаазалсан загас"],"en":"canned fish","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":30691,"lang":"mn","bichig":"ᠯᠠᠵᠠᠲᠠᠢ","roman":"laǰatai","cyrillic":["лаазтай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":30692,"lang":"mn","bichig":"ᠯᠠᠵᠠᠵᠠ","roman":"laǰaǰa","cyrillic":["лаазз"],"kind":"word","status":"unchecked"}
 {"id":154723,"lang":"mn","bichig":"ᠯᠠᠵᠢᠬᠠᠩᠳᠤ","roman":"laǰiqangdu","cyrillic":["Лаажийханд"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -534,9 +591,11 @@
 {"id":182406,"lang":"mn","bichig":"ᠯᠠᠷᠠᠬᠤᠯᠠᠨ","roman":"laraqulan","cyrillic":["Ларахулан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182405,"lang":"mn","bichig":"ᠯᠠᠷᠠᠰᠠᠻᠦ\u180Bᠷᠠ","roman":"larasakhü1ra","cyrillic":["Ларасакура"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182403,"lang":"mn","bichig":"ᠯᠠᠷᠡᠭᠡᠭᠡ","roman":"lareγeγe","cyrillic":["Ларагэгээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218222,"lang":"mn","bichig":"ᠯᠠᠷᠢ","roman":"lari","cyrillic":["лари"],"en":"lari","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182408,"lang":"mn","bichig":"ᠯᠠᠷᠢᠨᠠ","roman":"larina","cyrillic":["Ларина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30694,"lang":"mn","bichig":"ᠯᠠᠷᠢᠩᠢᠲ","roman":"laringit","cyrillic":["ларингит"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":121411,"lang":"mn","bichig":"ᠯᠠᠷᠢᠰᠠ","roman":"larisa","cyrillic":["Лариса"],"kind":"name","names":["person"],"origin":["ru"],"bearers":7,"status":"unchecked"}
+{"id":218223,"lang":"mn","bichig":"ᠯᠠᠷᠢᠰᠠ","roman":"larisa","cyrillic":["Лариса"],"en":"Larissa","kind":"name","names":["city"],"within":{"city":[108987]},"status":"unchecked"}
 {"id":182410,"lang":"mn","bichig":"ᠯᠠᠷᠢᠰᠰᠠ","roman":"larissa","cyrillic":["Ларисса"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182409,"lang":"mn","bichig":"ᠯᠠᠷᠢᠰᠻᠠ","roman":"lariskha","cyrillic":["Лариска"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182407,"lang":"mn","bichig":"ᠯᠠᠷᠢᠽᠠ","roman":"lariza","cyrillic":["Лариза"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -562,19 +621,24 @@
 {"id":182236,"lang":"mn","bichig":"ᠯᠠᠸᠠᠩ","roman":"lawang","cyrillic":["Лаваан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182237,"lang":"mn","bichig":"ᠯᠠᠸᠠᠩᠵᠠᠪ","roman":"lawangǰab","cyrillic":["Лаваанжав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30710,"lang":"mn","bichig":"ᠯᠠᠸᠠᠳᠠᠬᠤ","roman":"lawadaqu","cyrillic":["лаавдах"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":218224,"lang":"mn","bichig":"ᠯᠠᠸᠠᠷ\u180Eᠤᠨ ᠰᠤᠮᠢᠶ\u180Eᠠ","roman":"lawar-un sumiy-a","cyrillic":["Лаварын Сумъяа"],"en":"Lavaryn Sumiya","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218225,"lang":"mn","bichig":"ᠯᠠᠸᠦ\u180Bᠠᠽᠢᠶᠧ","roman":"lawü1aziyē","cyrillic":["Лавуазье"],"en":"Antoine Lavoisier","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":140211,"lang":"mn","bichig":"ᠯᠠᠸᠦ\u180Bᠯᠠ","roman":"lawü1la","cyrillic":["Лаула"],"kind":"name","names":["person"],"bearers":13,"status":"unchecked"}
 {"id":30711,"lang":"mn","bichig":"ᠯᠠᠸᠷ","roman":"lawr","cyrillic":["лавар","лавр"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182241,"lang":"mn","bichig":"ᠯᠠᠸᠷ","roman":"lawr","cyrillic":["Лавар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30712,"lang":"mn","bichig":"ᠯᠠᠸᠷᠢᠨ\u180B","roman":"lawrin1","cyrillic":["лаврин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182430,"lang":"mn","bichig":"ᠯᠠᠹᠢᠽᠠ","roman":"lafiza","cyrillic":["Лафизаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":30713,"lang":"mn","bichig":"ᠯᠠᠻ","roman":"lakh","cyrillic":["лаак","лак"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":30713,"lang":"mn","bichig":"ᠯᠠᠻ","roman":"lakh","cyrillic":["лаак","лак"],"en":"Lak","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":182324,"lang":"mn","bichig":"ᠯᠠᠻᠠᠯ","roman":"lakhal","cyrillic":["Лакал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182325,"lang":"mn","bichig":"ᠯᠠᠻᠠᠱ","roman":"lakhaš","cyrillic":["Лакаш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182326,"lang":"mn","bichig":"ᠯᠠᠻᠢᠫᠠ","roman":"lakhipa","cyrillic":["Лакипа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182327,"lang":"mn","bichig":"ᠯᠠᠻᠦ\u180Bᠯᠬᠠᠮᠢᠲ","roman":"lakhü1lqamit","cyrillic":["Лакулхамит"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":139471,"lang":"mn","bichig":"ᠯᠠᠻᠱᠮᠢ","roman":"lakhšmi","cyrillic":["Лакшми"],"kind":"name","names":["person"],"bearers":17,"status":"unchecked"}
 {"id":182328,"lang":"mn","bichig":"ᠯᠠᠻᠱᠮᠢᠢ","roman":"lakhšmii","cyrillic":["Лакшмий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218226,"lang":"mn","bichig":"ᠯᠠᠻᠲ\u180Bᠣᠽ","roman":"lakht1oz","cyrillic":["лактоз"],"en":"lactose","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30714,"lang":"mn","bichig":"ᠯᠠᠻᠲ\u180Bᠣᠽᠠ","roman":"lakht1oza","cyrillic":["лактоза"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218227,"lang":"mn","bichig":"ᠯᠠᠻᠾᠨᠠᠦ\u180B","roman":"lakhhnaü1","cyrillic":["Лакхнау","Лакнау"],"en":"Lucknow","kind":"name","names":["city"],"within":{"city":[109014]},"status":"unchecked"}
+{"id":218228,"lang":"mn","bichig":"ᠯᠠᠼᠢᠣ\u180B","roman":"lacio1","cyrillic":["Лацио"],"en":"Lazio","kind":"name","names":["province"],"within":{"province":[109023]},"status":"unchecked"}
 {"id":182286,"lang":"mn","bichig":"ᠯᠠᠽ","roman":"laz","cyrillic":["Лаз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182287,"lang":"mn","bichig":"ᠯᠠᠽᠠᠯ","roman":"lazal","cyrillic":["Лазал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":139121,"lang":"mn","bichig":"ᠯᠠᠽᠠᠲ","roman":"lazat","cyrillic":["Лазат"],"kind":"name","names":["person"],"bearers":20,"status":"unchecked"}
@@ -596,6 +660,7 @@
 {"id":182431,"lang":"mn","bichig":"ᠯᠠᠾᠠᠨ","roman":"lahan","cyrillic":["Лахаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182434,"lang":"mn","bichig":"ᠯᠠᠾᠠᠨ","roman":"lahan","cyrillic":["Лахан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121414,"lang":"mn","bichig":"ᠯᠠᠾᠪᠠᠢ","roman":"lahbai","cyrillic":["Лахбай"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
+{"id":218229,"lang":"mn","bichig":"ᠯᠠᠾᠲ\u180Bᠢ","roman":"laht1i","cyrillic":["Лахти"],"en":"Lahti","kind":"name","names":["city"],"within":{"city":[108948]},"status":"unchecked"}
 {"id":30717,"lang":"mn","bichig":"ᠯᠡᠨᠢᠨᠢᠰᠮ","roman":"leninism","cyrillic":["ленинизм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30718,"lang":"mn","bichig":"ᠯᠡᠨᠢᠨᠢᠰᠲ","roman":"leninist","cyrillic":["ленинист"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":183406,"lang":"mn","bichig":"ᠯᠡᠨᠰᠢᠨ","roman":"lensin","cyrillic":["Лэншин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -611,6 +676,7 @@
 {"id":30728,"lang":"mn","bichig":"ᠯᠡᠨᠳᠡᠭ","roman":"lendeγ","cyrillic":["лэндэг"],"kind":"word","status":"unchecked"}
 {"id":30729,"lang":"mn","bichig":"ᠯᠡᠨᠳᠡᠭᠡᠨᠡᠬᠦ","roman":"lendeγeneqü","cyrillic":["лэндгэнэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":183405,"lang":"mn","bichig":"ᠯᠡᠨᠴᠡᠨ","roman":"lenčen","cyrillic":["Лэнцэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218230,"lang":"mn","bichig":"ᠯᠡᠩ\u180Eᠦᠨ ᠷᠠᠰᠢᠶᠠᠨ","roman":"leng-ün rasiyan","cyrillic":["Лэнгийн рашаан"],"kind":"name","names":["spring"],"status":"unchecked"}
 {"id":30730,"lang":"mn","bichig":"ᠯᠡᠩᠰᠢᠬᠦ","roman":"lengsiqü","cyrillic":["лэнших"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30731,"lang":"mn","bichig":"ᠯᠡᠩᠰᠷᠡᠢ","roman":"lengsrei","cyrillic":["лэнсрэй"],"kind":"word","status":"unchecked"}
 {"id":30732,"lang":"mn","bichig":"ᠯᠡᠪᠡᠯᠬᠦ","roman":"lebelqü","cyrillic":["лэвлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -703,11 +769,16 @@
 {"id":30758,"lang":"mn","bichig":"ᠯᠡᠳᠡᠷᠢᠨ","roman":"lederin","cyrillic":["ледерин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30759,"lang":"mn","bichig":"ᠯᠢ","roman":"li","cyrillic":["ли","лий"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182495,"lang":"mn","bichig":"ᠯᠢ","roman":"li","cyrillic":["Лий"],"kind":"name","names":["person"],"status":"unchecked"}
+{"id":218231,"lang":"mn","bichig":"ᠯᠢ ᠪᠠᠢ","roman":"li bai","cyrillic":["Ли Бай"],"en":"Li Bai","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218232,"lang":"mn","bichig":"ᠯᠢ ᠬᠤᠩᠵᠠᠩ","roman":"li qungǰang","cyrillic":["Ли Хунжан"],"en":"Li Hongzhang","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218233,"lang":"mn","bichig":"ᠯᠢ ᠵᠢᠴᠡᠩ","roman":"li ǰičeng","cyrillic":["Ли Зичэн"],"en":"Li Zicheng","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218234,"lang":"mn","bichig":"ᠯᠢᠢᠳ\u180Bᠰ","roman":"liid1s","cyrillic":["Лийдс","Лидс"],"en":"Leeds","kind":"name","names":["city"],"within":{"city":[108962]},"status":"unchecked"}
 {"id":30760,"lang":"mn","bichig":"ᠯᠢᠢᠷ","roman":"liir","cyrillic":["лийр"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30761,"lang":"mn","bichig":"ᠯᠢᠢᠷᠡᠷᠬᠡᠦ","roman":"liirerqeü","cyrillic":["лийрэрхүү"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":30762,"lang":"mn","bichig":"ᠯᠢᠢᠽᠢ","roman":"liizi","cyrillic":["лийж"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":183407,"lang":"mn","bichig":"ᠯᠢᠣ\u180B","roman":"lio1","cyrillic":["Лэо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183408,"lang":"mn","bichig":"ᠯᠢᠣᠨ","roman":"lion","cyrillic":["Лэон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218235,"lang":"mn","bichig":"ᠯᠢᠣᠨ\u180B","roman":"lion1","cyrillic":["Лион"],"en":"Lyon","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
 {"id":182468,"lang":"mn","bichig":"ᠯᠢᠣᠨ\u180Bᠲᠡᠩᠭᠢᠰ","roman":"lion1tengγis","cyrillic":["Леонтэнгис"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182536,"lang":"mn","bichig":"ᠯᠢᠣᠨᠧᠯ","roman":"lionēl","cyrillic":["Лионел"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182535,"lang":"mn","bichig":"ᠯᠢᠤᠨᠠᠷᠳ\u180B","roman":"liunard1","cyrillic":["Лионард"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -719,13 +790,19 @@
 {"id":183409,"lang":"mn","bichig":"ᠯᠢᠦᠰᠠᠷᠠᠭᠤᠯ","roman":"liüsaragul","cyrillic":["Лэосаруул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182470,"lang":"mn","bichig":"ᠯᠢᠦᠲᠠᠮᠢᠷ","roman":"liütamir","cyrillic":["Леотамир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182530,"lang":"mn","bichig":"ᠯᠢᠨ\u180B\u180Aᠨᠧᠶᠠᠨᠣᠮᠢᠨᠡᠯᠧᠻᠰᠠᠨ\u180Bᠳ\u180Bᠷ","roman":"lin1_nēyanominelēkhsan1d1r","cyrillic":["Линнеаноминалександра"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218236,"lang":"mn","bichig":"ᠯᠢᠨ\u180Bᠨᠧᠢ","roman":"lin1nēi","cyrillic":["Линней"],"en":"Carl Linnaeus","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":182531,"lang":"mn","bichig":"ᠯᠢᠨ\u180Bᠰᠠᠷᠠᠢ","roman":"lin1sarai","cyrillic":["Линсарай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218237,"lang":"mn","bichig":"ᠯᠢᠨ\u180Bᠱᠥ\u180Bᠫᠢᠩ","roman":"lin1šö1ping","cyrillic":["Линшөпин","Линчёпин"],"en":"Linköping","kind":"name","names":["city"],"within":{"city":[109196]},"status":"unchecked"}
 {"id":143544,"lang":"mn","bichig":"ᠯᠢᠨ\u180Bᠳᠠ","roman":"lin1da","cyrillic":["Линда"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":182527,"lang":"mn","bichig":"ᠯᠢᠨ\u180Bᠳᠠ","roman":"lin1da","cyrillic":["Линдаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218238,"lang":"mn","bichig":"ᠯᠢᠨ\u180Bᠳᠣᠨ\u180B ᠵᠣᠨ\u180Bᠰᠣᠨ\u180B","roman":"lin1don1 ǰon1son1","cyrillic":["Линдон Жонсон"],"en":"Lyndon B. Johnson","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":30765,"lang":"mn","bichig":"ᠯᠢᠨ\u180Bᠻ","roman":"lin1kh","cyrillic":["линк"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218239,"lang":"mn","bichig":"ᠯᠢᠨ\u180Bᠻᠣᠯᠨ\u180B","roman":"lin1kholn1","cyrillic":["Линкольн"],"en":"Lincoln","kind":"name","names":["city"],"within":{"city":[108962,109266]},"status":"unchecked"}
+{"id":218240,"lang":"mn","bichig":"ᠯᠢᠨ\u180Bᠼ","roman":"lin1c","cyrillic":["Линц"],"en":"Linz","kind":"name","names":["city"],"within":{"city":[108834]},"status":"unchecked"}
 {"id":30766,"lang":"mn","bichig":"ᠯᠢᠨ\u180Bᠽ","roman":"lin1z","cyrillic":["линз"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":121435,"lang":"mn","bichig":"ᠯᠢᠨ\u180Eᠠ","roman":"lin-a","cyrillic":["Лина","Линаа"],"kind":"name","names":["person"],"origin":["ru"],"bearers":24,"status":"unchecked"}
 {"id":144737,"lang":"mn","bichig":"ᠯᠢᠨᠠ","roman":"lina","cyrillic":["Лийна"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
+{"id":218241,"lang":"mn","bichig":"ᠯᠢᠨᠢ ᠪᠢᠶᠣ\u180B","roman":"lini biyo1","cyrillic":["Линь Бяо"],"en":"Lin Biao","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":182529,"lang":"mn","bichig":"ᠯᠢᠨᠢᠮ\u180Eᠠ","roman":"linim-a","cyrillic":["Линиймаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30767,"lang":"mn","bichig":"ᠯᠢᠨᠤᠲᠢᠫ","roman":"linutip","cyrillic":["линотип"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30768,"lang":"mn","bichig":"ᠯᠢᠨᠤᠲᠢᠫᠴᠢ","roman":"linutipči","cyrillic":["линотипч"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -734,6 +811,7 @@
 {"id":30771,"lang":"mn","bichig":"ᠯᠢᠨᠴᠢ","roman":"linči","cyrillic":["линч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30772,"lang":"mn","bichig":"ᠯᠢᠨᠴᠢᠳᠦᠬᠦ","roman":"linčidüqü","cyrillic":["линчдэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":182528,"lang":"mn","bichig":"ᠯᠢᠨᠵᠢᡀᠠᠭᠪᠠ","roman":"linǰilhaγba","cyrillic":["Линжлхавга"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218242,"lang":"mn","bichig":"ᠯᠢᠨᠶᠢ","roman":"linyi","cyrillic":["Линьи"],"en":"Linyi","kind":"name","names":["city"],"within":{"city":[108904]},"status":"unchecked"}
 {"id":30773,"lang":"mn","bichig":"ᠯᠢᠩ","roman":"ling","cyrillic":["лин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30774,"lang":"mn","bichig":"ᠯᠢᠩᠪᠦ","roman":"lingbü","cyrillic":["лимбэ"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182526,"lang":"mn","bichig":"ᠯᠢᠩᠪᠦ᠆ᠡᠭᠡᠰᠢᠭ","roman":"lingbü=egesig","cyrillic":["Лимбэн-Эгшиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -753,6 +831,7 @@
 {"id":183429,"lang":"mn","bichig":"ᠯᠢᠩᠬᠤ\u180Eᠠ","roman":"lingqu-a","cyrillic":["Лянх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183436,"lang":"mn","bichig":"ᠯᠢᠩᠬᠤ\u180Eᠠ","roman":"lingqu-a","cyrillic":["Лянхуай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183439,"lang":"mn","bichig":"ᠯᠢᠩᠬᠤ\u180Eᠠ","roman":"lingqu-a","cyrillic":["Лянхува"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218243,"lang":"mn","bichig":"ᠯᠢᠩᠬᠤ\u180Eᠠ ᠴᠡᠴᠡᠭ","roman":"lingqu-a čečeg","cyrillic":["лянхуа цэцэг"],"en":"lotus flower","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":183432,"lang":"mn","bichig":"ᠯᠢᠩᠬᠤᠪᠠᠳᠠᠷᠠᠬᠤ","roman":"lingqubadaraqu","cyrillic":["Лянхбадрах"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183431,"lang":"mn","bichig":"ᠯᠢᠩᠬᠤᠪᠠᠳᠮ\u180Eᠠ","roman":"lingqubadm-a","cyrillic":["Лянхбадам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":122052,"lang":"mn","bichig":"ᠯᠢᠩᠬᠤᠳᠣᠷᠵᠢ","roman":"lingqudorǰi","cyrillic":["Лянхуадорж"],"kind":"name","names":["person"],"origin":["bo","zh"],"status":"unchecked"}
@@ -768,25 +847,33 @@
 {"id":122054,"lang":"mn","bichig":"ᠯᠢᠩᠬᠤᠸᠠᠷ","roman":"lingquwar","cyrillic":["Лянхуар"],"kind":"name","names":["person"],"origin":["zh"],"bearers":1,"status":"unchecked"}
 {"id":183438,"lang":"mn","bichig":"ᠯᠢᠩᠬᠤᠸᠠᠷ\u180Eᠠ","roman":"lingquwar-a","cyrillic":["Лянхуара"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182532,"lang":"mn","bichig":"ᠯᠢᠩᠭ\u180Eᠡ","roman":"lingg-e","cyrillic":["Линх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218244,"lang":"mn","bichig":"ᠯᠢᠩᠭᠠᠯᠠ","roman":"lingγala","cyrillic":["лингала"],"en":"Lingala","kind":"word","pos":["noun"],"names":["language"],"status":"unchecked"}
 {"id":30781,"lang":"mn","bichig":"ᠯᠢᠩᠭᠠᠹᠣᠨ","roman":"lingγafon","cyrillic":["лингафон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30782,"lang":"mn","bichig":"ᠯᠢᠩᠰᠡ","roman":"lingse","cyrillic":["линс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182534,"lang":"mn","bichig":"ᠯᠢᠩᠱᠢ","roman":"lingš.i","cyrillic":["Линши"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30783,"lang":"mn","bichig":"ᠯᠢᠪᠡᠷᠠᠯᠢᠰᠮ","roman":"liberalism","cyrillic":["либерализм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30784,"lang":"mn","bichig":"ᠯᠢᠪᠡᠷᠠᠯᠴᠢ","roman":"liberalči","cyrillic":["либералч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30785,"lang":"mn","bichig":"ᠯᠢᠪᠧᠷᠠᠯ","roman":"libēral","cyrillic":["либерал"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218245,"lang":"mn","bichig":"ᠯᠢᠪᠧᠷᠠᠯ ᠠᠷᠠᠳᠴᠢᠯᠠᠭᠰᠠᠨ ᠨᠠᠮ","roman":"libēral aradčilaγsan nam","cyrillic":["Либерал ардчилсан нам"],"short":["ЛАН"],"en":"Liberal Democratic Party","kind":"name","names":["party"],"status":"unchecked"}
 {"id":109069,"lang":"mn","bichig":"ᠯᠢᠪᠧᠷᠢ","roman":"libēri","cyrillic":["Либери"],"en":"Liberia","kind":"name","names":["country"],"code":"LR","status":"unchecked"}
+{"id":218246,"lang":"mn","bichig":"ᠯᠢᠪᠧᠷᠧᠼ","roman":"libērēc","cyrillic":["Либерец"],"en":"Liberec","kind":"name","names":["city"],"within":{"city":[108919]},"status":"unchecked"}
 {"id":182482,"lang":"mn","bichig":"ᠯᠢᠪᠭᠡᠨ\u180Bᠰᠦ\u180Bᠷᠦᠩ","roman":"libgen1sü1rüng","cyrillic":["Ливгэнсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182540,"lang":"mn","bichig":"ᠯᠢᠫᠠᠨ","roman":"lipan","cyrillic":["Липан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218247,"lang":"mn","bichig":"ᠯᠢᠫᠠᠷᠢ","roman":"lipari","cyrillic":["Липари"],"en":"Aeolian Islands","kind":"name","names":["island"],"within":{"island":[109023]},"status":"unchecked"}
+{"id":218248,"lang":"mn","bichig":"ᠯᠢᠫᠧᠼᠻ","roman":"lipēckh","cyrillic":["Липецк"],"en":"Lipetsk","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
 {"id":182545,"lang":"mn","bichig":"ᠯᠢᠬᠠᠨ","roman":"liqan","cyrillic":["Лихан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182509,"lang":"mn","bichig":"ᠯᠢᠬᠠᠳᠠ","roman":"liqada","cyrillic":["Лийхад"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30786,"lang":"mn","bichig":"ᠯᠢᠭ","roman":"liγ","cyrillic":["лиг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":121426,"lang":"mn","bichig":"ᠯᠢᠭ\u180Eᠠ","roman":"liγ-a","cyrillic":["Лигаа"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
 {"id":30787,"lang":"mn","bichig":"ᠯᠢᠭᠢ","roman":"liγi","cyrillic":["лиг"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218249,"lang":"mn","bichig":"ᠯᠢᠭᠦ\u180Bᠷᠢ","roman":"ligü1ri","cyrillic":["Лигури","Лигур"],"en":"Liguria","kind":"name","names":["region","province"],"within":{"region":[109023],"province":[109023]},"status":"unchecked"}
+{"id":218250,"lang":"mn","bichig":"ᠯᠢᠭᠧᠲ\u180Bᠢ","roman":"ligēt1i","cyrillic":["Лигети"],"en":"Lajos Ligeti","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":30788,"lang":"mn","bichig":"ᠯᠢᠭᠰᠢᠬᠦ","roman":"liγsiqü","cyrillic":["лигших"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":183412,"lang":"mn","bichig":"ᠯᠢᠭᠰᠤ","roman":"liγsu","cyrillic":["Лэхсо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183365,"lang":"mn","bichig":"ᠯᠢᠭᠲᠡᠭ","roman":"ligteg","cyrillic":["Лэгдэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182483,"lang":"mn","bichig":"ᠯᠢᠭᠳᠠᠮ\u180Eᠠ","roman":"liγdam-a","cyrillic":["Лигдмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121427,"lang":"mn","bichig":"ᠯᠢᠭᠳᠡᠨ","roman":"ligden","cyrillic":["Лигдэн","Лигдан","Лэгдан","Лэгдэн"],"kind":"name","names":["person"],"bearers":33,"status":"unchecked"}
+{"id":218251,"lang":"mn","bichig":"ᠯᠢᠭᠳᠡᠨ ᠬᠠᠭᠠᠨ","roman":"ligden qaγan","cyrillic":["Лигдэн хаан"],"en":"Ligdan Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":183366,"lang":"mn","bichig":"ᠯᠢᠭᠳᠡᠨᠪᠠᠭᠠᠲᠤᠷ","roman":"ligdenbagatur","cyrillic":["Лэгдэнбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183367,"lang":"mn","bichig":"ᠯᠢᠭᠳᠡᠨᠪᠠᠲᠤ","roman":"ligdenbatu","cyrillic":["Лэгдэнбат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":154738,"lang":"mn","bichig":"ᠯᠢᠭᠳᠡᠨᠪᠠᠵᠠᠷ","roman":"ligdenbaǰar","cyrillic":["Лигдэнбазар"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -806,16 +893,25 @@
 {"id":30789,"lang":"mn","bichig":"ᠯᠢᠮ","roman":"lim","cyrillic":["лим"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":154745,"lang":"mn","bichig":"ᠯᠢᠮᠠ","roman":"lima","cyrillic":["Лима"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":182523,"lang":"mn","bichig":"ᠯᠢᠮᠠ","roman":"lima","cyrillic":["Лимаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218252,"lang":"mn","bichig":"ᠯᠢᠮᠠ","roman":"lima","cyrillic":["Лима"],"en":"Lima","kind":"name","names":["capital"],"within":{"capital":[109153]},"status":"unchecked"}
 {"id":121433,"lang":"mn","bichig":"ᠯᠢᠮᠠᠨ","roman":"liman","cyrillic":["Лиман"],"kind":"name","names":["person"],"origin":["kk"],"bearers":19,"status":"unchecked"}
+{"id":218253,"lang":"mn","bichig":"ᠯᠢᠮᠠᠨ\u180B","roman":"liman1","cyrillic":["Лиман"],"en":"Lyman","kind":"name","names":["city"],"within":{"city":[109261]},"status":"unchecked"}
 {"id":182524,"lang":"mn","bichig":"ᠯᠢᠮᠠᠪᠠᠭᠠᠲᠤᠷ","roman":"limabaγatur","cyrillic":["Лимаабаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218254,"lang":"mn","bichig":"ᠯᠢᠮᠠᠰᠰᠣᠯ","roman":"limassol","cyrillic":["Лимассол","Лимасол"],"en":"Limassol","kind":"name","names":["city"],"within":{"city":[108917]},"status":"unchecked"}
 {"id":182525,"lang":"mn","bichig":"ᠯᠢᠮᠠᠱ","roman":"limaš","cyrillic":["Лимаш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30790,"lang":"mn","bichig":"ᠯᠢᠮᠢᠲ","roman":"limit","cyrillic":["лимит"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218255,"lang":"mn","bichig":"ᠯᠢᠮᠣᠨᠠᠳ\u180B","roman":"limonad1","cyrillic":["лимонад"],"en":"lemonade","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218256,"lang":"mn","bichig":"ᠯᠢᠮᠣᠵᠢ","roman":"limoǰi","cyrillic":["Лимож"],"en":"Limoges","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
 {"id":30791,"lang":"mn","bichig":"ᠯᠢᠮᠤᠤ","roman":"limuu","cyrillic":["лимуу"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30792,"lang":"mn","bichig":"ᠯᠢᠮᠤᠨ\u180B","roman":"limun1","cyrillic":["лимон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30793,"lang":"mn","bichig":"ᠯᠢᠮᠦ\u180Bᠽᠢᠨ\u180B","roman":"limü1zin1","cyrillic":["лимузин"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218257,"lang":"mn","bichig":"ᠯᠢᠮᠦ\u180Bᠽᠧᠨ\u180B","roman":"limü1zēn1","cyrillic":["Лимузен"],"en":"Limousin","kind":"name","names":["province"],"within":{"province":[108958]},"status":"unchecked"}
 {"id":30794,"lang":"mn","bichig":"ᠯᠢᠮᠪᠠᠷ","roman":"limbar","cyrillic":["лимбар"],"kind":"word","status":"unchecked"}
 {"id":121434,"lang":"mn","bichig":"ᠯᠢᠮᠪᠦ","roman":"limbü","cyrillic":["Лимбэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218258,"lang":"mn","bichig":"ᠯᠢᠮᠪᠦ\u180Bᠷᠭ","roman":"limbü1rg","cyrillic":["Лимбург"],"en":"Limburg","kind":"name","names":["province"],"within":{"province":[108849,109136]},"status":"unchecked"}
+{"id":218259,"lang":"mn","bichig":"ᠯᠢᠮᠫᠣᠫᠣ","roman":"limpopo","cyrillic":["Лимпопо"],"en":"Limpopo","kind":"name","names":["river"],"within":{"river":[108876,109123,109292,109296]},"status":"unchecked"}
 {"id":30795,"lang":"mn","bichig":"ᠯᠢᠮᠵᠢ","roman":"limǰi","cyrillic":["лимж"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218260,"lang":"mn","bichig":"ᠯᠢᠯ","roman":"lil","cyrillic":["Лиль"],"en":"Lille","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
 {"id":143543,"lang":"mn","bichig":"ᠯᠢᠯᠠ","roman":"lila","cyrillic":["Лийлаа"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":182514,"lang":"mn","bichig":"ᠯᠢᠯᠠᠨᠢ","roman":"lilani","cyrillic":["Лилани"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182515,"lang":"mn","bichig":"ᠯᠢᠯᠠᠨᠣᠮᠢᠨᠵᠤᠯᠠ","roman":"lilanominǰula","cyrillic":["Лиланоминзул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -830,6 +926,7 @@
 {"id":182521,"lang":"mn","bichig":"ᠯᠢᠯᠯᠢᠲ","roman":"lillit","cyrillic":["Лиллит"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":154744,"lang":"mn","bichig":"ᠯᠢᠯᠯᠢᠶᠠᠨ","roman":"lilliyan","cyrillic":["Лиллиан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":182520,"lang":"mn","bichig":"ᠯᠢᠯᠯᠢᠶᠠᠨ\u180Bᠯᠢᠩᠭᠤ\u180Eᠠ","roman":"lilliyan1lingγu-a","cyrillic":["Лиллианлянхуа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218261,"lang":"mn","bichig":"ᠯᠢᠯᠯᠧᠾᠠᠮᠮᠧᠷ","roman":"lillēhammēr","cyrillic":["Лиллехаммер"],"en":"Lillehammer","kind":"name","names":["city"],"within":{"city":[109139]},"status":"unchecked"}
 {"id":182522,"lang":"mn","bichig":"ᠯᠢᠯᠶᠢ\u180Eᠠ","roman":"lilyi-a","cyrillic":["Лиля"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30796,"lang":"mn","bichig":"ᠯᠢᠰ","roman":"lis","cyrillic":["лис"],"kind":"word","status":"unchecked"}
 {"id":30797,"lang":"mn","bichig":"ᠯᠢᠰᠡ","roman":"lise","cyrillic":["лисээ"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -839,8 +936,10 @@
 {"id":182511,"lang":"mn","bichig":"ᠯᠢᠰᠢ","roman":"lisi","cyrillic":["Лийш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182549,"lang":"mn","bichig":"ᠯᠢᠰᠢ","roman":"lisi","cyrillic":["Лишээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182513,"lang":"mn","bichig":"ᠯᠢᠰᠢᠨᠬᠦ\u180Bᠦ","roman":"lisinkü1ü","cyrillic":["Лийшинхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218262,"lang":"mn","bichig":"ᠯᠢᠰᠢᠴᠠᠨ\u180Bᠰᠻ","roman":"lisičan1skh","cyrillic":["Лисичанск"],"en":"Lysychansk","kind":"name","names":["city"],"within":{"city":[109261]},"status":"unchecked"}
 {"id":182508,"lang":"mn","bichig":"ᠯᠢᠰᠦ\u180Bᠷᠦᠩ","roman":"lisü1rüng","cyrillic":["Лийсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30799,"lang":"mn","bichig":"ᠯᠢᠰᠯᠢᠭ","roman":"lisliγ","cyrillic":["лислэг","лишлэг"],"kind":"form","status":"unchecked"}
+{"id":218263,"lang":"mn","bichig":"ᠯᠢᠰᠰᠠᠪᠣᠨ\u180B","roman":"lissabon1","cyrillic":["Лиссабон","Лисбон"],"en":"Lisbon","kind":"name","names":["capital"],"within":{"capital":[109169]},"status":"unchecked"}
 {"id":182542,"lang":"mn","bichig":"ᠯᠢᠰᠲ\u180Bᠠᠢ","roman":"list1ai","cyrillic":["Листай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30800,"lang":"mn","bichig":"ᠯᠢᠰᠲ\u180Bᠧᠷᠢᠣᠽ","roman":"list1ērioz","cyrillic":["листериоз"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":154746,"lang":"mn","bichig":"ᠯᠢᠱ","roman":"liš","cyrillic":["Лиш"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -848,10 +947,14 @@
 {"id":182547,"lang":"mn","bichig":"ᠯᠢᠱᠠ","roman":"liša","cyrillic":["Лишаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182548,"lang":"mn","bichig":"ᠯᠢᠱᠠᠨ","roman":"lišan","cyrillic":["Лишан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30801,"lang":"mn","bichig":"ᠯᠢᠲ","roman":"lit","cyrillic":["лит"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218264,"lang":"mn","bichig":"ᠯᠢᠲ\u180Bᠠᠨᠢ","roman":"lit1ani","cyrillic":["Литани"],"en":"Litani","kind":"name","names":["river"],"within":{"river":[109060]},"status":"unchecked"}
+{"id":218265,"lang":"mn","bichig":"ᠯᠢᠲ\u180Bᠠᠩ","roman":"lit1ang","cyrillic":["Литан"],"en":"Litang","kind":"name","names":["city"],"within":{"city":[108904]},"status":"unchecked"}
 {"id":30802,"lang":"mn","bichig":"ᠯᠢᠲ\u180Bᠢ","roman":"lit1i","cyrillic":["лити"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182544,"lang":"mn","bichig":"ᠯᠢᠲ\u180Bᠣᠨ","roman":"lit1on","cyrillic":["Литон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182543,"lang":"mn","bichig":"ᠯᠢᠲ\u180Bᠦᠸ","roman":"lit1üw","cyrillic":["Литов"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218266,"lang":"mn","bichig":"ᠯᠢᠲ\u180Bᠯ᠆ᠷᠣᠻ","roman":"lit1l=rokh","cyrillic":["Литл-Рок","Литл Рок"],"en":"Little Rock","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":109073,"lang":"mn","bichig":"ᠯᠢᠲ\u180Bᠸᠠ","roman":"lit1wa","cyrillic":["Литва"],"en":"Lithuania","kind":"name","names":["country"],"code":"LT","status":"unchecked"}
+{"id":218267,"lang":"mn","bichig":"ᠯᠢᠲ\u180Bᠸᠠ","roman":"lit1wa","cyrillic":["литва"],"en":"Lithuanian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":30803,"lang":"mn","bichig":"ᠯᠢᠲᠡᠷ","roman":"liter","cyrillic":["литер"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30804,"lang":"mn","bichig":"ᠯᠢᠲᠢ","roman":"liti","cyrillic":["лит","литий"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30805,"lang":"mn","bichig":"ᠯᠢᠲᠷ","roman":"litr","cyrillic":["литр"],"short":["л"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -867,6 +970,7 @@
 {"id":30809,"lang":"mn","bichig":"ᠯᠢᠳᠡᠷᠢ","roman":"lideri","cyrillic":["лидэр"],"kind":"word","status":"unchecked"}
 {"id":182499,"lang":"mn","bichig":"ᠯᠢᠳᠡᠷᠮ\u180Eᠠ","roman":"liderm-a","cyrillic":["Лийдэрмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182490,"lang":"mn","bichig":"ᠯᠢᠳᠡᠷᠰᠠᠢᠢᠬᠠᠨ","roman":"lidersaiikan","cyrillic":["Лидэрсайхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218268,"lang":"mn","bichig":"ᠯᠢᠳᠢ","roman":"lidi","cyrillic":["Лиди"],"en":"Lydia","kind":"name","names":["realm"],"status":"unchecked"}
 {"id":30810,"lang":"mn","bichig":"ᠯᠢᠴᠢ","roman":"liči","cyrillic":["личи"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182510,"lang":"mn","bichig":"ᠯᠢᠴᠢᠨ","roman":"ličin","cyrillic":["Лийчин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30811,"lang":"mn","bichig":"ᠯᠢᠴᠢᠩ","roman":"ličing","cyrillic":["личин"],"kind":"word","status":"unchecked"}
@@ -887,8 +991,14 @@
 {"id":154737,"lang":"mn","bichig":"ᠯᠢᠶᠠᠰ","roman":"liyas","cyrillic":["Лиас"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":183441,"lang":"mn","bichig":"ᠯᠢᠶᠠᠰ","roman":"liyas","cyrillic":["Ляс"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182538,"lang":"mn","bichig":"ᠯᠢᠶᠠᠷᠠ","roman":"liyara","cyrillic":["Лиора"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218269,"lang":"mn","bichig":"ᠯᠢᠶᠣᠨᠢᠩ","roman":"liyoning","cyrillic":["Ляонин"],"en":"Liaoning","kind":"name","names":["province"],"within":{"province":[108904]},"status":"unchecked"}
 {"id":183443,"lang":"mn","bichig":"ᠯᠢᠶᠣᠩᠬᠣᠮ\u180Eᠠ","roman":"liyongqom-a","cyrillic":["Лёнхмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218270,"lang":"mn","bichig":"ᠯᠢᠶᠣᠳᠤᠩ","roman":"liyodung","cyrillic":["Ляодун"],"en":"Liaodong","kind":"name","names":["region"],"within":{"region":[218269]},"status":"unchecked"}
+{"id":218271,"lang":"mn","bichig":"ᠯᠢᠶᠣᠳᠤᠩ\u180Eᠤᠨ ᠬᠣᠢᠭ","roman":"liyodung-un qoiγ","cyrillic":["Ляодуны хойг","Ляодун хойг"],"en":"Liaodong Peninsula","kind":"name","names":["island"],"within":{"island":[218269]},"status":"unchecked"}
+{"id":218272,"lang":"mn","bichig":"ᠯᠢᠶᠣᠶᠠᠩ","roman":"liyoyang","cyrillic":["Ляоян"],"en":"Liaoyang","kind":"name","names":["city"],"within":{"city":[108904,218269]},"status":"unchecked"}
 {"id":30815,"lang":"mn","bichig":"ᠯᠢᠶᠤᠤ","roman":"liyuu","cyrillic":["лио","ляо"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218273,"lang":"mn","bichig":"ᠯᠢᠶᠤᠤ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠰᠤᠳᠤᠷ","roman":"liyuu ulus-un sudur","cyrillic":["Ляо улсын судар"],"en":"History of Liao","kind":"name","names":["book"],"status":"unchecked"}
+{"id":218274,"lang":"mn","bichig":"ᠯᠢᠶᠤᠤ ᠭᠣᠣᠯ","roman":"liyuu γool","cyrillic":["Ляо гол","Ляохэ"],"en":"Liao River","kind":"name","names":["river"],"within":{"river":[212883,218269]},"status":"unchecked"}
 {"id":182550,"lang":"mn","bichig":"ᠯᠢᠶᠤᠯᠦ\u180Bᠨ","roman":"liyulü1n","cyrillic":["Лиюлун"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30816,"lang":"mn","bichig":"ᠯᠢᠶᠤᠰᠰ","roman":"liyuss","cyrillic":["лёсс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":183442,"lang":"mn","bichig":"ᠯᠢᠶᠤᠸᠠ","roman":"liyuwa","cyrillic":["Лёва"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -906,9 +1016,13 @@
 {"id":183419,"lang":"mn","bichig":"ᠯᠢᠶᠦ\u180Bᠳᠠᠭᠮ\u180Eᠠ","roman":"liyü1dagm-a","cyrillic":["Людагмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183417,"lang":"mn","bichig":"ᠯᠢᠶᠦ\u180Bᠸᠠᠩᠵᠠᠪ","roman":"liyü1wangǰab","cyrillic":["Люваанжав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183418,"lang":"mn","bichig":"ᠯᠢᠶᠦ\u180Bᠸᠠᠩᠵᠠᠯᠪᠤᠤ","roman":"liyü1wangǰalbuu","cyrillic":["Люваанжалбуу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218275,"lang":"mn","bichig":"ᠯᠢᠶᠧᠫᠠᠶ\u180Eᠠ","roman":"liyēpay-a","cyrillic":["Лиепая"],"en":"Liepāja","kind":"name","names":["city"],"within":{"city":[109077]},"status":"unchecked"}
+{"id":218276,"lang":"mn","bichig":"ᠯᠢᠶᠧᠵᠢ","roman":"liyēǰi","cyrillic":["Льеж"],"en":"Liège","kind":"name","names":["city","province"],"within":{"city":[108849],"province":[108849]},"status":"unchecked"}
 {"id":182491,"lang":"mn","bichig":"ᠯᠢᠶᠧᠸᠢᠨ","roman":"liyēwin","cyrillic":["Лиеын"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218277,"lang":"mn","bichig":"ᠯᠢᠷ ᠸᠠᠩ","roman":"lir wang","cyrillic":["Лир ван"],"en":"King Lear","kind":"name","names":["book"],"status":"unchecked"}
 {"id":139617,"lang":"mn","bichig":"ᠯᠢᠷᠠ","roman":"lira","cyrillic":["Лира"],"kind":"name","names":["person"],"bearers":16,"status":"unchecked"}
 {"id":182504,"lang":"mn","bichig":"ᠯᠢᠷᠠ","roman":"lira","cyrillic":["Лийраа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218278,"lang":"mn","bichig":"ᠯᠢᠷᠠ","roman":"lira","cyrillic":["лира"],"en":"lira","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182505,"lang":"mn","bichig":"ᠯᠢᠷᠡᠯᠮ\u180Eᠠ","roman":"lirelm-a","cyrillic":["Лийрэлмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182541,"lang":"mn","bichig":"ᠯᠢᠷᠢᠮ\u180Eᠠ","roman":"lirim-a","cyrillic":["Лириймаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30817,"lang":"mn","bichig":"ᠯᠢᠷᠯᠢᠭ","roman":"lirliγ","cyrillic":["лирлиг","лирлэг"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -916,13 +1030,24 @@
 {"id":182496,"lang":"mn","bichig":"ᠯᠢᠸᠠ","roman":"liwa","cyrillic":["Лийва"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182481,"lang":"mn","bichig":"ᠯᠢᠸᠠᠢᠢᠲᠡᠩᠭᠢᠰ","roman":"liwaiitengγis","cyrillic":["Ливайтэнгис"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":109060,"lang":"mn","bichig":"ᠯᠢᠸᠠᠨ\u180B","roman":"liwan1","cyrillic":["Ливан"],"en":"Lebanon","kind":"name","names":["country"],"code":"LB","status":"unchecked"}
+{"id":218279,"lang":"mn","bichig":"ᠯᠢᠸᠠᠨ\u180B","roman":"liwan1","cyrillic":["ливан"],"en":"Lebanese","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":182479,"lang":"mn","bichig":"ᠯᠢᠸᠠᠩ","roman":"liwang","cyrillic":["Ливаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182480,"lang":"mn","bichig":"ᠯᠢᠸᠠᠩ\u180Bᠰᠦ\u180Bᠷᠦᠩ","roman":"liwang1sü1rüng","cyrillic":["Ливаансүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":109079,"lang":"mn","bichig":"ᠯᠢᠸᠢ","roman":"liwi","cyrillic":["Ливи"],"en":"Libya","kind":"name","names":["country"],"code":"LY","status":"unchecked"}
+{"id":218280,"lang":"mn","bichig":"ᠯᠢᠸᠢ","roman":"liwi","cyrillic":["ливи"],"en":"Libyan","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":109080,"lang":"mn","bichig":"ᠯᠢᠸᠢ ᠤᠯᠤᠰ","roman":"liwi ulus","cyrillic":["Ливи Улс"],"en":"State of Libya","kind":"name","names":["country"],"code":"LY","status":"unchecked"}
+{"id":218281,"lang":"mn","bichig":"ᠯᠢᠸᠢᠩᠰᠲ\u180Bᠣᠨ\u180B","roman":"liwingst1on1","cyrillic":["Ливингстон"],"en":"Livingstone","kind":"name","names":["city"],"within":{"city":[109294]},"status":"unchecked"}
+{"id":218282,"lang":"mn","bichig":"ᠯᠢᠸᠣᠨ\u180B","roman":"liwon1","cyrillic":["Ливон","Ливони"],"en":"Livonia","kind":"name","names":["region"],"within":{"region":[108936,109077]},"status":"unchecked"}
+{"id":218283,"lang":"mn","bichig":"ᠯᠢᠸᠣᠨ\u180B\u180Eᠤ ᠳᠠᠢᠨ","roman":"liwon1-u dain","cyrillic":["Ливоны дайн"],"en":"Livonian War","kind":"name","names":["event"],"status":"unchecked"}
+{"id":218284,"lang":"mn","bichig":"ᠯᠢᠸᠣᠷᠨᠣ\u180B","roman":"liworno1","cyrillic":["Ливорно"],"en":"Livorno","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
+{"id":218285,"lang":"mn","bichig":"ᠯᠢᠸᠣᠸ","roman":"liwow","cyrillic":["Львов","Львив"],"en":"Lviv","kind":"name","names":["city","province"],"within":{"city":[109261],"province":[109261]},"status":"unchecked"}
+{"id":218286,"lang":"mn","bichig":"ᠯᠢᠸᠧᠷᠫᠦ\u180Bᠦ\u180Bᠯ","roman":"liwērpü1ü1l","cyrillic":["Ливерпүүл","Ливерпуль"],"en":"Liverpool","kind":"name","names":["city"],"within":{"city":[108962]},"status":"unchecked"}
+{"id":218287,"lang":"mn","bichig":"ᠯᠢᠸᠧᠷᠫᠦ\u180Bᠯ","roman":"liwērpü1l","cyrillic":["Ливерпуль"],"en":"Liverpool","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":30818,"lang":"mn","bichig":"ᠯᠢᠹᠲ","roman":"lift","cyrillic":["лифт"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218288,"lang":"mn","bichig":"ᠯᠢᠹᠹᠢ","roman":"liffi","cyrillic":["Лиффи"],"en":"Liffey","kind":"name","names":["river"],"within":{"river":[109009]},"status":"unchecked"}
 {"id":30819,"lang":"mn","bichig":"ᠯᠢᠹᠼᠢᠬ","roman":"lifciq","cyrillic":["лифчик"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30820,"lang":"mn","bichig":"ᠯᠢᠻᠢᠶᠣᠷ","roman":"likhiyor","cyrillic":["ликёр"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218289,"lang":"mn","bichig":"ᠯᠢᠻᠦ\u180Bᠳ\u180B","roman":"likhü1d1","cyrillic":["Ликуд","Ликуд нам"],"en":"Likud","kind":"name","names":["party"],"status":"unchecked"}
 {"id":30821,"lang":"mn","bichig":"ᠯᠢᠼᠡᠨᠽᠯᠡᠬᠦ","roman":"licenzleqü","cyrillic":["лицензлэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30822,"lang":"mn","bichig":"ᠯᠢᠼᠧᠢ","roman":"licēi","cyrillic":["лицей"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30823,"lang":"mn","bichig":"ᠯᠢᠼᠧᠨ\u180Bᠽ","roman":"licēn1z","cyrillic":["лиценз"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -965,17 +1090,23 @@
 {"id":182876,"lang":"mn","bichig":"ᠯᠣᠤᠴᠡᠷᠢᠩ","roman":"loučering","cyrillic":["Лууцэрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182857,"lang":"mn","bichig":"ᠯᠣᠦ᠆ᠡᠷᠬᠡᠪᠠᠶᠠᠷ","roman":"loü=erqebayar","cyrillic":["Луу-Эрхбаяр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":154788,"lang":"mn","bichig":"ᠯᠣᠦ᠆ᠡᠷᠳᠡᠨᠢ","roman":"loü=erdeni","cyrillic":["Луу-Эрдэнэ"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":218290,"lang":"mn","bichig":"ᠯᠣᠦ\u180Bᠷᠧᠨ\u180Bᠰᠢ","roman":"loü1rēn1si","cyrillic":["лоуренси"],"en":"lawrencium","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":154761,"lang":"mn","bichig":"ᠯᠣᠦᠫᠢᠯᠮ\u180Eᠠ","roman":"loüpilm-a","cyrillic":["Лоопэлмаа"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":182865,"lang":"mn","bichig":"ᠯᠣᠦᠮᠡᠷᠭᠡᠨ","roman":"loümerγen","cyrillic":["Луумэргэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":30838,"lang":"mn","bichig":"ᠯᠣᠨ\u180Bᠳᠤᠨ\u180B","roman":"lon1dun1","cyrillic":["Лондон"],"en":"London","kind":"name","names":["capital"],"status":"unchecked"}
+{"id":218291,"lang":"mn","bichig":"ᠯᠣᠨ\u180Bᠳᠣᠨ\u180B\u180Eᠤ ᠡᠳ\u180B\u180Eᠦᠨ ᠵᠠᠰᠠᠭ\u180Eᠤᠨ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"lon1don1-u ed1-ün ǰasaγ-un surγaγuli","cyrillic":["Лондонгийн эдийн засгийн сургууль","Лондоны эдийн засгийн сургууль"],"en":"London School of Economics","kind":"name","names":["school"],"status":"unchecked"}
+{"id":218292,"lang":"mn","bichig":"ᠯᠣᠨ\u180Bᠳᠣᠨ\u180B\u180Eᠤ ᠣᠯᠢᠮᠫ","roman":"lon1don1-u olimp","cyrillic":["Лондоны олимп","Лондонгийн олимп"],"en":"London Olympics","kind":"name","names":["event"],"status":"unchecked"}
+{"id":218293,"lang":"mn","bichig":"ᠯᠣᠨ\u180Bᠳᠣᠨ\u180B\u180Eᠤ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"lon1don1-u yeke surγaγuli","cyrillic":["Лондонгийн их сургууль","Лондоны их сургууль"],"en":"University of London","kind":"name","names":["school"],"status":"unchecked"}
+{"id":30838,"lang":"mn","bichig":"ᠯᠣᠨ\u180Bᠳᠤᠨ\u180B","roman":"lon1dun1","cyrillic":["Лондон"],"en":"London","kind":"name","names":["capital"],"within":{"capital":[108962]},"status":"unchecked"}
 {"id":30839,"lang":"mn","bichig":"ᠯᠣᠨᠳᠤᠢᠬᠤ","roman":"londuiqu","cyrillic":["лондойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30840,"lang":"mn","bichig":"ᠯᠣᠨᠳᠤᠭᠤᠷ","roman":"londuγur","cyrillic":["лондгор"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":218294,"lang":"mn","bichig":"ᠯᠣᠩ ᠠᠢᠯᠧᠨ\u180Bᠳ\u180B","roman":"long ailēn1d1","cyrillic":["Лонг Айленд","Лонг-Айленд"],"en":"Long Island","kind":"name","names":["island"],"within":{"island":[109266]},"status":"unchecked"}
 {"id":182795,"lang":"mn","bichig":"ᠯᠣᠩᠨᠠᠵᠠᠪ","roman":"longnaǰab","cyrillic":["Лунаажав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182814,"lang":"mn","bichig":"ᠯᠣᠩᠬ\u180Eᠠ","roman":"longq-a","cyrillic":["Лунхаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182815,"lang":"mn","bichig":"ᠯᠣᠩᠬᠠᠢᠢᠴᠡᠴᠡᠭ","roman":"longqaiičečeγ","cyrillic":["Лунхайцэцэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":149352,"lang":"mn","bichig":"ᠯᠣᠩᠬᠠᠴᠡᠴᠡᠭ","roman":"longqačečeγ","cyrillic":["Лунхцэцэг"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":149351,"lang":"mn","bichig":"ᠯᠣᠩᠬᠠᠸᠴᠢᠷ","roman":"longqawčir","cyrillic":["Лунх-Очир"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":30841,"lang":"mn","bichig":"ᠯᠣᠩᠬᠤ","roman":"longqu","cyrillic":["лонх"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218295,"lang":"mn","bichig":"ᠯᠣᠩᠬᠤ\u180Eᠶᠢᠨ ᠷᠠᠰᠢᠶᠠᠨ","roman":"longqu-yin rasiyan","cyrillic":["Лонхын рашаан"],"kind":"name","names":["spring"],"status":"unchecked"}
 {"id":30842,"lang":"mn","bichig":"ᠯᠣᠩᠬᠤᠢᠬᠤ","roman":"longquiqu","cyrillic":["лонхойх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30843,"lang":"mn","bichig":"ᠯᠣᠩᠬᠤᠢᠯᠭᠠᠬᠤ","roman":"longquilγaqu","cyrillic":["лонхойлгох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30844,"lang":"mn","bichig":"ᠯᠣᠩᠬᠤᠨᠴᠢᠷ","roman":"longqunčir","cyrillic":["лонхонцор"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1011,9 +1142,12 @@
 {"id":182623,"lang":"mn","bichig":"ᠯᠣᠩᠵᠤᠳᠸᠠᠩᠴᠤᠭ","roman":"longǰudwangčuγ","cyrillic":["Лонжидванчук"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182622,"lang":"mn","bichig":"ᠯᠣᠩᠵᠤᠳᠸᠠᠩᠴᠤᠭ\u180C","roman":"longǰudwangčuγ2","cyrillic":["Лонжидванчиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30849,"lang":"mn","bichig":"ᠯᠣᠪ","roman":"lob","cyrillic":["лов"],"kind":"word","status":"unchecked"}
+{"id":218296,"lang":"mn","bichig":"ᠯᠣᠪ ᠨᠠᠭᠤᠷ","roman":"lob naγur","cyrillic":["Лоб нуур","Лоб-Нуур","Лобнуур"],"en":"Lop Nur","kind":"name","names":["lake"],"within":{"lake":[108904,218852]},"status":"unchecked"}
+{"id":218297,"lang":"mn","bichig":"ᠯᠣᠪᠠᠴᠧᠸᠰᠻᠢ","roman":"lobačēwskhi","cyrillic":["Лобачевский"],"en":"Nikolai Lobachevsky","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":30850,"lang":"mn","bichig":"ᠯᠣᠪᠢᠯ","roman":"lobil","cyrillic":["ловил"],"kind":"word","status":"unchecked"}
 {"id":121436,"lang":"mn","bichig":"ᠯᠣᠪᠣᠨ","roman":"lobon","cyrillic":["Ловон"],"kind":"name","names":["person"],"origin":["bo"],"bearers":2,"status":"unchecked"}
 {"id":182554,"lang":"mn","bichig":"ᠯᠣᠪᠣᠨᠪᠠᠳᠮᠠᠵᠤᠩᠨᠠᠢ","roman":"lobonbadmaǰungnai","cyrillic":["Ловонбадамжунай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218298,"lang":"mn","bichig":"ᠯᠣᠪᠣᠨᠪᠠᠳᠮᠠᠵᠤᠩᠨᠠᠢ","roman":"lobonbadmaǰungnai","cyrillic":["Ловонбадамжунай","Бадамжунай"],"en":"Padmasambhava","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":182555,"lang":"mn","bichig":"ᠯᠣᠪᠣᠨᠭᠣᠨᠴᠤᠭ","roman":"lobon.γončuγ","cyrillic":["Ловонгончиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":140461,"lang":"mn","bichig":"ᠯᠣᠪᠣᠨᠴᠠᠮᠪᠠ","roman":"lobončamba","cyrillic":["Ловончамба"],"kind":"name","names":["person"],"bearers":12,"status":"unchecked"}
 {"id":182560,"lang":"mn","bichig":"ᠯᠣᠪᠣᠨᠴᠠᠮᠪᠠᠢ","roman":"lobončambai","cyrillic":["Ловончамбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1043,6 +1177,7 @@
 {"id":121477,"lang":"mn","bichig":"ᠯᠣᠫᠠᠯ","roman":"lopal","cyrillic":["Лойпол"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
 {"id":30867,"lang":"mn","bichig":"ᠯᠣᠫᠠᠲᠠᠭ","roman":"lopataγ","cyrillic":["лопатаг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":154763,"lang":"mn","bichig":"ᠯᠣᠫᠢᠯᠮ\u180Eᠠ","roman":"lopilm-a","cyrillic":["Лопэлмаа"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":218299,"lang":"mn","bichig":"ᠯᠣᠫᠧ ᠳ\u180Bᠧ ᠸᠧᠭᠠ","roman":"lopē d1ē wēga","cyrillic":["Лопе де Вега"],"en":"Lope de Vega","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":30868,"lang":"mn","bichig":"ᠯᠣᠬᠠᠩ","roman":"loqang","cyrillic":["лохон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30869,"lang":"mn","bichig":"ᠯᠣᠬᠠᠭᠠᠷᠬᠠᠨ","roman":"loqaγarqan","cyrillic":["лухгархан"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":30870,"lang":"mn","bichig":"ᠯᠣᠬᠠᠲᠤᠷ","roman":"loqatur","cyrillic":["локатор"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1059,6 +1194,7 @@
 {"id":30877,"lang":"mn","bichig":"ᠯᠣᠭ","roman":"loγ","cyrillic":["лог"],"kind":"word","status":"unchecked"}
 {"id":103607,"lang":"mn","bichig":"ᠯᠣᠭ ᠨᠣᠪᠰᠢ","roman":"loγ nobsi","cyrillic":["лог новш"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":182565,"lang":"mn","bichig":"ᠯᠣᠭᠠᠶᠢᠨ\u180Bᠳᠠᠷᠢᠮᠥ\u180Bᠩᠬᠡ","roman":"loγayin1darimö1ngqe","cyrillic":["Логайндарьмөнх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218300,"lang":"mn","bichig":"ᠯᠣᠭᠠᠷ","roman":"loγar","cyrillic":["Логар"],"en":"Logar Province","kind":"name","names":["province"],"within":{"province":[108819]},"status":"unchecked"}
 {"id":30878,"lang":"mn","bichig":"ᠯᠣᠭᠠᠷᠢᠹᠮ","roman":"loγarifm","cyrillic":["логарифм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30879,"lang":"mn","bichig":"ᠯᠣᠭᠠᠷᠢᠹᠮᠴᠢᠯᠠᠬᠤ","roman":"loγarifmčilaqu","cyrillic":["логарифмчлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":121439,"lang":"mn","bichig":"ᠯᠣᠭᠢ","roman":"loγi","cyrillic":["Логи","Логий"],"kind":"name","names":["person"],"origin":["bo"],"bearers":2,"status":"unchecked"}
@@ -1066,6 +1202,7 @@
 {"id":182569,"lang":"mn","bichig":"ᠯᠣᠭᠢᠰᠠᠷᠡᠢᠢᠵᠡᠳ","roman":"loγisareiiǰed","cyrillic":["Логийсэрээжид"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182570,"lang":"mn","bichig":"ᠯᠣᠭᠢᠰᠢᠷ\u180Eᠠ","roman":"loγisir-a","cyrillic":["Логийшар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121441,"lang":"mn","bichig":"ᠯᠣᠭᠢᠰᠦ\u180Bᠷᠦᠩ","roman":"loγisü1rüng","cyrillic":["Логисүрэн"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
+{"id":218301,"lang":"mn","bichig":"ᠯᠣᠭᠢᠰᠲ\u180Bᠢᠻ","roman":"loγist1ikh","cyrillic":["логистик"],"en":"logistics","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":121442,"lang":"mn","bichig":"ᠯᠣᠭᠢᠱᠠᠷ","roman":"loγišar","cyrillic":["Логишар","Логшар","Логшир"],"kind":"name","names":["person"],"origin":["sa"],"status":"unchecked"}
 {"id":121440,"lang":"mn","bichig":"ᠯᠣᠭᠢᠳᠣᠷᠵᠢ","roman":"loγidorǰi","cyrillic":["Логидорж"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":182571,"lang":"mn","bichig":"ᠯᠣᠭᠢᠶᠠᠳᠠᠰᠢ","roman":"loγiyadasi","cyrillic":["Логиодаш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1090,11 +1227,15 @@
 {"id":30897,"lang":"mn","bichig":"ᠯᠣᠭᠰᠤᠤᠲᠠᠢ","roman":"loγsuutai","cyrillic":["логсуутай"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":30898,"lang":"mn","bichig":"ᠯᠣᠭᠰᠤᠤᠷᠠᠬᠤ","roman":"loγsuuraqu","cyrillic":["логсуурах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30899,"lang":"mn","bichig":"ᠯᠣᠭᠲᠤᠷ","roman":"loγtur","cyrillic":["логтор"],"kind":"word","status":"unchecked"}
+{"id":218302,"lang":"mn","bichig":"ᠯᠣᠮᠣᠨᠣᠰᠣᠸ","roman":"lomonosow","cyrillic":["Ломоносов"],"en":"Mikhail Lomonosov","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218303,"lang":"mn","bichig":"ᠯᠣᠮᠣᠨᠣᠰᠣᠸ\u180Eᠤᠨ ᠨᠡᠷᠡᠮᠵᠢᠲᠦ ᠮᠣᠰᠻᠸᠠ\u180Eᠶᠢᠨ ᠤᠯᠤᠰ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"lomonosow-un neremǰitü moskhwa-yin ulus-un yeke surγaγuli","cyrillic":["Ломоносовын нэрэмжит Москвагийн улсын их сургууль","Ломоносовын нэрэмжит Москвагийн их сургууль"],"kind":"name","names":["school"],"status":"unchecked"}
 {"id":182618,"lang":"mn","bichig":"ᠯᠣᠮᠤ","roman":"lomu","cyrillic":["Ломоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182617,"lang":"mn","bichig":"ᠯᠣᠮᠤᠳᠵᠤᠮ\u180Eᠠ","roman":"lomudǰum-a","cyrillic":["Ломоджумаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182619,"lang":"mn","bichig":"ᠯᠣᠮᠤᠴᠣᠭᠳᠤᠷ","roman":"lomučoγdur","cyrillic":["Ломоочогдор"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218304,"lang":"mn","bichig":"ᠯᠣᠮᠧ","roman":"lomē","cyrillic":["Ломе"],"en":"Lomé","kind":"name","names":["capital"],"within":{"capital":[109235]},"status":"unchecked"}
 {"id":182616,"lang":"mn","bichig":"ᠯᠣᠮᠨᠣᠩᠰᠦ\u180Bᠷᠦᠩ","roman":"lomnongsü1rüng","cyrillic":["Ломнонсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30900,"lang":"mn","bichig":"ᠯᠣᠮᠪᠠᠷᠳ\u180B","roman":"lombard1","cyrillic":["ломбард"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218305,"lang":"mn","bichig":"ᠯᠣᠮᠪᠠᠷᠳ\u180B","roman":"lombard1","cyrillic":["Ломбард","Ломбарди"],"en":"Lombardy","kind":"name","names":["region","province"],"within":{"region":[109023],"province":[109023]},"status":"unchecked"}
 {"id":30901,"lang":"mn","bichig":"ᠯᠣᠮᠪᠠᠷᠳᠳᠠᠬᠤ","roman":"lombarddaqu","cyrillic":["ломбарддах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":121478,"lang":"mn","bichig":"ᠯᠣᠮᠪᠣ","roman":"lombo","cyrillic":["Ломбо"],"kind":"name","names":["person"],"origin":["bo"],"bearers":36,"status":"unchecked"}
 {"id":144739,"lang":"mn","bichig":"ᠯᠣᠮᠪᠣ","roman":"lombo","cyrillic":["Ломбоо"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
@@ -1108,6 +1249,8 @@
 {"id":121482,"lang":"mn","bichig":"ᠯᠣᠮᠪᠣᠴᠡᠷᠢᠩ","roman":"lombočering","cyrillic":["Ломбоцэрэн"],"kind":"name","names":["person"],"origin":["bo"],"bearers":2,"status":"unchecked"}
 {"id":121479,"lang":"mn","bichig":"ᠯᠣᠮᠪᠣᠷᠢᠨᠴᠢᠨ","roman":"lomborinčin","cyrillic":["Ломборинчин"],"kind":"name","names":["person"],"origin":["bo"],"bearers":2,"status":"unchecked"}
 {"id":182608,"lang":"mn","bichig":"ᠯᠣᠮᠪᠣᠸᠴᠢᠷ","roman":"lombowčir","cyrillic":["Ломбо-Очир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218306,"lang":"mn","bichig":"ᠯᠣᠮᠪᠣᠻ","roman":"lombokh","cyrillic":["Ломбок"],"en":"Lombok","kind":"name","names":["island"],"within":{"island":[109007]},"status":"unchecked"}
+{"id":218307,"lang":"mn","bichig":"ᠯᠣᠮᠪᠣᠻ\u180Eᠤᠨ ᠬᠣᠭᠤᠯᠠᠢ","roman":"lombokh-un qoγulai","cyrillic":["Ломбокын хоолой"],"en":"Lombok Strait","kind":"name","names":["water"],"within":{"water":[109007]},"status":"unchecked"}
 {"id":182610,"lang":"mn","bichig":"ᠯᠣᠮᠪᠣᡀᠠᠮᠤ","roman":"lombolhamu","cyrillic":["Ломболхам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30902,"lang":"mn","bichig":"ᠯᠣᠮᠪᠤ","roman":"lombu","cyrillic":["ломбо"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":154758,"lang":"mn","bichig":"ᠯᠣᠮᠪᠤᠤ","roman":"lombuu","cyrillic":["Ломбуу"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -1119,6 +1262,9 @@
 {"id":182615,"lang":"mn","bichig":"ᠯᠣᠮᠵᠠᠮ","roman":"lomǰam","cyrillic":["Ломжам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30906,"lang":"mn","bichig":"ᠯᠣᠯᠠ","roman":"lola","cyrillic":["лол"],"kind":"word","status":"unchecked"}
 {"id":30907,"lang":"mn","bichig":"ᠯᠣᠯᠤᠢ","roman":"lolui","cyrillic":["лолой"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218308,"lang":"mn","bichig":"ᠯᠣᠰ᠆ᠠᠨ\u180Bᠵᠧᠯᠧᠰ","roman":"los=an1ǰēlēs","cyrillic":["Лос-Анжелес","Лос Анжелес"],"en":"Los Angeles","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
+{"id":218309,"lang":"mn","bichig":"ᠯᠣᠰ᠆ᠠᠨ\u180Bᠵᠧᠯᠧᠰ ᠯᠧᠢᠻᠧᠷᠰ","roman":"los=an1ǰēlēs lēikhērs","cyrillic":["Лос-Анжелес Лейкерс"],"en":"Los Angeles Lakers","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":218310,"lang":"mn","bichig":"ᠯᠣᠰ᠆ᠠᠨ\u180Bᠵᠧᠯᠧᠰ\u180Eᠤᠨ ᠣᠯᠢᠮᠫ","roman":"los=an1ǰēlēs-un olimp","cyrillic":["Лос-Анжелесын олимп"],"en":"Los Angeles Olympics","kind":"name","names":["event"],"status":"unchecked"}
 {"id":182823,"lang":"mn","bichig":"ᠯᠣᠰᠠᠩᠬᠠᠩᠳᠤ","roman":"losangqangdu","cyrillic":["Лусанханд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182657,"lang":"mn","bichig":"ᠯᠣᠰᠠᠩᠵᠠᠩᠴᠠᠨ","roman":"losangǰangčan","cyrillic":["Лосанжанцан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182822,"lang":"mn","bichig":"ᠯᠣᠰᠠᠩᠸᠴᠢᠷ","roman":"losangwčir","cyrillic":["Лусаночир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1140,14 +1286,19 @@
 {"id":30908,"lang":"mn","bichig":"ᠯᠣᠰᠢᠭ\u180Eᠠ","roman":"losiγ-a","cyrillic":["лошго"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182658,"lang":"mn","bichig":"ᠯᠣᠰᠢᠮ\u180Eᠠ","roman":"losim-a","cyrillic":["Лосиймаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30909,"lang":"mn","bichig":"ᠯᠣᠰᠢᠶᠤᠨ","roman":"losiyun","cyrillic":["лосьон"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218311,"lang":"mn","bichig":"ᠯᠣᠰᠤᠯ\u180Eᠤᠨ ᠯᠠᠭᠠᠨ","roman":"losul-un laγan","cyrillic":["Лосолын Лааган"],"en":"Losolyn Laagan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":182824,"lang":"mn","bichig":"ᠯᠣᠰᠪᠠᠶᠠᠷ","roman":"losbayar","cyrillic":["Лусбаяр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":140212,"lang":"mn","bichig":"ᠯᠣᠰᠮ\u180Eᠠ","roman":"losm-a","cyrillic":["Лосмаа"],"kind":"name","names":["person"],"bearers":13,"status":"unchecked"}
 {"id":146520,"lang":"mn","bichig":"ᠯᠣᠰᠮ\u180Eᠠ","roman":"losm-a","cyrillic":["Лоосмаа"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":182659,"lang":"mn","bichig":"ᠯᠣᠰᠯᠣ","roman":"loslo","cyrillic":["Лосло"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218312,"lang":"mn","bichig":"ᠯᠣᠲ\u180Bᠠᠷᠢᠩ","roman":"lot1aring","cyrillic":["Лотаринг"],"en":"Lorraine","kind":"name","names":["region","province"],"within":{"region":[108958],"province":[108958]},"status":"unchecked"}
+{"id":218313,"lang":"mn","bichig":"ᠯᠣᠲ\u180Bᠲ\u180Bᠧ","roman":"lot1t1ē","cyrillic":["Лотте"],"en":"Lotte","kind":"name","names":["company"],"status":"unchecked"}
 {"id":182580,"lang":"mn","bichig":"ᠯᠣᠲᠣᠭᠮ\u180Eᠠ","roman":"lotoγm-a","cyrillic":["Лодогмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30910,"lang":"mn","bichig":"ᠯᠣᠲᠤ","roman":"lotu","cyrillic":["лото"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218314,"lang":"mn","bichig":"ᠯᠣᠳ\u180Bᠽᠢ","roman":"lod1zi","cyrillic":["Лодзь"],"en":"Łódź","kind":"name","names":["city"],"within":{"city":[109162]},"status":"unchecked"}
 {"id":121466,"lang":"mn","bichig":"ᠯᠣᠳᠠᠨ","roman":"lodan","cyrillic":["Лодон"],"kind":"name","names":["person"],"origin":["bo"],"bearers":34,"status":"unchecked"}
 {"id":182578,"lang":"mn","bichig":"ᠯᠣᠳᠠᠨ","roman":"lodan","cyrillic":["Лодан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218315,"lang":"mn","bichig":"ᠯᠣᠳᠠᠨ\u180Eᠤ ᠳᠠᠨᠳᠠᠷ","roman":"lodan-u dandar","cyrillic":["Лодонгийн Дандар"],"en":"Lodongiin Dandar","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":154750,"lang":"mn","bichig":"ᠯᠣᠳᠠᠨᠨᠢᠮ\u180Eᠠ","roman":"lodannim-a","cyrillic":["Лодонням"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":182583,"lang":"mn","bichig":"ᠯᠣᠳᠠᠨᠪᠠ","roman":"lodanba","cyrillic":["Лодонбаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182584,"lang":"mn","bichig":"ᠯᠣᠳᠠᠨᠪᠠᠭᠠᠲᠤᠷ","roman":"lodanbaγatur","cyrillic":["Лодонбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1223,17 +1374,23 @@
 {"id":121475,"lang":"mn","bichig":"ᠯᠣᠵᠠᠢᠰᠦ\u180Bᠷᠦᠩ","roman":"loǰaisü1rüng","cyrillic":["Ложоосүрэн"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
 {"id":121476,"lang":"mn","bichig":"ᠯᠣᠵᠠᠢᠲᠦ\u180Bᠪ","roman":"loǰaitü1b","cyrillic":["Ложоотүв","Ложоотөв"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":182597,"lang":"mn","bichig":"ᠯᠣᠵᠠᠢᠳᠤᠸᠠᠩ","roman":"loǰaiduwang","cyrillic":["Ложоотуваа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218316,"lang":"mn","bichig":"ᠯᠣᠶᠠᠩ","roman":"loyang","cyrillic":["Лоян"],"en":"Luoyang","kind":"name","names":["city"],"within":{"city":[108904]},"status":"unchecked"}
 {"id":182594,"lang":"mn","bichig":"ᠯᠣᠶᠤᠨᠰᠦ\u180Bᠷᠦᠩ","roman":"loyunsü1rüng","cyrillic":["Лоенсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182670,"lang":"mn","bichig":"ᠯᠣᠶᠧᠧᠠᠳᠡᠨᠡᠨ","roman":"loyēēadenen","cyrillic":["Лоэватанан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182653,"lang":"mn","bichig":"ᠯᠣᠷᠢᠦ\u180Bᠨ","roman":"loriü1n","cyrillic":["Лориун"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218317,"lang":"mn","bichig":"ᠯᠣᠷᠢᠶᠠᠨ\u180B","roman":"loriyan1","cyrillic":["Лорьян"],"en":"Lorient","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
 {"id":182654,"lang":"mn","bichig":"ᠯᠣᠷᠣᠢᠢᠰᠠᠮᠪᠠ","roman":"loroiisamba","cyrillic":["Лоройсамба"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182656,"lang":"mn","bichig":"ᠯᠣᠷᠧᠨ\u180Bᠬᠡᠷᠦᠯᠦᠨ","roman":"lorēn1qerülün","cyrillic":["Лорэнхэрлэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182655,"lang":"mn","bichig":"ᠯᠣᠷᠧᠨ\u180Bᠽᠣ\u180B","roman":"lorēn1zo1","cyrillic":["Лорэнзо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30913,"lang":"mn","bichig":"ᠯᠣᠷᠳ","roman":"lord","cyrillic":["лорд"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218318,"lang":"mn","bichig":"ᠯᠣᠷᠳ ᠾᠠᠦ\u180B ᠠᠷᠠᠯ","roman":"lord haü1 aral","cyrillic":["Лорд Хау арал"],"en":"Lord Howe Island","kind":"name","names":["island"],"within":{"island":[108836]},"status":"unchecked"}
 {"id":182652,"lang":"mn","bichig":"ᠯᠣᠷᠳ\u180B","roman":"lord1","cyrillic":["Лорд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218319,"lang":"mn","bichig":"ᠯᠣᠷᠳ\u180B\u180Eᠤᠳ\u180Eᠤᠨ ᠲᠠᠩᠬᠢᠮ","roman":"lord1-ud-un tangqim","cyrillic":["Лордуудын Танхим"],"en":"House of Lords","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":30914,"lang":"mn","bichig":"ᠯᠣᠷᠵᠤᠤ","roman":"lorǰuu","cyrillic":["лоржуу"],"kind":"word","status":"unchecked"}
 {"id":141489,"lang":"mn","bichig":"ᠯᠣᠸᠠᠩᠵᠠᠯᠪᠤᠤ","roman":"lowangǰalbuu","cyrillic":["Луваанжалбуу"],"kind":"name","names":["person"],"bearers":9,"status":"unchecked"}
+{"id":218320,"lang":"mn","bichig":"ᠯᠣᠻᠠᠷᠨᠣ\u180B","roman":"lokharno1","cyrillic":["Локарно"],"en":"Locarno","kind":"name","names":["city"],"within":{"city":[108893]},"status":"unchecked"}
 {"id":30915,"lang":"mn","bichig":"ᠯᠣᠼᠮᠠᠨ","roman":"locman","cyrillic":["лоцман"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218321,"lang":"mn","bichig":"ᠯᠣᠽᠠᠨ\u180B\u180Aᠨ\u180B","roman":"lozan1_n1","cyrillic":["Лозанн","Лозанна"],"en":"Lausanne","kind":"name","names":["city"],"within":{"city":[108893]},"status":"unchecked"}
 {"id":30916,"lang":"mn","bichig":"ᠯᠣᠽᠠᠸᠠ","roman":"lozawa","cyrillic":["лозава"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30917,"lang":"mn","bichig":"ᠯᠣᠽᠤᠩᠨᠠᠬᠤ","roman":"lozungnaqu","cyrillic":["лоозогнох"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30918,"lang":"mn","bichig":"ᠯᠣᠽᠤᠩᠨᠠᠯ","roman":"lozungnal","cyrillic":["лоозогнол"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1274,7 +1431,11 @@
 {"id":30931,"lang":"mn","bichig":"ᠯᠤᠤ","roman":"luu","cyrillic":["луу"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":103610,"lang":"mn","bichig":"ᠯᠤᠤ ᠪᠠᠷᠰ","roman":"luu bars","cyrillic":["луу барс"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":103611,"lang":"mn","bichig":"ᠯᠤᠤ ᠮᠣᠭᠠᠢ","roman":"luu moγai","cyrillic":["луу могой"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":218322,"lang":"mn","bichig":"ᠯᠤᠤ ᠴᠠᠭ","roman":"luu čaγ","cyrillic":["луу цаг"],"en":"hour of the Dragon, morning","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":218323,"lang":"mn","bichig":"ᠯᠤᠤ ᠵᠢᠯ","roman":"luu ǰil","cyrillic":["луу жил"],"en":"Year of the Dragon","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":218324,"lang":"mn","bichig":"ᠯᠤᠤ ᠵᠢᠯ\u180Eᠦᠨ ᠳᠠᠢᠨ","roman":"luu ǰil-ün dain","cyrillic":["Луу жилийн дайн"],"en":"Boshin War","kind":"name","names":["event"],"status":"unchecked"}
 {"id":30932,"lang":"mn","bichig":"ᠯᠤᠤᠨ","roman":"luun","cyrillic":["луун"],"kind":"word","status":"unchecked"}
+{"id":218325,"lang":"mn","bichig":"ᠯᠤᠤᠨ ᠰᠢᠪᠡᠭᠡᠰᠦᠲᠦ ᠥᠬᠢᠨ","roman":"luun sibegesütü ökin","cyrillic":["Луун шивээст охин"],"en":"The Girl with the Dragon Tattoo","kind":"name","names":["book"],"status":"unchecked"}
 {"id":182866,"lang":"mn","bichig":"ᠯᠤᠤᠨᠠᠷᠠ","roman":"luunara","cyrillic":["Луунараа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182868,"lang":"mn","bichig":"ᠯᠤᠤᠨᠢᠮ\u180Eᠠ","roman":"luunim-a","cyrillic":["Лууням"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182867,"lang":"mn","bichig":"ᠯᠤᠤᠩᠭ\u180B\u180Eᠠ","roman":"luungγ1-a","cyrillic":["Луунгаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1284,6 +1445,7 @@
 {"id":149353,"lang":"mn","bichig":"ᠯᠤᠤᠪᠠᠲᠤ","roman":"luubatu","cyrillic":["Луубат"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":142643,"lang":"mn","bichig":"ᠯᠤᠤᠪᠣᠯᠤᠳ","roman":"luubolud","cyrillic":["Лууболд"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
 {"id":30935,"lang":"mn","bichig":"ᠯᠤᠤᠬ\u180Eᠠ","roman":"luuq-a","cyrillic":["луух"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218326,"lang":"mn","bichig":"ᠯᠤᠤᠬ\u180Eᠠ ᠭᠣᠣᠯ","roman":"luuq-a γool","cyrillic":["Лууха гол"],"en":"Liao River","kind":"name","names":["river"],"within":{"river":[108904,212883,218269]},"status":"unchecked"}
 {"id":30936,"lang":"mn","bichig":"ᠯᠤᠤᠬᠠᠨ","roman":"luuqan","cyrillic":["луухаан","луухан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182648,"lang":"mn","bichig":"ᠯᠤᠤᠬᠠᠨ","roman":"luuqan","cyrillic":["Лоохон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30937,"lang":"mn","bichig":"ᠯᠤᠤᠬᠠᠲᠤᠬᠤ","roman":"luuqatuqu","cyrillic":["луухтах"],"kind":"word","pos":["verb"],"status":"unchecked"}
@@ -1315,6 +1477,7 @@
 {"id":30949,"lang":"mn","bichig":"ᠯᠤᠤᠴᠢᠨ","roman":"luučin","cyrillic":["луучин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30950,"lang":"mn","bichig":"ᠯᠤᠤᠵᠢᠩ","roman":"luuǰing","cyrillic":["луужин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":121717,"lang":"mn","bichig":"ᠯᠤᠤᠵᠢᠩ","roman":"luuǰing","cyrillic":["Луужин"],"kind":"name","names":["person"],"origin":["zh"],"bearers":1,"status":"unchecked"}
+{"id":218327,"lang":"mn","bichig":"ᠯᠤᠤᠵᠢᠩ\u180Eᠤᠨ ᠵᠡᠭᠦᠦ","roman":"luuǰing-un ǰegüü","cyrillic":["луужингийн зүү"],"en":"compass needle","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":121718,"lang":"mn","bichig":"ᠯᠤᠤᠵᠢᠩᠪᠠᠭᠠᠲᠤᠷ","roman":"luuǰingbaγatur","cyrillic":["Луужинбаатар"],"kind":"name","names":["person"],"origin":["mn","zh"],"bearers":1,"status":"unchecked"}
 {"id":182861,"lang":"mn","bichig":"ᠯᠤᠤᠵᠢᠷ","roman":"luuǰir","cyrillic":["Луужир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182643,"lang":"mn","bichig":"ᠯᠤᠤᠷ","roman":"luur","cyrillic":["Лоор"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1411,6 +1574,7 @@
 {"id":121516,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠪᠠᠯ","roman":"lubsangbal","cyrillic":["Лувсанбал"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":121517,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠪᠠᠯᠳᠠᠨ","roman":"lubsangbaldan","cyrillic":["Лувсанбалдан","Лувсанвалдан"],"kind":"name","names":["person"],"origin":["bo"],"bearers":82,"status":"unchecked"}
 {"id":182684,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠪᠠᠯᠳᠠᠨᠪᠠᠶᠠᠨᠳᠣᠷᠵᠢ","roman":"lubsangbaldanbayandorǰi","cyrillic":["Лувсанбалданбаяндорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218328,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠪᠠᠯᠳᠠᠨᠳᠠᠮᠪᠢᠵᠠᠩᠴᠠᠨ","roman":"lubsangbaldandambiǰangčan","cyrillic":["Лувсанбалдандамбийжанцан"],"en":"Sixth Jebtsundamba Khutuktu","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":182685,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠪᠠᠯᠵᠢᠨ","roman":"lubsangbalǰin","cyrillic":["Лувсанбалжин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121518,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠪᠠᠯᠵᠢᠳ","roman":"lubsangbalǰid","cyrillic":["Лувсанбалжид"],"kind":"name","names":["person"],"origin":["bo"],"bearers":2,"status":"unchecked"}
 {"id":121519,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠪᠠᠯᠵᠤᠷ","roman":"lubsangbalǰur","cyrillic":["Лувсанбалжир"],"kind":"name","names":["person"],"origin":["bo"],"bearers":9,"status":"unchecked"}
@@ -1435,6 +1599,7 @@
 {"id":182737,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠫᠡᠷᠢᠨᠯᠠᠢ","roman":"lubsangperinlai","cyrillic":["Лувсанпирэнлээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182738,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠫᠡᠷᠢᠨᠯᠠᠢ","roman":"lubsangperinlai","cyrillic":["Лувсанпэрэмлэй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121620,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠫᠡᠷᠢᠩᠯᠡᠢ","roman":"lubsangperinglei","cyrillic":["Лувсанпэрэнлэй","Лувсанпэрэнлээ"],"kind":"name","names":["person"],"origin":["bo"],"bearers":53,"status":"unchecked"}
+{"id":218329,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠫᠡᠷᠢᠩᠯᠡᠢ","roman":"lubsangperinglei","cyrillic":["Лувсанпэрэнлэй"],"en":"Zaya Pandita Luvsanperenlei","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":121617,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠫᠤᠨᠴᠤᠭ","roman":"lubsangpunčuγ","cyrillic":["Лувсанпунцаг"],"kind":"name","names":["person"],"origin":["bo"],"bearers":16,"status":"unchecked"}
 {"id":121618,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠫᠦ\u180Bᠷᠪᠦ","roman":"lubsangpü1rbü","cyrillic":["Лувсанпүрэв"],"kind":"name","names":["person"],"origin":["bo"],"bearers":51,"status":"unchecked"}
 {"id":182761,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠬᠠᠢᠢᠮᠴᠤᠭ","roman":"lubsangqaiimčuγ","cyrillic":["Лувсанхаймчог"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1519,10 +1684,12 @@
 {"id":121645,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠲᠤᠸᠠᠩ","roman":"lubsangtuwang","cyrillic":["Лувсантуваан"],"kind":"name","names":["person"],"origin":["bo"],"bearers":2,"status":"unchecked"}
 {"id":182715,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠲᠦ\u180Bᠢᠢᠴᠡᠷ","roman":"lubsangtü1iičer","cyrillic":["Лувсандүйчэр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121646,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠲᠦ\u180Bᠪᠳᠡᠨ","roman":"lubsangtü1bden","cyrillic":["Лувсантүвдэн"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
+{"id":218330,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠲᠦ\u180Bᠪᠳᠡᠨᠸᠠᠩᠴᠣᠭ","roman":"lubsangtü1bdenwangčoγ","cyrillic":["Лувсантүвдэнванчиг"],"en":"Fourth Jebtsundamba Khutuktu","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":182760,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠲᠦ\u180Bᠳᠦᠪ","roman":"lubsangtü1düb","cyrillic":["Лувсантүдоб"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121544,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠢ","roman":"lubsangdai","cyrillic":["Лувсандай"],"kind":"name","names":["person"],"origin":["mn","bo"],"status":"unchecked"}
 {"id":121552,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠨᠳᠠᠷ","roman":"lubsangdandar","cyrillic":["Лувсандандар"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":20,"status":"unchecked"}
 {"id":121553,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠨᠵᠠᠨ","roman":"lubsangdanǰan","cyrillic":["Лувсанданзан"],"kind":"name","names":["person"],"origin":["bo"],"bearers":51,"status":"unchecked"}
+{"id":218331,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠨᠵᠢᠨ ᠭᠦᠦᠰᠢ","roman":"lubsangdanǰin güüsi","cyrillic":["Лувсанданзан гүүш"],"en":"Luvsandanzan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":121551,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠭ\u180Eᠠ","roman":"lubsangdaγ-a","cyrillic":["Лувсандангаа"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":182701,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠭᠢᠨᠢ","roman":"lubsangdaγini","cyrillic":["Лувсандагина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121542,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠭᠪᠠ","roman":"lubsangdaγba","cyrillic":["Лувсандагва"],"kind":"name","names":["person"],"origin":["bo"],"bearers":233,"status":"unchecked"}
@@ -1531,6 +1698,7 @@
 {"id":121543,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠭᠳᠠᠨ","roman":"lubsangdaγdan","cyrillic":["Лувсандагдан"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":121546,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠮᠪᠠ","roman":"lubsangdamba","cyrillic":["Лувсандамба","Лувсандамбаа"],"kind":"name","names":["person"],"origin":["bo"],"bearers":52,"status":"unchecked"}
 {"id":121547,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠮᠪᠢ","roman":"lubsangdambi","cyrillic":["Лувсандамбий"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
+{"id":218332,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠮᠪᠢᠳᠣᠨᠮᠢ","roman":"lubsangdambidonmi","cyrillic":["Лувсандамбийдонми"],"en":"Second Jebtsundamba Khutuktu","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":154769,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠮᠪᠢᠵᠠᠩᠴᠠᠨ","roman":"lubsangdambiǰangčan","cyrillic":["Лувсандамбийжанцан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":121548,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠮᠫᠢᠯ","roman":"lubsangdampil","cyrillic":["Лувсандамбил","Лувсандампил"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":121549,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠠᠮᠳᠢᠨ","roman":"lubsangdamdin","cyrillic":["Лувсандамдин"],"kind":"name","names":["person"],"origin":["bo"],"bearers":19,"status":"unchecked"}
@@ -1565,6 +1733,8 @@
 {"id":182709,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠣᠶᠣᠳ","roman":"lubsangdoyod","cyrillic":["Лувсандоёд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121563,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠣᠷᠵᠢ","roman":"lubsangdorǰi","cyrillic":["Лувсандорж"],"kind":"name","names":["person"],"origin":["bo"],"bearers":626,"status":"unchecked"}
 {"id":182564,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠣᠷᠵᠢ","roman":"lubsangdorǰi","cyrillic":["Ловсондорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218333,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠣᠷᠵᠢ\u180Eᠶᠢᠨ ᠭᠡᠯᠡᠭᠪᠠᠭᠠᠲᠤᠷ","roman":"lubsangdorǰi-yin gelegbagatur","cyrillic":["Лувсандоржийн Гэлэгбаатар"],"en":"Luvsandorjiin Gelegbaatar","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218334,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠣᠷᠵᠢ\u180Eᠶᠢᠨ ᠲᠣᠢᠪᠢ","roman":"lubsangdorǰi-yin toibi","cyrillic":["Лувсандоржийн Тойв"],"en":"Luvsandorjiin Toiv","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":182708,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠣᠷᠵᠢᠰᠦ\u180Bᠯᠳᠡ","roman":"lubsangdorǰisü1lde","cyrillic":["Лувсандоржсүлд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182707,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠣᠷᠵᠢᠵᠠᠩᠯᠣ","roman":"lubsangdorǰiǰanglo","cyrillic":["Лувсандоржжанлуу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182710,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠳᠤᠢ","roman":"lubsangdui","cyrillic":["Лувсандуй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1583,6 +1753,8 @@
 {"id":182768,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠴᠡᠴᠡᠭ","roman":"lubsangčečeγ","cyrillic":["Лувсанцэцэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182767,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠴᠡᠶ\u180Eᠡ","roman":"lubsangčey-e","cyrillic":["Лувсанцэеэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121664,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠴᠡᠷᠢᠩ","roman":"lubsangčering","cyrillic":["Лувсанцэрэн"],"kind":"name","names":["person"],"origin":["bo"],"bearers":262,"status":"unchecked"}
+{"id":218335,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠴᠡᠷᠢᠩ\u180Eᠦᠨ ᠠᠶᠤᠰᠢ","roman":"lubsangčering-ün ayusi","cyrillic":["Лувсанцэрэнгийн Аюуш"],"en":"Luvsantserengiin Ayuush","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218336,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠴᠡᠷᠢᠩ\u180Eᠦᠨ ᠴᠡᠩᠳᠣ","roman":"lubsangčering-ün čengdo","cyrillic":["Лувсанцэрэнгийн Цэнд"],"en":"Luvsantserengiin Tsend","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":121659,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠴᠡᠸᠡᠩ","roman":"lubsangčeweng","cyrillic":["Лувсанцэвээн"],"kind":"name","names":["person"],"origin":["bo"],"bearers":9,"status":"unchecked"}
 {"id":149348,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠴᠢᠮᠡᠭ","roman":"lubsangčimeγ","cyrillic":["Лувсанчимэг"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":121665,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠴᠢᠮᠡᠳ","roman":"lubsangčimed","cyrillic":["Лувсанчимэд"],"kind":"name","names":["person"],"origin":["bo"],"bearers":17,"status":"unchecked"}
@@ -1603,6 +1775,7 @@
 {"id":182766,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠴᠣᠮᠤ","roman":"lubsangčomu","cyrillic":["Лувсанцоомоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182771,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠴᠣᠶᠢᠮᠪᠢᠯ","roman":"lubsangčoyimbil","cyrillic":["Лувсанчойнпэл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121655,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠴᠦ\u180Bᠯᠲᠢᠮ","roman":"lubsangčü1ltim","cyrillic":["Лувсанцүлтэм","Лувсанчүлтим","Лувсанчүлтэм"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
+{"id":218337,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠴᠦ\u180Bᠯᠲᠢᠮᠵᠢᠭᠮᠡᠳᠳᠠᠮᠪᠢᠵᠠᠩᠴᠠᠨ","roman":"lubsangčü1ltimǰiγmeddambiǰangčan","cyrillic":["Лувсанчүлтэмжигмэддамбийжанцан"],"en":"Fifth Jebtsundamba Khutuktu","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":121581,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠵᠠᠩᠴᠠᠨ","roman":"lubsangǰangčan","cyrillic":["Лувсанжанцан"],"kind":"name","names":["person"],"origin":["bo"],"bearers":24,"status":"unchecked"}
 {"id":182682,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠵᠠᠩᠴᠠᠨ","roman":"lubsangǰangčan","cyrillic":["Лувсан-Очиржанцан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":149347,"lang":"mn","bichig":"ᠯᠤᠪᠰᠠᠩᠵᠠᠩᠴᠤᠪ","roman":"lubsangǰangčub","cyrillic":["Лувсанжанчив"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
@@ -1695,6 +1868,7 @@
 {"id":182607,"lang":"mn","bichig":"ᠯᠤᠯᠵᠤᠳᠯᠠᠮ","roman":"lulǰudlam","cyrillic":["Лолзодлам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182820,"lang":"mn","bichig":"ᠯᠤᠰᠡᠯᠷᠢᠨᠴᠢᠨ","roman":"luselrinčin","cyrillic":["Лусалренчин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182669,"lang":"mn","bichig":"ᠯᠤᠱᠻᠠ","roman":"luškha","cyrillic":["Лошкаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218338,"lang":"mn","bichig":"ᠯᠤᠲ ᠴᠥᠯ","roman":"lut čöl","cyrillic":["Лут цөл"],"en":"Dasht-e Lut","kind":"name","names":["desert"],"within":{"desert":[109019]},"status":"unchecked"}
 {"id":107971,"lang":"mn","bichig":"ᠯᠤᠲᠠ","roman":"luta","cyrillic":["лут"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":30983,"lang":"mn","bichig":"ᠯᠤᠲᠤ","roman":"lutu","cyrillic":["лут"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":121686,"lang":"mn","bichig":"ᠯᠤᠲᠤ","roman":"lutu","cyrillic":["Лут","Лутаа"],"kind":"name","names":["person"],"bearers":29,"status":"unchecked"}
@@ -1780,6 +1954,7 @@
 {"id":30987,"lang":"mn","bichig":"ᠯᠤᠵᠢᠷ","roman":"luǰir","cyrillic":["лужир"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":182601,"lang":"mn","bichig":"ᠯᠤᠵᠤᠢ","roman":"luǰui","cyrillic":["Лозой"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182599,"lang":"mn","bichig":"ᠯᠤᠵᠤᠢᠢᠴᠣᠣ","roman":"luǰuiičoo","cyrillic":["Ложооцоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218339,"lang":"mn","bichig":"ᠯᠤᠷ","roman":"lur","cyrillic":["лур"],"en":"Lur","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":182600,"lang":"mn","bichig":"ᠯᠤᠽᠢᠬᠠᠨ","roman":"luziqan","cyrillic":["Лозихан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30988,"lang":"mn","bichig":"ᠯᠥ","roman":"lö","cyrillic":["лөө"],"kind":"word","pos":["interjection"],"status":"unchecked"}
 {"id":30989,"lang":"mn","bichig":"ᠯᠥᠥᠯᠦᠢ","roman":"löölüi","cyrillic":["лөөлий"],"kind":"word","status":"unchecked"}
@@ -1787,6 +1962,7 @@
 {"id":30991,"lang":"mn","bichig":"ᠯᠥᠥᠯᠦᠭᠡᠷ","roman":"löölüγer","cyrillic":["лөөлгөр"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":30992,"lang":"mn","bichig":"ᠯᠥᠯᠦᠢᠯᠭᠡᠬᠦ","roman":"lölüilγeqü","cyrillic":["лөлийлгөх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":30993,"lang":"mn","bichig":"ᠯᠥᠳᠦᠨ\u180Eᠡ","roman":"lödün-e","cyrillic":["лөднө"],"kind":"word","status":"unchecked"}
+{"id":218340,"lang":"mn","bichig":"ᠯᠦ ᠱᠦᠨᠢ","roman":"lü šüni","cyrillic":["Лү Шүнь"],"en":"Lu Xun","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":183464,"lang":"mn","bichig":"ᠯᠦᠢᠭᠠᠷᠮ\u180Eᠠ","roman":"lüigarm-a","cyrillic":["Лүйгармаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183532,"lang":"mn","bichig":"ᠯᠦᠢᠭᠠᠷᠮ\u180Eᠠ","roman":"lüigarm-a","cyrillic":["Лүүгармаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":149380,"lang":"mn","bichig":"ᠯᠦᠢᠮ\u180Eᠠ","roman":"lüim-a","cyrillic":["Лүймаа"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
@@ -1796,6 +1972,7 @@
 {"id":183471,"lang":"mn","bichig":"ᠯᠦᠢᠰᠡᠨᠴᠡᠷᠢᠩ","roman":"lüisenčering","cyrillic":["Лүйсэнцэрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182779,"lang":"mn","bichig":"ᠯᠦᠢᠰᠲᠡᠨᠢᠭᠦᠨ","roman":"lüistenigün","cyrillic":["Луистэнүүн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182664,"lang":"mn","bichig":"ᠯᠦᠢᠰᠳᠠᠰᠢ","roman":"lüisdasi","cyrillic":["Лоуисдаш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218341,"lang":"mn","bichig":"ᠯᠦᠢᠰᠸᠢᠯᠯ","roman":"lüiswill","cyrillic":["Луисвилл"],"en":"Louisville","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":182784,"lang":"mn","bichig":"ᠯᠦᠢᠰᠸᠴᠢᠷ","roman":"lüiswčir","cyrillic":["Луйсочир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183465,"lang":"mn","bichig":"ᠯᠦᠢᠳᠠᠭᠪᠠ","roman":"lüidagba","cyrillic":["Лүйдагва"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183467,"lang":"mn","bichig":"ᠯᠦᠢᠳᠤᠪᠳᠣᠷᠵᠢ","roman":"lüidubdorǰi","cyrillic":["Лүйдэвдорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1809,12 +1986,14 @@
 {"id":182780,"lang":"mn","bichig":"ᠯᠦᠢᠽ","roman":"lüiz","cyrillic":["Луйз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182781,"lang":"mn","bichig":"ᠯᠦᠢᠽᠠ","roman":"lüiza","cyrillic":["Луйза"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182782,"lang":"mn","bichig":"ᠯᠦᠢᠽᠠᠨᠨᠠᠮᠤᠭᠤᠨ","roman":"lüizannamugun","cyrillic":["Луйзанамуун"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218342,"lang":"mn","bichig":"ᠯᠦᠢᠽᠢᠠᠨᠠ","roman":"lüiziana","cyrillic":["Луизиана","Луйзиана"],"en":"Louisiana","kind":"name","names":["province"],"within":{"province":[109266]},"status":"unchecked"}
 {"id":183462,"lang":"mn","bichig":"ᠯᠦᠢᠽᠰᠡᠴᠡᠨ","roman":"lüizsečen","cyrillic":["Лүизцэцэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":30996,"lang":"mn","bichig":"ᠯᠦᠦ\u180Bᠹ","roman":"lüü1f","cyrillic":["лүүф"],"kind":"word","status":"unchecked"}
 {"id":154875,"lang":"mn","bichig":"ᠯᠦᠦᠪᠡᠢ","roman":"lüübei","cyrillic":["Лүүвэй"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":30997,"lang":"mn","bichig":"ᠯᠦᠦᠵᠡ","roman":"lüüǰe","cyrillic":["лүүз"],"kind":"word","status":"unchecked"}
 {"id":146552,"lang":"mn","bichig":"ᠯᠦᠧᠠ","roman":"lüēa","cyrillic":["Лүүвээ"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":183530,"lang":"mn","bichig":"ᠯᠦᠧᠡᠩ","roman":"lüēeng","cyrillic":["Лүүвэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218343,"lang":"mn","bichig":"ᠯᠦᠨ\u180Bᠳ\u180B","roman":"lün1d1","cyrillic":["Лунд","Лөнд"],"en":"Lund","kind":"name","names":["city"],"within":{"city":[109196]},"status":"unchecked"}
 {"id":182796,"lang":"mn","bichig":"ᠯᠦᠨᠠᠱᠢᠪᠦ\u180Bᠢ\u180Eᠠ","roman":"lünaš.ibü1i-a","cyrillic":["Лунашибуяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183521,"lang":"mn","bichig":"ᠯᠦᠨᠡ","roman":"lüne","cyrillic":["Лүнээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183543,"lang":"mn","bichig":"ᠯᠦᠨᠡ","roman":"lüne","cyrillic":["Лүүнээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1920,6 +2099,8 @@
 {"id":183449,"lang":"mn","bichig":"ᠯᠦᠬᠢᠢᠴᠠᠭ","roman":"lükiičag","cyrillic":["Лүгийчаг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":31009,"lang":"mn","bichig":"ᠯᠦᠭ","roman":"lüγ","cyrillic":["лүг"],"kind":"word","pos":["mimetic"],"status":"unchecked"}
 {"id":183446,"lang":"mn","bichig":"ᠯᠦᠭ\u180Cᠸᠴᠢᠷ","roman":"lüg2wčir","cyrillic":["Лүг-Очир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218344,"lang":"mn","bichig":"ᠯᠦᠭᠠᠨ\u180Bᠰᠻ","roman":"lügan1skh","cyrillic":["Луганск","Луханск"],"en":"Luhansk","kind":"name","names":["city","province"],"within":{"city":[109261],"province":[109261]},"status":"unchecked"}
+{"id":218345,"lang":"mn","bichig":"ᠯᠦᠭᠠᠨᠣ\u180B","roman":"lügano1","cyrillic":["Лугано"],"en":"Lugano","kind":"name","names":["city"],"within":{"city":[108893]},"status":"unchecked"}
 {"id":183455,"lang":"mn","bichig":"ᠯᠦᠭᠡᠪᠠᠭᠠᠲᠤᠷ","roman":"lügebagatur","cyrillic":["Лүгээбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183527,"lang":"mn","bichig":"ᠯᠦᠭᠡᠴᠢᠨ","roman":"lügečin","cyrillic":["Лүхчин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183454,"lang":"mn","bichig":"ᠯᠦᠭᠡᠷ᠆ᠣᠰᠤᠷ","roman":"lüger=osur","cyrillic":["Лүгэр-Осор"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1964,15 +2145,18 @@
 {"id":31023,"lang":"mn","bichig":"ᠯᠦᠰ","roman":"lüs","cyrillic":["лүс"],"kind":"word","status":"unchecked"}
 {"id":154874,"lang":"mn","bichig":"ᠯᠦᠰᠠᠨᠵᠠᠪ","roman":"lüsanǰab","cyrillic":["Лүсэнжав"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":183545,"lang":"mn","bichig":"ᠯᠦᠰᠠᠨᠵᠢᠮ\u180Eᠠ","roman":"lüsanǰim-a","cyrillic":["Лүүсэнжиймаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218346,"lang":"mn","bichig":"ᠯᠦᠰᠠᠻᠠ","roman":"lüsakha","cyrillic":["Лусака"],"en":"Lusaka","kind":"name","names":["capital"],"within":{"capital":[109294]},"status":"unchecked"}
 {"id":183544,"lang":"mn","bichig":"ᠯᠦᠰᠡᠨ","roman":"lüsen","cyrillic":["Лүүсэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183523,"lang":"mn","bichig":"ᠯᠦᠰᠢ","roman":"lüsi","cyrillic":["Лүси"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":31024,"lang":"mn","bichig":"ᠯᠦᠰᠢᠢ","roman":"lüsii","cyrillic":["лүший"],"kind":"word","status":"unchecked"}
 {"id":182826,"lang":"mn","bichig":"ᠯᠦᠰᠢᠶᠠᠯᠦ\u180Bᠻᠷᠧᠼᠢᠶᠠᠬᠠᠲᠤᠨ","roman":"lüsiyalü1khrēciyakatun","cyrillic":["Лусиалукрэциахатан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218347,"lang":"mn","bichig":"ᠯᠦᠰᠣᠨ","roman":"lüson","cyrillic":["Лусон","Лузон"],"en":"Luzon","kind":"name","names":["island"],"within":{"island":[109158]},"status":"unchecked"}
 {"id":183524,"lang":"mn","bichig":"ᠯᠦᠰᠣᠨᠪᠣᠳᠢ","roman":"lüsonbodi","cyrillic":["Лүсүнбодь"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183525,"lang":"mn","bichig":"ᠯᠦᠰᠦᠤᠴᠣᠭᠵᠢᠮ\u180Eᠠ","roman":"lüsüučogǰim-a","cyrillic":["Лүсүүчогжиймаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182883,"lang":"mn","bichig":"ᠯᠦᠱᠠ","roman":"lüša","cyrillic":["Луша"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183548,"lang":"mn","bichig":"ᠯᠦᠱᠠ","roman":"lüša","cyrillic":["Лүүшаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183547,"lang":"mn","bichig":"ᠯᠦᠱᠢ","roman":"lüš.i","cyrillic":["Лүүш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218348,"lang":"mn","bichig":"ᠯᠦᠲ\u180Bᠣᠨ\u180B","roman":"lüt1on1","cyrillic":["Лутон","Лютон"],"en":"Luton","kind":"name","names":["city"],"within":{"city":[108962]},"status":"unchecked"}
 {"id":31025,"lang":"mn","bichig":"ᠯᠦᠳ","roman":"lüd","cyrillic":["лүд"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":183535,"lang":"mn","bichig":"ᠯᠦᠳᠠᠪᠳᠣᠷᠵᠢ","roman":"lüdabdorǰi","cyrillic":["Лүүдэвдорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183537,"lang":"mn","bichig":"ᠯᠦᠳᠡ","roman":"lüde","cyrillic":["Лүүдээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1993,14 +2177,20 @@
 {"id":31027,"lang":"mn","bichig":"ᠯᠦᠵᠢᠰᠬᠦᠯᠡᠩ","roman":"lüǰisqüleng","cyrillic":["лүжисгэлэн"],"kind":"word","status":"unchecked"}
 {"id":183539,"lang":"mn","bichig":"ᠯᠦᠵᠢᠷᠮ\u180Eᠠ","roman":"lüǰirm-a","cyrillic":["Лүүжирмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183461,"lang":"mn","bichig":"ᠯᠦᠶ\u180Aᠢᠮ\u180Eᠠ","roman":"lüy_im-a","cyrillic":["Лүеимаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218349,"lang":"mn","bichig":"ᠯᠦᠶ\u180Bᠢ ᠫᠠᠰᠲ\u180Bᠧᠷ","roman":"lüy1i past1ēr","cyrillic":["Луи Пастер","Пастер"],"en":"Louis Pasteur","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":183460,"lang":"mn","bichig":"ᠯᠦᠶᠡᠳ","roman":"lüyed","cyrillic":["Лүед"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182778,"lang":"mn","bichig":"ᠯᠦᠶᠧ","roman":"lüyē","cyrillic":["Луе"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182816,"lang":"mn","bichig":"ᠯᠦᠷᠠ","roman":"lüra","cyrillic":["Лура"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":144755,"lang":"mn","bichig":"ᠯᠦᠷᠠᠪ","roman":"lürab","cyrillic":["Лүүрэв"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
+{"id":218350,"lang":"mn","bichig":"ᠯᠦᠸᠠᠨ\u180Bᠳᠠ","roman":"lüwan1da","cyrillic":["Луанда"],"en":"Luanda","kind":"name","names":["capital"],"within":{"capital":[108829]},"status":"unchecked"}
 {"id":182671,"lang":"mn","bichig":"ᠯᠦᠸᠠᠨᠠ","roman":"lüwana","cyrillic":["Луана"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183529,"lang":"mn","bichig":"ᠯᠦᠸᠠᠩ","roman":"lüwang","cyrillic":["Лүүван"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218351,"lang":"mn","bichig":"ᠯᠦᠸᠠᠩ ᠫᠷᠠᠪᠠᠩ","roman":"lüwang prabang","cyrillic":["Луанг Прабанг","Луангпрабанг"],"en":"Luang Prabang","kind":"name","names":["city","province"],"within":{"city":[109058],"province":[109058]},"status":"unchecked"}
 {"id":183445,"lang":"mn","bichig":"ᠯᠦᠸᠠᠩᠵᠠᠯᠪᠤ","roman":"lüwangǰalbu","cyrillic":["Лүвээнжалба"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183531,"lang":"mn","bichig":"ᠯᠦᠸᠠᠩᠵᠠᠯᠪᠤᠤ","roman":"lüwangǰalbuu","cyrillic":["Лүүвэнжалбуу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218352,"lang":"mn","bichig":"ᠯᠦᠸᠠᠷ ᠮᠥᠷᠡᠨ","roman":"lüwar mören","cyrillic":["Луар мөрөн"],"en":"Loire","kind":"name","names":["river"],"within":{"river":[108958]},"status":"unchecked"}
+{"id":218353,"lang":"mn","bichig":"ᠯᠦᠸᠷ\u180Eᠤᠨ ᠮᠦᠽᠧᠢ","roman":"lüwr-un müzēi","cyrillic":["Луврын музей","Лувр"],"en":"Louvre","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":218354,"lang":"mn","bichig":"ᠯᠦᠸᠷ\u180Eᠤᠨ ᠮᠦᠽᠧᠢ","roman":"lüwr-un müzēi","cyrillic":["Луврын музей","Лувр"],"en":"Louvre","kind":"name","names":["monument"],"within":{"monument":[108958]},"status":"unchecked"}
 {"id":182785,"lang":"mn","bichig":"ᠯᠦᠻ","roman":"lükh","cyrillic":["Лук"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":146523,"lang":"mn","bichig":"ᠯᠦᠻᠠ","roman":"lükha","cyrillic":["Лука"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":141091,"lang":"mn","bichig":"ᠯᠦᠻᠠᠰ","roman":"lükhas","cyrillic":["Лукас"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}
@@ -2008,15 +2198,26 @@
 {"id":182787,"lang":"mn","bichig":"ᠯᠦᠻᠠᠰᠮᠠᠷᠭᠠᠳ","roman":"lükhasmargad","cyrillic":["Лукасмаргад"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182788,"lang":"mn","bichig":"ᠯᠦᠻᠠᠰᠲᠡᠩᠭᠢᠰ","roman":"lükhastenggis","cyrillic":["Лукастэнгис"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182789,"lang":"mn","bichig":"ᠯᠦᠻᠠᠲᠡᠮᠡᠭᠦᠨ","roman":"lükhatemegün","cyrillic":["Лукатэмүүн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218355,"lang":"mn","bichig":"ᠯᠦᠻᠣᠢᠯ","roman":"lükhoil","cyrillic":["Лукойл"],"en":"Lukoil","kind":"name","names":["company"],"status":"unchecked"}
+{"id":218356,"lang":"mn","bichig":"ᠯᠦᠻᠰᠣᠷ","roman":"lükhsor","cyrillic":["Луксор"],"en":"Luxor","kind":"name","names":["city"],"within":{"city":[108938]},"status":"unchecked"}
 {"id":182791,"lang":"mn","bichig":"ᠯᠦᠻᠲ\u180Bᠠᠨ\u180B","roman":"lükht1an1","cyrillic":["Луктан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182790,"lang":"mn","bichig":"ᠯᠦᠻᠻᠧ","roman":"lükhkhē","cyrillic":["Луккэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182882,"lang":"mn","bichig":"ᠯᠦᠼᠢᠶᠧ","roman":"lüciyē","cyrillic":["Луциэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218357,"lang":"mn","bichig":"ᠯᠦᠼᠻ","roman":"lückh","cyrillic":["Луцк"],"en":"Lutsk","kind":"name","names":["city"],"within":{"city":[109261]},"status":"unchecked"}
 {"id":183540,"lang":"mn","bichig":"ᠯᠦᠽ","roman":"lüz","cyrillic":["Лүүз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182881,"lang":"mn","bichig":"ᠯᠦᠾᠢᠶ\u180Eᠠ","roman":"lühiy-a","cyrillic":["Лухия"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218358,"lang":"mn","bichig":"ᠯᠧ ᠽᠦᠠᠨ\u180B","roman":"lē züan1","cyrillic":["Ле Зуан"],"en":"Le Duan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":182452,"lang":"mn","bichig":"ᠯᠧᠢ","roman":"lēi","cyrillic":["Лей"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218359,"lang":"mn","bichig":"ᠯᠧᠢ","roman":"lēi","cyrillic":["лей"],"en":"leu","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218360,"lang":"mn","bichig":"ᠯᠧᠢᠪᠣᠷᠢᠰᠲ ᠨᠠᠮ","roman":"lēiborist nam","cyrillic":["Лейборист нам"],"en":"Labour Party","kind":"name","names":["party"],"status":"unchecked"}
+{"id":218361,"lang":"mn","bichig":"ᠯᠧᠢᠪᠨᠢᠼ","roman":"lēibnic","cyrillic":["Лейбниц","Лайбниц"],"en":"Gottfried Wilhelm Leibniz","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":182454,"lang":"mn","bichig":"ᠯᠧᠢᠬᠠᠭᠠᠨ","roman":"lēikagan","cyrillic":["Лейхаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218362,"lang":"mn","bichig":"ᠯᠧᠢᠳᠧᠨ\u180B","roman":"lēidēn1","cyrillic":["Лейден"],"en":"Leiden","kind":"name","names":["city"],"within":{"city":[109136]},"status":"unchecked"}
 {"id":31028,"lang":"mn","bichig":"ᠯᠧᠢᠻᠣᠼᠢᠲ","roman":"lēikhocit","cyrillic":["лейкоцит"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218363,"lang":"mn","bichig":"ᠯᠧᠣᠨ\u180B","roman":"lēon1","cyrillic":["Леон"],"en":"León","kind":"name","names":["city"],"within":{"city":[108943,109134]},"status":"unchecked"}
+{"id":218364,"lang":"mn","bichig":"ᠯᠧᠣᠨᠠᠷᠳᠣ\u180B ᠳ\u180Bᠠ ᠸᠢᠨ\u180Bᠴᠢ","roman":"lēonardo1 d1a win1či","cyrillic":["Леонардо да Винчи"],"en":"Leonardo da Vinci","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":121424,"lang":"mn","bichig":"ᠯᠧᠣᠨᠢᠳ\u180B","roman":"lēonid1","cyrillic":["Леонид"],"kind":"name","names":["person"],"origin":["ru"],"bearers":2,"status":"unchecked"}
+{"id":218365,"lang":"mn","bichig":"ᠯᠧᠣᠫᠠᠷᠳ\u180B","roman":"lēopard1","cyrillic":["леопард"],"en":"leopard","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182466,"lang":"mn","bichig":"ᠯᠧᠤᠨᠡᠷᠳ\u180B","roman":"lēunerd1","cyrillic":["Леонард"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182465,"lang":"mn","bichig":"ᠯᠧᠦ᠆ᠣᠷᠭᠢᠯ","roman":"lēü=orgil","cyrillic":["Лео-Оргил"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182467,"lang":"mn","bichig":"ᠯᠧᠦᠨ\u180Bᠲᠡᠮᠦᠯᠦᠨ","roman":"lēün1temülün","cyrillic":["Леонтэмүүлэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -2031,35 +2232,71 @@
 {"id":182464,"lang":"mn","bichig":"ᠯᠧᠨ\u180Bᠾ","roman":"lēn1h","cyrillic":["Ленх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":154733,"lang":"mn","bichig":"ᠯᠧᠨ\u180Bᠾᠠᠨ","roman":"lēn1han","cyrillic":["Ленхан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":121422,"lang":"mn","bichig":"ᠯᠧᠨᠠ","roman":"lēna","cyrillic":["Лена"],"kind":"name","names":["person"],"origin":["ru"],"bearers":147,"status":"unchecked"}
+{"id":218366,"lang":"mn","bichig":"ᠯᠧᠨᠠ","roman":"lēna","cyrillic":["Лена"],"en":"Lena","kind":"name","names":["river"],"within":{"river":[109182]},"status":"unchecked"}
 {"id":182456,"lang":"mn","bichig":"ᠯᠧᠨᠠᠬᠦ\u180Bᠯ","roman":"lēnakü1l","cyrillic":["Ленагүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182457,"lang":"mn","bichig":"ᠯᠧᠨᠠᠷ","roman":"lēnar","cyrillic":["Ленар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182458,"lang":"mn","bichig":"ᠯᠧᠨᠠᠷᠠ","roman":"lēnara","cyrillic":["Ленара"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182460,"lang":"mn","bichig":"ᠯᠧᠨᠢ","roman":"lēni","cyrillic":["Лени"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121423,"lang":"mn","bichig":"ᠯᠧᠨᠢᠨ","roman":"lēnin","cyrillic":["Ленин"],"kind":"name","names":["person"],"origin":["ru"],"bearers":3,"status":"unchecked"}
+{"id":218367,"lang":"mn","bichig":"ᠯᠧᠨᠢᠨ","roman":"lēnin","cyrillic":["Ленин"],"en":"Vladimir Lenin","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218368,"lang":"mn","bichig":"ᠯᠧᠨᠢᠨ\u180Bᠭᠷᠠᠳ\u180B","roman":"lēnin1grad1","cyrillic":["Ленинград"],"en":"Leningrad","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
+{"id":218369,"lang":"mn","bichig":"ᠯᠧᠨᠢᠨ\u180Bᠭᠷᠠᠳ\u180B\u180Eᠤᠨ ᠪᠦᠰᠡᠯᠡᠯᠲᠡ","roman":"lēnin1grad1-un büselelte","cyrillic":["Ленинградын бүслэлт"],"en":"Siege of Leningrad","kind":"name","names":["event"],"status":"unchecked"}
+{"id":218370,"lang":"mn","bichig":"ᠯᠧᠨᠢᠨ\u180Bᠭᠷᠠᠳ\u180B\u180Eᠤᠨ ᠶᠡᠬᠡ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"lēnin1grad1-un yeke surγaγuli","cyrillic":["Ленинградын их сургууль","Ленинградын Их Сургууль"],"en":"Leningrad State University","kind":"name","names":["school"],"status":"unchecked"}
+{"id":218371,"lang":"mn","bichig":"ᠯᠧᠪᠠᠫ ᠮᠤᠵᠢ","roman":"lēbap muǰi","cyrillic":["Лебап муж"],"en":"Lebap","kind":"name","names":["province"],"within":{"province":[109246]},"status":"unchecked"}
 {"id":182471,"lang":"mn","bichig":"ᠯᠧᠫ","roman":"lēp","cyrillic":["Леп"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218372,"lang":"mn","bichig":"ᠯᠧᠭᠠᠨᠧᠰ","roman":"lēganēs","cyrillic":["Леганес"],"en":"Leganés","kind":"name","names":["city"],"within":{"city":[108943]},"status":"unchecked"}
+{"id":218373,"lang":"mn","bichig":"ᠯᠧᠭᠨᠢᠼ\u180Eᠦᠨ ᠲᠤᠯᠤᠯᠳᠤᠭᠠᠨ","roman":"lēgnic-ün tululduγan","cyrillic":["Легницийн тулалдаан"],"en":"Battle of Legnica","kind":"name","names":["event"],"status":"unchecked"}
+{"id":218374,"lang":"mn","bichig":"ᠯᠧᠭᠨᠢᠼᠠ","roman":"lēgnica","cyrillic":["Легница"],"en":"Legnica","kind":"name","names":["city"],"within":{"city":[109162]},"status":"unchecked"}
 {"id":182472,"lang":"mn","bichig":"ᠯᠧᠰ","roman":"lēs","cyrillic":["Лес"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":109071,"lang":"mn","bichig":"ᠯᠧᠰᠣᠲ\u180Bᠣ\u180B","roman":"lēsot1o1","cyrillic":["Лесото"],"en":"Lesotho","kind":"name","names":["country"],"code":"LS","status":"unchecked"}
 {"id":109072,"lang":"mn","bichig":"ᠯᠧᠰᠣᠲ\u180Bᠣ\u180B\u180Eᠶᠢᠨ ᠬᠠᠭᠠᠨᠲᠤ ᠤᠯᠤᠰ","roman":"lēsot1o1-yin qaγantu ulus","cyrillic":["Лесотогийн Хаант Улс"],"en":"Kingdom of Lesotho","kind":"name","names":["country"],"code":"LS","status":"unchecked"}
 {"id":31029,"lang":"mn","bichig":"ᠯᠧᠰᠪᠢ","roman":"lēsbi","cyrillic":["лэсби"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218375,"lang":"mn","bichig":"ᠯᠧᠰᠪᠣᠰ","roman":"lēsbos","cyrillic":["Лесбос"],"en":"Lesbos","kind":"name","names":["island"],"within":{"island":[108987]},"status":"unchecked"}
 {"id":121425,"lang":"mn","bichig":"ᠯᠧᠰᠬᠠᠨ","roman":"lēskan","cyrillic":["Лесхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":8,"status":"unchecked"}
 {"id":182474,"lang":"mn","bichig":"ᠯᠧᠰᠬᠠᠭᠠᠨ","roman":"lēskagan","cyrillic":["Лесхаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218376,"lang":"mn","bichig":"ᠯᠧᠰᠰᠢᠩ","roman":"lēssing","cyrillic":["Лессинг"],"en":"Gotthold Ephraim Lessing","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":182473,"lang":"mn","bichig":"ᠯᠧᠰᠲ\u180Bᠠᠢ","roman":"lēst1ai","cyrillic":["Лестай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218377,"lang":"mn","bichig":"ᠯᠧᠰᠲ\u180Bᠧᠷ","roman":"lēst1ēr","cyrillic":["Лестер"],"en":"Leicester","kind":"name","names":["city"],"within":{"city":[108962]},"status":"unchecked"}
+{"id":218378,"lang":"mn","bichig":"ᠯᠧᠴᠴᠧ","roman":"lēččē","cyrillic":["Лечче"],"en":"Lecce","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
 {"id":154732,"lang":"mn","bichig":"ᠯᠧᠶᠠ","roman":"lēya","cyrillic":["Леа"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":154857,"lang":"mn","bichig":"ᠯᠧᠶᠠ","roman":"lēya","cyrillic":["Лэа"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":183358,"lang":"mn","bichig":"ᠯᠧᠶᠠᠪᠠᠳᠮᠠᠳᠤᠯᠮ\u180Eᠠ","roman":"lēyabadmadulm-a","cyrillic":["Лэабадамдулам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":143552,"lang":"mn","bichig":"ᠯᠧᠶᠢᠯᠠ","roman":"lēyila","cyrillic":["Лэйла"],"kind":"name","names":["person"],"bearers":6,"status":"unchecked"}
 {"id":182453,"lang":"mn","bichig":"ᠯᠧᠶᠢᠯᠢᠮ","roman":"lēyilim","cyrillic":["Лейлим"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183399,"lang":"mn","bichig":"ᠯᠧᠶᠢᠶᠠᠲᠠᠨᠠᠨ","roman":"lēyiyatanan","cyrillic":["Лэйатанан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218379,"lang":"mn","bichig":"ᠯᠧᠷᠮᠣᠨ\u180Bᠲ\u180Bᠣᠸ","roman":"lērmon1t1ow","cyrillic":["Лермонтов"],"en":"Mikhail Lermontov","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218380,"lang":"mn","bichig":"ᠯᠧᠸ","roman":"lēw","cyrillic":["лев"],"en":"lev","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218381,"lang":"mn","bichig":"ᠯᠧᠸ ᠯᠠᠨ\u180Bᠳᠠᠦ\u180B","roman":"lēw lan1daü1","cyrillic":["Лев Ландау"],"en":"Lev Landau","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218382,"lang":"mn","bichig":"ᠯᠧᠸᠠᠨ\u180Bᠲ","roman":"lēwan1t","cyrillic":["Левант"],"en":"Levant","kind":"name","names":["region"],"status":"unchecked"}
+{"id":218383,"lang":"mn","bichig":"ᠯᠧᠸᠢᠰ","roman":"lēwis","cyrillic":["Левис"],"en":"Levi’s","kind":"name","names":["company"],"status":"unchecked"}
 {"id":182451,"lang":"mn","bichig":"ᠯᠧᠸᠢᠰᠲᠡᠨᠢᠭᠦᠨ","roman":"lēwistenigün","cyrillic":["Левистэнүүн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218384,"lang":"mn","bichig":"ᠯᠧᠸᠢᠲ","roman":"lēwit","cyrillic":["Левит"],"en":"Book of Leviticus","kind":"name","names":["book"],"status":"unchecked"}
+{"id":218385,"lang":"mn","bichig":"ᠯᠧᠸᠢᠲ\u180Bᠠᠨ\u180B","roman":"lēwit1an1","cyrillic":["Левитан"],"en":"Isaac Levitan","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218386,"lang":"mn","bichig":"ᠯᠧᠸᠧᠷᠻᠦ\u180Bᠽᠧᠨ\u180B","roman":"lēwērkhü1zēn1","cyrillic":["Леверкузен"],"en":"Leverkusen","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
 {"id":121421,"lang":"mn","bichig":"ᠯᠧᠻᠧᠢ","roman":"lēkhēi","cyrillic":["Лекей"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":183400,"lang":"mn","bichig":"ᠯᠧᠻᠰ","roman":"lēkhs","cyrillic":["Лэкс"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218387,"lang":"mn","bichig":"ᠯᠧᠻᠰᠢᠩᠲ\u180Bᠣᠨ\u180B","roman":"lēkhsingt1on1","cyrillic":["Лексингтон"],"en":"Lexington","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":31030,"lang":"mn","bichig":"ᠯᠧᠻᠲ\u180Bᠣᠷ","roman":"lēkht1or","cyrillic":["лектор"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":218388,"lang":"mn","bichig":"ᠯᠧᠻᠼ\u180Eᠦᠨ ᠲᠠᠩᠬᠢᠮ","roman":"lēkhc-ün tangqim","cyrillic":["лекцийн танхим"],"en":"lecture hall","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":218389,"lang":"mn","bichig":"ᠯᠧᠽᠭᠢ","roman":"lēzgi","cyrillic":["лезги","лезгин"],"en":"Lezgin","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
+{"id":218390,"lang":"mn","bichig":"ᠯᠧᠾ","roman":"lēh","cyrillic":["Лех"],"en":"Leh","kind":"name","names":["city"],"within":{"city":[109014]},"status":"unchecked"}
 {"id":183295,"lang":"mn","bichig":"ᠯᠬᠠᠩᠵᠢᠮ\u180Eᠠ","roman":"lqangǰim-a","cyrillic":["Лханзиймаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":182552,"lang":"mn","bichig":"ᠯᠯᠯᠯᠯ","roman":"lllll","cyrillic":["Ллллл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":218391,"lang":"mn","bichig":"ᠯᠶᠣᠸᠧᠨ\u180B","roman":"lyowēn1","cyrillic":["Лёвен","Левен"],"en":"Leuven","kind":"name","names":["city"],"within":{"city":[108849]},"status":"unchecked"}
 {"id":31031,"lang":"mn","bichig":"ᠯᠶᠤᠬᠰ","roman":"lyuqs","cyrillic":["люкс"],"kind":"word","pos":["noun","adjective"],"status":"unchecked"}
+{"id":218392,"lang":"mn","bichig":"ᠯᠶᠦ\u180B ᠪᠠᠩ","roman":"lyü1 bang","cyrillic":["Лю Бан"],"en":"Liu Bang","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218393,"lang":"mn","bichig":"ᠯᠶᠦ\u180B ᠪᠧᠢ","roman":"lyü1 bēi","cyrillic":["Лю Бэй"],"en":"Liu Bei","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218394,"lang":"mn","bichig":"ᠯᠶᠦ\u180B ᠱᠠᠣᠴᠢ","roman":"lyü1 šaoči","cyrillic":["Лю Шаоцы","Лю Шаочи"],"en":"Liu Shaoqi","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":218395,"lang":"mn","bichig":"ᠯᠶᠦ\u180Bᠪᠧᠷᠼᠢ","roman":"lyü1bērci","cyrillic":["Люберцы"],"en":"Lyubertsy","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
+{"id":218396,"lang":"mn","bichig":"ᠯᠶᠦ\u180Bᠪᠧᠻ","roman":"lyü1bēkh","cyrillic":["Любек"],"en":"Lübeck","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
+{"id":218397,"lang":"mn","bichig":"ᠯᠶᠦ\u180Bᠪᠯᠢᠨ\u180B","roman":"lyü1blin1","cyrillic":["Люблин"],"en":"Lublin","kind":"name","names":["city","province"],"within":{"city":[109162],"province":[109162]},"status":"unchecked"}
+{"id":218398,"lang":"mn","bichig":"ᠯᠶᠦ\u180Bᠪᠯᠢᠶᠠᠨᠠ","roman":"lyü1bliyana","cyrillic":["Любляна"],"en":"Ljubljana","kind":"name","names":["capital"],"within":{"capital":[109202]},"status":"unchecked"}
+{"id":218399,"lang":"mn","bichig":"ᠯᠶᠦ\u180Bᠲ\u180Bᠧᠼᠢ","roman":"lyü1t1ēci","cyrillic":["лютеци"],"en":"lutetium","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":122050,"lang":"mn","bichig":"ᠯᠶᠦ\u180Bᠳᠠᠷᠢᠨ","roman":"lyü1darin","cyrillic":["Людарин"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
-{"id":109075,"lang":"mn","bichig":"ᠯᠶᠦ\u180Bᠻᠰᠧᠮᠪᠦ\u180Bᠷᠭ","roman":"lyü1khsēmbü1rg","cyrillic":["Люксембург"],"en":"Luxembourg","kind":"name","names":["country"],"code":"LU","status":"unchecked"}
+{"id":109075,"lang":"mn","bichig":"ᠯᠶᠦ\u180Bᠻᠰᠧᠮᠪᠦ\u180Bᠷᠭ","roman":"lyü1khsēmbü1rg","cyrillic":["Люксембург"],"en":"Luxembourg","kind":"name","names":["country","capital"],"code":"LU","within":{"capital":[109075]},"status":"unchecked"}
+{"id":218400,"lang":"mn","bichig":"ᠯᠶᠦ\u180Bᠻᠰᠧᠮᠪᠦ\u180Bᠷᠭ","roman":"lyü1khsēmbü1rg","cyrillic":["люксембург"],"en":"Luxembourgish","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":109076,"lang":"mn","bichig":"ᠯᠶᠦ\u180Bᠻᠰᠧᠮᠪᠦ\u180Bᠷᠭ\u180Eᠤᠨ ᠶᠡᠬᠡ ᠭᠦᠩᠲᠦ ᠤᠯᠤᠰ","roman":"lyü1khsēmbü1rg-un yeke güngtü ulus","cyrillic":["Люксембургийн Их Гүнт Улс"],"en":"Grand Duchy of Luxembourg","kind":"name","names":["country"],"code":"LU","status":"unchecked"}
+{"id":218401,"lang":"mn","bichig":"ᠯᠶᠦ\u180Bᠼᠧᠷᠨ\u180B","roman":"lyü1cērn1","cyrillic":["Люцерн"],"en":"Lucerne","kind":"name","names":["city","province"],"within":{"city":[108893],"province":[108893]},"status":"unchecked"}
 {"id":183416,"lang":"mn","bichig":"ᠯᠶᠦᠪᠣᠸᠢ","roman":"lyübowi","cyrillic":["Любовь"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183423,"lang":"mn","bichig":"ᠯᠶᠦᠰᠧᠷᠣ\u180B","roman":"lyüsēro1","cyrillic":["Люсеро"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":154864,"lang":"mn","bichig":"ᠯᠸᠢᠶ\u180Eᠠ","roman":"lwiy-a","cyrillic":["Лэйа"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}

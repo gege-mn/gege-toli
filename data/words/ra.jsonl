@@ -1,4 +1,5 @@
 {"id":53113,"lang":"mn","bichig":"ᠷ","roman":"r","cyrillic":["р"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222678,"lang":"mn","bichig":"ᠷᠠ","roman":"ra","cyrillic":["Ра"],"en":"Ra","kind":"name","names":["deity"],"status":"unchecked"}
 {"id":127578,"lang":"mn","bichig":"ᠷᠠ\u180Aᠦ\u180Bᠯᠠᠨ","roman":"ra_ü1lan","cyrillic":["Раулан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":127579,"lang":"mn","bichig":"ᠷᠠ\u180Aᠦ\u180Bᠱᠠᠨ","roman":"ra_ü1šan","cyrillic":["Раушан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":147,"status":"unchecked"}
 {"id":127580,"lang":"mn","bichig":"ᠷᠠ\u180Aᠦ\u180Bᠱᠠᠨ\u180Bᠭᠦ\u180Bᠯ","roman":"ra_ü1šan1γü1l","cyrillic":["Раушангүл"],"kind":"name","names":["person"],"origin":["kk"],"bearers":18,"status":"unchecked"}
@@ -13,10 +14,14 @@
 {"id":192125,"lang":"mn","bichig":"ᠷᠠᠢᠢᠶ\u180Eᠠ","roman":"raiiy-a","cyrillic":["Райяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":149946,"lang":"mn","bichig":"ᠷᠠᠢᠢᠶᠠᠨᠠ","roman":"raiiyana","cyrillic":["Райяна"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":127561,"lang":"mn","bichig":"ᠷᠠᠢᠧᠢ\u180Dᠮᠪᠧᠻ","roman":"raiēi3mbēkh","cyrillic":["Райымбек"],"kind":"name","names":["person"],"origin":["kk"],"bearers":46,"status":"unchecked"}
+{"id":222679,"lang":"mn","bichig":"ᠷᠠᠢᠨ\u180B","roman":"rain1","cyrillic":["Райн","Рейн"],"en":"Rhine","kind":"name","names":["river"],"status":"unchecked"}
+{"id":222680,"lang":"mn","bichig":"ᠷᠠᠢᠨ\u180Bᠯᠠᠨ\u180Bᠳ\u180B","roman":"rain1lan1d1","cyrillic":["Райнланд"],"en":"Rhineland","kind":"name","names":["region"],"within":{"region":[108921]},"status":"unchecked"}
+{"id":222681,"lang":"mn","bichig":"ᠷᠠᠢᠨ\u180Bᠯᠠᠨ\u180Bᠳ\u180B᠆ᠫᠹᠠᠯᠼ","roman":"rain1lan1d1=pfalc","cyrillic":["Райнланд-Пфальц"],"en":"Rhineland-Palatinate","kind":"name","names":["province"],"within":{"province":[108921]},"status":"unchecked"}
 {"id":127560,"lang":"mn","bichig":"ᠷᠠᠢᠬᠠᠨ","roman":"raiqan","cyrillic":["Райхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":16,"status":"unchecked"}
 {"id":127559,"lang":"mn","bichig":"ᠷᠠᠢᠭᠦ\u180Bᠯ","roman":"raiγü1l","cyrillic":["Райгүл"],"kind":"name","names":["person"],"origin":["kk"],"bearers":5,"status":"unchecked"}
 {"id":156196,"lang":"mn","bichig":"ᠷᠠᠢᠯᠠ","roman":"raila","cyrillic":["Райла"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":139043,"lang":"mn","bichig":"ᠷᠠᠢᠰᠠ","roman":"raisa","cyrillic":["Райса"],"kind":"name","names":["person"],"bearers":21,"status":"unchecked"}
+{"id":222682,"lang":"mn","bichig":"ᠷᠠᠢᠾᠰᠲ\u180Bᠠᠭ","roman":"raihst1aγ","cyrillic":["Райхстаг","Рейхстаг"],"en":"Reichstag","kind":"name","names":["monument"],"within":{"monument":[108921]},"status":"unchecked"}
 {"id":192192,"lang":"mn","bichig":"ᠷᠠᠦ\u180Bᠭᠦ\u180Bᠯ","roman":"raü1γü1l","cyrillic":["Раугүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192200,"lang":"mn","bichig":"ᠷᠠᠦ\u180Bᠯᠢ","roman":"raü1li","cyrillic":["Рауль"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192199,"lang":"mn","bichig":"ᠷᠠᠦ\u180Bᠯᠯᠧᠶᠤᠨᠡᠷᠲᠤ\u180B","roman":"raü1llēyunertu1","cyrillic":["Рауллеонардо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -34,6 +39,7 @@
 {"id":192193,"lang":"mn","bichig":"ᠷᠠᠧᠦ\u180Bᠭᠦ\u180Bᠯ","roman":"raēü1γü1l","cyrillic":["Раугүль"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192794,"lang":"mn","bichig":"ᠷᠠᠧᠦᠨ","roman":"raēün","cyrillic":["Рэон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192150,"lang":"mn","bichig":"ᠷᠠᠨ","roman":"ran","cyrillic":["Ран"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222683,"lang":"mn","bichig":"ᠷᠠᠨ\u180Bᠳ\u180B","roman":"ran1d1","cyrillic":["ранд"],"en":"rand","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":191962,"lang":"mn","bichig":"ᠷᠠᠨ\u180Bᠽ","roman":"ran1z","cyrillic":["Раанз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156198,"lang":"mn","bichig":"ᠷᠠᠨᠠᠷᠠᠭᠴᠠ","roman":"ranaraγča","cyrillic":["Ранаарагч"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":192151,"lang":"mn","bichig":"ᠷᠠᠨᠡᠰᠢᠳᠢ","roman":"ranesidi","cyrillic":["Ранаасэд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -42,6 +48,7 @@
 {"id":162832,"lang":"mn","bichig":"ᠷᠠᠨᠵᠢᠳ","roman":"ranǰid","cyrillic":["Аранжид"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":162833,"lang":"mn","bichig":"ᠷᠠᠨᠵᠢᠳᠮ\u180Eᠠ","roman":"ranǰidm-a","cyrillic":["Аранжидмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192152,"lang":"mn","bichig":"ᠷᠠᠩᠭ\u180B\u180Eᠠ","roman":"rangγ1-a","cyrillic":["Рангаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222684,"lang":"mn","bichig":"ᠷᠠᠩᠭᠤᠨ","roman":"rangγun","cyrillic":["Рангун"],"en":"Rangoon","kind":"name","names":["city"],"within":{"city":[109101]},"status":"unchecked"}
 {"id":192153,"lang":"mn","bichig":"ᠷᠠᠩᠳᠠᠯᠳᠠᠸᠠ","roman":"rangdaldawa","cyrillic":["Рандалдаваа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192157,"lang":"mn","bichig":"ᠷᠠᠩᠵᠠᠯᠮ\u180Eᠠ","roman":"rangǰalm-a","cyrillic":["Ранжилмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":162835,"lang":"mn","bichig":"ᠷᠠᠩᠵᠠᠯᠷᠡᠭᠳᠠᠨ","roman":"rangǰalreγdan","cyrillic":["Аранжилрэгдэл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -84,8 +91,10 @@
 {"id":191967,"lang":"mn","bichig":"ᠷᠠᠪᠠᠢ","roman":"rabai","cyrillic":["Рабай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":146926,"lang":"mn","bichig":"ᠷᠠᠪᠠᠭ","roman":"rabaγ","cyrillic":["Раваг"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":191976,"lang":"mn","bichig":"ᠷᠠᠪᠠᠭ","roman":"rabaγ","cyrillic":["Равга"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222685,"lang":"mn","bichig":"ᠷᠠᠪᠠᠲ","roman":"rabat","cyrillic":["Рабат"],"en":"Rabat","kind":"name","names":["capital"],"within":{"capital":[109081]},"status":"unchecked"}
 {"id":191975,"lang":"mn","bichig":"ᠷᠠᠪᠠᠽᠨᠠᠢᠢᠳᠢ","roman":"rabaznaiidi","cyrillic":["Раваазнайдий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191966,"lang":"mn","bichig":"ᠷᠠᠪᠠᠽᠨᠠᠳᠢ","roman":"rabaznadi","cyrillic":["Рабазнади"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222686,"lang":"mn","bichig":"ᠷᠠᠪᠢᠨ\u180Bᠳ\u180Bᠷᠠᠨᠠᠲ ᠲᠠᠭᠦᠷ","roman":"rabin1d1ranat taγür","cyrillic":["Рабиндранат Таагүр"],"en":"Rabindranath Tagore","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":145006,"lang":"mn","bichig":"ᠷᠠᠪᠢᠨᠠ","roman":"rabina","cyrillic":["Рабина"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":191972,"lang":"mn","bichig":"ᠷᠠᠪᠢᠬ\u180B\u180Eᠠ","roman":"rabiq1-a","cyrillic":["Рабийгаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":139356,"lang":"mn","bichig":"ᠷᠠᠪᠢᠭ\u180B\u180Eᠠ","roman":"rabiγ1-a","cyrillic":["Рабига"],"kind":"name","names":["person"],"bearers":18,"status":"unchecked"}
@@ -105,6 +114,7 @@
 {"id":127510,"lang":"mn","bichig":"ᠷᠠᠪᠨᠠᠢᠰᠦ\u180Bᠷᠦᠩ","roman":"rabnaisü1rüng","cyrillic":["Равнайсүрэн","Аравнайсүрэн","Арванайсүрэн"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
 {"id":192014,"lang":"mn","bichig":"ᠷᠠᠪᠨᠠᠢᠰᠦ\u180Bᠷᠦᠩᠵᠠᠪ","roman":"rabnaisü1rüngǰab","cyrillic":["Равнайсүрэнжав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53118,"lang":"mn","bichig":"ᠷᠠᠪᠨᠠᠰᠤ","roman":"rabnasu","cyrillic":["аравнас"],"kind":"word","status":"unchecked"}
+{"id":222687,"lang":"mn","bichig":"ᠷᠠᠪᠪᠠᠨ\u180B ᠰᠠᠦ\u180Bᠮᠠ","roman":"rabban1 saü1ma","cyrillic":["Раббан Саума","Раббан Бар Саума"],"en":"Rabban Bar Sauma","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":191968,"lang":"mn","bichig":"ᠷᠠᠪᠪᠠᠨᠠ","roman":"rabbana","cyrillic":["Раббана"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127479,"lang":"mn","bichig":"ᠷᠠᠪᠪᠢ","roman":"rabbi","cyrillic":["Рабби"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":138892,"lang":"mn","bichig":"ᠷᠠᠪᠪᠢᠨᠠ","roman":"rabbina","cyrillic":["Раббина"],"kind":"name","names":["person"],"bearers":23,"status":"unchecked"}
@@ -160,6 +170,7 @@
 {"id":162804,"lang":"mn","bichig":"ᠷᠠᠪᠵᠠᠢ","roman":"rabǰai","cyrillic":["Аравжай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":162806,"lang":"mn","bichig":"ᠷᠠᠪᠵᠠᠢ","roman":"rabǰai","cyrillic":["Аравзай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192005,"lang":"mn","bichig":"ᠷᠠᠪᠵᠠᠢ","roman":"rabǰai","cyrillic":["Равза"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222688,"lang":"mn","bichig":"ᠷᠠᠪᠵᠠᠢ\u180Eᠶᠢᠨ ᠳᠣᠷᠵᠢᠫᠠᠯᠠᠮ\u180Eᠠ","roman":"rabǰai-yin dorǰipalam-a","cyrillic":["Равжаагийн Доржпалам"],"en":"Ravjaagiin Dorjpalam","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":156179,"lang":"mn","bichig":"ᠷᠠᠪᠵᠠᠢᠢᠰᠦ\u180Bᠷᠦᠩ","roman":"rabǰaiisü1rüng","cyrillic":["Равжаасүрэн"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":162807,"lang":"mn","bichig":"ᠷᠠᠪᠵᠠᠢᠢᡀᠠᠮᠤ","roman":"rabǰaiilhamu","cyrillic":["Аравзайлхам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191984,"lang":"mn","bichig":"ᠷᠠᠪᠵᠠᠢᠨᠢᠮ\u180Eᠠ","roman":"rabǰainim-a","cyrillic":["Равжааням"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -207,6 +218,7 @@
 {"id":192000,"lang":"mn","bichig":"ᠷᠠᠪᠵᠤᠷᠴᠣᠢᠨᠳᠠᠨ","roman":"rabǰurčoindan","cyrillic":["Равжирчойндон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":162897,"lang":"mn","bichig":"ᠷᠠᠪᠵᠦᠩᠲᠡᠮᠪᠠᠷᠢᠯ","roman":"rabǰüngtembaril","cyrillic":["Арвижиндэмбэрэл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53123,"lang":"mn","bichig":"ᠷᠠᠪᠹᠠᠬ","roman":"rabfaq","cyrillic":["рабфак"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222689,"lang":"mn","bichig":"ᠷᠠᠫᠠ ᠨᠤᠢ","roman":"rapa nui","cyrillic":["Рапа Нуй"],"en":"Rapa Nui","kind":"name","names":["island"],"within":{"island":[108900]},"status":"unchecked"}
 {"id":192166,"lang":"mn","bichig":"ᠷᠠᠫᠠᠲ","roman":"rapat","cyrillic":["Рапат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192167,"lang":"mn","bichig":"ᠷᠠᠫᠢ","roman":"rapi","cyrillic":["Рапи"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156201,"lang":"mn","bichig":"ᠷᠠᠫᠢᠨᠠ","roman":"rapina","cyrillic":["Рапина"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -221,6 +233,7 @@
 {"id":53125,"lang":"mn","bichig":"ᠷᠠᠫᠤᠷᠲᠯᠠᠬᠤ","roman":"rapurtlaqu","cyrillic":["рапортлах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":192171,"lang":"mn","bichig":"ᠷᠠᠫᠦ\u180B","roman":"rapü1","cyrillic":["Рапу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156202,"lang":"mn","bichig":"ᠷᠠᠫᠧᠯ","roman":"rapēl","cyrillic":["Рапэл"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":222690,"lang":"mn","bichig":"ᠷᠠᠫᠰ","roman":"raps","cyrillic":["рапс"],"en":"rapeseed","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192170,"lang":"mn","bichig":"ᠷᠠᠫᠷᠠᠫ","roman":"raprap","cyrillic":["Рапрап"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192212,"lang":"mn","bichig":"ᠷᠠᠬᠠᠨ\u180Bᠪᠠᠢ","roman":"raqan1bai","cyrillic":["Раханбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192213,"lang":"mn","bichig":"ᠷᠠᠬᠠᠨ\u180Bᠪᠧᠻ","roman":"raqan1bēkh","cyrillic":["Раханбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -301,9 +314,15 @@
 {"id":192135,"lang":"mn","bichig":"ᠷᠠᠮ","roman":"ram","cyrillic":["Рам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192138,"lang":"mn","bichig":"ᠷᠠᠮᠠᠨ\u180Bᠪᠠᠭᠠᠲᠤᠷ","roman":"raman1baγatur","cyrillic":["Раманбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192137,"lang":"mn","bichig":"ᠷᠠᠮᠠᠯ","roman":"ramal","cyrillic":["Рамал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222691,"lang":"mn","bichig":"ᠷᠠᠮᠠᠯᠯᠠ","roman":"ramalla","cyrillic":["Рамалла"],"en":"Ramallah","kind":"name","names":["city"],"within":{"city":[109167]},"status":"unchecked"}
 {"id":192140,"lang":"mn","bichig":"ᠷᠠᠮᠠᠱ","roman":"ramaš","cyrillic":["Рамаш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222692,"lang":"mn","bichig":"ᠷᠠᠮᠠᠲ᠆ᠭᠠᠨ\u180B","roman":"ramat=γan1","cyrillic":["Рамат-Ган"],"en":"Ramat Gan","kind":"name","names":["city"],"within":{"city":[109011]},"status":"unchecked"}
 {"id":192139,"lang":"mn","bichig":"ᠷᠠᠮᠠᠲ\u180Bᠠᠨ","roman":"ramat1an","cyrillic":["Раматан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222693,"lang":"mn","bichig":"ᠷᠠᠮᠠᠳᠠ","roman":"ramada","cyrillic":["Рамада"],"en":"Ramada","kind":"name","names":["company"],"status":"unchecked"}
 {"id":149948,"lang":"mn","bichig":"ᠷᠠᠮᠠᠳᠠᠨ","roman":"ramadan","cyrillic":["Рамадан"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
+{"id":222694,"lang":"mn","bichig":"ᠷᠠᠮᠠᠳᠠᠨ","roman":"ramadan","cyrillic":["Рамадан"],"en":"Ramadan","kind":"name","names":["holiday"],"status":"unchecked"}
+{"id":222695,"lang":"mn","bichig":"ᠷᠠᠮᠠᠳᠢ","roman":"ramadi","cyrillic":["Рамади"],"en":"Ramadi","kind":"name","names":["city"],"within":{"city":[109017]},"status":"unchecked"}
+{"id":222696,"lang":"mn","bichig":"ᠷᠠᠮᠠᠶᠠᠨᠠ","roman":"ramayana","cyrillic":["Рамаяна"],"en":"Ramayana","kind":"name","names":["book"],"status":"unchecked"}
 {"id":191961,"lang":"mn","bichig":"ᠷᠠᠮᠠᠽᠠᠢ","roman":"ramazai","cyrillic":["Раамаазай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127564,"lang":"mn","bichig":"ᠷᠠᠮᠠᠽᠠᠨ","roman":"ramazan","cyrillic":["Рамазан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":314,"status":"unchecked"}
 {"id":142761,"lang":"mn","bichig":"ᠷᠠᠮᠠᠽᠠᠨᠠᠯᠢ","roman":"ramazanali","cyrillic":["Рамазанали"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
@@ -314,9 +333,13 @@
 {"id":192147,"lang":"mn","bichig":"ᠷᠠᠮᠢᠶ\u180Eᠠ","roman":"ramiy-a","cyrillic":["Рамия"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192145,"lang":"mn","bichig":"ᠷᠠᠮᠢᠽ","roman":"ramiz","cyrillic":["Рамиз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192148,"lang":"mn","bichig":"ᠷᠠᠮᠤᠽᠠᠨ","roman":"ramuzan","cyrillic":["Рамозан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222697,"lang":"mn","bichig":"ᠷᠠᠮᠧᠨ\u180B","roman":"ramēn1","cyrillic":["рамен"],"en":"ramen","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":162826,"lang":"mn","bichig":"ᠷᠠᠮᠨᠠᠢᠢᠰᠦ\u180Bᠷᠦᠩ","roman":"ramnaiisü1rüng","cyrillic":["Арамнайсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192141,"lang":"mn","bichig":"ᠷᠠᠮᠪᠠᠢ","roman":"rambai","cyrillic":["Рамбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53131,"lang":"mn","bichig":"ᠷᠠᠮᠪᠦ\u180Bᠲ\u180Bᠠᠨ\u180B","roman":"rambü1t1an1","cyrillic":["рамбутан"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222698,"lang":"mn","bichig":"ᠷᠠᠮᠯᠠ","roman":"ramla","cyrillic":["Рамла"],"en":"Ramla","kind":"name","names":["city"],"within":{"city":[109011]},"status":"unchecked"}
+{"id":222699,"lang":"mn","bichig":"ᠷᠠᠮᠰᠧᠰ","roman":"ramsēs","cyrillic":["Рамсес","Рамзес"],"en":"Ramesses","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222700,"lang":"mn","bichig":"ᠷᠠᠮᠰᠲ\u180Bᠧᠳ\u180Bᠲ","roman":"ramst1ēd1t","cyrillic":["Рамстедт"],"en":"Gustaf John Ramstedt","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":162827,"lang":"mn","bichig":"ᠷᠠᠮᠴᠠᠴᠠ","roman":"ramčača","cyrillic":["Арамцаца"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192143,"lang":"mn","bichig":"ᠷᠠᠮᠵᠠᠨᠰᠦ\u180Bᠮᠪᠦᠷᠤᠯ","roman":"ramǰansü1mbürul","cyrillic":["Рамжинсүмбэрэл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":162824,"lang":"mn","bichig":"ᠷᠠᠮᠵᠢᠨ","roman":"ramǰin","cyrillic":["Арамжин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -324,6 +347,7 @@
 {"id":192144,"lang":"mn","bichig":"ᠷᠠᠮᠵᠢᠨ\u180Cᠰᠦ\u180Bᠷᠦᠩ","roman":"ramǰin2sü1rüng","cyrillic":["Рамжинсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192129,"lang":"mn","bichig":"ᠷᠠᠯᠠᠢ","roman":"ralai","cyrillic":["Ралай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191959,"lang":"mn","bichig":"ᠷᠠᠯᠠᠢᠢᠪᠠᠭᠠᠲᠤᠷ","roman":"ralaiibaγatur","cyrillic":["Раалайбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222701,"lang":"mn","bichig":"ᠷᠠᠯᠢ","roman":"rali","cyrillic":["Рали"],"en":"Raleigh","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":192134,"lang":"mn","bichig":"ᠷᠠᠯᠢᠳᠢ","roman":"ralidi","cyrillic":["Ральдий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192130,"lang":"mn","bichig":"ᠷᠠᠯᠪᠠ","roman":"ralba","cyrillic":["Ралбаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191960,"lang":"mn","bichig":"ᠷᠠᠯᠬᠠᠢ","roman":"ralqai","cyrillic":["Раалхай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -346,6 +370,7 @@
 {"id":127614,"lang":"mn","bichig":"ᠷᠠᠰᠢ᠆ᠣᠳ","roman":"rasi=od","cyrillic":["Раш-Од"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":192178,"lang":"mn","bichig":"ᠷᠠᠰᠢᠨ","roman":"rasin","cyrillic":["Расин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192252,"lang":"mn","bichig":"ᠷᠠᠰᠢᠨ","roman":"rasin","cyrillic":["Рашин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222702,"lang":"mn","bichig":"ᠷᠠᠰᠢᠨ","roman":"rasin","cyrillic":["Расин"],"en":"Jean Racine","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":127476,"lang":"mn","bichig":"ᠷᠠᠰᠢᠨᠢᠮ\u180Eᠠ","roman":"rasinim-a","cyrillic":["Раашням","Рашням"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
 {"id":162798,"lang":"mn","bichig":"ᠷᠠᠰᠢᠨᠢᠮ\u180Eᠠ","roman":"rasinim-a","cyrillic":["Араашням"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127469,"lang":"mn","bichig":"ᠷᠠᠰᠢᠪᠠᠯ","roman":"rasibal","cyrillic":["Раашбал","Рашбал"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
@@ -361,6 +386,7 @@
 {"id":127596,"lang":"mn","bichig":"ᠷᠠᠰᠢᠪᠤᠳ\u180B","roman":"rasibud1","cyrillic":["Рашбуд"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":2,"status":"unchecked"}
 {"id":192248,"lang":"mn","bichig":"ᠷᠠᠰᠢᠪᠦ\u180Bᠷᠢᠨ","roman":"rasibü1rin","cyrillic":["Рашбүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127597,"lang":"mn","bichig":"ᠷᠠᠰᠢᠪᠦ\u180Bᠷᠭᠦᠳ","roman":"rasibü1rγüd","cyrillic":["Рашбүргэд"],"kind":"name","names":["person"],"origin":["mn","bo"],"status":"unchecked"}
+{"id":222703,"lang":"mn","bichig":"ᠷᠠᠰᠢᠫᠤᠨᠴᠣᠭ","roman":"rasipunčoγ","cyrillic":["Рашпунцаг"],"en":"Rashipungsug","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":127477,"lang":"mn","bichig":"ᠷᠠᠰᠢᠫᠤᠨᠴᠤᠭ","roman":"rasipunčuγ","cyrillic":["Раашпунцаг"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
 {"id":162868,"lang":"mn","bichig":"ᠷᠠᠰᠢᠬᠠᠨ","roman":"rasiqan","cyrillic":["Арашхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192257,"lang":"mn","bichig":"ᠷᠠᠰᠢᠬᠠᠨ","roman":"rasiqan","cyrillic":["Рашхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -382,6 +408,7 @@
 {"id":192256,"lang":"mn","bichig":"ᠷᠠᠰᠢᠰᠦ\u180Bᠮ\u180Eᠡ","roman":"rasisü1m-e","cyrillic":["Рашсүм"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127615,"lang":"mn","bichig":"ᠷᠠᠰᠢᠰᠦ\u180Bᠷᠦᠩ","roman":"rasisü1rüng","cyrillic":["Рашсүрэн"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
 {"id":127610,"lang":"mn","bichig":"ᠷᠠᠰᠢᠳ","roman":"rasid","cyrillic":["Рашид"],"kind":"name","names":["person"],"origin":["ar"],"bearers":4,"status":"unchecked"}
+{"id":222704,"lang":"mn","bichig":"ᠷᠠᠰᠢᠳ ᠠᠳ᠆ᠳ\u180Bᠢᠨ","roman":"rasid ad=d1in","cyrillic":["Рашид ад-Дин"],"en":"Rashid al-Din","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":149950,"lang":"mn","bichig":"ᠷᠠᠰᠢᠳᠠ","roman":"rasida","cyrillic":["Рашида"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":127602,"lang":"mn","bichig":"ᠷᠠᠰᠢᠳᠠᠸᠠ","roman":"rasidawa","cyrillic":["Рашдаваа"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":127603,"lang":"mn","bichig":"ᠷᠠᠰᠢᠳᠡᠨᠳᠦᠪ","roman":"rasidendüb","cyrillic":["Рашдэндэв"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
@@ -403,6 +430,10 @@
 {"id":127592,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨ","roman":"rasiyan","cyrillic":["Рашаан"],"kind":"name","names":["person"],"origin":["sa"],"bearers":6,"status":"unchecked"}
 {"id":104573,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨ ᠤᠰᠤ","roman":"rasiyan usu","cyrillic":["рашаан ус"],"kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":104572,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨ ᠪᠤᠯᠠᠭ","roman":"rasiyan bulaγ","cyrillic":["рашаан булаг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
+{"id":222705,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨ ᠬᠠᠳᠠ","roman":"rasiyan qada","cyrillic":["Рашаан хад"],"en":"Rashaan Khad","kind":"name","names":["place","monument"],"within":{"place":[108470],"monument":[108470]},"status":"unchecked"}
+{"id":222706,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨ ᠬᠣᠲᠠ","roman":"rasiyan qota","cyrillic":["Рашаан хот"],"en":"Arxan","kind":"name","names":["city"],"within":{"city":[21142]},"status":"unchecked"}
+{"id":222707,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨ ᠭᠣᠣᠯ","roman":"rasiyan γool","cyrillic":["Рашаан гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":222708,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨ ᠰᠤᠪᠢᠯᠠᠯ","roman":"rasiyan subilal","cyrillic":["рашаан сувилал"],"en":"spa, mineral spring sanatorium","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":53135,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨᠠᠬᠤ","roman":"rasiyanaqu","cyrillic":["рашаанах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":192241,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨᠨᠢᠮ\u180Eᠠ","roman":"rasiyannim-a","cyrillic":["Рашааням"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156216,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨᠪᠤᠯᠠᠭ","roman":"rasiyanbulaγ","cyrillic":["Рашаанбулаг"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -412,11 +443,16 @@
 {"id":53136,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨᠲᠤ","roman":"rasiyantu","cyrillic":["рашаант"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":108534,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨᠲᠤ","roman":"rasiyantu","cyrillic":["Рашаант"],"en":"Rashaant","kind":"name","names":["soum"],"within":{"soum":[108453,108469]},"status":"unchecked"}
 {"id":127594,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨᠲᠤ","roman":"rasiyantu","cyrillic":["Рашаант"],"kind":"name","names":["person"],"origin":["mn","sa"],"bearers":1,"status":"unchecked"}
+{"id":222709,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨᠲᠤ ᠠᠭᠤᠯᠠ","roman":"rasiyantu aγula","cyrillic":["Рашаант уул"],"en":"Rashaant Uul","kind":"name","names":["mountain"],"within":{"mountain":[108450]},"status":"unchecked"}
+{"id":222710,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨᠲᠤ ᠭᠣᠣᠯ","roman":"rasiyantu γool","cyrillic":["Рашаант гол"],"kind":"name","names":["river"],"within":{"river":[108469]},"status":"unchecked"}
+{"id":222711,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨᠲᠤ\u180Eᠶᠢᠨ ᠭᠣᠣᠯ","roman":"rasiyantu-yin γool","cyrillic":["Рашаантын гол"],"kind":"name","names":["river"],"status":"unchecked"}
+{"id":222712,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨᠲᠤ\u180Eᠶᠢᠨ ᠷᠠᠰᠢᠶᠠᠨ","roman":"rasiyantu-yin rasiyan","cyrillic":["Рашаантын рашаан"],"kind":"name","names":["spring"],"status":"unchecked"}
 {"id":53137,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨᠲᠤᠬᠤ","roman":"rasiyantuqu","cyrillic":["рашаантах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":192238,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨᠳᠠᠸᠠ","roman":"rasiyandawa","cyrillic":["Рашаандаваа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127593,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠨᠵᠠᠪ","roman":"rasiyanǰab","cyrillic":["Рашаанжав"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":11,"status":"unchecked"}
 {"id":53138,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠠᠯᠠᠬᠤ","roman":"rasiyalaqu","cyrillic":["аршаалах","рашаалах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":127604,"lang":"mn","bichig":"ᠷᠠᠰᠢᠶᠣᠨᠳᠠᠨ","roman":"rasiyondan","cyrillic":["Раш-Ёндон"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
+{"id":222713,"lang":"mn","bichig":"ᠷᠠᠰᠣᠨ\u180B","roman":"rason1","cyrillic":["Расон"],"en":"Rason","kind":"name","names":["city"],"within":{"city":[109047]},"status":"unchecked"}
 {"id":127574,"lang":"mn","bichig":"ᠷᠠᠰᠣᠯ","roman":"rasol","cyrillic":["Расол"],"kind":"name","names":["person"],"origin":["kk"],"bearers":17,"status":"unchecked"}
 {"id":127575,"lang":"mn","bichig":"ᠷᠠᠰᠣᠯᠢ","roman":"rasoli","cyrillic":["Расоль"],"kind":"name","names":["person"],"origin":["kk"],"bearers":3,"status":"unchecked"}
 {"id":137667,"lang":"mn","bichig":"ᠷᠠᠰᠦ\u180Bᠯ","roman":"rasü1l","cyrillic":["Расул"],"kind":"name","names":["person"],"bearers":127,"status":"unchecked"}
@@ -424,6 +460,7 @@
 {"id":192184,"lang":"mn","bichig":"ᠷᠠᠰᠦ\u180Bᠯᠯᠠ","roman":"rasü1lla","cyrillic":["Расулла"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192174,"lang":"mn","bichig":"ᠷᠠᠰᠪᠧᠢᠢᠻ","roman":"rasbēiikh","cyrillic":["Расбейк"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192175,"lang":"mn","bichig":"ᠷᠠᠰᠪᠧᠻ","roman":"rasbēkh","cyrillic":["Расбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222714,"lang":"mn","bichig":"ᠷᠠᠰᠫᠦ\u180Bᠲ\u180Bᠢᠨ\u180B","roman":"raspü1t1in1","cyrillic":["Распутин"],"en":"Grigori Rasputin","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192185,"lang":"mn","bichig":"ᠷᠠᠰᠬᠠᠨ","roman":"rasqan","cyrillic":["Расхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192176,"lang":"mn","bichig":"ᠷᠠᠰᠬᠦ\u180Bᠯ","roman":"rasqü1l","cyrillic":["Расгүль"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192183,"lang":"mn","bichig":"ᠷᠠᠰᠰᠦ\u180Bᠯ","roman":"rassü1l","cyrillic":["Рассул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -436,6 +473,7 @@
 {"id":127595,"lang":"mn","bichig":"ᠷᠠᠱᠠᠲ","roman":"rašat","cyrillic":["Рашат"],"kind":"name","names":["person"],"origin":["kk"],"bearers":6,"status":"unchecked"}
 {"id":192253,"lang":"mn","bichig":"ᠷᠠᠱᠢᠲ","roman":"raš.it","cyrillic":["Рашит"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192243,"lang":"mn","bichig":"ᠷᠠᠱᠪᠠᠢ","roman":"rašbai","cyrillic":["Рашбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222715,"lang":"mn","bichig":"ᠷᠠᠱᠮᠣᠷ","roman":"rašmor","cyrillic":["Рашмор"],"en":"Mount Rushmore","kind":"name","names":["mountain","monument"],"within":{"mountain":[109266],"monument":[109266]},"status":"unchecked"}
 {"id":192190,"lang":"mn","bichig":"ᠷᠠᠲ\u180Bᠢᠨᠠ","roman":"rat1ina","cyrillic":["Ратина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192189,"lang":"mn","bichig":"ᠷᠠᠲ\u180Bᠢᠯᠠ","roman":"rat1ila","cyrillic":["Ратила"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127576,"lang":"mn","bichig":"ᠷᠠᠲ\u180Bᠪᠧᠻ","roman":"rat1bēkh","cyrillic":["Ратбек"],"kind":"name","names":["person"],"origin":["kk"],"bearers":2,"status":"unchecked"}
@@ -446,6 +484,7 @@
 {"id":192052,"lang":"mn","bichig":"ᠷᠠᠳ\u180Bᠢᠨᠠ","roman":"rad1ina","cyrillic":["Радина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192051,"lang":"mn","bichig":"ᠷᠠᠳᠠᠭᠡᠯᠳ\u180B","roman":"radaγeld1","cyrillic":["Радаагэлд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53139,"lang":"mn","bichig":"ᠷᠠᠳᠠᠷ","roman":"radar","cyrillic":["радар"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222716,"lang":"mn","bichig":"ᠷᠠᠳᠢ","roman":"radi","cyrillic":["ради"],"en":"radium","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53140,"lang":"mn","bichig":"ᠷᠠᠳᠢᠠᠲ\u180Bᠤᠷ","roman":"radiat1ur","cyrillic":["радиатор"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53141,"lang":"mn","bichig":"ᠷᠠᠳᠢᠢ","roman":"radii","cyrillic":["радий"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53142,"lang":"mn","bichig":"ᠷᠠᠳᠢᠣᠭᠷᠠᠹ","roman":"radioγraf","cyrillic":["радиограф"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -453,6 +492,9 @@
 {"id":53144,"lang":"mn","bichig":"ᠷᠠᠳᠢᠣᠰᠲᠠᠨᠼᠢ","roman":"radiostanci","cyrillic":["радиостанц"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53145,"lang":"mn","bichig":"ᠷᠠᠳᠢᠣᠲᠡᠯᠡᠹᠣᠨ","roman":"radiotelefon","cyrillic":["радиотелефон"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53146,"lang":"mn","bichig":"ᠷᠠᠳᠢᠤ\u180B","roman":"radiu1","cyrillic":["радио"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222717,"lang":"mn","bichig":"ᠷᠠᠳᠢᠤ\u180B ᠨᠡᠪᠲᠡᠷᠡᠭᠦᠯᠭᠡ","roman":"radiu1 nebteregülge","cyrillic":["радио нэвтрүүлэг"],"en":"radio programme","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222718,"lang":"mn","bichig":"ᠷᠠᠳᠢᠤ\u180B ᠲᠧᠯᠧᠸᠢᠽ\u180Eᠦᠨ ᠳᠡᠭᠡᠳᠦ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"radiu1 tēlēwiz-ün degedü surγaγuli","cyrillic":["Радио телевизийн дээд сургууль","Радио, телевизийн дээд сургууль"],"short":["РТДС"],"kind":"name","names":["school"],"status":"unchecked"}
+{"id":222719,"lang":"mn","bichig":"ᠷᠠᠳᠢᠤ\u180B ᠳᠣᠯᠭᠢᠶᠠᠨ","roman":"radiu1 dolγiyan","cyrillic":["радио долгион"],"en":"radio wave","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":53147,"lang":"mn","bichig":"ᠷᠠᠳᠢᠤᠭᠷᠠᠮᠮ","roman":"radiuγramm","cyrillic":["радиограмм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53148,"lang":"mn","bichig":"ᠷᠠᠳᠢᠤᠮᠡᠲᠷ","roman":"radiumetr","cyrillic":["радиометр"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53149,"lang":"mn","bichig":"ᠷᠠᠳᠢᠤᠯ","roman":"radiul","cyrillic":["радиол"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -514,6 +556,7 @@
 {"id":156191,"lang":"mn","bichig":"ᠷᠠᠳᠨᠠᠰᠢᠳᠢ","roman":"radnasidi","cyrillic":["Раднаасид"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":192070,"lang":"mn","bichig":"ᠷᠠᠳᠨᠠᠰᠢᠳᠢ","roman":"radnasidi","cyrillic":["Раднаасэдий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192077,"lang":"mn","bichig":"ᠷᠠᠳᠨᠠᠰᠢᠳᠢ","roman":"radnasidi","cyrillic":["Раднаашид"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222720,"lang":"mn","bichig":"ᠷᠠᠳᠨᠠᠰᠢᠷᠢ ᠬᠠᠲᠤᠨ","roman":"radnasiri qatun","cyrillic":["Раднашири хатан"],"en":"Radnashiri","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192069,"lang":"mn","bichig":"ᠷᠠᠳᠨᠠᠰᠤᠩᠳᠤᠢ","roman":"radnasungdui","cyrillic":["Раднаасундуй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":138581,"lang":"mn","bichig":"ᠷᠠᠳᠨᠠᠰᠦ\u180Bᠩᠪᠡᠷᠡᠯ","roman":"radnasü1ngberel","cyrillic":["Раднаасүмбэрэл"],"kind":"name","names":["person"],"bearers":28,"status":"unchecked"}
 {"id":192071,"lang":"mn","bichig":"ᠷᠠᠳᠨᠠᠰᠦ\u180Bᠩᠪᠡᠷᠢᠯ","roman":"radnasü1ngberil","cyrillic":["Раднаасүмбэрлээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -556,11 +599,14 @@
 {"id":156193,"lang":"mn","bichig":"ᠷᠠᠳᠨᠡᠰᠢᠳᠢ","roman":"radnesidi","cyrillic":["Раднасэд"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":191956,"lang":"mn","bichig":"ᠷᠠᠳᠨᠡᠰᠦ\u180Bᠬᠡ","roman":"radnesü1qe","cyrillic":["Раадансүх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192628,"lang":"mn","bichig":"ᠷᠠᠳᠮ\u180Eᠠ","roman":"radm-a","cyrillic":["Рэдмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222721,"lang":"mn","bichig":"ᠷᠠᠳᠯᠣᠸ","roman":"radlow","cyrillic":["Радлов"],"en":"Vasily Radlov","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192236,"lang":"mn","bichig":"ᠷᠠᠴᠢᠨᠳᠣᠷᠵᠢ","roman":"račindorǰi","cyrillic":["Рачиндорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192237,"lang":"mn","bichig":"ᠷᠠᠴᠧᠯᠰᠠᠷᠠᠭᠤᠯ","roman":"račēlsaraγul","cyrillic":["Рачэлсаруул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192087,"lang":"mn","bichig":"ᠷᠠᠵᠠ","roman":"raǰa","cyrillic":["Раж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192088,"lang":"mn","bichig":"ᠷᠠᠵᠠ","roman":"raǰa","cyrillic":["Ража"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191957,"lang":"mn","bichig":"ᠷᠠᠵᠠᠪ","roman":"raǰab","cyrillic":["Раажав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222722,"lang":"mn","bichig":"ᠷᠠᠵᠠᠰᠲ\u180Bᠠᠨ\u180B","roman":"raǰast1an1","cyrillic":["Ражастан","Ражастхан"],"en":"Rajasthan","kind":"name","names":["province"],"within":{"province":[109014]},"status":"unchecked"}
+{"id":222723,"lang":"mn","bichig":"ᠷᠠᠵᠢᠨ","roman":"raǰin","cyrillic":["Ражин"],"en":"Rajin","kind":"name","names":["city"],"within":{"city":[109047]},"status":"unchecked"}
 {"id":192089,"lang":"mn","bichig":"ᠷᠠᠵᠢᠪ","roman":"raǰib","cyrillic":["Ражив"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127557,"lang":"mn","bichig":"ᠷᠠᠵᠢᠮ","roman":"raǰim","cyrillic":["Ражим"],"kind":"name","names":["person"],"origin":["kk"],"bearers":2,"status":"unchecked"}
 {"id":192123,"lang":"mn","bichig":"ᠷᠠᠶ\u180Bᠢᠰᠾᠠᠨ","roman":"ray1ishan","cyrillic":["Райысхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -579,20 +625,25 @@
 {"id":192260,"lang":"mn","bichig":"ᠷᠠᠶᠤ","roman":"rayu","cyrillic":["Раюу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53165,"lang":"mn","bichig":"ᠷᠠᠶᠤᠨ\u180B","roman":"rayun1","cyrillic":["район"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53166,"lang":"mn","bichig":"ᠷᠠᠶᠤᠨᠴᠢᠯᠠᠬᠤ","roman":"rayunčilaqu","cyrillic":["райончлох"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":222724,"lang":"mn","bichig":"ᠷᠠᠷᠣᠲ\u180Bᠣᠩ\u180Eᠤᠨ ᠭᠡᠷ\u180Eᠡ","roman":"rarot1ong-un ger-e","cyrillic":["Раротонгын гэрээ"],"en":"Treaty of Rarotonga","kind":"name","names":["event"],"status":"unchecked"}
 {"id":177965,"lang":"mn","bichig":"ᠷᠠᠷᠯᠠᠨ\u180Bᠪᠧᠻ","roman":"rarlan1bēkh","cyrillic":["Жарланбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222725,"lang":"mn","bichig":"ᠷᠠᠸᠠᠯᠫᠢᠨ\u180Bᠳᠢ","roman":"rawalpin1di","cyrillic":["Равалпинди"],"en":"Rawalpindi","kind":"name","names":["city"],"within":{"city":[109160]},"status":"unchecked"}
 {"id":149940,"lang":"mn","bichig":"ᠷᠠᠸᠢᠬ\u180B\u180Eᠠ","roman":"rawiq1-a","cyrillic":["Равига"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":192011,"lang":"mn","bichig":"ᠷᠠᠸᠢᠯᠠ","roman":"rawila","cyrillic":["Равила"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192012,"lang":"mn","bichig":"ᠷᠠᠸᠢᠶ\u180Eᠠ","roman":"rawiy-a","cyrillic":["Равия"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192015,"lang":"mn","bichig":"ᠷᠠᠸᠤᠯ","roman":"rawul","cyrillic":["Равол"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192202,"lang":"mn","bichig":"ᠷᠠᠸᠦ\u180Bᠴᠠᠨ","roman":"rawü1čan","cyrillic":["Раучан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":139830,"lang":"mn","bichig":"ᠷᠠᠸᠦ\u180Bᠽᠠ","roman":"rawü1za","cyrillic":["Рауза"],"kind":"name","names":["person"],"bearers":15,"status":"unchecked"}
+{"id":222726,"lang":"mn","bichig":"ᠷᠠᠸᠧᠨ\u180B\u180Aᠨᠠ","roman":"rawēn1_na","cyrillic":["Равенна"],"en":"Ravenna","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
 {"id":192023,"lang":"mn","bichig":"ᠷᠠᠸᠱᠢᠭ","roman":"rawš.iγ","cyrillic":["Равшиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":191977,"lang":"mn","bichig":"ᠷᠠᠸᠳᠠ","roman":"rawda","cyrillic":["Равдаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":149941,"lang":"mn","bichig":"ᠷᠠᠸᠴᠢᠭ","roman":"rawčiγ","cyrillic":["Равчиг"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":156206,"lang":"mn","bichig":"ᠷᠠᠹᠠᠧᠯ","roman":"rafaēl","cyrillic":["Рафаэл"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":222727,"lang":"mn","bichig":"ᠷᠠᠹᠠᠧᠯ ᠰᠠᠨ\u180Bᠲ\u180Bᠢ","roman":"rafaēl san1t1i","cyrillic":["Рафаэль Санти"],"en":"Raphael","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":156207,"lang":"mn","bichig":"ᠷᠠᠹᠠᠧᠯᠢ","roman":"rafaēli","cyrillic":["Рафаэль"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":192206,"lang":"mn","bichig":"ᠷᠠᠹᠠᠧᠯᠰᠣᠨ","roman":"rafaēlson","cyrillic":["Рафаэлсон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192205,"lang":"mn","bichig":"ᠷᠠᠹᠠᠧᠯᠷᠠᠳᠨ\u180C\u180Eᠠ","roman":"rafaēlradn2-a","cyrillic":["Рафаэлраднаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222728,"lang":"mn","bichig":"ᠷᠠᠹᠠᠾ","roman":"rafah","cyrillic":["Рафах","Рафа"],"en":"Rafah","kind":"name","names":["city"],"within":{"city":[108938,109167]},"status":"unchecked"}
 {"id":156208,"lang":"mn","bichig":"ᠷᠠᠹᠢᠨᠠ","roman":"rafina","cyrillic":["Рафина"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":192207,"lang":"mn","bichig":"ᠷᠠᠹᠢᠯᠠ","roman":"rafila","cyrillic":["Рафила"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192208,"lang":"mn","bichig":"ᠷᠠᠹᠢᠯᠢ","roman":"rafili","cyrillic":["Рафиль"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -600,7 +651,9 @@
 {"id":191958,"lang":"mn","bichig":"ᠷᠠᠻᠧᠧᠱᠲᠸᠧᠠᠨ","roman":"rakhēēštwēan","cyrillic":["Раакээштэваан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192127,"lang":"mn","bichig":"ᠷᠠᠻᠧᠯ","roman":"rakhēl","cyrillic":["Ракел"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192128,"lang":"mn","bichig":"ᠷᠠᠻᠰᠤᠸᠰᠻᠢ","roman":"rakhsuwskhi","cyrillic":["Раксовский"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222729,"lang":"mn","bichig":"ᠷᠠᠻᠻᠠ","roman":"rakhkha","cyrillic":["Ракка"],"en":"Raqqa","kind":"name","names":["city"],"within":{"city":[109226]},"status":"unchecked"}
 {"id":192234,"lang":"mn","bichig":"ᠷᠠᠼᠠᠨ","roman":"racan","cyrillic":["Рацан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222730,"lang":"mn","bichig":"ᠷᠠᠼᠢᠣᠨᠠᠯ ᠲᠣᠭ\u180Eᠠ","roman":"racional toγ-a","cyrillic":["рационал тоо"],"en":"rational number","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":53167,"lang":"mn","bichig":"ᠷᠠᠼᠢᠣᠨᠠᠯᠢᠰᠮ","roman":"racionalism","cyrillic":["рационализм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53168,"lang":"mn","bichig":"ᠷᠠᠼᠢᠣᠨᠠᠯᠢᠰᠲ","roman":"racionalist","cyrillic":["рационалист"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192235,"lang":"mn","bichig":"ᠷᠠᠼᠮ\u180Eᠠ","roman":"racm-a","cyrillic":["Рацмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -639,6 +692,7 @@
 {"id":149945,"lang":"mn","bichig":"ᠷᠠᠽᠳᠠᠾ","roman":"razdah","cyrillic":["Раздах"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":192098,"lang":"mn","bichig":"ᠷᠠᠽᠳᠦ\u180Bᠻ","roman":"razdü1kh","cyrillic":["Раздук"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192113,"lang":"mn","bichig":"ᠷᠠᠽᠶᠢ\u180Eᠠ","roman":"razyi-a","cyrillic":["Разяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222731,"lang":"mn","bichig":"ᠷᠠᠾ","roman":"rah","cyrillic":["Рах"],"en":"Rahu","kind":"name","names":["deity"],"status":"unchecked"}
 {"id":192211,"lang":"mn","bichig":"ᠷᠠᠾᠠᠮᠪᠧᠻ","roman":"rahambēkh","cyrillic":["Рахамбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127587,"lang":"mn","bichig":"ᠷᠠᠾᠢᠮ","roman":"rahim","cyrillic":["Рахым"],"kind":"name","names":["person"],"origin":["kk"],"bearers":15,"status":"unchecked"}
 {"id":192231,"lang":"mn","bichig":"ᠷᠠᠾᠢᠮᠠᠨ","roman":"rahiman","cyrillic":["Рахыман"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -650,6 +704,7 @@
 {"id":156215,"lang":"mn","bichig":"ᠷᠠᠾᠢᠮᠬᠠᠨ","roman":"rahimqan","cyrillic":["Рахымхан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":127590,"lang":"mn","bichig":"ᠷᠠᠾᠢᠮᠵᠠᠨ","roman":"rahimǰan","cyrillic":["Рахымжан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":9,"status":"unchecked"}
 {"id":127585,"lang":"mn","bichig":"ᠷᠠᠾᠮᠠᠨ","roman":"rahman","cyrillic":["Рахман"],"kind":"name","names":["person"],"origin":["kk"],"bearers":32,"status":"unchecked"}
+{"id":222732,"lang":"mn","bichig":"ᠷᠠᠾᠮᠠᠨᠢᠨᠣᠸ","roman":"rahmaninow","cyrillic":["Рахманинов"],"en":"Sergei Rachmaninoff","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":139494,"lang":"mn","bichig":"ᠷᠠᠾᠮᠧᠲ","roman":"rahmēt","cyrillic":["Рахмет"],"kind":"name","names":["person"],"bearers":17,"status":"unchecked"}
 {"id":156213,"lang":"mn","bichig":"ᠷᠠᠾᠮᠧᠲ\u180Bᠣᠯᠯᠠ","roman":"rahmēt1olla","cyrillic":["Рахметолла"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":127586,"lang":"mn","bichig":"ᠷᠠᠾᠮᠧᠲ\u180Bᠬᠠᠨ","roman":"rahmēt1qan","cyrillic":["Рахметхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":7,"status":"unchecked"}
@@ -673,6 +728,10 @@
 {"id":192122,"lang":"mn","bichig":"ᠷᠡᠢᠶ\u180Bᠢᠮᠭᠦ\u180Bᠯ","roman":"reiy1imgü1l","cyrillic":["Райымгүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53174,"lang":"mn","bichig":"ᠷᠡᠨᠡᠰᠠᠨᠰ","roman":"renesans","cyrillic":["ренесанс"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53175,"lang":"mn","bichig":"ᠷᠡᠨᠲᠭᠡᠨ","roman":"rentγen","cyrillic":["рентген"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222733,"lang":"mn","bichig":"ᠷᠡᠨᠲᠭᠡᠨ ᠠᠫᠫᠠᠷᠠᠲ","roman":"rentgen apparat","cyrillic":["рентген аппарат"],"en":"X-ray machine","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222734,"lang":"mn","bichig":"ᠷᠡᠨᠲᠭᠡᠨ ᠰᠢᠨᠵᠢᠯᠡᠭᠡ","roman":"rentgen sinǰilege","cyrillic":["рентген шинжилгээ"],"en":"X-ray examination","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222735,"lang":"mn","bichig":"ᠷᠡᠨᠲᠭᠡᠨ ᠲᠤᠶᠠᠭ\u180Eᠠ","roman":"rentgen tuyaγ-a","cyrillic":["рентген туяа"],"en":"X-rays","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222736,"lang":"mn","bichig":"ᠷᠡᠨᠲᠭᠡᠨ ᠵᠢᠷᠤᠭ","roman":"rentgen ǰiruγ","cyrillic":["рентген зураг"],"en":"X-ray image","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":53176,"lang":"mn","bichig":"ᠷᠡᠨᠲᠭᠡᠨᠴᠢ","roman":"rentγenči","cyrillic":["рентгенч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53177,"lang":"mn","bichig":"ᠷᠡᠨᠲᠭᠡᠩᠷᠠᠮᠮ","roman":"rentγengramm","cyrillic":["рентгенграмм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53178,"lang":"mn","bichig":"ᠷᠡᠨᠲᠭᠡᠩᠷᠠᠹᠢ","roman":"rentγengrafi","cyrillic":["рентгенграфи"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -699,11 +758,19 @@
 {"id":53191,"lang":"mn","bichig":"ᠷᠡᠸᠢᠼᠢᠣᠨᠢᠰᠲ","roman":"rewicionist","cyrillic":["ревизионист"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53192,"lang":"mn","bichig":"ᠷᠡᠹᠡᠷᠠᠲ","roman":"referat","cyrillic":["реферат"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53193,"lang":"mn","bichig":"ᠷᠡᠹᠡᠷᠡᠨᠲ","roman":"referent","cyrillic":["референт"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222737,"lang":"mn","bichig":"ᠷᠢᠠ ᠨᠣᠸᠣᠰᠲ\u180Bᠢ","roman":"ria nowost1i","cyrillic":["РИА Новости","Риа Новости"],"en":"RIA Novosti","kind":"name","names":["press"],"status":"unchecked"}
+{"id":222738,"lang":"mn","bichig":"ᠷᠢᠠᠦ\u180B","roman":"riaü1","cyrillic":["Риау"],"en":"Riau","kind":"name","names":["province"],"within":{"province":[109007]},"status":"unchecked"}
+{"id":222739,"lang":"mn","bichig":"ᠷᠢᠠᠯ","roman":"rial","cyrillic":["риал"],"en":"rial, riyal","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":127677,"lang":"mn","bichig":"ᠷᠢᠢᠵᠡᠨ","roman":"riiǰen","cyrillic":["Рийзэн"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
 {"id":137468,"lang":"mn","bichig":"ᠷᠢᠣ\u180B","roman":"rio1","cyrillic":["Рио"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
+{"id":222740,"lang":"mn","bichig":"ᠷᠢᠣ\u180B ᠲᠢᠨ\u180Bᠲ\u180Bᠣ\u180B","roman":"rio1 tin1t1o1","cyrillic":["Рио Тинто"],"en":"Rio Tinto","kind":"name","names":["company"],"status":"unchecked"}
+{"id":222741,"lang":"mn","bichig":"ᠷᠢᠣ\u180B᠆ᠭᠷᠠᠨ\u180Bᠳᠧ","roman":"rio1=γran1dē","cyrillic":["Рио-Гранде","Рио Гранде"],"en":"Rio Grande","kind":"name","names":["river"],"within":{"river":[109119,109266]},"status":"unchecked"}
+{"id":222742,"lang":"mn","bichig":"ᠷᠢᠣ\u180B᠆ᠳ\u180Bᠧ᠆ᠵᠠᠨᠧᠢᠷᠣ\u180B","roman":"rio1=d1ē=ǰanēiro1","cyrillic":["Рио-де-Жанейро","Рио де Жанейро"],"en":"Rio de Janeiro","kind":"name","names":["city","province"],"within":{"city":[108868],"province":[108868]},"status":"unchecked"}
 {"id":192450,"lang":"mn","bichig":"ᠷᠢᠦ\u180Bᠰᠦ\u180Bᠻᠧ","roman":"riü1sü1khē","cyrillic":["Риоүсүкэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192356,"lang":"mn","bichig":"ᠷᠢᠧᠧᠷᠰᠦᠷᠬᠤᠨ","roman":"riēērsürkun","cyrillic":["Ривэрсорхун"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222743,"lang":"mn","bichig":"ᠷᠢᠧᠯ","roman":"riēl","cyrillic":["риел"],"en":"riel","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192355,"lang":"mn","bichig":"ᠷᠢᠧᠰᠧᠯ","roman":"riēsēl","cyrillic":["Ривсэл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222744,"lang":"mn","bichig":"ᠷᠢᠧᠻᠠ","roman":"riēkha","cyrillic":["Риека","Риек"],"en":"Rijeka","kind":"name","names":["city"],"within":{"city":[109001]},"status":"unchecked"}
 {"id":156232,"lang":"mn","bichig":"ᠷᠢᠨ","roman":"rin","cyrillic":["Рин"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":156267,"lang":"mn","bichig":"ᠷᠢᠨ","roman":"rin","cyrillic":["Рэн"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":145016,"lang":"mn","bichig":"ᠷᠢᠨ\u180Aᠬᠠᠩᠳᠤ","roman":"rin_qangdu","cyrillic":["Рэнханд"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
@@ -718,6 +785,7 @@
 {"id":192404,"lang":"mn","bichig":"ᠷᠢᠨᠠᠳᠣᠷᠵᠢ","roman":"rinadorǰi","cyrillic":["Ринаадорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192406,"lang":"mn","bichig":"ᠷᠢᠨᠠᠴᠡᠴᠡᠭ","roman":"rinačečeγ","cyrillic":["Ринацэцэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192386,"lang":"mn","bichig":"ᠷᠢᠨᠡ","roman":"rine","cyrillic":["Рийнээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222745,"lang":"mn","bichig":"ᠷᠢᠨᠣ\u180B","roman":"rino1","cyrillic":["Рино"],"en":"Reno","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":192385,"lang":"mn","bichig":"ᠷᠢᠨᠣᠸ","roman":"rinow","cyrillic":["Рийнов"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192415,"lang":"mn","bichig":"ᠷᠢᠨᠣᠸ","roman":"rinow","cyrillic":["Ринов"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127702,"lang":"mn","bichig":"ᠷᠢᠨᠨᠠᠭᠤᠷ","roman":"rinnaγur","cyrillic":["Риннуур","Рэннуур"],"kind":"name","names":["person"],"origin":["mn","bo"],"status":"unchecked"}
@@ -768,6 +836,7 @@
 {"id":137715,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨ","roman":"rinčin","cyrillic":["Рэнчин"],"kind":"name","names":["person"],"bearers":104,"status":"unchecked"}
 {"id":192303,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨ","roman":"rinčin","cyrillic":["Ренчен"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192667,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨ","roman":"rinčin","cyrillic":["Рэнзэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222746,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨ ᠰᠠᠢᠨ ᠬᠤᠩᠲᠠᠢᠵᠢ","roman":"rinčin sain qungtaiǰi","cyrillic":["Ринчин сайн хунтайж"],"en":"Erinchin Lobsang Tayiji","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192678,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨ᠆ᠠᠮᠤᠭᠤᠯᠠᠩ","roman":"rinčin=amuγulang","cyrillic":["Рэнцэн-Амгалан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127712,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨ᠆ᠠᠶᠤᠰᠢ","roman":"rinčin=ayusi","cyrillic":["Ринчэн-Аюуш","Ринцэн-Аюуш","Рэнцэн-Аюуш"],"kind":"name","names":["person"],"origin":["bo","sa"],"status":"unchecked"}
 {"id":192305,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨ᠆ᠡᠷᠳᠡᠨᠢ","roman":"rinčin=erdeni","cyrillic":["Ренчин-Эрдэнэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -803,6 +872,7 @@
 {"id":146959,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨ\u180Cᠵᠠᠮᠴᠤ","roman":"rinčin2ǰamču","cyrillic":["Рэнчинжамц"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":192698,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨ\u180Cᠵᠠᠶᠠᠭ\u180Eᠠ","roman":"rinčin2ǰayaγ-a","cyrillic":["Рэнцэнзаяа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":140507,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨ\u180Cᠸᠴᠢᠷ","roman":"rinčin2wčir","cyrillic":["Рэнчин-Очир"],"kind":"name","names":["person"],"bearers":12,"status":"unchecked"}
+{"id":222747,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨ\u180Eᠦ ᠴᠣᠢᠨᠣᠮ","roman":"rinčin-ü čoinom","cyrillic":["Ренчиний Чойном","Рэнчиний Чойном"],"en":"Renchinii Choinom","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192323,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨᠨᠠᠮᠳᠠᠭ","roman":"rinčinnamdaγ","cyrillic":["Ренчиннамдаг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192761,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨᠨᠠᠮᠳᠠᠭ","roman":"rinčinnamdaγ","cyrillic":["Рэнчиннамдаг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127764,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨᠨᠠᠮᠵᠠᠯ","roman":"rinčinnamǰal","cyrillic":["Ринчэннамжил","Ринцэннамжил","Рэнцэннамжал","Рэнцэннамжил","Ренчиннамжал","Ренчиннамжил"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
@@ -833,6 +903,7 @@
 {"id":192740,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨᠪᠠᠭᠠᠲᠤᠷ","roman":"rinčinbaγatur","cyrillic":["Рэнчинбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127717,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨᠪᠠᠯ","roman":"rinčinbal","cyrillic":["Ринчэнбал","Ринцэнбал","Рэнцэнбал","Ринчинбал","Ренчинбал"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":156235,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨᠪᠠᠯ","roman":"rinčinbal","cyrillic":["Ринченбал"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":222748,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨᠪᠠᠯ ᠬᠠᠭᠠᠨ","roman":"rinčinbal qaγan","cyrillic":["Ринчинбал хаан"],"en":"Rinchinbal Khan","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192680,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨᠪᠠᠯᠪᠠᠷ","roman":"rinčinbalbar","cyrillic":["Рэнцэнбалбар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192682,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨᠪᠠᠯᠮ\u180Eᠠ","roman":"rinčinbalm-a","cyrillic":["Рэнцэнбалмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192681,"lang":"mn","bichig":"ᠷᠢᠨᠴᠢᠨᠪᠠᠯᠳᠠᠨ","roman":"rinčinbaldan","cyrillic":["Рэнцэнбалдан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1177,6 +1248,7 @@
 {"id":192649,"lang":"mn","bichig":"ᠷᠢᠩᠪᠦ\u180Bᠭᠦᠷᠭᠡ","roman":"ringbü1gürge","cyrillic":["Рэнбүүрэг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127704,"lang":"mn","bichig":"ᠷᠢᠩᠫᠢᠯ","roman":"ringpil","cyrillic":["Ринпил","Рэнпил"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":127706,"lang":"mn","bichig":"ᠷᠢᠩᠫᠢᠯ","roman":"ringpil","cyrillic":["Ринпэл","Рэнпэл"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
+{"id":222749,"lang":"mn","bichig":"ᠷᠢᠩᠭᠢᠲ","roman":"ringgit","cyrillic":["ринггит"],"en":"ringgit","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192408,"lang":"mn","bichig":"ᠷᠢᠩᠭᠦᠢ\u180Dᠦᠰᠢ","roman":"ringgüi3üsi","cyrillic":["Рингүүш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192671,"lang":"mn","bichig":"ᠷᠢᠩᠰᠡᠯᠸᠴᠢᠷ","roman":"ringselwčir","cyrillic":["Рэнсэл-Очир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127620,"lang":"mn","bichig":"ᠷᠢᠩᠴᠢᠮᠡᠳ","roman":"ringčimed","cyrillic":["Ренчимэд","Ринчимэд"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
@@ -1191,7 +1263,10 @@
 {"id":127676,"lang":"mn","bichig":"ᠷᠢᠪᠤᠤ","roman":"ribuu","cyrillic":["Рийбуу"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":156229,"lang":"mn","bichig":"ᠷᠢᠪᠤᠶᠠᠨ","roman":"ribuyan","cyrillic":["Рийбуян"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":192351,"lang":"mn","bichig":"ᠷᠢᠪᠤᠶᠠᠨ","roman":"ribuyan","cyrillic":["Рибуян"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222750,"lang":"mn","bichig":"ᠷᠢᠪᠪᠧᠨ\u180Bᠲ\u180Bᠷᠣᠫ","roman":"ribbēn1t1rop","cyrillic":["Риббентроп"],"en":"Joachim von Ribbentrop","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192459,"lang":"mn","bichig":"ᠷᠢᠬᠠᠷᠳ\u180B","roman":"riqard1","cyrillic":["Рихард"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222751,"lang":"mn","bichig":"ᠷᠢᠬᠠᠷᠳ\u180B ᠸᠠᠭᠨᠧᠷ","roman":"riqard1 waγnēr","cyrillic":["Рихард Вагнер"],"en":"Richard Wagner","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222752,"lang":"mn","bichig":"ᠷᠢᠬᠠᠷᠳ\u180B ᠽᠣᠷᠭᠧ","roman":"riqard1 zorγē","cyrillic":["Рихард Зорге"],"en":"Richard Sorge","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192388,"lang":"mn","bichig":"ᠷᠢᠬᠦ\u180Bᠦ","roman":"rikü1ü","cyrillic":["Рийхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192361,"lang":"mn","bichig":"ᠷᠢᠬᠨᠠᠵᠠᠪ","roman":"riqnaǰab","cyrillic":["Ригнаажав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127672,"lang":"mn","bichig":"ᠷᠢᠭ\u180Cᠨᠣᠷᠪᠤ","roman":"riγ2norbu","cyrillic":["Ригноров","Рэгноров"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
@@ -1258,6 +1333,8 @@
 {"id":192601,"lang":"mn","bichig":"ᠷᠢᠭ\u180Dᠵᠡᠢᠪᠤᠤ","roman":"rig3ǰeibuu","cyrillic":["Рэгжийбүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192594,"lang":"mn","bichig":"ᠷᠢᠭ\u180Dᠵᠡᠢᠮᠢᠳ","roman":"rig3ǰeimid","cyrillic":["Рэгжаамид"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":140249,"lang":"mn","bichig":"ᠷᠢᠭ\u180Dᠽᠡᠢ","roman":"rig3zei","cyrillic":["Рэгзээ"],"kind":"name","names":["person"],"bearers":13,"status":"unchecked"}
+{"id":222753,"lang":"mn","bichig":"ᠷᠢᠭ\u180Eᠠ","roman":"riγ-a","cyrillic":["Рига"],"en":"Riga","kind":"name","names":["capital"],"within":{"capital":[109077]},"status":"unchecked"}
+{"id":222754,"lang":"mn","bichig":"ᠷᠢᠭ\u180Eᠠ\u180Eᠶᠢᠨ ᠪᠤᠯᠤᠩ","roman":"riγ-a-yin bulung","cyrillic":["Ригийн булан","Ригын булан","Ригагийн булан"],"en":"Gulf of Riga","kind":"name","names":["sea"],"within":{"sea":[108936,109077]},"status":"unchecked"}
 {"id":192357,"lang":"mn","bichig":"ᠷᠢᠭᠠᠽ","roman":"riγaz","cyrillic":["Ригаз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":146953,"lang":"mn","bichig":"ᠷᠢᠭᠨᠠᠢᠢᠬᠠᠩᠳᠤ","roman":"riγnaiiqangdu","cyrillic":["Рэгнээханд"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":192586,"lang":"mn","bichig":"ᠷᠢᠭᠪᠢᡀᠠᠮᠤ","roman":"riγbilhamu","cyrillic":["Рэгбийлхам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1320,6 +1397,7 @@
 {"id":53196,"lang":"mn","bichig":"ᠷᠢᠮᠡᠳ","roman":"rimed","cyrillic":["риймэд"],"kind":"word","status":"unchecked"}
 {"id":127679,"lang":"mn","bichig":"ᠷᠢᠮᠡᠳ","roman":"rimed","cyrillic":["Римид","Римэд","Риймид","Риймэд"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
 {"id":127678,"lang":"mn","bichig":"ᠷᠢᠮᠡᠳ᠆ᠣᠰᠣᠷ","roman":"rimed=osor","cyrillic":["Риймэд-Осор"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
+{"id":222755,"lang":"mn","bichig":"ᠷᠢᠮᠢᠨᠢ","roman":"rimini","cyrillic":["Римини"],"en":"Rimini","kind":"name","names":["city"],"within":{"city":[109023]},"status":"unchecked"}
 {"id":192643,"lang":"mn","bichig":"ᠷᠢᠮᠢᠳᠴᠡᠪᠡᠯᠮ\u180Eᠠ","roman":"rimidčebelm-a","cyrillic":["Рэмидцэвэлмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192401,"lang":"mn","bichig":"ᠷᠢᠮᠤᠴᠣᠣ","roman":"rimučoo","cyrillic":["Римууцоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156231,"lang":"mn","bichig":"ᠷᠢᠮᠥ\u180Bᠨ","roman":"rimö1n","cyrillic":["Римүүн"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -1333,6 +1411,7 @@
 {"id":192402,"lang":"mn","bichig":"ᠷᠢᠮᠬᠠᠭᠠᠨ","roman":"rimqaγan","cyrillic":["Римхаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192569,"lang":"mn","bichig":"ᠷᠢᠮᠬᠦ\u180Bᠯ","roman":"rimkü1l","cyrillic":["Рымгүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192400,"lang":"mn","bichig":"ᠷᠢᠮᠮ\u180Eᠠ","roman":"rimm-a","cyrillic":["Римма"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222756,"lang":"mn","bichig":"ᠷᠢᠮᠰᠻᠢ᠆ᠻᠣᠷᠰᠠᠻᠣᠸ","roman":"rimskhi=khorsakhow","cyrillic":["Римский-Корсаков"],"en":"Nikolai Rimsky-Korsakov","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":146949,"lang":"mn","bichig":"ᠷᠢᠮᠵᠠᠨ","roman":"rimǰan","cyrillic":["Рымжан"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":156230,"lang":"mn","bichig":"ᠷᠢᠮᠵᠠᠨ","roman":"rimǰan","cyrillic":["Римжан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":192383,"lang":"mn","bichig":"ᠷᠢᠯᠡ","roman":"rile","cyrillic":["Рийлээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1351,6 +1430,7 @@
 {"id":132172,"lang":"mn","bichig":"ᠷᠢᠯᠦᠵᠠᠪ","roman":"rilüǰab","cyrillic":["Үрлээжав"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1,"status":"unchecked"}
 {"id":210030,"lang":"mn","bichig":"ᠷᠢᠯᠦᠵᠠᠪ","roman":"rilüǰab","cyrillic":["Үрэлжав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192395,"lang":"mn","bichig":"ᠷᠢᠯᠶᠧᠮᠥ\u180Bᠨ","roman":"rilyēmö1n","cyrillic":["Рилэемүүн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222757,"lang":"mn","bichig":"ᠷᠢᠯᠻᠧ","roman":"rilkhē","cyrillic":["Рильке"],"en":"Rainer Maria Rilke","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192571,"lang":"mn","bichig":"ᠷᠢᠰᠠᠢ","roman":"risai","cyrillic":["Рысай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192572,"lang":"mn","bichig":"ᠷᠢᠰᠠᠯᠢᠳ\u180B","roman":"risalid1","cyrillic":["Рысальд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":142093,"lang":"mn","bichig":"ᠷᠢᠰᠠᠯᠳᠢ","roman":"risaldi","cyrillic":["Рысалды"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
@@ -1390,7 +1470,9 @@
 {"id":192465,"lang":"mn","bichig":"ᠷᠢᠱᠠᠲ","roman":"rišat","cyrillic":["Ришат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192580,"lang":"mn","bichig":"ᠷᠢᠱᠠᠲ","roman":"rišat","cyrillic":["Рышат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192467,"lang":"mn","bichig":"ᠷᠢᠱᠢ","roman":"riš.i","cyrillic":["Риши"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222758,"lang":"mn","bichig":"ᠷᠢᠱᠣᠨ\u180B᠆ᠯᠧ᠆ᠼᠢᠣᠨ\u180B","roman":"rišon1=lē=cion1","cyrillic":["Ришон-ле-Цион"],"en":"Rishon LeZion","kind":"name","names":["city"],"within":{"city":[109011]},"status":"unchecked"}
 {"id":192466,"lang":"mn","bichig":"ᠷᠢᠱᠧ","roman":"rišē","cyrillic":["Рише"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222759,"lang":"mn","bichig":"ᠷᠢᠱᠧᠯᠢᠶᠧ","roman":"rišēliyē","cyrillic":["Ришелье"],"en":"Cardinal Richelieu","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":127802,"lang":"mn","bichig":"ᠷᠢᠲ\u180Bᠠ","roman":"rit1a","cyrillic":["Рита"],"kind":"name","names":["person"],"origin":["ru"],"bearers":20,"status":"unchecked"}
 {"id":192457,"lang":"mn","bichig":"ᠷᠢᠲ\u180Bᠠ","roman":"rit1a","cyrillic":["Ритаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53199,"lang":"mn","bichig":"ᠷᠢᠲ\u180Bᠮ","roman":"rit1m","cyrillic":["ритм"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1409,6 +1491,7 @@
 {"id":192461,"lang":"mn","bichig":"ᠷᠢᠴᠠᠷᠳ\u180Bᠰᠠᠷᠠᠨᠴᠣᠭᠲᠤ","roman":"ričard1sarančoγtu","cyrillic":["Ричардсаранцогт"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192462,"lang":"mn","bichig":"ᠷᠢᠴᠢ","roman":"riči","cyrillic":["Ричи"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192463,"lang":"mn","bichig":"ᠷᠢᠴᠢᠨ\u180Bᠸᠤᠮᠪᠠ","roman":"ričin1wumba","cyrillic":["Ричинвумба"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222760,"lang":"mn","bichig":"ᠷᠢᠴᠮᠣᠨ\u180Bᠳ\u180B","roman":"ričmon1d1","cyrillic":["Ричмонд"],"en":"Richmond","kind":"name","names":["city"],"within":{"city":[108883,109266]},"status":"unchecked"}
 {"id":192366,"lang":"mn","bichig":"ᠷᠢᠵᠠᠨ","roman":"riǰan","cyrillic":["Рижан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192381,"lang":"mn","bichig":"ᠷᠢᠵᠡᠢ","roman":"riǰei","cyrillic":["Рийжээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192367,"lang":"mn","bichig":"ᠷᠢᠵᠡᠨ","roman":"riǰen","cyrillic":["Рижээн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1416,6 +1499,7 @@
 {"id":127803,"lang":"mn","bichig":"ᠷᠢᠶᠠᠨ","roman":"riyan","cyrillic":["Риян"],"kind":"name","names":["person"],"origin":["kk"],"bearers":5,"status":"unchecked"}
 {"id":192348,"lang":"mn","bichig":"ᠷᠢᠶᠠᠨᠨᠠ","roman":"riyanna","cyrillic":["Рианна"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192470,"lang":"mn","bichig":"ᠷᠢᠶᠠᠱ","roman":"riyaš","cyrillic":["Рияш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222761,"lang":"mn","bichig":"ᠷᠢᠶᠠᠽᠠᠨᠢ","roman":"riyazani","cyrillic":["Рязань"],"en":"Ryazan","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
 {"id":192812,"lang":"mn","bichig":"ᠷᠢᠶᠣᠭ\u180Eᠠ","roman":"riyoγ-a","cyrillic":["Рёга"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192813,"lang":"mn","bichig":"ᠷᠢᠶᠤᠦ\u180Bᠮ\u180Eᠡ","roman":"riyuü1m-e","cyrillic":["Рёүма"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192449,"lang":"mn","bichig":"ᠷᠢᠶᠤᠮ\u180Eᠠ","roman":"riyum-a","cyrillic":["Риома"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1436,8 +1520,10 @@
 {"id":192354,"lang":"mn","bichig":"ᠷᠢᠸᠠᠨᠲᠡᠮᠦᠵᠢᠨ","roman":"riwantemüǰin","cyrillic":["Ривантэмүүжин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53201,"lang":"mn","bichig":"ᠷᠢᠸᠠᠳᠢ","roman":"riwadi","cyrillic":["Ривади"],"en":"Revati","kind":"name","names":["constellation"],"status":"unchecked"}
 {"id":192352,"lang":"mn","bichig":"ᠷᠢᠸᠠᠳᠢ","roman":"riwadi","cyrillic":["Ривади"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222762,"lang":"mn","bichig":"ᠷᠢᠸᠧᠷᠰᠠᠢᠳ\u180B","roman":"riwērsaid1","cyrillic":["Риверсайд"],"en":"Riverside","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":146936,"lang":"mn","bichig":"ᠷᠢᠻᠠ","roman":"rikha","cyrillic":["Рика"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":192390,"lang":"mn","bichig":"ᠷᠢᠻᠠᠷᠲᠤ\u180B","roman":"rikhartu1","cyrillic":["Рикардо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222763,"lang":"mn","bichig":"ᠷᠢᠻᠠᠷᠳᠣ\u180B","roman":"rikhardo1","cyrillic":["Рикардо"],"en":"David Ricardo","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192391,"lang":"mn","bichig":"ᠷᠢᠻᠢ","roman":"rikhi","cyrillic":["Рики"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192392,"lang":"mn","bichig":"ᠷᠢᠻᠤ","roman":"rikhu","cyrillic":["Рико"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192394,"lang":"mn","bichig":"ᠷᠢᠻᠥ\u180Bᠳᠣ\u180B","roman":"rikhö1do1","cyrillic":["Рикүто"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1464,33 +1550,54 @@
 {"id":127829,"lang":"mn","bichig":"ᠷᠢᠽᠳᠢᠾᠭᠦ\u180Bᠯ","roman":"rizdihgü1l","cyrillic":["Рыздыхгүл"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":192498,"lang":"mn","bichig":"ᠷᠣᠢᠢᠴᠡᠪᠡᠯ","roman":"roiičebel","cyrillic":["Ройцэвэл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192499,"lang":"mn","bichig":"ᠷᠣᠢᠢᠶ\u180Eᠠ","roman":"roiiy-a","cyrillic":["Ройя"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222764,"lang":"mn","bichig":"ᠷᠣᠢᠲ\u180Bᠧᠷᠰ","roman":"roit1ērs","cyrillic":["Ройтерс","Ройтер"],"en":"Reuters","kind":"name","names":["press"],"status":"unchecked"}
+{"id":222765,"lang":"mn","bichig":"ᠷᠣᠢᠲ\u180Bᠯᠢᠩᠭᠧᠨ\u180B","roman":"roit1lingγēn1","cyrillic":["Ройтлинген"],"en":"Reutlingen","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
 {"id":53202,"lang":"mn","bichig":"ᠷᠣᠢᠳ","roman":"roid","cyrillic":["ройд"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192539,"lang":"mn","bichig":"ᠷᠣᠧᠦ\u180Bᠮᠠ","roman":"roēü1ma","cyrillic":["Роүма"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192530,"lang":"mn","bichig":"ᠷᠣᠨ\u180Bᠽᠤᠨ","roman":"ron1zun","cyrillic":["Роонзон"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":137383,"lang":"mn","bichig":"ᠷᠣᠨᠠᠯᠳᠣ\u180B","roman":"ronaldo1","cyrillic":["Роналдо"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":192525,"lang":"mn","bichig":"ᠷᠣᠨᠨᠢ","roman":"ronni","cyrillic":["Ронни"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222766,"lang":"mn","bichig":"ᠷᠣᠪᠢᠨ\u180Bᠽᠣᠨ\u180B ᠻᠷᠦ\u180Bᠽᠣ\u180B","roman":"robin1zon1 khrü1zo1","cyrillic":["Робинзон Крузо"],"en":"Robinson Crusoe","kind":"name","names":["book"],"status":"unchecked"}
 {"id":53203,"lang":"mn","bichig":"ᠷᠣᠪᠣᠲ\u180Bᠢᠻ","roman":"robot1ikh","cyrillic":["роботик"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53204,"lang":"mn","bichig":"ᠷᠣᠪᠤᠲ","roman":"robut","cyrillic":["робот"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222767,"lang":"mn","bichig":"ᠷᠣᠪᠤᠲ ᠲᠡᠭᠨᠢᠭ","roman":"robut tegnig","cyrillic":["робот техник"],"en":"robotics","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222768,"lang":"mn","bichig":"ᠷᠣᠪᠧᠰᠫᠢᠶᠧᠷ","roman":"robēspiyēr","cyrillic":["Робеспьер"],"en":"Maximilien Robespierre","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":145012,"lang":"mn","bichig":"ᠷᠣᠪᠧᠷᠲ","roman":"robērt","cyrillic":["Роберт"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
+{"id":222769,"lang":"mn","bichig":"ᠷᠣᠪᠧᠷᠲ ᠣᠦᠧᠨ\u180B","roman":"robērt oüēn1","cyrillic":["Роберт Оуэн"],"en":"Robert Owen","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222770,"lang":"mn","bichig":"ᠷᠣᠪᠧᠷᠲ ᠣᠫᠫᠧᠨ\u180Bᠾᠠᠢᠮᠧᠷ","roman":"robērt oppēn1haimēr","cyrillic":["Роберт Оппенхаймер"],"en":"J. Robert Oppenheimer","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222771,"lang":"mn","bichig":"ᠷᠣᠪᠧᠷᠲ ᠪᠣᠢᠯ","roman":"robērt boil","cyrillic":["Роберт Бойль"],"en":"Robert Boyle","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222772,"lang":"mn","bichig":"ᠷᠣᠪᠧᠷᠲ ᠯᠢ","roman":"robērt li","cyrillic":["Роберт Ли"],"en":"Robert E. Lee","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222773,"lang":"mn","bichig":"ᠷᠣᠪᠧᠷᠲ ᠻᠣᠾ","roman":"robērt khoh","cyrillic":["Роберт Кох"],"en":"Robert Koch","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222774,"lang":"mn","bichig":"ᠷᠣᠪᠧᠷᠲ ᠻᠧᠨ\u180B\u180Aᠨᠧᠳᠢ","roman":"robērt khēn1_nēdi","cyrillic":["Роберт Кеннеди"],"en":"Robert F. Kennedy","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222775,"lang":"mn","bichig":"ᠷᠣᠪᠧᠷᠲ ᠾᠦᠻ","roman":"robērt hükh","cyrillic":["Роберт Хук"],"en":"Robert Hooke","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192475,"lang":"mn","bichig":"ᠷᠣᠪᠧᠷᠲ\u180Bᠦ","roman":"robērt1ü","cyrillic":["Роберто"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192473,"lang":"mn","bichig":"ᠷᠣᠪᠧᠷᠲᠪᠠᠭᠠᠲᠤᠷ","roman":"robērtbaγatur","cyrillic":["Робертбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192476,"lang":"mn","bichig":"ᠷᠣᠪᠧᠷᠲᠳᠡᠯᠡᠮᠡᠨ","roman":"robērtdelemen","cyrillic":["Робэрттэлмэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192474,"lang":"mn","bichig":"ᠷᠣᠪᠧᠷᠲᠸᠢᠯᠯᠢᠶᠡᠮ","roman":"robērtwilliyem","cyrillic":["Робертвиллиам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222776,"lang":"mn","bichig":"ᠷᠣᠪᠪᠧᠨ\u180B ᠠᠷᠠᠯ","roman":"robbēn1 aral","cyrillic":["Роббен арал"],"en":"Robben Island","kind":"name","names":["island"],"within":{"island":[109292]},"status":"unchecked"}
+{"id":222777,"lang":"mn","bichig":"ᠷᠣᠬᠢᠨ\u180Bᠵᠠ","roman":"roqin1ǰa","cyrillic":["рохинжа"],"en":"Rohingya","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":53205,"lang":"mn","bichig":"ᠷᠣᠭᠢᠨᠢ","roman":"roγini","cyrillic":["Рогини"],"en":"Rohini","kind":"name","names":["constellation"],"status":"unchecked"}
 {"id":127804,"lang":"mn","bichig":"ᠷᠣᠭᠢᠨᠢᠴᠡᠴᠡᠭ","roman":"roγiničečeγ","cyrillic":["Рогиницэцэг"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":192478,"lang":"mn","bichig":"ᠷᠣᠭᠧᠷ","roman":"roγēr","cyrillic":["Рогер"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127825,"lang":"mn","bichig":"ᠷᠣᠮ","roman":"rom","cyrillic":["Ром"],"kind":"name","names":["person"],"origin":["kk"],"bearers":5,"status":"unchecked"}
-{"id":53206,"lang":"mn","bichig":"ᠷᠣᠮᠠ","roman":"roma","cyrillic":["Ром"],"en":"Rome","kind":"name","names":["capital"],"status":"unchecked"}
+{"id":53206,"lang":"mn","bichig":"ᠷᠣᠮᠠ","roman":"roma","cyrillic":["Ром"],"en":"Rome","kind":"name","names":["capital"],"within":{"capital":[109023]},"status":"unchecked"}
+{"id":222778,"lang":"mn","bichig":"ᠷᠣᠮᠠ ᠲᠣᠭ\u180Eᠠ","roman":"roma toγ-a","cyrillic":["ром тоо"],"en":"Roman numeral","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222779,"lang":"mn","bichig":"ᠷᠣᠮᠠ\u180Eᠶᠢᠨ ᠡᠵᠡᠨᠲᠦ ᠭᠦᠷᠦᠨ","roman":"roma-yin eǰentü gürün","cyrillic":["Ромын эзэнт гүрэн"],"en":"Roman Empire","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":222780,"lang":"mn","bichig":"ᠷᠣᠮᠠ\u180Eᠶᠢᠨ ᠪᠦᠭᠦᠳᠡ ᠨᠠᠢᠷᠠᠮᠳᠠᠬᠤ ᠤᠯᠤᠰ","roman":"roma-yin bügüde nairamdaqu ulus","cyrillic":["Ромын Бүгд Найрамдах Улс"],"en":"Roman Republic","kind":"name","names":["realm"],"status":"unchecked"}
+{"id":222781,"lang":"mn","bichig":"ᠷᠣᠮᠠ\u180Eᠶᠢᠨ ᠭᠡᠷ\u180Eᠡ","roman":"roma-yin ger-e","cyrillic":["Ромын гэрээ"],"en":"Treaty of Rome","kind":"name","names":["event"],"status":"unchecked"}
 {"id":127826,"lang":"mn","bichig":"ᠷᠣᠮᠠᠨ","roman":"roman","cyrillic":["Роман"],"kind":"name","names":["person"],"origin":["kk"],"bearers":27,"status":"unchecked"}
 {"id":53207,"lang":"mn","bichig":"ᠷᠣᠮᠠᠨ\u180B","roman":"roman1","cyrillic":["роман"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53208,"lang":"mn","bichig":"ᠷᠣᠮᠠᠨ\u180Bᠲ\u180Bᠢᠻ","roman":"roman1t1ikh","cyrillic":["романтик"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192517,"lang":"mn","bichig":"ᠷᠣᠮᠠᠨᠠ","roman":"romana","cyrillic":["Романа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53209,"lang":"mn","bichig":"ᠷᠣᠮᠠᠨᠰ","roman":"romans","cyrillic":["романс"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222782,"lang":"mn","bichig":"ᠷᠣᠮᠠᠱᠻᠠ","roman":"romaškha","cyrillic":["ромашка"],"en":"chamomile","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53210,"lang":"mn","bichig":"ᠷᠣᠮᠠᠴᠤᠳ","roman":"romačud","cyrillic":["ромчууд"],"kind":"form","pos":["noun"],"status":"unchecked"}
 {"id":192518,"lang":"mn","bichig":"ᠷᠣᠮᠠᠶᠠᠨᠠ","roman":"romayana","cyrillic":["Ромаяна"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156250,"lang":"mn","bichig":"ᠷᠣᠮᠠᠽᠠᠨ","roman":"romazan","cyrillic":["Ромазан"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":192522,"lang":"mn","bichig":"ᠷᠣᠮᠢᠶ\u180Eᠠ","roman":"romiy-a","cyrillic":["Ромия"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192521,"lang":"mn","bichig":"ᠷᠣᠮᠢᠶᠤ\u180B","roman":"romiyu1","cyrillic":["Ромео"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222783,"lang":"mn","bichig":"ᠷᠣᠮᠧᠣ\u180B ᠵᠦᠯᠧᠲ\u180Bᠲ\u180Bᠠ ᠬᠣᠶᠠᠷ","roman":"romēo1 ǰülēt1t1a qoyar","cyrillic":["Ромео Жульетта хоёр","Ромео Жульетта"],"en":"Romeo and Juliet","kind":"name","names":["book"],"status":"unchecked"}
+{"id":222784,"lang":"mn","bichig":"ᠷᠣᠮᠧᠨ\u180B ᠷᠣᠯᠯᠠᠨ\u180B","roman":"romēn1 rollan1","cyrillic":["Ромен Роллан"],"en":"Romain Rolland","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":53211,"lang":"mn","bichig":"ᠷᠣᠮᠪ","roman":"romb","cyrillic":["ромб"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192520,"lang":"mn","bichig":"ᠷᠣᠮᠪᠣ","roman":"rombo","cyrillic":["Ромбо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53212,"lang":"mn","bichig":"ᠷᠣᠮᠪᠤ","roman":"rombu","cyrillic":["ромбо"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1511,6 +1618,7 @@
 {"id":192505,"lang":"mn","bichig":"ᠷᠣᠯᠪᠢᠪᠤᠳ\u180B","roman":"rolbibud1","cyrillic":["Ролбийбуд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":190496,"lang":"mn","bichig":"ᠷᠣᠯᠪᠢᠳᠣᠷᠵᠢ","roman":"rolbidorǰi","cyrillic":["Орилбийдорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192504,"lang":"mn","bichig":"ᠷᠣᠯᠪᠢᠳᠣᠷᠵᠢ","roman":"rolbidorǰi","cyrillic":["Ролбидорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222785,"lang":"mn","bichig":"ᠷᠣᠯᠪᠢᠳᠣᠷᠵᠢ","roman":"rolbidorǰi","cyrillic":["Ролбийдорж"],"en":"Rolpai Dorje","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":127808,"lang":"mn","bichig":"ᠷᠣᠯᠪᠢᠴᠣᠣᠳᠣᠯ","roman":"rolbičoodol","cyrillic":["Ролбийцоодол"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":190497,"lang":"mn","bichig":"ᠷᠣᠯᠪᠢᠴᠣᠣᠳᠣᠯ","roman":"rolbičoodol","cyrillic":["Орилвийцоодол"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":146865,"lang":"mn","bichig":"ᠷᠣᠯᠬᠠᠭᠠᠨ","roman":"rolqaγan","cyrillic":["Оролхаан"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
@@ -1567,6 +1675,7 @@
 {"id":192514,"lang":"mn","bichig":"ᠷᠣᠯᠮᠠᠷᠰᠦ\u180Bᠷᠦᠩ","roman":"rolmarsü1rüng","cyrillic":["Ролморсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192527,"lang":"mn","bichig":"ᠷᠣᠯᠮᠨ\u180Cᠪᠠᠭᠠᠲᠤᠷ","roman":"rolmn2baγatur","cyrillic":["Роолонбаатар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192512,"lang":"mn","bichig":"ᠷᠣᠯᠯᠠᠨ","roman":"rollan","cyrillic":["Роллан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222786,"lang":"mn","bichig":"ᠷᠣᠯᠯᠰ᠆ᠷᠣᠢᠰ","roman":"rolls=rois","cyrillic":["Роллс-Ройс","Роллс Ройс","Роллс-ройс"],"en":"Rolls-Royce","kind":"name","names":["company"],"status":"unchecked"}
 {"id":190552,"lang":"mn","bichig":"ᠷᠣᠯᠴᠢᠮ\u180Eᠠ","roman":"rolčim-a","cyrillic":["Оролчмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127812,"lang":"mn","bichig":"ᠷᠣᠯᠵᠠᠨ","roman":"rolǰan","cyrillic":["Ролжин","Оролжин"],"kind":"name","names":["person"],"origin":["bo"],"bearers":8,"status":"unchecked"}
 {"id":190545,"lang":"mn","bichig":"ᠷᠣᠯᠵᠠᠨ","roman":"rolǰan","cyrillic":["Оролжан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1585,17 +1694,38 @@
 {"id":192509,"lang":"mn","bichig":"ᠷᠣᠯᠵᠠᠳᠮ\u180Eᠠ","roman":"rolǰadm-a","cyrillic":["Ролзолдмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127811,"lang":"mn","bichig":"ᠷᠣᠯᠵᠢᠳ","roman":"rolǰid","cyrillic":["Ролжид","Оролжид"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
 {"id":190546,"lang":"mn","bichig":"ᠷᠣᠯᠵᠢᠳᠰᠦ\u180Bᠷᠦᠩ","roman":"rolǰidsü1rüng","cyrillic":["Оролжидсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222787,"lang":"mn","bichig":"ᠷᠣᠰᠠᠲ\u180Bᠣᠮ","roman":"rosat1om","cyrillic":["Росатом"],"en":"Rosatom","kind":"name","names":["company"],"status":"unchecked"}
+{"id":222788,"lang":"mn","bichig":"ᠷᠣᠰᠠᠷᠢᠣ\u180B","roman":"rosario1","cyrillic":["Росарио"],"en":"Rosario","kind":"name","names":["city"],"within":{"city":[108831]},"status":"unchecked"}
+{"id":222789,"lang":"mn","bichig":"ᠷᠣᠰᠨᠧᠹᠲ\u180Bᠢ","roman":"rosnēft1i","cyrillic":["Роснефть"],"en":"Rosneft","kind":"name","names":["company"],"status":"unchecked"}
+{"id":222790,"lang":"mn","bichig":"ᠷᠣᠰᠰᠢᠨᠢ","roman":"rossini","cyrillic":["Россини"],"en":"Gioachino Rossini","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222791,"lang":"mn","bichig":"ᠷᠣᠰᠲ\u180Bᠣᠸ","roman":"rost1ow","cyrillic":["Ростов"],"en":"Rostov","kind":"name","names":["city","province"],"within":{"city":[109182],"province":[109182]},"status":"unchecked"}
+{"id":222792,"lang":"mn","bichig":"ᠷᠣᠰᠲ\u180Bᠣᠸ᠆ᠨᠠ᠆ᠳᠣᠨᠤ","roman":"rost1ow=na=donu","cyrillic":["Ростов-на-Дону"],"en":"Rostov-on-Don","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
+{"id":222793,"lang":"mn","bichig":"ᠷᠣᠰᠲ\u180Bᠣᠻ","roman":"rost1okh","cyrillic":["Росток"],"en":"Rostock","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
+{"id":222794,"lang":"mn","bichig":"ᠷᠣᠰᠲ\u180Bᠧᠾ","roman":"rost1ēh","cyrillic":["Ростех"],"en":"Rostec","kind":"name","names":["company"],"status":"unchecked"}
+{"id":222795,"lang":"mn","bichig":"ᠷᠣᠰᠻᠣᠰᠮᠣᠰ","roman":"roskhosmos","cyrillic":["Роскосмос"],"en":"Roscosmos","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":192536,"lang":"mn","bichig":"ᠷᠣᠱᠠᠨ","roman":"rošan","cyrillic":["Рошан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53214,"lang":"mn","bichig":"ᠷᠣᠲ","roman":"rot","cyrillic":["рот"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53215,"lang":"mn","bichig":"ᠷᠣᠲ\u180Bᠠᠷᠢ","roman":"rot1ari","cyrillic":["ротари"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222796,"lang":"mn","bichig":"ᠷᠣᠲ\u180Bᠠᠷᠢ ᠻᠯᠦ\u180Bᠪ","roman":"rot1ari khlü1b","cyrillic":["Ротари Клуб"],"en":"Rotary Club","kind":"name","names":["organization"],"status":"unchecked"}
+{"id":222797,"lang":"mn","bichig":"ᠷᠣᠲ\u180Bᠲ\u180Bᠧᠷᠳᠠᠮ","roman":"rot1t1ērdam","cyrillic":["Роттердам"],"en":"Rotterdam","kind":"name","names":["city"],"within":{"city":[109136]},"status":"unchecked"}
+{"id":222798,"lang":"mn","bichig":"ᠷᠣᠳ\u180B᠆ᠠᠢᠯᠧᠨ\u180Bᠳ\u180B","roman":"rod1=ailēn1d1","cyrillic":["Род-Айленд","Рөүд-Айленд"],"en":"Rhode Island","kind":"name","names":["province"],"within":{"province":[109266]},"status":"unchecked"}
+{"id":222799,"lang":"mn","bichig":"ᠷᠣᠳᠢ","roman":"rodi","cyrillic":["роди"],"en":"rhodium","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222800,"lang":"mn","bichig":"ᠷᠣᠳᠣᠰ","roman":"rodos","cyrillic":["Родос"],"en":"Rhodes","kind":"name","names":["island"],"within":{"island":[108987]},"status":"unchecked"}
+{"id":222801,"lang":"mn","bichig":"ᠷᠣᠴᠧᠰᠲ\u180Bᠧᠷ","roman":"ročēst1ēr","cyrillic":["Рочестер"],"en":"Rochester","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":192486,"lang":"mn","bichig":"ᠷᠣᠵᠧᠷ","roman":"roǰēr","cyrillic":["Рожер"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53216,"lang":"mn","bichig":"ᠷᠣᠶᠠᠯᠢ","roman":"royali","cyrillic":["рояль"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192485,"lang":"mn","bichig":"ᠷᠣᠶᠧᠽᠠ","roman":"royēza","cyrillic":["Роеза"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53217,"lang":"mn","bichig":"ᠷᠣᠷᠤᠮ\u180Eᠠ","roman":"rorum-a","cyrillic":["ророма"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53218,"lang":"mn","bichig":"ᠷᠣᠸᠠᠭᠢᠨᠢ","roman":"rowaγini","cyrillic":["Роваагинь"],"en":"Rohini","kind":"name","names":["constellation"],"status":"unchecked"}
 {"id":192477,"lang":"mn","bichig":"ᠷᠣᠸᠠᠽᠧᠳ\u180B","roman":"rowazēd1","cyrillic":["Ровазэд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222802,"lang":"mn","bichig":"ᠷᠣᠸᠨᠣ\u180B","roman":"rowno1","cyrillic":["Ровно","Ривне"],"en":"Rivne","kind":"name","names":["city","province"],"within":{"city":[109261],"province":[109261]},"status":"unchecked"}
+{"id":222803,"lang":"mn","bichig":"ᠷᠣᠻ","roman":"rokh","cyrillic":["рок"],"en":"rock music","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222804,"lang":"mn","bichig":"ᠷᠣᠻ ᠬᠠᠮᠲᠤᠯᠢᠭ","roman":"rokh qamtuliγ","cyrillic":["рок хамтлаг"],"en":"rock band","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222805,"lang":"mn","bichig":"ᠷᠣᠻᠣᠰᠰᠣᠸᠰᠻᠢ","roman":"rokhossowskhi","cyrillic":["Рокоссовский"],"en":"Konstantin Rokossovsky","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222806,"lang":"mn","bichig":"ᠷᠣᠻᠻᠢ","roman":"rokhkhi","cyrillic":["Рокки","Роки"],"en":"Rocky Mountains","kind":"name","names":["range"],"within":{"range":[108883,109266]},"status":"unchecked"}
 {"id":192501,"lang":"mn","bichig":"ᠷᠣᠻᠻᠦᠳᠡᠮᠦᠵᠢᠨ","roman":"rokhkhüdemüǰin","cyrillic":["Роккотэмүүжин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127805,"lang":"mn","bichig":"ᠷᠣᠽᠠ","roman":"roza","cyrillic":["Роза","Ороозой"],"kind":"name","names":["person"],"origin":["kk","ru"],"bearers":432,"status":"unchecked"}
+{"id":222807,"lang":"mn","bichig":"ᠷᠣᠽᠠ ᠯᠶᠦ\u180Bᠻᠰᠧᠮᠪᠦ\u180Bᠷᠭ","roman":"roza lyü1khsēmbü1rg","cyrillic":["Роза Люксембург"],"en":"Rosa Luxemburg","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":139359,"lang":"mn","bichig":"ᠷᠣᠽᠠᠭᠦ\u180Bᠯ","roman":"rozaγü1l","cyrillic":["Розагүл"],"kind":"name","names":["person"],"bearers":18,"status":"unchecked"}
 {"id":156247,"lang":"mn","bichig":"ᠷᠣᠽᠠᠭᠦ\u180Bᠯ","roman":"rozaγü1l","cyrillic":["Розагүль"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":192488,"lang":"mn","bichig":"ᠷᠣᠽᠠᠯᠪᠠ","roman":"rozalba","cyrillic":["Розалба"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1640,35 +1770,49 @@
 {"id":192537,"lang":"mn","bichig":"ᠷᠤᠶ\u180Eᠠ","roman":"ruy-a","cyrillic":["Роя"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192538,"lang":"mn","bichig":"ᠷᠤᠶᠠᠯᠢ","roman":"ruyali","cyrillic":["Рояль"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192500,"lang":"mn","bichig":"ᠷᠤᠻᠻᠠ","roman":"rukhkha","cyrillic":["Рокка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222808,"lang":"mn","bichig":"ᠷᠦ\u180Aᠠᠨ\u180B","roman":"rü_an1","cyrillic":["Руан"],"en":"Rouen","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
 {"id":109184,"lang":"mn","bichig":"ᠷᠦ\u180Aᠠᠨ\u180Bᠳᠠ","roman":"rü_an1da","cyrillic":["Руанда"],"en":"Rwanda","kind":"name","names":["country"],"code":"RW","status":"unchecked"}
+{"id":222809,"lang":"mn","bichig":"ᠷᠦ\u180Aᠠᠨ\u180Bᠳᠠ\u180Eᠶᠢᠨ ᠢᠷᠭᠡᠨ\u180Eᠦ ᠳᠠᠢᠨ","roman":"rü_an1da-yin irgen-ü dain","cyrillic":["Руандагийн иргэний дайн"],"en":"Rwandan Civil War","kind":"name","names":["event"],"status":"unchecked"}
 {"id":156293,"lang":"mn","bichig":"ᠷᠦᠧᠦᠰ","roman":"rüēüs","cyrillic":["Рөүс"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":192817,"lang":"mn","bichig":"ᠷᠦᠨᠠ","roman":"rüna","cyrillic":["Рүна"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192555,"lang":"mn","bichig":"ᠷᠦᠨᠠᠯᠲᠤ","roman":"rünaltu","cyrillic":["Руналдо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222810,"lang":"mn","bichig":"ᠷᠦᠨᠢ ᠪᠢᠴᠢᠭ","roman":"rüni bičig","cyrillic":["руни бичиг"],"en":"runic script","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":192542,"lang":"mn","bichig":"ᠷᠦᠪᠠᠢ","roman":"rübai","cyrillic":["Рубай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222811,"lang":"mn","bichig":"ᠷᠦᠪᠢᠨ\u180B","roman":"rübin1","cyrillic":["рубин"],"en":"ruby","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222812,"lang":"mn","bichig":"ᠷᠦᠪᠢᠳᠢ","roman":"rübidi","cyrillic":["рубиди"],"en":"rubidium","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222813,"lang":"mn","bichig":"ᠷᠦᠪᠧ","roman":"rübē","cyrillic":["Рубе"],"en":"Roubaix","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
 {"id":156251,"lang":"mn","bichig":"ᠷᠦᠪᠧᠨ","roman":"rübēn","cyrillic":["Рубэн"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":222814,"lang":"mn","bichig":"ᠷᠦᠪᠧᠨ\u180Bᠰ","roman":"rübēn1s","cyrillic":["Рубенс"],"en":"Peter Paul Rubens","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":53220,"lang":"mn","bichig":"ᠷᠦᠪᠯᠢ","roman":"rübli","cyrillic":["рубль"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192814,"lang":"mn","bichig":"ᠷᠦᠪᠵᠢᠷ","roman":"rübǰir","cyrillic":["Рүвжир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222815,"lang":"mn","bichig":"ᠷᠦᠪᠷᠦ\u180Bᠻ","roman":"rübrü1kh","cyrillic":["Рубрук"],"en":"William of Rubruck","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222816,"lang":"mn","bichig":"ᠷᠦᠫᠢ","roman":"rüpi","cyrillic":["рупи"],"en":"rupee, rupiah","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192561,"lang":"mn","bichig":"ᠷᠦᠬᠠᠶᠠᠲ","roman":"rükayat","cyrillic":["Рухаят"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127828,"lang":"mn","bichig":"ᠷᠦᠬᠢᠶ\u180Eᠠ","roman":"rükiy-a","cyrillic":["Рухия"],"kind":"name","names":["person"],"origin":["kk"],"bearers":45,"status":"unchecked"}
 {"id":149965,"lang":"mn","bichig":"ᠷᠦᠬᠢᠶ\u180Eᠠ","roman":"rükiy-a","cyrillic":["Рухияа"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":192562,"lang":"mn","bichig":"ᠷᠦᠭᠢᠶᠧ","roman":"rügiyē","cyrillic":["Рухие"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53221,"lang":"mn","bichig":"ᠷᠦᠮᠢᠨ\u180B","roman":"rümin1","cyrillic":["румын"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":53221,"lang":"mn","bichig":"ᠷᠦᠮᠢᠨ\u180B","roman":"rümin1","cyrillic":["румын"],"en":"Romanian","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":109178,"lang":"mn","bichig":"ᠷᠦᠮᠢᠨ\u180B","roman":"rümin1","cyrillic":["Румын"],"en":"Romania","kind":"name","names":["country"],"code":"RO","status":"unchecked"}
 {"id":109179,"lang":"mn","bichig":"ᠷᠦᠮᠢᠨ\u180B ᠤᠯᠤᠰ","roman":"rümin1 ulus","cyrillic":["Румын Улс"],"en":"Romania","kind":"name","names":["country"],"code":"RO","status":"unchecked"}
 {"id":192554,"lang":"mn","bichig":"ᠷᠦᠮᠢᠰᠠ","roman":"rümisa","cyrillic":["Румиса"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192553,"lang":"mn","bichig":"ᠷᠦᠮᠧᠨ","roman":"rümēn","cyrillic":["Румен"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192552,"lang":"mn","bichig":"ᠷᠦᠯᠮ\u180Eᠠ","roman":"rülm-a","cyrillic":["Рулмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222817,"lang":"mn","bichig":"ᠷᠦᠰᠢᠨ","roman":"rüsin","cyrillic":["русин"],"en":"Rusyn","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
 {"id":149964,"lang":"mn","bichig":"ᠷᠦᠰᠢᠶ\u180Eᠠ","roman":"rüsiy-a","cyrillic":["Русия"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
+{"id":222818,"lang":"mn","bichig":"ᠷᠦᠰᠧ","roman":"rüsē","cyrillic":["Русе"],"en":"Ruse","kind":"name","names":["city","province"],"within":{"city":[108853],"province":[108853]},"status":"unchecked"}
 {"id":192557,"lang":"mn","bichig":"ᠷᠦᠰᠧᠧᠯᠯ","roman":"rüsēēll","cyrillic":["Русвелл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192556,"lang":"mn","bichig":"ᠷᠦᠰᠨᠨᠠ","roman":"rüsnna","cyrillic":["Русана"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":127827,"lang":"mn","bichig":"ᠷᠦᠰᠯᠠᠨ","roman":"rüslan","cyrillic":["Руслан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":304,"status":"unchecked"}
 {"id":156252,"lang":"mn","bichig":"ᠷᠦᠰᠯᠠᠨ\u180Bᠪᠧᠻ","roman":"rüslan1bēkh","cyrillic":["Русланбек"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":192558,"lang":"mn","bichig":"ᠷᠦᠰᠯᠠᠨᠬᠦ\u180Bᠦ","roman":"rüslankü1ü","cyrillic":["Русланхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222819,"lang":"mn","bichig":"ᠷᠦᠰᠰᠣ\u180B","roman":"rüsso1","cyrillic":["Руссо"],"en":"Jean-Jacques Rousseau","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192559,"lang":"mn","bichig":"ᠷᠦᠰᠲ\u180Bᠠᠮ","roman":"rüst1am","cyrillic":["Рустам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":139135,"lang":"mn","bichig":"ᠷᠦᠰᠲᠧᠮ","roman":"rüstēm","cyrillic":["Рүстем"],"kind":"name","names":["person"],"bearers":20,"status":"unchecked"}
 {"id":140506,"lang":"mn","bichig":"ᠷᠦᠰᠲᠧᠮ","roman":"rüstēm","cyrillic":["Рустем"],"kind":"name","names":["person"],"bearers":12,"status":"unchecked"}
 {"id":192819,"lang":"mn","bichig":"ᠷᠦᠰᠲᠧᠮ","roman":"rüstēm","cyrillic":["Рүстэм"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":141569,"lang":"mn","bichig":"ᠷᠦᠲ","roman":"rüt","cyrillic":["Рут"],"kind":"name","names":["person"],"bearers":9,"status":"unchecked"}
+{"id":222820,"lang":"mn","bichig":"ᠷᠦᠲ\u180Bᠦ\u180Bᠯ","roman":"rüt1ü1l","cyrillic":["рутул"],"en":"Rutul","kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
+{"id":222821,"lang":"mn","bichig":"ᠷᠦᠲ\u180Bᠧᠨᠢ","roman":"rüt1ēni","cyrillic":["рутени"],"en":"ruthenium","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192545,"lang":"mn","bichig":"ᠷᠦᠲᠤᠯᠹᠲᠡᠮᠦᠵᠢᠨ","roman":"rütulftemüǰin","cyrillic":["Рудолфтэмүүжин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192544,"lang":"mn","bichig":"ᠷᠦᠳᠠ","roman":"rüda","cyrillic":["Руда"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192820,"lang":"mn","bichig":"ᠷᠦᠵᠠᠭᠠᠷ\u180Eᠠ","roman":"rüǰagar-a","cyrillic":["Рүүзагар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1684,9 +1828,12 @@
 {"id":192548,"lang":"mn","bichig":"ᠷᠦᠻᠢᠶᠠ","roman":"rükhiya","cyrillic":["Рукияа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192546,"lang":"mn","bichig":"ᠷᠦᠽᠠᠨᠨᠠ","roman":"rüzanna","cyrillic":["Рузанна"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192821,"lang":"mn","bichig":"ᠷᠦᠽᠡ","roman":"rüze","cyrillic":["Рүүзээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222822,"lang":"mn","bichig":"ᠷᠦᠾᠣᠯᠯᠠ ᠾᠣᠮᠧᠢᠨᠢ","roman":"rüholla homēini","cyrillic":["Рухолла Хомейни"],"en":"Ruhollah Khomeini","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":146948,"lang":"mn","bichig":"ᠷᠦᠾᠶ\u180Eᠠ","roman":"rühy-a","cyrillic":["Рухяа"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":53223,"lang":"mn","bichig":"ᠷᠧ","roman":"rē","cyrillic":["ре"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192798,"lang":"mn","bichig":"ᠷᠧ","roman":"rē","cyrillic":["Рээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222823,"lang":"mn","bichig":"ᠷᠧᠠᠯ","roman":"rēal","cyrillic":["реал"],"en":"real, currency of Brazil","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222824,"lang":"mn","bichig":"ᠷᠧᠠᠯ ᠮᠠᠳ\u180Bᠷᠢᠳ\u180B","roman":"rēal mad1rid1","cyrillic":["Реал Мадрид"],"en":"Real Madrid","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":53224,"lang":"mn","bichig":"ᠷᠧᠠᠯᠢᠰᠮ","roman":"rēalism","cyrillic":["реализм"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53225,"lang":"mn","bichig":"ᠷᠧᠠᠻᠲ\u180Bᠣᠷ","roman":"rēakht1or","cyrillic":["реактор"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53226,"lang":"mn","bichig":"ᠷᠧᠠᠻᠼ","roman":"rēakhc","cyrillic":["реакц"],"kind":"word","pos":["noun"],"status":"unchecked"}
@@ -1697,15 +1844,22 @@
 {"id":192639,"lang":"mn","bichig":"ᠷᠧᠢᠢᠴᠢᠯ","roman":"rēiičil","cyrillic":["Рэйчил"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192636,"lang":"mn","bichig":"ᠷᠧᠢᠢᠸᠠᠨᠵᠣᠷᠢᠭ","roman":"rēiiwanǰorig","cyrillic":["Рэйанзориг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192279,"lang":"mn","bichig":"ᠷᠧᠢᠢᠻᠠᠨ","roman":"rēiikhan","cyrillic":["Рейкан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222825,"lang":"mn","bichig":"ᠷᠧᠢᠮᠰ","roman":"rēims","cyrillic":["Реймс"],"en":"Reims","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
+{"id":222826,"lang":"mn","bichig":"ᠷᠧᠢᠻᠢᠶᠠᠸᠢᠻ","roman":"rēikhiyawikh","cyrillic":["Рейкьявик"],"en":"Reykjavík","kind":"name","names":["capital"],"within":{"capital":[109021]},"status":"unchecked"}
+{"id":222827,"lang":"mn","bichig":"ᠷᠧᠢᠾᠰᠲ\u180Bᠠᠭ","roman":"rēihst1ag","cyrillic":["Рейхстаг"],"en":"Reichstag","kind":"name","names":["organization"],"status":"unchecked"}
 {"id":192269,"lang":"mn","bichig":"ᠷᠧᠧᠠᠨ\u180Bᠪᠠᠲᠤ᠆ᠣᠷᠭᠢᠯ","roman":"rēēan1batu=orgil","cyrillic":["Ревэнбат-Оргил"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192807,"lang":"mn","bichig":"ᠷᠧᠧᠲᠧᠧ","roman":"rēētēē","cyrillic":["Рээтэв"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":146933,"lang":"mn","bichig":"ᠷᠧᠨ","roman":"rēn","cyrillic":["Рен"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
+{"id":222828,"lang":"mn","bichig":"ᠷᠧᠨ\u180B\u180Aᠨ\u180B","roman":"rēn1_n1","cyrillic":["Ренн"],"en":"Rennes","kind":"name","names":["city"],"within":{"city":[108958]},"status":"unchecked"}
 {"id":192284,"lang":"mn","bichig":"ᠷᠧᠨ\u180Bᠳᠢᠭᠧᠯᠧᠨ","roman":"rēn1digēlēn","cyrillic":["Рендихелен"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192287,"lang":"mn","bichig":"ᠷᠧᠨ\u180Bᠵᠠᠨ\u180C\u180Eᠠ","roman":"rēn1ǰan2-a","cyrillic":["Рензанаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192288,"lang":"mn","bichig":"ᠷᠧᠨ\u180Bᠽᠤ\u180B᠆ᠠᠨᠡᠨᠳᠠ","roman":"rēn1zu1=anenda","cyrillic":["Рензо-Ананд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192289,"lang":"mn","bichig":"ᠷᠧᠨ\u180Cᠨᠢᠮ\u180Eᠠ","roman":"rēn2nim-a","cyrillic":["Ренням"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":156220,"lang":"mn","bichig":"ᠷᠧᠨᠠ","roman":"rēna","cyrillic":["Рена"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":156268,"lang":"mn","bichig":"ᠷᠧᠨᠠ","roman":"rēna","cyrillic":["Рэна"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
+{"id":222829,"lang":"mn","bichig":"ᠷᠧᠨᠢ","roman":"rēni","cyrillic":["рени"],"en":"rhenium","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222830,"lang":"mn","bichig":"ᠷᠧᠨᠣ\u180B","roman":"rēno1","cyrillic":["Рено"],"en":"Renault","kind":"name","names":["company"],"status":"unchecked"}
+{"id":222831,"lang":"mn","bichig":"ᠷᠧᠨᠦ\u180Bᠠᠷ","roman":"rēnü1ar","cyrillic":["Ренуар"],"en":"Pierre-Auguste Renoir","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":156221,"lang":"mn","bichig":"ᠷᠧᠨᠧ","roman":"rēnē","cyrillic":["Рене"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":192793,"lang":"mn","bichig":"ᠷᠧᠨᠧ","roman":"rēnē","cyrillic":["Рэнээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192285,"lang":"mn","bichig":"ᠷᠧᠨᠧᠧᠬᠤᠯᠠᠨ","roman":"rēnēēkulan","cyrillic":["Ренеехулан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1713,20 +1867,25 @@
 {"id":192581,"lang":"mn","bichig":"ᠷᠧᠪᠦᠵᠢᠨ","roman":"rēbüǰin","cyrillic":["Рэбоожин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":146932,"lang":"mn","bichig":"ᠷᠧᠪᠧᠻᠠ","roman":"rēbēkha","cyrillic":["Ребека"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":192268,"lang":"mn","bichig":"ᠷᠧᠪᠼᠧᠧ","roman":"rēbcēē","cyrillic":["Ребцев"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222832,"lang":"mn","bichig":"ᠷᠧᠫ","roman":"rēp","cyrillic":["рэп"],"en":"rap","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192344,"lang":"mn","bichig":"ᠷᠧᠫᠢᠨ","roman":"rēpin","cyrillic":["Репин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192804,"lang":"mn","bichig":"ᠷᠧᠫᠢᠯ","roman":"rēpil","cyrillic":["Рээпил"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192805,"lang":"mn","bichig":"ᠷᠧᠫᠢᠯ","roman":"rēpil","cyrillic":["Рээпэл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222833,"lang":"mn","bichig":"ᠷᠧᠫᠧᠷ","roman":"rēpēr","cyrillic":["рэпер"],"en":"rapper","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192270,"lang":"mn","bichig":"ᠷᠧᠭᠠᠯᠢ","roman":"rēgali","cyrillic":["Регали"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":108343,"lang":"mn","bichig":"ᠷᠧᠭᠢᠰᠲ\u180Bᠧᠷ\u180Eᠦᠨ ᠳ\u180Bᠤᠭᠠᠷ","roman":"rēgist1ēr-ün d1uγar","cyrillic":["регистрийн дугаар"],"short":["РД"],"en":"registration number","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":192271,"lang":"mn","bichig":"ᠷᠧᠭᠧᠨ\u180Bᠪᠧᠻ","roman":"rēgēn1bēkh","cyrillic":["Регенбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222834,"lang":"mn","bichig":"ᠷᠧᠭᠧᠨ\u180Bᠰᠪᠦ\u180Bᠷᠭ","roman":"rēgēn1sbü1rg","cyrillic":["Регенсбург"],"en":"Regensburg","kind":"name","names":["city"],"within":{"city":[108921]},"status":"unchecked"}
 {"id":53227,"lang":"mn","bichig":"ᠷᠧᠭᠪᠢ","roman":"rēγbi","cyrillic":["регби"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53228,"lang":"mn","bichig":"ᠷᠧᠭᠭᠢ","roman":"rēγγi","cyrillic":["регги"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192640,"lang":"mn","bichig":"ᠷᠧᠮᠠ","roman":"rēma","cyrillic":["Рэма"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192641,"lang":"mn","bichig":"ᠷᠧᠮᠠᠳᠢ","roman":"rēmadi","cyrillic":["Рэмади"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192802,"lang":"mn","bichig":"ᠷᠧᠮᠠᠵᠠᠪ","roman":"rēmaǰab","cyrillic":["Рээмаажав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192803,"lang":"mn","bichig":"ᠷᠧᠮᠧᠨ","roman":"rēmēn","cyrillic":["Рээмэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222835,"lang":"mn","bichig":"ᠷᠧᠮᠪᠷᠠᠨ\u180Bᠳ\u180Bᠲ","roman":"rēmbran1d1t","cyrillic":["Рембрандт","Рембрант"],"en":"Rembrandt","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192281,"lang":"mn","bichig":"ᠷᠧᠮᠬᠠᠨ","roman":"rēmkan","cyrillic":["Ремхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192642,"lang":"mn","bichig":"ᠷᠧᠮᠵᠦ\u180Bᠨ\u180Bᠳᠣᠷᠵᠢ","roman":"rēmǰü1n1dorǰi","cyrillic":["Рэмжундорж"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222836,"lang":"mn","bichig":"ᠷᠧᠰᠢᠹᠢ","roman":"rēsifi","cyrillic":["Ресифи","Ресифе"],"en":"Recife","kind":"name","names":["city"],"within":{"city":[108868]},"status":"unchecked"}
 {"id":192797,"lang":"mn","bichig":"ᠷᠧᠰᠧᠯᠮ\u180Eᠠ","roman":"rēsēlm-a","cyrillic":["Рэсэлмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53229,"lang":"mn","bichig":"ᠷᠧᠰᠲ\u180Bᠤᠷᠠᠨ\u180B","roman":"rēst1uran1","cyrillic":["ресторан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192345,"lang":"mn","bichig":"ᠷᠧᠰᠵᠠᠨ","roman":"rēsǰan","cyrillic":["Ресжан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1736,10 +1895,14 @@
 {"id":53230,"lang":"mn","bichig":"ᠷᠧᠲ\u180Bᠷᠣᠸᠢᠷᠦ\u180Bᠰ","roman":"rēt1rowirü1s","cyrillic":["ретровирус"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53231,"lang":"mn","bichig":"ᠷᠧᠲ\u180Bᠷᠤ\u180B","roman":"rēt1ru1","cyrillic":["ретро"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":192347,"lang":"mn","bichig":"ᠷᠧᠲᠵᠠᠨ","roman":"rētǰan","cyrillic":["Ретжан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222837,"lang":"mn","bichig":"ᠷᠧᠳ\u180Bᠮᠣᠨ\u180Bᠳ\u180B","roman":"rēd1mon1d1","cyrillic":["Редмонд"],"en":"Redmond","kind":"name","names":["city"],"within":{"city":[109266]},"status":"unchecked"}
 {"id":192799,"lang":"mn","bichig":"ᠷᠧᠳᠠ","roman":"rēda","cyrillic":["Рээдаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53232,"lang":"mn","bichig":"ᠷᠧᠳᠠᠻᠲ\u180Bᠣᠷ","roman":"rēdakht1or","cyrillic":["редактор"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222838,"lang":"mn","bichig":"ᠷᠧᠳᠠᠻᠼ\u180Eᠤᠨ ᠥᠭᠦᠯᠡᠯ","roman":"rēdakhc-un ögülel","cyrillic":["редакцын өгүүлэл"],"en":"editorial","kind":"phrase","pos":["noun"],"status":"unchecked"}
+{"id":222839,"lang":"mn","bichig":"ᠷᠧᠳᠢᠩ","roman":"rēding","cyrillic":["Рединг"],"en":"Reading","kind":"name","names":["city"],"within":{"city":[108962]},"status":"unchecked"}
 {"id":192801,"lang":"mn","bichig":"ᠷᠧᠳᠧ","roman":"rēdē","cyrillic":["Рээдээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192800,"lang":"mn","bichig":"ᠷᠧᠳᠧᠨ","roman":"rēdēn","cyrillic":["Рээдэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222840,"lang":"mn","bichig":"ᠷᠧᠵᠠᠢᠨᠠ","roman":"rēǰaina","cyrillic":["Режайна"],"en":"Regina","kind":"name","names":["city"],"within":{"city":[108883]},"status":"unchecked"}
 {"id":192630,"lang":"mn","bichig":"ᠷᠧᠵᠠᠨᠠᠲ","roman":"rēǰanat","cyrillic":["Рэжанат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192273,"lang":"mn","bichig":"ᠷᠧᠵᠠᠯ","roman":"rēǰal","cyrillic":["Режал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192631,"lang":"mn","bichig":"ᠷᠧᠵᠢᠨ\u180C\u180Eᠡ","roman":"rēǰin2-e","cyrillic":["Рэжнээ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -1751,12 +1914,21 @@
 {"id":192343,"lang":"mn","bichig":"ᠷᠧᠶᠤ","roman":"rēyu","cyrillic":["Рео"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":109177,"lang":"mn","bichig":"ᠷᠧᠶᠦ\u180Bᠨᠢᠣᠨ\u180B","roman":"rēyü1nion1","cyrillic":["Реюньон","Реюнион"],"en":"Réunion","kind":"name","names":["country"],"code":"RE","status":"unchecked"}
 {"id":192795,"lang":"mn","bichig":"ᠷᠧᠷᠧᠭᠦ\u180Bᠦ","roman":"rērēgü1ü","cyrillic":["Рэрээхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222841,"lang":"mn","bichig":"ᠷᠧᠸᠮᠠᠲ\u180Bᠢᠰᠮ","roman":"rēwmat1ism","cyrillic":["ревматизм"],"en":"rheumatism","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222842,"lang":"mn","bichig":"ᠷᠧᠹᠧᠷᠧᠨ\u180Bᠳᠦ\u180Bᠮ","roman":"rēfērēn1dü1m","cyrillic":["референдум"],"en":"referendum","kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53233,"lang":"mn","bichig":"ᠷᠧᠹᠯᠧᠻᠰ","roman":"rēflēkhs","cyrillic":["рефлекс"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222843,"lang":"mn","bichig":"ᠷᠧᠻᠣᠷᠳ\u180B","roman":"rēkhord1","cyrillic":["рекорд"],"en":"record in sport","kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":222844,"lang":"mn","bichig":"ᠷᠧᠻᠰᠧᠮ","roman":"rēkhsēm","cyrillic":["Рексем"],"en":"Wrexham","kind":"name","names":["city"],"within":{"city":[108962]},"status":"unchecked"}
 {"id":156219,"lang":"mn","bichig":"ᠷᠧᠽᠠ","roman":"rēza","cyrillic":["Реза"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":192632,"lang":"mn","bichig":"ᠷᠧᠽᠠᠨ","roman":"rēzan","cyrillic":["Рэзаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53234,"lang":"mn","bichig":"ᠷᠧᠽᠢᠨ\u180B","roman":"rēzin1","cyrillic":["резин"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":192277,"lang":"mn","bichig":"ᠷᠧᠽᠢᠨ\u180Bᠲ\u180Bᠠᠯ","roman":"rēzin1t1al","cyrillic":["Резинтал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222845,"lang":"mn","bichig":"ᠷᠧᠽᠦ\u180Bᠾᠢᠨ\u180B","roman":"rēzü1hin1","cyrillic":["Резухин"],"en":"Boris Rezukhin","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":222846,"lang":"mn","bichig":"ᠷᠧᠽᠧᠷᠹᠣᠷᠳ\u180B","roman":"rēzērford1","cyrillic":["Резерфорд"],"en":"Ernest Rutherford","kind":"name","names":["figure"],"status":"unchecked"}
 {"id":192674,"lang":"mn","bichig":"ᠷᠨᠨᠦᠽ","roman":"rnnüz","cyrillic":["Рэнуз"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192563,"lang":"mn","bichig":"ᠷᠭᠧᠠᠨᠦᠢᠯᠠᠹᠠᠶᠧ","roman":"rgēanüilafayē","cyrillic":["Рхеаанулафае"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":192472,"lang":"mn","bichig":"ᠷᠮᠠᠯᠳᠢ","roman":"rmaldi","cyrillic":["Рмалды"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222847,"lang":"mn","bichig":"ᠷᠵᠧᠸ","roman":"rǰēw","cyrillic":["Ржев"],"en":"Rzhev","kind":"name","names":["city"],"within":{"city":[109182]},"status":"unchecked"}
 {"id":192811,"lang":"mn","bichig":"ᠷᠶᠣ\u180B","roman":"ryo1","cyrillic":["Рё"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
+{"id":222848,"lang":"mn","bichig":"ᠷᠶᠦ\u180Bᠻᠶᠦ\u180B","roman":"ryü1khyü1","cyrillic":["Рюүкюү"],"en":"Ryukyu Kingdom","kind":"name","names":["realm","island"],"within":{"island":[109030]},"status":"unchecked"}
+{"id":222849,"lang":"mn","bichig":"ᠷᠶᠦ\u180Bᠻᠶᠦ\u180B","roman":"ryü1khyü1","cyrillic":["рюүкюү","рюкю"],"en":"Ryukyuan","kind":"word","pos":["noun"],"names":["nation","language"],"status":"unchecked"}
