@@ -1,5 +1,6 @@
-import { setOfNames } from '../sets.ts';
-import { canonicalWord, FIELDS, type Names, type Origin, type Word } from '../words.ts';
+import { onEarth } from '../names.ts';
+import { lies, placesOf, type Lies } from '../within.ts';
+import { canonicalWord, FIELDS, type Names, type Origin, type Pos, type Word } from '../words.ts';
 
 /** What a suggestion proposes: the entry's words, without its number and where it stands. */
 export type Proposal = Omit<Word, 'id' | 'status' | 'reviews'>;
@@ -36,15 +37,21 @@ export function proposalOf(word: Word): Proposal {
  */
 export function keepUnshown(p: Proposal, entry: Proposal & { id?: number }): Proposal {
 	const names = p.names?.length === 1 && p.names[0] === entry.names?.[0] ? entry.names : p.names;
-	const set = setOfNames(names);
-	const person = set === 'people';
+	const person = names?.[0] === 'person';
 	const several = (names?.length ?? 0) > 1;
-	const places = entry.within?.filter((place) => several || place !== entry.id) ?? [];
+	const within = names?.filter(onEarth).flatMap((name) => {
+		// Said to be something else, a place still lies where it did.
+		const known = entry.names?.includes(name)
+			? (entry.within?.[name] ?? [])
+			: placesOf(entry.within).sort((a, b) => a - b);
+		const places = known.filter((place) => several || place !== entry.id);
+		return places.length > 0 ? [[name, places] as const] : [];
+	});
 	return canonicalWord({
 		...p,
 		names,
 		code: names?.includes('country') ? entry.code : undefined,
-		within: set === 'places' && places.length > 0 ? places : undefined,
+		within: within?.length ? Object.fromEntries(within) : undefined,
 		origin: person ? entry.origin : undefined,
 		bearers: person ? entry.bearers : undefined,
 		variantOf: entry.variantOf
@@ -85,7 +92,6 @@ export type FieldDiff =
 				| 'roman'
 				| 'en'
 				| 'kind'
-				| 'pos'
 				| 'code'
 				| 'bearers'
 				| 'unstableN'
@@ -96,9 +102,9 @@ export type FieldDiff =
 			after?: string | number | boolean;
 	  }
 	| ({ field: 'cyrillic' | 'short' } & Lists<string>)
+	| ({ field: 'pos' } & Lists<Pos>)
 	| ({ field: 'names' } & Lists<Names>)
-	/** The numbers of the places it lies in. */
-	| ({ field: 'within' } & Lists<number>)
+	| ({ field: 'within' } & Lists<Lies>)
 	| ({ field: 'origin' } & Lists<Origin>)
 	| ({ field: 'misspellings' } & Lists<Misspelling>);
 
@@ -114,9 +120,17 @@ export function spellingIn(diff: readonly FieldDiff[], side: 'before' | 'after')
 const changeOf = (had: boolean, has: boolean, same: boolean): DiffChange =>
 	!had ? 'added' : !has ? 'removed' : same ? 'same' : 'changed';
 
-/** What tells one item of a list from another: a misspelling by its script. */
-const keyOf = (item: unknown) =>
-	typeof item === 'object' && item !== null ? (item as Misspelling).bichig : item;
+/** What tells one item of a list from another: a misspelling by its script, a place by both. */
+const keyOf = (item: unknown) => {
+	if (typeof item !== 'object' || item === null) return item;
+	return 'place' in item
+		? [(item as Lies).name, (item as Lies).place].join()
+		: (item as Misspelling).bichig;
+};
+
+/** A field's value to compare, where a place lies as a list. */
+const valueOf = (p: Partial<Proposal>, field: keyof Proposal): unknown =>
+	field === 'within' && p.within ? lies(p.within) : p[field];
 
 /**
  * Field by field, what the proposal changes in the entry (`before`, null for a new entry), in
@@ -127,8 +141,8 @@ export function diffProposal(before: Proposal | null, after: Proposal): FieldDif
 	const b: Partial<Proposal> = before ?? {};
 	const out: FieldDiff[] = [];
 	for (const field of PROPOSAL_FIELDS) {
-		const x: unknown = b[field];
-		const y: unknown = after[field];
+		const x = valueOf(b, field);
+		const y = valueOf(after, field);
 		if (x === undefined && y === undefined) continue;
 		if (Array.isArray(x) || Array.isArray(y)) {
 			const was = (x as unknown[] | undefined) ?? [];

@@ -2,6 +2,7 @@
 import initSqlJs from 'sql.js/dist/sql-wasm-browser.js';
 import type { SqlJsStatic, Statement } from 'sql.js';
 import { fullName, type Contributor } from '../../contributors.ts';
+import { lies } from '../../within.ts';
 import type { Word } from '../../words.ts';
 import { sortWords } from './shards.ts';
 
@@ -20,7 +21,6 @@ CREATE TABLE words (
   roman        TEXT NOT NULL,
   en           TEXT,
   kind         TEXT NOT NULL,
-  pos          TEXT,
   code         TEXT,
   bearers      INTEGER,
   status       TEXT NOT NULL,
@@ -52,6 +52,13 @@ CREATE TABLE short (
   PRIMARY KEY (word_id, position)
 ) WITHOUT ROWID;
 
+CREATE TABLE pos (
+  word_id  INTEGER NOT NULL REFERENCES words (id),
+  position INTEGER NOT NULL,
+  pos      TEXT NOT NULL,
+  PRIMARY KEY (word_id, position)
+) WITHOUT ROWID;
+
 CREATE TABLE names (
   word_id INTEGER NOT NULL REFERENCES words (id),
   name_of TEXT NOT NULL,
@@ -60,8 +67,9 @@ CREATE TABLE names (
 
 CREATE TABLE lies_in (
   word_id  INTEGER NOT NULL REFERENCES words (id),
+  name_of  TEXT NOT NULL,
   place_id INTEGER NOT NULL REFERENCES words (id),
-  PRIMARY KEY (word_id, place_id)
+  PRIMARY KEY (word_id, name_of, place_id)
 ) WITHOUT ROWID;
 
 CREATE TABLE origin (
@@ -182,12 +190,13 @@ export async function openSqlite(
 		return { count, size: count * bytes };
 	};
 	db.exec('BEGIN');
-	const word = prepare('INSERT INTO words VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+	const word = prepare('INSERT INTO words VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
 	const review = prepare('INSERT INTO reviews VALUES (?, ?, ?, ?, ?)');
 	const cyrillic = prepare('INSERT INTO cyrillic VALUES (?, ?, ?)');
 	const short = prepare('INSERT INTO short VALUES (?, ?, ?)');
+	const partOfSpeech = prepare('INSERT INTO pos VALUES (?, ?, ?)');
 	const name = prepare('INSERT INTO names VALUES (?, ?)');
-	const liesIn = prepare('INSERT INTO lies_in VALUES (?, ?)');
+	const liesIn = prepare('INSERT INTO lies_in VALUES (?, ?, ?)');
 	const origin = prepare('INSERT INTO origin VALUES (?, ?, ?)');
 	const miss = prepare('INSERT INTO misspellings VALUES (?, ?, ?)');
 	const person = prepare('INSERT INTO contributors VALUES (?, ?, ?, ?, ?)');
@@ -203,7 +212,6 @@ export async function openSqlite(
 					w.roman,
 					w.en ?? null,
 					w.kind,
-					w.pos ?? null,
 					w.code ?? null,
 					w.bearers ?? null,
 					w.status,
@@ -214,8 +222,9 @@ export async function openSqlite(
 				w.reviews?.forEach((r, i) => review.run([w.id, i + 1, r.by, r.date, r.basis]));
 				w.cyrillic.forEach((c, i) => cyrillic.run([w.id, i + 1, c]));
 				w.short?.forEach((s, i) => short.run([w.id, i + 1, s]));
+				w.pos?.forEach((p, i) => partOfSpeech.run([w.id, i + 1, p]));
 				for (const n of w.names ?? []) name.run([w.id, n]);
-				for (const place of w.within ?? []) liesIn.run([w.id, place]);
+				for (const { name: of, place } of lies(w.within)) liesIn.run([w.id, of, place]);
 				w.origin?.forEach((lang, i) => origin.run([w.id, i + 1, lang]));
 				for (const m of w.misspellings ?? []) miss.run([w.id, m.bichig, m.roman]);
 			}

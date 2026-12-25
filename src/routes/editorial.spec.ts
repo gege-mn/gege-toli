@@ -155,7 +155,7 @@ describe('/w/[id]/suggest', () => {
 				bichig: '',
 				roman: 'čaγasu',
 				cyrillic: ['цаас', ' Цаасан ', ''],
-				kind: 'stem',
+				kind: 'word',
 				pos: '',
 				unstableN: '1',
 				misspellingRoman: ['', 'čaγas'],
@@ -189,7 +189,7 @@ describe('/w/[id]/suggest', () => {
 				bichig: ijm.bichig,
 				roman: 'something else',
 				cyrillic: ['ийм', 'иймэрхүү'],
-				kind: 'stem',
+				kind: 'word',
 				misspelling: ijm.misspellings!.map((m) => m.bichig),
 				evidence: 'A newspaper.'
 			}
@@ -203,11 +203,15 @@ describe('/w/[id]/suggest', () => {
 
 	it('takes the fields of a name, and keeps those its form does not have', async () => {
 		const place = await seed(db, word('bulγan', { cyrillic: ['Булган'], names: ['aimag'] }));
-		const river = { names: ['soum' as const, 'river' as const], within: [place], short: ['ОС'] };
+		const river = {
+			names: ['soum' as const, 'river' as const],
+			within: { river: [place] },
+			short: ['ОС']
+		};
 		const id = await seed(db, word('orqun', { cyrillic: ['Орхон'], en: 'Orkhon', ...river }));
 		const post = async (user: number, form: Record<string, string | string[]>) => {
 			const call = { db, path: `/w/${id}/suggest`, params: { id: String(id) }, user: as(user) };
-			const kept = { roman: 'orqun', kind: 'stem', evidence: 'A map.' };
+			const kept = { roman: 'orqun', kind: 'word', evidence: 'A map.' };
 			return act(suggestPage, 'default', { ...call, form: { ...kept, ...form } });
 		};
 		const made = async (a: Promise<Answer>) =>
@@ -216,15 +220,13 @@ describe('/w/[id]/suggest', () => {
 
 		const spellings = { cyrillic: ['Орхон', ' Орхон  гол '] };
 		expect(await made(post(CARA, spellings))).toEqual({
-			...proposal('orqun', { cyrillic: ['Орхон', 'Орхон гол'], en: 'Orkhon' }),
-			...river
+			...proposal('orqun', { cyrillic: ['Орхон', 'Орхон гол'], en: 'Orkhon', ...river })
 		});
 		expect(
 			await made(post(CARL, { cyrillic: ['Орхон'], names: 'river', en: "Orkhon's River" }))
 		).toEqual({
-			...proposal('orqun', { cyrillic: ['Орхон'], en: 'Orkhon’s River' }),
-			names: ['river'],
-			within: [place]
+			...proposal('orqun', { cyrillic: ['Орхон'], en: 'Orkhon’s River', names: ['river'] }),
+			within: { river: [place] }
 		});
 
 		const wrong = { cyrillic: ['орхон'], names: 'river', short: ['1'], en: 'Орхон' };
@@ -233,7 +235,7 @@ describe('/w/[id]/suggest', () => {
 			short: 'short',
 			en: 'english'
 		});
-		expect(failed(await post(REV, { cyrillic: ['Орхон'], names: 'sea' })).errors).toEqual({
+		expect(failed(await post(REV, { cyrillic: ['Орхон'], names: 'swamp' })).errors).toEqual({
 			names: 'choose'
 		});
 	});
@@ -247,28 +249,28 @@ describe('/w/[id]/suggest', () => {
 			errors: { bichig: 'required', cyrillic: 'required', kind: 'choose', evidence: 'required' }
 		});
 		const unreadable = failed(
-			await post({ roman: 'q!!', cyrillic: ['цаас'], kind: 'stem', evidence: 'x' })
+			await post({ roman: 'q!!', cyrillic: ['цаас'], kind: 'word', evidence: 'x' })
 		);
 		expect(unreadable.errors).toEqual({ bichig: 'unreadable' });
 		const same = failed(
 			await post({
 				roman: 'čaγasu',
 				cyrillic: ['цаас'],
-				kind: 'stem',
+				kind: 'word',
 				unstableN: '1',
 				evidence: 'x'
 			})
 		);
 		expect(same.errors).toEqual({ form: 'unchanged' });
 		const wrongScript = failed(
-			await post({ bichig: 'abc', cyrillic: ['цаас'], kind: 'stem', evidence: 'x' })
+			await post({ bichig: 'abc', cyrillic: ['цаас'], kind: 'word', evidence: 'x' })
 		);
 		expect(wrongScript.errors.bichig).toBe('script');
 	});
 
 	it('refuses a second open suggestion on the entry, and past the hourly limit', async () => {
 		await onTsaas();
-		const form = { roman: 'čaγasun', cyrillic: ['цаасан'], kind: 'stem', evidence: 'x' };
+		const form = { roman: 'čaγasun', cyrillic: ['цаасан'], kind: 'word', evidence: 'x' };
 		expect(
 			failed(await act(suggestPage, 'default', { db, path, params, user: as(CARA), form })).errors
 		).toEqual({
@@ -313,7 +315,7 @@ describe('/w/[id]/suggest', () => {
 					bichig: '',
 					roman: 'q!!',
 					cyrillic: ['цаасан'],
-					kind: 'stem',
+					kind: 'word',
 					pos: '',
 					misspellings: [],
 					unstableN: false
@@ -346,7 +348,7 @@ describe('/new', () => {
 				db,
 				path: '/new',
 				user: as(CARA),
-				form: { roman: 'čaγasu', cyrillic: ['цаас'], kind: 'stem' }
+				form: { roman: 'čaγasu', cyrillic: ['цаас'], kind: 'word' }
 			})
 		);
 		expect(checked.duplicates).toEqual([
@@ -357,7 +359,7 @@ describe('/new', () => {
 				db,
 				path: '/new',
 				user: as(CARA),
-				form: { roman: 'abuγ', cyrillic: ['аа'], kind: 'stem' }
+				form: { roman: 'abuγ', cyrillic: ['аа'], kind: 'word' }
 			})
 		);
 		expect(byCyrillic.duplicates.map((d) => [d.id, d.same])).toEqual([[A, ['cyrillic']]]);
@@ -369,14 +371,14 @@ describe('/new', () => {
 			path: '/mn/new',
 			locale: 'mn-MN',
 			user: as(CARA),
-			form: { roman: 'sinekü', cyrillic: ['шинэхэн'], kind: 'stem', evidence: 'Heard and read.' }
+			form: { roman: 'sinekü', cyrillic: ['шинэхэн'], kind: 'word', evidence: 'Heard and read.' }
 		});
 		expect(redirectTo(posted)).toMatch(/^\/mn\/suggestions\/\d+\?done=sent$/);
 		const r = await act(newPage, 'send', {
 			db,
 			path: '/new',
 			user: as(CARL),
-			form: { roman: 'čaγasu', cyrillic: ['цаас'], kind: 'stem', evidence: '' }
+			form: { roman: 'čaγasu', cyrillic: ['цаас'], kind: 'word', evidence: '' }
 		});
 		expect(failed(r).errors).toEqual({ evidence: 'required' });
 		expect(r.kind === 'fail' && r.data.duplicates).toEqual([
@@ -709,7 +711,7 @@ describe('/suggestions/[n]', () => {
 			type: 'word.edit',
 			actor: OWNER,
 			id: TSAAS,
-			doc: { ...entry.word, pos: 'noun' },
+			doc: { ...entry.word, pos: ['noun'] },
 			expectedVersion: entry.version
 		});
 		const data = dataOf<Datas['one']>(await load(onePage, { db, ...at(s.id), user: as(ED) }));
@@ -768,7 +770,7 @@ describe('/review', () => {
 		const p = await base(IIM);
 		const s = await openSuggestion(db, as(CARL), {
 			wordId: IIM,
-			proposal: { ...p, pos: 'pronoun' },
+			proposal: { ...p, pos: ['pronoun'] },
 			evidence: 'x'
 		});
 		await accept(db, as(ED), s.id);
@@ -795,7 +797,7 @@ describe('/review', () => {
 		const older = await onTsaas();
 		const newer = await openSuggestion(db, as(CARL), {
 			wordId: ABDAG,
-			proposal: { ...(await base(ABDAG)), pos: 'noun' },
+			proposal: { ...(await base(ABDAG)), pos: ['noun'] },
 			evidence: 'x'
 		});
 		return [newer.id, older.id];
@@ -899,7 +901,7 @@ describe('/w/[id]/split', () => {
 				db,
 				...at(A),
 				user: as(ED),
-				form: { move: ['аа'], kind: 'stem' }
+				form: { move: ['аа'], kind: 'word' }
 			})
 		);
 		expect(preview.parts.keep.cyrillic).toEqual(['а']);
@@ -910,7 +912,7 @@ describe('/w/[id]/split', () => {
 			user: as(ED),
 			form: {
 				move: ['аа'],
-				kind: 'stem',
+				kind: 'word',
 				reason: 'Two words.',
 				confirm: '1',
 				version: '1'
@@ -926,7 +928,7 @@ describe('/w/[id]/split', () => {
 
 	it('wants something to move, something to stay, a reason and a confirmation', async () => {
 		const post = (form: Record<string, string | string[]>) =>
-			act(splitPage, 'split', { db, ...at(A), user: as(ED), form: { kind: 'stem', ...form } });
+			act(splitPage, 'split', { db, ...at(A), user: as(ED), form: { kind: 'word', ...form } });
 		expect(failed(await post({})).errors).toEqual({
 			parts: 'emptyPart',
 			words: 'required',
@@ -941,7 +943,7 @@ describe('/w/[id]/split', () => {
 
 	it('says of what moves why else the parts’ Cyrillic was refused', async () => {
 		await seed(db, word('ab-a', { cyrillic: ['аа'], variantOf: A }));
-		const form = { move: ['аа'], kind: 'stem', reason: 'Two words.', confirm: '1' };
+		const form = { move: ['аа'], kind: 'word', reason: 'Two words.', confirm: '1' };
 		const r = failed(await act(splitPage, 'split', { db, ...at(A), user: as(ED), form }));
 		expect(r.errors.parts).toBe('variant');
 	});

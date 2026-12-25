@@ -11,21 +11,21 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
-	import { kindLabel, nameLabel, posLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
-	import RadioGroup from '#lib/ui/RadioGroup.svelte';
 	import Segments from '#lib/ui/Segments.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import { sent } from '#lib/ui/submit.ts';
 	import TextArea from '#lib/ui/TextArea.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
 	import { say, type Label } from '#lib/ui/words.ts';
-	import { KINDS, NAMES, POS, type Kind, type Names, type Pos } from '#lib/words.ts';
+	import type { Kind, Names, Pos } from '#lib/words.ts';
+	import { namedThings, wordKinds, wordlyThings } from './choices.ts';
 	import { diffProposal, type Proposal } from './diff.ts';
 	import DiffView from './DiffView.svelte';
 	import { errorText, type FieldErrors } from './errors.ts';
-	import { emptyForm, formOf, proposalFrom, type WordForm } from './form.ts';
+	import { emptyForm, formOf, kindOf, proposalFrom, type WordForm } from './form.ts';
 	import MisspellingRows from './MisspellingRows.svelte';
+	import PosFields from './PosFields.svelte';
 	import SpellingInput from './SpellingInput.svelte';
 	import TextRows from './TextRows.svelte';
 
@@ -69,14 +69,16 @@
 
 	// The fields keep what is typed; a failed post without JavaScript starts again from `start`.
 	const first = untrack(() => start);
-	let what = $state<'word' | 'name'>(first.names ? 'name' : 'word');
-	let names = $state<Names | undefined>(first.names || undefined);
+	const proper = kindOf(first.kind, first.cyrillic, first.names) === 'name';
+	let what = $state<'word' | 'name'>(proper ? 'name' : 'word');
+	let names = $state<Names | undefined>(proper ? first.names || undefined : undefined);
+	let wordly = $state<Names | ''>((!proper && first.names) || '');
 	let cyrillic = $state(rows(first.cyrillic));
 	let bichig = $state(first.bichig);
 	let roman = $state(first.roman);
 	let bichigValid = $state(false);
-	let kind = $state<Kind>(first.kind);
-	let pos = $state<Pos | ''>(first.pos);
+	let kind = $state<Kind>(first.kind === 'name' ? 'word' : first.kind);
+	let pos = $state<Pos[]>([...first.pos]);
 	let unstableN = $state(first.unstableN);
 	let short = $state(rows(first.short));
 	let en = $state(first.en ?? '');
@@ -89,10 +91,17 @@
 	const more = $derived(what === 'word' || (names !== undefined && names !== 'person'));
 
 	// What is not asked of a name, and of a person's, stays as an entry that is one has it.
-	const kept = (is: (names: Proposal['names']) => boolean) =>
-		untrack(() => (base && is(base.names) ? formOf(base) : emptyForm()));
-	const asName = kept((names) => names !== undefined);
-	const asPerson = kept((names) => names?.[0] === 'person');
+	const kept = (is: (entry: Proposal) => boolean) =>
+		untrack(() => (base && is(base) ? formOf(base) : emptyForm()));
+	const asName = kept((entry) => entry.kind === 'name');
+	const asPerson = kept((entry) => entry.names?.[0] === 'person');
+	/** What it is: a phrase as soon as it is written as several words. */
+	const kindNow = $derived(
+		kindOf(
+			kind,
+			cyrillic.map((row) => row.text)
+		)
+	);
 
 	const written = $derived<WordForm>({
 		bichig,
@@ -100,9 +109,9 @@
 		cyrillic: cyrillic.map((row) => row.text),
 		short: more ? short.map((row) => row.text) : asPerson.short,
 		en: more ? en : asPerson.en,
-		kind: what === 'name' ? asName.kind : kind,
-		pos: what === 'name' ? asName.pos : pos,
-		names: what === 'name' ? (names ?? '') : '',
+		kind: what === 'name' ? 'name' : kindNow,
+		pos: what === 'name' ? [] : pos,
+		names: what === 'name' ? (names ?? '') : wordly,
 		misspellings: [...misspellings, misspelling],
 		unstableN: what === 'name' ? asName.unstableN : unstableN
 	});
@@ -136,7 +145,9 @@
 	});
 	const err = (field: keyof FieldErrors) => errorText(wrong[field]);
 	/** A word has no field of what it names for the error of one that was a name. */
-	const top = $derived(err('form') ?? (what === 'word' ? err('names') : undefined));
+	const top = $derived(
+		err('form') ?? (what === 'word' && wordly === '' ? err('names') : undefined)
+	);
 
 	function complete(): boolean {
 		asked = true;
@@ -146,19 +157,13 @@
 	const folded = untrack(
 		() =>
 			misspellings.length > 0 ||
-			(what === 'word' && (first.short?.length || first.en)) ||
+			(what === 'word' && (first.short?.length || first.en || wordly)) ||
 			errors.misspellings ||
 			errors.short ||
 			errors.en
 	);
 
-	const KIND_HINT = { stem: m.ed_kindStemHint, form: m.ed_kindFormHint } as const;
-	const kinds = KINDS.map((k) => ({ value: k, label: kindLabel(k), hint: KIND_HINT[k] }));
-	const poses = [
-		{ value: '' as const, label: m.ed_posNone },
-		...POS.map((p) => ({ value: p, label: posLabel(p) }))
-	];
-	const things = NAMES.map((n) => ({ value: n, label: nameLabel(n) }));
+	const nothing = { value: '' as const, label: m.ed_namesNone };
 </script>
 
 {#snippet others()}
@@ -199,21 +204,21 @@
 		<Select
 			label={m.ed_fieldNames}
 			name="names"
-			options={things}
+			options={[]}
+			groups={namedThings()}
 			bind:value={names}
 			error={err('names')}
 		/>
-		<input type="hidden" name="kind" value={written.kind} />
-		<input type="hidden" name="pos" value={written.pos} />
+		<input type="hidden" name="kind" value="name" />
 		{#if written.unstableN}<input type="hidden" name="unstableN" value="1" />{/if}
-	{:else}
-		{#if js}<input type="hidden" name="names" value="" />{/if}
+	{:else if !js}
 		<noscript>
 			<Select
 				label={m.ed_fieldNames}
 				name="names"
-				options={[{ value: '', label: m.ed_namesNone }, ...things]}
-				value=""
+				options={[nothing, ...wordlyThings()]}
+				groups={namedThings()}
+				value={wordly}
 			/>
 		</noscript>
 	{/if}
@@ -242,21 +247,15 @@
 	{@render found?.()}
 
 	{#if what === 'word'}
-		<RadioGroup
+		<Select
 			label={m.ed_fieldKind}
 			name="kind"
-			options={kinds}
-			bind:value={kind}
+			options={wordKinds()}
+			value={kindNow}
+			onchange={(picked: Kind) => (kind = picked)}
 			error={err('kind')}
 		/>
-		<Select
-			label={m.ed_fieldPos}
-			name="pos"
-			options={poses}
-			bind:value={pos}
-			error={err('pos')}
-			optional
-		/>
+		{#if kindNow !== 'proverb'}<PosFields bind:value={pos} error={err('pos')} />{/if}
 		<Checkbox
 			label={m.ed_fieldUnstableN}
 			name="unstableN"
@@ -276,7 +275,18 @@
 
 	<Fold title={what === 'word' ? m.ed_fewHave : m.ed_fieldMisspellings} open={!!folded}>
 		<div class="few">
-			{#if what === 'word'}{@render others()}{/if}
+			{#if what === 'word'}
+				{@render others()}
+				{#if js}
+					<Select
+						label={m.ed_fieldWordly}
+						name="names"
+						options={[nothing, ...wordlyThings()]}
+						bind:value={wordly}
+						error={err('names')}
+					/>
+				{/if}
+			{/if}
 			<MisspellingRows
 				bind:list={misspellings}
 				bind:typed={misspelling}

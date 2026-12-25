@@ -1,7 +1,7 @@
 <script lang="ts">
 	// The home page is the dictionary open at a word: today's, as its own page shows it, with the
-	// shelf it stands on at the foot of the window, and beside it the ways into the rest: names,
-	// countries, places, state bodies, abbreviations.
+	// shelf it stands on at the foot of the window, and beside it the ways into the rest: proper
+	// names, paired words, idioms, proverbs, abbreviations.
 	import Entry from '#lib/entry/Entry.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import Shelf from '#lib/shelf/Shelf.svelte';
@@ -55,7 +55,7 @@
 	<nav class={['parts', vertical ? 'v' : 'h']}>
 		<p class="what"><Text of={m.siteDescription} /></p>
 		<ul>
-			{#each PARTS as { part, path, label } (part)}
+			{#each PARTS.filter(({ part }) => data.parts[part] > 0) as { part, path, label } (part)}
 				<li>
 					<a href={localize(path)}>
 						<Text of={label} />

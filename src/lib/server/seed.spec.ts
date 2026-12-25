@@ -16,7 +16,7 @@ const w = (id: number, roman: string, over: Partial<Word> = {}): Word => ({
 	bichig: toScript(roman),
 	roman,
 	cyrillic: ['уул'],
-	kind: 'stem',
+	kind: 'word',
 	status: 'unchecked',
 	...over
 });
@@ -67,7 +67,7 @@ describe('seed', () => {
 		expect(a).toMatchObject({ words: 4, contributors: 2 });
 		expect(a.head).toEqual({
 			id: 4,
-			hash: '0e80a1f6b4bc2bf2071756170199cd85c5d25cee8bd7e4bf807821fe7b8c339c'
+			hash: 'e36404fc05eefff2548c3299418bfb780e6a187e421e1edd5a725bde41331df6'
 		});
 	});
 
@@ -77,7 +77,7 @@ describe('seed', () => {
 
 		expect(await verifyChain(db)).toEqual({ ok: true, checked: 4, head });
 		expect((await getEvent(db, 1))?.hash).toBe(
-			'1882cda5fec519bab912c7cccf32e2a4a24e878dd722434101116c5bf6dd4f54'
+			'af5c444b7ad38c82bebec006037d8cfc0d296614b3fdfa490a1bb9a81e120be5'
 		);
 		const events = await all<{ id: number; word_id: number; data: string; at: string }>(
 			db,

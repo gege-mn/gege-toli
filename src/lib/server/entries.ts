@@ -2,6 +2,7 @@ import { exactBichig } from '../search/fold.ts';
 import { searchKeys, searchText } from '../search/keys.ts';
 import { standing, textNumber, TEXT_SPAN } from '../search/standing.ts';
 import { setOf } from '../sets.ts';
+import { placesOf } from '../within.ts';
 import { canonicalWord, STATUSES, wordProblems, type Status, type Word } from '../words.ts';
 import { all, first, insertRows, prepare, type Value } from './db.ts';
 import {
@@ -44,7 +45,7 @@ const fromRow = (r: WordRow): Entry => ({
  * Those of a proper name are the ways one name is written.
  */
 const needsSplit = (w: Word) =>
-	w.cyrillic.length > 1 && w.status === 'unchecked' && w.names === undefined;
+	w.cyrillic.length > 1 && w.status === 'unchecked' && w.kind !== 'name';
 
 export const WORD_COLUMNS = [
 	'id',
@@ -163,7 +164,7 @@ export const VARIANT_OF = "json_extract(doc, '$.variantOf')";
 export const CODE = "json_extract(doc, '$.code')";
 /** Whether an entry lies within the place whose number is bound to its `?`. */
 export const WITHIN = `(json_extract(doc, '$.within') IS NOT NULL
-	AND EXISTS (SELECT 1 FROM json_each(doc, '$.within') WHERE value = ?))`;
+	AND EXISTS (SELECT 1 FROM json_tree(doc, '$.within') WHERE atom = ?))`;
 
 const entriesWhere = async (db: D1Database, condition: string, value: Value) =>
 	(await all<WordRow>(db, `${SELECT} WHERE ${condition} ORDER BY id`, value)).map(fromRow);
@@ -296,7 +297,7 @@ async function crossProblems(
 			const problem = leadProblem(w, await named(w.variantOf));
 			if (problem) out.push(`variantOf ${w.variantOf}, ${problem}`);
 		}
-		for (const place of w.within ?? []) {
+		for (const place of placesOf(w.within)) {
 			const target = await named(place);
 			// One entry names both Булган the aimag and the soum in it.
 			const itself = place === w.id && (w.names?.length ?? 0) < 2;

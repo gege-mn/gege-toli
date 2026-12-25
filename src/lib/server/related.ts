@@ -2,7 +2,9 @@
 // either script, and for a place where it lies and what lies in it.
 
 import { foldCyrillic } from '../search/fold.ts';
+import { groupOf, NAMES } from '../names.ts';
 import { summary, type EntrySummary, type EntryWithGist } from '../ui/entry.ts';
+import { lies, placesOf } from '../within.ts';
 import type { Names, Word } from '../words.ts';
 import { prepare, type Value } from './db.ts';
 import { gists } from './definitions.ts';
@@ -11,18 +13,18 @@ import { byHeadword } from './lists.ts';
 
 const MAX_ALIKE = 12;
 
-/** The kinds of place that others are said to lie in. */
-const HOLDS: readonly Names[] = ['country', 'capital', 'city', 'aimag', 'district'];
+/** Whether other places may be said to lie in what the name names. */
+const holds = (name: Names) => ['countries', 'places'].includes(groupOf(name));
 
 export interface Related {
 	/** The other right spellings of its word: its leading spelling's entry and those tied to it. */
 	variants: EntrySummary[];
 	/** The other names of the same country. */
 	sameCountry: EntrySummary[];
-	/** For a place, those that lie in it, by Cyrillic. */
-	inside: EntrySummary[];
-	/** For a place, those it lies in. */
-	places: EntrySummary[];
+	/** For a place, those that lie in it, by what they are there and then by Cyrillic. */
+	inside: { name: Names; entries: EntrySummary[] }[];
+	/** For a place, those it lies in, by what it is there. */
+	places: Partial<Record<Names, EntrySummary[]>>;
 	/** Other words with the same headword: ordinary words first, then names, the most borne first. */
 	alike: EntryWithGist[];
 	/** Other words spelled the same in bichig, with another headword. */
@@ -32,7 +34,7 @@ export interface Related {
 const headword = (w: Word) => w.cyrillic[0].toLowerCase();
 
 const namesLast = (a: Word, b: Word) =>
-	Number(a.names !== undefined) - Number(b.names !== undefined) ||
+	Number(a.kind === 'name') - Number(b.kind === 'name') ||
 	(b.bearers ?? 0) - (a.bearers ?? 0) ||
 	a.id - b.id;
 
@@ -57,10 +59,16 @@ export async function relatedTo(db: D1Database, word: Word): Promise<Related> {
 	if (word.within !== undefined)
 		asked.push([
 			'places',
-			others('id IN (SELECT value FROM json_each(?))', JSON.stringify(word.within))
+			prepare(db, 'SELECT doc FROM words WHERE id IN (SELECT value FROM json_each(?))', [
+				JSON.stringify(placesOf(word.within))
+			])
 		]);
-	if (word.names?.some((n) => HOLDS.includes(n)))
-		asked.push(['inside', others(`${live} AND ${WITHIN}`, word.id)]);
+	// An aimag may name a soum in it too, which only the entry itself says.
+	if (word.names?.some(holds))
+		asked.push([
+			'inside',
+			prepare(db, `SELECT doc FROM words WHERE ${live} AND ${WITHIN}`, [word.id])
+		]);
 
 	const answers = await db.batch<{ doc: string }>(asked.map(([, statement]) => statement));
 	const found = (key: keyof Related) =>
@@ -86,11 +94,22 @@ export async function relatedTo(db: D1Database, word: Word): Promise<Related> {
 		const text = gist.get(w.id);
 		return text === undefined ? summary(w) : { ...summary(w), gist: text };
 	};
+	const holders = found('places').sort(byHeadword);
+	const inside = found('inside').sort(byHeadword);
+	const lie = (w: Word, name: Names, place: number) =>
+		lies(w.within).some((l) => l.name === name && l.place === place);
 	return {
 		variants: variants.map(summary),
 		sameCountry: found('sameCountry').map(summary),
-		inside: found('inside').sort(byHeadword).map(summary),
-		places: found('places').sort(byHeadword).map(summary),
+		inside: NAMES.map((name) => ({
+			name,
+			entries: inside.filter((w) => lie(w, name, word.id)).map(summary)
+		})).filter(({ entries }) => entries.length > 0),
+		places: Object.fromEntries(
+			(word.names ?? [])
+				.map((name) => [name, holders.filter((h) => lie(word, name, h.id)).map(summary)] as const)
+				.filter(([, entries]) => entries.length > 0)
+		),
 		alike: alike.map(described),
 		homographs: homographs.map(described)
 	};

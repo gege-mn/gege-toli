@@ -40,13 +40,14 @@ it('gives an entry its definitions, its place on the shelf and the entries aroun
 			bichig: madeUp(5, 'dalai').bichig,
 			roman: 'dalai',
 			cyrillic: ['Уул'],
+			kind: 'name',
 			status: 'unchecked',
 			names: ['soum'],
 			en: 'Uul'
 		}
 	]);
 	expect(data.homographs).toMatchObject([{ id: 2, gist: SENSES[0].text }]);
-	expect([data.sameCountry, data.inside, data.places]).toEqual([[], [], []]);
+	expect([data.sameCountry, data.inside, data.places]).toEqual([[], [], {}]);
 	expect(JSON.parse(JSON.stringify(data))).toEqual(data);
 });
 

@@ -59,8 +59,8 @@ it('gives the word of the Ulaanbaatar day, defined and on its shelf, and counts 
 	expect(definitions).toMatchObject([{ n: word.id, senses: [{ text: word.roman }] }]);
 	expect(shelf.words[shelf.at].id).toBe(word.id);
 	expect(shelf.words).toHaveLength(4);
-	expect(first.sets).toEqual({ words: 4, people: 1, places: 0, bodies: 0 });
-	expect(first.parts).toMatchObject({ names: 1, countries: 0, abbreviations: 0 });
+	expect(first.sets).toEqual({ words: 4, people: 1, places: 0, bodies: 0, others: 0 });
+	expect(first.parts).toMatchObject({ names: 1, pair: 0, abbreviations: 0 });
 	// 23:59 and 00:00 in Ulaanbaatar.
 	expect((await open('2026-12-24T15:59:00Z')).today?.word.id).toBe(word.id);
 	expect((await open('2026-12-24T16:00:00Z')).today?.word.id).not.toBe(word.id);

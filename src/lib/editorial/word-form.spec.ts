@@ -13,7 +13,7 @@ const entry = (roman: string, cyrillic: string[], more: Partial<Proposal> = {}):
 	bichig: toScript(roman),
 	roman,
 	cyrillic,
-	kind: 'stem',
+	kind: more.names ? 'name' : 'word',
 	...more
 });
 
@@ -49,11 +49,8 @@ describe('WordForm', () => {
 		expect(out).toMatch(/<option value="country" selected/);
 		expect(out).toMatch(/<input [^>]*name="short"[^>]*value="МУ"/);
 		expect(out).toMatch(/<input [^>]*name="en"[^>]*value="Mongolia"/);
-		expect(out).not.toContain('type="radio" name="kind"');
-		expect(hidden(out)).toEqual([
-			['kind', 'stem'],
-			['pos', '']
-		]);
+		expect(out).not.toMatch(/<select [^>]*name="(kind|pos)"/);
+		expect(hidden(out)).toEqual([['kind', 'name']]);
 		expect(out).toContain(unchanged);
 	});
 

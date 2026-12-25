@@ -10,10 +10,11 @@ export const about: Record<'mn-MN' | 'en', Page> = {
 
 ## Юу багтсан бэ?
 
-- **Үг**: хүмүүсийн түгээмэл алддаг бичлэгийг нь хамт харуулна. Олон үгийн утга, жишээ ч бий.
+- **Үг**: хүмүүсийн түгээмэл алддаг бичлэгийг нь хамт харуулна. Үгсийн аймаг, олон үгийн утга, жишээ ч бий.
+- **Хоршоо, хэлц, зүйр цэцэн үг**: ах дүү, гар татах, явсан нохой яс зууна.
 - **Хүний нэр**: 100 мянга гаруй нэр. Ийм нэртэй хэдэн хүн байгааг ч харуулна.
-- **Газрын нэр**: дэлхийн улс орон, Монголын аймаг, сум, дүүрэг, хот, уул, гол, нуур.
-- **Төрийн байгууллага**: Улсын Их Хурал, яам, агентлаг, шүүх.
+- **Газар, усны нэр**: улс орон, аймаг, сум, хот, гол, нуур, уул.
+- **Бусад оноосон нэр**: байгууллага, баяр, ном, од, түүхэн хүн, үйл явдал.
 - **Товчлол**: ХХК, НӨАТ гэх мэт түгээмэл товчлол, бүтэн бичлэгтэйгээ.
 
 ## Үгэнд хэр итгэх вэ?
@@ -58,10 +59,11 @@ export const about: Record<'mn-MN' | 'en', Page> = {
 
 ## What it holds
 
-- **Words**: with the misspellings people commonly type. Many also have their meanings, with examples.
+- **Words**: with the misspellings people commonly type and their parts of speech. Many also have their meanings, with examples.
+- **Paired words, idioms and proverbs**: ах дүү, гар татах, явсан нохой яс зууна.
 - **Personal names**: over 100,000 of them, with how many people bear each.
-- **Places**: the countries of the world, and Mongolia's aimags, soums, districts, towns, mountains, rivers and lakes.
-- **State bodies**: parliament, the ministries, agencies and courts.
+- **Places and waters**: countries, aimags, soums, cities, rivers, lakes, mountains.
+- **Other proper nouns**: organizations, holidays, books, stars, people and events of history.
 - **Abbreviations**: common ones such as ХХК and НӨАТ, with what they are short for.
 
 ## How far to trust a word

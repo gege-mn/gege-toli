@@ -36,7 +36,8 @@ What is open. A line goes when it is done or decided.
 ## The data
 
 - Abbreviations the format has no place for: `-р`, `°C`, `см²`, `м²`, `км²`, `см³`, `м³`.
-- No form sets `within`, `code`, `origin`, `bearers` or `variantOf`: the forms keep what
+- No form sets `within`, `code`, `origin`, `bearers` or `variantOf`, or a second thing
+  that a name is of: the forms keep what
   an entry has, and only a script writes them.
 - Text in the older encodings, from before Unicode, finds nothing when searched.
 

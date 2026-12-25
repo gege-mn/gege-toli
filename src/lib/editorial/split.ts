@@ -1,5 +1,5 @@
 // A split as the split page builds it from what the editor picks: the Cyrillic spellings and
-// misspellings that move to a new entry, and that entry's kind and part of speech.
+// misspellings that move to a new entry, and that entry's kind and parts of speech.
 
 import { canonicalWord, type Kind, type Pos, type Word } from '../words.ts';
 import type { Proposal } from './diff.ts';
@@ -10,7 +10,7 @@ export interface SplitPick {
 	/** Misspellings (their bichig) that move to the new entry. */
 	moveMisspellings: readonly string[];
 	kind: Kind;
-	pos: Pos | '';
+	pos: readonly Pos[];
 }
 
 /**
@@ -32,8 +32,8 @@ export function splitParts(base: Proposal, pick: SplitPick): { keep: Proposal; i
 		bichig,
 		roman,
 		cyrillic: base.cyrillic.filter((c) => moving.has(c)),
-		kind: pick.kind,
-		pos: pick.pos === '' ? undefined : pick.pos,
+		kind: base.kind === 'name' ? base.kind : pick.kind,
+		pos: base.kind === 'name' || pick.pos.length === 0 ? undefined : [...pick.pos],
 		names,
 		code,
 		within,

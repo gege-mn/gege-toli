@@ -43,7 +43,7 @@ describe('editEntry', () => {
 			as(ED),
 			id,
 			{
-				proposal: proposal('aγula', { pos: 'noun' }),
+				proposal: proposal('aγula', { pos: ['noun'] }),
 				confirm: true,
 				reason: 'a noun',
 				version: 1
@@ -53,7 +53,7 @@ describe('editEntry', () => {
 		expect(out).toEqual({ state: 'applied', id, version: 2 });
 		expect((await getEntry(db, id))?.word).toEqual({
 			id,
-			...proposal('aγula', { pos: 'noun' }),
+			...proposal('aγula', { pos: ['noun'] }),
 			status: 'checked',
 			reviews: [review(ED, '2026-12-01')]
 		});
@@ -68,7 +68,7 @@ describe('editEntry', () => {
 	it('takes back what the editor said of an entry they no longer confirm, and nobody else’s word', async () => {
 		const both = [review(OWNER), review(ED)];
 		const id = await seed(db, word('aγula', { status: 'checked', reviews: both }));
-		const noun = { proposal: proposal('aγula', { pos: 'noun' }), reason: 'not sure' };
+		const noun = { proposal: proposal('aγula', { pos: ['noun'] }), reason: 'not sure' };
 		await editEntry(db, as(OWNER), id, { ...noun, confirm: false, version: 1 });
 		expect((await getEntry(db, id))?.word).toMatchObject({
 			status: 'checked',
@@ -149,7 +149,7 @@ describe('the fields of a name', () => {
 	const places = async () => {
 		const inside = await seed(db, word('bulγan', { cyrillic: ['Булган'], names: ['aimag'] }));
 		const lead = await seed(db, word('orqon', orkhon));
-		const more = { short: ['ОА'], en: 'Orkhon', within: [inside], variantOf: lead };
+		const more = { short: ['ОА'], en: 'Orkhon', within: { river: [inside] }, variantOf: lead };
 		const id = await seed(db, word('orqun', { ...orkhon, ...more }));
 		return { id, lead, more };
 	};
@@ -158,7 +158,7 @@ describe('the fields of a name', () => {
 
 	it('stay through an edit that does not say them, and go when it says they do', async () => {
 		const { id, more } = await places();
-		const typed = proposal('orqun', { cyrillic: ['Орхон', 'Орхон гол'] });
+		const typed = proposal('orqun', { cyrillic: ['Орхон', 'Орхон гол'], kind: 'name' });
 		await editEntry(db, as(ED), id, { ...base, proposal: typed });
 		expect(await wordNow(id)).toMatchObject({ ...typed, ...more, names: orkhon.names });
 
@@ -179,17 +179,17 @@ describe('the fields of a name', () => {
 		const names = ['aimag', 'soum'] as Names[];
 		const id = await seed(db, word('bulγan', { cyrillic: ['Булган'], names }));
 		const { word: made } = (await getEntry(db, id))!;
-		const doc = { ...made, within: [id] };
+		const doc = { ...made, within: { soum: [id] } };
 		await changeEntry(db, { type: 'word.edit', actor: ED, id, doc, reason: 'r' });
-		const typed = proposal('bulγan', { cyrillic: ['Булган'], names: ['aimag'], pos: 'noun' });
+		const typed = proposal('bulγan', { cyrillic: ['Булган'], names: ['aimag'], en: 'Bulgan' });
 		await editEntry(db, as(ED), id, { ...base, version: 2, proposal: typed });
-		expect(await wordNow(id)).toMatchObject({ names, within: [id], pos: 'noun' });
+		expect(await wordNow(id)).toMatchObject({ names, within: { soum: [id] }, en: 'Bulgan' });
 		await editEntry(db, as(ED), id, {
 			...base,
 			version: 3,
 			proposal: { ...typed, names: ['soum'] }
 		});
-		expect(await wordNow(id)).toMatchObject({ names: ['soum'], pos: 'noun' });
+		expect(await wordNow(id)).toMatchObject({ names: ['soum'], en: 'Bulgan' });
 		expect((await wordNow(id)).within).toBeUndefined();
 	});
 
@@ -210,9 +210,9 @@ describe('the fields of a name', () => {
 
 	it('go to the parts of a split, the leading spelling to the part that is its word', async () => {
 		const { id, lead, more } = await places();
-		const two = proposal('orqun', { cyrillic: ['Орхон', 'Орхон гол'] });
+		const two = proposal('orqun', { cyrillic: ['Орхон', 'Орхон гол'], kind: 'name' });
 		await editEntry(db, as(ED), id, { ...base, proposal: two });
-		const pick = { move: ['Орхон'], moveMisspellings: [], kind: 'stem', pos: '' } as const;
+		const pick = { move: ['Орхон'], moveMisspellings: [], kind: 'word', pos: [] } as const;
 		const parts = splitParts(proposalOf(await wordNow(id)), pick);
 		const out = await splitEntry(db, as(ED), id, { ...base, ...parts, version: 2 });
 		if (out.state !== 'applied') throw new Error(out.state);
@@ -379,7 +379,7 @@ describe('direct actions on an entry another editor has confirmed', () => {
 			as(ED),
 			id,
 			{
-				proposal: proposal('aγula', { pos: 'noun' }),
+				proposal: proposal('aγula', { pos: ['noun'] }),
 				confirm: true,
 				reason: 'a noun',
 				version: 1
@@ -403,7 +403,7 @@ describe('direct actions on an entry another editor has confirmed', () => {
 		expect(view.events.map((e) => [e.type, e.data])).toEqual([
 			[
 				'suggestion.open',
-				{ kind: 'edit', proposal: proposal('aγula', { pos: 'noun' }), version: 1 }
+				{ kind: 'edit', proposal: proposal('aγula', { pos: ['noun'] }), version: 1 }
 			],
 			['suggestion.accept', { pending: true, version: 1 }]
 		]);
@@ -414,7 +414,7 @@ describe('direct actions on an entry another editor has confirmed', () => {
 		expect((await fails(agree(db, as(ED), 1))).code).toBe('same-editor');
 		await agree(db, as(EVE), 1, {}, DAY);
 		expect((await getEntry(db, id))?.word).toMatchObject({
-			pos: 'noun',
+			pos: ['noun'],
 			status: 'verified',
 			reviews: [review(), review(ED, '2026-12-01'), review(EVE, '2026-12-01')]
 		});
@@ -492,7 +492,7 @@ describe('direct actions on an entry another editor has confirmed', () => {
 	it('can be withdrawn by the editor who filed them, or rejected by another', async () => {
 		const id = await confirmed();
 		const input = {
-			proposal: proposal('aγula', { pos: 'noun' }),
+			proposal: proposal('aγula', { pos: ['noun'] }),
 			confirm: true,
 			reason: 'r',
 			version: 1
@@ -514,7 +514,7 @@ describe('direct actions on an entry another editor has confirmed', () => {
 			proposal: proposal('aγula', { cyrillic: ['агуул'] })
 		});
 		await editEntry(db, as(ED), id, {
-			proposal: proposal('aγula', { pos: 'noun' }),
+			proposal: proposal('aγula', { pos: ['noun'] }),
 			confirm: true,
 			reason: 'r',
 			version: 1

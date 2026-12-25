@@ -153,6 +153,7 @@ describe('search on D1', () => {
 			bichig: bichigOf(900_004),
 			roman: 'naran-u yeke qural',
 			cyrillic: ['Нарны Их Хурал'],
+			kind: 'name',
 			status: 'unchecked',
 			names: ['body'],
 			short: ['НИХ'],
@@ -179,7 +180,13 @@ describe('search on D1', () => {
 		const people = await search(db, 'нар', { set: 'people' });
 		expect(people.hits.map((h) => h.id)).toEqual([900_001, 900_002]);
 		expect(people).toMatchObject({ total: 2, sets: all.sets, hasMore: false });
-		expect((await search(db, 'щщщщщ')).sets).toEqual({ words: 0, people: 0, places: 0, bodies: 0 });
+		expect((await search(db, 'щщщщщ')).sets).toEqual({
+			words: 0,
+			people: 0,
+			places: 0,
+			bodies: 0,
+			others: 0
+		});
 	});
 
 	it('lists homographs together, the rejected one after the live ones', async () => {

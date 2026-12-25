@@ -13,6 +13,7 @@
 	import Part from '#lib/ui/Part.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Label } from '#lib/ui/words.ts';
+	import type { Lies } from '#lib/within.ts';
 	import type { Kind, Names, Pos } from '#lib/words.ts';
 	import Compared from './Compared.svelte';
 	import { spellingIn, type FieldDiff } from './diff.ts';
@@ -20,7 +21,7 @@
 	import { FIELD_NAME } from './words.ts';
 
 	type Field = FieldDiff['field'];
-	type Value = string | number | boolean;
+	type Value = string | number | boolean | Lies;
 
 	type Props = {
 		diff: readonly FieldDiff[];
@@ -70,7 +71,10 @@
 	{:else if field === 'names'}<Text of={nameLabel(value as Names)} />
 	{:else if field === 'unstableN'}<Text of={value ? m.ed_yes : m.ed_no} />
 	{:else if field === 'bearers'}{formatNumber(Number(value))}
-	{:else if field === 'within' || field === 'variantOf' || field === 'replacedBy'}
+	{:else if typeof value === 'object'}
+		<Text of={nameLabel(value.name)} />
+		<a href={localize(`/w/${value.place}`)}>{numbered(value.place)}</a>
+	{:else if field === 'variantOf' || field === 'replacedBy'}
 		<a href={localize(`/w/${value}`)}>{numbered(Number(value))}</a>
 	{:else}<span lang={field === 'en' ? 'en' : langOf(String(value))}>{value}</span>{/if}
 {/snippet}

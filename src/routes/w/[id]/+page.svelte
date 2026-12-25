@@ -13,10 +13,11 @@
 	import { DATA_LICENCE, siteOrigin } from '#lib/shell/site.ts';
 	import { wordCard } from '#lib/ui/card.ts';
 	import Copy from '#lib/ui/Copy.svelte';
-	import { nameText, termMeaning } from '#lib/ui/format.ts';
+	import { nameText, namesLabel, termMeaning } from '#lib/ui/format.ts';
 	import Part from '#lib/ui/Part.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
+	import { capital } from '#lib/ui/words.ts';
 	import type { Names } from '#lib/words.ts';
 	import type { PageProps } from './$types';
 
@@ -116,9 +117,9 @@
 		{#if alike.length > 0}
 			<Part title={m.word_homographs} small><Alike words={alike} bichig={word.bichig} /></Part>
 		{/if}
-		{#if data.inside.length > 0}
-			<Part title={m.entry_inside} small><Row words={data.inside.map(plain)} /></Part>
-		{/if}
+		{#each data.inside as { name, entries } (name)}
+			<Part title={capital(namesLabel(name))} small><Row words={entries.map(plain)} /></Part>
+		{/each}
 		<Details
 			{word}
 			user={data.user}

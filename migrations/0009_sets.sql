@@ -1,8 +1,8 @@
 -- The parts of the dictionary (src/lib/sets.ts), each with a shelf of its own in the order of the
--- script: words, people's names, places and state bodies. A place's or a person's entry is found
--- by what it says of itself, and the definitions stand by the entries they define.
+-- script: words, people's names, places, organizations and the other names. An entry that names
+-- something is found by what it says of itself, and the definitions stand by the entries they define.
 
-ALTER TABLE words ADD COLUMN shelf TEXT NOT NULL DEFAULT 'words'; -- words | people | places | bodies
+ALTER TABLE words ADD COLUMN shelf TEXT NOT NULL DEFAULT 'words'; -- a WordSet
 ALTER TABLE words ADD COLUMN weight INTEGER NOT NULL DEFAULT 0;   -- how many people bear a name, else 0
 
 -- A shelf in its order, and how many entries of each standing it has. Entries spelled alike stand
@@ -11,9 +11,15 @@ CREATE INDEX words_shelf ON words (shelf, bichig);
 CREATE INDEX words_tally ON words (shelf, status);
 
 -- People's names, the most borne first: all of them, and those of one Cyrillic letter.
-CREATE INDEX words_borne ON words (weight DESC) WHERE shelf = 'people';
+CREATE INDEX words_borne ON words (weight DESC)
+  WHERE json_extract(doc, '$.names[0]') = 'person';
 CREATE INDEX words_initial ON words (substr(json_extract(doc, '$.cyrillic[0]'), 1, 1), weight DESC)
-  WHERE shelf = 'people';
+  WHERE json_extract(doc, '$.names[0]') = 'person';
+
+-- What names anything but a person, and what is more than one word, by its Cyrillic letter.
+CREATE INDEX words_named ON words (id) WHERE json_extract(doc, '$.names[0]') <> 'person';
+CREATE INDEX words_kind ON words (json_extract(doc, '$.kind'), substr(json_extract(doc, '$.cyrillic[0]'), 1, 1))
+  WHERE json_extract(doc, '$.kind') IN ('pair', 'idiom', 'proverb');
 
 -- The other right spellings of a word, the names of a country, what lies in a place, and what has
 -- an abbreviation.

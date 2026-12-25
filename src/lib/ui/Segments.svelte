@@ -1,12 +1,15 @@
 <script lang="ts" generics="T extends string">
 	// One choice from a few, all of them in sight: radios that look as the tabs of a list do, the
 	// chosen one with a line under it, and on the bichig site, where they are columns, at its left.
+	// Many are told apart by groups, each under its name.
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Text from './Text.svelte';
-	import { spoken, type Label } from './words.ts';
+	import { spoken, type Choice, type ChoiceGroup, type Label } from './words.ts';
 
 	type Props = {
-		options: readonly { value: T; label: Label }[];
+		options: readonly Choice<T>[];
+		/** More to choose from, after `options`. */
+		groups?: readonly ChoiceGroup<T>[];
 		value?: T;
 		/** What is chosen (read out), where no legend says it. */
 		label?: Label;
@@ -20,6 +23,7 @@
 
 	let {
 		options,
+		groups = [],
 		value = $bindable(),
 		label,
 		name,
@@ -33,13 +37,8 @@
 	const vertical = isVertical();
 </script>
 
-<div
-	{id}
-	class={['segments', vertical ? 'v' : 'h']}
-	role={label ? 'radiogroup' : undefined}
-	aria-label={label && spoken(label)}
->
-	{#each options as option (option.value)}
+{#snippet choices(list: readonly Choice<T>[])}
+	{#each list as option (option.value)}
 		<label class={[value === option.value && 'on']}>
 			<!-- form points at no form, so the form around it does not post a choice with no name -->
 			<input
@@ -55,6 +54,21 @@
 			<Text of={option.label} centre />
 		</label>
 	{/each}
+{/snippet}
+
+<div
+	{id}
+	class={['segments', vertical ? 'v' : 'h']}
+	role={label ? 'radiogroup' : undefined}
+	aria-label={label && spoken(label)}
+>
+	{@render choices(options)}
+	{#each groups as group, i (i)}
+		<div class="group" role="group" aria-label={spoken(group.label)}>
+			<span class="of" aria-hidden="true"><Text of={group.label} centre /></span>
+			{@render choices(group.options)}
+		</div>
+	{/each}
 </div>
 
 <style>
@@ -62,6 +76,17 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.25rem 1.5rem;
+	}
+
+	.group {
+		display: contents;
+	}
+
+	.of {
+		flex-basis: 100%;
+		margin-top: 0.5rem;
+		color: var(--color-dim);
+		font-size: 0.9375rem;
 	}
 
 	label {
@@ -122,6 +147,19 @@
 
 	.v .on {
 		border-color: var(--color-acc);
+	}
+
+	.v .group {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: inherit;
+	}
+
+	.v .of {
+		flex-basis: 100%;
+		margin: 0 0 0 0.75rem;
+		font-size: 1.0625rem;
 	}
 
 	.v input {

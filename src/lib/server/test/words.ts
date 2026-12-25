@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { toScript } from '../../bichig/roman.ts';
 import type { Definition } from '../../definitions.ts';
+import { kindOf } from '../../editorial/form.ts';
 import { loadWords } from '../../search/test/words.ts';
 import { formatWord, shardOf, type Word } from '../../words.ts';
 import { insertRows } from '../db.ts';
@@ -20,14 +21,14 @@ import { seed } from '../seed.ts';
 
 const contributors = join(import.meta.dirname, '../../../../data/contributors.jsonl');
 
-/** A made-up entry, spelled as its romanization says. */
+/** A made-up entry, spelled as its romanization says, and of the kind that the rest of it makes it. */
 export const madeUp = (id: number, roman: string, over: Partial<Word> = {}): Word => ({
 	id,
 	lang: 'mn',
 	bichig: toScript(roman),
 	roman,
 	cyrillic: ['уул'],
-	kind: 'stem',
+	kind: kindOf('word', over.cyrillic ?? [], over.names?.[0]),
 	status: 'unchecked',
 	...over
 });

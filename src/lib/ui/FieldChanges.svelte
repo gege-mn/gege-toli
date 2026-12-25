@@ -10,6 +10,7 @@
 	import { numbered } from '#lib/people.ts';
 	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
+	import type { Lies } from '#lib/within.ts';
 	import type { Kind, Names, Origin, Pos, Review, Status } from '#lib/words.ts';
 	import Byline from './Byline.svelte';
 	import { changeLines, stateLines, type Held, type Spelled } from './changed.ts';
@@ -86,7 +87,11 @@
 	{:else if field === 'origin'}<Text of={termLabel(ORIGIN_TERMS[value as Origin])} />
 	{:else if field === 'unstableN'}<Text of={value ? m.ed_yes : m.ed_no} />
 	{:else if field === 'bearers'}<span class="figure">{formatNumber(Number(value))}</span>
-	{:else if field === 'within' || SPELLED.includes(field)}{@render entry(Number(value), field)}
+	{:else if field === 'within'}
+		{@const { name, place } = value as Lies}
+		<Text of={nameLabel(name)} />
+		{@render entry(place, field)}
+	{:else if SPELLED.includes(field)}{@render entry(Number(value), field)}
 	{:else if typeof value === 'string'}
 		<span class="written" lang={field === 'en' ? 'en' : langOf(value)}>{value}</span>
 	{/if}

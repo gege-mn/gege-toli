@@ -2,6 +2,7 @@ import { toScript } from '@gege-mn/mongol-bichig';
 import type { Role, SessionUser } from '../../../session.ts';
 import type { Word } from '../../../words.ts';
 import { changeEntry, type WordInput } from '../../entries.ts';
+import { kindOf } from '../../../editorial/form.ts';
 import { verifyChain } from '../../events.ts';
 import { EditorialError } from '../common.ts';
 import type { Proposal } from '../proposal.ts';
@@ -83,12 +84,13 @@ export const proposal = (roman: string, over: Partial<Proposal> = {}): Proposal 
 	bichig: toScript(roman),
 	roman,
 	cyrillic: ['уул'],
-	kind: 'stem',
+	kind: kindOf('word', over.cyrillic ?? [], over.names?.[0]),
 	...over
 });
 
 export const word = (roman: string, over: Partial<Word> = {}): WordInput => ({
 	...proposal(roman),
+	kind: kindOf('word', over.cyrillic ?? [], over.names?.[0]),
 	status: 'unchecked',
 	...over
 });

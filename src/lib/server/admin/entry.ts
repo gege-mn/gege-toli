@@ -1,7 +1,16 @@
 import { parseRoman } from '../../bichig/roman.ts';
-import { cleanCyrillic, cleanEnglish, isKind, isPos, oneLine } from '../../editorial/form.ts';
+import {
+	cleanCyrillic,
+	cleanEnglish,
+	isKind,
+	isNames,
+	isPos,
+	kindOf,
+	oneLine,
+	POS_FIELDS
+} from '../../editorial/form.ts';
 import type { SessionUser } from '../../session.ts';
-import type { Kind, Names, Pos, Word } from '../../words.ts';
+import type { Word } from '../../words.ts';
 import { getEntry } from '../entries.ts';
 import { listSuggestions, type Proposal } from '../editorial/index.ts';
 import { confirmedByOthers, needsSecondEditor } from '../policy.ts';
@@ -77,7 +86,9 @@ export function formOf(word: Word, editor: SessionUser): Record<string, string> 
 		short: (word.short ?? []).join('\n'),
 		en: word.en ?? '',
 		kind: word.kind,
-		pos: word.pos ?? '',
+		...(word.kind === 'name'
+			? {}
+			: Object.fromEntries(POS_FIELDS.map((name, i) => [name, word.pos?.[i] ?? '']))),
 		names: word.names?.[0] ?? '',
 		misspellings: (word.misspellings ?? []).map((m) => m.roman).join('\n'),
 		unstableN: word.unstableN ? 'on' : '',
@@ -109,14 +120,18 @@ export function proposalFromForm(f: Record<string, string>): {
 	problems: string[];
 } {
 	const problems: string[] = [];
-	const proper = !!f.names;
 	const roman = (f.roman ?? '').trim();
 	const bichig = spell(roman);
 	if (!bichig) problems.push('the romanization does not spell a word');
-	const cyrillic = lines(f.cyrillic).map((c) => cleanCyrillic(c, proper));
+	const names = isNames(f.names) ? f.names : undefined;
+	if (f.names && !names) problems.push('bad names');
+	const kind = isKind(f.kind) ? kindOf(f.kind, lines(f.cyrillic), names) : undefined;
+	if (!kind) problems.push('bad kind');
+	const cyrillic = lines(f.cyrillic).map((c) => cleanCyrillic(c, kind === 'name'));
 	if (cyrillic.length === 0) problems.push('at least one Cyrillic spelling');
-	if (!isKind(f.kind)) problems.push('bad kind');
-	if (f.pos && !isPos(f.pos)) problems.push('bad pos');
+	const posted = POS_FIELDS.map((name) => f[name]).filter(Boolean);
+	const pos = kind === 'name' || kind === 'proverb' ? [] : [...new Set(posted.filter(isPos))];
+	if (!posted.every(isPos)) problems.push('bad pos');
 	const misspellings: { roman: string; bichig: string }[] = [];
 	for (const m of lines(f.misspellings)) {
 		const b = spell(m);
@@ -125,7 +140,7 @@ export function proposalFromForm(f: Record<string, string>): {
 	}
 	misspellings.sort((a, b) => (a.bichig < b.bichig ? -1 : a.bichig > b.bichig ? 1 : 0));
 	const short = [...new Set(lines(f.short))];
-	if (problems.length > 0 || !bichig) return { proposal: null, problems };
+	if (problems.length > 0 || !bichig || !kind) return { proposal: null, problems };
 	return {
 		proposal: {
 			lang: 'mn',
@@ -134,9 +149,9 @@ export function proposalFromForm(f: Record<string, string>): {
 			cyrillic: [...new Set(cyrillic)],
 			...('short' in f ? { short: short.length > 0 ? short : undefined } : {}),
 			...('en' in f ? { en: cleanEnglish(f.en) || undefined } : {}),
-			kind: f.kind as Kind,
-			...(f.pos ? { pos: f.pos as Pos } : {}),
-			...('names' in f ? { names: f.names ? [f.names as Names] : undefined } : {}),
+			kind,
+			...(pos.length > 0 ? { pos } : {}),
+			...('names' in f ? { names: names ? [names] : undefined } : {}),
 			...(misspellings.length > 0 ? { misspellings } : {}),
 			...(f.unstableN ? { unstableN: true as const } : {})
 		},

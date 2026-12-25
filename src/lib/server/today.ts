@@ -29,8 +29,7 @@ function fits(word: Word, definitions: readonly Definition[] | undefined): boole
 	const sense = definitions?.[0]?.senses[0];
 	return (
 		sense !== undefined &&
-		word.names === undefined &&
-		word.kind === 'stem' &&
+		word.kind === 'word' &&
 		word.variantOf === undefined &&
 		/^\p{L}{3,}$/u.test(word.cyrillic[0]) &&
 		sense.text.length >= 15 &&

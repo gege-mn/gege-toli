@@ -21,7 +21,7 @@ import {
 	type Stage
 } from '../search/sql.ts';
 import { SET_ORDER } from '../search/standing.ts';
-import type { WordSet } from '../sets.ts';
+import { SETS, type WordSet } from '../sets.ts';
 import { summary, type EntryWithGist } from '../ui/entry.ts';
 import type { Word } from '../words.ts';
 import { cut, GIST } from './definitions.ts';
@@ -116,7 +116,7 @@ export async function search(
 	q: string,
 	options: SearchOptions = {}
 ): Promise<Results> {
-	const sets = { words: 0, people: 0, places: 0, bodies: 0 };
+	const sets = Object.fromEntries(SETS.map((set) => [set, 0])) as Record<WordSet, number>;
 	const query = searchQuery(q, options);
 	if (query === null) {
 		return {

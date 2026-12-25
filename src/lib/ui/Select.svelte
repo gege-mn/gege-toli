@@ -1,15 +1,18 @@
 <script lang="ts" generics="T extends string">
-	// One choice from a few. Across it is the browser's own select; on the bichig site, whose words
-	// cannot stand in a select's list, they are all in sight, as columns side by side.
+	// One choice from a few, or from many in groups. Across it is the browser's own select; on the
+	// bichig site, whose words cannot stand in a select's list, they are all in sight, as columns
+	// side by side.
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Field from './Field.svelte';
 	import Icon from './Icon.svelte';
 	import Segments from './Segments.svelte';
-	import { shown, type Label } from './words.ts';
+	import { shown, type Choice, type ChoiceGroup, type Label } from './words.ts';
 
 	type Props = {
 		label: Label;
-		options: readonly { value: T; label: Label }[];
+		options: readonly Choice<T>[];
+		/** More to choose from, after `options`. */
+		groups?: readonly ChoiceGroup<T>[];
 		value?: T;
 		name?: string;
 		hint?: Label;
@@ -25,6 +28,7 @@
 	let {
 		label,
 		options,
+		groups = [],
 		value = $bindable(),
 		name,
 		hint,
@@ -42,16 +46,33 @@
 	const vertical = isVertical();
 
 	function pick(raw: string) {
-		const option = options.find((option) => option.value === raw);
+		const all = [...options, ...groups.flatMap((group) => group.options)];
+		const option = all.find((option) => option.value === raw);
 		if (!option) return;
 		value = option.value;
 		onchange?.(option.value);
 	}
 </script>
 
+{#snippet choices(list: readonly Choice<T>[])}
+	{#each list as option (option.value)}
+		<option value={option.value} selected={option.value === value}>{shown(option.label)}</option>
+	{/each}
+{/snippet}
+
 {#if vertical}
 	<Field {id} {label} {hint} {error} {optional} group class={className}>
-		<Segments {id} {options} bind:value {name} {required} {disabled} {onchange} --down="10rem" />
+		<Segments
+			{id}
+			{options}
+			{groups}
+			bind:value
+			{name}
+			{required}
+			{disabled}
+			{onchange}
+			--down="10rem"
+		/>
 	</Field>
 {:else}
 	<Field {id} {label} {hint} {error} {optional} class={className}>
@@ -67,10 +88,9 @@
 					onchange={(event) => pick(event.currentTarget.value)}
 				>
 					{#if value === undefined}<option value="" selected disabled hidden></option>{/if}
-					{#each options as option (option.value)}
-						<option value={option.value} selected={option.value === value}>
-							{shown(option.label)}
-						</option>
+					{@render choices(options)}
+					{#each groups as group, i (i)}
+						<optgroup label={shown(group.label)}>{@render choices(group.options)}</optgroup>
 					{/each}
 				</select>
 				<Icon name="chevron-down" size={18} />
@@ -103,7 +123,8 @@
 	}
 
 	/* The list a browser draws takes its ground from here, and its words the ink above. */
-	option {
+	option,
+	optgroup {
 		background: var(--color-sheet);
 	}
 

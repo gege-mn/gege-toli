@@ -26,9 +26,10 @@
 
 	const SET: Record<WordSet, Message> = {
 		words: m.set_words,
-		people: m.part_names,
+		people: m.set_people,
 		places: m.set_places,
-		bodies: m.part_bodies
+		bodies: m.set_bodies,
+		others: m.set_others
 	};
 
 	const results = $derived(data.results);

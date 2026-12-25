@@ -18,6 +18,15 @@ import { people } from './people.ts';
 import { freshDb } from './test/db.ts';
 import { clear, seedReal } from './test/words.ts';
 
+/** What an edit does that says a word is a pronoun. */
+const POS_SAID = {
+	field: 'pos',
+	from: [],
+	to: ['pronoun'],
+	added: ['pronoun'],
+	removed: []
+};
+
 let db: D1Database;
 let dispose: () => Promise<void>;
 beforeAll(async () => ({ db, dispose } = await freshDb()));
@@ -51,7 +60,7 @@ const edit3230 = async () => {
 		type: 'word.edit',
 		actor: 1,
 		id: 3230,
-		doc: { ...entry.word, pos: 'pronoun' },
+		doc: { ...entry.word, pos: ['pronoun'] },
 		reason: 'Төлөөний үг'
 	});
 };
@@ -134,7 +143,7 @@ describe('entryHistory', () => {
 		expect(events.map((e) => e.type)).toEqual(['suggestion.open', 'word.edit', 'word.import']);
 		expect(events[0]).toMatchObject({ suggestionId: 7, actor: 3 });
 		expect(events[0].changes).toBeUndefined();
-		expect(events[1].changes).toEqual([{ field: 'pos', from: undefined, to: 'pronoun' }]);
+		expect(events[1].changes).toEqual([POS_SAID]);
 		expect(events[1].reason).toBe('Төлөөний үг');
 		expect(events[2].changes?.map((c) => c.field)).toEqual([
 			'bichig',
@@ -190,7 +199,7 @@ describe('recentChanges', () => {
 		expect(all.events.map((e) => e.type)).toEqual(['role.change', 'suggestion.open', 'word.edit']);
 		expect(all.next).toBeNull();
 		expect(all.events[0].role).toEqual({ from: 'contributor', to: 'reviewer' });
-		expect(all.events[2].changes).toEqual([{ field: 'pos', from: undefined, to: 'pronoun' }]);
+		expect(all.events[2].changes).toEqual([POS_SAID]);
 		expect(all.entries[3230].cyrillic).toEqual(['ийм']);
 		expect(all.people[3].name?.cyrillic?.given).toBe('Бат');
 

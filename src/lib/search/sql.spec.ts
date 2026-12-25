@@ -480,7 +480,7 @@ describe('searchQuery over words, places, bodies and people', () => {
 		bichig: toScript('ger'),
 		roman: 'ger',
 		cyrillic: [cyrillic],
-		kind: 'stem',
+		kind: over.names ? 'name' : 'word',
 		status: 'unchecked',
 		...over
 	});
@@ -565,7 +565,7 @@ describe('searchQuery over words, places, bodies and people', () => {
 });
 
 describe('searchQuery on homographs', () => {
-	const base = { lang: 'mn', kind: 'stem', roman: 'ger', bichig: toScript('ger') } as const;
+	const base = { lang: 'mn', kind: 'word', roman: 'ger', bichig: toScript('ger') } as const;
 	const word = (id: number, status: Word['status'], cyrillic: string[]): Word => ({
 		...base,
 		id,

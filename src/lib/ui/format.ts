@@ -3,6 +3,7 @@
 // needs no twin: a screen reader reads it as it is, the bichig site's too.
 
 import {
+	GROUP_TERMS,
 	KIND_TERMS,
 	NAME_TERMS,
 	POS_TERMS,
@@ -15,6 +16,7 @@ import { numbered } from '#lib/people.ts';
 import { getLocale, isBichig, SPOKEN, type Locale } from '#lib/shell/locale.ts';
 import { formatClock, formatCount, formatDay, formatMoment } from '#lib/shell/numbers.ts';
 import { phrase } from '#lib/shell/text.ts';
+import type { NameGroup } from '#lib/names.ts';
 import type { Kind, Names, Pos, Status } from '#lib/words.ts';
 import type { Words } from './words.ts';
 
@@ -122,6 +124,17 @@ export const posLabel = (pos: Pos, locale: Locale = getLocale()) =>
 export const nameLabel = (name: Names, locale: Locale = getLocale()) =>
 	termLabel(NAME_TERMS[name], locale);
 
-/** The same as plain text written across, which on the bichig site is Cyrillic. */
+/** The heading of a list of what such names name: many, in English. */
+export const namesLabel = (name: Names, locale: Locale = getLocale()) =>
+	locale === 'en' ? NAME_TERMS[name].many : nameLabel(name, locale);
+
+export const groupLabel = (group: NameGroup, locale: Locale = getLocale()) =>
+	termLabel(GROUP_TERMS[group], locale);
+
+/** What a proper name names as plain text written across, which on the bichig site is Cyrillic. */
 export const nameText = (name: Names, locale: Locale = getLocale()) =>
-	NAME_TERMS[name].label[locale === 'en' ? 'en' : 'mn-MN'];
+	termText(NAME_TERMS[name], locale);
+
+/** The same of any term. */
+export const termText = (term: Pick<Term, 'label'>, locale: Locale = getLocale()) =>
+	term.label[locale === 'en' ? 'en' : 'mn-MN'];

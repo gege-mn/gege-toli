@@ -28,7 +28,7 @@ describe('changesIn', () => {
 		const id = await seed(db, word('aγula', { cyrillic: ['уул', 'агуул'] }));
 		await openSuggestion(db, as(CARA), {
 			wordId: id,
-			proposal: proposal('aγula', { cyrillic: ['уул', 'уулаа'], pos: 'noun' })
+			proposal: proposal('aγula', { cyrillic: ['уул', 'уулаа'], pos: ['noun'] })
 		});
 		expect(await listed()).toEqual({
 			1: { ...NOTHING_SAID, added: ['уулаа'], removed: ['агуул'], fields: ['pos'] }

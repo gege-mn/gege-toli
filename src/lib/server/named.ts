@@ -4,7 +4,7 @@ import type { EntryLink } from '../history.ts';
 import { getEntries } from './entries.ts';
 import { people } from './people.ts';
 
-const ENTRY_FIELDS: readonly string[] = ['within', 'variantOf', 'replacedBy'];
+const ENTRY_FIELDS: readonly string[] = ['variantOf', 'replacedBy'];
 
 /**
  * Whom and what these changes name by number, by name: who checked an entry, the places it lies
@@ -13,7 +13,13 @@ const ENTRY_FIELDS: readonly string[] = ['within', 'variantOf', 'replacedBy'];
 export async function named(db: D1Database, changes: readonly FieldChange[]) {
 	const sides = (change: FieldChange): unknown[] =>
 		'to' in change ? [change.from, change.to].flat() : [];
-	const entries = changes.filter((c) => ENTRY_FIELDS.includes(c.field)).flatMap(sides);
+	const entries = changes.flatMap((c): unknown[] =>
+		c.field === 'within'
+			? [...c.from, ...c.to].map(({ place }) => place)
+			: ENTRY_FIELDS.includes(c.field)
+				? sides(c)
+				: []
+	);
 	const reviews = changes.flatMap((c) => (c.field === 'reviews' ? [...c.from, ...c.to] : []));
 
 	const [found, known] = await Promise.all([

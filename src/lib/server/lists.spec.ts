@@ -1,16 +1,15 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
 	abbreviations,
-	aimags,
-	bodies,
 	byAlphabet,
-	countries,
+	nameCounts,
+	named,
 	nameLetters,
 	namesFrom,
-	otherPlaces,
 	partCounts,
 	popularNames,
-	setCounts
+	setCounts,
+	wordsOfKind
 } from './lists.ts';
 import { freshDb } from './test/db.ts';
 import { madeUp, putWords } from './test/words.ts';
@@ -48,14 +47,14 @@ const WORDS: Word[] = [
 	place(18, 'Бирм', ['country'], { code: 'MM' }),
 	place(20, 'Улаанбаатар', ['capital']),
 	place(21, 'Бээжин', ['capital']),
-	place(22, 'Орхон', ['aimag', 'soum', 'river'], { within: [23, 24] }),
+	place(22, 'Орхон', ['aimag', 'soum', 'river'], { within: { soum: [23, 24], river: [23] } }),
 	place(23, 'Сэлэнгэ', ['aimag', 'river']),
 	place(24, 'Өвөрхангай', ['aimag']),
-	place(25, 'Баянгол', ['district', 'soum'], { within: [20, 24] }),
-	place(26, 'Ёрөө', ['soum'], { within: [23] }),
-	place(27, 'Ерөө', ['soum'], { within: [23] }),
+	place(25, 'Баянгол', ['district', 'soum'], { within: { district: [20], soum: [24] } }),
+	place(26, 'Ёрөө', ['soum'], { within: { soum: [23] } }),
+	place(27, 'Ерөө', ['soum'], { within: { soum: [23] } }),
 	place(28, 'Хөвсгөл', ['lake']),
-	place(29, 'Булган', ['aimag', 'soum'], { within: [29] }),
+	place(29, 'Булган', ['aimag', 'soum'], { within: { soum: [29] } }),
 	madeUp(30, 'yeke qural', { cyrillic: ['Улсын Их Хурал'], names: ['body'], short: ['УИХ'] }),
 	madeUp(31, 'yamun', { cyrillic: ['Сангийн яам'], names: ['body'] }),
 	person(40, 'Бат', 300),
@@ -65,7 +64,13 @@ const WORDS: Word[] = [
 	person(44, 'Буян'),
 	person(45, 'Өлзий', 50),
 	person(46, 'Бум', 5000, rejected),
-	person(47, 'Ариун', 300)
+	person(47, 'Ариун', 300),
+	place(48, 'Боржигин', ['clan']),
+	madeUp(50, 'mongγul', { cyrillic: ['монгол'], names: ['nation'], pos: ['noun'] }),
+	madeUp(51, 'aq-a degüü', { cyrillic: ['ах дүү'], kind: 'pair' }),
+	madeUp(52, 'öberi ögelen', { cyrillic: ['өвөр мөр'], kind: 'pair' }),
+	madeUp(53, 'aq-a eke', { cyrillic: ['ах эх'], kind: 'pair', ...rejected }),
+	madeUp(54, 'γar tataqu', { cyrillic: ['гар татах'], kind: 'idiom' })
 ];
 
 let db: D1Database;
@@ -109,47 +114,91 @@ it('byAlphabet puts ё, ө and ү where the alphabet has them, and a shorter wor
 	]);
 });
 
-describe('places', () => {
-	it('lists each country once, by its everyday name, with its full one', async () => {
-		const list = await countries(db);
-		expect(list.map((c) => [c.code, c.entry.id, c.official?.id ?? null, c.en])).toEqual([
-			['MM', 16, 17, 'Myanmar'],
-			['RU', 14, null, 'Russia'],
-			['KR', 12, null, 'South Korea'],
-			['FR', 10, 11, 'France']
+const listed = async (name: Names) => (await named(db, name)).map(({ entry }) => entry.id);
+
+describe('names', () => {
+	it('list each country once, by its everyday name, with its full one', async () => {
+		const list = await named(db, 'country');
+		expect(list.map((c) => [c.entry.id, c.official?.id ?? null, c.entry.en])).toEqual([
+			[16, 17, 'Myanmar'],
+			[14, null, 'Russia'],
+			[12, null, 'South Korea'],
+			[10, 11, 'France']
 		]);
 		expect(list[3].entry).toEqual({
 			id: 10,
 			bichig: WORDS[3].bichig,
 			roman: 'dalai',
 			cyrillic: ['Франц'],
+			kind: 'name',
 			status: 'unchecked',
 			names: ['country'],
 			en: 'France'
 		});
 	});
 
-	it('lists the capital’s districts, then each aimag’s soums, one under every aimag it lies in', async () => {
-		expect((await aimags(db)).map((a) => [a.entry.id, ids(a.inside)])).toEqual([
-			[20, [25]],
-			[29, [29]],
-			[22, []],
-			[24, [25, 22]],
-			[23, [27, 26, 22]]
+	it('say of an aimag how many soums it has, of the capital its districts', async () => {
+		const holds = async (name: Names) =>
+			(await named(db, name)).map(({ entry, holds }) => [entry.id, holds]);
+		expect(await holds('aimag')).toEqual([
+			[29, 1],
+			[22, undefined],
+			[24, 2],
+			[23, 3]
+		]);
+		expect(await holds('capital')).toEqual([
+			[21, undefined],
+			[20, 1]
 		]);
 	});
 
-	it('lists the others by kind, one that is several things under each', async () => {
-		expect((await otherPlaces(db)).map((g) => [g.kind, ids(g.entries)])).toEqual([
-			['capital', [21, 20]],
-			['river', [22, 23]],
-			['lake', [28]]
+	it('say of a place where it lies as such a place, be it in one of its own name', async () => {
+		const lies = (await named(db, 'soum')).map(({ entry, places }) => [entry.id, places]);
+		expect(lies).toEqual([
+			[25, ['Өвөрхангай']],
+			[29, ['Булган']],
+			[27, ['Сэлэнгэ']],
+			[26, ['Сэлэнгэ']],
+			[22, ['Өвөрхангай', 'Сэлэнгэ']]
 		]);
+	});
+
+	it('list one that is several things under each, and a people beside the proper names', async () => {
+		expect(await listed('river')).toEqual([22, 23]);
+		expect(await listed('lake')).toEqual([28]);
+		expect(await listed('body')).toEqual([31, 30]);
+		expect(await listed('clan')).toEqual([48]);
+		expect(await listed('nation')).toEqual([50]);
+		expect(await listed('desert')).toEqual([]);
+	});
+
+	it('are counted as their pages list them', async () => {
+		const counts = await nameCounts(db);
+		expect(counts).toEqual({
+			person: 7,
+			clan: 1,
+			country: 4,
+			capital: 2,
+			aimag: 4,
+			district: 1,
+			soum: 5,
+			river: 2,
+			lake: 1,
+			body: 2,
+			nation: 1
+		});
+		for (const [name, count] of Object.entries(counts))
+			if (name !== 'person') expect(await listed(name as Names), name).toHaveLength(count);
 	});
 });
 
-it('lists the bodies of the state by name, and every abbreviation', async () => {
-	expect(ids(await bodies(db))).toEqual([31, 30]);
+it('lists what is more than one word a letter at a time, and every abbreviation', async () => {
+	const pairs = await wordsOfKind(db, 'pair', null);
+	expect(pairs).toMatchObject({ letters: ['а', 'ө'], letter: 'а' });
+	expect(ids(pairs?.entries ?? [])).toEqual([51]);
+	expect(ids((await wordsOfKind(db, 'pair', 'ө'))?.entries ?? [])).toEqual([52]);
+	expect(await wordsOfKind(db, 'pair', 'б')).toBeNull();
+	expect(await wordsOfKind(db, 'proverb', null)).toBeNull();
 	expect((await abbreviations(db)).map((a) => [a.short, a.entry.id])).toEqual([
 		['УИХ', 30],
 		['ХХК', 2],
@@ -181,12 +230,11 @@ describe('people’s names', () => {
 });
 
 it('counts the live entries of each set, and what each list has', async () => {
-	const sets = { words: 2, people: 7, places: 18, bodies: 2 };
+	const sets = { words: 6, people: 8, places: 18, bodies: 2, others: 0 };
 	expect(await setCounts(db)).toEqual(sets);
 	const { parts, ...rest } = await partCounts(db);
 	expect(rest).toEqual({ sets });
-	expect(parts).toEqual({ names: 7, countries: 4, places: 10, bodies: 2, abbreviations: 3 });
-	expect(parts.countries).toBe((await countries(db)).length);
+	expect(parts).toEqual({ names: 28, pair: 2, idiom: 1, proverb: 0, abbreviations: 3 });
 	expect(parts.abbreviations).toBe((await abbreviations(db)).length);
 });
 
@@ -194,9 +242,9 @@ it('counts nothing in an empty dictionary', async () => {
 	const { db: empty, dispose: close } = await freshDb();
 	expect((await partCounts(empty)).parts).toEqual({
 		names: 0,
-		countries: 0,
-		places: 0,
-		bodies: 0,
+		pair: 0,
+		idiom: 0,
+		proverb: 0,
 		abbreviations: 0
 	});
 	await close();

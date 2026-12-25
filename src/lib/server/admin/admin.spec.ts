@@ -128,7 +128,7 @@ describe('the rollback seal', () => {
 			db,
 			as(EVE),
 			id,
-			{ proposal: proposal('aγula', { pos: 'noun' }), confirm: true, reason: 'r', version: 1 },
+			{ proposal: proposal('aγula', { pos: ['noun'] }), confirm: true, reason: 'r', version: 1 },
 			at('2026-11-27T10:00:00.000Z')
 		);
 		const b = await planDigest(await plan());
@@ -168,7 +168,7 @@ describe('form fields', () => {
 		const { proposal: p, problems } = proposalFromForm({
 			roman: ' aγula ',
 			cyrillic: 'Уул\r\nуул\nуулын',
-			kind: 'stem',
+			kind: 'word',
 			pos: 'noun',
 			misspellings: 'aγulα\naqula\naqula',
 			unstableN: 'on'
@@ -178,7 +178,7 @@ describe('form fields', () => {
 		const ok = proposalFromForm({
 			roman: 'aγula',
 			cyrillic: 'Уул\nуул\nуулын',
-			kind: 'stem',
+			kind: 'word',
 			pos: '',
 			misspellings: 'aqula\naqula\naγulu'
 		}).proposal!;
@@ -193,8 +193,8 @@ describe('form fields', () => {
 		expect(proposalFromForm({ roman: '', cyrillic: '', kind: 'x', pos: 'thing' }).problems).toEqual(
 			[
 				'the romanization does not spell a word',
-				'at least one Cyrillic spelling',
 				'bad kind',
+				'at least one Cyrillic spelling',
 				'bad pos'
 			]
 		);
@@ -206,7 +206,7 @@ describe('a list in the edit form', () => {
 		const { proposal } = proposalFromForm({
 			roman: 'aγula',
 			cyrillic: 'жижиг,дунд үйлдвэр\nуул; хад',
-			kind: 'stem',
+			kind: 'word',
 			pos: '',
 			short: 'ЖДҮ, Ж',
 			misspellings: 'aqula, naran; aqula'
@@ -220,7 +220,7 @@ describe('a list in the edit form', () => {
 });
 
 describe('the edit form of a name', () => {
-	const f = { roman: 'orqun', cyrillic: 'Орхон', kind: 'stem', pos: '', misspellings: '' };
+	const f = { roman: 'orqun', cyrillic: 'Орхон', kind: 'word', pos: '', misspellings: '' };
 
 	it('keeps its capitals and commas, and reads its abbreviations and English name', () => {
 		const { proposal } = proposalFromForm({
@@ -256,7 +256,7 @@ describe('the edit form of a name', () => {
 			cyrillic: ['Орхон', 'Орхон гол'],
 			short: ['ОА'],
 			en: 'Orkhon',
-			kind: 'stem',
+			kind: 'name',
 			names: ['river'],
 			status: 'unchecked'
 		};

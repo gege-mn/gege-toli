@@ -7,6 +7,7 @@ const hit = (id: number, match: Partial<HitMatch>, over: Partial<Hit> = {}): Hit
 	bichig: `b${id}`,
 	roman: `r${id}`,
 	cyrillic: ['гэр'],
+	kind: 'word',
 	status: 'unchecked',
 	match: {
 		kind: 'headword',

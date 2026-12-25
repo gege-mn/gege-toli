@@ -31,8 +31,8 @@ const words: Word[] = [
 		bichig: toScript('aγula'),
 		roman: 'aγula',
 		cyrillic: ['уул'],
-		kind: 'stem',
-		pos: 'noun',
+		kind: 'word',
+		pos: ['noun', 'adverb'],
 		status: 'unchecked',
 		unstableN: true
 	},
@@ -44,7 +44,7 @@ const words: Word[] = [
 		cyrillic: ['Монгол Улс'],
 		short: ['МУ', 'БНМАУ'],
 		en: 'Mongolia',
-		kind: 'stem',
+		kind: 'name',
 		names: ['country'],
 		code: 'MN',
 		status: 'unchecked'
@@ -55,9 +55,9 @@ const words: Word[] = [
 		bichig: toScript('orqun'),
 		roman: 'orqun',
 		cyrillic: ['Орхон'],
-		kind: 'stem',
+		kind: 'name',
 		names: ['aimag', 'soum', 'river'],
-		within: [100_001, 100_003],
+		within: { soum: [100_003], river: [100_001, 100_003] },
 		status: 'unchecked'
 	},
 	{
@@ -66,7 +66,7 @@ const words: Word[] = [
 		bichig: toScript('dorji'),
 		roman: 'dorji',
 		cyrillic: ['Дорж'],
-		kind: 'stem',
+		kind: 'name',
 		names: ['person'],
 		origin: ['sa', 'bo'],
 		bearers: 11_875,
@@ -120,9 +120,13 @@ describe('buildSqlite', () => {
 		expect(
 			all('SELECT word_id FROM misspellings WHERE bichig = ?', [toScript('aγulayin')])
 		).toEqual([[2]]);
-		expect(
-			all('SELECT id, pos, unstable_n FROM words WHERE bichig = ?', [toScript('aγula')])
-		).toEqual([[1, 'noun', 1]]);
+		expect(all('SELECT id, unstable_n FROM words WHERE bichig = ?', [toScript('aγula')])).toEqual([
+			[1, 1]
+		]);
+		expect(all('SELECT word_id, position, pos FROM pos ORDER BY 1, 2')).toEqual([
+			[1, 1, 'noun'],
+			[1, 2, 'adverb']
+		]);
 		expect(all('SELECT bichig, cyrillic, latin FROM contributors ORDER BY id')).toEqual([
 			[`${toScript('bayatur')} ${toScript('dorji')}`, null, 'Baatar Dorj'],
 			[null, null, null]
@@ -152,9 +156,10 @@ describe('buildSqlite', () => {
 			['river'],
 			['soum']
 		]);
-		expect(all('SELECT word_id, place_id FROM lies_in ORDER BY 2')).toEqual([
-			[100_002, 100_001],
-			[100_002, 100_003]
+		expect(all('SELECT word_id, name_of, place_id FROM lies_in ORDER BY 2, 3')).toEqual([
+			[100_002, 'river', 100_001],
+			[100_002, 'river', 100_003],
+			[100_002, 'soum', 100_003]
 		]);
 		expect(all('SELECT word_id, lang FROM origin ORDER BY word_id, position')).toEqual([
 			[100_004, 'sa'],

@@ -102,6 +102,6 @@ export async function seedPeople(db: D1Database): Promise<void> {
 		type: 'word.edit',
 		actor: 1,
 		id: 45279,
-		doc: { ...checked, pos: 'noun' }
+		doc: { ...checked, pos: ['noun'] }
 	});
 }

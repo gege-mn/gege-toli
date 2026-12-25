@@ -1,13 +1,13 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import { localizeAt } from '#lib/shell/locale.ts';
 import type { FieldErrors } from '#lib/editorial/errors.ts';
-import { isKind, isPos } from '#lib/editorial/form.ts';
+import { isKind } from '#lib/editorial/form.ts';
 import { splitParts, type SplitPick } from '#lib/editorial/split.ts';
 import { getEntry } from '#lib/server/entries.ts';
 import { EditorialError, proposalOf, splitEntry } from '#lib/server/editorial/index.ts';
 import { allowed } from '#lib/server/guard.ts';
 import { numberParam, numberQuery } from '#lib/server/params.ts';
-import { formNumber, formText, refused } from '#lib/server/editorial/post.ts';
+import { formNumber, formText, postedPoses, refused } from '#lib/server/editorial/post.ts';
 import { bindings } from '#lib/server/platform.ts';
 import { needsSecondEditor } from '#lib/server/policy.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
@@ -20,12 +20,11 @@ async function entryOf(event: RequestEvent) {
 }
 
 function pickOf(data: FormData, kind: string): SplitPick {
-	const pos = formText(data, 'pos');
 	return {
 		move: data.getAll('move').map(String),
 		moveMisspellings: data.getAll('moveMisspelling').map(String),
-		kind: isKind(kind) ? kind : 'stem',
-		pos: isPos(pos) ? pos : ''
+		kind: isKind(kind) ? kind : 'word',
+		pos: postedPoses(data)
 	};
 }
 

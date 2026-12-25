@@ -169,7 +169,7 @@ export function linker(words: Iterable<Word>, { letters, names }: Letters) {
 			for (const form of word.cyrillic) found.set(form, [...(found.get(form) ?? []), word]);
 		return (form: string) => found.get(form) ?? [];
 	};
-	const ordinary = byForm(live.filter((w) => w.names === undefined));
+	const ordinary = byForm(live.filter((w) => setOf(w) === 'words'));
 	const places = byForm(live.filter((w) => setOf(w) === 'places'));
 	const lead = (word: Word) => word.variantOf ?? word.id;
 

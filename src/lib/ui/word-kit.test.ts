@@ -152,7 +152,7 @@ describe('FieldChanges', () => {
 			...eimu,
 			bichig: 'ᠢᠢᠮᠦ',
 			roman: 'iimü',
-			pos: 'pronoun' as const,
+			pos: ['pronoun' as const],
 			cyrillic: [...eimu.cyrillic, 'иймэрхүү'],
 			misspellings: eimu.misspellings?.slice(0, 1),
 			status: 'rejected' as const,
@@ -179,7 +179,7 @@ describe('FieldChanges', () => {
 			en: 'Ulaanbaatar',
 			names: ['capital', 'city'],
 			code: 'MN',
-			within: [104, 999],
+			within: { city: [104, 999] },
 			origin: ['mn', 'bo'],
 			bearers: 12044,
 			variantOf: 105
@@ -231,7 +231,7 @@ describe('EventList', () => {
 			type: 'word.edit',
 			actor: NAMED,
 			entry: { id: 3230, bichig: eimu.bichig, cyrillic: 'ийм' },
-			changes: diffWords(eimu, { ...eimu, pos: 'pronoun' }),
+			changes: diffWords(eimu, { ...eimu, pos: ['pronoun'] }),
 			suggestion: 7,
 			reason: 'Төлөөний үг'
 		},

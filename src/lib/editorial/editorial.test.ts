@@ -22,9 +22,9 @@ const river: Proposal = {
 	cyrillic: ['Орхон', 'Орхон гол'],
 	short: ['ОА'],
 	en: 'Orkhon',
-	kind: 'stem',
+	kind: 'name',
 	names: ['aimag', 'soum', 'river'],
-	within: [100_001, 100_007],
+	within: { soum: [100_001], river: [100_001, 100_007] },
 	variantOf: 100_009
 };
 const dorji: Proposal = {
@@ -32,7 +32,7 @@ const dorji: Proposal = {
 	bichig: toScript('dorji'),
 	roman: 'dorji',
 	cyrillic: ['Дорж'],
-	kind: 'stem',
+	kind: 'name',
 	names: ['person'],
 	origin: ['bo', 'sa'],
 	bearers: 11_875
@@ -42,7 +42,7 @@ const mongol: Proposal = {
 	bichig: toScript('mongγol'),
 	roman: 'mongγol',
 	cyrillic: ['Монгол'],
-	kind: 'stem',
+	kind: 'name',
 	names: ['country'],
 	code: 'MN'
 };
@@ -82,10 +82,15 @@ describe('the word form', () => {
 		const as = (p: Proposal, names: 'place' | 'person' | 'country' | '') =>
 			proposalFrom({ ...formOf(p), names }, p);
 		expect(as(river, 'person')).toEqual({ ...river, names: ['person'], within: undefined });
-		expect(as(river, 'place')).toEqual({ ...river, names: ['place'] });
+		expect(as(river, 'place')).toEqual({
+			...river,
+			names: ['place'],
+			within: { place: [100_001, 100_007] }
+		});
 		expect(as(mongol, 'place').code).toBeUndefined();
 		expect(as(dorji, '')).toEqual({
 			...dorji,
+			kind: 'word',
 			cyrillic: ['дорж'],
 			names: undefined,
 			origin: undefined,
@@ -109,8 +114,8 @@ describe('the word form', () => {
 			bichig: toScript('eimü'),
 			roman: 'not this',
 			cyrillic: ['ийм', ''],
-			kind: 'stem',
-			pos: '',
+			kind: 'word',
+			pos: [],
 			misspellings: [{ bichig: '', roman: '' }],
 			unstableN: false
 		});
@@ -119,7 +124,7 @@ describe('the word form', () => {
 			bichig: toScript('eimü'),
 			roman: 'eimü',
 			cyrillic: ['ийм'],
-			kind: 'stem'
+			kind: 'word'
 		});
 	});
 });
@@ -144,7 +149,7 @@ describe('the refusals of a name’s fields', () => {
 		const of = (over: Partial<Record<keyof Proposal, unknown>>) =>
 			problemErrors(wordProblems({ id: 1, ...river, status: 'unchecked', ...over }));
 		expect(of({ cyrillic: ['орхон'] })).toEqual({ cyrillic: 'proper' });
-		expect(of({ names: undefined, within: undefined, cyrillic: ['уул,'] })).toEqual({
+		expect(of({ kind: 'word', names: undefined, within: undefined, cyrillic: ['уул,'] })).toEqual({
 			cyrillic: 'cyrillic'
 		});
 		expect(of({ short: ['О2'] })).toEqual({ short: 'short' });
@@ -171,7 +176,7 @@ describe('the difference of two proposals', () => {
 			{ short: undefined },
 			{ en: 'Orkhon River' },
 			{ names: ['aimag', 'soum'] },
-			{ within: [100_001] },
+			{ within: { soum: [100_001] } },
 			{ variantOf: undefined }
 		];
 		for (const over of others) expect(sameProposal(river, { ...river, ...over })).toBe(false);
@@ -215,24 +220,24 @@ describe('the difference of two proposals', () => {
 	});
 
 	it('leaves what no form shows as the entry has it', () => {
-		const old = { ...river, within: [1], variantOf: undefined, cyrillic: ['Орхон'] };
+		const old = { ...river, within: { river: [1] }, variantOf: undefined, cyrillic: ['Орхон'] };
 		expect(keepUnshown(old, river)).toEqual({ ...river, cyrillic: ['Орхон'] });
 		expect(Object.keys(keepUnshown(old, river))).toEqual(Object.keys(river));
 	});
 
 	it('leaves an entry of one place out of the places it lies in', () => {
-		const both = { ...river, id: 7, names: ['aimag', 'soum'] as Names[], within: [3, 7] };
+		const both = { ...river, id: 7, names: ['aimag', 'soum'] as Names[], within: { soum: [3, 7] } };
 		const { id, ...proposal } = both;
 		expect(keepUnshown({ ...proposal, names: ['aimag'] }, both)).toEqual(proposal);
 		const soum = { ...proposal, names: ['soum'] as Names[] };
-		expect(keepUnshown(soum, both)).toEqual({ ...soum, within: [3] });
-		expect(keepUnshown(soum, { ...both, within: [id] }).within).toBeUndefined();
+		expect(keepUnshown(soum, both)).toEqual({ ...soum, within: { soum: [3] } });
+		expect(keepUnshown(soum, { ...both, within: { soum: [id] } }).within).toBeUndefined();
 	});
 });
 
 describe('a split', () => {
 	it('gives the new entry what the name names, and leaves the rest of it where it was', () => {
-		const pick = { move: ['Орхон гол'], moveMisspellings: [], kind: 'stem', pos: '' } as const;
+		const pick = { move: ['Орхон гол'], moveMisspellings: [], kind: 'word', pos: [] } as const;
 		const { keep, into } = splitParts(river, pick);
 		expect(keep).toEqual({ ...river, cyrillic: ['Орхон'] });
 		expect(into).toEqual({
@@ -240,7 +245,7 @@ describe('a split', () => {
 			bichig: river.bichig,
 			roman: 'orqun',
 			cyrillic: ['Орхон гол'],
-			kind: 'stem',
+			kind: 'name',
 			names: river.names,
 			within: river.within
 		});
@@ -259,7 +264,7 @@ describe('a split', () => {
 			move: ['авдаггүй'],
 			moveMisspellings: [toScript('abtaγ')],
 			kind: 'form',
-			pos: 'verb'
+			pos: ['verb']
 		});
 		expect(keep.cyrillic).toEqual(['авдаг', 'авдагаас']);
 		expect(keep.misspellings).toBeUndefined();
@@ -269,7 +274,7 @@ describe('a split', () => {
 			roman: 'abdaγ',
 			cyrillic: ['авдаггүй'],
 			kind: 'form',
-			pos: 'verb',
+			pos: ['verb'],
 			misspellings: word.misspellings
 		});
 	});

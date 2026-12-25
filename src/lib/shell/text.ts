@@ -72,10 +72,7 @@ const ROMAN = {
 	foot_meanings: 'udq-a, tailburi', // Утга, тайлбар
 	foot_counts: 'ner-e-yin toγ-a', // Нэрийн тоо
 	part_all: 'toli-yin keseg-üd', // Толийн хэсгүүд
-	part_names: 'kümün-ü ner-e', // Хүний нэр
-	part_countries: 'ulus orun', // Улс орон
-	part_places: 'γaǰar nutuγ', // Газар нутаг
-	part_bodies: 'törü-yin baiγululγ-a', // Төрийн байгууллага
+	part_names: 'onuγaγsan ner-e', // Оноосон нэр
 	part_abbreviations: 'tobčilal', // Товчлол
 	home_today: 'önüdür-ün üge', // Өнөөдрийн үг
 	entry_details: 'delgerenggüi', // Дэлгэрэнгүй
@@ -84,12 +81,10 @@ const ROMAN = {
 	entry_bearers: '{count} kümün', // {count} хүн
 	entry_variants: 'basa ingǰü bičideg', // Бас ингэж бичдэг
 	entry_sameCountry: 'ene ulus-un öger-e ner-e', // Энэ улсын өөр нэр
-	entry_inside: 'qariy-a nutuγ', // Харьяа нутаг
 	set_all: 'bügüde', // Бүгд
 	set_words: 'üge', // Үг
 	set_places: 'γaǰar-un ner-e', // Газрын нэр
 	names_letters: 'eken-ü üsüg-iyer', // Эхний үсгээр
-	places_aimags: 'neislel, aimaγ', // Нийслэл, аймаг
 	places_soums: '{count} sumu', // {count} сум
 	places_districts: '{count} degürge', // {count} дүүрэг
 	account_firstTerms: 'angq-a nebterekü-dü-ben nöküčel-i ǰöbsiyeren-e.', // Анх нэвтрэхдээ нөхцөлийг зөвшөөрнө.
@@ -122,7 +117,7 @@ const ROMAN = {
 	info_dlId: 'd1uγar', // Дугаар
 	ed_wordOrName: 'üge üü, ner-e üü?', // Үг үү, нэр үү?
 	ed_aWord: 'üge', // Үг
-	ed_aName: 'kümün, γaǰar, baiγululγ-a-yin ner-e', // Хүн, газар, байгууллагын нэр
+	ed_aName: 'onuγaγsan ner-e', // Оноосон нэр
 	ed_namesNone: 'ner-e bisi', // Нэр биш
 	ed_errProper: 'ner-e büri-yi khirill-iyer, tomu üsüg-iyer ekileǰü, nigen l udaγ-a bičin-e üü.', // Нэр бүрийг кириллээр, том үсгээр эхэлж, нэг л удаа бичнэ үү.
 	ed_errVariant:
@@ -159,6 +154,15 @@ const ROMAN = {
 	admin_fieldConfirmHint:
 		'bičilge-yi ni ögerečilebel busud rēdakht1or-un batulaγsan ni küčün ügei bolun-a.', // Бичлэгийг нь өөрчилбөл бусад редакторын баталсан нь хүчингүй болно.
 	log_typeConfirm: 'batulaγsan', // Баталсан
+	ed_errSeveral: 'eyimü törül qoyar-ača doγusi ügei üge-tei bain-a', // Ийм төрөл хоёроос доошгүй үгтэй байна
+	ed_fieldPosAlso: 'öger-e üges-ün aimaγ', // Өөр үгсийн аймаг
+	ed_fieldWordly: 'ündüsüten, kelen-ü ner-e', // Үндэстэн, хэлний нэр
+	set_people: 'kümün-ü ner-e', // Хүний нэр
+	set_bodies: 'baiγululγ-a', // Байгууллага
+	set_others: 'busud ner-e', // Бусад нэр
+	part_pairs: 'qorsiy-a üge', // Хоршоо үг
+	part_idioms: 'keleče üge', // Хэлц үг
+	part_proverbs: 'ǰüir sečen üge', // Зүйр цэцэн үг
 
 	// Errors
 	pageNotFound: 'qaγudasu oldaγsan ügei', // Хуудас олдсонгүй
@@ -426,8 +430,6 @@ const ROMAN = {
 	admin_fieldCyrillic: 'khirill', // Кирилл
 	admin_fieldCyrillicHint: 'mör büri-tü niγen bičilγe. eqin-ü ni toluγai üγe.', // Мөр бүрт нэг бичлэг. Эхнийх нь толгой үг.
 	admin_fieldKind: 'törül', // Төрөл
-	admin_fieldPos: 'üges-ün aimaγ', // Үгсийн аймаг
-	admin_posNone: 'todurqai üγei', // Тодорхойгүй
 	admin_fieldMisspellings: 'buruγu bičilγe', // Буруу бичлэг
 	admin_fieldMisspellingsHint: 'γaliγ-iyar, mör büri-tü niγen.', // Галигаар, мөр бүрт нэг.
 	admin_fieldUnstableN: 'toγtaburi üγei n', // Тогтворгүй н
@@ -950,8 +952,6 @@ const ROMAN = {
 	ed_tabPending: 'ǰöbsiyerel qüliyeǰü bui', // Зөвшөөрөл хүлээж буй
 	ed_forWord: 'ene üγe-yin sanal', // Энэ үгийн санал
 	ed_byPerson: 'ene kümün-ü sanal', // Энэ хүний санал
-	ed_kindStemHint: 'nöküčel, daγaburi ǰalγaγ-a ügei üγe, ǰišiy-e ni usu', // Нөхцөл, дагавар залгаагүй үг, жишээ нь ус
-	ed_kindFormHint: 'nöküčel, daγaburi-tai qelberi, ǰišiy-e ni usun-du', // Нөхцөл, дагавартай хэлбэр, жишээ нь усанд
 	ed_errDraft: 'eqileγed bičilγe-ben silγaǰu batulaγaǰiγulun-a uu.' // Эхлээд бичлэгээ шалгаж баталгаажуулна уу.
 } as const;
 

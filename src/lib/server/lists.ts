@@ -1,8 +1,9 @@
-// The pages that list a part of the dictionary: countries, the aimags and their soums, the other
-// places, the state's bodies, abbreviations and people's names.
+// The pages that list a part of the dictionary: proper names by what they name, what is more than
+// one word, abbreviations.
 
 import { SETS, type WordSet } from '../sets.ts';
 import { summary, type EntrySummary } from '../ui/entry.ts';
+import { lies } from '../within.ts';
 import type { Names, Word } from '../words.ts';
 import { all, first, type Value } from './db.ts';
 
@@ -26,82 +27,114 @@ const words = async (db: D1Database, where: string, ...params: Value[]) =>
 		(r) => JSON.parse(r.doc) as Word
 	);
 
-const setOfWords = async (db: D1Database, set: WordSet) =>
-	(await words(db, "shelf = ? AND status <> 'rejected'", set)).sort(byHeadword);
+const LIVE = "status <> 'rejected'";
+// The index `words_named` holds the names of all but people, whom a list of a hundred thousand
+// would bury: a query uses it only with these words in it.
+const NAMED = "json_extract(doc, '$.names[0]') <> 'person'";
+/** Another right spelling is on the page of the leading one, not in a list beside it. */
+const LEADING = "json_extract(doc, '$.variantOf') IS NULL";
 
-export interface Country {
-	code: string;
-	/** The country by its everyday name: Мьянмар. */
+/** What is on the page of one kind of name. */
+export interface Named {
 	entry: EntrySummary;
-	/** By its full one, when it has one: Бүгд Найрамдах Мьянмар Холбооны Улс. */
-	official: EntrySummary | null;
-	en: string | null;
+	/** A country by its full name, when it has one: Бүгд Найрамдах Мьянмар Холбооны Улс. */
+	official?: EntrySummary;
+	/** The places it lies in as such a thing, by their headwords. */
+	places?: string[];
+	/** How many soums lie in an aimag, or districts in the capital. */
+	holds?: number;
+}
+
+/** The live entries that name such a thing, by headword, without the other spellings of one. */
+export async function named(db: D1Database, name: Names): Promise<Named[]> {
+	const found = (
+		await words(
+			db,
+			`${NAMED} AND ${LIVE} AND ${LEADING}
+			AND EXISTS (SELECT 1 FROM json_each(doc, '$.names') WHERE value = ?)`,
+			name
+		)
+	).sort(byHeadword);
+	if (name === 'country') return countries(found);
+	const [places, held] = await Promise.all([
+		headwords(db, [...new Set(found.flatMap((w) => w.within?.[name] ?? []))]),
+		name === 'aimag' || name === 'capital' ? holdings(db) : new Map<number, number>()
+	]);
+	return found.map((w) => {
+		const where = (w.within?.[name] ?? []).map((id) => places.get(id) ?? '');
+		const holds = held.get(w.id);
+		return {
+			entry: summary(w),
+			...(where.length > 0 ? { places: where.sort(byAlphabet) } : {}),
+			...(holds === undefined ? {} : { holds })
+		};
+	});
+}
+
+const headwords = async (db: D1Database, ids: readonly number[]) =>
+	new Map(
+		ids.length === 0
+			? []
+			: (
+					await all<{ id: number; cyrillic: string }>(
+						db,
+						`SELECT id, json_extract(doc, '$.cyrillic[0]') AS cyrillic FROM words
+						WHERE id IN (SELECT value FROM json_each(?))`,
+						JSON.stringify(ids)
+					)
+				).map((r) => [r.id, r.cyrillic])
+	);
+
+/** How many soums and districts lie in each place that has them. */
+async function holdings(db: D1Database): Promise<Map<number, number>> {
+	const held = new Map<number, number>();
+	const parts = await words(
+		db,
+		`${NAMED} AND ${LIVE} AND ${LEADING} AND (json_extract(doc, '$.within.soum') IS NOT NULL
+			OR json_extract(doc, '$.within.district') IS NOT NULL)`
+	);
+	for (const { name, place } of parts.flatMap((w) => lies(w.within)))
+		if (name === 'soum' || name === 'district') held.set(place, (held.get(place) ?? 0) + 1);
+	return held;
 }
 
 const length = (w: Word) => w.cyrillic[0].split(' ').length;
 
-/** The countries, by their everyday names: the first numbered of a country's entries. */
-export async function countries(db: D1Database): Promise<Country[]> {
+/** Each country once, by its everyday name: the first numbered of its entries. */
+function countries(entries: readonly Word[]): Named[] {
 	const byCode = new Map<string, Word[]>();
-	for (const w of await setOfWords(db, 'places')) {
-		if (w.code === undefined || w.variantOf !== undefined) continue;
-		byCode.set(w.code, [...(byCode.get(w.code) ?? []), w]);
+	for (const w of entries) {
+		const key = w.code ?? String(w.id);
+		byCode.set(key, [...(byCode.get(key) ?? []), w]);
 	}
-	return [...byCode]
-		.map(([code, names]) => {
+	return [...byCode.values()]
+		.map((names) => {
 			const [everyday, ...rest] = names.sort((a, b) => a.id - b.id);
 			const [full] = rest.sort((a, b) => length(b) - length(a));
 			return {
-				code,
 				entry: summary(everyday),
-				official: full && length(full) > length(everyday) ? summary(full) : null,
-				en: everyday.en ?? null
+				...(full && length(full) > length(everyday) ? { official: summary(full) } : {})
 			};
 		})
 		.sort((a, b) => byHeadword(a.entry, b.entry));
 }
 
-export interface Aimag {
-	entry: EntrySummary;
-	/** Its soums, or the capital's districts. */
-	inside: EntrySummary[];
+/** How many of each kind of name its page lists. */
+export async function nameCounts(db: D1Database): Promise<Partial<Record<Names, number>>> {
+	const [sets, rows] = await Promise.all([
+		setCounts(db),
+		all<{ name: Names; n: number; people: number }>(
+			db,
+			`SELECT name.value AS name, SUM(shelf = 'people') AS people, COUNT(DISTINCT CASE
+				WHEN name.value = 'country' THEN COALESCE(json_extract(doc, '$.code'), words.id) ELSE words.id END) AS n
+			FROM words INDEXED BY words_named, json_each(doc, '$.names') AS name
+			WHERE ${NAMED} AND ${LIVE} AND ${LEADING} GROUP BY name.value`
+		)
+	]);
+	const counts = Object.fromEntries(rows.map(({ name, n }) => [name, n]));
+	const person = sets.people - rows.reduce((sum, { people }) => sum + people, 0);
+	return person > 0 ? { ...counts, person } : counts;
 }
-
-/** The capital with its districts, then each aimag with its soums. */
-export async function aimags(db: D1Database): Promise<Aimag[]> {
-	const places = await setOfWords(db, 'places');
-	const inside = new Map<number, Word[]>();
-	for (const w of places) {
-		if (!w.names?.some((n) => n === 'soum' || n === 'district')) continue;
-		for (const id of w.within ?? []) inside.set(id, [...(inside.get(id) ?? []), w]);
-	}
-	const holds = (kind: Names) =>
-		places
-			.filter((w) => w.names?.includes(kind) && (kind === 'aimag' || inside.has(w.id)))
-			.map((w) => ({ entry: summary(w), inside: (inside.get(w.id) ?? []).map(summary) }));
-	return [...holds('capital'), ...holds('aimag')];
-}
-
-/** The kinds of place that are neither a country nor a part of Mongolia's administration. */
-const OTHER = ['capital', 'city', 'region', 'mountain', 'river', 'lake', 'place'] as const;
-
-export interface PlacesOfKind {
-	kind: (typeof OTHER)[number];
-	entries: EntrySummary[];
-}
-
-/** The other places by kind; one that is several things stands under each. */
-export async function otherPlaces(db: D1Database): Promise<PlacesOfKind[]> {
-	const places = await setOfWords(db, 'places');
-	return OTHER.map((kind) => ({
-		kind,
-		entries: places.filter((w) => w.names?.includes(kind)).map(summary)
-	})).filter(({ entries }) => entries.length > 0);
-}
-
-/** The bodies of the state. */
-export const bodies = async (db: D1Database): Promise<EntrySummary[]> =>
-	(await setOfWords(db, 'bodies')).map(summary);
 
 export interface Abbreviation {
 	short: string;
@@ -110,9 +143,38 @@ export interface Abbreviation {
 
 /** Every abbreviation with the entry it is short for; one that several share, once for each. */
 export const abbreviations = async (db: D1Database): Promise<Abbreviation[]> =>
-	(await words(db, "json_extract(doc, '$.short') IS NOT NULL AND status <> 'rejected'"))
+	(await words(db, `json_extract(doc, '$.short') IS NOT NULL AND ${LIVE}`))
 		.flatMap((w) => (w.short ?? []).map((short) => ({ short, entry: summary(w) })))
 		.sort((a, b) => byAlphabet(a.short, b.short) || byHeadword(a.entry, b.entry));
+
+/** The kinds of entry that have a page listing them: those that are more than one word. */
+export const LISTED_KINDS = ['pair', 'idiom', 'proverb'] as const;
+export type ListedKind = (typeof LISTED_KINDS)[number];
+
+// As the index `words_kind` has them, which a query uses only with these words in it.
+const KIND = "json_extract(doc, '$.kind')";
+const OF_KINDS = `${KIND} IN ('pair', 'idiom', 'proverb') AND ${LIVE}`;
+
+export interface KindPage {
+	/** The letters they start with. */
+	letters: string[];
+	/** The letter the page is open at. */
+	letter: string;
+	entries: EntrySummary[];
+}
+
+/** Those of a kind that start with a letter, or with the first there is. */
+export async function wordsOfKind(
+	db: D1Database,
+	kind: ListedKind,
+	asked: string | null
+): Promise<KindPage | null> {
+	const letters = await initials(db, `${OF_KINDS} AND ${KIND} = ?2`, kind);
+	const letter = asked ?? letters[0];
+	if (!letters.includes(letter)) return null;
+	const found = await words(db, `${OF_KINDS} AND ${KIND} = ? AND ${INITIAL} = ?`, kind, letter);
+	return { letters, letter, entries: found.sort(byHeadword).map(summary) };
+}
 
 /** A person's name, with how many bear it. */
 export type PersonalName = EntrySummary & { bearers?: number };
@@ -120,9 +182,9 @@ export type PersonalName = EntrySummary & { bearers?: number };
 const personalName = (w: Word): PersonalName =>
 	w.bearers === undefined ? summary(w) : { ...summary(w), bearers: w.bearers };
 
-// The indexes `words_borne` and `words_initial` hold the rows of `shelf = 'people'`: a query uses
-// them only with the set written out, not bound.
-const PEOPLE = "shelf = 'people' AND status <> 'rejected'";
+// The indexes `words_borne` and `words_initial` hold the rows of people's names, and a query uses
+// them only with these words in it.
+const PEOPLE = `json_extract(doc, '$.names[0]') = 'person' AND ${LIVE}`;
 const INITIAL = "substr(json_extract(doc, '$.cyrillic[0]'), 1, 1)";
 
 /** The names most people bear, the most borne first. */
@@ -136,16 +198,20 @@ export async function popularNames(db: D1Database, limit: number): Promise<Perso
 	return rows.map((r) => personalName(JSON.parse(r.doc) as Word));
 }
 
-/** The letters that people's names start with, in the order of the alphabet. */
-export const nameLetters = async (db: D1Database): Promise<string[]> =>
+/** The letters that entries start with, in the order of the alphabet, as they are written. */
+const initials = async (db: D1Database, where: string, ...params: Value[]): Promise<string[]> =>
 	(
 		await all<{ letter: string }>(
 			db,
-			`SELECT value AS letter FROM json_each(?)
-			WHERE EXISTS (SELECT 1 FROM words WHERE ${PEOPLE} AND ${INITIAL} = value) ORDER BY key`,
-			JSON.stringify([...ALPHABET.toUpperCase()])
+			`SELECT value AS letter FROM json_each(?1)
+			WHERE EXISTS (SELECT 1 FROM words WHERE ${where} AND ${INITIAL} = value) ORDER BY key`,
+			JSON.stringify([...ALPHABET.toUpperCase(), ...ALPHABET]),
+			...params
 		)
 	).map((r) => r.letter);
+
+/** The letters that people's names start with. */
+export const nameLetters = (db: D1Database): Promise<string[]> => initials(db, PEOPLE);
 
 export interface NamesPage {
 	names: PersonalName[];
@@ -193,43 +259,32 @@ export async function setCounts(db: D1Database): Promise<Record<WordSet, number>
 	return out;
 }
 
-export interface PartCounts {
-	names: number;
-	/** Countries, however many names each has. */
-	countries: number;
-	/** Every other place. */
-	places: number;
-	bodies: number;
-	abbreviations: number;
-}
+/** How many entries each part of the dictionary with a page of its own has. */
+export type PartCounts = Record<'names' | 'abbreviations' | ListedKind, number>;
 
 /** How many each list page has to show, and how many live entries each set has. */
 export async function partCounts(
 	db: D1Database
 ): Promise<{ sets: Record<WordSet, number>; parts: PartCounts }> {
-	const [sets, places, short] = await Promise.all([
+	const [sets, kinds, short] = await Promise.all([
 		setCounts(db),
-		// `names` go in the order of `NAMES`, where a country comes before every other place.
-		first<{ countries: number; others: number }>(
+		all<{ kind: ListedKind; n: number }>(
 			db,
-			`SELECT COUNT(DISTINCT json_extract(doc, '$.code')) AS countries,
-				COUNT(*) FILTER (WHERE json_extract(doc, '$.names[0]') <> 'country') AS others
-			FROM words WHERE shelf = 'places' AND status <> 'rejected'`
+			`SELECT ${KIND} AS kind, COUNT(*) AS n FROM words WHERE ${OF_KINDS} GROUP BY ${KIND}`
 		),
 		first<{ n: number | null }>(
 			db,
 			`SELECT SUM(json_array_length(doc, '$.short')) AS n FROM words
-			WHERE json_extract(doc, '$.short') IS NOT NULL AND status <> 'rejected'`
+			WHERE json_extract(doc, '$.short') IS NOT NULL AND ${LIVE}`
 		)
 	]);
-	return {
-		sets,
-		parts: {
-			names: sets.people,
-			countries: places?.countries ?? 0,
-			places: places?.others ?? 0,
-			bodies: sets.bodies,
-			abbreviations: short?.n ?? 0
-		}
+	const parts: PartCounts = {
+		names: SETS.reduce((sum, set) => sum + (set === 'words' ? 0 : sets[set]), 0),
+		pair: 0,
+		idiom: 0,
+		proverb: 0,
+		abbreviations: short?.n ?? 0
 	};
+	for (const { kind, n } of kinds) parts[kind] = n;
+	return { sets, parts };
 }

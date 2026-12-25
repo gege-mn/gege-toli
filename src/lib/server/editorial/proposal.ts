@@ -1,4 +1,11 @@
-import { canonicalWord, standingWith, wordProblems, type Review, type Word } from '../../words.ts';
+import {
+	canonicalWord,
+	POS,
+	standingWith,
+	wordProblems,
+	type Review,
+	type Word
+} from '../../words.ts';
 import { keepUnshown, proposalOf, type Proposal } from '../../editorial/diff.ts';
 import { EditorialError, LIMITS } from './common.ts';
 
@@ -76,6 +83,7 @@ export function sizeProblems(value: Record<string, unknown>): string[] {
 	};
 	list('cyrillic', 'Cyrillic forms', LIMITS.cyrillicForms, LIMITS.cyrillic);
 	list('short', 'abbreviations', LIMITS.shortForms, LIMITS.short);
+	list('pos', 'parts of speech', POS.length, 32);
 	over('en', value.en, LIMITS.en);
 	if (Array.isArray(value.misspellings)) {
 		if (value.misspellings.length > LIMITS.misspellings) {
@@ -89,7 +97,7 @@ export function sizeProblems(value: Record<string, unknown>): string[] {
 			});
 		}
 	}
-	for (const key of ['lang', 'kind', 'pos'] as const) over(key, value[key], 32);
+	for (const key of ['lang', 'kind'] as const) over(key, value[key], 32);
 	return out;
 }
 

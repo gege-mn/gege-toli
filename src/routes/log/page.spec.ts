@@ -208,7 +208,7 @@ describe('one event of the log', () => {
 		expect(said).toContain('href="/en/w/46541"');
 		expect(said).toContain('Batmend Ganbaatar');
 		const entry = (await getEntry(db, 3230))!;
-		const doc = { ...entry.word, pos: 'pronoun' as const };
+		const doc = { ...entry.word, pos: ['pronoun' as const] };
 		await changeEntry(db, { type: 'word.edit', actor: 1, id: 3230, doc });
 		const last = (await list()).data.events[0].id;
 		const { data } = await one(String(last));

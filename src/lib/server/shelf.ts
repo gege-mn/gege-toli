@@ -91,7 +91,7 @@ export async function shelfAt(
 /** An entry's shelf, opened at it. */
 export async function shelfAround(
 	db: D1Database,
-	entry: Pick<Word, 'id' | 'names'>,
+	entry: Pick<Word, 'id' | 'kind' | 'names'>,
 	before: number,
 	after: number
 ): Promise<Shelf> {

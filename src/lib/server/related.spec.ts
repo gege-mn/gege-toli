@@ -20,18 +20,23 @@ const WORDS: Word[] = [
 	madeUp(11, 'dalai ulus', { cyrillic: ['Франц Улс'], names: ['country'], code: 'FR' }),
 	madeUp(20, 'orqun', { cyrillic: ['Орхон'], names: ['aimag'] }),
 	madeUp(21, 'selengge', { cyrillic: ['Сэлэнгэ'], names: ['aimag'] }),
-	madeUp(22, 'sum-a', { cyrillic: ['Өндөр'], names: ['soum'], within: [20, 21] }),
-	madeUp(23, 'sumu', { cyrillic: ['Жаргалант'], names: ['soum'], within: [20] }),
+	madeUp(22, 'sum-a', { cyrillic: ['Өндөр'], names: ['soum'], within: { soum: [20, 21] } }),
+	madeUp(23, 'sumu', { cyrillic: ['Жаргалант'], names: ['soum'], within: { soum: [20] } }),
 	madeUp(24, 'sum', {
 		cyrillic: ['Алаг'],
 		names: ['soum'],
-		within: [20],
+		within: { soum: [20] },
 		status: 'rejected',
 		reviews: [review]
 	}),
 	// One entry for the aimag and the soum in it.
-	madeUp(25, 'bulaγan', { cyrillic: ['Булган'], names: ['aimag', 'soum'], within: [25] }),
-	madeUp(26, 'mogod', { cyrillic: ['Могод'], names: ['soum'], within: [25] })
+	madeUp(25, 'bulaγan', { cyrillic: ['Булган'], names: ['aimag', 'soum'], within: { soum: [25] } }),
+	madeUp(26, 'mogod', { cyrillic: ['Могод'], names: ['soum'], within: { soum: [25] } }),
+	madeUp(27, 'yerüge', {
+		cyrillic: ['Ерөө'],
+		names: ['soum', 'river'],
+		within: { soum: [21], river: [20, 21] }
+	})
 ];
 
 let db: D1Database;
@@ -51,11 +56,14 @@ const around = async (id: number) => {
 		db,
 		WORDS.find((w) => w.id === id)!
 	);
-	return Object.fromEntries(
-		(Object.entries(related) as [string, { id: number }[]][])
-			.filter(([, list]) => list.length > 0)
-			.map(([key, list]) => [key, list.map((e) => e.id)])
-	);
+	const ids = (list: readonly { id: number }[]) => list.map((e) => e.id);
+	const { inside, places, ...rest } = related;
+	const lists = [
+		...Object.entries(rest).map(([key, list]) => [key, ids(list)] as const),
+		...inside.map(({ name, entries }) => [`${name} in it`, ids(entries)] as const),
+		...Object.entries(places).map(([name, list]) => [`${name} in`, ids(list)] as const)
+	];
+	return Object.fromEntries(lists.filter(([, list]) => list.length > 0));
 };
 
 describe('relatedTo', () => {
@@ -68,6 +76,7 @@ describe('relatedTo', () => {
 			bichig: WORDS[3].bichig,
 			roman: 'qaru',
 			cyrillic: ['Хар'],
+			kind: 'name',
 			status: 'unchecked',
 			names: ['person']
 		});
@@ -83,9 +92,14 @@ describe('relatedTo', () => {
 
 	it('names a country’s other names, where a place lies, and what lies in it', async () => {
 		expect(await around(10)).toEqual({ sameCountry: [11] });
-		expect(await around(20)).toEqual({ inside: [23, 22] });
-		expect(await around(22)).toEqual({ places: [20, 21] });
-		expect(await around(25)).toEqual({ inside: [26] });
+		expect(await around(20)).toEqual({ 'soum in it': [23, 22], 'river in it': [27] });
+		expect(await around(22)).toEqual({ 'soum in': [20, 21] });
 		expect(await around(8)).toEqual({});
+	});
+
+	it('tells the soum from the river of its name, and the aimag from the soum in it', async () => {
+		expect(await around(27)).toEqual({ 'soum in': [21], 'river in': [20, 21] });
+		expect(await around(21)).toEqual({ 'soum in it': [27, 22], 'river in it': [27] });
+		expect(await around(25)).toEqual({ 'soum in it': [25, 26], 'soum in': [25] });
 	});
 });

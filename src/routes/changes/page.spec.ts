@@ -33,7 +33,7 @@ const happen = async () => {
 		type: 'word.edit',
 		actor: 1,
 		id: 46526,
-		doc: { ...entry.word, pos: 'pronoun' },
+		doc: { ...entry.word, pos: ['pronoun'] },
 		reason: 'Төлөөний үг'
 	});
 	await appendEvents(db, [

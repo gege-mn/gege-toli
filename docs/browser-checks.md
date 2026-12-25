@@ -27,7 +27,7 @@ on its side (844×390).
 4. A long entry (`/w/10048`): the word stays in sight while the meanings go
    on, and the shelf stands at the foot of the window over nothing one is
    reading.
-5. A phrase of many words (a ministry under `/bodies`): its columns whole,
+5. A phrase of many words (a ministry under `/names/body`): its columns whole,
    none longer than the window.
 
 ## The search
@@ -47,7 +47,7 @@ on its side (844×390).
    English and no cookie, the bichig site offers that language beside it, once.
 10. Tab from the top of a page: the link past the head comes first, the shelf
     is one stop, and focus is always seen.
-11. `/download` and `/places`: links within a page stop clear of the top.
+11. `/download` and `/policy`: links within a page stop clear of the top.
 
 ## Screen readers
 

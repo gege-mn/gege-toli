@@ -10,6 +10,7 @@ import {
 	isNames,
 	isPos,
 	oneLine,
+	POS_FIELDS,
 	proposalFrom,
 	type Spelling,
 	type WordForm
@@ -23,6 +24,14 @@ const lines = (data: FormData, name: string) =>
 	strs(data, name)
 		.map(oneLine)
 		.filter((s) => s !== '');
+
+/** The parts of speech as posted, a field each, the main one first and none twice. */
+const posesIn = (data: FormData) => [
+	...new Set(POS_FIELDS.flatMap((name) => strs(data, name)).filter((p) => p !== ''))
+];
+
+/** Those that are parts of speech. */
+export const postedPoses = (data: FormData) => posesIn(data).filter(isPos);
 
 export interface WordPost {
 	form: WordForm;
@@ -63,8 +72,9 @@ export function readWordPost(data: FormData): WordPost {
 
 	const kindValue = str(data.get('kind'));
 	if (!isKind(kindValue)) errors.kind = 'choose';
-	const posValue = str(data.get('pos'));
-	if (posValue !== '' && !isPos(posValue)) errors.pos = 'choose';
+	if (kindValue === 'name' && !names) errors.names = 'choose';
+	const poses = posesIn(data);
+	if (!poses.every(isPos)) errors.pos = 'choose';
 
 	const misspellings: Spelling[] = [];
 	for (const s of strs(data, 'misspelling')) {
@@ -87,8 +97,8 @@ export function readWordPost(data: FormData): WordPost {
 			cyrillic: cyrillic.length > 0 ? cyrillic : [''],
 			short,
 			en,
-			kind: isKind(kindValue) ? kindValue : 'stem',
-			pos: isPos(posValue) ? posValue : '',
+			kind: isKind(kindValue) ? kindValue : 'word',
+			pos: postedPoses(data),
 			names,
 			misspellings,
 			unstableN: str(data.get('unstableN')) !== ''

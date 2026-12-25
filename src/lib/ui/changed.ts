@@ -1,6 +1,7 @@
 import { dayOf } from '#lib/day.ts';
 import type { FieldChange } from '#lib/diff.ts';
 import { m } from '#lib/paraglide/messages.js';
+import type { Lies } from '#lib/within.ts';
 import type { Review } from '#lib/words.ts';
 import { FIELD_LABEL, type EntryField } from './events.ts';
 import type { Message } from './words.ts';
@@ -9,7 +10,7 @@ export interface Spelled {
 	bichig: string;
 	roman: string;
 }
-export type Held = Spelled | Review | string | number | boolean;
+export type Held = Spelled | Review | Lies | string | number | boolean;
 
 /** One thing said of an entry: what it is called, what was and what is. */
 export interface Line {

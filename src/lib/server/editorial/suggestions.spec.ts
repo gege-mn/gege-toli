@@ -73,7 +73,7 @@ describe('openSuggestion', () => {
 
 	it('opens a change to an entry against its version, and keeps the proposal canonical', async () => {
 		const id = await seed(db, word('aγula'));
-		const scrambled = { cyrillic: ['агуул'], kind: 'stem', roman: 'aγula', lang: 'mn' };
+		const scrambled = { cyrillic: ['агуул'], kind: 'word', roman: 'aγula', lang: 'mn' };
 		const s = await openSuggestion(db, as(CARA), {
 			wordId: id,
 			proposal: { ...scrambled, bichig: toScript('aγula') }
@@ -89,11 +89,10 @@ describe('openSuggestion', () => {
 		const id = await seed(db, person);
 		const s = await openSuggestion(db, as(CARA), {
 			wordId: id,
-			proposal: { ...proposal('dorji', { cyrillic: ['Дорж', 'Доржи'] }), names: ['person'] }
+			proposal: proposal('dorji', { cyrillic: ['Дорж', 'Доржи'], names: ['person'] })
 		});
 		expect(s.proposal).toEqual({
-			...proposal('dorji', { cyrillic: ['Дорж', 'Доржи'] }),
-			names: ['person'],
+			...proposal('dorji', { cyrillic: ['Дорж', 'Доржи'], names: ['person'] }),
 			origin: ['bo'],
 			bearers: 93
 		});
@@ -104,7 +103,7 @@ describe('openSuggestion', () => {
 			await fails(
 				openSuggestion(db, as(CARL), {
 					wordId: id,
-					proposal: { ...proposal('dorji', { cyrillic: ['Дорж'] }), names: ['person'], bearers: 1 }
+					proposal: proposal('dorji', { cyrillic: ['Дорж'], names: ['person'], bearers: 1 })
 				})
 			)
 		).toMatchObject({ code: 'unchanged' });
@@ -166,7 +165,8 @@ describe('openSuggestion', () => {
 				{ misspellings: [{ roman: 'aqula', bichig: toScript('a'.repeat(201)) }] },
 				'misspelling 1 bichig is over 200 characters'
 			],
-			[{ pos: 'n'.repeat(33) }, 'pos is over 32 characters']
+			[{ pos: ['n'.repeat(33)] }, 'pos 1 is over 32 characters'],
+			[{ kind: 'n'.repeat(33) }, 'kind is over 32 characters']
 		];
 		for (const [over, problem] of cases) {
 			const out = await fails(
@@ -285,7 +285,7 @@ describe('lists', () => {
 		});
 		const c = await openSuggestion(db, as(CARA), {
 			wordId: id,
-			proposal: proposal('aγula', { pos: 'noun' })
+			proposal: proposal('aγula', { pos: ['noun'] })
 		});
 		await withdrawSuggestion(db, as(CARA), a.id);
 		await vote(db, as(CARL), c.id, 1);
@@ -320,7 +320,7 @@ describe('getSuggestion', () => {
 		const id = await seed(db, word('aγula', { cyrillic: ['уул', 'агуул'] }));
 		const s = await openSuggestion(db, as(CARA), {
 			wordId: id,
-			proposal: proposal('aγula', { cyrillic: ['агуул', 'ууд'], pos: 'noun' })
+			proposal: proposal('aγula', { cyrillic: ['агуул', 'ууд'], pos: ['noun'] })
 		});
 		await vote(db, as(CARL), s.id, -1);
 		const c = await addComment(db, as(CARL), s.id, 'why?');
@@ -338,7 +338,7 @@ describe('getSuggestion', () => {
 		});
 		expect(view.diff.find((d) => d.field === 'pos')).toMatchObject({
 			change: 'added',
-			after: 'noun'
+			after: ['noun']
 		});
 		expect(view.diff.find((d) => d.field === 'bichig')).toMatchObject({ change: 'same' });
 		expect(view.comments).toEqual([
@@ -382,7 +382,7 @@ describe('getSuggestion', () => {
 		const id = await seed(db, person);
 		const s = await openSuggestion(db, as(CARA), {
 			wordId: id,
-			proposal: { ...proposal('dorji', { cyrillic: ['Дорж', 'Доржи'] }), names: ['person'] }
+			proposal: proposal('dorji', { cyrillic: ['Дорж', 'Доржи'], names: ['person'] })
 		});
 		const doc = { ...person, bearers: 94 };
 		await changeEntry(db, { type: 'word.edit', actor: OWNER, id, doc });

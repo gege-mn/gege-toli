@@ -156,7 +156,7 @@ describe('accept', () => {
 			type: 'word.edit',
 			actor: OWNER,
 			id,
-			doc: word('aγula', { pos: 'noun' })
+			doc: word('aγula', { pos: ['noun'] })
 		});
 		expect(await fails(accept(db, as(ED), s.id))).toEqual({
 			code: 'stale',
@@ -255,12 +255,12 @@ describe('a change to an entry that another editor has confirmed', () => {
 		const id = await confirmed();
 		const s = await openSuggestion(db, as(CARA), {
 			wordId: id,
-			proposal: proposal('aγula', { pos: 'noun' })
+			proposal: proposal('aγula', { pos: ['noun'] })
 		});
 		await accept(db, as(ED), s.id, {}, DAY);
 		await agree(db, as(EVE), s.id, {}, DAY);
 		expect((await getEntry(db, id))?.word).toMatchObject({
-			pos: 'noun',
+			pos: ['noun'],
 			status: 'verified',
 			reviews: [review(), review(ED, '2026-12-01'), review(EVE, '2026-12-01')]
 		});
@@ -303,7 +303,7 @@ describe('a change to an entry that another editor has confirmed', () => {
 			type: 'word.edit',
 			actor: OWNER,
 			id,
-			doc: word('aγula', { status: 'checked', reviews: [review()], pos: 'noun' })
+			doc: word('aγula', { status: 'checked', reviews: [review()], pos: ['noun'] })
 		});
 		expect((await fails(agree(db, as(EVE), s.id))).code).toBe('stale');
 		expect((await getSuggestion(db, null, s.id)).suggestion.state).toBe('pending');

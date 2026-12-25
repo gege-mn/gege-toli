@@ -8,7 +8,7 @@
 	import Meanings from '#lib/entry/Meanings.svelte';
 	import type { Fact } from '#lib/entry/facts.ts';
 	import Spelling from '#lib/shelf/Spelling.svelte';
-	import { isVertical, localize } from '#lib/shell/locale.ts';
+	import { isVertical } from '#lib/shell/locale.ts';
 	import { hyphenated } from '#lib/ui/hyphen.ts';
 	import Compared from './Compared.svelte';
 	import type { Proposal } from './diff.ts';
@@ -71,9 +71,7 @@
 				<p class="line">
 					{#each facts as fact, i (i)}{#if i > 0}<span aria-hidden="true">
 								{' · '}
-							</span>{/if}{#if fact.id}<a href={localize(`/w/${fact.id}`)} lang={fact.lang}>
-								{fact.text}
-							</a>{:else}<span lang={fact.lang}>{fact.text}</span>{/if}{/each}
+							</span>{/if}<span lang={fact.lang}>{fact.text}</span>{/each}
 				</p>
 			{/if}
 		</div>
@@ -168,17 +166,6 @@
 		color: var(--color-dim);
 		font-size: 1.125rem;
 		line-height: 1.45;
-	}
-
-	.line a {
-		color: inherit;
-		text-decoration: underline;
-		text-decoration-color: var(--color-hairline);
-		text-underline-offset: 0.2em;
-	}
-
-	.line a:hover {
-		color: var(--color-acc);
 	}
 
 	.means {

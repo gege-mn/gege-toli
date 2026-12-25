@@ -1,4 +1,5 @@
-import { FIELDS, type Names, type Origin, type Review, type Word } from './words.ts';
+import { lies, type Lies } from './within.ts';
+import { FIELDS, type Names, type Origin, type Pos, type Review, type Word } from './words.ts';
 
 type Misspelling = NonNullable<Word['misspellings']>[number];
 
@@ -20,9 +21,9 @@ export type FieldChange =
 	/** The same script written in another romanization (γ for g, say). */
 	| { field: 'roman'; from?: string; to: string }
 	| ({ field: 'cyrillic' | 'short' } & Lists<string>)
+	| ({ field: 'pos' } & Lists<Pos>)
 	| ({ field: 'names' } & Lists<Names>)
-	/** The numbers of the places it lies in. */
-	| ({ field: 'within' } & Lists<number>)
+	| ({ field: 'within' } & Lists<Lies>)
 	| ({ field: 'origin' } & Lists<Origin>)
 	| { field: 'misspellings'; added: Misspelling[]; removed: Misspelling[] }
 	| ({ field: 'reviews' } & Lists<Review>)
@@ -37,12 +38,11 @@ export type Field = FieldChange['field'];
 /** The order changes are listed in: the entry's own field order, its spelling first. */
 const DIFF_FIELDS: readonly string[] = ['bichig', 'roman', ...FIELDS];
 
-const LISTS = ['cyrillic', 'short', 'names', 'within', 'origin'] as const;
+const LISTS = ['cyrillic', 'short', 'pos', 'names', 'origin'] as const;
 const SCALARS = [
 	'lang',
 	'en',
 	'kind',
-	'pos',
 	'code',
 	'bearers',
 	'status',
@@ -89,6 +89,10 @@ export function diffWords(before: Word | null, after: Word): FieldChange[] {
 		const change = listChange<unknown>(before?.[field] ?? [], after[field] ?? []);
 		if (change) out.push({ field, ...change } as FieldChange);
 	}
+	const within = listChange(lies(before?.within), lies(after.within), (l) =>
+		[l.name, l.place].join()
+	);
+	if (within) out.push({ field: 'within', ...within } as FieldChange);
 	const reviews = listChange(before?.reviews ?? [], after.reviews ?? [], (r) =>
 		[r.by, r.date, r.basis].join()
 	);

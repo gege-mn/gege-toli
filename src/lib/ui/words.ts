@@ -18,6 +18,10 @@ export type Words = string | { text: string; twin: string };
 
 export type Label = Words | Message;
 
+/** One of the things a field has to choose from, and some of them under one name. */
+export type Choice<T extends string> = { value: T; label: Label };
+export type ChoiceGroup<T extends string> = { label: Label; options: readonly Choice<T>[] };
+
 /** A message in the page's language, with its Cyrillic twin on the bichig site. */
 export function say<I extends object>(
 	message: (inputs: I, options?: Options) => string,
@@ -41,6 +45,13 @@ export const spoken = (label: Label): string => {
 	const w = words(label);
 	return typeof w === 'string' ? w : w.twin;
 };
+
+/** The same words with a capital at their head, as a heading has them. */
+export function capital(label: Label): Words {
+	const raise = (text: string) => text.charAt(0).toLocaleUpperCase('mn') + text.slice(1);
+	const w = words(label);
+	return typeof w === 'string' ? raise(w) : { text: w.text, twin: raise(w.twin) };
+}
 
 /** A tooltip: across only, since bichig is read in its own columns, not in a tooltip. */
 export const tooltip = (label: Label): string | undefined =>

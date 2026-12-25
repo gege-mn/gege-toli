@@ -96,6 +96,8 @@ const PARAMS: Record<string, string[]> = {
 	entry_morePhrases: ['count'],
 	entry_moreMeanings: ['count'],
 	entry_bearers: ['count'],
+	seo_named: ['count', 'what'],
+	seo_kinds: ['what'],
 	places_soums: ['count'],
 	places_districts: ['count'],
 	spelling_whichHint: ['count'],

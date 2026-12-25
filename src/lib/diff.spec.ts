@@ -9,7 +9,7 @@ const word = (over: Partial<Word> = {}): Word => ({
 	bichig: toScript('eimü'),
 	roman: 'eimü',
 	cyrillic: ['ийм'],
-	kind: 'stem',
+	kind: over.names ? 'name' : 'word',
 	status: 'unchecked',
 	...over
 });
@@ -55,11 +55,11 @@ describe('diffWords', () => {
 		const after = word({
 			status: 'checked',
 			reviews: [review],
-			pos: 'pronoun',
+			pos: ['pronoun'],
 			misspellings: [miss('eyimü'), miss('iimü')]
 		});
 		expect(diffWords(before, after)).toEqual([
-			{ field: 'pos', from: undefined, to: 'pronoun' },
+			{ field: 'pos', from: [], to: ['pronoun'], added: ['pronoun'], removed: [] },
 			{ field: 'status', from: 'unchecked', to: 'checked' },
 			{ field: 'misspellings', added: [miss('iimü')], removed: [] },
 			{ field: 'reviews', from: [], to: [review], added: [review], removed: [] }
@@ -129,13 +129,17 @@ describe('diffWords', () => {
 	});
 
 	it('shows what a name says of itself, its lists with what came and went', () => {
-		const before = word({ cyrillic: ['Орхон'], names: ['aimag', 'river'], within: [100_001] });
+		const before = word({
+			cyrillic: ['Орхон'],
+			names: ['aimag', 'river'],
+			within: { river: [100_001] }
+		});
 		const after = word({
 			cyrillic: ['Орхон'],
 			short: ['ОА'],
 			en: 'Orkhon',
 			names: ['aimag', 'soum'],
-			within: [100_001, 100_007],
+			within: { soum: [100_001, 100_007] },
 			variantOf: 100_009
 		});
 		expect(diffWords(before, after)).toEqual([
@@ -150,10 +154,16 @@ describe('diffWords', () => {
 			},
 			{
 				field: 'within',
-				from: [100_001],
-				to: [100_001, 100_007],
-				added: [100_007],
-				removed: []
+				from: [{ name: 'river', place: 100_001 }],
+				to: [
+					{ name: 'soum', place: 100_001 },
+					{ name: 'soum', place: 100_007 }
+				],
+				added: [
+					{ name: 'soum', place: 100_001 },
+					{ name: 'soum', place: 100_007 }
+				],
+				removed: [{ name: 'river', place: 100_001 }]
 			},
 			{ field: 'variantOf', from: undefined, to: 100_009 }
 		]);

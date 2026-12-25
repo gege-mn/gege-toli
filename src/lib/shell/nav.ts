@@ -10,9 +10,9 @@ export interface Place {
 /** The parts of the dictionary that have a page of their own, besides the words themselves. */
 export const PARTS = [
 	{ part: 'names', path: '/names', label: m.part_names },
-	{ part: 'countries', path: '/countries', label: m.part_countries },
-	{ part: 'places', path: '/places', label: m.part_places },
-	{ part: 'bodies', path: '/bodies', label: m.part_bodies },
+	{ part: 'pair', path: '/kinds/pair', label: m.part_pairs },
+	{ part: 'idiom', path: '/kinds/idiom', label: m.part_idioms },
+	{ part: 'proverb', path: '/kinds/proverb', label: m.part_proverbs },
 	{ part: 'abbreviations', path: '/abbreviations', label: m.part_abbreviations }
 ] as const satisfies readonly (Place & { part: string })[];
 

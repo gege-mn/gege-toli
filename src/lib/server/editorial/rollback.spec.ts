@@ -62,7 +62,7 @@ async function scene() {
 		db,
 		as(EVE),
 		e1,
-		{ proposal: proposal('aγula', { pos: 'noun' }), confirm: true, reason, version: 1 },
+		{ proposal: proposal('aγula', { pos: ['noun'] }), confirm: true, reason, version: 1 },
 		t(1)
 	);
 	await editEntry(
@@ -92,7 +92,7 @@ async function scene() {
 		as(EVE),
 		e1,
 		{
-			proposal: proposal('aγula', { pos: 'noun', cyrillic: ['агуул'] }),
+			proposal: proposal('aγula', { pos: ['noun'], cyrillic: ['агуул'] }),
 			confirm: true,
 			reason,
 			version: 2
@@ -103,14 +103,14 @@ async function scene() {
 		db,
 		as(ED),
 		e2,
-		{ proposal: proposal('dalai', { pos: 'noun' }), confirm: true, reason, version: 2 },
+		{ proposal: proposal('dalai', { pos: ['noun'] }), confirm: true, reason, version: 2 },
 		t(6)
 	);
 	const pending = await editEntry(
 		db,
 		as(EVE),
 		e4,
-		{ proposal: proposal('kele', { pos: 'noun' }), confirm: true, reason, version: 1 },
+		{ proposal: proposal('kele', { pos: ['noun'] }), confirm: true, reason, version: 1 },
 		t(7)
 	);
 	const own = await openSuggestion(db, as(EVE), { proposal: proposal('čaγ') }, t(8));
@@ -167,7 +167,7 @@ describe('rollback', () => {
 		expect(await docOf(s.e3)).toEqual(s.before.get(s.e3));
 		expect(await docOf(s.e5)).toMatchObject({ status: 'rejected', replacedBy: s.e3 });
 		expect(await docOf(s.e6)).toMatchObject({ status: 'rejected' });
-		expect(await docOf(s.e2)).toMatchObject({ pos: 'noun' });
+		expect(await docOf(s.e2)).toMatchObject({ pos: ['noun'] });
 		expect(await docOf(s.e4)).toEqual(s.before.get(s.e4));
 		for (const id of [s.pending, s.own]) {
 			expect(await loadSuggestion(db, id)).toMatchObject({
@@ -234,12 +234,12 @@ describe('rollback', () => {
 			db,
 			as(EVE),
 			e,
-			{ proposal: proposal('kele', { pos: 'noun' }), confirm: true, reason: 'r', version: 1 },
+			{ proposal: proposal('kele', { pos: ['noun'] }), confirm: true, reason: 'r', version: 1 },
 			t(1)
 		);
 		if (filed.state !== 'pending') throw new Error('not pending');
 		await agree(db, as(ED), filed.suggestionId, {}, t(2));
-		expect(await docOf(e)).toMatchObject({ pos: 'noun', status: 'verified' });
+		expect(await docOf(e)).toMatchObject({ pos: ['noun'], status: 'verified' });
 
 		await db.prepare("UPDATE users SET role = 'editor' WHERE id = ?").bind(REV).run();
 		const byThird = await planRollback(db, as(REV, { role: 'editor' }), input, LATER);
@@ -257,7 +257,7 @@ describe('rollback', () => {
 		const s = await openSuggestion(
 			db,
 			as(CARA),
-			{ wordId: e, proposal: proposal('aγula', { pos: 'verb' }) },
+			{ wordId: e, proposal: proposal('aγula', { pos: ['verb'] }) },
 			t(1)
 		);
 		await accept(db, as(ED), s.id, {}, t(2));
@@ -289,14 +289,14 @@ describe('rollback', () => {
 			db,
 			as(EVE),
 			e,
-			{ proposal: proposal('aγula', { pos: 'noun' }), confirm: true, reason: 'r', version: 1 },
+			{ proposal: proposal('aγula', { pos: ['noun'] }), confirm: true, reason: 'r', version: 1 },
 			t(1)
 		);
 		await editEntry(
 			db,
 			as(EVE),
 			e,
-			{ proposal: proposal('aγula', { pos: 'verb' }), confirm: true, reason: 'r', version: 2 },
+			{ proposal: proposal('aγula', { pos: ['verb'] }), confirm: true, reason: 'r', version: 2 },
 			at('2030-01-03T00:00:00.000Z')
 		);
 		const plan = await planRollback(db, as(ED), input, LATER);
@@ -313,7 +313,7 @@ describe('rollback', () => {
 			as(EVE),
 			e,
 			{
-				proposal: proposal('aγula', { pos: 'noun' }),
+				proposal: proposal('aγula', { pos: ['noun'] }),
 				confirm: false,
 				reason: 'r',
 				version: 1
@@ -358,7 +358,7 @@ describe('rollback', () => {
 				db,
 				as(by),
 				id,
-				{ proposal: proposal(roman, { pos: 'noun' }), confirm: true, reason: 'r', version: 1 },
+				{ proposal: proposal(roman, { pos: ['noun'] }), confirm: true, reason: 'r', version: 1 },
 				at(iso)
 			);
 		await edit(e, EVE, 'aγula', '2030-01-01T01:00:00.000Z');
@@ -385,7 +385,7 @@ describe('rollback', () => {
 		});
 		expect(raced).toBe(true);
 		expect(await count(db, 'events')).toBe(eventsBefore + 1);
-		expect((await docOf(e)).pos).toBe('noun');
+		expect((await docOf(e)).pos).toEqual(['noun']);
 
 		const now = await planRollback(db, as(ED), input, LATER);
 		expect(now.restore.map((r) => r.wordId)).toEqual([e, other]);
@@ -399,7 +399,7 @@ describe('rollback', () => {
 		const theirs = await openSuggestion(
 			db,
 			as(CARA),
-			{ wordId: confirmed, proposal: proposal('kele', { pos: 'noun' }) },
+			{ wordId: confirmed, proposal: proposal('kele', { pos: ['noun'] }) },
 			at('2029-12-31T00:00:00.000Z')
 		);
 		const waiting = await accept(db, as(EVE), theirs.id, {}, t(1));

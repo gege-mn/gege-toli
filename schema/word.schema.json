@@ -32,7 +32,7 @@
 			"uniqueItems": true,
 			"items": {
 				"type": "string",
-				"pattern": "^[А-ЯЁӨҮа-яёөү]+(?:(?:-|, | )[А-ЯЁӨҮа-яёөү]+)*$"
+				"pattern": "^[А-ЯЁӨҮа-яёөү]+(?:(?:-|’|, | )[А-ЯЁӨҮа-яёөү]+)*$"
 			},
 			"description": "The Cyrillic spellings, the headword first. Lower case, except in a proper name."
 		},
@@ -52,21 +52,30 @@
 			"description": "Its name in English, for a place, a state body or a term."
 		},
 		"kind": {
-			"enum": ["stem", "form"]
+			"enum": ["word", "form", "pair", "phrase", "idiom", "proverb", "name"],
+			"description": "What the entry is. word: one word. form: an inflected form of a word, listed for its spelling. pair: two words of like meaning that stand as one (хоршоо үг). phrase: words that mean together what each says. idiom: words that do not (хэлц үг). proverb: a proverb or a saying (зүйр цэцэн үг). name: a proper name (оноосон нэр)."
 		},
 		"pos": {
-			"enum": [
-				"noun",
-				"verb",
-				"adjective",
-				"adverb",
-				"pronoun",
-				"numeral",
-				"postposition",
-				"particle",
-				"conjunction",
-				"interjection"
-			]
+			"type": "array",
+			"minItems": 1,
+			"maxItems": 3,
+			"uniqueItems": true,
+			"items": {
+				"enum": [
+					"noun",
+					"verb",
+					"adjective",
+					"adverb",
+					"pronoun",
+					"numeral",
+					"postposition",
+					"particle",
+					"conjunction",
+					"interjection",
+					"mimetic"
+				]
+			},
+			"description": "Its parts of speech, the main one first. Absent while nobody has said, and on a name or a proverb."
 		},
 		"names": {
 			"type": "array",
@@ -75,21 +84,60 @@
 			"items": {
 				"enum": [
 					"person",
+					"clan",
+					"figure",
 					"country",
+					"realm",
+					"continent",
+					"region",
 					"capital",
 					"city",
+					"province",
 					"aimag",
 					"district",
 					"soum",
-					"region",
-					"mountain",
-					"river",
-					"lake",
+					"banner",
+					"village",
 					"place",
-					"body"
+					"ocean",
+					"sea",
+					"lake",
+					"river",
+					"spring",
+					"water",
+					"mountain",
+					"range",
+					"pass",
+					"valley",
+					"plain",
+					"desert",
+					"island",
+					"cave",
+					"temple",
+					"monument",
+					"park",
+					"street",
+					"body",
+					"company",
+					"party",
+					"school",
+					"organization",
+					"nation",
+					"language",
+					"holiday",
+					"event",
+					"book",
+					"press",
+					"work",
+					"award",
+					"planet",
+					"star",
+					"constellation",
+					"deity",
+					"legend"
 				]
 			},
-			"description": "On a proper name: what it is the name of. Absent on an ordinary word or phrase."
+			"description": "What a name is the name of; several where one name is of several things. On any other entry, nation or language alone: a word for a people or a language."
 		},
 		"code": {
 			"type": "string",
@@ -97,14 +145,53 @@
 			"description": "A country's ISO 3166-1 alpha-2 code. Entries that share one name the same country."
 		},
 		"within": {
-			"type": "array",
-			"minItems": 1,
-			"uniqueItems": true,
-			"items": {
-				"type": "integer",
-				"minimum": 1
+			"type": "object",
+			"minProperties": 1,
+			"propertyNames": {
+				"enum": [
+					"country",
+					"realm",
+					"continent",
+					"region",
+					"capital",
+					"city",
+					"province",
+					"aimag",
+					"district",
+					"soum",
+					"banner",
+					"village",
+					"place",
+					"ocean",
+					"sea",
+					"lake",
+					"river",
+					"spring",
+					"water",
+					"mountain",
+					"range",
+					"pass",
+					"valley",
+					"plain",
+					"desert",
+					"island",
+					"cave",
+					"temple",
+					"monument",
+					"park",
+					"street"
+				]
 			},
-			"description": "On a place: the ids of the places it lies in, ascending."
+			"additionalProperties": {
+				"type": "array",
+				"minItems": 1,
+				"uniqueItems": true,
+				"items": {
+					"type": "integer",
+					"minimum": 1
+				}
+			},
+			"description": "On the name of a place: the ids of the places it lies in, ascending, by what it names there."
 		},
 		"origin": {
 			"type": "array",
@@ -113,12 +200,12 @@
 			"items": {
 				"enum": ["mn", "bo", "sa", "kk", "mnc", "zh", "ru", "fa", "ar", "el", "la", "sog", "trk"]
 			},
-			"description": "On a person's name: the languages it comes from (BCP 47)."
+			"description": "On the name of a person: the languages it comes from (BCP 47; trk is Turkic)."
 		},
 		"bearers": {
 			"type": "integer",
 			"minimum": 1,
-			"description": "On a person's name: how many people in Mongolia bear it, by the National Statistics Office (1212.mn, CC BY 4.0)."
+			"description": "On the name of a person: how many people in Mongolia bear it, by the National Statistics Office (1212.mn, CC BY 4.0)."
 		},
 		"status": {
 			"enum": ["verified", "checked", "unchecked", "rejected"],
@@ -182,5 +269,45 @@
 			"minimum": 1,
 			"description": "On a rejected entry: the id of the entry that replaced it."
 		}
-	}
+	},
+	"allOf": [
+		{
+			"if": {
+				"properties": {
+					"kind": {
+						"const": "name"
+					}
+				}
+			},
+			"then": {
+				"required": ["names"],
+				"properties": {
+					"pos": false
+				}
+			},
+			"else": {
+				"properties": {
+					"names": {
+						"items": {
+							"enum": ["nation", "language"]
+						}
+					}
+				}
+			}
+		},
+		{
+			"if": {
+				"properties": {
+					"kind": {
+						"const": "proverb"
+					}
+				}
+			},
+			"then": {
+				"properties": {
+					"pos": false
+				}
+			}
+		}
+	]
 }

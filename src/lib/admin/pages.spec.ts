@@ -474,7 +474,7 @@ describe('/admin/rollback', () => {
 			db,
 			as(EVE),
 			entry,
-			{ proposal: proposal('aγula', { pos: 'noun' }), confirm: true, reason: 'r', version: 1 },
+			{ proposal: proposal('aγula', { pos: ['noun'] }), confirm: true, reason: 'r', version: 1 },
 			at('2026-11-27T10:00:00.000Z')
 		);
 	});
@@ -646,7 +646,7 @@ describe('/admin/entry/[id]', () => {
 		expect(d.edit).toMatchObject({
 			roman: 'aγula',
 			cyrillic: 'уул\nуулын',
-			kind: 'stem',
+			kind: 'word',
 			confirm: ''
 		});
 		expect([d.done, d.suggestion, d.entry.version, d.entry.needsSecond]).toEqual([
@@ -662,7 +662,7 @@ describe('/admin/entry/[id]', () => {
 		const edit = {
 			roman: 'aγula',
 			cyrillic: 'уул',
-			kind: 'stem',
+			kind: 'word',
 			pos: 'noun',
 			reason: 'pos'
 		};
@@ -687,7 +687,7 @@ describe('/admin/entry/[id]', () => {
 			data: { code: 'invalid', values: { roman: '' } }
 		});
 		expect((await load(id, as(ED))).entry).toMatchObject({
-			word: { status: 'unchecked', pos: 'noun' },
+			word: { status: 'unchecked', pos: ['noun'] },
 			mine: false
 		});
 		expect(await act(id, 'confirm', as(ED), { version: '1' })).toMatchObject({
@@ -712,9 +712,12 @@ describe('/admin/entry/[id]', () => {
 			entry: { mine: false, confirmed: true, needsSecond: true },
 			edit: { confirm: '' }
 		});
-		const confirmed = { ...edit, pos: 'verb', version: '3' };
+		const confirmed = { ...edit, pos: 'verb', pos2: 'noun', version: '3' };
 		await act(id, 'edit', as(ED), { ...confirmed, confirm: 'on' });
-		expect((await load(id, as(ED))).entry.word).toMatchObject({ pos: 'verb', status: 'checked' });
+		expect((await load(id, as(ED))).entry.word).toMatchObject({
+			pos: ['verb', 'noun'],
+			status: 'checked'
+		});
 		await act(id, 'edit', as(ED), { ...confirmed, version: '4' });
 		expect((await load(id, as(ED))).entry.word).toMatchObject({ status: 'unchecked' });
 	});
@@ -731,14 +734,14 @@ describe('/admin/entry/[id]', () => {
 					cyrillic: ['ус', 'жижиг, дунд ус'],
 					short: ['Ж.У'],
 					en: 'water',
-					pos: 'noun',
+					pos: ['noun'],
 					misspellings: [{ roman: 'uso', bichig: toScript('uso') }],
 					unstableN: true
 				})
 			),
 			await seed(
 				db,
-				word('sayinsangda', { cyrillic: ['Сайншанд'], names: ['soum'], within: [aimag] })
+				word('sayinsangda', { cyrillic: ['Сайншанд'], names: ['soum'], within: { soum: [aimag] } })
 			),
 			await seed(
 				db,
@@ -843,7 +846,7 @@ describe('the pages, in each language', () => {
 			as(EVE),
 			1,
 			{
-				proposal: proposal('aγula', { pos: 'noun', cyrillic: ['уул', 'уулын'] }),
+				proposal: proposal('aγula', { pos: ['noun'], cyrillic: ['уул', 'уулын'] }),
 				confirm: true,
 				reason: 'r',
 				version: 1

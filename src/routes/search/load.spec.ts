@@ -45,7 +45,7 @@ it('searches one set when asked, and counts each', async () => {
 	expect(people.set).toBe('people');
 	expect(ids(people.results?.hits)).toEqual([2, 3]);
 	expect(people.results?.total).toBe(2);
-	const sets = { words: 1, people: 2, places: 0, bodies: 0 };
+	const sets = { words: 1, people: 2, places: 0, bodies: 0, others: 0 };
 	expect([all.sets, people.sets]).toEqual([sets, sets]);
 	expect((await open({ q: 'бат', in: 'nonsense' })).set).toBeNull();
 });

@@ -1,10 +1,10 @@
 # Gege Toli
 
 An open dictionary of Mongol bichig, the traditional Mongolian script. It holds
-words and phrases; the names of people, countries, places in Mongolia and state
-bodies; and what abbreviations are short for. Each has its Cyrillic spellings,
-its romanization, how many editors have confirmed it and the misspellings people
-commonly type.
+words, phrases, idioms and proverbs; proper names of every kind, from people,
+rivers and countries to books, feasts and stars; and what abbreviations are short
+for. Each has its Cyrillic spellings, its romanization, what it is, how many
+editors have confirmed it and the misspellings people commonly type.
 
 - **Data** (`data/`): [CC BY 4.0](data/LICENSE). Credit "Gege Toli contributors"
   and link here; see [ATTRIBUTION.md](ATTRIBUTION.md). How many people bear a
@@ -28,8 +28,8 @@ by `id`, split by the first letter (`qa` holds both q- and k- words, `ga` both
 γ- and g-, because each pair is one letter in the script). Words that share a
 spelling are separate entries with their own numbers; an entry with several
 Cyrillic headwords may still hold more than one word, and editors split those
-as they review them. An entry with `names` is a proper name: its Cyrillic keeps
-its capitals, and several Cyrillic spellings are ways to write the one name.
+as they review them. A proper name (`kind` is `name`) keeps the capitals of its
+Cyrillic, and several Cyrillic spellings are ways to write the one name.
 
 ```jsonl
 {
@@ -40,7 +40,10 @@ its capitals, and several Cyrillic spellings are ways to write the one name.
 	"cyrillic": [
 		"ийм"
 	],
-	"kind": "stem",
+	"kind": "word",
+	"pos": [
+		"pronoun"
+	],
 	"status": "checked",
 	"misspellings": [
 		{
@@ -71,11 +74,11 @@ its capitals, and several Cyrillic spellings are ways to write the one name.
 | `cyrillic`     | always    | Cyrillic spellings, headword first. Several words can share one Cyrillic spelling.                |
 | `short`        | sometimes | Its abbreviations in Cyrillic: `ХХК`.                                                             |
 | `en`           | sometimes | Its name in English, for a place, a state body or a term.                                         |
-| `kind`         | always    | `stem`, or `form` (an inflected or suffixed form).                                                |
-| `pos`          | sometimes | Part of speech, only where known.                                                                 |
-| `names`        | sometimes | What a proper name is the name of, below. An ordinary word or phrase has none.                    |
+| `kind`         | always    | What the entry is, below.                                                                         |
+| `pos`          | sometimes | Its parts of speech, the main one first, where someone has said. A name or a proverb has none.    |
+| `names`        | sometimes | What a proper name is the name of, below.                                                         |
 | `code`         | sometimes | A country's ISO 3166-1 code. Entries that share one name the same country.                        |
-| `within`       | sometimes | On a place: the `id`s of the places it lies in; its own, if it names an aimag and a soum in it.   |
+| `within`       | sometimes | On a place: the `id`s of the places it lies in, by what it is there, below.                       |
 | `origin`       | sometimes | On a person's name: the languages it comes from (BCP 47; `trk` is Turkic).                        |
 | `bearers`      | sometimes | On a person's name: how many people in Mongolia bear it.                                          |
 | `status`       | always    | `verified`, `checked`, `unchecked` or `rejected`, below.                                          |
@@ -85,10 +88,53 @@ its capitals, and several Cyrillic spellings are ways to write the one name.
 | `reviews`      | sometimes | The editors who confirmed it, or who rejected it, below.                                          |
 | `replacedBy`   | sometimes | On a `rejected` entry: the `id` of the entry that replaced it.                                    |
 
-`names` is a list of `person`, `country`, `capital`, `city`, `aimag`,
-`district`, `soum`, `region`, `mountain`, `river`, `lake`, `place` and `body`
-(a state body): several where one name is of several places, such as an aimag
-and a soum.
+### Kinds, parts of speech and names
+
+Every entry says what it is:
+
+| `kind`    | in Mongolian  | meaning                                                        |
+| --------- | ------------- | -------------------------------------------------------------- |
+| `word`    | үг            | One word.                                                      |
+| `form`    | үгийн хэлбэр  | An inflected form of a word, listed for its spelling: `усанд`. |
+| `pair`    | хоршоо үг     | Two words of like meaning that stand as one: `ах дүү`.         |
+| `phrase`  | холбоо үг     | Words that go together and mean what they say: `төмөр зам`.    |
+| `idiom`   | хэлц үг       | Words that together mean something else: `гар татах`.          |
+| `proverb` | зүйр цэцэн үг | A proverb or a saying.                                         |
+| `name`    | оноосон нэр   | A proper name.                                                 |
+
+All but names and proverbs may have parts of speech in `pos`, up to three:
+`noun`, `verb`, `adjective`, `adverb`, `pronoun`, `numeral`, `postposition`,
+`particle`, `conjunction`, `interjection` and `mimetic` (дуурайх үг, a word of a
+sound or a look). Where nobody has said, or it is in doubt, there is none. They
+were given to thousands of words at a time, so like the spellings they are a good
+guess until an entry is `checked`.
+
+A name says in `names` what it is the name of, several where one name is of
+several things, such as an aimag and a soum:
+
+|               | `names`                                                                                                                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| People        | `person`, `clan`, `figure` (a person of history)                                                                                                                                                                   |
+| Countries     | `country`, `realm` (a state of the past)                                                                                                                                                                           |
+| Places        | `continent`, `region` (a land without borders of its own), `capital`, `city`, `province` (a province, an autonomous region), `aimag`, `district`, `soum`, `banner` (a хошуу), `village`, `place` (any other place) |
+| Waters        | `ocean`, `sea` (a sea, a gulf), `lake`, `river`, `spring` (a spring), `water` (a strait, a canal, a waterfall)                                                                                                     |
+| Lands         | `mountain`, `range`, `pass`, `valley`, `plain`, `desert`, `island` (an island, a peninsula), `cave`                                                                                                                |
+| Sites         | `temple` (a monastery, a temple, a church), `monument` (a monument, a ruin, a famous building), `park` (a protected area), `street` (a street, a square)                                                           |
+| Organizations | `body` (a state body), `company`, `party`, `school` (a school, a university), `organization` (any other organization)                                                                                              |
+| Culture       | `holiday`, `event` (a war, a battle, a revolution), `book`, `press` (a newspaper, a broadcaster), `work` (a song, a film, an opera), `award`                                                                       |
+| The sky       | `planet` (a planet, a moon), `star`, `constellation`                                                                                                                                                               |
+| Myths         | `deity`, `legend`                                                                                                                                                                                                  |
+
+Peoples and languages are not proper names in Mongolian, which writes them in
+lower case: `монгол` is a `word` with parts of speech, and has `nation` and
+`language` in its `names`.
+
+`within` says where a place lies, by what it is there. Булган is an aimag, and a
+soum in several others:
+
+```json
+{ "soum": [100001, 100002] }
+```
 
 ### Status
 
@@ -180,7 +226,8 @@ columns `id`, `lang`, `bichig`, `roman`, `cyrillic`, `short`, `en`, `kind`,
 `pos`, `names`, `code`, `within`, `origin`, `bearers`, `status`,
 `misspellings` (in bichig), `unstableN`, `variantOf`, `review_by`,
 `review_date`, `review_basis` and `replacedBy`; the items of a list are joined
-with `; `. Unlike the JSONL files, the CSV and SQLite keep the invisible
+with `; `, and `within` says before each place what the entry is there
+(`soum 100001; river 100002`). Unlike the JSONL files, the CSV and SQLite keep the invisible
 characters as real characters, not escapes, so text can be matched against them
 directly.
 

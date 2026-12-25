@@ -8,7 +8,7 @@ const word = (over: Partial<Word> = {}): Word => ({
 	bichig: toScript('aγula'),
 	roman: 'aγula',
 	cyrillic: ['уул'],
-	kind: 'stem',
+	kind: over.names ? 'name' : 'word',
 	status: 'unchecked',
 	...over
 });
@@ -77,7 +77,9 @@ describe('checkWordFiles', () => {
 		});
 		const file = (w: Word) => new Map([['ba.jsonl', line(w)]]);
 		expect(checkWordFiles(file(name), people)).toEqual([]);
-		expect(checkWordFiles(file({ ...name, names: undefined }), people)[0]).toMatch(/lowercase/);
+		expect(checkWordFiles(file({ ...name, kind: 'word', names: undefined }), people)[0]).toMatch(
+			/lowercase/
+		);
 		expect(checkWordFiles(file({ ...name, cyrillic: ['баян-өндөр'] }), people)[0]).toMatch(
 			/capitals/
 		);
@@ -91,11 +93,43 @@ describe('checkWordFiles', () => {
 			expect(checkWordFiles(file({ ...name, cyrillic: [no] }), people), no).toHaveLength(1);
 	});
 
+	it('calls a word what is one word in Cyrillic, and nothing else', () => {
+		const problem = (over: Partial<Word>) => checkWordFiles(file(word(over)), people)[0];
+		expect(problem({ kind: 'phrase' })).toMatch(/a phrase is several words/);
+		expect(problem({ kind: 'form', cyrillic: ['уул ус'] })).toMatch(/a form is one word/);
+		expect(problem({ cyrillic: ['уул ус'], kind: 'proverb', pos: ['noun'] })).toMatch(/has none/);
+		expect(problem({ kind: 'thing' as Word['kind'] })).toMatch(/bad kind/);
+		for (const kind of ['pair', 'phrase', 'idiom', 'proverb'] as const)
+			expect(problem({ kind, cyrillic: ['уул-ус'] })).toBeUndefined();
+	});
+
+	it('takes up to three parts of speech, none twice', () => {
+		const problem = (...pos: string[]) =>
+			checkWordFiles(file(word({ pos: pos as Word['pos'] })), people)[0];
+		expect(problem('noun')).toBeUndefined();
+		expect(problem('postposition', 'noun', 'adverb')).toBeUndefined();
+		for (const bad of [[], ['thing'], ['noun', 'noun'], ['noun', 'verb', 'adverb', 'particle']])
+			expect(problem(...bad), bad.join()).toMatch(/bad pos/);
+	});
+
+	it('takes a name for what it names, and a people or a language for a word', () => {
+		const problem = (over: Partial<Word>) => checkWordFiles(file(word(over)), people)[0];
+		const name: Partial<Word> = { cyrillic: ['Уул'], kind: 'name' };
+		expect(problem({ ...name, names: ['mountain', 'temple'] })).toBeUndefined();
+		expect(problem(name)).toMatch(/names are missing/);
+		expect(problem({ ...name, names: ['river', 'lake'] })).toMatch(/in that order/);
+		expect(problem({ ...name, names: ['mountain'], pos: ['noun'] })).toMatch(/has none/);
+		expect(problem({ kind: 'word', names: ['nation', 'language'], pos: ['noun'] })).toBeUndefined();
+		expect(problem({ ...name, names: ['nation'] })).toMatch(/of a word, all others of a name/);
+		expect(problem({ kind: 'word', names: ['mountain'] })).toMatch(/of a word, all others/);
+	});
+
 	it('takes a phrase and its abbreviation', () => {
 		const phrase = word({
 			bichig: toScript('aγula usu'),
 			roman: 'aγula usu',
 			cyrillic: ['уул ус'],
+			kind: 'phrase',
 			short: ['УУ'],
 			en: 'mountains and waters'
 		});
@@ -124,9 +158,16 @@ describe('checkWordFiles', () => {
 			roman: 'aγulan',
 			cyrillic: ['Уулан'],
 			names: ['soum'],
-			within: [1]
+			within: { soum: [1] }
 		});
 		expect(checkWordFiles(file(aimag, soum), people)).toEqual([]);
+		const problem = (within: unknown) =>
+			checkWordFiles(file(aimag, { ...soum, within: within as Word['within'] }), people)[0];
+		expect(problem([1])).toMatch(/says where a place lies/);
+		expect(problem({})).toMatch(/says where a place lies/);
+		expect(problem({ river: [1] })).toMatch(/says where a place lies/);
+		expect(problem({ soum: [] })).toMatch(/lists the entries/);
+		expect(problem({ soum: [2, 1] })).toMatch(/must be sorted/);
 		expect(checkWordFiles(file(word(), soum), people)).toContain(
 			'entry 2: within 1, which is not another place'
 		);

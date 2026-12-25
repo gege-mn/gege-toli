@@ -9,7 +9,11 @@ export const policy: Record<'mn-MN' | 'en', Page> = {
 
 ## Толинд юу ордог вэ?
 
-Толинд үг бүр өөрийн дугаартай орно. Одоогоор зөвхөн монгол үг. Үгийн үндэс ч, нөхцөл дагавар залгасан хэлбэр ч тусдаа үг болж орж болно. Хэллэг, өгүүлбэр, өөр хэлний үг толинд орохгүй. Харин хүн, газар, төрийн байгууллагын нэр, түгээмэл товчлолын бүтэн бичлэг олон үгтэй байсан ч орно.
+Толинд үг бүр өөрийн дугаартай орно. Одоогоор зөвхөн монгол үг. Нөхцөл залгасан хэлбэрийн бичлэгийг онцлон заах шаардлагатай бол тусад нь оруулж болно.
+
+Хоршоо үг, тогтсон холбоо үг, хэлц үг, зүйр цэцэн үг ч толинд орно. Зохиосон өгүүлбэр, өөр хэлний үг орохгүй.
+
+Хүн, газар, ус, байгууллага, баяр, ном зэргийн оноосон нэр олон үгтэй байсан ч орно. Зохиомол нэр орохгүй. Монголоор ингэж бичдэгийг эх сурвалж харуулах хэрэгтэй. Түгээмэл товчлолыг бүтэн бичлэг дээр нь тэмдэглэнэ.
 
 ## Хэн шийддэг вэ?
 
@@ -98,7 +102,11 @@ export const policy: Record<'mn-MN' | 'en', Page> = {
 
 ## What goes in
 
-Every word in the dictionary has its own number. For now the words are all Mongolian. A stem and a form with endings can each be a word of their own. Phrases, sentences and words of other languages are not entries. The names of people, places and state bodies, and what common abbreviations are short for, are entries even when they are several words long.
+Every word in the dictionary has its own number. For now the words are all Mongolian. A form with endings can be an entry of its own when its spelling needs one.
+
+Paired words, set phrases, idioms and proverbs go in too. Sentences of one’s own making and words of other languages do not.
+
+The proper names of people, places, waters, organizations, feasts, books and the like go in, however many words they are. An invented name does not, and a source has to show that Mongolian writes it so. A common abbreviation is noted on the entry of what it is short for.
 
 ## Who decides
 

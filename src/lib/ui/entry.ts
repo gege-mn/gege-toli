@@ -3,7 +3,16 @@ import type { Word } from '#lib/words.ts';
 /** What a list shows of an entry (`EntryItem`). */
 export type EntrySummary = Pick<
 	Word,
-	'id' | 'bichig' | 'roman' | 'cyrillic' | 'status' | 'names' | 'short' | 'en' | 'replacedBy'
+	| 'id'
+	| 'bichig'
+	| 'roman'
+	| 'cyrillic'
+	| 'kind'
+	| 'status'
+	| 'names'
+	| 'short'
+	| 'en'
+	| 'replacedBy'
 >;
 
 /** An entry in a list that also says what the word means: the start of its first sense. */
@@ -15,6 +24,7 @@ export function summary(w: EntrySummary): EntrySummary {
 		bichig: w.bichig,
 		roman: w.roman,
 		cyrillic: w.cyrillic,
+		kind: w.kind,
 		status: w.status
 	};
 	if (w.names !== undefined) s.names = w.names;

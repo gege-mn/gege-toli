@@ -35,7 +35,7 @@ const word = (roman: string, over: Partial<Word> = {}): WordInput => ({
 	bichig: toScript(roman),
 	roman,
 	cyrillic: ['уул'],
-	kind: 'stem',
+	kind: over.names ? 'name' : 'word',
 	status: 'unchecked',
 	...over
 });
@@ -126,7 +126,7 @@ describe('changeEntry: create', () => {
 			status: 'checked',
 			reviews: [{ basis: 'reviewed', date: '2026-11-28', by: 1 }],
 			misspellings: [{ bichig: toScript('aγola'), roman: 'aγola' }],
-			kind: 'stem',
+			kind: 'word',
 			cyrillic: ['уул'],
 			roman: 'aγula',
 			bichig: toScript('aγula'),
@@ -227,7 +227,7 @@ describe('changeEntry: validation', () => {
 	it('refuses a place that lies in what is not one', async () => {
 		const orkhon = { cyrillic: ['Орхон'], names: ['aimag' as const] };
 		const inside = (within: number[]) =>
-			word('dalai', { cyrillic: ['Далай'], names: ['soum'], within });
+			word('dalai', { cyrillic: ['Далай'], names: ['soum'], within: { soum: within } });
 		await create(word('aγula'));
 		await create(word('orqun', orkhon));
 		expect((await failure(create(inside([1, 2, 8])))).problems).toEqual([
@@ -245,7 +245,7 @@ describe('changeEntry: validation', () => {
 
 	it('lets an entry that names two places lie in itself, as the soum Булган does', async () => {
 		const bulgan = (names: Names[]) =>
-			word('bulaγan', { cyrillic: ['Булган'], names, within: [1] });
+			word('bulaγan', { cyrillic: ['Булган'], names, within: { soum: [1] } });
 		expect((await failure(create(bulgan(['soum'])))).problems).toEqual([
 			'within 1, which is not another place'
 		]);
@@ -423,7 +423,7 @@ describe('planEntryChanges', () => {
 					type: 'word.edit',
 					actor: 1,
 					id: 1,
-					doc: word('aγula', { pos: 'noun' }),
+					doc: word('aγula', { pos: ['noun'] }),
 					expectedVersion: 1
 				},
 				{ type: 'word.create', actor: 1, doc: word('kele') }

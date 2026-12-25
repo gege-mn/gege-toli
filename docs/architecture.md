@@ -120,10 +120,9 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 | ------------------------- | --------- | ------------------------------------------------------------------------------------------- |
 | `/`                       | everyone  | the word of the day on its shelf, and the ways into the parts of the dictionary             |
 | `/search?q=`              | everyone  | results for Cyrillic, romanization, Latin-typed Cyrillic or bichig; `&in=people` in one set |
-| `/names`                  | everyone  | people's names, the most borne first; `?letter=Б` those of a letter                         |
-| `/countries`              | everyone  | the countries by their short names                                                          |
-| `/places`                 | everyone  | the capital and the aimags, then towns, mountains, rivers and lakes                         |
-| `/bodies`                 | everyone  | state bodies, with their abbreviations                                                      |
+| `/names`                  | everyone  | the proper names by what they name, each kind with how many there are                       |
+| `/names/[of]`             | everyone  | the names of one kind of thing (`person`, `river`, `body` …); `?letter=Б` those of a letter |
+| `/kinds/[kind]`           | everyone  | the paired words, idioms or proverbs (`pair`, `idiom`, `proverb`), a letter at a time       |
 | `/abbreviations`          | everyone  | abbreviations, each with what it stands for                                                 |
 | `/s/[spelling]`           | everyone  | one entry → redirect to it; several → "which one?" list                                     |
 | `/w/[id]`                 | everyone  | an entry on its shelf; a `rejected` one points to its replacement                           |
@@ -274,12 +273,32 @@ cookie` either way; it is the one helper for this. `/account`,
 
 ### The entry
 
-An entry is one word in one language, keyed by a permanent number. Its public
+An entry is one word, phrase or name in one language, keyed by a permanent number. Its public
 form is `Word` in `src/lib/words.ts` (the repository's `data/words` format),
 and that exact JSON is what the database keeps as `words.doc`, what history
 events carry, and what the export writes. Words that share a spelling are
 separate entries. An entry with more than one Cyrillic headword may hold
 several words (`needs_split`); editors split it.
+
+What an entry is, it says at two levels:
+
+- `kind`, always, is one of `KINDS`: a `word`; a `form`, inflected and listed for its
+  spelling; a `pair` of words that stand as one (хоршоо үг); a `phrase`; an `idiom` (хэлц
+  үг); a `proverb`; or a `name`, a proper name. A word or a form is one word in Cyrillic,
+  the four after them are more.
+- Under it, `pos` gives its parts of speech, the main one first and at most three, where
+  someone has said: a word for a place or a time (өмнө) is a noun, an adverb and a
+  postposition. A name and a proverb have none.
+- And `names` gives what a name is the name of, several where one name is of several
+  things: Булган is an aimag and a soum. `src/lib/names.ts` lists the kinds of name and the
+  groups the site shows them in (people, waters, bodies, the sky …). A group is not in the
+  data, since it follows from the kind. An ordinary word has `names` when it is of a
+  people or a language (`isWordly`), which Mongolian writes in lower case and inflects as
+  any noun: монгол.
+
+`within` says where a place lies by what it is there, since one name can be of a soum in
+two aimags and of a river in a third: `{ soum: [108813, 108815], river: [108820] }`
+(`src/lib/within.ts`).
 
 ### The definitions
 
@@ -530,9 +549,10 @@ reads a large table row by row. What is left to read whole is counting:
 CREATE INDEX words_updated ON words (updated_at, status);
 ```
 
-`0009_sets.sql`, for the parts of the dictionary (`src/lib/sets.ts`): ordinary
-words, people's names, places and state bodies, each a shelf of its own in the
-order of the script. `shelf` and `weight` are written with an entry, from its
+`0009_sets.sql`, for the parts of the dictionary (`src/lib/sets.ts`): words and
+phrases, the names of people, of what is on the map, of organizations, and all other
+names, each a shelf of its own in the order of the script. A name stands with the first
+thing it names. `shelf` and `weight` are written with an entry, from its
 `doc` (`wordRow` in `entries.ts`), and a place or a name is found by what its
 entry says of itself. `search_keys` and `search_text` are made anew, with each
 entry's standing (see "Search"), and start empty: a database from before it is
@@ -541,13 +561,17 @@ the seed alone. A definition is no part of the entry it stands under, so it has
 no events and is not in the export.
 
 ```sql
-ALTER TABLE words ADD COLUMN shelf TEXT NOT NULL DEFAULT 'words'; -- words | people | places | bodies
+ALTER TABLE words ADD COLUMN shelf TEXT NOT NULL DEFAULT 'words'; -- words | people | places | bodies | others
 ALTER TABLE words ADD COLUMN weight INTEGER NOT NULL DEFAULT 0;   -- how many people bear a name, else 0
 CREATE INDEX words_shelf ON words (shelf, bichig);                -- then by id, as every index
 CREATE INDEX words_tally ON words (shelf, status);
-CREATE INDEX words_borne ON words (weight DESC) WHERE shelf = 'people';
+CREATE INDEX words_borne ON words (weight DESC)
+  WHERE json_extract(doc, '$.names[0]') = 'person';
 CREATE INDEX words_initial ON words (substr(json_extract(doc, '$.cyrillic[0]'), 1, 1), weight DESC)
-  WHERE shelf = 'people';
+  WHERE json_extract(doc, '$.names[0]') = 'person';
+CREATE INDEX words_named ON words (id) WHERE json_extract(doc, '$.names[0]') <> 'person';
+CREATE INDEX words_kind ON words (json_extract(doc, '$.kind'), substr(json_extract(doc, '$.cyrillic[0]'), 1, 1))
+  WHERE json_extract(doc, '$.kind') IN ('pair', 'idiom', 'proverb');
 CREATE INDEX words_variant_of ON words (json_extract(doc, '$.variantOf'))
   WHERE json_extract(doc, '$.variantOf') IS NOT NULL;
 CREATE INDEX words_code ON words (json_extract(doc, '$.code'))
@@ -904,7 +928,7 @@ places, state bodies and people; people by how many bear the name; then `verifie
   to 26,000 rows read for one letter, under 8,000 for three or more.
 - `src/lib/server/search.ts` runs it: `search` gives a page of hits, each an
   `EntrySummary` (`src/lib/ui/entry.ts`: number, bichig, romanization,
-  Cyrillic, status, replacement, and what it names, its abbreviations and
+  Cyrillic, kind, status, replacement, and what it names, its abbreviations and
   English name when it has them) with its `gist`, the first sense of its
   definitions cut to about 80 characters, how it matched (the rank or
   `substring`, the stage, folded or not) and the form it matched (a Cyrillic
@@ -943,15 +967,20 @@ cyrillic, match, text?, names?, short?, en?, gist? }] }`, `cyrillic`
   words on either side, a rejected entry's opened at the right spelling it leads
   to; and from `related.ts` its `variants` (the other right spellings, through
   `variantOf`), `sameCountry` (through `code`), `places` (what its `within`
-  names), `inside` (the places whose `within` names it), `alike` (another word
+  names, by what the entry is there), `inside` (what lies in it: its soums, its rivers,
+  a list for each kind of thing), `alike` (another word
   with the same headword, at most 12) and `homographs` (the same bichig, another
   headword). An entry that lies in itself, one that is both an aimag and a soum
   of it, is not listed on its own page.
 - `src/lib/server/lists.ts` reads the pages that list a part of the dictionary,
-  each through an index of its own: `countries` (one for each code, headed by its
-  lowest number, which is its everyday name), `aimags` with what lies in each,
-  `otherPlaces`, `bodies`, `abbreviations`, `popularNames`, `nameLetters` and
-  `namesFrom`; `partCounts` counts them for home, as those pages list them.
+  each through an index of its own: `named`, the names of one kind of thing, each with
+  the places it lies in (a country once for each code, headed by its lowest number,
+  which is its everyday name; an aimag with how many soums it holds); `nameCounts`, how
+  many there are of each kind; `popularNames`, `nameLetters` and `namesFrom` for the
+  hundred thousand names of people; `wordsOfKind`; and `abbreviations`. `partCounts`
+  counts them for home, as those pages list them. A query uses a partial index
+  (`words_named`, `words_kind`) only when the index's own condition stands in it word
+  for word.
 - `/` loads `today`, the word of the day with its definitions and shelf, and
   those counts (`src/lib/server/today.ts`). `day_words` lists the words fit to be
   one: ordinary single words with a first sense of 15 to 140 characters that is
@@ -1092,15 +1121,17 @@ text or bytes; the cron handler reads D1, calls them, and writes R2.
   `short`, `en`, `kind`, `pos`, `names`, `code`, `within`, `origin`, `bearers`,
   `status`, `misspellings` (their bichig), `unstableN` (`true` or empty),
   `variantOf`, `review_by`, `review_date`, `review_basis`, `replacedBy`; the
-  items of a list are joined with `"; "`, so the three of the reviews line up. Invisible characters are real
-  characters, not escapes: the file is a download for matching text, never
+  items of a list are joined with `"; "`, so the three of the reviews line up, and
+  `within` says before each place what the entry is there (`soum 108813; river 108820`).
+  Invisible characters are real characters, not escapes: the file is a download for matching text, never
   committed.
 - SQLite (`sqlite.ts`, sql.js): tables `meta (key, value)`; `words`, one row an
   entry with its single values (`en`, `code`, `bearers`, `unstable_n` 0 or 1,
   `variant_of`, `replaced_by`); one for each list, keyed by entry: `cyrillic` and
   `short` (`word_id`, `position`, `spelling`), `reviews` (`word_id`, `position`,
-  `contributor`, `date`, `basis`), `names` (`word_id`, `name_of`), `lies_in` (`word_id`, `place_id`:
-  the entry's `within`), `origin` (`word_id`, `position`, `lang`) and
+  `contributor`, `date`, `basis`), `pos` (`word_id`, `position`, `pos`), `names`
+  (`word_id`, `name_of`), `lies_in` (`word_id`, `name_of`, `place_id`: the entry's
+  `within`), `origin` (`word_id`, `position`, `lang`) and
   `misspellings` (`word_id`, `bichig`, `roman`); and `contributors` (`id`,
   `name` as JSON, and the full name in `bichig`, `cyrillic` and `latin`).
   `PRAGMA user_version` is 1. The monthly job imports it with
@@ -1182,7 +1213,8 @@ No change loses what its form did not show. `code`, `within`, `origin`,
 several `names` the form asks for the first: `keepUnshown`
 (`src/lib/editorial/diff.ts`) gives a proposal the entry's own, as far as what
 the proposal names can have them (an entry that becomes an ordinary word has no
-`within`, and only one that names several places lists itself there). It runs
+`within`, one said to be another kind of place lies where it lay, and only one that
+names several places lists itself there). It runs
 when a suggestion is written and again when it is applied, against the entry as
 it then stands, so that what changed there meanwhile stays. `names`, `short` and
 `en`, which a form may show, stay as the entry has them when a post does not
@@ -1344,9 +1376,12 @@ the history.
   the server reads with `parseRoman`; with JavaScript, ScriptInput posts the
   script itself (`bichig`, `misspelling`). Where a posted spelling is the
   entry's own, the entry's romanization is kept: one bichig has several.
-- The word form asks what the entry names (`names`: one kind, or none for an
-  ordinary word or phrase), its abbreviations (`short`, one input each) and its
-  English name (`en`) beside its spellings. A proper name keeps its Cyrillic as
+- The word form asks first whether the entry is a word or a name. Of a word it asks its
+  `kind`, its parts of speech (`pos`, then `pos2` and `pos3` once there is one before
+  them: `PosFields`) and whether it is of a people or a language; of a name, what it names
+  (`names`, one of the kinds in their groups). Either may have abbreviations (`short`, one
+  input each) and an English name (`en`), but for the name of a person. `kindOf` in `form.ts` puts right what the fields say
+  between them: one word in Cyrillic is no phrase, and what names a river is a name. A proper name keeps its Cyrillic as
   typed, but for ', which becomes ’; anything else is lower-cased. Words stand
   one space apart, and a comma against the word before it («жижиг, дунд
   үйлдвэр» is one form, so a list of forms is never split or joined at commas:
@@ -1586,7 +1621,7 @@ they test; `*.full.spec.ts` run over all of `data/` (`test:seed`,
 | `src/lib/server/events.ts`                          | the event log: append, read, verify the chain; `WORD_CHANGES`, `WORD_EVENTS`, `typesIn`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `src/lib/server/entries.ts`                         | read and change entries; `planEntryChanges` for other batches                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `src/lib/server/seed.ts`                            | `data/` and `definitions/` as SQL statements: contributors, entries with one import event each, definitions, the words of the day (`db:seed`, tests)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `src/lib/server/shelf.ts`, `lists.ts`, `related.ts` | reading along a set in the order of the script; the lists of countries, places, state bodies, abbreviations and names; the entries around one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `src/lib/server/shelf.ts`, `lists.ts`, `related.ts` | reading along a set in the order of the script; the lists of names, paired words, idioms, proverbs and abbreviations; the entries around one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `src/lib/server/definitions.ts`, `today.ts`         | an entry's definitions and what it means in a line; the word of the day                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `src/lib/server/policy.ts`                          | what each role may do, promotion thresholds, how fresh a passkey check must be                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `src/lib/server/guard.ts`                           | signed in, ready, allowed, fresh passkey: one call at the top of a load or action                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |

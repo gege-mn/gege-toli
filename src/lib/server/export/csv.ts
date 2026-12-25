@@ -1,3 +1,4 @@
+import { lies } from '../../within.ts';
 import type { Word } from '../../words.ts';
 import { sortWords } from './shards.ts';
 
@@ -41,10 +42,10 @@ const row = (w: Word) => [
 	list(w.short),
 	w.en ?? '',
 	w.kind,
-	w.pos ?? '',
+	list(w.pos),
 	list(w.names),
 	w.code ?? '',
-	list(w.within),
+	list(lies(w.within).map(({ name, place }) => `${name} ${place}`)),
 	list(w.origin),
 	number(w.bearers),
 	w.status,

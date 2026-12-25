@@ -1,8 +1,17 @@
 import { toScript } from './bichig/roman.ts';
+import { groupOf, isWordly, NAMES, onEarth, type Names } from './names.ts';
 import { setOf } from './sets.ts';
+import { placesOf, type Within } from './within.ts';
+
+export { NAMES, type Names } from './names.ts';
 
 const LANGS = ['mn'] as const;
-export const KINDS = ['stem', 'form'] as const;
+/**
+ * What an entry is: a word; an inflected form of one, listed for its spelling; two words of like
+ * meaning that stand as one (хоршоо үг); a phrase that means what its words say; an idiom, which
+ * does not (хэлц үг); a proverb or a saying; or a proper name.
+ */
+export const KINDS = ['word', 'form', 'pair', 'phrase', 'idiom', 'proverb', 'name'] as const;
 /** The first three say how many editors have confirmed an entry (`standingWith`). */
 export const STATUSES = ['verified', 'checked', 'unchecked', 'rejected'] as const;
 /** How many editors confirm an entry before it is verified. */
@@ -18,25 +27,11 @@ export const POS = [
 	'postposition',
 	'particle',
 	'conjunction',
-	'interjection'
+	'interjection',
+	'mimetic'
 ] as const;
-
-/** What a proper name is the name of. An entry with none is an ordinary word or phrase. */
-export const NAMES = [
-	'person',
-	'country',
-	'capital',
-	'city',
-	'aimag',
-	'district',
-	'soum',
-	'region',
-	'mountain',
-	'river',
-	'lake',
-	'place',
-	'body'
-] as const;
+/** A word is rarely more than two parts of speech; өмнө is a noun, an adverb and a postposition. */
+export const MOST_POS = 3;
 /** The languages a person's name may come from (BCP 47; `trk` is Turkic). */
 export const ORIGINS = [
 	'mn',
@@ -59,7 +54,6 @@ export type Kind = (typeof KINDS)[number];
 export type Status = (typeof STATUSES)[number];
 export type Basis = (typeof BASES)[number];
 export type Pos = (typeof POS)[number];
-export type Names = (typeof NAMES)[number];
 export type Origin = (typeof ORIGINS)[number];
 
 /** An editor's word that an entry is right, or, of a rejected one, that it is wrong. */
@@ -80,13 +74,17 @@ export interface Word {
 	/** Its name in English, for a place, a state body or a term. */
 	en?: string;
 	kind: Kind;
-	pos?: Pos;
-	/** What it is the name of; several when a place is, say, both an aimag and a soum. */
+	/** Its parts of speech, the main one first; absent while nobody has said, and on a name. */
+	pos?: Pos[];
+	/**
+	 * On a proper name, what it is the name of; several when a place is, say, both an aimag and a
+	 * soum. An ordinary word has it too when it names a people or a language.
+	 */
 	names?: Names[];
 	/** A country's ISO 3166-1 code; entries that share one name the same country. */
 	code?: string;
-	/** The entries of the places it lies in: a soum's aimags. */
-	within?: number[];
+	/** The entries of the places it lies in, by what it is there: a soum's aimags, a river's. */
+	within?: Within;
 	/** The languages a person's name comes from. */
 	origin?: Origin[];
 	/** How many people in Mongolia bear the name. */
@@ -250,30 +248,61 @@ function reviewProblems(status: unknown, value: unknown): string[] {
 	return out;
 }
 
-const isPlace = (names: readonly Names[] | undefined) =>
-	names !== undefined && names[0] !== 'person' && names[0] !== 'body';
+const isPlace = (names: readonly Names[] | undefined) => names?.some(onEarth) === true;
 
-/** Problems in the fields that only a proper name has. */
+function withinProblems(within: unknown, names: readonly Names[] = []): string[] {
+	const said = typeof within === 'object' && within !== null ? Object.entries(within) : [];
+	const places = names.filter(onEarth) as readonly string[];
+	const keys = said.map(([name]) => name);
+	if (said.length === 0 || !keys.every((k) => places.includes(k)) || !inOrder(NAMES, keys))
+		return ['within says where a place lies by what it names, in the order of its names'];
+	return said.flatMap(([name, list]) => {
+		if (!listOf(list, isNumber)) return [`within ${name} lists the entries of places`];
+		const sorted = list.every((n, i) => i === 0 || (list[i - 1] as number) < (n as number));
+		return sorted ? [] : [`within ${name} must be sorted`];
+	});
+}
+
+const several = (cyrillic: string) => /[ -]/.test(cyrillic);
+
+/** Problems in what an entry is said to be: its kind, its parts of speech, what it names. */
+function kindProblems(w: Record<string, unknown>): string[] {
+	const out: string[] = [];
+	const { kind, pos } = w;
+	if (!oneOf(KINDS, kind)) return ['bad kind'];
+	const cyrillic = Array.isArray(w.cyrillic) ? (w.cyrillic as string[]) : [];
+	if ((kind === 'word' || kind === 'form') && cyrillic.every((c) => c.includes(' ')))
+		out.push(`bad kind: a ${kind} is one word in Cyrillic`);
+	if (oneOf(['pair', 'phrase', 'idiom', 'proverb'], kind) && !cyrillic.some(several))
+		out.push(`bad kind: a ${kind} is several words in Cyrillic`);
+	if (pos !== undefined) {
+		if (!listOf(pos, (p) => oneOf(POS, p)) || pos.length > MOST_POS)
+			out.push(`bad pos: up to ${MOST_POS} of ${POS.join(', ')}`);
+		if (kind === 'name' || kind === 'proverb') out.push(`bad pos: a ${kind} has none`);
+	}
+	return out;
+}
+
+/** Problems in what an entry is said to name, and in the fields that only such an entry has. */
 function nameProblems(w: Record<string, unknown>): string[] {
 	const out: string[] = [];
 	const names = w.names as Names[] | undefined;
-	if (names !== undefined) {
+	if (names === undefined) {
+		if (w.kind === 'name') out.push('names are missing: what a name is the name of');
+	} else {
 		if (!listOf(names, (n) => oneOf(NAMES, n)) || !inOrder(NAMES, names)) {
 			return [`names are of ${NAMES.join(', ')}, in that order`];
 		}
-		if (names.length > 1 && !names.every((n) => isPlace([n])))
+		const [group] = names.map(groupOf);
+		if ((group === 'people' || group === 'bodies') && !names.every((n) => groupOf(n) === group))
 			out.push('a person or a body is not also something else');
+		if (w.kind === 'name' ? names.some(isWordly) : !names.every(isWordly))
+			out.push('names of a people or a language are of a word, all others of a name');
 	}
 	const person = names?.[0] === 'person';
 	if (w.code !== undefined && (!names?.includes('country') || !matches(CODE)(w.code)))
 		out.push('code is the ISO 3166-1 code of a country');
-	if (w.within !== undefined) {
-		const within = w.within;
-		if (!isPlace(names) || !listOf(within, isNumber))
-			out.push('within lists the entries of the places a place lies in');
-		else if (within.some((n, i) => i > 0 && (within[i - 1] as number) >= (n as number)))
-			out.push('within must be sorted');
-	}
+	if (w.within !== undefined) out.push(...withinProblems(w.within, names));
 	if (w.origin !== undefined) {
 		const origin = w.origin;
 		if (!person || !listOf(origin, (o) => oneOf(ORIGINS, o)))
@@ -302,19 +331,17 @@ export function wordProblems(value: unknown): string[] {
 		out.push('roman does not spell bichig');
 	if (!Number.isInteger(id) || (id as number) < 1) out.push('id is not a positive whole number');
 	if (!oneOf(LANGS, w.lang)) out.push(`lang is one of ${LANGS.join(', ')}`);
-	if (!listOf(cyrillic, matches(w.names === undefined ? CYRILLIC : PROPER))) {
+	if (!listOf(cyrillic, matches(w.kind === 'name' ? PROPER : CYRILLIC))) {
 		out.push(
-			w.names === undefined
-				? 'cyrillic must be distinct lowercase Cyrillic words'
-				: 'cyrillic must be distinct Cyrillic names, capitals kept'
+			w.kind === 'name'
+				? 'cyrillic must be distinct Cyrillic names, capitals kept'
+				: 'cyrillic must be distinct lowercase Cyrillic words'
 		);
 	}
 	if (w.short !== undefined && !listOf(w.short, matches(SHORT)))
 		out.push('short must be distinct Cyrillic abbreviations');
 	if (w.en !== undefined && !matches(ENGLISH)(w.en)) out.push('en is a name in English');
-	if (!oneOf(KINDS, w.kind)) out.push('bad kind');
-	if (w.pos !== undefined && !oneOf(POS, w.pos)) out.push('bad pos');
-	out.push(...nameProblems(w));
+	out.push(...kindProblems(w), ...nameProblems(w));
 	if (!oneOf(STATUSES, w.status)) out.push('bad status');
 
 	if (w.misspellings !== undefined) {
@@ -414,7 +441,7 @@ export function checkWordFiles(
 			else if (!lead.cyrillic.some((c) => w.cyrillic.includes(c)))
 				out.push(`entry ${w.id}: variantOf an entry of another word`);
 		}
-		for (const place of w.within ?? []) {
+		for (const place of placesOf(w.within)) {
 			// One entry names both Булган the aimag and the soum in it.
 			const itself = place === w.id && (w.names?.length ?? 0) < 2;
 			if (itself || !isPlace(byId.get(place)?.names))
@@ -441,8 +468,8 @@ const ordered = (value: Record<string, unknown>, keys: readonly string[]) => {
 };
 
 /**
- * The word with its fields, and those of its misspellings and reviews, in canonical order, and
- * undefined fields dropped. Unknown fields are kept, last, so `wordProblems` still sees them.
+ * The word with its fields, and those of its places, misspellings and reviews, in canonical order,
+ * and undefined fields dropped. Unknown fields are kept, last, so `wordProblems` still sees them.
  */
 export function canonicalWord(word: Word): Word {
 	const w = ordered(word as unknown as Record<string, unknown>, FIELDS);
@@ -452,6 +479,8 @@ export function canonicalWord(word: Word): Word {
 					typeof v === 'object' && v !== null ? ordered(v, keys) : v
 				)
 			: list;
+	if (typeof w.within === 'object' && w.within !== null && !Array.isArray(w.within))
+		w.within = ordered(w.within as Record<string, unknown>, NAMES);
 	if (w.misspellings !== undefined) w.misspellings = each(w.misspellings, ['roman', 'bichig']);
 	if (w.reviews !== undefined) w.reviews = each(w.reviews, ['by', 'date', 'basis']);
 	return w as unknown as Word;

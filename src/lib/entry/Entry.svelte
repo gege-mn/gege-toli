@@ -11,15 +11,15 @@
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Label } from '#lib/ui/words.ts';
-	import type { Word } from '#lib/words.ts';
+	import type { Names, Word } from '#lib/words.ts';
 	import { facts } from './facts.ts';
 	import Meanings from './Meanings.svelte';
 
 	type Props = {
 		word: Word;
 		definitions: readonly Definition[];
-		/** The entries of the places it lies in. */
-		places?: readonly { id: number; cyrillic: string[] }[];
+		/** The entries of the places it lies in, by what it is there. */
+		places?: Partial<Record<Names, readonly { id: number; cyrillic: string[] }[]>>;
 		/** Over the headword: what the word is doing here. */
 		over?: Label;
 		/** The level of the headword's heading; a page about something else has its own first one. */
@@ -37,7 +37,7 @@
 	let {
 		word,
 		definitions,
-		places = [],
+		places = {},
 		over,
 		level = 1,
 		brief = false,
@@ -73,9 +73,15 @@
 			<p class="line">
 				{#each line as fact, i (i)}{#if i > 0}<span aria-hidden="true">
 							{' · '}
-						</span>{/if}{#if fact.id}<a href={localize(`/w/${fact.id}`)} lang={fact.lang}>
-							{fact.text}
-						</a>{:else}<span lang={fact.lang}>{fact.text}</span>{/if}{/each}
+						</span>{/if}<span lang={fact.lang}>{fact.text}</span>{#if fact.places}{' ('}<span
+							lang="mn-Cyrl"
+						>
+							{#each fact.places as { text, id }, j (j)}{#if j > 0}{', '}{/if}{#if id}<a
+										href={localize(`/w/${id}`)}
+									>
+										{text}
+									</a>{:else}{text}{/if}{/each}
+						</span>{')'}{/if}{/each}
 			</p>
 		{/if}
 	</header>

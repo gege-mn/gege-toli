@@ -36,7 +36,7 @@ const edit = async () => {
 		type: 'word.edit',
 		actor: 1,
 		id: 3230,
-		doc: { ...entry.word, pos: 'pronoun', misspellings: entry.word.misspellings?.slice(0, 1) },
+		doc: { ...entry.word, pos: ['pronoun'], misspellings: entry.word.misspellings?.slice(0, 1) },
 		reason: 'Төлөөний үг',
 		suggestionId: 6
 	});

@@ -1,11 +1,11 @@
 // An entry's standing: one number that puts in order the entries a query matches equally well.
-// Ordinary words come first, then places, the state's bodies and people, the names most people
-// bear first; then in the order of `STATUSES`, verified first.
+// Ordinary words come first, then places, organizations, the other names and people, the names
+// most people bear first; then in the order of `STATUSES`, verified first.
 
 import { setOf, type WordSet } from '../sets.ts';
 import { STATUSES, type Word } from '../words.ts';
 
-export const SET_ORDER: readonly WordSet[] = ['words', 'places', 'bodies', 'people'];
+export const SET_ORDER: readonly WordSet[] = ['words', 'places', 'bodies', 'others', 'people'];
 
 /** How many standings each set has, one set after another. */
 export const SET_SPAN = 2 ** 22;

@@ -76,7 +76,14 @@ it('escapes invisible characters and rejects them raw', () => {
 
 describe('linker', () => {
 	const word = (id: number, roman: string, over: Partial<Word> = {}) =>
-		({ id, roman, cyrillic: ['хаа'], status: 'unchecked', ...over }) as Word;
+		({
+			id,
+			roman,
+			cyrillic: ['хаа'],
+			kind: over.names ? 'name' : 'word',
+			status: 'unchecked',
+			...over
+		}) as Word;
 	const link = (words: Word[], cyrillic: string[], told: Partial<Letters> = {}) =>
 		linker(words, { letters: {}, names: {}, ...told })({ n: 1, cyrillic });
 

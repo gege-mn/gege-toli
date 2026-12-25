@@ -3,9 +3,11 @@
 	// what kind of word that is, and both entries as they would then be.
 	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
+	import { wordKinds } from '#lib/editorial/choices.ts';
 	import { diffProposal, type Proposal } from '#lib/editorial/diff.ts';
 	import DiffView from '#lib/editorial/DiffView.svelte';
 	import { errorText, type FieldErrors } from '#lib/editorial/errors.ts';
+	import PosFields from '#lib/editorial/PosFields.svelte';
 	import { splitParts, type SplitPick } from '#lib/editorial/split.ts';
 	import { seoText } from '#lib/editorial/words.ts';
 	import { m } from '#lib/paraglide/messages.js';
@@ -16,14 +18,14 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
 	import Field from '#lib/ui/Field.svelte';
-	import { kindLabel, posLabel } from '#lib/ui/format.ts';
+
 	import Notice from '#lib/ui/Notice.svelte';
 	import Page from '#lib/ui/Page.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import { sent } from '#lib/ui/submit.ts';
 	import TextArea from '#lib/ui/TextArea.svelte';
-	import { KINDS, POS, type Kind, type Pos } from '#lib/words.ts';
+	import type { Kind, Pos } from '#lib/words.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -49,7 +51,7 @@
 		)
 	);
 	let kind = $state<Kind>(start?.kind ?? base.kind);
-	let pos = $state<Pos | ''>(start?.pos ?? base.pos ?? '');
+	let pos = $state<Pos[]>([...(start?.pos ?? base.pos ?? [])]);
 
 	const pick = $derived<SplitPick>({
 		move: data.base.cyrillic.filter((c) => move[c]),
@@ -59,11 +61,6 @@
 	});
 	const parts = $derived(splitParts(data.base, pick));
 	const fresh = (part: Proposal) => diffProposal(null, part);
-	const kinds = KINDS.map((k) => ({ value: k, label: kindLabel(k) }));
-	const poses = [
-		{ value: '' as const, label: m.ed_posNone },
-		...POS.map((p) => ({ value: p, label: posLabel(p) }))
-	];
 </script>
 
 <Seo
@@ -135,8 +132,10 @@
 				</Field>
 			{/if}
 
-			<Select label={m.ed_splitKind} name="kind" options={kinds} bind:value={kind} />
-			<Select label={m.ed_fieldPos} name="pos" options={poses} bind:value={pos} optional />
+			{#if base.kind !== 'name'}
+				<Select label={m.ed_splitKind} name="kind" options={wordKinds()} bind:value={kind} />
+				{#if kind !== 'proverb'}<PosFields bind:value={pos} />{/if}
+			{/if}
 
 			<div class="both">
 				<DiffView diff={fresh(parts.keep)} title={m.ed_thisEntry} fresh skip={['bichig']} />

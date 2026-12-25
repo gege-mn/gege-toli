@@ -5,18 +5,19 @@
 	import { untrack } from 'svelte';
 	import Fold from '#lib/ui/Fold.svelte';
 	import { parseRoman } from '#lib/bichig/roman.ts';
-	import { isNames } from '#lib/editorial/form.ts';
+	import { namedThings, wordKinds, wordlyThings } from '#lib/editorial/choices.ts';
+	import { isNames, isPos, kindOf, POS_FIELDS } from '#lib/editorial/form.ts';
+	import PosFields from '#lib/editorial/PosFields.svelte';
 	import SpellingInput from '#lib/editorial/SpellingInput.svelte';
+	import { isWordly } from '#lib/names.ts';
 	import { m } from '#lib/paraglide/messages.js';
-	import { isVertical } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
-	import { kindLabel, nameLabel, posLabel } from '#lib/ui/format.ts';
 	import Select from '#lib/ui/Select.svelte';
 	import TextArea from '#lib/ui/TextArea.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
 	import type { Label } from '#lib/ui/words.ts';
-	import { KINDS, NAMES, POS, type Kind, type Names, type Pos } from '#lib/words.ts';
+	import type { Kind, Names, Pos } from '#lib/words.ts';
 	import Refusal from './Refusal.svelte';
 
 	type Props = {
@@ -33,34 +34,26 @@
 
 	let { values, version, failure = null, submit, disabled = false, labelledby }: Props = $props();
 
-	const vertical = isVertical();
 	const start = untrack(() => values);
 	const spelled = parseRoman(start.roman);
 	let names = $state<Names | ''>(isNames(start.names) ? start.names : '');
 	// What stands elsewhere or nowhere once it names something else keeps what is typed in it.
 	let short = $state(start.short);
 	let en = $state(start.en);
-	let kind = $state(start.kind as Kind);
-	let pos = $state(start.pos as Pos | '');
+	let cyrillic = $state(start.cyrillic);
+	let kind = $state((start.kind === 'name' ? 'word' : start.kind) as Kind);
+	let pos = $state<Pos[]>(POS_FIELDS.map((name) => start[name]).filter(isPos));
 	let unstableN = $state(start.unstableN === 'on');
-	// A word made a name is asked neither, and a name keeps what it has.
-	const asName = start.names ? start : { kind: 'stem', pos: '', unstableN: '' };
-	const few = (
-		start.names ? [start.misspellings] : [start.short, start.en, start.misspellings]
-	).some(Boolean);
+	const proper = $derived(names !== '' && !isWordly(names));
+	const kindNow = $derived(kindOf(kind, cyrillic.split('\n')));
+	// A word made a name is not asked of its н, and a name keeps what it has.
+	const wasName = start.kind === 'name';
+	const few = (wasName ? [start.misspellings] : [start.short, start.en, start.misspellings]).some(
+		Boolean
+	);
 
 	/** All of a list in sight. */
 	const rows = (list = '') => Math.max(2, list.split('\n').length);
-
-	const things = [
-		{ value: '' as const, label: m.ed_namesNone },
-		...NAMES.map((n) => ({ value: n, label: nameLabel(n) }))
-	];
-	const kinds = KINDS.map((k) => ({ value: k, label: kindLabel(k) }));
-	const poses = [
-		{ value: '' as const, label: m.admin_posNone },
-		...POS.map((p) => ({ value: p, label: posLabel(p) }))
-	];
 </script>
 
 {#snippet others()}
@@ -74,7 +67,7 @@
 	/>
 	<TextField
 		label={m.ed_fieldEn}
-		hint={names === '' ? m.ed_enHint : undefined}
+		hint={proper ? undefined : m.ed_enHint}
 		name="en"
 		bind:value={en}
 		lang="en"
@@ -85,12 +78,18 @@
 <form method="POST" action="?/edit" aria-labelledby={labelledby}>
 	{#if failure}<Refusal code={failure.code} problems={failure.problems} />{/if}
 	<input type="hidden" name="version" value={version} />
-	<Select label={m.ed_fieldNames} name="names" options={things} bind:value={names} />
+	<Select
+		label={m.ed_fieldNames}
+		name="names"
+		options={[{ value: '', label: m.ed_namesNone }, ...wordlyThings()]}
+		groups={namedThings()}
+		bind:value={names}
+	/>
 	<TextArea
 		label={m.admin_fieldCyrillic}
 		hint={m.admin_fieldCyrillicHint}
 		name="cyrillic"
-		value={start.cyrillic}
+		bind:value={cyrillic}
 		rows={rows(start.cyrillic)}
 		required
 		lang="mn-Cyrl"
@@ -104,11 +103,15 @@
 		roman={start.roman}
 		level={4}
 	/>
-	{#if names === ''}
-		<div class={['pair', vertical && 'v']}>
-			<Select label={m.admin_fieldKind} name="kind" options={kinds} bind:value={kind} />
-			<Select label={m.admin_fieldPos} name="pos" options={poses} bind:value={pos} />
-		</div>
+	{#if !proper}
+		<Select
+			label={m.admin_fieldKind}
+			name="kind"
+			options={wordKinds()}
+			value={kindNow}
+			onchange={(picked: Kind) => (kind = picked)}
+		/>
+		{#if kindNow !== 'proverb'}<PosFields bind:value={pos} />{/if}
 		<Checkbox
 			label={m.admin_fieldUnstableN}
 			hint={m.admin_fieldUnstableNHint}
@@ -116,14 +119,13 @@
 			bind:checked={unstableN}
 		/>
 	{:else}
-		<input type="hidden" name="kind" value={asName.kind} />
-		<input type="hidden" name="pos" value={asName.pos} />
-		{#if asName.unstableN}<input type="hidden" name="unstableN" value="on" />{/if}
+		<input type="hidden" name="kind" value="name" />
+		{#if wasName && start.unstableN}<input type="hidden" name="unstableN" value="on" />{/if}
 		{#if names !== 'person'}{@render others()}{/if}
 	{/if}
-	<Fold title={names === '' ? m.ed_fewHave : m.admin_fieldMisspellings} open={few}>
+	<Fold title={proper ? m.admin_fieldMisspellings : m.ed_fewHave} open={few}>
 		<div class="few">
-			{#if names === ''}{@render others()}{/if}
+			{#if !proper}{@render others()}{/if}
 			<TextArea
 				label={m.admin_fieldMisspellings}
 				hint={m.admin_fieldMisspellingsHint}
@@ -163,15 +165,5 @@
 
 	form > :global(.button) {
 		justify-self: start;
-	}
-
-	.pair {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-		gap: 1.5rem 1.25rem;
-	}
-
-	.pair.v {
-		grid-template-columns: minmax(0, 1fr);
 	}
 </style>

@@ -37,6 +37,8 @@ byte. `pnpm run gen` writes the Worker's binding types
   writes the canonical form. Never by hand.
 - **The data names no tool, converter or source**, and carries no notes. It is
   the words, their reviews, and the contributors.
+- **An entry says what it is** (`kind`), its parts of speech (`pos`) and, a proper
+  name, what it names (`names`: `src/lib/names.ts`). What is in doubt is left out.
 - **Every change to an entry is an event** (`src/lib/server/events.ts`); no
   code writes `words` without one.
 - **`status` follows from `reviews`**: one editor's confirmation makes an entry

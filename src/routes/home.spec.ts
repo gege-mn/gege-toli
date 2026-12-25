@@ -17,6 +17,15 @@ const LANGUAGES = [
 ] as const;
 const MEANINGS = ['хана, унь, тоонотой сууц', 'айл, өрх', 'хавтага, уут', 'дөрөв дэх утга'];
 
+/** The few real words here have no names among them. */
+const PART_COUNTS = {
+	names: 100767,
+	pair: 5120,
+	idiom: 250,
+	proverb: 1,
+	abbreviations: 121
+} satisfies PartCounts;
+
 let db: D1Database;
 let dispose: () => Promise<void>;
 beforeAll(async () => {
@@ -88,14 +97,7 @@ describe('the home page', () => {
 
 	it('leads to every part of the dictionary, each with how many it has', async () => {
 		const { data } = await call();
-		const parts = {
-			names: 100767,
-			countries: 250,
-			places: 622,
-			bodies: 325,
-			abbreviations: 121
-		} satisfies PartCounts;
-		const counted = { ...data, parts };
+		const counted = { ...data, parts: PART_COUNTS };
 		for (const [locale, prefix] of LANGUAGES) {
 			const { body } = render(locale, counted);
 			for (const { path } of PARTS) expect(body, locale).toContain(`href="${prefix}${path}"`);
@@ -105,7 +107,11 @@ describe('the home page', () => {
 	});
 
 	it('has the parts alone while there is no word of the day', async () => {
-		const { body } = render('en', { ...(await call()).data, today: null });
+		const { body } = render('en', {
+			...(await call()).data,
+			parts: PART_COUNTS,
+			today: null
+		});
 		expect(body).toContain('href="/en/names"');
 		expect(body).not.toContain('Word of the day');
 		expect(body).not.toContain('Neighbouring words');
@@ -126,7 +132,7 @@ describe('the home page', () => {
 	});
 
 	it('hides every interface word of the bichig site behind its Cyrillic twin', async () => {
-		const { body } = render('mn-Mong', (await call()).data);
+		const { body } = render('mn-Mong', { ...(await call()).data, parts: PART_COUNTS });
 		expect(body).toContain('<span class="vh" lang="mn-Cyrl">Өнөөдрийн үг</span>');
 		const words = [...body.matchAll(/<span class="mongol text[^"]*"([^>]*)>/g)];
 		expect(words.length).toBeGreaterThan(6);

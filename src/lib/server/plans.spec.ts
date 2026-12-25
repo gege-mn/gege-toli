@@ -21,7 +21,8 @@ beforeAll(async () => {
 	await putWords(db, [
 		madeUp(100001, 'dalai', { cyrillic: ['Далай'], names: ['person'], bearers: 40 }),
 		madeUp(100002, 'dalai', { cyrillic: ['Далай'], names: ['country'], code: 'FR' }),
-		madeUp(100003, 'dalai', { cyrillic: ['Далай'], names: ['city'], within: [100002] })
+		madeUp(100003, 'dalai', { cyrillic: ['Далай'], names: ['city'], within: { city: [100002] } }),
+		madeUp(100004, 'aq-a degüü', { cyrillic: ['ах дүү'], kind: 'pair' })
 	]);
 	await putDefinitions(db, [
 		{ n: 1, cyrillic: ['ийм'], words: [3230], senses: [{ text: 'энэ мэт' }] }
@@ -44,6 +45,7 @@ const LOADS = import.meta.glob<{ load?: Load; GET?: Load }>([
 ]);
 
 const q = encodeURIComponent;
+const NAMED = { file: '/names/[of]/+page.server.ts' };
 const PAGES: { path: string; file: string; params?: Record<string, string> }[] = [
 	{ path: '/', file: '/+page.server.ts' },
 	{ path: `/search?q=${q('ийм')}`, file: '/search/+page.server.ts' },
@@ -53,11 +55,14 @@ const PAGES: { path: string; file: string; params?: Record<string, string> }[] =
 	{ path: `/search?q=${q('ᠡᠢ')}`, file: '/search/+page.server.ts' },
 	{ path: `/search?q=${q('ийм')}&in=people`, file: '/search/+page.server.ts' },
 	{ path: '/names', file: '/names/+page.server.ts' },
-	{ path: `/names?letter=${q('Д')}`, file: '/names/+page.server.ts' },
-	{ path: `/names?letter=${q('Д')}&from=100001`, file: '/names/+page.server.ts' },
-	{ path: '/countries', file: '/countries/+page.server.ts' },
-	{ path: '/places', file: '/places/+page.server.ts' },
-	{ path: '/bodies', file: '/bodies/+page.server.ts' },
+	...['person', 'country', 'city'].map((of) => ({
+		path: `/names/${of}`,
+		...NAMED,
+		params: { of }
+	})),
+	{ path: `/names/person?letter=${q('Д')}`, ...NAMED, params: { of: 'person' } },
+	{ path: `/names/person?letter=${q('Д')}&from=100001`, ...NAMED, params: { of: 'person' } },
+	{ path: '/kinds/pair', file: '/kinds/[kind]/+page.server.ts', params: { kind: 'pair' } },
 	{ path: '/abbreviations', file: '/abbreviations/+page.server.ts' },
 	{ path: `/api/suggest?q=${q('ий')}`, file: '/api/suggest/+server.ts' },
 	{ path: '/api/suggest?q=eimu', file: '/api/suggest/+server.ts' },
@@ -176,10 +181,10 @@ describe('the queries of the public pages', () => {
 
 	it('read the parts of the dictionary from their indexes', async () => {
 		const { proxy, sent } = recorded(db);
-		await lists.countries(proxy);
-		await lists.aimags(proxy);
-		await lists.otherPlaces(proxy);
-		await lists.bodies(proxy);
+		await lists.nameCounts(proxy);
+		for (const name of ['country', 'capital', 'aimag', 'river'] as const)
+			await lists.named(proxy, name);
+		await lists.wordsOfKind(proxy, 'pair', 'а');
 		await lists.abbreviations(proxy);
 		await lists.nameLetters(proxy);
 		await lists.namesFrom(proxy, 'Д', 100001, 5);

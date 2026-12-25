@@ -2,9 +2,10 @@ import { expect, it } from 'vitest';
 import type { Word } from '../words.ts';
 import { standing, TEXT_SPAN, textNumber } from './standing.ts';
 
-const entry = (over: Partial<Word> = {}) => ({ id: 1, status: 'unchecked', ...over }) as Word;
+const entry = (over: Partial<Word> = {}) =>
+	({ id: 1, kind: over.names ? 'name' : 'word', status: 'unchecked', ...over }) as Word;
 
-it('puts words first, then places, bodies and people, the most borne first, and rejected last', () => {
+it('puts words first, then places, bodies, the other names and people, the most borne first, and rejected last', () => {
 	const order = [
 		entry({ status: 'verified' }),
 		entry({ status: 'checked' }),
@@ -12,6 +13,7 @@ it('puts words first, then places, bodies and people, the most borne first, and 
 		entry({ status: 'rejected' }),
 		entry({ names: ['country'] }),
 		entry({ names: ['body'], status: 'checked' }),
+		entry({ names: ['holiday'] }),
 		entry({ names: ['person'], bearers: 2_000_000 }),
 		entry({ names: ['person'], bearers: 900 }),
 		entry({ names: ['person'], bearers: 899, status: 'checked' }),

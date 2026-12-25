@@ -10,7 +10,7 @@ const word: Word = {
 	bichig: 'ᠭᠡᠷ',
 	roman: 'ger',
 	cyrillic: ['гэр', 'гэрэл'],
-	kind: 'stem',
+	kind: 'word',
 	status: 'unchecked'
 };
 const BY = { id: 1, at: '2026-12-24T05:00:00.000Z' };

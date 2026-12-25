@@ -9,7 +9,7 @@ const word = (over: Partial<Word> = {}): Word => ({
 	bichig: toScript('aγula'),
 	roman: 'aγula',
 	cyrillic: ['уул'],
-	kind: 'stem',
+	kind: over.names ? 'name' : 'word',
 	status: 'unchecked',
 	...over
 });
@@ -31,7 +31,7 @@ describe('renderCsv', () => {
 			roman: 'aγula-yin',
 			cyrillic: ['уулын', 'уулийн'],
 			kind: 'form',
-			pos: 'noun',
+			pos: ['noun', 'verb'],
 			status: 'rejected',
 			misspellings: [
 				{ roman: 'aγulayin', bichig: toScript('aγulayin') },
@@ -49,7 +49,7 @@ describe('renderCsv', () => {
 		expect(lines).toHaveLength(4);
 		expect(lines[3]).toBe('');
 		expect(lines[0]).toBe(CSV_COLUMNS.join(','));
-		expect(lines[1]).toBe(`1,mn,${toScript('aγula')},aγula,уул,,,stem,,,,,,,unchecked,,,,,,,`);
+		expect(lines[1]).toBe(`1,mn,${toScript('aγula')},aγula,уул,,,word,,,,,,,unchecked,,,,,,,`);
 		expect(lines[2]).toBe(
 			[
 				'5',
@@ -60,7 +60,7 @@ describe('renderCsv', () => {
 				'',
 				'',
 				'form',
-				'noun',
+				'noun; verb',
 				'',
 				'',
 				'',
@@ -93,7 +93,7 @@ describe('renderCsv', () => {
 					short: ['ОА', 'О.'],
 					en: 'Orkhon, a river',
 					names: ['aimag', 'river'],
-					within: [100_001, 100_007],
+					within: { aimag: [100_001], river: [100_001, 100_007] },
 					variantOf: 100_009
 				})
 			)
@@ -102,7 +102,7 @@ describe('renderCsv', () => {
 			short: 'ОА; О.',
 			en: '"Orkhon, a river"',
 			names: 'aimag; river',
-			within: '100001; 100007',
+			within: 'aimag 100001; river 100001; river 100007',
 			variantOf: '100009'
 		});
 		expect(cells(word({ names: ['country'], code: 'MN' }))).toMatchObject({ code: 'MN' });
