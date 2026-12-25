@@ -35,9 +35,9 @@
 {"id":179860,"lang":"mn","bichig":"ᠽᠠᠨᠲᠡᠮᠣᠨᠢᠦᠪᠠᠳᠢᠰ","roman":"zantemoniübadis","cyrillic":["Зэндмэнэувидас"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179433,"lang":"mn","bichig":"ᠽᠠᠨᠲᠡᠮᠣᠨᠢᠨᠣᠷᠪᠤ","roman":"zantemoninorbu","cyrillic":["Зиндмэнэноров"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":154382,"lang":"mn","bichig":"ᠽᠠᠨᠲᠡᠮᠣᠨᠢᠸᠴᠢᠷ","roman":"zantemoniwčir","cyrillic":["Зэндмэнэочир"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
-{"id":53612,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨ","roman":"zandan","cyrillic":["зандан"],"kind":"word","status":"unchecked"}
+{"id":53612,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨ","roman":"zandan","cyrillic":["зандан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":120443,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨ","roman":"zandan","cyrillic":["Зандан"],"kind":"name","names":["person"],"origin":["sa"],"bearers":153,"status":"unchecked"}
-{"id":103271,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨ ᠭᠦᠭᠦᠯ","roman":"zandan gügül","cyrillic":["зандан гүгэл"],"kind":"phrase","status":"unchecked"}
+{"id":103271,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨ ᠭᠦᠭᠦᠯ","roman":"zandan gügül","cyrillic":["зандан гүгэл"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":179174,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨ᠆ᠠᠭᠠᠷᠢᠶ\u180Eᠠ","roman":"zandan=aγariy-a","cyrillic":["Зандан-Агаряа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":120444,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨ᠆ᠠᠭᠠᠷᠤᠶ\u180Eᠠ","roman":"zandan=aγaruy-a","cyrillic":["Зандан-Агаръяа"],"kind":"name","names":["person"],"origin":["sa"],"bearers":1,"status":"unchecked"}
 {"id":179175,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨ᠆ᠠᠷᠨᠢᠳ","roman":"zandan=arnid","cyrillic":["Зандан-Арнид"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -81,15 +81,15 @@
 {"id":179191,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠮᠤᠨ\u180Eᠠ","roman":"zandanmun-a","cyrillic":["Занданмуна"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":144660,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠮᠥ\u180Bᠩᠬᠡ","roman":"zandanmö1ngqe","cyrillic":["Занданмөнх"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":179193,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠮᠥ\u180Bᠩᠬᠡᠪᠠᠲᠤ","roman":"zandanmö1ngqebatu","cyrillic":["Занданмөнхбат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53613,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠯᠢᠭ","roman":"zandanliγ","cyrillic":["занданлаг"],"kind":"form","status":"unchecked"}
+{"id":53613,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠯᠢᠭ","roman":"zandanliγ","cyrillic":["занданлаг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":179189,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠯᠤᠪᠰᠠᠩ","roman":"zandanlubsang","cyrillic":["Занданлувсан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179195,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠠᠢᠬᠠᠨ","roman":"zandansaiqan","cyrillic":["Зандансайхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":120466,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠠᠮᠪᠤᠤ","roman":"zandansambuu","cyrillic":["Зандансамбуу"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":1,"status":"unchecked"}
 {"id":120478,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠠᠲᠠᠷ\u180Eᠠ","roman":"zandansatar-a","cyrillic":["Занданшатар"],"kind":"name","names":["person"],"origin":["sa"],"bearers":66,"status":"unchecked"}
 {"id":120472,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠠᠴᠤᠯ","roman":"zandansačul","cyrillic":["Занданцацал"],"kind":"name","names":["person"],"origin":["mn","sa"],"bearers":1,"status":"unchecked"}
-{"id":53614,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠢᠬᠤ","roman":"zandansiqu","cyrillic":["занданших"],"kind":"word","status":"unchecked"}
-{"id":53615,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠢᠭᠤᠯ","roman":"zandansiγul","cyrillic":["занданшуул"],"kind":"word","status":"unchecked"}
-{"id":53616,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠢᠭᠤᠯᠬᠤ","roman":"zandansiγulqu","cyrillic":["занданшуулах"],"kind":"word","status":"unchecked"}
+{"id":53614,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠢᠬᠤ","roman":"zandansiqu","cyrillic":["занданших"],"kind":"word","pos":["verb"],"status":"unchecked"}
+{"id":53615,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠢᠭᠤᠯ","roman":"zandansiγul","cyrillic":["занданшуул"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":53616,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠢᠭᠤᠯᠬᠤ","roman":"zandansiγulqu","cyrillic":["занданшуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":179201,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠢᠳᠠᠷ","roman":"zandansidar","cyrillic":["Занданшадар"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179202,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠢᠵᠢᠷ","roman":"zandansiǰir","cyrillic":["Занданшижир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":120477,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠢᠷᠠᠪ","roman":"zandansirab","cyrillic":["Занданшарав"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":4,"status":"unchecked"}
@@ -98,7 +98,7 @@
 {"id":146393,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠦ\u180Bᠬᠡ","roman":"zandansü1qe","cyrillic":["Зандансүх"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":120467,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠰᠦ\u180Bᠷᠦᠩ","roman":"zandansü1rüng","cyrillic":["Зандансүрэн"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":61,"status":"unchecked"}
 {"id":120479,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠱᠣ","roman":"zandanšo","cyrillic":["Занданшоо"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":4,"status":"unchecked"}
-{"id":53617,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠲᠠᠨ","roman":"zandantan","cyrillic":["зандантан"],"kind":"word","status":"unchecked"}
+{"id":53617,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠲᠠᠨ","roman":"zandantan","cyrillic":["зандантан"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":179197,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠲᠡᠭᠦᠰ","roman":"zandanteγüs","cyrillic":["Зандантөгс"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":120455,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠳᠠᠭᠪᠠ","roman":"zandandaγba","cyrillic":["Зандандагва"],"kind":"name","names":["person"],"origin":["bo","sa"],"bearers":1,"status":"unchecked"}
 {"id":179186,"lang":"mn","bichig":"ᠽᠠᠨᠳᠠᠨᠳᠠᠰᠢ","roman":"zandandasi","cyrillic":["Зандандаш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -129,13 +129,13 @@
 {"id":178928,"lang":"mn","bichig":"ᠽᠠᠪᠢᠷᠢᠨ\u180Bᠬᠠᠭᠠᠨ","roman":"zabirin1qaγan","cyrillic":["Завиринхаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":178929,"lang":"mn","bichig":"ᠽᠠᠪᠢᠷᠢᠱ","roman":"zabiriš","cyrillic":["Завириш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":149129,"lang":"mn","bichig":"ᠽᠠᠪᠻᠧᠢ","roman":"zabkhēi","cyrillic":["Завкей"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
-{"id":53618,"lang":"mn","bichig":"ᠽᠠᠫᠠᠰ","roman":"zapas","cyrillic":["запаас"],"kind":"word","status":"unchecked"}
-{"id":53619,"lang":"mn","bichig":"ᠽᠠᠫᠠᠰᠯᠠᠬᠤ","roman":"zapaslaqu","cyrillic":["запааслах"],"kind":"word","status":"unchecked"}
+{"id":53618,"lang":"mn","bichig":"ᠽᠠᠫᠠᠰ","roman":"zapas","cyrillic":["запаас"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":53619,"lang":"mn","bichig":"ᠽᠠᠫᠠᠰᠯᠠᠬᠤ","roman":"zapaslaqu","cyrillic":["запааслах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":120503,"lang":"mn","bichig":"ᠽᠠᠬᠠᠨ","roman":"zaqan","cyrillic":["Захан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":8,"status":"unchecked"}
 {"id":179290,"lang":"mn","bichig":"ᠽᠠᠬᠠᠷᠢᠶ\u180Eᠠ","roman":"zaqariy-a","cyrillic":["Захарияа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":154297,"lang":"mn","bichig":"ᠽᠠᠬᠠᠷᠤᠸ","roman":"zaqaruw","cyrillic":["Захаров"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":179296,"lang":"mn","bichig":"ᠽᠠᠬᠤᠯᠠ","roman":"zaqula","cyrillic":["Захула"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53620,"lang":"mn","bichig":"ᠽᠠᠬᠤᠰᠬ","roman":"zaqusq","cyrillic":["закуск"],"kind":"word","status":"unchecked"}
+{"id":53620,"lang":"mn","bichig":"ᠽᠠᠬᠤᠰᠬ","roman":"zaqusq","cyrillic":["закуск"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":179291,"lang":"mn","bichig":"ᠽᠠᠭᠢ","roman":"zaγi","cyrillic":["Захи"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179002,"lang":"mn","bichig":"ᠽᠠᠭᠢᠪ","roman":"zaγib","cyrillic":["Загив"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":120376,"lang":"mn","bichig":"ᠽᠠᠭᠢᠯᠠ","roman":"zaγila","cyrillic":["Загила"],"kind":"name","names":["person"],"origin":["kk"],"bearers":4,"status":"unchecked"}
@@ -161,7 +161,7 @@
 {"id":179075,"lang":"mn","bichig":"ᠽᠠᠮᠠᠨ\u180Bᠳᠤ","roman":"zaman1du","cyrillic":["Заманду"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179076,"lang":"mn","bichig":"ᠽᠠᠮᠠᠨ\u180Bᠵᠠᠪ","roman":"zaman1ǰab","cyrillic":["Заманжав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":120394,"lang":"mn","bichig":"ᠽᠠᠮᠠᠨᠠᠢ","roman":"zamanai","cyrillic":["Заманай"],"kind":"name","names":["person"],"origin":["kk"],"bearers":9,"status":"unchecked"}
-{"id":53621,"lang":"mn","bichig":"ᠽᠠᠮᠠᠰᠬ","roman":"zamasq","cyrillic":["замаск"],"kind":"word","status":"unchecked"}
+{"id":53621,"lang":"mn","bichig":"ᠽᠠᠮᠠᠰᠬ","roman":"zamasq","cyrillic":["замаск"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":179068,"lang":"mn","bichig":"ᠽᠠᠮᠠᠳᠡᠨ\u180Bᠪᠧᠻ","roman":"zamaden1bēkh","cyrillic":["Замаданбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":144656,"lang":"mn","bichig":"ᠽᠠᠮᠢᠨ\u180Bᠳᠠᠢ","roman":"zamin1dai","cyrillic":["Заминди"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":140717,"lang":"mn","bichig":"ᠽᠠᠮᠢᠨ\u180Bᠳᠠᠶᠢᠰᠦ\u180Bᠷᠦᠩ","roman":"zamin1dayisü1rüng","cyrillic":["Заминдийсүрэн"],"kind":"name","names":["person"],"bearers":11,"status":"unchecked"}
@@ -207,8 +207,8 @@
 {"id":179092,"lang":"mn","bichig":"ᠽᠠᠮᠪᠠᠯᠠᠸᠴᠢᠷ","roman":"zambalawčir","cyrillic":["Замбалочир"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":109294,"lang":"mn","bichig":"ᠽᠠᠮᠪᠢ","roman":"zambi","cyrillic":["Замби"],"en":"Zambia","kind":"name","names":["country"],"code":"ZM","status":"unchecked"}
 {"id":53622,"lang":"mn","bichig":"ᠽᠠᠮᠪᠢᠷ\u180Eᠠ","roman":"zambir-a","cyrillic":["замбир"],"kind":"word","status":"unchecked"}
-{"id":53623,"lang":"mn","bichig":"ᠽᠠᠮᠪᠤᠯᠢᠩ","roman":"zambuling","cyrillic":["замбуулин"],"kind":"word","status":"unchecked"}
-{"id":53624,"lang":"mn","bichig":"ᠽᠠᠮᠪᠤᠲᠢᠢᠪ","roman":"zambutiib","cyrillic":["замбатив","замбуутив"],"kind":"word","status":"unchecked"}
+{"id":53623,"lang":"mn","bichig":"ᠽᠠᠮᠪᠤᠯᠢᠩ","roman":"zambuling","cyrillic":["Замбуулин"],"en":"Jambudvipa","kind":"name","names":["legend"],"status":"unchecked"}
+{"id":53624,"lang":"mn","bichig":"ᠽᠠᠮᠪᠤᠲᠢᠢᠪ","roman":"zambutiib","cyrillic":["Замбатив","Замбуутив"],"en":"Jambudvipa","kind":"name","names":["legend"],"status":"unchecked"}
 {"id":179130,"lang":"mn","bichig":"ᠽᠠᠮᠫᠠᠢ","roman":"zampai","cyrillic":["Зампай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179131,"lang":"mn","bichig":"ᠽᠠᠮᠫᠢᠶ\u180Eᠠ","roman":"zampiy-a","cyrillic":["Зампия"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":140197,"lang":"mn","bichig":"ᠽᠠᠮᠽᠠᠭᠦ\u180Bᠯ","roman":"zamzaγü1l","cyrillic":["Замзагүл"],"kind":"name","names":["person"],"bearers":13,"status":"unchecked"}
@@ -220,7 +220,7 @@
 {"id":179113,"lang":"mn","bichig":"ᠽᠠᠮᠽᠧᠬᠠᠭᠠᠨ","roman":"zamzēqaγan","cyrillic":["Замзехаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179111,"lang":"mn","bichig":"ᠽᠠᠮᠽᠧᠮᠭᠦ\u180Bᠯ","roman":"zamzēmγü1l","cyrillic":["Замземгүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179112,"lang":"mn","bichig":"ᠽᠠᠮᠽᠧᠷᠬᠠᠭᠠᠨ","roman":"zamzērqaγan","cyrillic":["Замзерхаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53625,"lang":"mn","bichig":"ᠽᠠᠯ","roman":"zal","cyrillic":["заал"],"kind":"word","status":"unchecked"}
+{"id":53625,"lang":"mn","bichig":"ᠽᠠᠯ","roman":"zal","cyrillic":["заал"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":179849,"lang":"mn","bichig":"ᠽᠠᠯᠠᠨ\u180Bᠪᠠᠢ","roman":"zalan1bai","cyrillic":["Зэлэнбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179060,"lang":"mn","bichig":"ᠽᠠᠯᠢᠬᠠᠨ","roman":"zaliqan","cyrillic":["Залихан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179058,"lang":"mn","bichig":"ᠽᠠᠯᠢᠮ\u180Eᠠ","roman":"zalim-a","cyrillic":["Залимаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -230,7 +230,7 @@
 {"id":179062,"lang":"mn","bichig":"ᠽᠠᠯᠻᠧᠱᠬᠠᠨ","roman":"zalkhēšqan","cyrillic":["Залкешхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179902,"lang":"mn","bichig":"ᠽᠠᠰᠠᠨ\u180Bᠪᠠᠢ","roman":"zasan1bai","cyrillic":["Зэсэнбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179266,"lang":"mn","bichig":"ᠽᠠᠰᠲ\u180Bᠠᠪ","roman":"zast1ab","cyrillic":["Застав"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53626,"lang":"mn","bichig":"ᠽᠠᠰᠲ\u180Bᠠᠸ","roman":"zast1aw","cyrillic":["застав"],"kind":"word","status":"unchecked"}
+{"id":53626,"lang":"mn","bichig":"ᠽᠠᠰᠲ\u180Bᠠᠸ","roman":"zast1aw","cyrillic":["застав"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":179268,"lang":"mn","bichig":"ᠽᠠᠲ\u180Bᠠᠢ","roman":"zat1ai","cyrillic":["Затай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":120500,"lang":"mn","bichig":"ᠽᠠᠲ\u180Bᠢᠫᠠ","roman":"zat1ipa","cyrillic":["Затипа"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
 {"id":146395,"lang":"mn","bichig":"ᠽᠠᠲ\u180Bᠢᠶ\u180Eᠠ","roman":"zat1iy-a","cyrillic":["Затия"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
@@ -239,7 +239,7 @@
 {"id":179269,"lang":"mn","bichig":"ᠽᠠᠲᠧᠮ","roman":"zatēm","cyrillic":["Затем"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179271,"lang":"mn","bichig":"ᠽᠠᠲᠲ\u180Bᠢᠪᠠᠢ","roman":"zatt1ibai","cyrillic":["Заттыбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":142608,"lang":"mn","bichig":"ᠽᠠᠲᠲ\u180Bᠢᠪᠧᠻ","roman":"zatt1ibēkh","cyrillic":["Заттыбек"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
-{"id":53627,"lang":"mn","bichig":"ᠽᠠᠵᠢᠮ","roman":"zaǰim","cyrillic":["зажим"],"kind":"word","status":"unchecked"}
+{"id":53627,"lang":"mn","bichig":"ᠽᠠᠵᠢᠮ","roman":"zaǰim","cyrillic":["зажим"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":53628,"lang":"mn","bichig":"ᠽᠠᠶ\u180Eᠠ","roman":"zay-a","cyrillic":["заяа"],"kind":"word","status":"unchecked"}
 {"id":179347,"lang":"mn","bichig":"ᠽᠠᠶᠠᠨᠣᠯᠳᠠᠢ","roman":"zayanoldai","cyrillic":["Заянолдой"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179341,"lang":"mn","bichig":"ᠽᠠᠶᠠᠪᠧᠻ","roman":"zayabēkh","cyrillic":["Заябек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -271,7 +271,7 @@
 {"id":179257,"lang":"mn","bichig":"ᠽᠠᠷᠴᠠᠶᠢᠭᠣᠣ\u180Eᠠ","roman":"zarčayiγoo-a","cyrillic":["Зарцийгоо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179253,"lang":"mn","bichig":"ᠽᠠᠷᠻᠤᠢᠮ","roman":"zarkhuim","cyrillic":["Заркум"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179256,"lang":"mn","bichig":"ᠽᠠᠷᠾᠢᠮ","roman":"zarhim","cyrillic":["Зархым"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53630,"lang":"mn","bichig":"ᠽᠠᠸᠣᠳ\u180B","roman":"zawod1","cyrillic":["завод"],"kind":"word","status":"unchecked"}
+{"id":53630,"lang":"mn","bichig":"ᠽᠠᠸᠣᠳ\u180B","roman":"zawod1","cyrillic":["завод"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":120329,"lang":"mn","bichig":"ᠽᠠᠸᠣᠳ\u180Bᠬᠠᠨ","roman":"zawod1qan","cyrillic":["Заводхан"],"kind":"name","names":["person"],"origin":["kk","ru"],"bearers":10,"status":"unchecked"}
 {"id":149130,"lang":"mn","bichig":"ᠽᠠᠸᠤᠳ\u180B","roman":"zawud1","cyrillic":["Завод"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":178930,"lang":"mn","bichig":"ᠽᠠᠸᠤᠳ\u180Bᠪᠠᠢ","roman":"zawud1bai","cyrillic":["Заводбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -284,10 +284,10 @@
 {"id":179047,"lang":"mn","bichig":"ᠽᠠᠻᠠᠷᠢ","roman":"zakhari","cyrillic":["Заккариа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179046,"lang":"mn","bichig":"ᠽᠠᠻᠠᠷᠢᠮ","roman":"zakharim","cyrillic":["Закирим"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":120389,"lang":"mn","bichig":"ᠽᠠᠻᠢᠢ","roman":"zakhii","cyrillic":["Закий"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
-{"id":53631,"lang":"mn","bichig":"ᠽᠠᠽᠢᠭᠠᠯᠬ","roman":"zaziγalq","cyrillic":["зажигалк"],"kind":"word","status":"unchecked"}
+{"id":53631,"lang":"mn","bichig":"ᠽᠠᠽᠢᠭᠠᠯᠬ","roman":"zaziγalq","cyrillic":["зажигалк"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":179298,"lang":"mn","bichig":"ᠽᠠᠾᠠᠬᠠᠭᠠᠨ","roman":"zahaqaγan","cyrillic":["Заххаан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53632,"lang":"mn","bichig":"ᠽᠡᠨ","roman":"zen","cyrillic":["зен"],"kind":"word","status":"unchecked"}
-{"id":53633,"lang":"mn","bichig":"ᠽᠡᠨᠢᠲ","roman":"zenit","cyrillic":["зенит"],"kind":"word","status":"unchecked"}
+{"id":53632,"lang":"mn","bichig":"ᠽᠡᠨ","roman":"zen","cyrillic":["зен"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":53633,"lang":"mn","bichig":"ᠽᠡᠨᠢᠲ","roman":"zenit","cyrillic":["зенит"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":179861,"lang":"mn","bichig":"ᠽᠡᠨᠳᠡᠨ","roman":"zenden","cyrillic":["Зэндэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":149176,"lang":"mn","bichig":"ᠽᠡᠨᠳᠡᠮ","roman":"zendem","cyrillic":["Зэндэм"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":158243,"lang":"mn","bichig":"ᠽᠡᠨᠳᠡᠮᠤᠨᠢ","roman":"zendemuni","cyrillic":["Цэндмэнэ"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -295,11 +295,11 @@
 {"id":204694,"lang":"mn","bichig":"ᠽᠡᠨᠳᠡᠮᠤᠨᠢ","roman":"zendemuni","cyrillic":["Цэндмэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179430,"lang":"mn","bichig":"ᠽᠡᠨᠳᠡᠮᠤᠨᠢ᠆ᠡᠷᠳᠡᠨᠢ","roman":"zendemuni=erdeni","cyrillic":["Зиндмин-Эрдэнэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179432,"lang":"mn","bichig":"ᠽᠡᠨᠳᠡᠮᠤᠨᠢᠬᠦ\u180Bᠦ","roman":"zendemunikü1ü","cyrillic":["Зиндмэнхүү"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53634,"lang":"mn","bichig":"ᠽᠡᠨᠳᠡᠮᠦᠨᠢ","roman":"zendemüni","cyrillic":["зэндмэнэ"],"kind":"word","status":"unchecked"}
+{"id":53634,"lang":"mn","bichig":"ᠽᠡᠨᠳᠡᠮᠦᠨᠢ","roman":"zendemüni","cyrillic":["зэндмэнэ"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":179864,"lang":"mn","bichig":"ᠽᠡᠨᠳᠡᠷ","roman":"zender","cyrillic":["Зэндэр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":53635,"lang":"mn","bichig":"ᠽᠡᠳᠷ\u180Eᠡ","roman":"zedr-e","cyrillic":["зэдэр"],"kind":"form","status":"unchecked"}
 {"id":179836,"lang":"mn","bichig":"ᠽᠡᠶᠢᠨᠧᠪ","roman":"zeyinēb","cyrillic":["Зэйнэв"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53636,"lang":"mn","bichig":"ᠽᠡᠹᠢᠷ","roman":"zefir","cyrillic":["зефир"],"kind":"word","status":"unchecked"}
+{"id":53636,"lang":"mn","bichig":"ᠽᠡᠹᠢᠷ","roman":"zefir","cyrillic":["зефир"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":179834,"lang":"mn","bichig":"ᠽᠡᠽᠢ","roman":"zezi","cyrillic":["Зэзи"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179451,"lang":"mn","bichig":"ᠽᠢᠠᠶᠾᠮᠧᠲ","roman":"ziayhmēt","cyrillic":["Зияхмет"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":120816,"lang":"mn","bichig":"ᠽᠢᠧᠢ\u180Dᠪᠠᠱ","roman":"ziēi3baš","cyrillic":["Зыйбаш"],"kind":"name","names":["person"],"origin":["kk"],"bearers":1,"status":"unchecked"}
@@ -327,8 +327,8 @@
 {"id":120817,"lang":"mn","bichig":"ᠽᠢᠬᠠᠢ","roman":"ziqai","cyrillic":["Зыхай"],"kind":"name","names":["person"],"origin":["kk"],"status":"unchecked"}
 {"id":179446,"lang":"mn","bichig":"ᠽᠢᠬᠠᠱᠲ\u180Bᠠᠢ","roman":"ziqašt1ai","cyrillic":["Зихаштай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179810,"lang":"mn","bichig":"ᠽᠢᠬᠠᠲ","roman":"ziqat","cyrillic":["Зыхат"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53637,"lang":"mn","bichig":"ᠽᠢᠭᠣᠲ","roman":"ziγot","cyrillic":["зигот"],"kind":"word","status":"unchecked"}
-{"id":53638,"lang":"mn","bichig":"ᠽᠢᠭᠽᠠᠭ","roman":"ziγzaγ","cyrillic":["зигзаг"],"kind":"word","status":"unchecked"}
+{"id":53637,"lang":"mn","bichig":"ᠽᠢᠭᠣᠲ","roman":"ziγot","cyrillic":["зигот"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":53638,"lang":"mn","bichig":"ᠽᠢᠭᠽᠠᠭ","roman":"ziγzaγ","cyrillic":["зигзаг"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":154375,"lang":"mn","bichig":"ᠽᠢᠮᠢᠷ\u180Eᠠ","roman":"zimir-a","cyrillic":["Зымыра"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":179808,"lang":"mn","bichig":"ᠽᠢᠮᠢᠷ\u180Eᠠ","roman":"zimir-a","cyrillic":["Зымраа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179809,"lang":"mn","bichig":"ᠽᠢᠮᠢᠷᠠᠬᠠᠨᠤᠢᠮ","roman":"zimiraqanuim","cyrillic":["Зымыраханум"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -341,7 +341,7 @@
 {"id":144663,"lang":"mn","bichig":"ᠽᠢᠯᠢᠮᠠᠨ","roman":"ziliman","cyrillic":["Зилиман"],"kind":"name","names":["person"],"bearers":5,"status":"unchecked"}
 {"id":179806,"lang":"mn","bichig":"ᠽᠢᠯᠢᠮᠠᠨ","roman":"ziliman","cyrillic":["Зылиман"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179445,"lang":"mn","bichig":"ᠽᠢᠰᠬᠠᠨ","roman":"zisqan","cyrillic":["Зисхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53639,"lang":"mn","bichig":"ᠽᠢᠳᠷᠠᠭ\u180Eᠠ","roman":"zidraγ-a","cyrillic":["зидрага"],"kind":"word","status":"unchecked"}
+{"id":53639,"lang":"mn","bichig":"ᠽᠢᠳᠷᠠᠭ\u180Eᠠ","roman":"zidraγ-a","cyrillic":["зидрага"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":149151,"lang":"mn","bichig":"ᠽᠢᠶᠠᠪᠧᠻ","roman":"ziyabēkh","cyrillic":["Зиябек"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":120566,"lang":"mn","bichig":"ᠽᠢᠶᠠᠬᠠᠨ","roman":"ziyaqan","cyrillic":["Зияхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":8,"status":"unchecked"}
 {"id":154314,"lang":"mn","bichig":"ᠽᠢᠶᠠᠬᠦ\u180Bᠯ","roman":"ziyaqü1l","cyrillic":["Зиягүл"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -352,7 +352,7 @@
 {"id":120565,"lang":"mn","bichig":"ᠽᠢᠶᠠᠲ\u180Bᠬᠠᠨ","roman":"ziyat1qan","cyrillic":["Зиятхан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":3,"status":"unchecked"}
 {"id":120564,"lang":"mn","bichig":"ᠽᠢᠶᠠᠳᠠᠨ","roman":"ziyadan","cyrillic":["Зиядан"],"kind":"name","names":["person"],"origin":["kk"],"bearers":3,"status":"unchecked"}
 {"id":179448,"lang":"mn","bichig":"ᠽᠢᠶᠠᠳᠠᠪᠧᠻ","roman":"ziyadabēkh","cyrillic":["Зиядабек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53640,"lang":"mn","bichig":"ᠽᠢᠷᠠ","roman":"zira","cyrillic":["зираа"],"kind":"word","status":"unchecked"}
+{"id":53640,"lang":"mn","bichig":"ᠽᠢᠷᠠ","roman":"zira","cyrillic":["зираа"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":179442,"lang":"mn","bichig":"ᠽᠢᠷᠠᠬᠠᠨ","roman":"ziraqan","cyrillic":["Зираахан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179443,"lang":"mn","bichig":"ᠽᠢᠷᠠᠬᠠᠨ","roman":"ziraqan","cyrillic":["Зирахан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179444,"lang":"mn","bichig":"ᠽᠢᠷᠠᠱ","roman":"ziraš","cyrillic":["Зираш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -365,9 +365,9 @@
 {"id":154312,"lang":"mn","bichig":"ᠽᠢᠽᠠᠭᠦ\u180Bᠯ","roman":"zizaγü1l","cyrillic":["Зизагүл"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":179391,"lang":"mn","bichig":"ᠽᠢᠽᠠᠯᠳᠢ","roman":"zizaldi","cyrillic":["Зизалды"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179392,"lang":"mn","bichig":"ᠽᠢᠽᠠᠱ","roman":"zizaš","cyrillic":["Зизаш"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":53641,"lang":"mn","bichig":"ᠽᠣᠨ\u180Bᠲ\u180Bᠢᠻ","roman":"zon1t1ikh","cyrillic":["зонтик"],"kind":"word","status":"unchecked"}
+{"id":53641,"lang":"mn","bichig":"ᠽᠣᠨ\u180Bᠲ\u180Bᠢᠻ","roman":"zon1t1ikh","cyrillic":["зонтик"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":107939,"lang":"mn","bichig":"ᠽᠣᠨ\u180Eᠠ","roman":"zon-a","cyrillic":["зон"],"kind":"word","pos":["noun"],"status":"unchecked"}
-{"id":107938,"lang":"mn","bichig":"ᠽᠣᠳ","roman":"zod","cyrillic":["зод"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":107938,"lang":"mn","bichig":"ᠽᠣᠳ","roman":"zod","cyrillic":["зод"],"kind":"word","status":"unchecked"}
 {"id":179626,"lang":"mn","bichig":"ᠽᠣᠶ","roman":"zoy","cyrillic":["Зоэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":120675,"lang":"mn","bichig":"ᠽᠣᠶ\u180Eᠠ","roman":"zoy-a","cyrillic":["Зоя","Зоёо","Зооёо"],"kind":"name","names":["person"],"origin":["ru"],"bearers":126,"status":"unchecked"}
 {"id":179627,"lang":"mn","bichig":"ᠽᠣᠶᠧ","roman":"zoyē","cyrillic":["Зоэе"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -383,7 +383,7 @@
 {"id":179633,"lang":"mn","bichig":"ᠽᠤᠢᠸᠠᠰ","roman":"zuiwas","cyrillic":["Зувас"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":179634,"lang":"mn","bichig":"ᠽᠤᠢᠸᠠᠶᠢᠯᠠ","roman":"zuiwayila","cyrillic":["Зувийлаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":154374,"lang":"mn","bichig":"ᠽᠤᠤᠢ\u180Eᠠ","roman":"zuui-a","cyrillic":["Зууяа"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
-{"id":53642,"lang":"mn","bichig":"ᠽᠤᠪᠷ","roman":"zubr","cyrillic":["зубр"],"kind":"word","status":"unchecked"}
+{"id":53642,"lang":"mn","bichig":"ᠽᠤᠪᠷ","roman":"zubr","cyrillic":["зубр"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":179800,"lang":"mn","bichig":"ᠽᠤᠬᠤᠷᠠ","roman":"zuqura","cyrillic":["Зухура"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":146405,"lang":"mn","bichig":"ᠽᠤᠯᠠ","roman":"zula","cyrillic":["Зола"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":179488,"lang":"mn","bichig":"ᠽᠤᠯᠠᠽᠤᠶᠠ","roman":"zulazuya","cyrillic":["Золазояа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}

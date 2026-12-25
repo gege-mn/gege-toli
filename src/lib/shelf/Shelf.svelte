@@ -2,8 +2,8 @@
 	/** How many words are asked for at a time, and how many stand on a shelf at once. */
 	const MORE = 40;
 	const MOST = 400;
-	/** The sets whose names are phrases, which take a wider column. */
-	const PHRASES = new Set<WordSet>(['bodies']);
+	/** The sets whose names are mostly phrases, which take a wider column. */
+	const PHRASES = new Set<WordSet>(['bodies', 'others']);
 	/** The widest a column is, in rem. */
 	const WIDEST = 15;
 </script>

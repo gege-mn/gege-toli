@@ -22,8 +22,10 @@ What is open. A line goes when it is done or decided.
 - **People's names stand as they were given**, those the linter warns of too. Five are
   spelled as the word list says the word is mistyped: Найм (124002), Найма (187140),
   Найман (124006), Наймуулаа (187149), Бодноо (167784).
-- **н in phrases** is kept or dropped as each phrase was given (64 of them); one rule
-  for all is still to be made.
+- **The н that comes and goes** is left out of every phrase (ам хамар `ama qabar`), while 18
+  headwords of the first list show it (ам `aman`): should they be written without it, with
+  `unstableN`, as морь `mori` is? They are listed in
+  [spellings-to-check.md](spellings-to-check.md).
 - More spellings, each with what else is met: [spellings-to-check.md](spellings-to-check.md).
 
 ## The bichig of the site

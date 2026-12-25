@@ -2,17 +2,16 @@
 {"id":208775,"lang":"mn","bichig":"ᠧ\u180Bᠨ\u180Bᠶᠠᠮᠢᠨᠠ","roman":"ē1n1yamina","cyrillic":["Эняаамина"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176170,"lang":"mn","bichig":"ᠧᠠᠰᠠᠹᠶᠠᠰᠰᠢᠨ","roman":"ēasafyassin","cyrillic":["Еасэфяассин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176200,"lang":"mn","bichig":"ᠧᠢᠢᠶᠦᠢᠧ","roman":"ēiiyüiē","cyrillic":["Ейюв"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":10565,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠠᠽᠢ","roman":"ēü1razi","cyrillic":["еврази"],"kind":"word","status":"unchecked"}
 {"id":109310,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠠᠽᠢ","roman":"ēü1razi","cyrillic":["Еврази"],"en":"Eurasia","kind":"name","names":["region"],"status":"unchecked"}
 {"id":109642,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠠᠽᠢ\u180Eᠶᠢᠨ ᠡᠳ\u180B\u180Eᠦᠨ ᠵᠠᠰᠠᠭ\u180Eᠤᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"ēü1razi-yin ed1-ün ǰasaγ-un qolbuγ-a","cyrillic":["Евразийн Эдийн Засгийн Холбоо"],"short":["ЕАЭЗХ"],"en":"Eurasian Economic Union","kind":"name","names":["body"],"status":"unchecked"}
 {"id":109302,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ","roman":"ēü1ropa","cyrillic":["Европ"],"en":"Europe","kind":"name","names":["region"],"status":"unchecked"}
 {"id":109633,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠠᠶᠤᠯ ᠦᠭᠡᠢ ᠪᠠᠢᠳᠠᠯ᠂ ᠬᠠᠮᠲᠤ\u180Eᠶᠢᠨ ᠠᠵᠢᠯᠯᠠᠭᠠᠨ\u180Eᠤ ᠪᠠᠢᠭᠤᠯᠤᠯᠭ\u180Eᠠ","roman":"ēü1ropa-yin ayul ügei baidal, qamtu-yin aǰillaγan-u baiγululγ-a","cyrillic":["Европын Аюулгүй Байдал, Хамтын Ажиллагааны Байгууллага"],"short":["ЕАБХАБ"],"en":"Organization for Security and Co-operation in Europe","kind":"name","names":["body"],"status":"unchecked"}
 {"id":109630,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠬᠣᠯᠪᠤᠭ\u180Eᠠ","roman":"ēü1ropa-yin qolbuγ-a","cyrillic":["Европын Холбоо"],"short":["ЕХ"],"en":"European Union","kind":"name","names":["body"],"status":"unchecked"}
 {"id":109623,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠫᠠ\u180Eᠶᠢᠨ ᠰᠡᠷᠭᠦᠭᠡᠨ ᠪᠣᠰᠬᠠᠯᠲᠠ᠂ ᠬᠥᠭᠵᠢᠯ\u180Eᠦᠨ ᠪᠠᠩᠻᠢ","roman":"ēü1ropa-yin sergügen bosqalta, kögǰil-ün bangkhi","cyrillic":["Европын Сэргээн Босголт, Хөгжлийн Банк"],"short":["ЕСБХБ"],"en":"European Bank for Reconstruction and Development","kind":"name","names":["body"],"status":"unchecked"}
-{"id":10566,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠸᠢᠳᠧᠢᠨ\u180B","roman":"ēü1rowidēin1","cyrillic":["евровидение"],"kind":"word","status":"unchecked"}
-{"id":10567,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠤ\u180B","roman":"ēü1ru1","cyrillic":["евро"],"kind":"word","status":"unchecked"}
-{"id":10568,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠤᠫᠠᠴᠤᠳ","roman":"ēü1rupačud","cyrillic":["европчууд"],"kind":"word","status":"unchecked"}
-{"id":10569,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠤᠫᠠᠵᠢᠭᠤᠯᠬᠤ","roman":"ēü1rupaǰiγulqu","cyrillic":["европжуулах"],"kind":"word","status":"unchecked"}
+{"id":10566,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠣᠸᠢᠳᠧᠢᠨ\u180B","roman":"ēü1rowidēin1","cyrillic":["Евровидение"],"en":"Eurovision","kind":"name","names":["event"],"status":"unchecked"}
+{"id":10567,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠤ\u180B","roman":"ēü1ru1","cyrillic":["евро"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":10568,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠤᠫᠠᠴᠤᠳ","roman":"ēü1rupačud","cyrillic":["европчууд"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":10569,"lang":"mn","bichig":"ᠧᠦ\u180Bᠷᠤᠫᠠᠵᠢᠭᠤᠯᠬᠤ","roman":"ēü1rupaǰiγulqu","cyrillic":["европжуулах"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":176172,"lang":"mn","bichig":"ᠧᠧᠠᠨ","roman":"ēēan","cyrillic":["Еваан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176173,"lang":"mn","bichig":"ᠧᠧᠠᠮᠠᠷᠢᠶᠠ","roman":"ēēamariya","cyrillic":["Евамария"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":158704,"lang":"mn","bichig":"ᠧᠧᠦᠯᠧᠲ","roman":"ēēülēt","cyrillic":["Эволет"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
@@ -70,7 +69,7 @@
 {"id":176171,"lang":"mn","bichig":"ᠧᠪᠠᠮᠥ\u180Bᠰᠯᠢᠮ","roman":"ēbamö1slim","cyrillic":["Ебамүслим"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":207758,"lang":"mn","bichig":"ᠧᠪᠪᠢᠮᠠᠷᠠᠯ","roman":"ēbbimaral","cyrillic":["Эббимарал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176292,"lang":"mn","bichig":"ᠧᠫᠡᠨ","roman":"ēpen","cyrillic":["Епэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":10570,"lang":"mn","bichig":"ᠧᠫᠤᠨᠢᠮ","roman":"ēpunim","cyrillic":["эпоним"],"kind":"word","status":"unchecked"}
+{"id":10570,"lang":"mn","bichig":"ᠧᠫᠤᠨᠢᠮ","roman":"ēpunim","cyrillic":["эпоним"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":176291,"lang":"mn","bichig":"ᠧᠫᠧ","roman":"ēpē","cyrillic":["Епе"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":209497,"lang":"mn","bichig":"ᠧᠬᠤ","roman":"ēku","cyrillic":["Эхо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176183,"lang":"mn","bichig":"ᠧᠭᠡᠶᠡᠷ","roman":"ēgeyer","cyrillic":["Егээр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -149,7 +148,7 @@
 {"id":119193,"lang":"mn","bichig":"ᠧᠯᠢᠮᠪᠧᠻ","roman":"ēlimbēkh","cyrillic":["Елимбек"],"kind":"name","names":["person"],"origin":["kk"],"bearers":4,"status":"unchecked"}
 {"id":176239,"lang":"mn","bichig":"ᠧᠯᠢᠮᠬᠦᠢᠯ","roman":"ēlimküil","cyrillic":["Елимгүл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176241,"lang":"mn","bichig":"ᠧᠯᠢᠰᠬᠠᠨ","roman":"ēliskan","cyrillic":["Елисхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":10571,"lang":"mn","bichig":"ᠧᠯᠢᠲ","roman":"ēlit","cyrillic":["элит"],"kind":"word","status":"unchecked"}
+{"id":10571,"lang":"mn","bichig":"ᠧᠯᠢᠲ","roman":"ēlit","cyrillic":["элит"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":208049,"lang":"mn","bichig":"ᠧᠯᠢᠲᠻᠠ","roman":"ēlitkha","cyrillic":["Элитка"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176245,"lang":"mn","bichig":"ᠧᠯᠢᠶᠠ","roman":"ēliya","cyrillic":["Елия"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":208032,"lang":"mn","bichig":"ᠧᠯᠢᠶᠠᠨᠠ","roman":"ēliyana","cyrillic":["Элианаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -353,7 +352,7 @@
 {"id":176546,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠢ","roman":"ēst1i","cyrillic":["Естий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":176547,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠢᠶᠠᠷ","roman":"ēst1iyar","cyrillic":["Естияр"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":108936,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠣᠨᠢ","roman":"ēst1oni","cyrillic":["Эстони"],"en":"Estonia","kind":"name","names":["country"],"code":"EE","status":"unchecked"}
-{"id":10573,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠤᠨ\u180B","roman":"ēst1un1","cyrillic":["эстон"],"kind":"word","status":"unchecked"}
+{"id":10573,"lang":"mn","bichig":"ᠧᠰᠲ\u180Bᠤᠨ\u180B","roman":"ēst1un1","cyrillic":["эстон"],"kind":"word","pos":["noun"],"names":["nation"],"status":"unchecked"}
 {"id":176544,"lang":"mn","bichig":"ᠧᠰᠲᠧᠨ\u180Bᠪᠧᠻ","roman":"ēstēn1bēkh","cyrillic":["Естенбек"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":138665,"lang":"mn","bichig":"ᠧᠰᠲᠧᠷ","roman":"ēstēr","cyrillic":["Естер"],"kind":"name","names":["person"],"bearers":26,"status":"unchecked"}
 {"id":147745,"lang":"mn","bichig":"ᠧᠰᠲᠧᠷ","roman":"ēstēr","cyrillic":["Эстэр"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
@@ -803,7 +802,7 @@
 {"id":140434,"lang":"mn","bichig":"ᠧᠷᠾᠠᠰᠢᠮ","roman":"ērhasim","cyrillic":["Ерхасым"],"kind":"name","names":["person"],"bearers":12,"status":"unchecked"}
 {"id":209312,"lang":"mn","bichig":"ᠧᠷᠾᠢᠯᠢᠮ","roman":"ērhilim","cyrillic":["Эрхылым"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":147734,"lang":"mn","bichig":"ᠧᠷᠾᠧᠭᠦ\u180Bᠯ","roman":"ērhēgü1l","cyrillic":["Эрхэгүл"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
-{"id":10574,"lang":"mn","bichig":"ᠧᠹ","roman":"ēf","cyrillic":["эф"],"kind":"word","status":"unchecked"}
+{"id":10574,"lang":"mn","bichig":"ᠧᠹ","roman":"ēf","cyrillic":["эф"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":108947,"lang":"mn","bichig":"ᠧᠹᠢᠣᠫ","roman":"ēfiop","cyrillic":["Эфиоп"],"en":"Ethiopia","kind":"name","names":["country"],"code":"ET","status":"unchecked"}
 {"id":148999,"lang":"mn","bichig":"ᠧᠹᠧ","roman":"ēfē","cyrillic":["Ефе"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":159096,"lang":"mn","bichig":"ᠧᠹᠧ","roman":"ēfē","cyrillic":["Эфе"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}

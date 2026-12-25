@@ -56,7 +56,7 @@
 {"id":182887,"lang":"mn","bichig":"ᡀᠠᠭᠤᠨ\u180Cᠰᠦ\u180Bᠷᠦᠩ","roman":"lhaγun2sü1rüng","cyrillic":["Лхаагонсүрэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183096,"lang":"mn","bichig":"ᡀᠠᠭᠦ\u180Bᠨᠴᠢᠨ","roman":"lhaγü1nčin","cyrillic":["Лхагүнчин"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121884,"lang":"mn","bichig":"ᡀᠠᠭᠨᠢᠮ\u180Eᠠ","roman":"lhaγnim-a","cyrillic":["Лхагням"],"kind":"name","names":["person"],"origin":["bo"],"status":"unchecked"}
-{"id":100536,"lang":"mn","bichig":"ᡀᠠᠭᠪᠠ","roman":"lhaγba","cyrillic":["лхагва"],"kind":"word","status":"unchecked"}
+{"id":100536,"lang":"mn","bichig":"ᡀᠠᠭᠪᠠ","roman":"lhaγba","cyrillic":["лхагва"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":121772,"lang":"mn","bichig":"ᡀᠠᠭᠪᠠ","roman":"lhaγba","cyrillic":["Лхагва","Лхагваа","Лхавгаа"],"kind":"name","names":["person"],"origin":["bo"],"bearers":1770,"status":"unchecked"}
 {"id":138286,"lang":"mn","bichig":"ᡀᠠᠭᠪᠠ","roman":"lhaγba","cyrillic":["Лхавга"],"kind":"name","names":["person"],"bearers":36,"status":"unchecked"}
 {"id":182915,"lang":"mn","bichig":"ᡀᠠᠭᠪᠠ","roman":"lhaγba","cyrillic":["Лхаваг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -446,7 +446,7 @@
 {"id":149373,"lang":"mn","bichig":"ᡀᠠᠮᠣᠨᠣᠷᠵᠤᠨᠮ\u180Eᠠ","roman":"lhamonorǰunm-a","cyrillic":["Лхамноржүнма"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":154835,"lang":"mn","bichig":"ᡀᠠᠮᠣᡀᠠᠭᠪᠢ","roman":"lhamolhaγbi","cyrillic":["Лхамаалхагвий"],"kind":"name","names":["person"],"bearers":2,"status":"unchecked"}
 {"id":183208,"lang":"mn","bichig":"ᡀᠠᠮᠣᡀᠠᠭᠪᠢᠢ","roman":"lhamolhaγbii","cyrillic":["Лхамлхагвий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":100537,"lang":"mn","bichig":"ᡀᠠᠮᠤ","roman":"lhamu","cyrillic":["лхам"],"kind":"word","status":"unchecked"}
+{"id":100537,"lang":"mn","bichig":"ᡀᠠᠮᠤ","roman":"lhamu","cyrillic":["лхам"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":121895,"lang":"mn","bichig":"ᡀᠠᠮᠤ","roman":"lhamu","cyrillic":["Лхам","Лхамаа","Лхамуу"],"kind":"name","names":["person"],"origin":["bo"],"bearers":725,"status":"unchecked"}
 {"id":146541,"lang":"mn","bichig":"ᡀᠠᠮᠤ","roman":"lhamu","cyrillic":["Лхамо"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":183134,"lang":"mn","bichig":"ᡀᠠᠮᠤ᠆ᠠᠩᠭᠠᠷᠠᠭ","roman":"lhamu=angγaraγ","cyrillic":["Лхам-Ангараг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -872,10 +872,10 @@
 {"id":183331,"lang":"mn","bichig":"ᡀᠠᠶᠤᠽᠠᠮ","roman":"lhayuzam","cyrillic":["Лхаюзам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183101,"lang":"mn","bichig":"ᡀᠠᠶᠧ\u180Aᠪᠤᠮ","roman":"lhayē_bum","cyrillic":["Лхаебум"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183102,"lang":"mn","bichig":"ᡀᠠᠶᠧ\u180Aᠵᠠᠮ","roman":"lhayē_ǰam","cyrillic":["Лхаезам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":100535,"lang":"mn","bichig":"ᡀᠠᠷᠠᠮᠪᠠ","roman":"lharamba","cyrillic":["лхаарамба"],"kind":"word","status":"unchecked"}
+{"id":100535,"lang":"mn","bichig":"ᡀᠠᠷᠠᠮᠪᠠ","roman":"lharamba","cyrillic":["лхаарамба"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182899,"lang":"mn","bichig":"ᡀᠠᠷᠢᠨᠴᠢᠨ","roman":"lharinčin","cyrillic":["Лхаарэнцэн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":183302,"lang":"mn","bichig":"ᡀᠠᠷᠢᠮ\u180Eᠠ","roman":"lharim-a","cyrillic":["Лхаримаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":100538,"lang":"mn","bichig":"ᡀᠠᠷᠵᠢ","roman":"lharǰi","cyrillic":["лхаржи"],"kind":"word","status":"unchecked"}
+{"id":100538,"lang":"mn","bichig":"ᡀᠠᠷᠵᠢ","roman":"lharǰi","cyrillic":["лхаржи"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":182913,"lang":"mn","bichig":"ᡀᠠᠸᠠ","roman":"lhawa","cyrillic":["Лхаваа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":121766,"lang":"mn","bichig":"ᡀᠠᠸᠠᠩ","roman":"lhawang","cyrillic":["Лхаваан"],"kind":"name","names":["person"],"origin":["bo"],"bearers":2,"status":"unchecked"}
 {"id":182886,"lang":"mn","bichig":"ᡀᠠᠸᠠᠩ","roman":"lhawang","cyrillic":["Лхааван"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -924,4 +924,3 @@
 {"id":183350,"lang":"mn","bichig":"ᡀᠦᠨᠳᠦᠪᡀᠠᠮᠤ","roman":"lhündüblhamu","cyrillic":["Лхүндэвлхам"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":146547,"lang":"mn","bichig":"ᡀᠦᠨᠷᠦᠪ","roman":"lhünrüb","cyrillic":["Лхүнрэв"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":183357,"lang":"mn","bichig":"ᡀᠦᠨᠷᠦᠮ\u180Eᠠ","roman":"lhünrüm-a","cyrillic":["Лхүнрүүмаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":100539,"lang":"mn","bichig":"ᡀᠦᠮᠪᠦ","roman":"lhümbü","cyrillic":["лхүмбэ"],"kind":"word","status":"unchecked"}

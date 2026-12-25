@@ -1,7 +1,7 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
 import { problemErrors, refusalErrors } from './errors.ts';
-import { cleanCyrillic, cleanEnglish, emptyForm, formOf, proposalFrom } from './form.ts';
+import { cleanCyrillic, cleanEnglish, emptyForm, formOf, kindOf, proposalFrom } from './form.ts';
 import { splitParts } from './split.ts';
 import { diffProposal, keepUnshown, sameProposal, type Proposal } from './diff.ts';
 import { wordProblems, type Names } from '../words.ts';
@@ -96,6 +96,32 @@ describe('the word form', () => {
 			origin: undefined,
 			bearers: undefined
 		});
+	});
+
+	it('tells the kind by what was picked, how it is written and what it names', () => {
+		expect(kindOf('word', ['ном'])).toBe('word');
+		expect(kindOf('word', ['төмөр зам'])).toBe('phrase');
+		expect(kindOf('word', ['хөх-ногоон'])).toBe('word');
+		expect(kindOf('word', ['өнөөдөр', 'энэ өдөр'])).toBe('word');
+		expect(kindOf('phrase', ['ном'])).toBe('word');
+		expect(kindOf('form', ['номоос'])).toBe('form');
+		expect(kindOf('pair', ['ах дүү'])).toBe('pair');
+		expect(kindOf('idiom', ['гар татах'])).toBe('idiom');
+		expect(kindOf('idiom', [' ', ''])).toBe('idiom');
+		expect(kindOf('word', ['Туул'], 'river')).toBe('name');
+		expect(kindOf('word', ['халх'], 'nation')).toBe('word');
+		expect(kindOf('word', ['франц хэл'], 'language')).toBe('phrase');
+		expect(kindOf('name', ['туул'], '')).toBe('word');
+	});
+
+	it('keeps the parts of speech in their order, and none on a name or a proverb', () => {
+		const typed = { ...emptyForm(), cyrillic: ['өмнө'], roman: 'emün-e' };
+		const pos = ['noun', 'adverb', 'postposition'] as const;
+		expect(proposalFrom({ ...typed, pos: [...pos] }).pos).toEqual(pos);
+		expect(proposalFrom({ ...typed, pos: [...pos], names: 'place' }).pos).toBeUndefined();
+		const saying = { ...typed, cyrillic: ['явсан нохой яс зууна'], pos: [...pos] };
+		expect(proposalFrom({ ...saying, kind: 'proverb' }).pos).toBeUndefined();
+		expect(proposalFrom({ ...saying, kind: 'idiom' }).pos).toEqual(pos);
 	});
 
 	it('writes an English name with the dictionary’s apostrophe', () => {

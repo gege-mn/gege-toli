@@ -23,7 +23,8 @@ const SEED_ACTOR = 1;
 /** The lists the entries came in: the last number each had room for, and the day it was added. */
 const LISTS = [
 	{ upTo: 100_000, at: SEED_AT },
-	{ upTo: Infinity, at: '2026-12-24T00:00:00.000Z' }
+	{ upTo: 210_346, at: '2026-12-24T00:00:00.000Z' },
+	{ upTo: Infinity, at: '2026-12-25T00:00:00.000Z' }
 ];
 
 /** How many entries' events and rows are made at a time. */

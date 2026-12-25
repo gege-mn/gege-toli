@@ -77,6 +77,33 @@ the entry and take its row out of here. Romanization is as the data writes it.
 | 4310  | эзээгүй         | eǰegegüy      | eǰegegüi            | ends in y where the word ends in i; as one word or two is a question of its own, as with эзгүй                                                  |
 | 3313  | эндитэндгүй     | enditündegüi  | ende tende ügei     | one word in script; by the house rule -гүй is ügei after a space; and энд and тэнд run together                                                 |
 
+## The н that comes and goes
+
+These headwords of the first list show the н that a word drops when it stands alone; морь `mori`,
+ус `usu` and мод `modu` leave it out and say `unstableN` instead, and so does every phrase: ам хамар
+`ama qabar`, арьс мах `arasu miq-a`, арван тав `arban tabu`. One ruling settles them all.
+
+| №     | Cyrillic | Written  | Perhaps  | Why                                               |
+| ----- | -------- | -------- | -------- | ------------------------------------------------- |
+| 1403  | ам       | aman     | ama      |                                                   |
+| 10182 | үс       | üsün     | üsü      |                                                   |
+| 52206 | яс       | yasun    | yasu     |                                                   |
+| 29464 | мах      | miqan    | miq-a    |                                                   |
+| 31758 | салхи    | salkin   | salki    |                                                   |
+| 46701 | цус      | čisun    | čisu     |                                                   |
+| 46326 | чих      | čikin    | čiki     |                                                   |
+| 9784  | үнэг     | ünegen   | ünege    |                                                   |
+| 37396 | тав      | tabun    | tabu     | checked as it stands                              |
+| 2903  | арав     | arban    | arba     |                                                   |
+| 44733 | дөрөв    | dörben   | dörbe    |                                                   |
+| 27583 | гурав    | γurban   | γurba    |                                                   |
+| 50597 | зургаа   | ǰirγuγan | ǰirγuγ-a |                                                   |
+| 52551 | ес       | yisün    | yisü     |                                                   |
+| 29455 | мянга    | mingγan  | mingγ-a  |                                                   |
+| 11267 | нар      | naran    | nara     | нар has an entry nara (11266), so this one may go |
+| 1927  | алт      | altan    | alta     | алт has an entry alta (1924), so this one may go  |
+| 11750 | нэг      | nigen    | nige     | нэг has an entry niγe (11749), so this one may go |
+
 ## Cyrillic forms an entry may lack
 
 | №     | Entry          | Written  | Also written |

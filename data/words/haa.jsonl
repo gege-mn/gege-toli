@@ -93,7 +93,7 @@
 {"id":200543,"lang":"mn","bichig":"ᠾᠠᠸᠳᠠᠯᠮᠦ\u180Bᠯᠢᠻ","roman":"hawdalmü1likh","cyrillic":["Хавдалмулик"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":147327,"lang":"mn","bichig":"ᠾᠠᠸᠳᠠᡀᠠᠨ","roman":"hawdalhan","cyrillic":["Хавдалхан"],"kind":"name","names":["person"],"bearers":4,"status":"unchecked"}
 {"id":200570,"lang":"mn","bichig":"ᠾᠠᠸᠳᠦ\u180Bᠯᠠᠢᠨ","roman":"hawdü1lain","cyrillic":["Хавдулайн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":100259,"lang":"mn","bichig":"ᠾᠠᠹᠨᠢᠢ","roman":"hafnii","cyrillic":["гафний"],"kind":"word","status":"unchecked"}
+{"id":100259,"lang":"mn","bichig":"ᠾᠠᠹᠨᠢᠢ","roman":"hafnii","cyrillic":["гафний"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":140042,"lang":"mn","bichig":"ᠾᠠᠽᠢᠨᠧ","roman":"hazinē","cyrillic":["Хазине"],"kind":"name","names":["person"],"bearers":14,"status":"unchecked"}
 {"id":200778,"lang":"mn","bichig":"ᠾᠠᠽᠦ\u180Bᠻᠢ","roman":"hazü1khi","cyrillic":["Хазуки"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":200787,"lang":"mn","bichig":"ᠾᠠᠽᠦ\u180Bᠻᠢ","roman":"hazü1khi","cyrillic":["Хазүки"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -129,7 +129,7 @@
 {"id":201920,"lang":"mn","bichig":"ᠾᠢᠰᠠᠲ\u180Bᠣ\u180B","roman":"hisat1o1","cyrillic":["Хисато"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201923,"lang":"mn","bichig":"ᠾᠢᠰᠰᠠᠰᠦ\u180Bᠯ","roman":"hissasü1l","cyrillic":["Хиссасул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":133644,"lang":"mn","bichig":"ᠾᠢᠰᠲ\u180Bᠠ\u180Aᠦ\u180Bᠪᠠᠢ","roman":"hist1a_ü1bai","cyrillic":["Хыстаубай"],"kind":"name","names":["person"],"origin":["kk"],"bearers":15,"status":"unchecked"}
-{"id":100269,"lang":"mn","bichig":"ᠾᠢᠰᠲ\u180Bᠤᠯᠤᠭᠢ","roman":"hist1uluγi","cyrillic":["гистологи"],"kind":"word","status":"unchecked"}
+{"id":100269,"lang":"mn","bichig":"ᠾᠢᠰᠲ\u180Bᠤᠯᠤᠭᠢ","roman":"hist1uluγi","cyrillic":["гистологи"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":201924,"lang":"mn","bichig":"ᠾᠢᠰᠾᠠᠨ","roman":"hishan","cyrillic":["Хисхан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":133630,"lang":"mn","bichig":"ᠾᠢᠳᠢᠷ","roman":"hidir","cyrillic":["Хыдыр"],"kind":"name","names":["person"],"origin":["kk"],"bearers":8,"status":"unchecked"}
 {"id":138981,"lang":"mn","bichig":"ᠾᠢᠳᠢᠷᠠᠯᠢ","roman":"hidirali","cyrillic":["Хыдырали"],"kind":"name","names":["person"],"bearers":22,"status":"unchecked"}
@@ -199,8 +199,8 @@
 {"id":202839,"lang":"mn","bichig":"ᠾᠢᠽᠻᠸᠨ","roman":"hizkhwn","cyrillic":["Хызкен"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":108999,"lang":"mn","bichig":"ᠾᠣᠨ\u180Bᠳᠦ\u180Bᠷᠠᠰ","roman":"hon1dü1ras","cyrillic":["Хондурас","Гондурас"],"en":"Honduras","kind":"name","names":["country"],"code":"HN","status":"unchecked"}
 {"id":150697,"lang":"mn","bichig":"ᠾᠣᠭᠠᠮᠪᠸᠻ","roman":"hoγambwkh","cyrillic":["Хогамбек"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
-{"id":101059,"lang":"mn","bichig":"ᠾᠣᠯᠧᠰᠲ\u180Bᠧᠷᠢᠨ","roman":"holēst1ērin","cyrillic":["холестерин"],"kind":"word","status":"unchecked"}
-{"id":101058,"lang":"mn","bichig":"ᠾᠣᠯᠧᠷ","roman":"holēr","cyrillic":["холер"],"kind":"word","status":"unchecked"}
+{"id":101059,"lang":"mn","bichig":"ᠾᠣᠯᠧᠰᠲ\u180Bᠧᠷᠢᠨ","roman":"holēst1ērin","cyrillic":["холестерин"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":101058,"lang":"mn","bichig":"ᠾᠣᠯᠧᠷ","roman":"holēr","cyrillic":["холер"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":109138,"lang":"mn","bichig":"ᠾᠣᠯᠯᠠᠨ\u180Bᠳ\u180B","roman":"hollan1d1","cyrillic":["Голланд"],"en":"Holland","kind":"name","names":["country"],"code":"NL","status":"unchecked"}
 {"id":109001,"lang":"mn","bichig":"ᠾᠣᠷᠸᠠᠲ","roman":"horwat","cyrillic":["Хорват"],"en":"Croatia","kind":"name","names":["country"],"code":"HR","status":"unchecked"}
 {"id":202095,"lang":"mn","bichig":"ᠾᠣᠻᠦᠲ\u180Bᠣ\u180B","roman":"hokhüt1o1","cyrillic":["Хокүто"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -244,7 +244,7 @@
 {"id":202897,"lang":"mn","bichig":"ᠾᠧᠨ\u180Bᠷᠢ᠆ᠣᠷᠭᠢᠯ","roman":"hēn1ri=orgil","cyrillic":["Хэнри-Оргил"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202898,"lang":"mn","bichig":"ᠾᠧᠨ\u180Bᠷᠢᠪᠠᠲᠤᠲᠦ\u180Bᠰᠢᠭ","roman":"hēn1ribatutü1sig","cyrillic":["Хэнрибаттүшиг"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201821,"lang":"mn","bichig":"ᠾᠧᠨ\u180Bᠷᠢᠯᠤᠪᠰᠠᠩ","roman":"hēn1rilubsang","cyrillic":["Хенрилувсан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":100266,"lang":"mn","bichig":"ᠾᠧᠯᠢᠢ","roman":"hēlii","cyrillic":["гелий"],"kind":"word","status":"unchecked"}
+{"id":100266,"lang":"mn","bichig":"ᠾᠧᠯᠢᠢ","roman":"hēlii","cyrillic":["гелий"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":201818,"lang":"mn","bichig":"ᠾᠧᠯᠢᠧᠰ","roman":"hēliēs","cyrillic":["Хелиос"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202872,"lang":"mn","bichig":"ᠾᠧᠯᠧᠨᠠ","roman":"hēlēna","cyrillic":["Хэлэна"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201817,"lang":"mn","bichig":"ᠾᠧᠯᠧᠨᠠᠬᠣᠩᠭᠣᠷᠵᠤᠯᠠ","roman":"hēlēnakonggorǰula","cyrillic":["Хеленахонгорзул"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -257,16 +257,16 @@
 {"id":202941,"lang":"mn","bichig":"ᠾᠧᠷᠦᠭ\u180Eᠠ","roman":"hērüg-a","cyrillic":["Хэрүүга"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":201822,"lang":"mn","bichig":"ᠾᠧᠷᠨᠡᠨ\u180Bᠳᠣ\u180B","roman":"hērnen1do1","cyrillic":["Хернандо"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":108998,"lang":"mn","bichig":"ᠾᠧᠷᠳ\u180B ᠪᠠ ᠮᠠᠻᠳᠣᠨᠠᠯᠢᠳ\u180B\u180Eᠤᠨ ᠠᠷᠠᠯ\u180Eᠤᠳ","roman":"hērd1 ba makhdonalid1-un aral-ud","cyrillic":["Херд ба Макдональдын арлууд"],"en":"Heard Island and McDonald Islands","kind":"name","names":["country"],"code":"HM","status":"unchecked"}
-{"id":100267,"lang":"mn","bichig":"ᠾᠧᠷᠼ","roman":"hērc","cyrillic":["герц"],"kind":"word","status":"unchecked"}
-{"id":100265,"lang":"mn","bichig":"ᠾᠧᠻᠲ\u180Bᠠᠷ","roman":"hēkht1ar","cyrillic":["гектар"],"kind":"word","status":"unchecked"}
+{"id":100267,"lang":"mn","bichig":"ᠾᠧᠷᠼ","roman":"hērc","cyrillic":["герц"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":100265,"lang":"mn","bichig":"ᠾᠧᠻᠲ\u180Bᠠᠷ","roman":"hēkht1ar","cyrillic":["гектар"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":202005,"lang":"mn","bichig":"ᠾᠯᠠᠰ","roman":"hlas","cyrillic":["Хлас"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":101039,"lang":"mn","bichig":"ᠾᠯᠣᠷ","roman":"hlor","cyrillic":["хлор"],"kind":"word","status":"unchecked"}
-{"id":101040,"lang":"mn","bichig":"ᠾᠯᠣᠷᠠᠮᠢᠨ\u180B","roman":"hloramin1","cyrillic":["хлорамин"],"kind":"word","status":"unchecked"}
-{"id":101045,"lang":"mn","bichig":"ᠾᠯᠣᠷᠲᠠᠢ","roman":"hlortai","cyrillic":["хлортой"],"kind":"word","status":"unchecked"}
-{"id":101044,"lang":"mn","bichig":"ᠾᠯᠣᠷᠲᠤ","roman":"hlortu","cyrillic":["хлорт"],"kind":"word","status":"unchecked"}
+{"id":101039,"lang":"mn","bichig":"ᠾᠯᠣᠷ","roman":"hlor","cyrillic":["хлор"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":101040,"lang":"mn","bichig":"ᠾᠯᠣᠷᠠᠮᠢᠨ\u180B","roman":"hloramin1","cyrillic":["хлорамин"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":101045,"lang":"mn","bichig":"ᠾᠯᠣᠷᠲᠠᠢ","roman":"hlortai","cyrillic":["хлортой"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":101044,"lang":"mn","bichig":"ᠾᠯᠣᠷᠲᠤ","roman":"hlortu","cyrillic":["хлорт"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":101041,"lang":"mn","bichig":"ᠾᠯᠣᠷᠵᠢᠬᠤ","roman":"hlorǰiqu","cyrillic":["хлоржих"],"kind":"word","pos":["verb"],"status":"unchecked"}
-{"id":101042,"lang":"mn","bichig":"ᠾᠯᠣᠷᠵᠢᠭᠤᠯᠤᠯ","roman":"hlorǰiγulul","cyrillic":["хлоржуулал"],"kind":"word","status":"unchecked"}
-{"id":101043,"lang":"mn","bichig":"ᠾᠯᠣᠷᠵᠢᠭᠤᠯᠤᠯᠲᠠ","roman":"hlorǰiγululta","cyrillic":["хлоржуулалт"],"kind":"word","status":"unchecked"}
+{"id":101042,"lang":"mn","bichig":"ᠾᠯᠣᠷᠵᠢᠭᠤᠯᠤᠯ","roman":"hlorǰiγulul","cyrillic":["хлоржуулал"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":101043,"lang":"mn","bichig":"ᠾᠯᠣᠷᠵᠢᠭᠤᠯᠤᠯᠲᠠ","roman":"hlorǰiγululta","cyrillic":["хлоржуулалт"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":163853,"lang":"mn","bichig":"ᠾᠳᠠᠷᠢᠶᠠ","roman":"hdariya","cyrillic":["Ахдария"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202983,"lang":"mn","bichig":"ᠾᠶᠣᠨ\u180Bᠵᠢ","roman":"hyon1ǰi","cyrillic":["Хёнжи"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202981,"lang":"mn","bichig":"ᠾᠶᠣᠭᠭᠣᠰᠧ","roman":"hyoγγosē","cyrillic":["Хёггосэ"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -274,7 +274,7 @@
 {"id":202969,"lang":"mn","bichig":"ᠾᠶᠦᠭᠤᠴᠢᠩᠪᠢᠯᠢᠭᠲᠤ","roman":"hyügučingbiligtu","cyrillic":["Хюгочинбилэгт"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202387,"lang":"mn","bichig":"ᠾᠷᠠᠨ\u180Bᠪᠠᠢ","roman":"hran1bai","cyrillic":["Хранбай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":202388,"lang":"mn","bichig":"ᠾᠷᠢᠰᠲ\u180Bᠢᠶᠠᠨ","roman":"hrist1iyan","cyrillic":["Христиан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":101097,"lang":"mn","bichig":"ᠾᠷᠢᠰᠲ\u180Bᠣᠰ","roman":"hrist1os","cyrillic":["христос"],"kind":"word","status":"unchecked"}
-{"id":101099,"lang":"mn","bichig":"ᠾᠷᠣᠨᠣᠮᠧᠲ\u180Bᠷ","roman":"hronomēt1r","cyrillic":["хронометр"],"kind":"word","status":"unchecked"}
-{"id":101098,"lang":"mn","bichig":"ᠾᠷᠣᠮ","roman":"hrom","cyrillic":["хром"],"kind":"word","status":"unchecked","unstableN":true}
+{"id":101097,"lang":"mn","bichig":"ᠾᠷᠢᠰᠲ\u180Bᠣᠰ","roman":"hrist1os","cyrillic":["Христос"],"en":"Christ","kind":"name","names":["figure"],"status":"unchecked"}
+{"id":101099,"lang":"mn","bichig":"ᠾᠷᠣᠨᠣᠮᠧᠲ\u180Bᠷ","roman":"hronomēt1r","cyrillic":["хронометр"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":101098,"lang":"mn","bichig":"ᠾᠷᠣᠮ","roman":"hrom","cyrillic":["хром"],"kind":"word","pos":["noun"],"status":"unchecked","unstableN":true}
 {"id":202389,"lang":"mn","bichig":"ᠾᠷᠦᠱᠧᠧ","roman":"hrüšēē","cyrillic":["Хрущев"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}

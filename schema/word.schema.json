@@ -288,6 +288,7 @@
 			"else": {
 				"properties": {
 					"names": {
+						"type": "array",
 						"items": {
 							"enum": ["nation", "language"]
 						}
