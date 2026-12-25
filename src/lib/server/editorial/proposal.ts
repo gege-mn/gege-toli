@@ -1,4 +1,4 @@
-import { canonicalWord, wordProblems, type Status, type Word } from '../../words.ts';
+import { canonicalWord, standingWith, wordProblems, type Review, type Word } from '../../words.ts';
 import { keepUnshown, proposalOf, type Proposal } from '../../editorial/diff.ts';
 import { EditorialError, LIMITS } from './common.ts';
 
@@ -13,19 +13,50 @@ export {
 	type SplitProposal
 } from '../../editorial/diff.ts';
 
-const OMITTED = new Set(['id', 'status', 'review']);
+const OMITTED = new Set(['id', 'status', 'reviews']);
+
+/** What editors say of an entry: that it is right, nothing either way, or that it is wrong. */
+export const VERDICTS = ['checked', 'unchecked', 'rejected'] as const;
+export type Verdict = (typeof VERDICTS)[number];
+
+/** Whose words count is how it is written: in script, and in Cyrillic. */
+const spelledAlike = (a: Proposal, b: Proposal) =>
+	a.bichig === b.bichig &&
+	a.cyrillic.length === b.cyrillic.length &&
+	a.cyrillic.every((c, i) => c === b.cyrillic[i]);
 
 /**
- * The proposal as a Word with `status` and `review`, for the entries layer to check and write. A
- * rejected word is no other spelling of anything.
+ * The proposal as a word of the dictionary, with where it stands once the editors `by` have said
+ * their `verdict` of it. Whoever had confirmed the entry as it was, `before`, still does while it
+ * is spelled the same; what is spelled anew nobody has confirmed but them. A rejected word is no
+ * other spelling of anything.
  */
-export const wordOf = (p: Proposal, status: Status, review: Word['review']) =>
-	({
+export function judged(
+	p: Proposal,
+	before: Word | null,
+	verdict: Verdict,
+	by: readonly number[],
+	date: string
+): Omit<Word, 'id'> {
+	const said = (who: readonly number[]) =>
+		who.map((id): Review => ({ by: id, date, basis: 'reviewed' }));
+	if (verdict === 'rejected')
+		return { ...p, status: 'rejected', variantOf: undefined, reviews: said(by) };
+	const standing =
+		before && before.status !== 'rejected' && spelledAlike(before, p) ? (before.reviews ?? []) : [];
+	const still = standing.filter(
+		(r) => !by.includes(r.by) || (verdict === 'checked' && r.basis === 'reviewed')
+	);
+	const reviews =
+		verdict === 'checked'
+			? [...still, ...said(by.filter((id) => !still.some((r) => r.by === id)))]
+			: still;
+	return {
 		...p,
-		status,
-		...(status === 'rejected' ? { variantOf: undefined } : {}),
-		...(review ? { review } : {})
-	}) as Omit<Word, 'id'>;
+		status: standingWith(reviews),
+		...(reviews.length > 0 ? { reviews } : {})
+	};
+}
 
 const chars = (v: unknown) => (typeof v === 'string' ? [...v].length : 0);
 
@@ -91,7 +122,7 @@ export function readProposal(
 	}
 	const read = proposalOf(canonicalWord(raw as unknown as Word));
 	const { replacedBy, ...rest } = read;
-	problems.push(...wordProblems({ id: 1, ...rest, status: 'unreviewed' }));
+	problems.push(...wordProblems({ id: 1, ...rest, status: 'unchecked' }));
 	if (replacedBy !== undefined && !(Number.isInteger(replacedBy) && replacedBy >= 1)) {
 		problems.push('replacedBy is not an entry number');
 	}

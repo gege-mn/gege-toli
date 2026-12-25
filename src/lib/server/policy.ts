@@ -1,4 +1,5 @@
 import { atLeast, type Role, type SessionUser } from '../session.ts';
+import type { Word } from '../words.ts';
 
 export const PASSKEY_FRESH_HOURS = 12;
 
@@ -141,10 +142,21 @@ export function can<A extends Action>(
 	return contextAllows(user, action, context);
 }
 
-/** A change to an entry by `actor` waits for a second editor: the entry is ruled and the actor is not the owner. */
-export function needsSecondEditor(entryStatus: string, actor: Pick<SessionUser, 'role'>): boolean {
-	return entryStatus === 'ruled' && actor.role !== 'owner';
-}
+/**
+ * A change to an entry by `actor` waits for a second editor: someone else has confirmed it as it
+ * stands, and the actor is not the owner.
+ */
+export const needsSecondEditor = (
+	entry: Pick<Word, 'status' | 'reviews'>,
+	actor: Pick<SessionUser, 'id' | 'role'>
+): boolean => actor.role !== 'owner' && confirmedByOthers(entry, actor);
+
+/** Whether an editor other than `actor` has confirmed the entry as it stands. */
+export const confirmedByOthers = (
+	entry: Pick<Word, 'status' | 'reviews'>,
+	actor: Pick<SessionUser, 'id'>
+): boolean =>
+	entry.status !== 'rejected' && (entry.reviews ?? []).some(({ by }) => by !== actor.id);
 
 /**
  * Whether an action on a person by `actor` waits for a second editor: making

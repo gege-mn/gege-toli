@@ -6,7 +6,16 @@ import { loadWords } from '../../search/test/words.ts';
 import { formatWord, shardOf, type Word } from '../../words.ts';
 import { insertRows } from '../db.ts';
 import { DEFINITION_COLUMNS, definitionRows } from '../definitions.ts';
-import { KEY_COLUMNS, keyRows, TEXT_COLUMNS, textRow, WORD_COLUMNS, wordRow } from '../entries.ts';
+import {
+	KEY_COLUMNS,
+	keyRows,
+	REVIEW_COLUMNS,
+	reviewRows,
+	TEXT_COLUMNS,
+	textRow,
+	WORD_COLUMNS,
+	wordRow
+} from '../entries.ts';
 import { seed } from '../seed.ts';
 
 const contributors = join(import.meta.dirname, '../../../../data/contributors.jsonl');
@@ -19,7 +28,7 @@ export const madeUp = (id: number, roman: string, over: Partial<Word> = {}): Wor
 	roman,
 	cyrillic: ['уул'],
 	kind: 'stem',
-	status: 'unreviewed',
+	status: 'unchecked',
 	...over
 });
 
@@ -55,9 +64,16 @@ export async function seedReal(db: D1Database, ids: readonly number[], { people 
 /** Empties the tables the pages read. */
 export const clear = (db: D1Database) =>
 	db.batch(
-		['events', 'words', 'search_keys', 'search_text', 'definitions', 'day_words', 'users'].map(
-			(t) => db.prepare(`DELETE FROM ${t}`)
-		)
+		[
+			'events',
+			'words',
+			'reviews',
+			'search_keys',
+			'search_text',
+			'definitions',
+			'day_words',
+			'users'
+		].map((t) => db.prepare(`DELETE FROM ${t}`))
 	);
 
 // Each batch is atomic, the whole is not: fine for filling a test database.
@@ -78,6 +94,7 @@ export async function putWords(
 			WORD_COLUMNS,
 			words.map((w) => wordRow(w, 1, 1, at))
 		),
+		...insertRows(db, 'reviews', REVIEW_COLUMNS, words.flatMap(reviewRows)),
 		...insertRows(db, 'search_keys', KEY_COLUMNS, words.flatMap(keyRows)),
 		...insertRows(db, 'search_text', TEXT_COLUMNS, words.map(textRow))
 	]);

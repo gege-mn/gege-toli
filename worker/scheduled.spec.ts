@@ -21,7 +21,7 @@ beforeAll(async () => {
 afterAll(() => dispose());
 
 beforeEach(async () => {
-	for (const t of ['events', 'words', 'search_keys', 'search_text', 'users']) {
+	for (const t of ['events', 'words', 'reviews', 'search_keys', 'search_text', 'users']) {
 		await exec(env.DB, `DELETE FROM ${t}`);
 	}
 	const listed = await env.FILES.list();

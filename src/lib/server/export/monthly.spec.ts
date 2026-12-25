@@ -36,7 +36,7 @@ const get = async (key: string) =>
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 
 beforeEach(async () => {
-	for (const t of ['events', 'words', 'search_keys', 'search_text', 'users']) {
+	for (const t of ['events', 'words', 'reviews', 'search_keys', 'search_text', 'users']) {
 		await exec(db, `DELETE FROM ${t}`);
 	}
 	const listed = await files.list();

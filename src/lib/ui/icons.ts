@@ -59,11 +59,7 @@ export const ICONS = {
 	success: [CIRCLE, 'm8.5 12.5 2.5 2.5 4.5-5'],
 	warning: ['M12 4 2.5 20h19L12 4Z', 'M12 10v4.5', 'M12 17v.5'],
 	error: [CIRCLE, 'M9 9l6 6M15 9l-6 6'],
-	// The review status of an entry: a shape each, not a colour only.
-	ruled: [{ d: CIRCLE, fill: true }, { d: 'm8.5 12.5 2.5 2.5 4.5-5' }],
-	proposed: [CIRCLE, 'M12 7.5V12l3 2'],
-	unreviewed: [{ d: CIRCLE, dash: '2.6 2.4' }],
-	rejected: [CIRCLE, 'M6 6l12 12'],
+
 	empty: [
 		'M4 13.5 6.5 5h11l2.5 8.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18Z',
 		'M4 13.5h4.5l1 2h5l1-2H20'

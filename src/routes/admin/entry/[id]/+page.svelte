@@ -1,13 +1,14 @@
 <script lang="ts">
-	// An editor's own changes to an entry, without a suggestion: edit its words and status, rule
-	// it, reject it (perhaps for the entry that replaces it), or split it. Each is folded under what
-	// it does, and carries a reason and the version looked at. On a ruled entry, by anyone but the
-	// owner, nothing changes at once: the change is filed as accepted by this editor and waits for
-	// a second.
+	// What an editor does to an entry without a suggestion: confirm it as it stands, edit it,
+	// reject it (perhaps for the entry that replaces it), or split it. All but the first are folded
+	// under what they do and ask for a reason, and each carries the version looked at. Where another
+	// editor has confirmed the entry, nobody but the owner changes it at once: the change is filed
+	// as accepted by this editor and waits for a second.
 	import Fold from '#lib/ui/Fold.svelte';
 	import Confirm from '#lib/admin/Confirm.svelte';
 	import EntryForm from '#lib/admin/EntryForm.svelte';
 	import PersonName from '#lib/admin/PersonName.svelte';
+	import Refusal from '#lib/admin/Refusal.svelte';
 	import Rows from '#lib/admin/Rows.svelte';
 	import LargeWord from '#lib/editorial/LargeWord.svelte';
 	import { facts } from '#lib/entry/facts.ts';
@@ -34,9 +35,11 @@
 	const failed = (name: string) => (form && form.form === name ? form : null);
 	// A box left empty posts nothing, nor does a field the form did not show.
 	const edit = $derived(
-		failed('edit') ? { ...data.edit, unstableN: '', ...failed('edit')!.values } : data.edit
+		failed('edit')
+			? { ...data.edit, unstableN: '', confirm: '', ...failed('edit')!.values }
+			: data.edit
 	);
-	const ruled = $derived(w.status === 'ruled');
+	const confirmable = $derived(w.status !== 'rejected' && !e.mine);
 	const splittable = $derived(w.cyrillic.length >= 2 && w.status !== 'rejected');
 	// Letters drawn alike are told apart by the romanization, on the bichig site too.
 	const line = $derived([...(vertical ? [{ text: w.roman, lang: 'mn-Latn' }] : []), ...facts(w)]);
@@ -63,12 +66,15 @@
 
 	<div class={['entry', vertical && 'v']}>
 		<div class="known">
-			{#if w.review}
+			{#each w.reviews ?? [] as review (review.by)}
 				<p>
-					{@render by(m.admin_reviewedBy, w.review.by)}
-					<Figure of={sayDate(w.review.date)} />
+					{@render by(
+						w.status === 'rejected' ? m.admin_rejectedBy : m.admin_confirmedBy,
+						review.by
+					)}
+					<Figure of={sayDate(review.date)} />
 				</p>
-			{/if}
+			{/each}
 			{#if w.replacedBy !== undefined}
 				<p class={['by', vertical && 'down']}>
 					<Text of={m.admin_replacedBy} />
@@ -94,9 +100,21 @@
 			</Notice>
 		{/if}
 
-		{#if ruled && e.needsSecond}
+		{#if confirmable}
+			<form method="POST" action="?/confirm" class="confirm">
+				{#if failed('confirm')}
+					{@const { code, problems } = failed('confirm')!}
+					<Refusal {code} {problems} />
+				{/if}
+				<input type="hidden" name="version" value={e.version} />
+				<p class="hint"><Text of={m.admin_confirmText} /></p>
+				<Button label={m.admin_confirm} type="submit" variant="primary" disabled={!fresh} />
+			</form>
+		{/if}
+
+		{#if e.needsSecond}
 			<Notice tone="warning" title={m.admin_secondTitle} text={m.admin_secondText} />
-		{:else if ruled}
+		{:else if e.confirmed}
 			<Notice tone="info" text={m.admin_secondOwner} />
 		{/if}
 
@@ -129,21 +147,6 @@
 					/>
 				{/key}
 			</Fold>
-
-			{#if w.status !== 'ruled' && w.status !== 'rejected'}
-				<Fold title={m.admin_ruleTitle} level={3} id="rule-title" open={!!failed('rule')}>
-					<Confirm
-						id="rule"
-						action="?/rule"
-						points={[m.admin_pointRule]}
-						submit={m.admin_rule}
-						hidden={{ version: e.version }}
-						disabled={!fresh}
-						values={failed('rule')?.values}
-						failure={failed('rule')}
-					/>
-				</Fold>
-			{/if}
 
 			<Fold title={m.admin_rejectTitle} level={3} id="reject-title" open={!!failed('reject')}>
 				<Confirm
@@ -233,6 +236,11 @@
 
 	.hint {
 		margin-bottom: 1rem;
+	}
+
+	.confirm {
+		display: grid;
+		justify-items: start;
 	}
 
 	.hint,

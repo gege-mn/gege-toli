@@ -12,10 +12,6 @@ import { bindings } from '#lib/server/platform.ts';
 import { needsSecondEditor } from '#lib/server/policy.ts';
 import type { Actions, PageServerLoad, RequestEvent } from './$types';
 
-const STATUSES = ['ruled', 'proposed', 'unreviewed'] as const;
-type SplitStatus = (typeof STATUSES)[number];
-const isStatus = (v: string): v is SplitStatus => (STATUSES as readonly string[]).includes(v);
-
 async function entryOf(event: RequestEvent) {
 	const id = numberParam(event.params.id);
 	const entry = await getEntry(bindings(event).DB, id);
@@ -42,7 +38,7 @@ export const load: PageServerLoad = async (event) => {
 		status: entry.word.status,
 		base,
 		splittable: entry.word.status !== 'rejected' && base.cyrillic.length > 1,
-		second: needsSecondEditor(entry.word.status, user),
+		second: needsSecondEditor(entry.word, user),
 		done: event.url.searchParams.get('done') === 'split',
 		into: numberQuery(event.url, 'into')
 	};
@@ -63,14 +59,14 @@ export const actions: Actions = {
 		const data = await event.request.formData();
 		const pick = pickOf(data, formText(data, 'kind') || base.kind);
 		const reason = formText(data, 'reason');
-		const status = formText(data, 'status') || entry.word.status;
+
 		const back = { pick, reason };
 		const errors: FieldErrors = {};
 		const parts = splitParts(base, pick);
 		if (parts.keep.cyrillic.length === 0 || parts.into.cyrillic.length === 0) {
 			errors.parts = 'emptyPart';
 		}
-		if (!isStatus(status)) errors.status = 'choose';
+
 		if (reason === '') errors.words = 'required';
 		if (formText(data, 'confirm') === '') errors.confirm = 'confirm';
 		if (Object.keys(errors).length > 0) return fail(400, { ...back, errors });
@@ -80,8 +76,7 @@ export const actions: Actions = {
 				reason,
 				version: formNumber(data, 'version') ?? entry.version,
 				keep: parts.keep,
-				into: parts.into,
-				status: status as SplitStatus
+				into: parts.into
 			});
 		} catch (e) {
 			if (!(e instanceof EditorialError)) throw e;

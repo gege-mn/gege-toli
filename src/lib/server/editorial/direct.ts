@@ -1,6 +1,6 @@
 import type { SessionUser } from '../../session.ts';
-import { canonicalWord, type Status, type Word } from '../../words.ts';
-import { getEntry, planEntryChanges, type Change, type Entry } from '../entries.ts';
+import { canonicalWord, type Word } from '../../words.ts';
+import { getEntry, planEntryChanges, type Change, type Entry, type EntryPlan } from '../entries.ts';
 import { transact, type EventDraft, type StoredEvent } from '../events.ts';
 import { can, needsSecondEditor, type Action } from '../policy.ts';
 import {
@@ -12,22 +12,22 @@ import {
 	LIMITS,
 	nowOf,
 	required,
-	reviewFor,
 	type Options
 } from './common.ts';
 import {
+	judged,
 	proposalOf,
 	readProposal,
 	sameProposal,
-	wordOf,
 	type Proposal,
-	type SplitProposal
+	type SplitProposal,
+	type Verdict
 } from './proposal.ts';
 import { insertSuggestion, liveSuggestionOn, nextSuggestionId } from './suggestions.ts';
 
-// An editor's own change to an entry, without a suggestion. On a ruled entry, by anyone but the
-// owner, it is filed as a suggestion by that editor, accepted by them and waiting for a second
-// editor (state `pending`), and applied by `agree` like any other.
+// An editor's own change to an entry, without a suggestion. On an entry another editor has
+// confirmed, by anyone but the owner, it is filed as a suggestion by that editor, accepted by them
+// and waiting for a second editor (state `pending`), and applied by `agree` like any other.
 
 export type Direct =
 	| { state: 'applied'; id: number; version: number; into?: number }
@@ -43,8 +43,34 @@ export interface DirectBase {
 interface Built {
 	kind: 'edit' | 'split';
 	proposal: Proposal | SplitProposal;
-	status: Status;
+	verdict: Verdict;
 	change: Change;
+}
+
+const applied = (plan: EntryPlan) => {
+	const { id, version, intoId } = plan.changed[0];
+	return {
+		events: plan.events,
+		statements: plan.statements,
+		result: {
+			state: 'applied' as const,
+			id,
+			version,
+			...(intoId !== undefined ? { into: intoId } : {})
+		}
+	};
+};
+
+/** The entry, at the version the editor is looking at. */
+async function lookedAt(db: D1Database, id: number, version: number): Promise<Entry> {
+	const entry = await getEntry(db, id);
+	if (!entry) throw new EditorialError('not-found', [`entry ${id}`]);
+	if (entry.version !== version) {
+		throw new EditorialError('stale', [
+			`entry ${id} is at version ${entry.version}, not ${version}`
+		]);
+	}
+	return entry;
 }
 
 async function direct(
@@ -63,28 +89,10 @@ async function direct(
 			async () => {
 				const me = await acting(db, user);
 				allow(can(me, action), action);
-				const entry = await getEntry(db, id);
-				if (!entry) throw new EditorialError('not-found', [`entry ${id}`]);
-				if (entry.version !== base.version) {
-					throw new EditorialError('stale', [
-						`entry ${id} is at version ${entry.version}, not ${base.version}`
-					]);
-				}
+				const entry = await lookedAt(db, id, base.version);
 				const built = await build(entry, me, dateOf(nowOf(options)), reason);
 				const plan = await planEntryChanges(db, [built.change]);
-				if (!needsSecondEditor(entry.word.status, me)) {
-					const c = plan.changed[0];
-					return {
-						events: plan.events,
-						statements: plan.statements,
-						result: {
-							state: 'applied',
-							id: c.id,
-							version: c.version,
-							...(c.intoId !== undefined ? { into: c.intoId } : {})
-						}
-					};
-				}
+				if (!needsSecondEditor(entry.word, me)) return applied(plan);
 				const open = await liveSuggestionOn(db, me.id, id);
 				if (open) {
 					throw new EditorialError('duplicate', [`suggestion ${open.id} on this entry is open`]);
@@ -115,7 +123,7 @@ async function direct(
 								decided_by: me.id,
 								decided_at: evs[1].at,
 								decision: reason,
-								accept_status: built.status
+								verdict: built.verdict
 							},
 							evs[0].at
 						)
@@ -139,19 +147,16 @@ const checked = (value: unknown, label = '', entry?: Word) => {
 	return proposal;
 };
 
-export type EditStatus = 'ruled' | 'proposed' | 'unreviewed';
-const EDIT_STATUSES: readonly string[] = ['ruled', 'proposed', 'unreviewed'];
-
 /**
- * Changes an entry's words and status at once. The editor's review is recorded unless it is
- * left unreviewed. A rejected entry edited this way comes back. What the proposal does not say,
- * the entry keeps (`readProposal`).
+ * Changes an entry's words at once, and says whether the editor confirms it so: without `confirm`
+ * they take back what they had said of it. A rejected entry edited this way comes back. What the
+ * proposal does not say, the entry keeps (`readProposal`).
  */
 export function editEntry(
 	db: D1Database,
 	user: SessionUser | null,
 	id: number,
-	input: DirectBase & { proposal: unknown; status: EditStatus },
+	input: DirectBase & { proposal: unknown; confirm: boolean },
 	options: Options = {}
 ): Promise<Direct> {
 	return direct(
@@ -161,68 +166,63 @@ export function editEntry(
 		'edit-entry',
 		input,
 		(entry, me, date, reason) => {
-			if (!EDIT_STATUSES.includes(input.status)) {
-				throw new EditorialError('invalid', ['the status is ruled, proposed or unreviewed']);
-			}
 			const before = proposalOf(entry.word);
 			const proposal = checked(input.proposal, '', entry.word);
-			if (sameProposal(before, proposal) && entry.word.status === input.status) {
+			const verdict = input.confirm ? 'checked' : 'unchecked';
+			const doc = judged(proposal, entry.word, verdict, [me.id], date);
+			const stands =
+				doc.status === entry.word.status &&
+				JSON.stringify(doc.reviews) === JSON.stringify(entry.word.reviews);
+			if (sameProposal(before, proposal) && stands) {
 				throw new EditorialError('unchanged', ['the entry is already so']);
 			}
 			return {
 				kind: 'edit',
 				proposal,
-				status: input.status,
-				change: {
-					type: 'word.edit',
-					actor: me.id,
-					id,
-					doc: wordOf(proposal, input.status, reviewFor(input.status, me.id, date)),
-					expectedVersion: entry.version,
-					reason
-				}
+				verdict,
+				change: { type: 'word.edit', actor: me.id, id, doc, expectedVersion: entry.version, reason }
 			};
 		},
 		options
 	);
 }
 
-/** Rules an entry as it stands. */
-export function ruleEntry(
+/**
+ * Confirms an entry as it stands, once an editor: nothing else of it changes, so it waits for
+ * nobody and needs no reason.
+ */
+export async function confirmEntry(
 	db: D1Database,
 	user: SessionUser | null,
 	id: number,
-	input: DirectBase,
+	input: Pick<DirectBase, 'version'>,
 	options: Options = {}
 ): Promise<Direct> {
-	return direct(
-		db,
-		user,
-		id,
-		'edit-entry',
-		input,
-		(entry, me, date, reason) => {
-			if (entry.word.status === 'ruled') throw new EditorialError('unchanged', ['already ruled']);
-			if (entry.word.status === 'rejected') {
-				throw new EditorialError('state', ['a rejected entry comes back by an edit, not a ruling']);
-			}
-			const proposal = proposalOf(entry.word);
-			return {
-				kind: 'edit',
-				proposal,
-				status: 'ruled',
-				change: {
-					type: 'word.edit',
-					actor: me.id,
-					id,
-					doc: wordOf(proposal, 'ruled', reviewFor('ruled', me.id, date)),
-					expectedVersion: entry.version,
-					reason
+	const { result } = await entryErrors(() =>
+		transact<Direct>(
+			db,
+			async () => {
+				const me = await acting(db, user);
+				allow(can(me, 'edit-entry'), 'confirm');
+				const { word, version } = await lookedAt(db, id, input.version);
+				if (word.status === 'rejected') {
+					throw new EditorialError('state', ['a rejected entry comes back by an edit']);
 				}
-			};
-		},
-		options
+				if (word.reviews?.some((r) => r.by === me.id && r.basis === 'reviewed')) {
+					throw new EditorialError('unchanged', ['you have confirmed it']);
+				}
+				const date = dateOf(nowOf(options));
+				const doc = judged(proposalOf(word), word, 'checked', [me.id], date);
+				return applied(
+					await planEntryChanges(db, [
+						{ type: 'word.confirm', actor: me.id, id, doc, expectedVersion: version }
+					])
+				);
+			},
+			options
+		)
 	);
+	return result;
 }
 
 /** Rejects an entry, pointing to the one that replaces it when there is one. */
@@ -250,18 +250,13 @@ export function rejectEntry(
 			const rest = proposalOf(entry.word);
 			delete rest.replacedBy;
 			const proposal: Proposal = replacedBy !== undefined ? { ...rest, replacedBy } : rest;
+			const verdict = 'rejected';
+			const doc = judged(proposal, entry.word, verdict, [me.id], date);
 			return {
 				kind: 'edit',
 				proposal,
-				status: 'rejected',
-				change: {
-					type: 'word.edit',
-					actor: me.id,
-					id,
-					doc: wordOf(proposal, 'rejected', reviewFor('rejected', me.id, date)),
-					expectedVersion: entry.version,
-					reason
-				}
+				verdict,
+				change: { type: 'word.edit', actor: me.id, id, doc, expectedVersion: entry.version, reason }
 			};
 		},
 		options
@@ -279,14 +274,13 @@ const tiedTo = (lead: Word) => (part: Proposal) =>
 
 /**
  * Splits an entry with several Cyrillic headwords in two: `keep` stays in the entry, `into`
- * becomes a new one, each with some of the headwords and none in both. Both take `status`,
- * by default the entry's.
+ * becomes a new one, each with some of the headwords and none in both. The editor confirms both.
  */
 export function splitEntry(
 	db: D1Database,
 	user: SessionUser | null,
 	id: number,
-	input: DirectBase & { keep: unknown; into: unknown; status?: EditStatus },
+	input: DirectBase & { keep: unknown; into: unknown },
 	options: Options = {}
 ): Promise<Direct> {
 	return direct(
@@ -302,10 +296,6 @@ export function splitEntry(
 			if (entry.word.cyrillic.length < 2) {
 				throw new EditorialError('state', ['one Cyrillic headword: nothing to split']);
 			}
-			const status = input.status ?? entry.word.status;
-			if (!EDIT_STATUSES.includes(status)) {
-				throw new EditorialError('invalid', ['the status is ruled, proposed or unreviewed']);
-			}
 			const parts = [checked(input.keep, 'keep: ', entry.word), checked(input.into, 'into: ')];
 			const { variantOf } = entry.word;
 			const lead = variantOf === undefined ? null : await getEntry(db, variantOf);
@@ -314,17 +304,17 @@ export function splitEntry(
 			if (both.length > 0) {
 				throw new EditorialError('invalid', [`${both.join(', ')} is in both parts`]);
 			}
-			const review = reviewFor(status, me.id, date);
+			const verdict = 'checked';
 			return {
 				kind: 'split',
 				proposal: { keep, into },
-				status,
+				verdict,
 				change: {
 					type: 'word.split',
 					actor: me.id,
 					id,
-					doc: wordOf(keep, status, review),
-					into: wordOf(into, status, review),
+					doc: judged(keep, entry.word, verdict, [me.id], date),
+					into: judged(into, null, verdict, [me.id], date),
 					expectedVersion: entry.version,
 					reason
 				}

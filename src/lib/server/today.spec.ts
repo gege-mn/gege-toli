@@ -22,7 +22,7 @@ describe('dayWords', () => {
 	it('takes an ordinary single word that a line defines', () => {
 		expect(chosen({}, GOOD)).toBe(true);
 		expect(chosen({}, { ...GOOD, tags: ['ургамал'] })).toBe(true);
-		expect(chosen({ status: 'ruled', review }, GOOD)).toBe(true);
+		expect(chosen({ status: 'checked', reviews: [review] }, GOOD)).toBe(true);
 	});
 
 	it.each<[string, Partial<Word>]>([
@@ -30,7 +30,7 @@ describe('dayWords', () => {
 		['a phrase', { cyrillic: ['хад уул'] }],
 		['a form of a word', { kind: 'form' }],
 		['another spelling of a word', { variantOf: 9 }],
-		['a rejected spelling', { status: 'rejected', review }]
+		['a rejected spelling', { status: 'rejected', reviews: [review] }]
 	])('leaves out %s', (_, word) => expect(chosen(word, GOOD)).toBe(false));
 
 	it.each<[string, Partial<Sense>]>([
@@ -56,16 +56,16 @@ describe('dayWords', () => {
 		expect(told('нуур', 'байгальд тогтсон усны нэг')).toBe(true);
 	});
 
-	it('takes ruled words alone once there are enough of them', () => {
+	it('takes confirmed words alone once there are enough of them', () => {
 		const words = Array.from({ length: 1100 }, (_, i) =>
-			madeUp(i + 1, 'aγula', i < 1050 ? { status: 'ruled', review } : {})
+			madeUp(i + 1, 'aγula', i < 1050 ? { status: 'checked', reviews: [review] } : {})
 		);
 		const definitions = new Map(words.map((w) => [w.id, [defined(w.id, GOOD)]]));
-		const ruled = dayWords(words, definitions);
-		expect(ruled).toHaveLength(1050);
-		expect(Math.max(...ruled)).toBe(1050);
-		expect(ruled.slice(0, 5)).not.toEqual([1, 2, 3, 4, 5]);
-		expect(dayWords(words, definitions)).toEqual(ruled);
+		const confirmed = dayWords(words, definitions);
+		expect(confirmed).toHaveLength(1050);
+		expect(Math.max(...confirmed)).toBe(1050);
+		expect(confirmed.slice(0, 5)).not.toEqual([1, 2, 3, 4, 5]);
+		expect(dayWords(words, definitions)).toEqual(confirmed);
 		expect(dayWords(words.slice(200), definitions)).toHaveLength(900);
 	});
 });

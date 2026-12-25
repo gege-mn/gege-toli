@@ -20,8 +20,8 @@ export const CSV_COLUMNS = [
 	'misspellings',
 	'unstableN',
 	'variantOf',
-	'review_by',
-	'review_date',
+	'reviewed_by',
+	'reviewed_on',
 	'review_basis',
 	'replacedBy'
 ] as const;
@@ -51,9 +51,9 @@ const row = (w: Word) => [
 	list(w.misspellings?.map((m) => m.bichig)),
 	w.unstableN ? 'true' : '',
 	number(w.variantOf),
-	number(w.review?.by),
-	w.review?.date ?? '',
-	w.review?.basis ?? '',
+	list(w.reviews?.map((r) => r.by)),
+	list(w.reviews?.map((r) => r.date)),
+	list(w.reviews?.map((r) => r.basis)),
 	number(w.replacedBy)
 ];
 

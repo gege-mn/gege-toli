@@ -1,5 +1,5 @@
 <script lang="ts">
-	// An editor's own change to an entry's words and status, in the order of a suggestion's form:
+	// An editor's own change to an entry's words, in the order of a suggestion's form:
 	// what it is the name of, its spellings, then only what such an entry has, with what few have
 	// under one line. A list is typed one a line, so the form is whole without JavaScript too.
 	import { untrack } from 'svelte';
@@ -11,7 +11,7 @@
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
-	import { kindLabel, nameLabel, posLabel, statusLabel } from '#lib/ui/format.ts';
+	import { kindLabel, nameLabel, posLabel } from '#lib/ui/format.ts';
 	import Select from '#lib/ui/Select.svelte';
 	import TextArea from '#lib/ui/TextArea.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
@@ -61,10 +61,6 @@
 		{ value: '' as const, label: m.admin_posNone },
 		...POS.map((p) => ({ value: p, label: posLabel(p) }))
 	];
-	const statuses = (['ruled', 'proposed', 'unreviewed'] as const).map((value) => ({
-		value,
-		label: statusLabel(value)
-	}));
 </script>
 
 {#snippet others()}
@@ -138,11 +134,11 @@
 			/>
 		</div>
 	</Fold>
-	<Select
-		label={m.admin_fieldStatus}
-		name="status"
-		options={statuses}
-		value={start.status as (typeof statuses)[number]['value']}
+	<Checkbox
+		label={m.admin_fieldConfirm}
+		hint={m.admin_fieldConfirmHint}
+		name="confirm"
+		checked={start.confirm === 'on'}
 	/>
 	<TextArea
 		label={m.admin_reason}

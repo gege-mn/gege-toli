@@ -3,7 +3,7 @@
 An open dictionary of Mongol bichig, the traditional Mongolian script. It holds
 words and phrases; the names of people, countries, places in Mongolia and state
 bodies; and what abbreviations are short for. Each has its Cyrillic spellings,
-its romanization, how far it has been reviewed and the misspellings people
+its romanization, how many editors have confirmed it and the misspellings people
 commonly type.
 
 - **Data** (`data/`): [CC BY 4.0](data/LICENSE). Credit "Gege Toli contributors"
@@ -41,7 +41,7 @@ its capitals, and several Cyrillic spellings are ways to write the one name.
 		"ийм"
 	],
 	"kind": "stem",
-	"status": "ruled",
+	"status": "checked",
 	"misspellings": [
 		{
 			"roman": "eyimü",
@@ -52,11 +52,13 @@ its capitals, and several Cyrillic spellings are ways to write the one name.
 			"bichig": "ᠢᠢᠮᠦ"
 		}
 	],
-	"review": {
-		"by": 1,
-		"date": "2026-11-27",
-		"basis": "reviewed"
-	}
+	"reviews": [
+		{
+			"by": 1,
+			"date": "2026-11-27",
+			"basis": "reviewed"
+		}
+	]
 }
 ```
 
@@ -76,11 +78,11 @@ its capitals, and several Cyrillic spellings are ways to write the one name.
 | `within`       | sometimes | On a place: the `id`s of the places it lies in; its own, if it names an aimag and a soum in it.   |
 | `origin`       | sometimes | On a person's name: the languages it comes from (BCP 47; `trk` is Turkic).                        |
 | `bearers`      | sometimes | On a person's name: how many people in Mongolia bear it.                                          |
-| `status`       | always    | `ruled`, `proposed`, `unreviewed` or `rejected`, below.                                           |
+| `status`       | always    | `verified`, `checked`, `unchecked` or `rejected`, below.                                          |
 | `misspellings` | sometimes | Wrong spellings people type that should be corrected to this word.                                |
 | `unstableN`    | sometimes | `true` when the word has a тогтворгүй н (an н that appears only before some endings).             |
 | `variantOf`    | sometimes | On another right spelling of a word: the `id` of the entry of its leading spelling.               |
-| `review`       | sometimes | Who reviewed it (a number in `data/contributors.jsonl`), when, and on what basis.                 |
+| `reviews`      | sometimes | The editors who confirmed it, or who rejected it, below.                                          |
 | `replacedBy`   | sometimes | On a `rejected` entry: the `id` of the entry that replaced it.                                    |
 
 `names` is a list of `person`, `country`, `capital`, `city`, `aimag`,
@@ -88,20 +90,23 @@ its capitals, and several Cyrillic spellings are ways to write the one name.
 (a state body): several where one name is of several places, such as an aimag
 and a soum.
 
-A review's `basis` is `reviewed` when a person checked the word, or `rule` when
-a general rule decided it rather than one by one. Its `date` is the day in
-Ulaanbaatar.
-
 ### Status
 
-| status       | meaning                                                                                 |
-| ------------ | --------------------------------------------------------------------------------------- |
-| `ruled`      | Decided by an editor. Changes only by a newer ruling.                                   |
-| `proposed`   | Checked by a person, not yet ruled.                                                     |
-| `unreviewed` | Not yet checked by a person. Usually right; treat it as a good guess, not an authority. |
-| `rejected`   | A spelling ruled wrong, kept so old links resolve; `replacedBy` says what replaced it.  |
+| status      | meaning                                                                                          |
+| ----------- | ------------------------------------------------------------------------------------------------ |
+| `verified`  | At least three editors checked it and confirmed it.                                              |
+| `checked`   | One or two editors checked it and confirmed it.                                                  |
+| `unchecked` | Nobody has checked it yet. Usually right; treat it as a good guess, not an authority.            |
+| `rejected`  | A spelling an editor found wrong, kept so old links resolve; `replacedBy` says what replaced it. |
 
-Most entries are still `unreviewed`.
+Most entries are still `unchecked`.
+
+`reviews` lists who confirmed the entry, each editor once, the earliest first;
+on a `rejected` entry, who rejected it. In each, `by` is a number in
+`data/contributors.jsonl`, `date` the day in Ulaanbaatar, and `basis` is
+`reviewed` when the editor checked the word itself, or `rule` when a general
+rule decided it along with others. When a word's spelling changes, earlier
+confirmations go: they were of another spelling.
 
 ### Contributors
 

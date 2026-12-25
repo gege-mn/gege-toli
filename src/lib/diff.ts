@@ -1,7 +1,6 @@
-import { FIELDS, type Names, type Origin, type Word } from './words.ts';
+import { FIELDS, type Names, type Origin, type Review, type Word } from './words.ts';
 
 type Misspelling = NonNullable<Word['misspellings']>[number];
-type Review = NonNullable<Word['review']>;
 
 /** The spelling itself: compared as script, the romanization carried along to show it. */
 export interface Spelling {
@@ -26,7 +25,7 @@ export type FieldChange =
 	| ({ field: 'within' } & Lists<number>)
 	| ({ field: 'origin' } & Lists<Origin>)
 	| { field: 'misspellings'; added: Misspelling[]; removed: Misspelling[] }
-	| { field: 'review'; from?: Review; to?: Review }
+	| ({ field: 'reviews' } & Lists<Review>)
 	| {
 			field: (typeof SCALARS)[number];
 			from?: string | number | boolean;
@@ -52,18 +51,21 @@ const SCALARS = [
 	'replacedBy'
 ] as const;
 
-function listChange(from: readonly unknown[], to: readonly unknown[]) {
-	if (from.length === to.length && from.every((v, i) => v === to[i])) return null;
+/** `keyOf` tells one value from another. */
+function listChange<T>(
+	from: readonly T[],
+	to: readonly T[],
+	keyOf: (value: T) => unknown = (value) => value
+) {
+	const [was, now] = [from.map(keyOf), to.map(keyOf)];
+	if (was.length === now.length && was.every((v, i) => v === now[i])) return null;
 	return {
 		from,
 		to,
-		added: to.filter((v) => !from.includes(v)),
-		removed: from.filter((v) => !to.includes(v))
+		added: to.filter((_, i) => !was.includes(now[i])),
+		removed: from.filter((_, i) => !now.includes(was[i]))
 	};
 }
-
-const sameReview = (a?: Review, b?: Review) =>
-	a === b || (!!a && !!b && a.by === b.by && a.date === b.date && a.basis === b.basis);
 
 /**
  * What changed from one state of an entry to the next, field by field, in the entry's field
@@ -84,19 +86,19 @@ export function diffWords(before: Word | null, after: Word): FieldChange[] {
 	}
 
 	for (const field of LISTS) {
-		const change = listChange(before?.[field] ?? [], after[field] ?? []);
+		const change = listChange<unknown>(before?.[field] ?? [], after[field] ?? []);
 		if (change) out.push({ field, ...change } as FieldChange);
 	}
+	const reviews = listChange(before?.reviews ?? [], after.reviews ?? [], (r) =>
+		[r.by, r.date, r.basis].join()
+	);
+	if (reviews) out.push({ field: 'reviews', ...reviews } as FieldChange);
 
 	const old = before?.misspellings ?? [];
 	const now = after.misspellings ?? [];
 	const added = now.filter((m) => !old.some((o) => o.bichig === m.bichig));
 	const removed = old.filter((o) => !now.some((m) => m.bichig === o.bichig));
 	if (added.length > 0 || removed.length > 0) out.push({ field: 'misspellings', added, removed });
-
-	if (!sameReview(before?.review, after.review)) {
-		out.push({ field: 'review', from: before?.review, to: after.review });
-	}
 
 	for (const field of SCALARS) {
 		const from = before?.[field];

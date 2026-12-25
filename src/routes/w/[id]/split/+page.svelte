@@ -16,14 +16,14 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
 	import Field from '#lib/ui/Field.svelte';
-	import { kindLabel, posLabel, statusLabel } from '#lib/ui/format.ts';
+	import { kindLabel, posLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Page from '#lib/ui/Page.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import { sent } from '#lib/ui/submit.ts';
 	import TextArea from '#lib/ui/TextArea.svelte';
-	import { KINDS, POS, type Kind, type Pos, type Status } from '#lib/words.ts';
+	import { KINDS, POS, type Kind, type Pos } from '#lib/words.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -50,7 +50,6 @@
 	);
 	let kind = $state<Kind>(start?.kind ?? base.kind);
 	let pos = $state<Pos | ''>(start?.pos ?? base.pos ?? '');
-	let status = $state<Status>(untrack(() => data.status));
 
 	const pick = $derived<SplitPick>({
 		move: data.base.cyrillic.filter((c) => move[c]),
@@ -65,10 +64,6 @@
 		{ value: '' as const, label: m.ed_posNone },
 		...POS.map((p) => ({ value: p, label: posLabel(p) }))
 	];
-	const statuses = (['ruled', 'proposed', 'unreviewed'] as const).map((value) => ({
-		value,
-		label: statusLabel(value)
-	}));
 </script>
 
 <Seo
@@ -98,7 +93,7 @@
 	{:else if !data.splittable}
 		<Notice tone="info" text={data.status === 'rejected' ? m.ed_splitNotLive : m.ed_splitOne} />
 	{:else}
-		{#if data.second}<Notice tone="info" text={m.ed_splitRuledNote} />{/if}
+		{#if data.second}<Notice tone="info" text={m.ed_splitSecondNote} />{/if}
 
 		<form method="POST" action="?/split" novalidate use:enhance={sent()}>
 			<input type="hidden" name="version" value={data.version} />
@@ -148,13 +143,6 @@
 				<DiffView diff={fresh(parts.into)} title={m.ed_newEntry} fresh skip={['bichig']} />
 			</div>
 
-			<Select
-				label={m.ed_splitStatus}
-				name="status"
-				options={statuses}
-				bind:value={status}
-				error={errorText(errors.status)}
-			/>
 			<TextArea
 				label={m.ed_reason}
 				name="reason"

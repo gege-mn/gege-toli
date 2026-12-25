@@ -206,7 +206,7 @@ describe('bichig texts', () => {
 		}
 	});
 
-	it('sets -тай/-тэй apart by MVS, as the interface does, but хэрэгтэй whole, as it is ruled', () => {
+	it('sets -тай/-тэй apart by MVS, as the interface does, but хэрэгтэй whole, as the dictionary has it', () => {
 		const needed = toScript('qereγtei');
 		for (const name of BICHIG_PAGES)
 			for (const [word] of BICHIG[name].body.matchAll(/[\u180B-\u180F\u1820-\u1842]+/g))

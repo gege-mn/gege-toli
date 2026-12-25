@@ -9,7 +9,7 @@ const word = (over: Partial<Word> = {}): Word => ({
 	roman: 'aγula',
 	cyrillic: ['уул'],
 	kind: 'stem',
-	status: 'unreviewed',
+	status: 'unchecked',
 	...over
 });
 const people = new Set([1]);
@@ -39,13 +39,31 @@ describe('checkWordFiles', () => {
 		);
 	});
 
-	it('requires a review on a ruled word', () => {
-		expect(checkWordFiles(file(word({ status: 'ruled' })), people)[0]).toMatch(/without review/);
+	it('gives a word the status its reviews make it', () => {
+		const review = (by: number, date = '2026-11-28') => ({ by, date, basis: 'reviewed' as const });
+		const problems = (over: Partial<Word>) =>
+			checkWordFiles(file(word(over)), new Set([1, 2, 3, 4]));
+		const all = [review(1), review(2), review(3), review(4)];
+		expect(problems({ status: 'checked', reviews: all.slice(0, 1) })).toEqual([]);
+		expect(problems({ status: 'checked', reviews: all.slice(0, 2) })).toEqual([]);
+		expect(problems({ status: 'verified', reviews: all.slice(0, 3) })).toEqual([]);
+		expect(problems({ status: 'verified', reviews: all })).toEqual([]);
+		expect(problems({ status: 'rejected', reviews: all.slice(0, 1) })).toEqual([]);
+
+		expect(problems({ status: 'checked' })[0]).toMatch(/nobody has confirmed is unchecked/);
+		expect(problems({ reviews: all.slice(0, 1) })[0]).toMatch(/is checked, not unchecked/);
+		expect(problems({ status: 'verified', reviews: all.slice(0, 2) })[0]).toMatch(/is checked/);
+		expect(problems({ status: 'checked', reviews: all.slice(0, 3) })[0]).toMatch(/is verified/);
+		expect(problems({ status: 'rejected' })[0]).toMatch(/without a review/);
+		expect(problems({ status: 'checked', reviews: [review(1), review(1)] })[0]).toMatch(/two/);
+		expect(
+			problems({ status: 'checked', reviews: [review(1), review(2, '2026-11-27')] })[0]
+		).toMatch(/order of their dates/);
 	});
 
-	it('requires the reviewer to be a contributor', () => {
-		const review = { by: 2, date: '2026-11-28', basis: 'reviewed' as const };
-		expect(checkWordFiles(file(word({ status: 'ruled', review })), people)).toEqual([
+	it('requires every reviewer to be a contributor', () => {
+		const reviews = [1, 2].map((by) => ({ by, date: '2026-11-28', basis: 'reviewed' as const }));
+		expect(checkWordFiles(file(word({ status: 'checked', reviews })), people)).toEqual([
 			'entry 1: reviewed by contributor 2, who is not in contributors.jsonl'
 		]);
 	});

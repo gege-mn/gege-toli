@@ -128,7 +128,7 @@ describe('the rollback seal', () => {
 			db,
 			as(EVE),
 			id,
-			{ proposal: proposal('aγula', { pos: 'noun' }), status: 'proposed', reason: 'r', version: 1 },
+			{ proposal: proposal('aγula', { pos: 'noun' }), confirm: true, reason: 'r', version: 1 },
 			at('2026-11-27T10:00:00.000Z')
 		);
 		const b = await planDigest(await plan());
@@ -258,9 +258,9 @@ describe('the edit form of a name', () => {
 			en: 'Orkhon',
 			kind: 'stem',
 			names: ['river'],
-			status: 'unreviewed'
+			status: 'unchecked'
 		};
-		expect(proposalFromForm(formOf(word)).proposal).toEqual(proposalOf(word));
+		expect(proposalFromForm(formOf(word, as(ED))).proposal).toEqual(proposalOf(word));
 	});
 });
 

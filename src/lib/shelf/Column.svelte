@@ -12,7 +12,7 @@
 		under?: string;
 		/** The one the page is about, or the one Enter opens. */
 		marked?: boolean;
-		/** A spelling ruled wrong. */
+		/** A spelling found wrong. */
 		wrong?: boolean;
 		/** How many columns a phrase may stand in. */
 		columns?: number;

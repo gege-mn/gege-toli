@@ -143,7 +143,8 @@ const plans = (sent: ReturnType<typeof recorded>['sent']) =>
 	);
 
 /** A whole table read row by row: not one of an index's rows, nor the one at its end. */
-const FULL = /^SCAN (words|events|search_keys|definitions|day_words|w|e|o|a|s|d)\b(?! USING )/;
+const FULL =
+	/^SCAN (words|reviews|events|search_keys|definitions|day_words|w|r|e|o|a|s|d)\b(?! USING )/;
 const LAST_ONE = /ORDER BY id DESC LIMIT 1$/;
 
 describe('the queries of the public pages', () => {
@@ -188,14 +189,15 @@ describe('the queries of the public pages', () => {
 		}
 	});
 
-	it('read a person’s rulings in order from the index', async () => {
+	it('read the entries a person reviewed in order from the index', async () => {
 		const ordered = (await asked('/u/1', '/u/[n]/+page.server.ts', { n: '1' })).filter(({ sql }) =>
-			/ORDER BY json_extract\(doc, '\$\.review\.date'\) DESC/.test(sql)
+			/FROM reviews AS r JOIN words AS w .* ORDER BY r\.date DESC/.test(sql)
 		);
 		expect(ordered).toHaveLength(1);
 		const [{ sql, plan }] = ordered;
-		expect(plan, sql).toHaveLength(1);
-		expect(plan[0], sql).toMatch(/^SEARCH words USING INDEX words_review_by /);
+		expect(plan, sql).toHaveLength(2);
+		expect(plan[0], sql).toMatch(/^SEARCH r USING COVERING INDEX reviews_actor /);
+		expect(plan[1], sql).toMatch(/^SEARCH w USING INTEGER PRIMARY KEY /);
 	});
 
 	it('read the sitemap’s index from an index alone', async () => {

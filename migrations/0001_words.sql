@@ -2,8 +2,8 @@ CREATE TABLE words (
   id          INTEGER PRIMARY KEY,          -- the permanent number
   doc         TEXT NOT NULL,                -- JSON.stringify(Word), canonical field order
   bichig      TEXT NOT NULL,
-  status      TEXT NOT NULL,                -- ruled | proposed | unreviewed | rejected
-  needs_split INTEGER NOT NULL DEFAULT 0,   -- 1 when it has several Cyrillic headwords and is not ruled
+  status      TEXT NOT NULL,                -- verified | checked | unchecked | rejected
+  needs_split INTEGER NOT NULL DEFAULT 0,   -- 1 when it has several Cyrillic headwords and is unchecked
   version     INTEGER NOT NULL DEFAULT 1,   -- bumped on every change; optimistic locking
   last_event  INTEGER NOT NULL,             -- events.id of its latest change
   updated_at  TEXT NOT NULL

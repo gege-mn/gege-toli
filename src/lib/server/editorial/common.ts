@@ -1,6 +1,5 @@
 import { dayOf } from '../../day.ts';
 import { atLeast, ROLES, type Role, type SessionUser } from '../../session.ts';
-import type { Basis, Status, Word } from '../../words.ts';
 import { first } from '../db.ts';
 import { EntryError } from '../entries.ts';
 import { limitUser, type UserLimit } from '../auth/limits.ts';
@@ -178,11 +177,3 @@ export async function acting(db: D1Database, user: SessionUser | null): Promise<
 export function allow(ok: boolean, action: string): void {
 	if (!ok) throw new EditorialError('forbidden', [`may not ${action}`]);
 }
-
-/** The review an editor's decision gives an entry of `status`: none while it is unreviewed. */
-export const reviewFor = (
-	status: Status,
-	by: number,
-	date: string,
-	basis: Basis = 'reviewed'
-): Word['review'] => (status === 'unreviewed' ? undefined : { by, date, basis });

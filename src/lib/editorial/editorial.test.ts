@@ -51,7 +51,7 @@ describe('the word form', () => {
 	it('gives back the proposal it started from, with what it does not show', () => {
 		for (const p of [word, river, dorji, mongol]) {
 			expect(proposalFrom(formOf(p), p)).toEqual(p);
-			expect(wordProblems({ id: 1, ...p, status: 'unreviewed' })).toEqual([]);
+			expect(wordProblems({ id: 1, ...p, status: 'unchecked' })).toEqual([]);
 		}
 	});
 
@@ -142,7 +142,7 @@ describe('refusals as field errors', () => {
 describe('the refusals of a name’s fields', () => {
 	it('puts each on its field', () => {
 		const of = (over: Partial<Record<keyof Proposal, unknown>>) =>
-			problemErrors(wordProblems({ id: 1, ...river, status: 'unreviewed', ...over }));
+			problemErrors(wordProblems({ id: 1, ...river, status: 'unchecked', ...over }));
 		expect(of({ cyrillic: ['орхон'] })).toEqual({ cyrillic: 'proper' });
 		expect(of({ names: undefined, within: undefined, cyrillic: ['уул,'] })).toEqual({
 			cyrillic: 'cyrillic'

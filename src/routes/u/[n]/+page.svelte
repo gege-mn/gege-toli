@@ -50,13 +50,10 @@
 		return other ? { text: fullName(other), lang: locale === 'en' ? 'mn-Cyrl' : 'mn-Latn' } : null;
 	});
 
-	const sum = (count: (day: (typeof data.days)[number]) => number) =>
-		data.days.reduce((n, d) => n + count(d), 0);
 	const counts = $derived([
 		{ label: m.info_imported, n: data.imported?.count ?? 0 },
 		{ label: m.info_reviews, n: data.tally.reviews },
-		{ label: statusLabel('ruled'), n: sum((d) => d.ruled) },
-		{ label: statusLabel('rejected'), n: sum((d) => d.rejected) },
+
 		{ label: m.info_accepted, n: data.tally.accepted },
 		{ label: m.info_changes, n: data.tally.changes }
 	]);

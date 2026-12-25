@@ -114,7 +114,7 @@
 		<Part title={m.ed_decision}>
 			<div class="decision">
 				<p class="next"><Text of={STATE_NEXT[s.state]} /></p>
-				{#if data.needsSecond}<p class="next"><Text of={m.ed_ruledNote} /></p>{/if}
+				{#if data.needsSecond}<p class="next"><Text of={m.ed_confirmedNote} /></p>{/if}
 				<Decision suggestion={s} people={data.people} />
 				<Decide
 					offer={data}

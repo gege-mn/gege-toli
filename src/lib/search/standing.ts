@@ -1,6 +1,6 @@
 // An entry's standing: one number that puts in order the entries a query matches equally well.
 // Ordinary words come first, then places, the state's bodies and people, the names most people
-// bear first; then ruled before proposed, the rest, and rejected.
+// bear first; then in the order of `STATUSES`, verified first.
 
 import { setOf, type WordSet } from '../sets.ts';
 import { STATUSES, type Word } from '../words.ts';

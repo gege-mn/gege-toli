@@ -25,7 +25,7 @@ const all = sortWords(
 let head: ExportHead;
 
 beforeEach(async () => {
-	for (const t of ['events', 'words', 'search_keys', 'search_text', 'users']) {
+	for (const t of ['events', 'words', 'reviews', 'search_keys', 'search_text', 'users']) {
 		await exec(db, `DELETE FROM ${t}`);
 	}
 	await load(db, words, contributors);

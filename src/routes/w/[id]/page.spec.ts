@@ -16,7 +16,7 @@ beforeAll(async () => ({ db, dispose } = await freshDb()));
 afterAll(() => dispose());
 beforeEach(async () => {
 	await clear(db);
-	// ийм (ruled, misspellings), iimü (rejected → ийм), чамайгаа (rejected, with MVS),
+	// ийм (checked, misspellings), iimü (rejected → ийм), чамайгаа (rejected, with MVS),
 	// its replacement, а/аа (several headwords), цаас (an unstable н), авдаг (by rule).
 	await seedReal(db, [3230, 4786, 46526, 46541, 1, 45355, 709]);
 });
@@ -33,7 +33,7 @@ const show = (locale: 'mn-Mong' | 'mn-MN' | 'en', data: Data) =>
 describe('load /w/[id]', () => {
 	it('gives the entry, its reviewer and what is around it, and lets it be cached', async () => {
 		const { data, headers } = await open('3230');
-		expect(data.word).toMatchObject({ id: 3230, roman: 'eimü', status: 'ruled' });
+		expect(data.word).toMatchObject({ id: 3230, roman: 'eimü', status: 'checked' });
 		expect(data.needsSplit).toBe(false);
 		expect(data.replacement).toBeNull();
 		expect(data.replaces.map((e) => e.id)).toEqual([4786]);
@@ -210,7 +210,7 @@ describe('the page of an entry', () => {
 			expect(body, locale).toMatch(/<div class="word wrong/);
 		}
 		const { body } = show('en', data);
-		expect(body).toContain('This spelling was ruled wrong.');
+		expect(body).toContain('This spelling was found wrong.');
 		expect(body).toContain('Go to the right one');
 		expect(body).toContain('The right spelling');
 		// Nothing copies the wrong one.
@@ -272,7 +272,7 @@ describe('the page of an entry', () => {
 				roman: paper.roman,
 				cyrillic: ['цаасан'],
 				kind: 'form',
-				status: 'unreviewed'
+				status: 'unchecked'
 			}
 		});
 		const { body } = show('en', (await open('45355')).data);

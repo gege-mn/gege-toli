@@ -10,7 +10,7 @@ const word = (over: Partial<Word> = {}): Word => ({
 	roman: 'aγula',
 	cyrillic: ['уул'],
 	kind: 'stem',
-	status: 'unreviewed',
+	status: 'unchecked',
 	...over
 });
 
@@ -25,7 +25,7 @@ describe('renderCsv', () => {
 	});
 
 	it('writes a header and one CRLF-ended record per word, in file order', () => {
-		const ruled = word({
+		const rejected = word({
 			id: 5,
 			bichig: toScript('aγula-yin'),
 			roman: 'aγula-yin',
@@ -38,15 +38,18 @@ describe('renderCsv', () => {
 				{ roman: 'aγuleyin', bichig: toScript('aγuleyin') }
 			],
 			unstableN: true,
-			review: { by: 1, date: '2026-11-27', basis: 'reviewed' },
+			reviews: [
+				{ by: 1, date: '2026-11-27', basis: 'reviewed' },
+				{ by: 12, date: '2026-12-01', basis: 'rule' }
+			],
 			replacedBy: 1
 		});
-		const text = renderCsv([ruled, word()]);
+		const text = renderCsv([rejected, word()]);
 		const lines = text.split('\r\n');
 		expect(lines).toHaveLength(4);
 		expect(lines[3]).toBe('');
 		expect(lines[0]).toBe(CSV_COLUMNS.join(','));
-		expect(lines[1]).toBe(`1,mn,${toScript('aγula')},aγula,уул,,,stem,,,,,,,unreviewed,,,,,,,`);
+		expect(lines[1]).toBe(`1,mn,${toScript('aγula')},aγula,уул,,,stem,,,,,,,unchecked,,,,,,,`);
 		expect(lines[2]).toBe(
 			[
 				'5',
@@ -67,9 +70,9 @@ describe('renderCsv', () => {
 				`${toScript('aγulayin')}; ${toScript('aγuleyin')}`,
 				'true',
 				'',
-				'1',
-				'2026-11-27',
-				'reviewed',
+				'1; 12',
+				'2026-11-27; 2026-12-01',
+				'reviewed; rule',
 				'1'
 			].join(',')
 		);

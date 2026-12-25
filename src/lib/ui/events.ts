@@ -16,6 +16,7 @@ export const EVENT_LABEL: Readonly<Record<EventType, Message>> = {
 	'word.import': m.log_imported,
 	'word.create': m.log_typeCreate,
 	'word.edit': m.log_typeEdit,
+	'word.confirm': m.log_typeConfirm,
 	'word.split': m.log_typeSplit,
 	'suggestion.open': m.log_typeOpen,
 	'suggestion.propose': m.log_typePropose,
@@ -32,7 +33,7 @@ export type EntryField = Exclude<(typeof FIELDS)[number], 'id'>;
 export const FIELD_LABEL: Readonly<Record<EntryField, Message>> = {
 	...FIELD_NAME,
 	status: m.ed_fieldStatus,
-	review: m.history_reviewed
+	reviews: m.history_reviewed
 };
 
 const language = (mn: string, en: string, roman: string) => ({ label: { 'mn-MN': mn, en }, roman });

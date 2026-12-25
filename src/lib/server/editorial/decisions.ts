@@ -62,8 +62,6 @@ export async function markProposed(
 }
 
 export interface AcceptInput {
-	/** The status the entry takes. */
-	status: 'ruled' | 'proposed';
 	words?: string | null;
 	/**
 	 * The entry's version the editor compared the proposal with. Defaults to the version it was
@@ -83,21 +81,18 @@ const stale = (wordId: number, now: number, against: number) =>
 	]);
 
 /**
- * An editor accepts an open or proposed suggestion: the proposal is applied with the status they
- * choose and their review, in the batch that records the acceptance. A change to a ruled entry
- * by anyone but the owner is not applied yet: the suggestion becomes `pending`, waiting for a
- * second editor (`agree`).
+ * An editor accepts an open or proposed suggestion, and so confirms the entry it makes: the
+ * proposal is applied in the batch that records the acceptance. A change by anyone but the owner
+ * to an entry that another editor has confirmed is not applied yet: the suggestion becomes
+ * `pending`, waiting for a second editor (`agree`).
  */
 export async function accept(
 	db: D1Database,
 	user: SessionUser | null,
 	id: number,
-	input: AcceptInput,
+	input: AcceptInput = {},
 	options: Options = {}
 ): Promise<Accepted> {
-	if (input.status !== 'ruled' && input.status !== 'proposed') {
-		throw new EditorialError('invalid', ['an accepted entry is ruled or proposed']);
-	}
 	const words = text(input.words, LIMITS.words, 'words');
 	const { result } = await entryErrors(() =>
 		transact(
@@ -120,20 +115,12 @@ export async function accept(
 					const version = input.version ?? s.baseVersion!;
 					if (entry.version !== version) throw stale(entry.word.id, entry.version, version);
 				}
+				const verdict = 'checked';
 				const plan = await planEntryChanges(db, [
-					changeFor(decided, entry, {
-						actor: me.id,
-						status: input.status,
-						reviewBy: me.id,
-						date: dateOf(at)
-					})
+					changeFor(decided, entry, { actor: me.id, verdict, by: [me.id], date: dateOf(at) })
 				]);
-				const set = {
-					decided_by: me.id,
-					decision: words,
-					accept_status: input.status
-				};
-				if (entry && needsSecondEditor(entry.word.status, me)) {
+				const set = { decided_by: me.id, decision: words, verdict };
+				if (entry && needsSecondEditor(entry.word, me)) {
 					return {
 						events: [
 							{
@@ -194,10 +181,10 @@ export async function accept(
 }
 
 /**
- * A second editor agrees to a pending acceptance, and it is applied: the status the first
- * editor chose, reviewed by the first editor, the agreement recorded as `second_by`. The second
- * is anyone at editor or above but the first; the first must still be an editor, and the entry
- * still at the version the first accepted against.
+ * A second editor agrees to a pending acceptance, and it is applied with the first editor's
+ * verdict, which is now both editors', the agreement recorded as `second_by`. The second is anyone
+ * at editor or above but the first; the first must still be an editor, and the entry still at the
+ * version the first accepted against.
  */
 export async function agree(
 	db: D1Database,
@@ -236,11 +223,13 @@ export async function agree(
 				if (entry.version !== s.baseVersion) {
 					throw stale(entry.word.id, entry.version, s.baseVersion!);
 				}
+				const verdict = s.verdict!;
 				const plan = await planEntryChanges(db, [
 					changeFor(s, entry, {
 						actor: me.id,
-						status: s.acceptStatus!,
-						reviewBy: s.decidedBy!,
+						verdict,
+						// To a change the first does not vouch for, the second adds no word of their own.
+						by: verdict === 'unchecked' ? [s.decidedBy!] : [s.decidedBy!, me.id],
 						date: dateOf(nowOf(options))
 					})
 				]);

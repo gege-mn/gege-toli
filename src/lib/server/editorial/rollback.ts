@@ -1,6 +1,6 @@
 import { isReasonCode, type ReasonCode } from '../../content/reasons.ts';
 import type { SessionUser } from '../../session.ts';
-import type { Word } from '../../words.ts';
+import { canonicalWord, type Word } from '../../words.ts';
 import { all, first } from '../db.ts';
 import { EntryError, getEntries, planEntryChanges, type Change } from '../entries.ts';
 import {
@@ -11,7 +11,7 @@ import {
 	type EventDraft,
 	type StoredEvent
 } from '../events.ts';
-import { can, needsSecondEditor } from '../policy.ts';
+import { can } from '../policy.ts';
 import {
 	acting,
 	allow,
@@ -21,9 +21,9 @@ import {
 	nowOf,
 	person,
 	required,
-	reviewFor,
 	type Options
 } from './common.ts';
+import { judged, proposalOf } from './proposal.ts';
 import { LIVE, updateSuggestion, type State } from './suggestions.ts';
 
 /** A rollback is one batch: at most this many entries restored and suggestions rejected. */
@@ -66,9 +66,10 @@ export interface Skip {
 	events: number[];
 	/**
 	 * `changed-later`: someone else changed it after their first change in the window, or they
-	 * did after the window; `ruled`: it is ruled, and changing it needs a second editor.
+	 * did after the window; `confirmed`: it would undo what another editor confirmed, which needs
+	 * a second editor.
 	 */
-	why: 'changed-later' | 'ruled';
+	why: 'changed-later' | 'confirmed';
 	/** The later events that stopped it. */
 	later: number[];
 }
@@ -167,10 +168,6 @@ async function compute(
 			skipped.push({ wordId, events: ids, why: 'changed-later', later });
 			continue;
 		}
-		if (needsSecondEditor(entry.word.status, me)) {
-			skipped.push({ wordId, events: ids, why: 'ruled', later: [] });
-			continue;
-		}
 		const before = await first<{ data: string }>(
 			db,
 			`SELECT data FROM events WHERE word_id = ? AND id < ? AND type IN ${VERSIONS}
@@ -185,11 +182,19 @@ async function compute(
 		} else {
 			const was = (JSON.parse(e0.data) as { from?: number }).from;
 			if (e0.type === 'word.create' && was !== undefined) splitFrom.set(wordId, was);
-			const rest = { ...entry.word };
+			const rest = proposalOf(entry.word);
 			delete rest.replacedBy;
-			delete rest.review;
-			delete rest.variantOf;
-			doc = { ...rest, status: 'rejected', review: reviewFor('rejected', me.id, date) };
+			doc = canonicalWord({ ...judged(rest, null, 'rejected', [me.id], date), id: wordId });
+		}
+		const undone =
+			entry.word.status === 'rejected'
+				? []
+				: (entry.word.reviews ?? []).filter(
+						({ by }) => by !== of && by !== me.id && !doc.reviews?.some((r) => r.by === by)
+					);
+		if (undone.length > 0 && me.role !== 'owner') {
+			skipped.push({ wordId, events: ids, why: 'confirmed', later: [] });
+			continue;
 		}
 		if (created && entry.word.status === 'rejected') {
 			unchanged.push({ wordId, events: ids });
@@ -327,7 +332,8 @@ export async function planRollback(
 /**
  * Rolls back one person's changes over a time window: every entry they changed in it goes back to
  * how it was before their first change there (one they made is rejected), unless someone changed
- * it after them, or it is ruled and this editor is not the owner: those are skipped and listed.
+ * it after them, or it would undo what another editor confirmed and this one is not the owner:
+ * those are skipped and listed.
  * Their undecided suggestions opened in the window, and those they accepted in it that wait for
  * a second editor, are rejected; their comments in it are hidden and their requests in it that wait
  * for a second editor cancelled. One `rollback` event, then the entries' `word.edit` events, then

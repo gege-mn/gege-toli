@@ -5,6 +5,7 @@ export const EVENT_TYPES = [
 	'word.import',
 	'word.create',
 	'word.edit',
+	'word.confirm',
 	'word.split',
 	'suggestion.open',
 	'suggestion.propose',

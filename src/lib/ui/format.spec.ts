@@ -25,7 +25,7 @@ describe('names', () => {
 	it('take roles and statuses from the glossary, in the script on the bichig site', () => {
 		expect(roleLabel('owner', 'en')).toBe('Owner');
 		expect(roleLabel('owner', 'mn-MN')).toBe('Эрхлэгч');
-		expect(statusLabel('ruled', 'mn-MN')).toBe('Шийдсэн');
+		expect(statusLabel('verified', 'mn-MN')).toBe('Баталгаажсан');
 		expect(statusLabel('rejected', 'mn-Mong')).toMatchObject({ twin: 'Хүчингүй' });
 	});
 });

@@ -3,7 +3,7 @@ import type { TextLocale } from './types.ts';
 export const REASON_CODES = [
 	'incorrect',
 	'no-evidence',
-	'contradicts-ruling',
+	'contradicts-confirmed',
 	'duplicate',
 	'not-a-word',
 	'out-of-scope',
@@ -45,13 +45,13 @@ export const REASONS: readonly Reason[] = [
 		}
 	},
 	{
-		code: 'contradicts-ruling',
+		code: 'contradicts-confirmed',
 		reviewer: false,
-		label: { 'mn-MN': 'Шийдвэртэй зөрчилдсөн', en: 'Against a ruling' },
-		roman: 'siidbüritei ǰöričeldüγsen',
+		label: { 'mn-MN': 'Баталсан үгтэй зөрчилдсөн', en: 'Against a confirmed entry' },
+		roman: 'batulaγsan üge-tei ǰöričeldügsen',
 		meaning: {
-			'mn-MN': 'Шийдсэн үгтэй зөрчилдөж байгаа ч шинэ нотолгоо алга.',
-			en: 'It goes against a ruled entry, with no new evidence to reopen it.'
+			'mn-MN': 'Редактор баталсан үгтэй зөрчилдөж байгаа ч шинэ нотолгоо алга.',
+			en: 'It goes against an entry an editor has confirmed, with no new evidence to reopen it.'
 		}
 	},
 	{

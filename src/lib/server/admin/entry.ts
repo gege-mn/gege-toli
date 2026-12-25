@@ -4,7 +4,7 @@ import type { SessionUser } from '../../session.ts';
 import type { Kind, Names, Pos, Word } from '../../words.ts';
 import { getEntry } from '../entries.ts';
 import { listSuggestions, type Proposal } from '../editorial/index.ts';
-import { needsSecondEditor } from '../policy.ts';
+import { confirmedByOthers, needsSecondEditor } from '../policy.ts';
 import { namesOf, type Name } from './people.ts';
 
 // The editor's direct actions on an entry: what the page shows, and the edit
@@ -15,15 +15,18 @@ export interface Waiting {
 	kind: 'new' | 'edit' | 'split';
 	/** The editor who accepted it, waiting for a second. */
 	by: number | null;
-	acceptStatus: string | null;
 	at: string;
 }
 
 export interface EntryAdmin {
 	word: Word;
 	version: number;
-	/** A change by this editor waits for a second editor: the entry is ruled and they are not the owner. */
+	/** Another editor has confirmed it, so a change by this one waits for a second editor. */
 	needsSecond: boolean;
+	/** Another editor has confirmed it. */
+	confirmed: boolean;
+	/** This editor has. */
+	mine: boolean;
 	/** Changes to it accepted by one editor and waiting for a second. */
 	waiting: Waiting[];
 	/** Its live suggestions, of anyone, not yet waiting for a second. */
@@ -46,21 +49,28 @@ export async function entryAdmin(
 		id: s.id,
 		kind: s.kind,
 		by: s.decidedBy,
-		acceptStatus: s.acceptStatus,
 		at: s.decidedAt ?? s.updatedAt
 	}));
 	return {
 		word: entry.word,
 		version: entry.version,
-		needsSecond: needsSecondEditor(entry.word.status, viewer),
+		needsSecond: needsSecondEditor(entry.word, viewer),
+		confirmed: confirmedByOthers(entry.word, viewer),
+		mine: hasConfirmed(entry.word, viewer),
 		waiting,
 		open: open.items.length,
-		names: await namesOf(db, [...waiting.map((w) => w.by), entry.word.review?.by])
+		names: await namesOf(db, [
+			...waiting.map((w) => w.by),
+			...(entry.word.reviews ?? []).map((r) => r.by)
+		])
 	};
 }
 
-/** The edit form's fields as the page fills them from an entry. */
-export function formOf(word: Word): Record<string, string> {
+const hasConfirmed = (word: Word, editor: SessionUser) =>
+	word.status !== 'rejected' && word.reviews?.some((r) => r.by === editor.id) === true;
+
+/** The edit form's fields as the page fills them from an entry for `editor`. */
+export function formOf(word: Word, editor: SessionUser): Record<string, string> {
 	return {
 		roman: word.roman,
 		cyrillic: word.cyrillic.join('\n'),
@@ -71,7 +81,7 @@ export function formOf(word: Word): Record<string, string> {
 		names: word.names?.[0] ?? '',
 		misspellings: (word.misspellings ?? []).map((m) => m.roman).join('\n'),
 		unstableN: word.unstableN ? 'on' : '',
-		status: word.status === 'rejected' ? 'proposed' : word.status
+		confirm: hasConfirmed(word, editor) ? 'on' : ''
 	};
 }
 

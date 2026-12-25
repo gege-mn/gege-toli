@@ -224,7 +224,7 @@ export const eventsBySubject = (db: D1Database, subject: number, options: PageOp
 	paged(db, 'subject = ? AND ', [subject], options);
 
 /** What changes an entry, as `/changes` and its feed list them; imports are the seed, not changes. */
-export const WORD_CHANGES = ['word.create', 'word.edit', 'word.split'] as const;
+export const WORD_CHANGES = ['word.create', 'word.edit', 'word.confirm', 'word.split'] as const;
 /** The events that carry an entry's whole doc: each is one of its versions. */
 export const WORD_EVENTS = ['word.import', ...WORD_CHANGES] as const;
 /** Event types as an SQL list, `('a', 'b')`: constants, never input. */

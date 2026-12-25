@@ -44,7 +44,10 @@
 			<Act label={m.ed_openIt} href={localize(`/suggestions/${data.open}`)} />
 		</Notice>
 	{:else}
-		{#if data.status === 'ruled'}<Notice tone="info" text={m.ed_ruledNote} />{/if}
+		{#if data.status === 'checked' || data.status === 'verified'}<Notice
+				tone="info"
+				text={m.ed_confirmedNote}
+			/>{/if}
 		{#if data.status === 'rejected'}<Notice tone="warning" text={m.ed_rejectedNote} />{/if}
 		<WordForm
 			base={data.base}

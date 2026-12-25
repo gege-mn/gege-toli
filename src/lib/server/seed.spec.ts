@@ -17,7 +17,7 @@ const w = (id: number, roman: string, over: Partial<Word> = {}): Word => ({
 	roman,
 	cyrillic: ['уул'],
 	kind: 'stem',
-	status: 'unreviewed',
+	status: 'unchecked',
 	...over
 });
 const review = { by: 1, date: '2026-11-27', basis: 'reviewed' } as const;
@@ -28,12 +28,12 @@ const files = new Map([
 	[
 		'ga.jsonl',
 		lines(
-			w(4, 'gar', { status: 'rejected', review, replacedBy: 3 }),
+			w(4, 'gar', { status: 'rejected', reviews: [review], replacedBy: 3 }),
 			w(3, 'ger', {
 				cyrillic: ['гэр'],
-				status: 'ruled',
+				status: 'checked',
 				misspellings: [{ roman: 'gir', bichig: toScript('gir') }],
-				review
+				reviews: [review]
 			})
 		)
 	],
@@ -67,7 +67,7 @@ describe('seed', () => {
 		expect(a).toMatchObject({ words: 4, contributors: 2 });
 		expect(a.head).toEqual({
 			id: 4,
-			hash: '9eb9e01661524367cd9173f5017206d88d974df9d3e1d856382aa83485da8f01'
+			hash: '0e80a1f6b4bc2bf2071756170199cd85c5d25cee8bd7e4bf807821fe7b8c339c'
 		});
 	});
 
@@ -76,9 +76,8 @@ describe('seed', () => {
 		await db.batch(statements.map((s) => db.prepare(s)));
 
 		expect(await verifyChain(db)).toEqual({ ok: true, checked: 4, head });
-		// The same first event as the full data, whose hash is checked in hash.spec.ts.
 		expect((await getEvent(db, 1))?.hash).toBe(
-			'06bb4b74ec577f80771042832a2108b6e98036d1cda573c75ed6a8e3dd8dcbf6'
+			'1882cda5fec519bab912c7cccf32e2a4a24e878dd722434101116c5bf6dd4f54'
 		);
 		const events = await all<{ id: number; word_id: number; data: string; at: string }>(
 			db,
@@ -106,9 +105,9 @@ describe('seed', () => {
 		});
 		expect((await getEntry(db, 3))?.lastEvent).toBe(4);
 		expect(await counts(db)).toEqual({
-			ruled: 1,
-			proposed: 0,
-			unreviewed: 2,
+			verified: 0,
+			checked: 1,
+			unchecked: 2,
 			rejected: 1,
 			total: 4,
 			words: 3,

@@ -150,7 +150,7 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 | `/admin/people`           | editor+   | people by number or name, role and block                                                    |
 | `/admin/people/[n]`       | editor+   | a person's roles, work, thresholds, and what the viewer may do to them                      |
 | `/admin/rollback`         | editor+   | one person's changes in a window: the dry run, then the run                                 |
-| `/admin/entry/[id]`       | editor+   | an editor's own edit, rule and reject of an entry; `/w/[id]` links it for editors           |
+| `/admin/entry/[id]`       | editor+   | an editor confirms, edits or rejects an entry; `/w/[id]` links it for editors               |
 
 The admin pages:
 
@@ -207,8 +207,7 @@ The texts, the downloads and the contributors:
   is `snapshots/<month>/<name>` in R2, and `/dl/<month>/SHA256SUMS` beside it.
 - `/contributors` and `/u/[n]` read `src/lib/server/people.ts`. Its counts are
   kept simple: accepted suggestions are the `suggestion.accept` events on
-  suggestions the person opened, reviews the entries whose `review.by` is
-  theirs, changes every event they made but `word.import`, counted and
+  suggestions the person opened, reviews their rows in `reviews`, changes every event they made but `word.import`, counted and
   listed from `events_actor_type` (`0007`) by the other types named, so
   contributor 1's imports are never read. Someone shown by
   number is given to the page as their number only: no name, role, joined day
@@ -217,8 +216,8 @@ The texts, the downloads and the contributors:
   shown in `/log` and written to the export's event files, and the chain
   cannot hide one of its events. The terms and the privacy page say so.
   A profile shows only the counts that are not zero, the days the person
-  reviewed on (`reviewDays`, from `words_review_by`: how many entries each
-  day, and how many of them are ruled or rejected now) and, for the person
+  reviewed on (`reviewDays`, from `reviews_actor`: how many entries each
+  day) and, for the person
   who made it, the import the dictionary began with; someone who has done
   nothing gets one empty line.
 - The seed's import is read as one thing, not as a change to each entry:
@@ -305,8 +304,8 @@ CREATE TABLE words (
   id          INTEGER PRIMARY KEY,          -- the permanent number
   doc         TEXT NOT NULL,                -- JSON.stringify(Word), canonical field order
   bichig      TEXT NOT NULL,
-  status      TEXT NOT NULL,                -- ruled | proposed | unreviewed | rejected
-  needs_split INTEGER NOT NULL DEFAULT 0,   -- 1 when it has several Cyrillic headwords and is not ruled
+  status      TEXT NOT NULL,                -- verified | checked | unchecked | rejected
+  needs_split INTEGER NOT NULL DEFAULT 0,   -- 1 when it has several Cyrillic headwords and is unchecked
   version     INTEGER NOT NULL DEFAULT 1,   -- bumped on every change; optimistic locking
   last_event  INTEGER NOT NULL,             -- events.id of its latest change
   updated_at  TEXT NOT NULL
@@ -413,7 +412,7 @@ CREATE TABLE suggestions (
   kind          TEXT NOT NULL,                -- new | edit | split
   actor         INTEGER NOT NULL,
   base_version  INTEGER,                      -- words.version it was written, or last accepted, against
-  proposal      TEXT NOT NULL,                -- JSON: the proposed Word without id, status and review; split: { keep, into }
+  proposal      TEXT NOT NULL,                -- JSON: the proposed Word without id, status and reviews; split: { keep, into }
   evidence      TEXT,                         -- where the spelling is attested
   comment       TEXT,
   state         TEXT NOT NULL DEFAULT 'open', -- open | proposed | pending | accepted | rejected | withdrawn
@@ -421,8 +420,8 @@ CREATE TABLE suggestions (
   decided_by    INTEGER,
   decided_at    TEXT,
   decision      TEXT,                         -- the decider's words
-  accept_status TEXT,                         -- the status the entry takes when it is applied
-  second_by     INTEGER,                      -- the second editor, for changes to ruled entries
+  verdict       TEXT,                         -- checked | unchecked | rejected: what who accepted it says of the entry
+  second_by     INTEGER,                      -- the second editor, for changes to entries others confirmed
   created_at    TEXT NOT NULL,
   updated_at    TEXT NOT NULL
 );
@@ -475,11 +474,18 @@ CREATE TABLE blocks (                         -- who blocked and unblocked whom;
 CREATE INDEX blocks_subject ON blocks (subject, id);
 ```
 
-`0004_people.sql`, for the contributors' pages:
+`0004_people.sql`, for the contributors' pages: who confirmed or rejected each
+entry, as its `reviews` say. The entries layer writes an entry's rows with it.
 
 ```sql
-CREATE INDEX words_review_by ON words (json_extract(doc, '$.review.by'))
-  WHERE json_extract(doc, '$.review.by') IS NOT NULL;
+CREATE TABLE reviews (
+  word_id INTEGER NOT NULL,
+  actor   INTEGER NOT NULL,                   -- users.id
+  date    TEXT NOT NULL,                      -- YYYY-MM-DD
+  PRIMARY KEY (word_id, actor)
+) WITHOUT ROWID;
+CREATE INDEX reviews_actor ON reviews (actor, date, word_id);
+CREATE INDEX reviews_date ON reviews (date, actor);
 ```
 
 `0005_admin.sql`, for the admin pages:
@@ -514,19 +520,13 @@ CREATE INDEX words_replaced_by ON words (json_extract(doc, '$.replacedBy'))
   WHERE json_extract(doc, '$.replacedBy') IS NOT NULL;
 ```
 
-`0008_ordered.sql`, for the contributors' pages and the sitemap: the entries of
-a status, and those a person reviewed, in the order of their review from the
-index alone, and the sitemap index without reading every entry's text. It
-replaces `words_status` and `words_review_by`. `src/lib/server/plans.spec.ts`
-asks SQLite how it runs every query of the public pages, and fails on one that
+`0008_ordered.sql`, for the sitemap: its index without reading every entry's
+text. `src/lib/server/plans.spec.ts` asks SQLite how it runs every query of the public pages, and fails on one that
 reads a large table row by row. What is left to read whole is counting:
 `counts` goes through `words_status` once for about and download, and
 `partCounts` through `words_tally` once for home.
 
 ```sql
-CREATE INDEX words_status ON words (status, json_extract(doc, '$.review.date'));
-CREATE INDEX words_review_by ON words (json_extract(doc, '$.review.by'), json_extract(doc, '$.review.date'))
-  WHERE json_extract(doc, '$.review.by') IS NOT NULL;
 CREATE INDEX words_updated ON words (updated_at, status);
 ```
 
@@ -608,6 +608,7 @@ and an entry's `version` check cannot be outrun.
 | `word.import`         | yes   | `{ doc }`: the entry as imported                         |
 | `word.create`         | yes   | `{ doc, from? }`: `from` is the entry it was split from  |
 | `word.edit`           | yes   | `{ doc, version }`: the entry after the change           |
+| `word.confirm`        | yes   | `{ doc, version }`: the entry with one more confirmation |
 | `word.split`          | yes   | `{ doc, into: id }`: this entry after, and the new one's |
 | `suggestion.open`     | maybe | `{ kind, proposal, version? }`                           |
 | `suggestion.propose`  | maybe | `{}`                                                     |
@@ -622,8 +623,8 @@ stays, then `word.create` with `from` for the new one.
 
 `suggestion.open` of an edit or a split carries the entry's version it was
 written against. `suggestion.accept` is `{}` when it applies the change,
-`{ pending: true, version }` when an editor accepts a change to a ruled entry
-and it waits for a second editor, and `{ second: true }` from the second
+`{ pending: true, version }` when an editor accepts a change to an entry
+another has confirmed and it waits for a second editor, and `{ second: true }` from the second
 editor, whose acceptance applies it. Applying a suggestion appends the entry's
 events first and the `suggestion.accept` after them, in one batch.
 `role.change` carries `first`, the editor who asked, when a second editor
@@ -674,14 +675,14 @@ across files, every hash recomputed, `actor`, `subject` and `word` resolving.
 | suggest a change or a new entry, vote, comment                          |      ✓      |    ✓     |   ✓    |   ✓   |
 | withdraw their own open suggestion                                      |      ✓      |    ✓     |   ✓    |   ✓   |
 | mark a suggestion `proposed`; reject spam or duplicates; hide a comment |             |    ✓     |   ✓    |   ✓   |
-| accept or reject any suggestion; edit, rule, reject or split an entry   |             |          |   ✓    |   ✓   |
+| accept or reject any suggestion; confirm, edit, reject or split entries |             |          |   ✓    |   ✓   |
 | roll back a person's changes over a time window                         |             |          |   ✓    |   ✓   |
 | promote a contributor to reviewer                                       |             |          |   ✓    |   ✓   |
 | make an editor (with a second editor), demote, block                    |             |          |   ✓    |   ✓   |
 | anything, alone                                                         |             |          |        |   ✓   |
 
-- An entry that is `ruled` changes only when a second editor agrees
-  (`second_by`), unless the owner does it. Making an editor, and demoting or
+- An entry that someone else has confirmed changes only when a second editor
+  agrees (`second_by`), unless the owner does it (`needsSecondEditor`). Making an editor, and demoting or
   blocking one, also waits for a second editor, so that no single editor can
   remove the others; so does unblocking an editor, which gives one back. The
   second is always someone other than the first.
@@ -861,8 +862,8 @@ to Cyrillic first.
 
 Entries matched equally well stand by their standing
 (`src/lib/search/standing.ts`), one number for each entry: ordinary words, then
-places, state bodies and people; people by how many bear the name; then `ruled`,
-`proposed` and the rest. So `бат` gives the word before the name, and
+places, state bodies and people; people by how many bear the name; then `verified`,
+`checked` and the rest. So `бат` gives the word before the name, and
 `батмэнд`, which no word is written like, the name first.
 
 - `src/lib/search/keys.ts` writes an entry's keys (`searchKeys`, from
@@ -914,7 +915,7 @@ places, state bodies and people; people by how many bear the name; then `ruled`,
   spelling or misspelling as typed, or a romanization turned into script and
   matched as bichig; one hit is the redirect, several a list. A rejected hit
   whose replacement is also a hit is not a choice of its own: `ийм` names the
-  ruled `eimü` and the rejected `iimü` that points to it, and goes to `eimü`,
+  checked `eimü` and the rejected `iimü` that points to it, and goes to `eimü`,
   whose page lists `iimü` under "Replaces".
 - `/api/suggest?q=` (`src/lib/server/suggest.ts`) gives at most ten live
   entries, exact and prefix matches only, as `{ items: [{ id, bichig, roman,
@@ -955,7 +956,7 @@ cyrillic, match, text?, names?, short?, en?, gist? }] }`, `cyrillic`
   those counts (`src/lib/server/today.ts`). `day_words` lists the words fit to be
   one: ordinary single words with a first sense of 15 to 140 characters that is
   not marked old or coarse and does not only send the reader to another word;
-  the ruled ones, and those of the next standing too while there are fewer than
+  the verified ones, and those of the next standing too while there are fewer than
   1,000. Each Ulaanbaatar day (`dayOf`) takes the next, so that none comes
   twice until all have; a word rejected since the seed gives its day to one an
   eighth of the list further on.
@@ -1091,14 +1092,14 @@ text or bytes; the cron handler reads D1, calls them, and writes R2.
   `short`, `en`, `kind`, `pos`, `names`, `code`, `within`, `origin`, `bearers`,
   `status`, `misspellings` (their bichig), `unstableN` (`true` or empty),
   `variantOf`, `review_by`, `review_date`, `review_basis`, `replacedBy`; the
-  items of a list are joined with `"; "`. Invisible characters are real
+  items of a list are joined with `"; "`, so the three of the reviews line up. Invisible characters are real
   characters, not escapes: the file is a download for matching text, never
   committed.
 - SQLite (`sqlite.ts`, sql.js): tables `meta (key, value)`; `words`, one row an
   entry with its single values (`en`, `code`, `bearers`, `unstable_n` 0 or 1,
-  `variant_of`, `review_by`, `review_date`, `review_basis`, `replaced_by`); one
-  for each list, keyed by entry: `cyrillic` and `short` (`word_id`, `position`,
-  `spelling`), `names` (`word_id`, `name_of`), `lies_in` (`word_id`, `place_id`:
+  `variant_of`, `replaced_by`); one for each list, keyed by entry: `cyrillic` and
+  `short` (`word_id`, `position`, `spelling`), `reviews` (`word_id`, `position`,
+  `contributor`, `date`, `basis`), `names` (`word_id`, `name_of`), `lies_in` (`word_id`, `place_id`:
   the entry's `within`), `origin` (`word_id`, `position`, `lang`) and
   `misspellings` (`word_id`, `bichig`, `roman`); and `contributors` (`id`,
   `name` as JSON, and the full name in `bichig`, `cyrillic` and `latin`).
@@ -1156,7 +1157,7 @@ event. Refusals are `EditorialError` with a code (`forbidden`, `not-found`,
 
 ### Suggestions
 
-A suggestion proposes a `Word` without `id`, `status` and `review`: a new
+A suggestion proposes a `Word` without `id`, `status` and `reviews`: a new
 entry (`kind` `new`) or a change to one (`edit`, written against the entry's
 `version`, kept as `base_version`). It must pass `wordProblems` and the rules
 across entries that `changeEntry` applies, as if accepted, and differ from the
@@ -1189,14 +1190,14 @@ carry them at all.
 
 States:
 
-| state       | means                                                            |
-| ----------- | ---------------------------------------------------------------- |
-| `open`      | waiting                                                          |
-| `proposed`  | a reviewer endorsed it (not their own)                           |
-| `pending`   | an editor accepted a change to a ruled entry; waits for a second |
-| `accepted`  | applied: the entry changed in the same batch                     |
-| `rejected`  | with a reason code, and words for `other`                        |
-| `withdrawn` | by its author while undecided                                    |
+| state       | means                                                                              |
+| ----------- | ---------------------------------------------------------------------------------- |
+| `open`      | waiting                                                                            |
+| `proposed`  | a reviewer endorsed it (not their own)                                             |
+| `pending`   | an editor accepted a change to an entry someone else confirmed; waits for a second |
+| `accepted`  | applied: the entry changed in the same batch                                       |
+| `rejected`  | with a reason code, and words for `other`                                          |
+| `withdrawn` | by its author while undecided                                                      |
 
 - `open` → `proposed` (reviewer+), → `accepted` or `pending` (editor), →
   `rejected` (editor any code; reviewer `spam` or `duplicate`, not on
@@ -1204,16 +1205,16 @@ States:
   `rejected` (an editor), → `withdrawn` only by an author who is also the
   editor who accepted it (their own direct change). Nobody rejects their own
   suggestion; they withdraw it.
-- Accepting applies the proposal through the entries layer with the status the
-  editor chooses (`ruled` or `proposed`) and `review { by: editor, date,
-basis: 'reviewed' }`, against `base_version`. If the entry has moved since,
-  it is refused as `stale`; the editor compares again and accepts with the
-  entry's current `version`.
-- A change to a ruled entry accepted by anyone but the owner becomes
-  `pending`: `decided_by` is the first editor, `accept_status` the status
-  chosen, `base_version` the version accepted against. Nothing changes in the
-  entry. `agree` by another editor (or the owner) applies it, reviewed by the
-  first editor, and sets `second_by`. The first editor cannot agree, nor accept
+- Accepting applies the proposal through the entries layer against
+  `base_version`, and is the editor's confirmation of the entry as it then
+  reads. If the entry has moved since, it is refused as `stale`; the editor
+  compares again and accepts with the entry's current `version`.
+- A change to an entry that someone other than the editor has confirmed becomes
+  `pending`, unless the owner accepts it: `decided_by` is the first editor,
+  `verdict` what they say of the entry (`checked` when they confirm it,
+  `unchecked` when they do not, `rejected`), `base_version` the version accepted
+  against. Nothing changes in the entry. `agree` by another editor (or the owner)
+  applies it, sets `second_by`, and confirms the entry for both of them. The first editor cannot agree, nor accept
   again, and neither can the suggestion's author (`same-editor`): the change
   would rest on one editor's judgment besides their own. The second is refused
   if the entry moved since (`stale`) or the first is no longer an active
@@ -1229,17 +1230,34 @@ basis: 'reviewed' }`, against `base_version`. If the entry has moved since,
   event), and, for an undecided one whose entry has moved, against the entry
   as it stands.
 
+### Statuses
+
+`status` follows from `reviews`, the editors who have confirmed the entry, each
+once, by date (`standingWith` in `src/lib/words.ts`; the checks hold the two
+together): nobody, `unchecked`; one or two, `checked`; `VERIFIED_BY` (three) or
+more, `verified`. The reviews of a `rejected` entry are who rejected it. A
+review's `basis` is `reviewed`, or `rule` for an entry approved by a general
+rule without a look at each; only the first list has those, and an editor's own
+look turns theirs into `reviewed`.
+
+- `confirmEntry` adds the editor's own confirmation, a `word.confirm`: at once,
+  waiting for nobody, without a reason, once an editor.
+- A change to how a word is written (`bichig` or `cyrillic`) ends every
+  confirmation but those of the editors who make it; a change to anything else
+  leaves them (`judged` in `editorial/proposal.ts`).
+- An edit says whether its editor confirms the entry as they leave it
+  (`confirm`); one who does not takes back their own earlier word.
+
 ### Direct editor actions
 
-An editor edits (words and status together), rules, rejects (with an optional
-`replacedBy`) or splits an entry without a suggestion, each with a reason and
-the version they looked at. On an entry that is not ruled, or by the owner,
-it applies at once. On a ruled entry by an editor it is filed as a suggestion
-by that editor (`kind` `edit`, or `split` with `proposal` `{ keep, into }`),
+An editor edits, rejects (with an optional `replacedBy`) or splits an entry
+without a suggestion, each with a reason and the version they looked at. On an
+entry that nobody else has confirmed, or by the owner, it applies at once. On
+one that someone else has confirmed it is filed as a suggestion by that editor (`kind` `edit`, or `split` with `proposal` `{ keep, into }`),
 already accepted by them and `pending`: `suggestion.open` and
 `suggestion.accept { pending: true }` in one batch. A second editor's `agree`
 applies it as above. A split needs at least two Cyrillic headwords, gives each
-part some of them and none to both, and gives both parts one status. The part
+part some of them and none to both, and confirms both parts. The part
 that stays keeps all else the entry says; the new one takes its `names`,
 `code`, `within`, `origin` and `unstableN` (`splitParts`), but not its
 abbreviations, English name or count of bearers, since nobody has said which
@@ -1284,10 +1302,11 @@ opened or accepted. For each entry with such an event in the window:
 
 - someone else changed it after their first change there, or they did after
   the window: skipped (`changed-later`), with those later events;
-- it is ruled and the editor is not the owner: skipped (`ruled`); a ruled
-  entry changes only with a second editor, so that is done by hand;
+- it would undo the confirmation of someone other than the person rolled back and
+  the editor doing it, and that editor is not the owner: skipped (`confirmed`);
+  that takes a second editor, so it is done by hand;
 - otherwise it is restored to its doc just before their first change in the
-  window (exactly, review and all), or, if they made it, rejected, pointing to
+  window (exactly, reviews and all), or, if they made it, rejected, pointing to
   the entry it was split from when that one stays live; if it already is so,
   nothing is written.
 
@@ -1438,7 +1457,7 @@ the history.
   (`2026.11.28 17:05`), all from `src/lib/shell/numbers.ts`. A day is always
   Ulaanbaatar's (`dayOf` in `src/lib/day.ts`), never the start of an ISO time:
   what a page shows, the day a person joined, the day a review is dated
-  (`review.date`). Moments stay whole and in UTC wherever a machine reads them
+  (the `date` of one of its `reviews`). Moments stay whole and in UTC wherever a machine reads them
   (an event's `at`, `<time datetime>`, the feed, the sitemap, `head.json`),
   and so do the names of the snapshots. There are no Mongolian digits and no
   upright numbers in a column; `text.ts` leaves digits as they are. Numbers and

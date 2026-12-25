@@ -2,20 +2,19 @@ import { expect, it } from 'vitest';
 import type { Word } from '../words.ts';
 import { standing, TEXT_SPAN, textNumber } from './standing.ts';
 
-const entry = (over: Partial<Word> = {}) => ({ id: 1, status: 'unreviewed', ...over }) as Word;
+const entry = (over: Partial<Word> = {}) => ({ id: 1, status: 'unchecked', ...over }) as Word;
 
 it('puts words first, then places, bodies and people, the most borne first, and rejected last', () => {
-	const review = { by: 1, date: '2026-12-24', basis: 'reviewed' } as const;
 	const order = [
-		entry({ status: 'ruled', review }),
-		entry({ status: 'proposed' }),
+		entry({ status: 'verified' }),
+		entry({ status: 'checked' }),
 		entry(),
-		entry({ status: 'rejected', review }),
+		entry({ status: 'rejected' }),
 		entry({ names: ['country'] }),
-		entry({ names: ['body'], status: 'ruled', review }),
+		entry({ names: ['body'], status: 'checked' }),
 		entry({ names: ['person'], bearers: 2_000_000 }),
 		entry({ names: ['person'], bearers: 900 }),
-		entry({ names: ['person'], bearers: 899, status: 'ruled', review }),
+		entry({ names: ['person'], bearers: 899, status: 'checked' }),
 		entry({ names: ['person'], bearers: 899 }),
 		entry({ names: ['person'] })
 	].map(standing);

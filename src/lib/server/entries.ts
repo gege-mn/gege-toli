@@ -40,11 +40,11 @@ const fromRow = (r: WordRow): Entry => ({
 });
 
 /**
- * Several Cyrillic headwords may be several words, until someone rules on it. Those of a proper
- * name are the ways one name is written.
+ * Several Cyrillic headwords may be several words, until an editor confirms that they are not.
+ * Those of a proper name are the ways one name is written.
  */
 const needsSplit = (w: Word) =>
-	w.cyrillic.length > 1 && w.status !== 'ruled' && w.names === undefined;
+	w.cyrillic.length > 1 && w.status === 'unchecked' && w.names === undefined;
 
 export const WORD_COLUMNS = [
 	'id',
@@ -86,7 +86,13 @@ export const TEXT_COLUMNS = ['rowid', 'text'] as const;
 /** The entry's search_text row, in TEXT_COLUMNS order. */
 export const textRow = (w: Word): Value[] => [textNumber(w), searchText(w)];
 
-/** What writes an entry's rows in words, search_keys and search_text: a new one, or a change. */
+export const REVIEW_COLUMNS = ['word_id', 'actor', 'date'] as const;
+
+/** The entry's reviews rows, in REVIEW_COLUMNS order. */
+export const reviewRows = (w: Word): Value[][] =>
+	(w.reviews ?? []).map(({ by, date }) => [w.id, by, date]);
+
+/** What writes an entry's rows, in words and in what is drawn from it: a new one, or a change. */
 function writeStatements(
 	db: D1Database,
 	w: Word,
@@ -120,7 +126,9 @@ function writeStatements(
 		),
 		prepare(db, 'DELETE FROM search_keys WHERE word_id = ?', [w.id]),
 		...insertRows(db, 'search_keys', KEY_COLUMNS, keyRows(w)),
-		...insertRows(db, 'search_text', TEXT_COLUMNS, [textRow(w)])
+		...insertRows(db, 'search_text', TEXT_COLUMNS, [textRow(w)]),
+		prepare(db, 'DELETE FROM reviews WHERE word_id = ?', [w.id]),
+		...insertRows(db, 'reviews', REVIEW_COLUMNS, reviewRows(w))
 	];
 }
 
@@ -200,7 +208,8 @@ export type Change =
 			suggestionId?: number | null;
 	  }
 	| {
-			type: 'word.edit';
+			/** A confirmation changes only who stands behind the entry. */
+			type: 'word.edit' | 'word.confirm';
 			actor: number;
 			id: number;
 			doc: WordInput;
@@ -294,9 +303,9 @@ async function crossProblems(
 			if (itself || !target || setOf(target) !== 'places')
 				out.push(`within ${place}, which is not another place`);
 		}
-		if (w.review) {
-			const by = await first(db, 'SELECT id FROM users WHERE id = ?', w.review.by);
-			if (!by) out.push(`reviewed by contributor ${w.review.by}, who does not exist`);
+		for (const { by } of w.reviews ?? []) {
+			if (!(await first(db, 'SELECT id FROM users WHERE id = ?', by)))
+				out.push(`reviewed by contributor ${by}, who does not exist`);
 		}
 		if (was) {
 			for (const { word: other } of await entriesWhere(db, `${VARIANT_OF} = ?`, w.id)) {
@@ -436,9 +445,9 @@ export async function planEntryChanges(
 			data:
 				change.type === 'word.create'
 					? { doc: main }
-					: change.type === 'word.edit'
-						? { doc: main, version }
-						: { doc: main, into: into?.id }
+					: change.type === 'word.split'
+						? { doc: main, into: into?.id }
+						: { doc: main, version }
 		});
 		if (into) {
 			events.push({
@@ -471,8 +480,8 @@ export async function planEntryChanges(
 }
 
 /**
- * Creates, edits or splits an entry: validated alone and against the others, written to words,
- * search_keys and search_text with its event in one batch. A stale `expectedVersion` is a
+ * Creates, edits, confirms or splits an entry: validated alone and against the others, written to
+ * words and what is drawn from it with its event in one batch. A stale `expectedVersion` is a
  * conflict, and so is an entry that changed while this one was being written.
  */
 export async function changeEntry(

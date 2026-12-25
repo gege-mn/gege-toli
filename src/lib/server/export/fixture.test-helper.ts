@@ -33,7 +33,7 @@ export function fixture(perFile = 25) {
 	for (const file of ['a.jsonl', 'cha.jsonl', 'na.jsonl', 'qa.jsonl', 'e.jsonl']) {
 		const here = lines.filter((l) => l.file === file);
 		here.slice(0, perFile).forEach((l) => chosen.add(l.id));
-		for (const status of ['ruled', 'proposed', 'rejected']) {
+		for (const status of ['checked', 'rejected']) {
 			here
 				.filter((l) => l.status === status)
 				.slice(0, 5)

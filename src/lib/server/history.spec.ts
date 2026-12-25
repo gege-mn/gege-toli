@@ -23,7 +23,7 @@ let dispose: () => Promise<void>;
 beforeAll(async () => ({ db, dispose } = await freshDb()));
 afterAll(() => dispose());
 
-// ийм (ruled, with misspellings), iimü (rejected, replaced by ийм), чамайгаа (rejected, replaced
+// ийм (checked, with misspellings), iimü (rejected, replaced by ийм), чамайгаа (rejected, replaced
 // by 46541), а/аа (several headwords), цаас (an unstable н).
 const IDS = [3230, 4786, 46526, 46541, 1, 45355];
 
@@ -69,7 +69,7 @@ describe('people', () => {
 });
 
 describe('entryContext', () => {
-	it('gives a ruled entry its reviewer and nothing to replace it', async () => {
+	it('gives a checked entry its reviewer and nothing to replace it', async () => {
 		const entry = await getEntry(db, 3230);
 		const context = await entryContext(db, entry!);
 		expect(context.replacement).toBeNull();
@@ -79,7 +79,7 @@ describe('entryContext', () => {
 
 	it('links a rejected entry to the one that replaced it', async () => {
 		const context = await entryContext(db, (await getEntry(db, 4786))!);
-		expect(context.replacement).toMatchObject({ id: 3230, roman: 'eimü', status: 'ruled' });
+		expect(context.replacement).toMatchObject({ id: 3230, roman: 'eimü', status: 'checked' });
 		expect(context.onward).toBeNull();
 	});
 
@@ -108,7 +108,7 @@ describe('entryContext', () => {
 				roman: cyr.roman,
 				cyrillic: ['цаасан'],
 				kind: 'form',
-				status: 'unreviewed'
+				status: 'unchecked'
 			}
 		});
 		const context = await entryContext(db, (await getEntry(db, 45355))!);
@@ -143,7 +143,7 @@ describe('entryHistory', () => {
 			'kind',
 			'status',
 			'misspellings',
-			'review'
+			'reviews'
 		]);
 		expect(events[2].at).toBe('2026-11-27T00:00:00.000Z');
 		expect(events[0].id).toBeGreaterThan(events[1].id);

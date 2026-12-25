@@ -4,7 +4,7 @@ export const policy: Record<'mn-MN' | 'en', Page> = {
 	'mn-MN': {
 		title: 'Редакцийн бодлого',
 		description: 'Үгийн бичлэгийг хэн, яаж шийддэг вэ?',
-		updated: '2026-12-24',
+		updated: '2026-12-25',
 		body: `Үгийн бичлэгийг хэн, яаж шийддгийг энд бичлээ. Дүрэм бүх хүнд, тэр дундаа редактор, эрхлэгчид адилхан үйлчилнэ.
 
 ## Толинд юу ордог вэ?
@@ -15,7 +15,7 @@ export const policy: Record<'mn-MN' | 'en', Page> = {
 
 - **Оролцогч**: нэвтэрсэн хэн бүхэн. Засвар, шинэ үг санал болгоно. Бусдын саналыг дэмжиж эсвэл эсэргүүцэж, сэтгэгдэл бичнэ. Нээлттэй байгаа саналаа буцааж авч болно.
 - **Хянагч**: оролцогчийн хийдэг бүхнээс гадна нотолгоог нь шалгасан саналыг редакторт дэвшүүлнэ. Спам, давхардсан саналаас татгалзаж, дүрэм зөрчсөн сэтгэгдлийг нууна.
-- **Редактор**: аль ч саналыг хүлээн авч эсвэл татгалзана. Үгийг засаж, шийдэж, хүчингүй болгож, салгана. Хэн нэгний өөрчлөлтийг буцаана. Оролцогчийг хянагч болгоно. Өөр нэг редактортой хамт шинэ редактор томилно. Эрх бууруулж, хориглоно. Ийм үйлдэл хийхийн өмнө сүүлийн 12 цагийн дотор нэвтрэх түлхүүрээрээ (passkey) баталгаажуулсан байна.
+- **Редактор**: аль ч саналыг хүлээн авч эсвэл татгалзана. Үгийг засаж, баталж, хүчингүй болгож, салгана. Хэн нэгний өөрчлөлтийг буцаана. Оролцогчийг хянагч болгоно. Өөр нэг редактортой хамт шинэ редактор томилно. Эрх бууруулж, хориглоно. Ийм үйлдэл хийхийн өмнө сүүлийн 12 цагийн дотор нэвтрэх түлхүүрээрээ (passkey) баталгаажуулсан байна.
 - **Эрхлэгч**: сайтыг ажиллуулдаг 1 дугаартай оролцогч. Ганцаараа юу ч хийж чадна, гэхдээ үйлдэл нь бусдынх шиг бүртгэлд орно.
 
 ## Санал яаж шийдвэр болдог вэ?
@@ -23,7 +23,7 @@ export const policy: Record<'mn-MN' | 'en', Page> = {
 1. Засвар эсвэл шинэ үг санал болгоно. Санал нээлттэй, хэн ч харна.
 2. Бусад нь дэмжиж, эсэргүүцэж, сэтгэгдэл бичнэ. Энэ бол санал бодол, шийдвэр биш: редакторт тус болох ч олонх нь шийддэггүй.
 3. Нотолгоог нь шалгасан хянагч саналыг редакторт дэвшүүлнэ.
-4. Редактор саналыг хүлээн авбал үг өөрчлөгдөнө. Тэр үед үгийг шийдэж ч болно. Татгалзвал шалтгааныг нь доорх жагсаалтаас сонгож, хүсвэл тайлбар бичнэ. Санал гаргасан хүн хоёуланг нь харна.
+4. Редактор саналыг хүлээн авбал үг өөрчлөгдөж, тэр редактор үгийг баталсанд тооцогдоно. Татгалзвал шалтгааныг нь доорх жагсаалтаас сонгож, хүсвэл тайлбар бичнэ. Санал гаргасан хүн хоёуланг нь харна.
 5. Нээлттэй байгаа саналаа хүссэн үедээ буцааж авна.
 
 Алхам бүр өөрчлөлтийн бүртгэлд орно. Дэмжлэг, сэтгэгдэл нийтэд ил ч бүртгэлийн гинжинд ордоггүй.
@@ -37,15 +37,17 @@ export const policy: Record<'mn-MN' | 'en', Page> = {
 - Сурах бичиг, зөв бичих дүрмийн ном.
 - Онлайнаар уншсан бол холбоос.
 
-«Би ингэж бичдэг» гэдэг нь сул нотолгоо. Үүнийг бичиж болно, гэхдээ редактор бага жин өгнө. Шийдсэн үгтэй зөрчилдөх санал илүү хүчтэй нотолгоо шаардана.
+«Би ингэж бичдэг» гэдэг нь сул нотолгоо. Үүнийг бичиж болно, гэхдээ редактор бага жин өгнө. Редактор баталсан үгтэй зөрчилдөх санал илүү хүчтэй нотолгоо шаардана.
 
-## Шийдсэн үг
+## Үгийг батлах
 
-Шийдсэн үгийг өөр нэг редактор зөвшөөрсөн үед л өөрчилнө. Үүнийг ганцаараа хийж чадах нь зөвхөн эрхлэгч. Шинэ нотолгоо гараагүй бол шийдвэрийг дахин хэлэлцэхгүй.
+Редактор үгийг шалгаж үзээд зөв бол батална. Нэг, хоёр редактор баталсан үг «Шалгасан», гурав баталбал «Баталгаажсан» болно. Редактор бүрийг нэг л удаа тоолно.
+
+Редактор баталсан үгийг өөр нэг редактор зөвшөөрсөн үед л өөрчилнө. Үүнийг ганцаараа хийж чадах нь зөвхөн эрхлэгч. Бичлэг нь өөрчлөгдвөл өмнө нь баталсан нь хүчингүй болж, өөрчлөлтийг зөвшөөрсөн редакторууд шинэ бичлэгийг баталсанд тооцогдоно. Шинэ нотолгоо гараагүй бол баталсан үгийг дахин хэлэлцэхгүй.
 
 ## Нэг дор орсон хэд хэдэн үг
 
-Зарим үг хэд хэдэн кирилл бичлэгтэй. Заримдаа энэ нь нэг үгийг кириллээр хоёр янз бичдэг хэрэг. Заримдаа монгол бичгээр адилхан бичигддэг өөр өөр үг нэг дор орчихсон байдаг. Шийдээгүй ийм үгийг тэмдэглээд хянах дараалалд оруулна.
+Зарим үг хэд хэдэн кирилл бичлэгтэй. Заримдаа энэ нь нэг үгийг кириллээр хоёр янз бичдэг хэрэг. Заримдаа монгол бичгээр адилхан бичигддэг өөр өөр үг нэг дор орчихсон байдаг. Хэн ч батлаагүй ийм үгийг тэмдэглээд хянах дараалалд оруулна.
 
 Редактор түүнийг салгана: нэг үг хуучин дугаараа хадгалж, нөгөө нь шинэ дугаар авна. Хоёулангийнх нь түүхэнд салгасныг тэмдэглэнэ. Хуучин холбоос дугаараа хадгалсан үг рүү хөтөлнө.
 
@@ -91,7 +93,7 @@ export const policy: Record<'mn-MN' | 'en', Page> = {
 	en: {
 		title: 'Editorial policy',
 		description: 'Who decides how a word is spelled, and how they decide.',
-		updated: '2026-12-24',
+		updated: '2026-12-25',
 		body: `This page says who decides how a word is written, and how. The rules apply to everyone, editors and the owner included.
 
 ## What goes in
@@ -102,15 +104,15 @@ Every word in the dictionary has its own number. For now the words are all Mongo
 
 - **Contributors**: anyone who has signed in. They suggest changes and new words, vote on others' suggestions and comment. They can withdraw their own suggestion while it is open.
 - **Reviewers**: can do everything a contributor can, and mark a suggestion *proposed* once they have checked its evidence, which passes it to the editors. They reject spam and duplicates, and hide comments that break the rules.
-- **Editors**: accept or reject any suggestion. Edit, rule, reject or split an entry. Roll back a person's changes. Make a contributor a reviewer. Make an editor, with a second editor. Demote and block. Before any of this, they must have confirmed their passkey within the last 12 hours.
+- **Editors**: accept or reject any suggestion. Edit, confirm, reject or split an entry. Roll back a person's changes. Make a contributor a reviewer. Make an editor, with a second editor. Demote and block. Before any of this, they must have confirmed their passkey within the last 12 hours.
 - **The owner**: contributor 1, who runs the site. The owner can do anything alone, and the owner's actions go into the log like everyone else's.
 
-## From a suggestion to a ruling
+## From a suggestion to a decision
 
 1. You suggest a change or a new word. The suggestion is open and anyone can see it.
 2. Others vote and comment. Votes are opinions, not decisions: they help the editors, but the majority does not decide.
 3. A reviewer who has checked the evidence marks it proposed, for the editors.
-4. An editor accepts it, and the entry changes; the editor may rule the entry at the same time. Or the editor rejects it, choosing a reason from the list below and adding words if they wish. The person who suggested it sees both.
+4. An editor accepts it, and the entry changes; accepting it also counts as that editor confirming the entry. Or the editor rejects it, choosing a reason from the list below and adding words if they wish. The person who suggested it sees both.
 5. You can withdraw your suggestion at any time while it is open.
 
 Every step goes into the log. Votes and comments are public, but they are not part of the log's chain.
@@ -124,15 +126,17 @@ Every suggestion answers this question. Be precise enough that someone else coul
 - A textbook or a book of spelling rules.
 - A link, if you read it online.
 
-"This is how I write it" is weak evidence. You may say it, but editors give it little weight. A suggestion that goes against a ruled entry needs stronger evidence.
+"This is how I write it" is weak evidence. You may say it, but editors give it little weight. A suggestion that goes against an entry an editor has confirmed needs stronger evidence.
 
-## Ruled entries
+## Confirming an entry
 
-A ruled entry changes only when a second editor agrees. Only the owner can do it alone. A ruling is not reopened without new evidence.
+An editor who has checked an entry and found it right confirms it. Confirmed by one or two editors, it is *checked*; by three, *verified*. Each editor counts once.
+
+Once an editor has confirmed an entry, it changes only when a second editor agrees. Only the owner can change it alone. When a change alters how the entry is written, earlier confirmations no longer count, and the editors who agreed to the change are the ones confirming the new spelling. A confirmed entry is not reopened without new evidence.
 
 ## Entries that hold several words
 
-Some entries have more than one Cyrillic spelling. Sometimes that is one word written two ways in Cyrillic. Sometimes it is different words that happen to be spelled alike in bichig, put together in one entry. Such entries, when not yet ruled, are marked and wait in the review queue.
+Some entries have more than one Cyrillic spelling. Sometimes that is one word written two ways in Cyrillic. Sometimes it is different words that happen to be spelled alike in bichig, put together in one entry. Such entries, while no editor has confirmed them, are marked and wait in the review queue.
 
 An editor splits them: one word keeps the old number and the other gets a new one. Both histories record the split, and old links lead to the word that kept the number.
 

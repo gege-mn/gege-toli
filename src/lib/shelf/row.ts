@@ -5,6 +5,6 @@ export interface RowWord {
 	caption: string;
 	/** A line under it: a meaning, what a name names, how many bear it. */
 	under?: string;
-	/** A spelling ruled wrong. */
+	/** A spelling found wrong. */
 	wrong?: boolean;
 }

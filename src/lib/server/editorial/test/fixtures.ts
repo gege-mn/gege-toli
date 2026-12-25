@@ -34,6 +34,7 @@ export const at = (iso: string) => ({ now: () => iso });
 const TABLES = [
 	'events',
 	'words',
+	'reviews',
 	'search_keys',
 	'search_text',
 	'users',
@@ -88,7 +89,7 @@ export const proposal = (roman: string, over: Partial<Proposal> = {}): Proposal 
 
 export const word = (roman: string, over: Partial<Word> = {}): WordInput => ({
 	...proposal(roman),
-	status: 'unreviewed',
+	status: 'unchecked',
 	...over
 });
 

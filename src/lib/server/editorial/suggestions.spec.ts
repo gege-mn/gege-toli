@@ -133,7 +133,7 @@ describe('openSuggestion', () => {
 			openSuggestion(db, as(CARA), { proposal: proposal('aγula', { roman: 'ger' }) })
 		);
 		expect(bad).toEqual({ code: 'invalid', problems: ['roman does not spell bichig'] });
-		for (const key of ['id', 'status', 'review', 'replacedBy']) {
+		for (const key of ['id', 'status', 'reviews', 'replacedBy']) {
 			const out = await fails(
 				openSuggestion(db, as(CARA), { proposal: { ...proposal('aγula'), [key]: 1 } })
 			);
@@ -223,7 +223,7 @@ describe('openSuggestion', () => {
 	});
 
 	it('takes the same words for a rejected entry: they ask to bring it back', async () => {
-		const id = await seed(db, word('ger', { status: 'rejected', review: review() }));
+		const id = await seed(db, word('ger', { status: 'rejected', reviews: [review()] }));
 		const s = await openSuggestion(db, as(CARA), { wordId: id, proposal: proposal('ger') });
 		expect(s.state).toBe('open');
 	});
@@ -329,7 +329,7 @@ describe('getSuggestion', () => {
 		const view = await getSuggestion(db, as(CARL), s.id);
 		expect(view.stale).toBe(false);
 		expect(view.current).toBeNull();
-		expect(view.status).toEqual({ before: 'unreviewed', after: null });
+		expect(view.was).toBe('unchecked');
 		expect(view.votes).toEqual({ up: 0, down: 1, mine: -1 });
 		expect(view.diff.find((d) => d.field === 'cyrillic')).toMatchObject({
 			change: 'changed',

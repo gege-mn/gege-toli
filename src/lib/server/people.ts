@@ -49,14 +49,14 @@ export async function people(
 	return out;
 }
 
-// What follows is the contributors' pages' own reading: simple counts from the event log
-// and the entries' `review.by`, until the editorial domain keeps statistics of its own.
+// What follows is the contributors' pages' own reading: simple counts from the event log and
+// `reviews`, until the editorial domain keeps statistics of its own.
 
 /** What a person has done, counted. */
 export interface Tally {
 	/** Their suggestions that were accepted. */
 	accepted: number;
-	/** Entries whose review names them. */
+	/** Entries they confirmed or rejected. */
 	reviews: number;
 	/** Their events, but for the imports the dictionary began with. */
 	changes: number;
@@ -112,9 +112,6 @@ export interface Paged<T> {
 const WORK_TYPES = EVENT_TYPES.filter((t) => t !== 'word.import');
 const IN_WORK = `type IN (${WORK_TYPES.map((t) => `'${t}'`).join(', ')})`;
 
-// Indexed by `words_review_by`; a query uses that index only with this very expression.
-const REVIEW_BY = "json_extract(doc, '$.review.by')";
-
 interface UserRow extends Record<string, unknown> {
 	id: number;
 	role: string;
@@ -157,10 +154,8 @@ async function tallies(db: D1Database, id?: number): Promise<Map<number, Tally>>
 		),
 		all<Counts>(
 			db,
-			one
-				? `SELECT ${REVIEW_BY} AS id, COUNT(*) AS n FROM words WHERE ${REVIEW_BY} = ?`
-				: `SELECT ${REVIEW_BY} AS id, COUNT(*) AS n FROM words
-				   WHERE ${REVIEW_BY} IS NOT NULL GROUP BY ${REVIEW_BY}`,
+			`SELECT actor AS id, COUNT(*) AS n FROM reviews${one ? ' WHERE actor = ?' : ''}
+			 GROUP BY actor`,
 			...(one ? [id] : [])
 		),
 		all<Counts>(
@@ -177,7 +172,7 @@ async function tallies(db: D1Database, id?: number): Promise<Map<number, Tally>>
 		return t;
 	};
 	for (const r of accepted) at(r.id).accepted = r.n;
-	for (const r of reviews) if (r.id !== null && r.n > 0) at(r.id).reviews = r.n;
+	for (const r of reviews) at(r.id).reviews = r.n;
 	for (const r of changes) at(r.id).changes = r.n;
 	return out;
 }
@@ -227,24 +222,21 @@ const entryRef = (w: Word): EntryRef => ({
 	status: w.status
 });
 
-/** The entries whose review names this person, the latest review first. */
+/** The entries this person confirmed or rejected, the latest first. */
 export async function reviewedBy(
 	db: D1Database,
 	id: number,
 	{ page = 1, size = 24, total }: { page?: number; size?: number; total: number }
 ): Promise<Paged<Reviewed>> {
-	const rows = await all<WordDocRow>(
+	const rows = await all<WordDocRow & { date: string }>(
 		db,
-		`SELECT doc FROM words WHERE ${REVIEW_BY} = ?
-		 ORDER BY json_extract(doc, '$.review.date') DESC, id DESC LIMIT ? OFFSET ?`,
+		`SELECT w.doc, r.date FROM reviews AS r JOIN words AS w ON w.id = r.word_id
+		 WHERE r.actor = ? ORDER BY r.date DESC, r.word_id DESC LIMIT ? OFFSET ?`,
 		id,
 		size,
 		(page - 1) * size
 	);
-	const items = rows.map((r) => {
-		const w = JSON.parse(r.doc) as Word;
-		return { ...entryRef(w), date: w.review?.date ?? '' };
-	});
+	const items = rows.map((r) => ({ ...entryRef(JSON.parse(r.doc) as Word), date: r.date }));
 	return { items, total, page, pages: pageCount(total, size) };
 }
 
@@ -348,31 +340,18 @@ export async function roleHistory(db: D1Database, id: number): Promise<RoleChang
 	});
 }
 
-/** A day's reviews by one person, counted by where the entries stand now. */
+/** A day's reviews by one person. */
 export interface ReviewDay {
 	/** YYYY-MM-DD. */
 	date: string;
 	count: number;
-	ruled: number;
-	rejected: number;
 }
 
 /** The days this person reviewed entries on, the latest first, each counted. */
-export async function reviewDays(db: D1Database, id: number): Promise<ReviewDay[]> {
-	const rows = await all<{ date: string | null; status: string; n: number }>(
+export const reviewDays = (db: D1Database, id: number) =>
+	all<ReviewDay & Record<string, unknown>>(
 		db,
-		`SELECT json_extract(doc, '$.review.date') AS date, status, COUNT(*) AS n FROM words
-		 WHERE ${REVIEW_BY} = ? GROUP BY date, status`,
+		`SELECT date, COUNT(*) AS count FROM reviews WHERE actor = ?
+		 GROUP BY date ORDER BY date DESC`,
 		id
 	);
-	const days = new Map<string, ReviewDay>();
-	for (const r of rows) {
-		if (!r.date) continue;
-		let day = days.get(r.date);
-		if (!day) days.set(r.date, (day = { date: r.date, count: 0, ruled: 0, rejected: 0 }));
-		day.count += r.n;
-		if (r.status === 'ruled') day.ruled += r.n;
-		if (r.status === 'rejected') day.rejected += r.n;
-	}
-	return [...days.values()].sort((a, b) => b.date.localeCompare(a.date));
-}

@@ -22,7 +22,7 @@
 		/** Of its heading. */
 		level?: 1 | 2;
 		definitions?: readonly Definition[];
-		/** A spelling ruled wrong. */
+		/** A spelling found wrong. */
 		wrong?: boolean;
 		/** Over the headword: what the word is doing here. */
 		over?: Snippet;

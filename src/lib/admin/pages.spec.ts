@@ -474,7 +474,7 @@ describe('/admin/rollback', () => {
 			db,
 			as(EVE),
 			entry,
-			{ proposal: proposal('aγula', { pos: 'noun' }), status: 'proposed', reason: 'r', version: 1 },
+			{ proposal: proposal('aγula', { pos: 'noun' }), confirm: true, reason: 'r', version: 1 },
 			at('2026-11-27T10:00:00.000Z')
 		);
 	});
@@ -607,7 +607,7 @@ describe('/admin/rollback', () => {
 			await seed(db, word('dalai')),
 			{
 				proposal: proposal('dalai', { kind: 'form' }),
-				status: 'proposed',
+				confirm: true,
 				reason: 'r',
 				version: 1
 			},
@@ -629,7 +629,7 @@ describe('/admin/entry/[id]', () => {
 	const path = (id: number, a: string) => `/admin/entry/${id}?/${a}`;
 	const act = (
 		id: number,
-		a: 'edit' | 'rule' | 'reject',
+		a: 'edit' | 'confirm' | 'reject',
 		user: SessionUser,
 		form: Record<string, string>
 	) => post(path(id, a), entryActions[a], user, form, { user, params: { id: String(id) } });
@@ -647,7 +647,7 @@ describe('/admin/entry/[id]', () => {
 			roman: 'aγula',
 			cyrillic: 'уул\nуулын',
 			kind: 'stem',
-			status: 'unreviewed'
+			confirm: ''
 		});
 		expect([d.done, d.suggestion, d.entry.version, d.entry.needsSecond]).toEqual([
 			'pending',
@@ -657,14 +657,13 @@ describe('/admin/entry/[id]', () => {
 		]);
 	});
 
-	it('edits, rules and rejects, each with a reason and the version looked at', async () => {
+	it('confirms with the version looked at, edits and rejects with a reason too', async () => {
 		const id = await seed(db, word('aγula'));
 		const edit = {
 			roman: 'aγula',
 			cyrillic: 'уул',
 			kind: 'stem',
 			pos: 'noun',
-			status: 'proposed',
 			reason: 'pos'
 		};
 		expect(await act(id, 'edit', as(ED), edit)).toMatchObject({
@@ -687,12 +686,37 @@ describe('/admin/entry/[id]', () => {
 			status: 400,
 			data: { code: 'invalid', values: { roman: '' } }
 		});
-		expect(await act(id, 'rule', as(ED), { reason: 'checked', version: '2' })).toEqual({
+		expect((await load(id, as(ED))).entry).toMatchObject({
+			word: { status: 'unchecked', pos: 'noun' },
+			mine: false
+		});
+		expect(await act(id, 'confirm', as(ED), { version: '1' })).toMatchObject({
+			kind: 'fail',
+			status: 409,
+			data: { form: 'confirm', code: 'stale' }
+		});
+		expect(await act(id, 'confirm', as(ED), { version: '2' })).toEqual({
 			kind: 'redirect',
 			status: 303,
 			location: `/admin/entry/${id}?done=applied`
 		});
-		expect((await load(id, as(ED))).entry.word.status).toBe('ruled');
+		const mine = await load(id, as(ED));
+		expect(mine.entry).toMatchObject({
+			word: { status: 'checked', reviews: [{ by: ED }] },
+			mine: true,
+			confirmed: false,
+			needsSecond: false
+		});
+		expect(mine.edit.confirm).toBe('on');
+		expect(await load(id, as(EVE))).toMatchObject({
+			entry: { mine: false, confirmed: true, needsSecond: true },
+			edit: { confirm: '' }
+		});
+		const confirmed = { ...edit, pos: 'verb', version: '3' };
+		await act(id, 'edit', as(ED), { ...confirmed, confirm: 'on' });
+		expect((await load(id, as(ED))).entry.word).toMatchObject({ pos: 'verb', status: 'checked' });
+		await act(id, 'edit', as(ED), { ...confirmed, version: '4' });
+		expect((await load(id, as(ED))).entry.word).toMatchObject({ status: 'unchecked' });
 	});
 
 	it('gives an entry back as it is when its form is posted untouched', async () => {
@@ -748,10 +772,11 @@ describe('/admin/entry/[id]', () => {
 					path: `/admin/entry/${id}`
 				});
 				const fields = { ...posted(body, '?/edit'), reason: 'r' };
-				const { unstableN, short, en, ...always } = (data as EntryData).edit;
+				const { unstableN, confirm, short, en, ...always } = (data as EntryData).edit;
 				expect(fields, `${locale} ${id}`).toMatchObject({
 					...always,
 					...(unstableN ? { unstableN } : {}),
+					...(confirm ? { confirm } : {}),
 					...(always.names === 'person' ? {} : { short, en })
 				});
 				expect(await act(id, 'edit', as(ED), fields), `${locale} ${id}`).toMatchObject({
@@ -762,11 +787,12 @@ describe('/admin/entry/[id]', () => {
 		}
 	});
 
-	it('files a change to a ruled entry for a second editor, unless the owner makes it', async () => {
-		const id = await seed(db, word('aγula', { status: 'ruled', review: review() }));
+	it('files a change to what another confirmed for a second editor, unless the owner makes it', async () => {
+		const id = await seed(db, word('aγula', { status: 'checked', reviews: [review()] }));
 		const other = await seed(db, word('aγulan'));
 		expect((await load(id, as(ED))).entry.needsSecond).toBe(true);
-		expect((await load(id, as(OWNER))).entry.needsSecond).toBe(false);
+		const { needsSecond, mine } = (await load(id, as(OWNER))).entry;
+		expect([needsSecond, mine]).toEqual([false, true]);
 		expect(
 			await act(id, 'reject', as(ED), { reason: 'r', version: '1', replacedBy: 'two' })
 		).toMatchObject({
@@ -783,9 +809,9 @@ describe('/admin/entry/[id]', () => {
 			new RegExp(`^/admin/entry/${id}\\?done=pending&s=\\d+$`)
 		);
 		const d = await load(id, as(EVE));
-		expect(d.entry.word.status).toBe('ruled');
+		expect(d.entry.word.status).toBe('checked');
 		expect(d.entry.waiting.map((w) => w.by)).toEqual([ED]);
-		expect(await act(id, 'rule', as(REV), { reason: 'r', version: '1' })).toEqual({
+		expect(await act(id, 'confirm', as(REV), { version: '1' })).toEqual({
 			kind: 'error',
 			status: 403
 		});
@@ -818,7 +844,7 @@ describe('the pages, in each language', () => {
 			1,
 			{
 				proposal: proposal('aγula', { pos: 'noun', cyrillic: ['уул', 'уулын'] }),
-				status: 'proposed',
+				confirm: true,
 				reason: 'r',
 				version: 1
 			},

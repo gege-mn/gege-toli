@@ -47,7 +47,7 @@ export function deciding(event: GuardEvent, s: Suggestion, entry: Entry | null) 
 		needsSecond:
 			undecided &&
 			entry !== null &&
-			needsSecondEditor(entry.word.status, user ?? { role: 'contributor' }),
+			needsSecondEditor(entry.word, user ?? { id: 0, role: 'contributor' }),
 		passkeyFresh: user?.passkeyFresh ?? false,
 		passkeyHref: routeWithNext(event.url, PASSKEY_CHECK, hereOf(event.url))
 	};
@@ -130,11 +130,9 @@ export const decisions = (place: Place) => ({
 	accept: (event: PostEvent) =>
 		act(event, 'accept', place, async (db, n, data) => {
 			const user = allowed(event, 'decide');
-			const status = formText(data, 'status');
-			confirmed(data, status === 'ruled' || status === 'proposed' ? {} : { status: 'choose' });
-			if (status !== 'ruled' && status !== 'proposed') throw new Refusal({ status: 'choose' });
+			confirmed(data);
 			const version = formNumber(data, 'version') ?? undefined;
-			const r = await accept(db, user, n, { status, words: formText(data, 'words'), version });
+			const r = await accept(db, user, n, { words: formText(data, 'words'), version });
 			return r.state === 'pending' ? 'pending' : 'accepted';
 		}),
 

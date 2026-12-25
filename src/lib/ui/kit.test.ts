@@ -138,28 +138,28 @@ describe('the form controls', () => {
 
 	it('choose from a select across, and from radios standing as columns in bichig', () => {
 		const options = [
-			{ value: 'ruled', label: statusLabel('ruled') },
-			{ value: 'proposed', label: statusLabel('proposed') }
+			{ value: 'verified', label: statusLabel('verified') },
+			{ value: 'checked', label: statusLabel('checked') }
 		] as const;
 		const h = renderIn('en', Select, {
 			label: 'Status',
 			options,
-			value: 'proposed',
+			value: 'checked',
 			name: 's'
 		}).body;
 		expect(h).toContain('<select');
 		expect(h).toContain('name="s"');
-		expect(h).toMatch(/<option value="proposed" selected[^>]*>\s*Proposed/);
+		expect(h).toMatch(/<option value="checked" selected[^>]*>\s*Checked/);
 		const v = renderIn('mn-Mong', Select, {
 			label: m.navLabel,
 			options,
-			value: 'ruled',
+			value: 'verified',
 			name: 's'
 		}).body;
 		expect(v).not.toContain('<select');
 		expect(v).toContain('<fieldset');
 		expect(v.match(/type="radio"/g)).toHaveLength(2);
-		expect(v).toMatch(/value="ruled" checked/);
+		expect(v).toMatch(/value="verified" checked/);
 	});
 
 	it('tick a checkbox', () => {

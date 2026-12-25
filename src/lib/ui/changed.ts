@@ -1,11 +1,10 @@
 import { dayOf } from '#lib/day.ts';
 import type { FieldChange } from '#lib/diff.ts';
 import { m } from '#lib/paraglide/messages.js';
-import type { Word } from '#lib/words.ts';
+import type { Review } from '#lib/words.ts';
 import { FIELD_LABEL, type EntryField } from './events.ts';
 import type { Message } from './words.ts';
 
-export type Review = NonNullable<Word['review']>;
 export interface Spelled {
 	bichig: string;
 	roman: string;
@@ -60,7 +59,7 @@ const isOwn = (review: Review, by: { id: number; at: string }) =>
 	review.by === by.id && review.date === dayOf(by.at);
 
 /**
- * What a change did, line by line. The check that comes with it is said only where nothing else
+ * What a change did, line by line. The review that comes with it is said only where nothing else
  * is: whose it is and when is read of the change itself.
  */
 export function changeLines(
@@ -80,10 +79,15 @@ export function changeLines(
 			...parts
 		});
 
-		if (change.field === 'review') {
-			if (!change.to) return [line(m.history_reviewRemoved, { was: [] })];
-			if (!by || !isOwn(change.to, by)) return [line(m.history_reviewed, { was: [] })];
-			return kept.length > 1 ? [] : [line(m.history_checked, { was: [], now: [] })];
+		if (change.field === 'reviews') {
+			const added = change.added.filter((review) => !by || !isOwn(review, by));
+			const { removed } = change;
+			const said = [
+				line(m.history_reviewed, { key: 'reviews+', was: [], now: added }),
+				line(m.history_reviewRemoved, { key: 'reviews-', was: [], now: removed })
+			].filter((one) => one.now.length > 0);
+			if (said.length > 0 || kept.length > 1) return said;
+			return [line(m.history_checked, { was: [], now: [] })];
 		}
 		if (field === 'unstableN')
 			return [line(FIELD_LABEL[field], { was: [], now: [now[0] === true] })];

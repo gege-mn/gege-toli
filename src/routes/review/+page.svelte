@@ -176,7 +176,7 @@
 					{#snippet aside()}
 						<div class="aside">
 							{#if offer.needsSecond && offer.may.accept}
-								<p class="note"><Text of={m.ed_ruledNote} /></p>
+								<p class="note"><Text of={m.ed_confirmedNote} /></p>
 							{:else if !acts}
 								<p class="note"><Text of={STATE_NEXT[s.state]} /></p>
 							{/if}

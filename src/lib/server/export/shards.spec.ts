@@ -36,11 +36,10 @@ describe('renderShards', () => {
 	});
 
 	it('writes fields in canonical order whatever order they come in', () => {
-		const w = words.find((x) => x.review && x.misspellings) as Required<Word>;
+		const w = words.find((x) => x.reviews && x.misspellings) as Required<Word>;
 		expect(w).toBeDefined();
 		const scrambled = Object.fromEntries(Object.entries(w).reverse()) as unknown as Word;
-		const { by, date, basis } = w.review;
-		scrambled.review = { basis, date, by };
+		scrambled.reviews = w.reviews.map(({ by, date, basis }) => ({ basis, date, by }));
 		scrambled.misspellings = w.misspellings.map((m) => ({ bichig: m.bichig, roman: m.roman }));
 		expect(wordLine(scrambled)).toBe(wordLine(w));
 		expect(JSON.stringify(JSON.parse(wordLine(scrambled)))).toBe(JSON.stringify(w));

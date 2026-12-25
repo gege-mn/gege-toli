@@ -107,8 +107,8 @@ describe('the history of an entry', () => {
 		expect(folds[0]).toContain('As it was then');
 		expect(folds[0]).toContain('Pronoun');
 		expect(folds[1]).toContain('ᠡᠢᠮᠦ');
-		// Who had checked it by then, by name.
-		expect(folds[1]).toMatch(/Checked by[\s\S]*Batmend Ganbaatar/);
+		// Who had confirmed it by then, by name.
+		expect(folds[1]).toMatch(/Confirmed by[\s\S]*Batmend Ganbaatar/);
 	});
 
 	it('says an import is where the word came in, and names no source', async () => {

@@ -1,8 +1,8 @@
 import { setOfNames } from '../sets.ts';
 import { canonicalWord, FIELDS, type Names, type Origin, type Word } from '../words.ts';
 
-/** What a suggestion proposes: the entry's words, without its number, status and review. */
-export type Proposal = Omit<Word, 'id' | 'status' | 'review'>;
+/** What a suggestion proposes: the entry's words, without its number and where it stands. */
+export type Proposal = Omit<Word, 'id' | 'status' | 'reviews'>;
 
 /** A split, as a pending editor's action keeps it: what stays, and the new entry. */
 export interface SplitProposal {
@@ -15,8 +15,8 @@ export const subjectOf = ({ proposal }: { proposal: Proposal | SplitProposal }):
 	'keep' in proposal ? proposal.keep : proposal;
 
 const PROPOSAL_FIELDS = FIELDS.filter(
-	(f): f is Exclude<typeof f, 'id' | 'status' | 'review'> =>
-		f !== 'id' && f !== 'status' && f !== 'review'
+	(f): f is Exclude<typeof f, 'id' | 'status' | 'reviews'> =>
+		f !== 'id' && f !== 'status' && f !== 'reviews'
 );
 
 /** The entry's proposal: what a suggestion against it starts from. */
@@ -24,7 +24,7 @@ export function proposalOf(word: Word): Proposal {
 	const out = { ...word } as Partial<Word>;
 	delete out.id;
 	delete out.status;
-	delete out.review;
+	delete out.reviews;
 	return out as Proposal;
 }
 

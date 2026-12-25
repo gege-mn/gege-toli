@@ -21,7 +21,7 @@
 	import { KIND_LABEL, STATE_LABEL, STATE_TONE } from './words.ts';
 
 	type Props = {
-		view: Pick<SuggestionView, 'suggestion' | 'diff' | 'split' | 'stale' | 'current' | 'status'>;
+		view: Pick<SuggestionView, 'suggestion' | 'diff' | 'split' | 'stale' | 'current' | 'was'>;
 		people: Readonly<Record<number, PersonView>>;
 		/** Of the headword's heading. */
 		level?: 1 | 2;
@@ -47,7 +47,7 @@
 		const said = facts(word as Word);
 		return isBichig() ? [roman, ...said] : said;
 	});
-	const restores = $derived(view.status.before === 'rejected');
+	const restores = $derived(view.was === 'rejected');
 	const SHOWN = ['lang', 'roman', 'bichig'];
 	const others = $derived(view.diff.some((d) => d.change !== 'same' && !SHOWN.includes(d.field)));
 </script>

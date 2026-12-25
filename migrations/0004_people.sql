@@ -1,4 +1,10 @@
--- For the contributors' pages (src/lib/server/people.ts): entries by who reviewed them,
--- so counting and listing someone's reviews does not read every entry's JSON.
-CREATE INDEX words_review_by ON words (json_extract(doc, '$.review.by'))
-  WHERE json_extract(doc, '$.review.by') IS NOT NULL;
+-- Which editors confirmed or rejected each entry, from its `reviews`: for the contributors' pages
+-- (src/lib/server/people.ts) and the reviews the dictionary began with (src/lib/server/history.ts).
+CREATE TABLE reviews (
+  word_id INTEGER NOT NULL,
+  actor   INTEGER NOT NULL,                   -- users.id
+  date    TEXT NOT NULL,                      -- YYYY-MM-DD
+  PRIMARY KEY (word_id, actor)
+) WITHOUT ROWID;
+CREATE INDEX reviews_actor ON reviews (actor, date, word_id);
+CREATE INDEX reviews_date ON reviews (date, actor);

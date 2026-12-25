@@ -43,8 +43,8 @@ import SplitPage from './w/[id]/split/+page.svelte';
 import * as suggestPage from './w/[id]/suggest/+page.server.ts';
 import SuggestPage from './w/[id]/suggest/+page.svelte';
 
-// Real entries: а/аа (two headwords, unreviewed), авдаг (ruled, three spellings), ийм (ruled,
-// with misspellings), цаас (unreviewed, an unstable н).
+// Real entries: а/аа (two headwords, unchecked), авдаг (checked, three spellings), ийм (checked,
+// with misspellings), цаас (unchecked, an unstable н).
 const A = 1;
 const ABDAG = 709;
 const IIM = 3230;
@@ -394,7 +394,7 @@ describe('/new', () => {
 					bichig: toScript('čaγasu'),
 					roman: 'čaγasu',
 					cyrillic: ['цаас'],
-					status: 'unreviewed',
+					status: 'unchecked',
 					same: ['bichig']
 				}
 			]
@@ -605,7 +605,7 @@ describe('/suggestions/[n]', () => {
 		expect(failed(await r('reject', { code: 'incorrect', words: '', confirm: '1' })).status).toBe(
 			403
 		);
-		expect(await r('accept', { status: 'ruled', confirm: '1' })).toEqual({
+		expect(await r('accept', { confirm: '1' })).toEqual({
 			kind: 'error',
 			status: 403
 		});
@@ -632,7 +632,7 @@ describe('/suggestions/[n]', () => {
 			db,
 			...at(s.id),
 			user: stale,
-			form: { status: 'ruled', confirm: '1' }
+			form: { confirm: '1' }
 		});
 		expect(redirectTo(r)).toBe(
 			`/en/account?passkey=1&redirectTo=${encodeURIComponent(`/en/suggestions/${s.id}`)}`
@@ -659,22 +659,23 @@ describe('/suggestions/[n]', () => {
 		expect(body).not.toMatch(/#\d+/);
 	});
 
-	it('changes an unreviewed entry when one editor accepts', async () => {
+	it('changes an entry nobody has confirmed when one editor accepts, and so confirms it', async () => {
 		const s = await onTsaas();
 		const r = await act(onePage, 'accept', {
 			db,
 			...at(s.id),
 			user: as(ED),
-			form: { status: 'ruled', confirm: '1', words: '' }
+			form: { confirm: '1', words: '' }
 		});
 		expect(redirectTo(r)).toBe(`/en/suggestions/${s.id}?done=accepted`);
 		expect((await getEntry(db, TSAAS))?.word).toMatchObject({
 			cyrillic: ['цаас', 'цаасан'],
-			status: 'ruled'
+			status: 'checked',
+			reviews: [{ by: ED }]
 		});
 	});
 
-	it('waits for a second editor on a ruled entry, who must be someone else', async () => {
+	it('waits for a second editor on an entry another confirmed, who must be someone else', async () => {
 		const p = await base(IIM);
 		const s = await openSuggestion(db, as(CARA), {
 			wordId: IIM,
@@ -683,9 +684,7 @@ describe('/suggestions/[n]', () => {
 		});
 		const decide = (name: string, user: number, form: Record<string, string> = {}) =>
 			act(onePage, name, { db, ...at(s.id), user: as(user), form: { confirm: '1', ...form } });
-		expect(redirectTo(await decide('accept', ED, { status: 'ruled' }))).toBe(
-			`/en/suggestions/${s.id}?done=pending`
-		);
+		expect(redirectTo(await decide('accept', ED))).toBe(`/en/suggestions/${s.id}?done=pending`);
 		expect((await getEntry(db, IIM))?.word.cyrillic).toEqual(['ийм']);
 		const first = dataOf<Datas['one']>(await load(onePage, { db, ...at(s.id), user: as(ED) }));
 		expect(first).toMatchObject({ firstEditor: true, may: { agree: false } });
@@ -723,14 +722,14 @@ describe('/suggestions/[n]', () => {
 			db,
 			...at(s.id),
 			user: as(ED),
-			form: { status: 'ruled', confirm: '1' }
+			form: { confirm: '1' }
 		});
 		expect(failed(blind)).toEqual({ status: 409, errors: { form: 'stale' } });
 		const seen = await act(onePage, 'accept', {
 			db,
 			...at(s.id),
 			user: as(ED),
-			form: { status: 'ruled', confirm: '1', version: String(entry.version + 1) }
+			form: { confirm: '1', version: String(entry.version + 1) }
 		});
 		expect(redirectTo(seen)).toMatch(/done=accepted$/);
 	});
@@ -738,7 +737,7 @@ describe('/suggestions/[n]', () => {
 	it('renders in every language: diff, votes, comments, decision and events', async () => {
 		const s = await onTsaas();
 		await addComment(db, as(CARL), s.id, 'Also in 1960.');
-		await accept(db, as(ED), s.id, { status: 'ruled', words: 'Well shown.' });
+		await accept(db, as(ED), s.id, { words: 'Well shown.' });
 		const data = dataOf(await load(onePage, { db, ...at(s.id), user: as(CARL) }));
 		const bichig = show('mn-Mong', OnePage, data, `/suggestions/${s.id}`, '/suggestions/[n]');
 		expect(bichig.body).toContain('цаасан');
@@ -772,7 +771,7 @@ describe('/review', () => {
 			proposal: { ...p, pos: 'pronoun' },
 			evidence: 'x'
 		});
-		await accept(db, as(ED), s.id, { status: 'ruled' });
+		await accept(db, as(ED), s.id);
 		const ed = dataOf<Datas['review']>(
 			await load(reviewPage, { db, path: '/review?tab=pending', user: as(ED) })
 		);
@@ -889,12 +888,12 @@ describe('/w/[id]/split', () => {
 			redirectTo(await load(splitPage, { db, ...at(A), user: as(ED, { passkeyFresh: false }) }))
 		).toMatch(/^\/en\/account\?passkey=1&redirectTo=/);
 		const data = dataOf<Datas['split']>(await load(splitPage, { db, ...at(A), user: as(ED) }));
-		expect(data).toMatchObject({ splittable: true, second: false, status: 'unreviewed' });
+		expect(data).toMatchObject({ splittable: true, second: false, status: 'unchecked' });
 		const one = dataOf<Datas['split']>(await load(splitPage, { db, ...at(TSAAS), user: as(ED) }));
 		expect(one.splittable).toBe(false);
 	});
 
-	it('previews both entries without JavaScript, and splits an unreviewed entry at once', async () => {
+	it('previews both entries without JavaScript, and splits an entry nobody else confirmed at once', async () => {
 		const preview = dataOf<{ parts: { keep: Proposal; into: Proposal } }>(
 			await act(splitPage, 'preview', {
 				db,
@@ -912,17 +911,16 @@ describe('/w/[id]/split', () => {
 			form: {
 				move: ['аа'],
 				kind: 'stem',
-				status: 'proposed',
 				reason: 'Two words.',
 				confirm: '1',
 				version: '1'
 			}
 		});
 		const into = Number(/^\/en\/w\/1\/split\?done=split&into=(\d+)$/.exec(redirectTo(r))?.[1]);
-		expect((await getEntry(db, A))?.word).toMatchObject({ cyrillic: ['а'], status: 'proposed' });
+		expect((await getEntry(db, A))?.word).toMatchObject({ cyrillic: ['а'], status: 'checked' });
 		expect((await getEntry(db, into))?.word).toMatchObject({
 			cyrillic: ['аа'],
-			status: 'proposed'
+			status: 'checked'
 		});
 	});
 
@@ -948,7 +946,7 @@ describe('/w/[id]/split', () => {
 		expect(r.errors.parts).toBe('variant');
 	});
 
-	it('waits for a second editor on a ruled entry', async () => {
+	it('waits for a second editor on an entry another confirmed', async () => {
 		const r = await act(splitPage, 'split', {
 			db,
 			...at(ABDAG),

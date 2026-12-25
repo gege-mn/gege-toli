@@ -4,12 +4,11 @@ import { attempt, failure, fields } from '#lib/server/admin/forms.ts';
 import { positive } from '#lib/server/params.ts';
 import { allowed } from '#lib/server/guard.ts';
 import {
+	confirmEntry,
 	editEntry,
 	EditorialError,
 	rejectEntry,
-	ruleEntry,
-	type Direct,
-	type EditStatus
+	type Direct
 } from '#lib/server/editorial/index.ts';
 import { bindings } from '#lib/server/platform.ts';
 import type { SessionUser } from '#lib/session.ts';
@@ -31,7 +30,7 @@ export const load: PageServerLoad = async (event) => {
 	const done = q.get('done');
 	return {
 		entry: shown,
-		edit: formOf(shown.word),
+		edit: formOf(shown.word, viewer),
 		done: done === 'applied' || done === 'pending' ? done : null,
 		suggestion: positive(q.get('s'))
 	};
@@ -45,8 +44,8 @@ type Run = (
 	version: number
 ) => Promise<Direct>;
 
-/** A direct action: guarded, with a reason and the version looked at, then back to the page. */
-function act(name: 'edit' | 'rule' | 'reject', run: Run) {
+/** A direct action: guarded, with the version looked at, then back to the page. */
+function act(name: 'edit' | 'confirm' | 'reject', run: Run) {
 	return async (event: RequestEvent) => {
 		// An editor or the owner, set up, with a passkey checked lately; `editEntry` and the
 		// others check what they act on.
@@ -63,18 +62,13 @@ function act(name: 'edit' | 'rule' | 'reject', run: Run) {
 	};
 }
 
-const STATUSES: readonly string[] = ['ruled', 'proposed', 'unreviewed'];
-
 export const actions: Actions = {
 	edit: act('edit', (db, me, id, f, version) => {
 		const { proposal, problems } = proposalFromForm(f);
 		if (!proposal) throw new EditorialError('invalid', problems);
-		const status = (STATUSES.includes(f.status) ? f.status : '') as EditStatus;
-		return editEntry(db, me, id, { proposal, status, reason: f.reason, version });
+		return editEntry(db, me, id, { proposal, confirm: !!f.confirm, reason: f.reason, version });
 	}),
-	rule: act('rule', (db, me, id, f, version) =>
-		ruleEntry(db, me, id, { reason: f.reason, version })
-	),
+	confirm: act('confirm', (db, me, id, _, version) => confirmEntry(db, me, id, { version })),
 	reject: act('reject', (db, me, id, f, version) => {
 		const typed = (f.replacedBy ?? '').trim();
 		const replacedBy = typed === '' ? null : positive(typed);

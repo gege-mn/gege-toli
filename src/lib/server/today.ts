@@ -7,7 +7,7 @@ import { first } from './db.ts';
 
 /** Enough words for nearly three years; fewer, and words of the next standing are taken too. */
 const ENOUGH = 1000;
-const STANDING: readonly Status[] = ['ruled', 'proposed', 'unreviewed'];
+const STANDING: readonly Status[] = ['verified', 'checked', 'unchecked'];
 
 /** Marks of a word that is out of use, or not one for company. */
 const UNFIT_TAG = /^(хууч|шоод|доромж|хараал|бүдүүлэг)/u;

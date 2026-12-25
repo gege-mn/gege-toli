@@ -4,7 +4,7 @@ CREATE TABLE suggestions (
   kind          TEXT NOT NULL,                -- new | edit | split
   actor         INTEGER NOT NULL,
   base_version  INTEGER,                      -- words.version it was written, or last accepted, against
-  proposal      TEXT NOT NULL,                -- JSON: the proposed Word without id, status and review; split: { keep, into }
+  proposal      TEXT NOT NULL,                -- JSON: the proposed Word without id, status and reviews; split: { keep, into }
   evidence      TEXT,                         -- where the spelling is attested
   comment       TEXT,
   state         TEXT NOT NULL DEFAULT 'open', -- open | proposed | pending | accepted | rejected | withdrawn
@@ -12,8 +12,8 @@ CREATE TABLE suggestions (
   decided_by    INTEGER,
   decided_at    TEXT,
   decision      TEXT,                         -- the decider's words
-  accept_status TEXT,                         -- the status the entry takes when it is applied
-  second_by     INTEGER,                      -- the second editor, for changes to ruled entries
+  verdict       TEXT,                         -- checked | unchecked | rejected: what who accepted it says of the entry
+  second_by     INTEGER,                      -- the second editor, for changes to entries others confirmed
   created_at    TEXT NOT NULL,
   updated_at    TEXT NOT NULL
 );

@@ -69,25 +69,22 @@ describe("one contributor's work", () => {
 		expect(await tallyOf(db, 4)).toEqual({ accepted: 0, reviews: 0, changes: 0 });
 	});
 
-	it('counts the entries they reviewed by day, latest first, by where each stands now', async () => {
+	it('counts the entries they reviewed by day, latest first', async () => {
 		const days = await reviewDays(db, 1);
 		expect(days.reduce((n, d) => n + d.count, 0)).toBe(3);
 		expect(days.map((d) => d.date)).toEqual([...days.map((d) => d.date)].sort().reverse());
-		for (const d of days) expect(d.ruled + d.rejected).toBeLessThanOrEqual(d.count);
-		expect(await reviewDays(db, 3)).toEqual([
-			{ date: '2026-11-28', count: 1, ruled: 0, rejected: 0 }
-		]);
+		expect(await reviewDays(db, 3)).toEqual([{ date: '2026-11-28', count: 1 }]);
 		expect(await reviewDays(db, 4)).toEqual([]);
 	});
 
 	it('lists the entries they reviewed, latest first', async () => {
 		const reviewed = await reviewedBy(db, 1, { total: 3, size: 2 });
 		expect(reviewed.items).toHaveLength(2);
-		expect(reviewed.items[0]).toMatchObject({ status: 'ruled', date: '2026-08-10' });
+		expect(reviewed.items[0]).toMatchObject({ status: 'checked', date: '2026-08-10' });
 		expect(reviewed.pages).toBe(2);
 		const mine = await reviewedBy(db, 3, { total: 1 });
 		expect(mine.items).toEqual([
-			{ id: 24818, bichig: 'ᠭᠠ', cyrillic: 'гаа', status: 'proposed', date: '2026-11-28' }
+			{ id: 24818, bichig: 'ᠭᠠ', cyrillic: 'гаа', status: 'checked', date: '2026-11-28' }
 		]);
 	});
 

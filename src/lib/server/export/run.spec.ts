@@ -15,7 +15,7 @@ let dispose: () => Promise<void>;
 beforeAll(async () => ({ db, files, dispose } = await freshDb()));
 afterAll(() => dispose());
 
-const TABLES = ['events', 'words', 'search_keys', 'search_text', 'users'];
+const TABLES = ['events', 'words', 'reviews', 'search_keys', 'search_text', 'users'];
 const { words, contributors } = fixture();
 const now = () => new Date('2026-11-28T03:00:00.000Z');
 
@@ -87,7 +87,7 @@ describe('runExport', () => {
 			await exec(
 				db,
 				`INSERT INTO words (id, doc, bichig, status, needs_split, version, last_event, updated_at)
-				 VALUES (?, ?, ?, 'unreviewed', 0, 1, 1, '2026-11-28')`,
+				 VALUES (?, ?, ?, 'unchecked', 0, 1, 1, '2026-11-28')`,
 				w.id,
 				JSON.stringify(w),
 				w.bichig
@@ -149,14 +149,18 @@ describe('runExport', () => {
 			type: 'word.edit',
 			actor: 1,
 			id: word.id,
-			doc: { ...word, status: 'ruled', review: { by: 1, date: '2026-12-02', basis: 'reviewed' } }
+			doc: {
+				...word,
+				status: 'checked',
+				reviews: [{ by: 1, date: '2026-12-02', basis: 'reviewed' }]
+			}
 		});
 		const result = await runExport({ DB: db, FILES: files }, { now });
 		expect(result).toMatchObject({ skipped: false, event: event.id });
 		const out = await readExport(files);
 		expect(await checkExport(out.files, out.head)).toEqual([]);
 		expect(out.files.get('words/a.jsonl')).toContain(`{"id":${id},`);
-		expect(out.files.get('words/a.jsonl')).toContain('"status":"ruled","review":{"by":1');
+		expect(out.files.get('words/a.jsonl')).toContain('"status":"checked","reviews":[{"by":1');
 		const log = out.files.get(`events/${eventFile(event.id)}`) ?? '';
 		expect(JSON.parse(log.trimEnd().split('\n').at(-1) ?? '')).toMatchObject({
 			id: event.id,
@@ -198,7 +202,7 @@ describe('runExport', () => {
 	it('reads an entry changed after the head as it stood at the head', async () => {
 		const word = firstWord();
 		// A change whose words row landed but whose event is past the head the export read.
-		const later = { ...word, roman: word.roman, status: 'proposed' as const };
+		const later = { ...word, roman: word.roman, status: 'checked' as const };
 		const { id: last } = (await db.prepare('SELECT MAX(id) AS id FROM events').first<{
 			id: number;
 		}>()) ?? { id: 0 };
@@ -206,7 +210,7 @@ describe('runExport', () => {
 			db,
 			'UPDATE words SET doc = ?, status = ?, last_event = ? WHERE id = ?',
 			JSON.stringify(later),
-			'proposed',
+			'checked',
 			last + 1,
 			word.id
 		);
@@ -222,7 +226,7 @@ describe('runExport', () => {
 		await exec(
 			db,
 			`INSERT INTO words (id, doc, bichig, status, needs_split, version, last_event, updated_at)
-			 VALUES (999999, ?, ?, 'unreviewed', 0, 1, ?, '2026-11-28')`,
+			 VALUES (999999, ?, ?, 'unchecked', 0, 1, ?, '2026-11-28')`,
 			JSON.stringify({ ...word, id: 999999 }),
 			word.bichig,
 			last + 1

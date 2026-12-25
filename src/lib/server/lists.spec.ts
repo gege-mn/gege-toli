@@ -27,8 +27,8 @@ const person = (id: number, cyrillic: string, bearers?: number, over: Partial<Wo
 	});
 const rejected = {
 	status: 'rejected',
-	review: { by: 1, date: '2026-11-28', basis: 'reviewed' }
-} as const;
+	reviews: [{ by: 1, date: '2026-11-28', basis: 'reviewed' }]
+} satisfies Partial<Word>;
 
 const WORDS: Word[] = [
 	madeUp(1, 'aγula'),
@@ -123,7 +123,7 @@ describe('places', () => {
 			bichig: WORDS[3].bichig,
 			roman: 'dalai',
 			cyrillic: ['Франц'],
-			status: 'unreviewed',
+			status: 'unchecked',
 			names: ['country'],
 			en: 'France'
 		});

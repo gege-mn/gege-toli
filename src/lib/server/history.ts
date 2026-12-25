@@ -106,9 +106,7 @@ const FILTER_TYPES: Readonly<Record<ChangeFilter, readonly EventType[]>> = {
 	],
 	roles: ['role.change'],
 	all: [
-		'word.create',
-		'word.edit',
-		'word.split',
+		...WORD_CHANGES,
 		'rollback',
 		'suggestion.open',
 		'suggestion.propose',
@@ -267,11 +265,8 @@ export interface FoundingReview {
 export async function reviewsBefore(db: D1Database, start: Foundation): Promise<FoundingReview[]> {
 	const rows = await all<{ date: string; by: number; n: number }>(
 		db,
-		`SELECT json_extract(doc, '$.review.date') AS date, json_extract(doc, '$.review.by') AS by,
-		        COUNT(*) AS n
-		 FROM words WHERE json_extract(doc, '$.review.by') IS NOT NULL
-		   AND json_extract(doc, '$.review.date') <= ?
-		 GROUP BY date, by ORDER BY date DESC, by`,
+		`SELECT date, actor AS by, COUNT(*) AS n FROM reviews WHERE date <= ?
+		 GROUP BY date, actor ORDER BY date DESC, actor`,
 		dayOf(start.at)
 	);
 	const named = await people(db, [...new Set(rows.map((r) => r.by))]);
@@ -314,7 +309,7 @@ export async function logEvent(db: D1Database, id: number) {
 
 /**
  * What the entry page shows beside the entry: its replacement, the rejected entries it
- * replaced, its homographs, its reviewer.
+ * replaced, its homographs, its reviewers.
  */
 export async function entryContext(db: D1Database, entry: Entry) {
 	const { word } = entry;
@@ -336,7 +331,10 @@ export async function entryContext(db: D1Database, entry: Entry) {
 		onward: onward ? entryLink(onward) : null,
 		replaces,
 		homographs,
-		people: await people(db, [word.review?.by])
+		people: await people(
+			db,
+			(word.reviews ?? []).map((r) => r.by)
+		)
 	};
 }
 

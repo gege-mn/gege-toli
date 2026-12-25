@@ -16,33 +16,33 @@ const term = (mn: string, en: string, roman: string, meaningMn: string, meaningE
 });
 
 export const STATUS_TERMS: Readonly<Record<Status, Term>> = {
-	ruled: term(
-		'Шийдсэн',
-		'Ruled',
-		'siidüγsen',
-		'Редактор шийдсэн. Шинэ шийдвэрээр л өөрчлөгдөнө.',
-		'Decided by an editor. It changes only by a newer ruling.'
+	verified: term(
+		'Баталгаажсан',
+		'Verified',
+		'batulaγaǰiγsan',
+		'Гурваас доошгүй редактор шалгаж баталсан.',
+		'At least three editors have checked it and confirmed it.'
 	),
-	proposed: term(
-		'Хянасан',
-		'Proposed',
-		'qinaγsan',
-		'Хүн шалгасан, редакторын шийдвэрийг хүлээж байна.',
-		'Checked by a person, not yet ruled.'
+	checked: term(
+		'Шалгасан',
+		'Checked',
+		'silγaγsan',
+		'Нэг эсвэл хоёр редактор шалгаж баталсан.',
+		'One or two editors have checked it and confirmed it.'
 	),
-	unreviewed: term(
-		'Хянаагүй',
-		'Unreviewed',
-		'qinaγ-a üγei',
+	unchecked: term(
+		'Шалгаагүй',
+		'Unchecked',
+		'silγaγ-a ügei',
 		'Хараахан хэн ч шалгаагүй. Ихэнхдээ зөв ч сайн таамаг л.',
-		'Not yet checked by a person. Usually right, but a good guess, not an authority.'
+		'Nobody has checked it yet. Usually right, but a good guess, not an authority.'
 	),
 	rejected: term(
 		'Хүчингүй',
 		'Rejected',
-		'küčün üγei',
-		'Буруу гэж шийдсэн бичлэг. Оронд нь орсон үгийг заана.',
-		'A spelling ruled wrong. It points to the word that replaced it.'
+		'küčün ügei',
+		'Редактор буруу гэж хассан бичлэг. Оронд нь орсон үгийг заана.',
+		'A spelling an editor found wrong. It points to the word that replaced it.'
 	)
 };
 
@@ -58,8 +58,8 @@ export const BASIS_TERMS: Readonly<Record<Basis, Term>> = {
 		'Дүрмээр',
 		'By rule',
 		'dürim-iyer',
-		'Нэг бүрчлэн биш, ерөнхий дүрмээр шийдсэн.',
-		'Decided by a general rule rather than one by one.'
+		'Нэг бүрчлэн биш, ерөнхий дүрмээр баталсан.',
+		'Confirmed by a general rule rather than one by one.'
 	)
 };
 
@@ -81,9 +81,9 @@ export const ROLE_TERMS: Readonly<Record<Role, Term>> = {
 	editor: term(
 		'Редактор',
 		'Editor',
-		'rēdakht1ur',
-		'Саналыг шийднэ. Үгийг засаж, шийдэж, салгана.',
-		'Decides suggestions; edits, rules and splits entries.'
+		'rēdakht1or',
+		'Саналыг шийднэ. Үгийг засаж, баталж, салгана.',
+		'Decides suggestions; edits, confirms and splits entries.'
 	),
 	owner: term(
 		'Эрхлэгч',

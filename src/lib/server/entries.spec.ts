@@ -23,7 +23,7 @@ beforeAll(async () => ({ db, dispose } = await freshDb()));
 afterAll(() => dispose());
 beforeEach(async () => {
 	await db.batch(
-		['events', 'words', 'search_keys', 'search_text', 'users'].map((t) =>
+		['events', 'words', 'reviews', 'search_keys', 'search_text', 'users'].map((t) =>
 			db.prepare(`DELETE FROM ${t}`)
 		)
 	);
@@ -36,7 +36,7 @@ const word = (roman: string, over: Partial<Word> = {}): WordInput => ({
 	roman,
 	cyrillic: ['уул'],
 	kind: 'stem',
-	status: 'unreviewed',
+	status: 'unchecked',
 	...over
 });
 const review = { by: 1, date: '2026-11-28', basis: 'reviewed' } as const;
@@ -123,8 +123,8 @@ describe('changeEntry: create', () => {
 
 	it('stores the doc in canonical field order', async () => {
 		const scrambled = {
-			status: 'proposed',
-			review: { basis: 'reviewed', date: '2026-11-28', by: 1 },
+			status: 'checked',
+			reviews: [{ basis: 'reviewed', date: '2026-11-28', by: 1 }],
 			misspellings: [{ bichig: toScript('aγola'), roman: 'aγola' }],
 			kind: 'stem',
 			cyrillic: ['уул'],
@@ -143,9 +143,9 @@ describe('changeEntry: create', () => {
 			'kind',
 			'status',
 			'misspellings',
-			'review'
+			'reviews'
 		]);
-		expect(row!.doc).toContain('"review":{"by":1,"date":"2026-11-28","basis":"reviewed"}');
+		expect(row!.doc).toContain('"reviews":[{"by":1,"date":"2026-11-28","basis":"reviewed"}]');
 		expect(row!.doc).toContain('{"roman":"aγola","bichig"');
 	});
 });
@@ -161,7 +161,7 @@ describe('changeEntry: validation', () => {
 	});
 
 	it('refuses a replacement that does not exist or is rejected', async () => {
-		const rejected = { status: 'rejected' as const, review };
+		const rejected = { status: 'rejected' as const, reviews: [review] };
 		expect((await failure(create(word('aγula', { ...rejected, replacedBy: 9 })))).problems).toEqual(
 			['replacedBy 9, which does not exist']
 		);
@@ -173,7 +173,7 @@ describe('changeEntry: validation', () => {
 
 	it('refuses a reviewer who is not a contributor', async () => {
 		const out = await failure(
-			create(word('aγula', { status: 'ruled', review: { ...review, by: 7 } }))
+			create(word('aγula', { status: 'checked', reviews: [{ ...review, by: 7 }] }))
 		);
 		expect(out.problems).toEqual(['reviewed by contributor 7, who does not exist']);
 	});
@@ -188,7 +188,7 @@ describe('changeEntry: validation', () => {
 		expect((await failure(create(word('aγola')))).problems).toEqual([
 			'entry 2 lists this spelling as a misspelling'
 		]);
-		expect((await create(word('aγola', { status: 'rejected', review }))).id).toBe(3);
+		expect((await create(word('aγola', { status: 'rejected', reviews: [review] }))).id).toBe(3);
 	});
 
 	const edit = (id: number, doc: WordInput) =>
@@ -198,7 +198,7 @@ describe('changeEntry: validation', () => {
 		await create(word('aγula'));
 		await create(word('aγola', { variantOf: 1 }));
 		await create(word('ger', { cyrillic: ['гэр'] }));
-		await create(word('ker', { status: 'rejected', review }));
+		await create(word('ker', { status: 'rejected', reviews: [review] }));
 		const refused = async (variantOf: number) =>
 			(await failure(create(word('aγulan', { variantOf })))).problems;
 		expect(await refused(9)).toEqual(['variantOf 9, which does not exist']);
@@ -212,7 +212,7 @@ describe('changeEntry: validation', () => {
 		await create(word('aγola', { variantOf: 1 }));
 		await create(word('aγulan'));
 		const refused = async (doc: WordInput) => (await failure(edit(1, doc))).problems;
-		expect(await refused(word('aγula', { status: 'rejected', review }))).toEqual([
+		expect(await refused(word('aγula', { status: 'rejected', reviews: [review] }))).toEqual([
 			'entry 2 is variantOf this one, which is not a leading spelling'
 		]);
 		expect(await refused(word('aγula', { variantOf: 3 }))).toEqual([
@@ -275,13 +275,13 @@ describe('changeEntry: validation', () => {
 
 	it('refuses to reject an entry that replaces another', async () => {
 		const target = await create(word('ger'));
-		await create(word('ker', { status: 'rejected', review, replacedBy: target.id }));
+		await create(word('ker', { status: 'rejected', reviews: [review], replacedBy: target.id }));
 		const out = await failure(
 			changeEntry(db, {
 				type: 'word.edit',
 				actor: 1,
 				id: target.id,
-				doc: word('ger', { status: 'rejected', review })
+				doc: word('ger', { status: 'rejected', reviews: [review] })
 			})
 		);
 		expect(out.problems).toEqual(['entry 2 is replaced by this one, so it cannot be rejected']);
@@ -296,7 +296,7 @@ describe('changeEntry: edit', () => {
 			actor: 1,
 			id: 1,
 			expectedVersion: 1,
-			doc: word('aγula', { cyrillic: ['агуул'], status: 'proposed' }),
+			doc: word('aγula', { cyrillic: ['агуул'], status: 'checked', reviews: [review] }),
 			reason: 'one word',
 			suggestionId: 4
 		});
@@ -306,14 +306,15 @@ describe('changeEntry: edit', () => {
 		expect(await all(db, 'SELECT key FROM search_keys WHERE rank < 2 AND word_id = 1')).toEqual([
 			{ key: 'агуул' }
 		]);
-		expect(await texts()).toEqual([
-			textNumber({ id: 1, ...word('aγula', { status: 'proposed' }) })
+		expect(await all(db, 'SELECT word_id, actor, date FROM reviews')).toEqual([
+			{ word_id: 1, actor: 1, date: '2026-11-28' }
 		]);
+		expect(await texts()).toEqual([textNumber({ id: 1, ...word('aγula', { status: 'checked' }) })]);
 		expect((await history(db, 1)).map((e) => e.type)).toEqual(['word.edit', 'word.create']);
 		expect(await counts(db)).toEqual({
-			ruled: 0,
-			proposed: 1,
-			unreviewed: 0,
+			verified: 0,
+			checked: 1,
+			unchecked: 0,
 			rejected: 0,
 			total: 1,
 			words: 1,

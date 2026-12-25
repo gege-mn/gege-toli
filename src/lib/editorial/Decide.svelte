@@ -12,9 +12,8 @@
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
-	import { statusLabel, termLabel } from '#lib/ui/format.ts';
+	import { termLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
-	import RadioGroup from '#lib/ui/RadioGroup.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import { sent, show } from '#lib/ui/submit.ts';
 	import Text from '#lib/ui/Text.svelte';
@@ -115,18 +114,7 @@
 				use:enhance={sent()}
 			>
 				{@render top(errors)}
-				{#if forward === 'accept'}
-					<RadioGroup
-						label={m.ed_acceptAs}
-						name="status"
-						value="ruled"
-						options={[
-							{ value: 'ruled', label: statusLabel('ruled') },
-							{ value: 'proposed', label: statusLabel('proposed') }
-						]}
-						error={errorText(errors.status)}
-					/>
-				{/if}
+
 				{#if version !== null && forward !== 'propose'}
 					<input type="hidden" name="version" value={version} />
 				{/if}

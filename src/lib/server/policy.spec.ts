@@ -151,12 +151,18 @@ describe('can', () => {
 });
 
 describe('second editors', () => {
-	it('are needed to change a ruled entry, unless the owner does it', () => {
-		expect(needsSecondEditor('ruled', { role: 'editor' })).toBe(true);
-		expect(needsSecondEditor('ruled', { role: 'owner' })).toBe(false);
-		for (const status of ['proposed', 'unreviewed', 'rejected']) {
-			expect(needsSecondEditor(status, { role: 'editor' })).toBe(false);
-		}
+	it('are needed to change what another editor confirmed, unless the owner does it', () => {
+		const editor = { id: ME, role: 'editor' } as const;
+		const by = (...ids: number[]) => ({
+			status: 'checked' as const,
+			reviews: ids.map((by) => ({ by, date: '2026-12-01', basis: 'reviewed' as const }))
+		});
+		expect(needsSecondEditor(by(OTHER), editor)).toBe(true);
+		expect(needsSecondEditor(by(ME, OTHER), editor)).toBe(true);
+		expect(needsSecondEditor(by(ME), editor)).toBe(false);
+		expect(needsSecondEditor({ status: 'unchecked' }, editor)).toBe(false);
+		expect(needsSecondEditor({ ...by(OTHER), status: 'rejected' }, editor)).toBe(false);
+		expect(needsSecondEditor(by(OTHER), { id: ME, role: 'owner' })).toBe(false);
 	});
 
 	it('are needed to make an editor, or to demote or block one', () => {

@@ -49,7 +49,7 @@ export const terms: Record<'mn-MN' | 'en', Page> = {
 
 ## Баталгаа
 
-Толь, сайтыг байгаагаар нь, ямар ч баталгаагүй олгоно. Хянаагүй үг бол таамаг, шийдсэн үг ч алдаатай байж болно. Танд чухал зүйлийг өөрөө шалгаарай. Толь, сайтыг ашигласнаас үүдэх хохирлыг хуулийн зөвшөөрсөн хэмжээнд бид хариуцахгүй. Сайт түр ажиллахгүй байх, өөрчлөгдөх үе гарч болно.
+Толь, сайтыг байгаагаар нь, ямар ч баталгаагүй олгоно. Шалгаагүй үг бол таамаг, баталгаажсан үг ч алдаатай байж болно. Танд чухал зүйлийг өөрөө шалгаарай. Толь, сайтыг ашигласнаас үүдэх хохирлыг хуулийн зөвшөөрсөн хэмжээнд бид хариуцахгүй. Сайт түр ажиллахгүй байх, өөрчлөгдөх үе гарч болно.
 
 ## Нөхцөл өөрчлөгдвөл
 
@@ -108,7 +108,7 @@ The site's code is licensed under MIT.
 
 ## No warranty
 
-The dictionary and the site are provided as they are, without any warranty. Unreviewed words are guesses, and even ruled words can be wrong: check what matters to you. To the extent the law allows, we are not liable for any loss that comes from using them. The site may at times be down, or change.
+The dictionary and the site are provided as they are, without any warranty. Unchecked words are guesses, and even verified words can be wrong: check what matters to you. To the extent the law allows, we are not liable for any loss that comes from using them. The site may at times be down, or change.
 
 ## Changes to these terms
 

@@ -11,7 +11,7 @@ const word: Word = {
 	roman: 'ger',
 	cyrillic: ['гэр', 'гэрэл'],
 	kind: 'stem',
-	status: 'unreviewed'
+	status: 'unchecked'
 };
 const BY = { id: 1, at: '2026-12-24T05:00:00.000Z' };
 const checked = (by: number, date: string) => ({ by, date, basis: 'reviewed' as const });
@@ -32,21 +32,22 @@ describe('changeLines', () => {
 
 	it('leaves out the check that came with a change, but not one of its own', () => {
 		const own = checked(1, '2026-12-24');
-		expect(linesOf({ status: 'ruled', review: own })).toEqual([
-			[m.ed_fieldStatus, ['unreviewed'], ['ruled']]
+		expect(linesOf({ status: 'checked', reviews: [own] })).toEqual([
+			[m.ed_fieldStatus, ['unchecked'], ['checked']]
 		]);
-		expect(linesOf({ review: own })).toEqual([[m.history_checked, [], []]]);
+		expect(linesOf({ reviews: [own] })).toEqual([[m.history_checked, [], []]]);
 	});
 
 	it("says whose a check is when it is another's or of another day, and when one was taken away", () => {
 		for (const review of [checked(2, '2026-12-24'), checked(1, '2026-12-20')])
-			expect(linesOf({ status: 'ruled', review })).toContainEqual([
+			expect(linesOf({ status: 'checked', reviews: [review] })).toContainEqual([
 				m.history_reviewed,
 				[],
 				[review]
 			]);
-		expect(linesOf({ review: undefined }, { ...word, review: checked(2, '2026-12-20') })).toEqual([
-			[m.history_reviewRemoved, [], []]
+		const review = checked(2, '2026-12-20');
+		expect(linesOf({ reviews: undefined }, { ...word, reviews: [review] })).toEqual([
+			[m.history_reviewRemoved, [], [review]]
 		]);
 	});
 
@@ -61,13 +62,13 @@ describe('changeLines', () => {
 
 describe('stateLines', () => {
 	it('gives every field an entry has, its language aside', () => {
-		const state = stateLines(diffWords(null, { ...word, review: checked(2, '2026-12-20') }));
+		const state = stateLines(diffWords(null, { ...word, reviews: [checked(2, '2026-12-20')] }));
 		expect(state.map((line) => line.field)).toEqual([
 			'bichig',
 			'cyrillic',
 			'kind',
 			'status',
-			'review'
+			'reviews'
 		]);
 		expect(state.every((line) => line.was.length === 0 && line.now.length > 0)).toBe(true);
 	});

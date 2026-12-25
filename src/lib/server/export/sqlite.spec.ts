@@ -18,9 +18,12 @@ const words: Word[] = [
 		roman: 'aγula-yin',
 		cyrillic: ['уулын', 'хад, уулийн'],
 		kind: 'form',
-		status: 'ruled',
+		status: 'checked',
 		misspellings: [{ roman: 'aγulayin', bichig: toScript('aγulayin') }],
-		review: { by: 1, date: '2026-11-27', basis: 'reviewed' }
+		reviews: [
+			{ by: 1, date: '2026-11-27', basis: 'reviewed' },
+			{ by: 2, date: '2026-12-01', basis: 'rule' }
+		]
 	},
 	{
 		id: 1,
@@ -30,7 +33,7 @@ const words: Word[] = [
 		cyrillic: ['уул'],
 		kind: 'stem',
 		pos: 'noun',
-		status: 'unreviewed',
+		status: 'unchecked',
 		unstableN: true
 	},
 	{
@@ -44,7 +47,7 @@ const words: Word[] = [
 		kind: 'stem',
 		names: ['country'],
 		code: 'MN',
-		status: 'unreviewed'
+		status: 'unchecked'
 	},
 	{
 		id: 100_002,
@@ -55,7 +58,7 @@ const words: Word[] = [
 		kind: 'stem',
 		names: ['aimag', 'soum', 'river'],
 		within: [100_001, 100_003],
-		status: 'unreviewed'
+		status: 'unchecked'
 	},
 	{
 		id: 100_004,
@@ -67,7 +70,7 @@ const words: Word[] = [
 		names: ['person'],
 		origin: ['sa', 'bo'],
 		bearers: 11_875,
-		status: 'unreviewed',
+		status: 'unchecked',
 		variantOf: 100_005
 	}
 ];
@@ -99,11 +102,17 @@ describe('buildSqlite', () => {
 		expect(all('SELECT value FROM meta WHERE key = ?', ['event'])).toEqual([['2']]);
 		expect(
 			all(
-				`SELECT w.id, w.roman, w.unstable_n, w.review_by FROM cyrillic c JOIN words w ON w.id = c.word_id
+				`SELECT w.id, w.roman, w.unstable_n, w.status FROM cyrillic c JOIN words w ON w.id = c.word_id
 				 WHERE c.spelling = ?`,
 				['хад, уулийн']
 			)
-		).toEqual([[2, 'aγula-yin', 0, 1]]);
+		).toEqual([[2, 'aγula-yin', 0, 'checked']]);
+		expect(
+			all('SELECT word_id, contributor, date, basis FROM reviews ORDER BY word_id, position')
+		).toEqual([
+			[2, 1, '2026-11-27', 'reviewed'],
+			[2, 2, '2026-12-01', 'rule']
+		]);
 		expect(all('SELECT spelling FROM cyrillic WHERE word_id = 2 ORDER BY position')).toEqual([
 			['уулын'],
 			['хад, уулийн']

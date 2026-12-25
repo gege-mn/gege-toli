@@ -93,8 +93,7 @@ const PROBLEMS: [RegExp, FieldName, ErrorKey][] = [
 	[/^(words|reason) is over/, 'words', 'long'],
 	[/^reason is required/, 'words', 'required'],
 	[/"other" needs words/, 'words', 'other'],
-	[/unknown reason code/, 'code', 'choose'],
-	[/ruled or proposed|the status is/, 'status', 'choose']
+	[/unknown reason code/, 'code', 'choose']
 ];
 
 /** The field errors for the problems of an `invalid` refusal; what no field owns is the form's. */

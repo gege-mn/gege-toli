@@ -34,20 +34,18 @@
 	const citeIn = isBichig(locale) ? SPOKEN : locale;
 
 	const SAID: Record<Status, Label> = {
-		ruled: m.word_saidRuled,
-		proposed: m.word_saidProposed,
-		unreviewed: m.word_saidUnreviewed,
+		verified: m.word_saidVerified,
+		checked: m.word_saidChecked,
+		unchecked: m.word_saidUnchecked,
 		rejected: m.word_saidRejected
 	};
+	const reviews = $derived(word.reviews ?? []);
 	const said = $derived(
-		word.status === 'ruled' && word.review?.basis === 'rule'
-			? m.word_saidRuledByRule
+		word.status === 'checked' && reviews.every((r) => r.basis === 'rule')
+			? m.word_saidCheckedByRule
 			: SAID[word.status]
 	);
 	const person = $derived(word.names?.includes('person') === true);
-	const reviewer = $derived(
-		word.review ? (people[word.review.by] ?? { id: word.review.by, name: null }) : null
-	);
 	// A rejected entry with the same spelling as a listed misspelling is that misspelling.
 	const wrong = $derived([
 		...(word.misspellings ?? []),
@@ -77,9 +75,9 @@
 		{#if !person}
 			<div class="trust">
 				<p class={word.status}><Text of={said} /></p>
-				{#if reviewer && word.review}
-					<Byline person={reviewer} at={word.review.date} />
-				{/if}
+				{#each reviews as { by, date } (by)}
+					<Byline person={people[by] ?? { id: by, name: null }} at={date} />
+				{/each}
 				{#if word.unstableN}<p><Text of={m.word_unstableText} /></p>{/if}
 			</div>
 		{/if}
@@ -191,7 +189,8 @@
 		font-size: 1.0625rem;
 	}
 
-	.ruled {
+	.verified,
+	.checked {
 		color: var(--color-ink);
 	}
 

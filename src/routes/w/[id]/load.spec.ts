@@ -15,8 +15,8 @@ beforeAll(async () => {
 		madeUp(1, 'aγula'),
 		madeUp(2, 'aγula', { cyrillic: ['уула'] }),
 		madeUp(3, 'aγulan', { variantOf: 1 }),
-		madeUp(4, 'aγul', { status: 'rejected', review, replacedBy: 1 }),
-		madeUp(6, 'aγum', { status: 'rejected', review }),
+		madeUp(4, 'aγul', { status: 'rejected', reviews: [review], replacedBy: 1 }),
+		madeUp(6, 'aγum', { status: 'rejected', reviews: [review] }),
 		madeUp(5, 'dalai', { cyrillic: ['Уул'], names: ['soum'], en: 'Uul' }),
 		...Array.from({ length: 30 }, (_, i) => madeUp(10 + i, 'baγ', { cyrillic: ['баг'] }))
 	]);
@@ -40,7 +40,7 @@ it('gives an entry its definitions, its place on the shelf and the entries aroun
 			bichig: madeUp(5, 'dalai').bichig,
 			roman: 'dalai',
 			cyrillic: ['Уул'],
-			status: 'unreviewed',
+			status: 'unchecked',
 			names: ['soum'],
 			en: 'Uul'
 		}

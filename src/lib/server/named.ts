@@ -1,6 +1,6 @@
 import type { FieldChange } from '../diff.ts';
 import type { EntryLink } from '../history.ts';
-import type { Word } from '../words.ts';
+
 import { getEntries } from './entries.ts';
 import { people } from './people.ts';
 
@@ -14,7 +14,7 @@ export async function named(db: D1Database, changes: readonly FieldChange[]) {
 	const sides = (change: FieldChange): unknown[] =>
 		'to' in change ? [change.from, change.to].flat() : [];
 	const entries = changes.filter((c) => ENTRY_FIELDS.includes(c.field)).flatMap(sides);
-	const reviews = changes.filter((c) => c.field === 'review').flatMap(sides);
+	const reviews = changes.flatMap((c) => (c.field === 'reviews' ? [...c.from, ...c.to] : []));
 
 	const [found, known] = await Promise.all([
 		getEntries(
@@ -23,7 +23,7 @@ export async function named(db: D1Database, changes: readonly FieldChange[]) {
 		),
 		people(
 			db,
-			reviews.map((review) => (review as Word['review'])?.by)
+			reviews.map((review) => review.by)
 		)
 	]);
 	return {

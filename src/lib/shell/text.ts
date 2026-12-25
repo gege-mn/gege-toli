@@ -141,6 +141,24 @@ const ROMAN = {
 	ed_splitConfirm: 'qoyar üge-yi silγaγsan', // Хоёр үгийг шалгасан
 	info_roleTools: 'erqe, qoriγ', // Эрх, хориг
 	foot_face: 'üsüg-ün keb', // Үсгийн хэв
+	word_saidVerified: 'γurban-ača doγuγsi ügei rēdakht1or silγaǰu batulaγsan.', // Гурваас доошгүй редактор шалгаж баталсан.
+	word_saidChecked: 'rēdakht1or silγaǰu batulaγsan.', // Редактор шалгаж баталсан.
+	word_saidCheckedByRule: 'rēdakht1or neyitelig dürim-iyer batulaγsan.', // Редактор нийтлэг дүрмээр баталсан.
+	word_saidUnchecked: 'qaraqan ken-čü silγaγ-a ügei. yekengki-dü-ben ǰöb-čü batulaγ-a ügei.', // Хараахан хэн ч шалгаагүй. Ихэнхдээ зөв ч баталгаагүй.
+	ed_confirmedNote:
+		'ene üge-yi rēdakht1or batulaγsan. qoyar rēdakht1or ǰöbsiyerebel l ögerečilegden-e.', // Энэ үгийг редактор баталсан. Хоёр редактор зөвшөөрвөл л өөрчлөгдөнө.
+	ed_splitSecondNote:
+		'ene üge-yi öger-e rēdakht1or batulaγsan tula salγalta qoyar-daqi rēdakht1or-i küliyen-e.', // Энэ үгийг өөр редактор баталсан тул салгалт хоёр дахь редакторыг хүлээнэ.
+	admin_rollbackWhyConfirmed:
+		'öger-e rēdakht1or batulaγsan tula ögerečilekü-dü qoyar-daqi rēdakht1or kereγtei.', // Өөр редактор баталсан тул өөрчлөхөд хоёр дахь редактор хэрэгтэй.
+	admin_confirmedBy: 'batulaγsan', // Баталсан:
+	admin_rejectedBy: 'küčün ügei bolγaγsan', // Хүчингүй болгосон:
+	admin_confirmText: 'bičilge ni ǰöb bol batulaγarai. γurban rēdakht1or batulabal batulaγaǰin-a.', // Бичлэг нь зөв бол батлаарай. Гурван редактор баталбал баталгаажна.
+	admin_confirm: 'batulaqu', // Батлах
+	admin_fieldConfirm: 'silγaγsan, bičilge ni ǰöb', // Шалгасан, бичлэг нь зөв
+	admin_fieldConfirmHint:
+		'bičilge-yi ni ögerečilebel busud rēdakht1or-un batulaγsan ni küčün ügei bolun-a.', // Бичлэгийг нь өөрчилбөл бусад редакторын баталсан нь хүчингүй болно.
+	log_typeConfirm: 'batulaγsan', // Баталсан
 
 	// Errors
 	pageNotFound: 'qaγudasu oldaγsan ügei', // Хуудас олдсонгүй
@@ -179,10 +197,10 @@ const ROMAN = {
 	admin_statBlocked: 'qoriγlaγsan', // Хориглосон
 	admin_awaitingTitle: 'tan-i qüliyeǰü bain-a', // Таныг хүлээж байна
 	admin_awaitingHint:
-		'öγer-e rēdakht1ur qüseγsen. qoyar-daqi rēdakht1ur ǰöbsiyereqü qürtel-e yaγu-ču öγerečileγdeqü üγei.', // Өөр редактор хүссэн. Хоёр дахь редактор зөвшөөрөх хүртэл юу ч өөрчлөгдөхгүй.
+		'öγer-e rēdakht1or qüseγsen. qoyar-daqi rēdakht1or ǰöbsiyereqü qürtel-e yaγu-ču öγerečileγdeqü üγei.', // Өөр редактор хүссэн. Хоёр дахь редактор зөвшөөрөх хүртэл юу ч өөрчлөгдөхгүй.
 	admin_awaitingEmpty: 'tan-i qüliyeǰü bui ǰüil alaγ-a', // Таныг хүлээж буй зүйл алга
 	admin_mineTitle: 'tan-u qüselte', // Таны хүсэлт
-	admin_mineHint: 'öγer-e rēdakht1ur ǰöbsiyereqü-yi qüliyeǰü bain-a.', // Өөр редактор зөвшөөрөхийг хүлээж байна.
+	admin_mineHint: 'öγer-e rēdakht1or ǰöbsiyereqü-yi qüliyeǰü bain-a.', // Өөр редактор зөвшөөрөхийг хүлээж байна.
 	admin_open: 'neγeγeqü', // Нээх
 	admin_candidatesTitle: 'erqe aqiγulǰu bolqu qümüs', // Эрх ахиулж болох хүмүүс
 	admin_candidatesHint:
@@ -194,7 +212,7 @@ const ROMAN = {
 	admin_recentEmpty: 'erqe öγerečilegdegsen üγei bain-a', // Эрх өөрчлөгдөөгүй байна
 	admin_askedBy: 'qüseγsen', // хүссэн:
 	admin_by: 'qiγsen', // хийсэн:
-	admin_requestMakeEditor: 'rēdakht1ur bolγaqu', // Редактор болгох
+	admin_requestMakeEditor: 'rēdakht1or bolγaqu', // Редактор болгох
 	admin_requestDemote: 'erqe baγuraγulqu', // Эрх бууруулах
 	admin_requestBlock: 'qoriγlaqu', // Хориглох
 	admin_requestUnblock: 'qoriγ čučalaqu', // Хориг цуцлах
@@ -212,7 +230,7 @@ const ROMAN = {
 	admin_errorStale: 'tan-i qaraǰu baiqu-du öγerečileγdeγsen. daqin qaraγad siidün-e üü.', // Таныг харж байхад өөрчлөгдсөн. Дахин хараад шийднэ үү.
 	admin_errorUnchanged: 'yaγu-ču öγerečileγdeqü üγei.', // Юу ч өөрчлөгдөхгүй.
 	admin_errorDuplicate: 'eimü qüselte ali qedü-yin neγeγelte-tei bain-a.', // Ийм хүсэлт аль хэдийн нээлттэй байна.
-	admin_errorSameEditor: 'qoyar-daqi rēdakht1ur öγer-e qümün bain-a.', // Хоёр дахь редактор өөр хүн байна.
+	admin_errorSameEditor: 'qoyar-daqi rēdakht1or öγer-e qümün bain-a.', // Хоёр дахь редактор өөр хүн байна.
 	admin_errorTooLarge: 'qetü yeqe bain-a.', // Хэт их байна.
 	admin_errorLimited: 'qetü olan udaγ-a ilegebe. tür qüliyeged daqin oruldun-a uu.', // Хэт олон удаа илгээлээ. Түр хүлээгээд дахин оролдоно уу.
 	admin_errorTampered:
@@ -226,7 +244,7 @@ const ROMAN = {
 	admin_problemMany: 'qetü olan öγerečilelte bain-a. quγučaγ-a-yi boγunisqan-a uu.', // Хэт олон өөрчлөлт байна. Хугацааг богиносгоно уу.
 	admin_problemOpen:
 		'ene qümün-ü tuqai qüselte neγeγelte-tei bain-a. eqileγed teγün-i siidün-e üü.', // Энэ хүний тухай хүсэлт нээлттэй байна. Эхлээд түүнийг шийднэ үү.
-	admin_problemAsker: 'qüselte γarγaγsan qümün odu rēdakht1ur bisi. qüselte-eče tataγalǰan-a uu.', // Хүсэлт гаргасан хүн одоо редактор биш. Хүсэлтээс татгалзана уу.
+	admin_problemAsker: 'qüselte γarγaγsan qümün odu rēdakht1or bisi. qüselte-eče tataγalǰan-a uu.', // Хүсэлт гаргасан хүн одоо редактор биш. Хүсэлтээс татгалзана уу.
 	admin_problemEligible: 'šaγardalγ-a-yi ni qangγaγ-a üγei bain-a.', // Шаардлагыг нь хангаагүй байна.
 	admin_reason: 'siltaγan', // Шалтгаан
 	admin_reasonHint: 'öγerečilelte-tei qamtu qadaγalan-a. 1000 temdeγ-tü qürtel-e.', // Өөрчлөлттэй хамт хадгална. 1000 тэмдэгт хүртэл.
@@ -253,7 +271,7 @@ const ROMAN = {
 	admin_publicProfile: 'neite-yin qaγudasu', // Нийтийн хуудас
 	admin_rollbackThem: 'öγerečilelte-yi ni bučaγaqu', // Өөрчлөлтийг нь буцаах
 	admin_donePromoted: 'erqe-yi aqiγulul-a.', // Эрхийг ахиуллаа.
-	admin_doneRequested: 'qüselte ileγel-e. qoyar-daqi rēdakht1ur ǰöbsiyereqü-yi qüliyeǰü bain-a.', // Хүсэлт илгээлээ. Хоёр дахь редактор зөвшөөрөхийг хүлээж байна.
+	admin_doneRequested: 'qüselte ileγel-e. qoyar-daqi rēdakht1or ǰöbsiyereqü-yi qüliyeǰü bain-a.', // Хүсэлт илгээлээ. Хоёр дахь редактор зөвшөөрөхийг хүлээж байна.
 	admin_doneDemoted: 'erqe-yi baγuraγulul-a.', // Эрхийг бууруллаа.
 	admin_doneBlocked: 'qoriγlaǰu, büqü töqüγeremǰi-eče γarγal-a.', // Хориглож, бүх төхөөрөмжөөс гаргалаа.
 	admin_doneUnblocked: 'qoriγ-i čučalal-a.', // Хоригийг цуцаллаа.
@@ -264,32 +282,32 @@ const ROMAN = {
 	admin_doneVerified: 'ner-e-yi silγaγsan γeǰü temdeγlebe.', // Нэрийг шалгасан гэж тэмдэглэлээ.
 	admin_doneUnverified: 'ner-e silγaγsan temdeγ-i čučalaba.', // Нэр шалгасан тэмдгийг цуцаллаа.
 	admin_promoteReviewerTitle: 'qinaγči bolγaqu', // Хянагч болгох
-	admin_promoteEditorTitle: 'rēdakht1ur bolγaqu', // Редактор болгох
+	admin_promoteEditorTitle: 'rēdakht1or bolγaqu', // Редактор болгох
 	admin_pointReviewer:
 		'qinaγči sanal-i debsiγülǰü, spam, dabqurdaγsan sanal-ača tataγalǰaǰu, sedqiγdel niγun-a.', // Хянагч саналыг дэвшүүлж, спам, давхардсан саналаас татгалзаж, сэтгэгдэл нууна.
 	admin_pointEditor:
-		'rēdakht1ur sanal siideǰü, üγe-yi ǰasaǰu, siideǰü, küčün ügei bolγaǰu, qümüs-ün erqe-yi uduridun-a.', // Редактор санал шийдэж, үгийг засаж, шийдэж, хүчингүй болгож, хүмүүсийн эрхийг удирдана.
-	admin_pointRequest: 'qoyar-daqi rēdakht1ur ǰöbsiyerebel l öγerečileγden-e.', // Хоёр дахь редактор зөвшөөрвөл л өөрчлөгдөнө.
+		'rēdakht1or sanal siideǰü, üge-yi ǰasaǰu, batulaǰu, küčün ügei bolγaǰu, qümüs-ün erqe-yi uduridun-a.', // Редактор санал шийдэж, үгийг засаж, баталж, хүчингүй болгож, хүмүүсийн эрхийг удирдана.
+	admin_pointRequest: 'qoyar-daqi rēdakht1or ǰöbsiyerebel l öγerečileγden-e.', // Хоёр дахь редактор зөвшөөрвөл л өөрчлөгдөнө.
 	admin_pointPublic:
 		'erqe-yin öγerečilelte neite-dü qaraγdan-a. siltaγan-tai tani qamtu büridqel-dü orun-a.', // Эрхийн өөрчлөлт нийтэд харагдана. Шалтгаантай тань хамт бүртгэлд орно.
 	admin_pointNotEligible:
 		'šaγardalγ-a-yi bürin qangγaγ-a üγei tula erqe-yi ni aqiγulǰu bolqu üγei.', // Шаардлагыг бүрэн хангаагүй тул эрхийг нь ахиулж болохгүй.
 	admin_promote: 'erqe aqiγulqu', // Эрх ахиулах
-	admin_askSecond: 'qoyar-daqi rēdakht1ur-ača qüseqü', // Хоёр дахь редактороос хүсэх
+	admin_askSecond: 'qoyar-daqi rēdakht1or-ača qüseqü', // Хоёр дахь редактороос хүсэх
 	admin_pointDemote: 'erqe-ber-iyen qideγ baiγsan ǰüil-iyen siγud qiǰü čadaqu üγei bolun-a.', // Эрхээрээ хийдэг байсан зүйлээ шууд хийж чадахгүй болно.
 	admin_demoteTo: 'sin-e erqe', // Шинэ эрх
 	admin_demote: 'erqe baγuraγulqu', // Эрх бууруулах
 	admin_pointBlock: 'saitu-du yaγu-ču qiǰü čadaqu üγei, büqü töqüγeremǰi-eče γarun-a.', // Сайтад юу ч хийж чадахгүй, бүх төхөөрөмжөөс гарна.
 	admin_pointPrivate:
-		'ene neite-dü qaraγdaqu üγei, büridqel-dü oruqu üγei. siltaγan-i ni ǰöbqen rēdakht1ur-nar qaran-a.', // Энэ нийтэд харагдахгүй, бүртгэлд орохгүй. Шалтгааныг нь зөвхөн редакторууд харна.
-	admin_blockReasonHint: 'niγuča ǰöbqen rēdakht1ur-nar qaran-a. 1000 temdeγ-tü qürtel-e.', // Нууц: зөвхөн редакторууд харна. 1000 тэмдэгт хүртэл.
+		'ene neite-dü qaraγdaqu üγei, büridqel-dü oruqu üγei. siltaγan-i ni ǰöbqen rēdakht1or-nar qaran-a.', // Энэ нийтэд харагдахгүй, бүртгэлд орохгүй. Шалтгааныг нь зөвхөн редакторууд харна.
+	admin_blockReasonHint: 'niγuča ǰöbqen rēdakht1or-nar qaran-a. 1000 temdeγ-tü qürtel-e.', // Нууц: зөвхөн редакторууд харна. 1000 тэмдэгт хүртэл.
 	admin_block: 'qoriγlaqu', // Хориглох
 	admin_pointUnblock: 'daqin nebterüǰü, orulčaǰu bolun-a.', // Дахин нэвтэрч, оролцож болно.
 	admin_unblock: 'qoriγ čučalaqu', // Хориг цуцлах
-	admin_pointSetRole: 'ǰöbqen erqileγči-yin erqe šaγardalγ-a, qoyar-daqi rēdakht1ur qereγ üγei.', // Зөвхөн эрхлэгчийн эрх: шаардлага, хоёр дахь редактор хэрэггүй.
+	admin_pointSetRole: 'ǰöbqen erqileγči-yin erqe šaγardalγ-a, qoyar-daqi rēdakht1or qereγ üγei.', // Зөвхөн эрхлэгчийн эрх: шаардлага, хоёр дахь редактор хэрэггүй.
 	admin_setRoleTo: 'erqe', // Эрх
 	admin_setRole: 'erqe toγtaγaqu', // Эрх тогтоох
-	admin_agreeTitle: 'qoyar-daqi rēdakht1ur-iyar ǰöbsiyereqü', // Хоёр дахь редактороор зөвшөөрөх
+	admin_agreeTitle: 'qoyar-daqi rēdakht1or-iyar ǰöbsiyereqü', // Хоёр дахь редактороор зөвшөөрөх
 	admin_pointAgree: 'qüseγsen siltaγan-tai ni siγud beyelen-e.', // Хүссэн шалтгаантай нь шууд биелнэ.
 	admin_agree: 'ǰöbsiyereqü', // Зөвшөөрөх
 	admin_withdrawTitle: 'qüselte-ben bučaγaǰu abqu', // Хүсэлтээ буцааж авах
@@ -306,19 +324,19 @@ const ROMAN = {
 	admin_clear: 'tülqiγür usadqaqu', // Түлхүүр устгах
 	admin_verifyTitle: 'qauli yosun-u ner-e-yi silγaγsan γeǰü temdeγleqü', // Хууль ёсны нэрийг шалгасан гэж тэмдэглэх
 	admin_pointVerify: 'ner-e-yi ni alban bičiγ-tei tulγaǰu silγaγsan.', // Нэрийг нь албан бичигтэй тулгаж шалгасан.
-	admin_pointVerifyWhy: 'rēdakht1ur bolqu-du eγün-i šaγardadaγ.', // Редактор болоход үүнийг шаарддаг.
+	admin_pointVerifyWhy: 'rēdakht1or bolqu-du eγün-i šaγardadaγ.', // Редактор болоход үүнийг шаарддаг.
 	admin_verify: 'ner-e silγaγsan γeǰü temdeγleqü', // Нэр шалгасан гэж тэмдэглэх
 	admin_unverifyTitle: 'ner-e silγaγsan temdeγ-i čučalaqu', // Нэр шалгасан тэмдгийг цуцлах
-	admin_pointUnverify: 'ner-e-yi daqin silγaǰu temdeγleqü qürtel-e rēdakht1ur bolǰu čadaqu üγei.', // Нэрийг дахин шалгаж тэмдэглэх хүртэл редактор болж чадахгүй.
+	admin_pointUnverify: 'ner-e-yi daqin silγaǰu temdeγleqü qürtel-e rēdakht1or bolǰu čadaqu üγei.', // Нэрийг дахин шалгаж тэмдэглэх хүртэл редактор болж чадахгүй.
 	admin_unverify: 'temdeγ-i čučalaqu', // Тэмдгийг цуцлах
 	admin_actionsTitle: 'qiǰü bolqu ǰüil', // Хийж болох зүйл
 	admin_noActions: 'ende öγerečileqü ǰüil alaγ-a', // Энд өөрчлөх зүйл алга
 	admin_noActionsSelf: 'ene bol ta. öber-ün-iyen erqe-yi öγerečilen bolqu üγei.', // Энэ бол та. Өөрийнхөө эрхийг өөрчилж болохгүй.
 	admin_noActionsOwner: 'erqileγči-yin erqe-yi qen-čü öγerečilen bolqu üγei.', // Эрхлэгчийн эрхийг хэн ч өөрчилж болохгүй.
 	admin_blockedTitle: 'qoriγlaγsan', // Хориглосон
-	admin_reasonPrivate: 'siltaγan-i ǰöbqen rēdakht1ur-nar qaran-a.', // Шалтгааныг зөвхөн редакторууд харна.
+	admin_reasonPrivate: 'siltaγan-i ǰöbqen rēdakht1or-nar qaran-a.', // Шалтгааныг зөвхөн редакторууд харна.
 	admin_towardReviewer: 'qinaγči bolqu-du', // Хянагч болоход
-	admin_towardEditor: 'rēdakht1ur bolqu-du', // Редактор болоход
+	admin_towardEditor: 'rēdakht1or bolqu-du', // Редактор болоход
 	admin_statsTitle: 'qiγsen aǰil', // Хийсэн ажил
 	admin_statSuggested: 'sanal', // Санал
 	admin_statAccepted: 'küliyen abuγsan', // Хүлээн авсан
@@ -332,7 +350,7 @@ const ROMAN = {
 	admin_roleHistory: 'erqe-yin teüqe', // Эрхийн түүх
 	admin_roleHistoryEmpty: 'erqe ni öγerečileγdeǰü baiγ-a üγei', // Эрх нь өөрчлөгдөж байгаагүй
 	admin_privateHistory: 'qoriγ, tülqiγür-ün öγerečilelte', // Хориг, түлхүүрийн өөрчлөлт
-	admin_privateHistoryHint: 'neite-dü qaraγdaqu üγei. ǰöbqen rēdakht1ur-nar qaran-a.', // Нийтэд харагдахгүй. Зөвхөн редакторууд харна.
+	admin_privateHistoryHint: 'neite-dü qaraγdaqu üγei. ǰöbqen rēdakht1or-nar qaran-a.', // Нийтэд харагдахгүй. Зөвхөн редакторууд харна.
 	admin_passkeysCleared: 'tülqiγür usadqaγsan', // Түлхүүр устгасан
 	admin_rollbackTitle: 'öγerečilelte bučaγaqu', // Өөрчлөлт буцаах
 	admin_rollbackLead:
@@ -358,7 +376,6 @@ const ROMAN = {
 	admin_rollbackSkippedHint: 'qeb-iyer üleden-e. šaγardalγ-a-tai bol γar-iyar ǰasan-a uu.', // Хэвээр үлдэнэ. Шаардлагатай бол гараар засна уу.
 	admin_rollbackWhyLater:
 		'teden-eče qoisi öγer-e qümün öγerečilegsen, esbel quγučaγan-u daraγ-a öbersed-iyen öγerečilegsen.', // Тэднээс хойш өөр хүн өөрчилсөн, эсвэл хугацааны дараа өөрсдөө өөрчилсөн.
-	admin_rollbackWhyRuled: 'siidügsen üγe tula öγerečileqü-dü qoyar-daqi rēdakht1ur qereγtei.', // Шийдсэн үг тул өөрчлөхөд хоёр дахь редактор хэрэгтэй.
 	admin_rollbackLeaves: 'üledeγeqü', // Үлдээх
 	admin_rollbackLater: 'daraγ-a-yin öγerečilelte', // Дараагийн өөрчлөлт
 	admin_rollbackUnchanged: 'ali qedü-yin qaγučin-iyar-iyan', // Аль хэдийн хуучнаараа
@@ -366,13 +383,13 @@ const ROMAN = {
 		'öγerečilelte-nüγüd ni bey-e bi-ben arilγaγsan tula bičiqü ǰüil alaγ-a.', // Өөрчлөлтүүд нь бие биенээ арилгасан тул бичих зүйл алга.
 	admin_rollbackSuggestions: 'tataγalǰaqu sanal', // Татгалзах санал
 	admin_rollbackSuggestionsHint:
-		'teden-ü ene quγučaγan-du neγeγeγsen, siidegsen üγei sanal, basa teden-ü ǰöbsiyereγsen-čü qoyar-daqi rēdakht1ur-i qüliyeǰü bui sanal.', // Тэдний энэ хугацаанд нээсэн, шийдээгүй санал, бас тэдний зөвшөөрсөн ч хоёр дахь редакторыг хүлээж буй санал.
+		'teden-ü ene quγučaγan-du neγeγeγsen, siidegsen üγei sanal, basa teden-ü ǰöbsiyereγsen-čü qoyar-daqi rēdakht1or-i qüliyeǰü bui sanal.', // Тэдний энэ хугацаанд нээсэн, шийдээгүй санал, бас тэдний зөвшөөрсөн ч хоёр дахь редакторыг хүлээж буй санал.
 	admin_rollbackComments: 'niγuqu sedqiγdel', // Нуух сэтгэгдэл
 	admin_rollbackCommentsHint:
 		'teden-ü ene quγučaγan-du bičigsen sedqiγdel. daraγ-a ni daqin qaraγulǰu bolun-a.', // Тэдний энэ хугацаанд бичсэн сэтгэгдэл. Дараа нь дахин харуулж болно.
 	admin_rollbackRequests: 'čučalaqu qüselte', // Цуцлах хүсэлт
 	admin_rollbackRequestsHint:
-		'teden-ü ene quγučaγan-du γarγaγsan, qoyar-daqi rēdakht1ur-i qüliyeǰü bui qüselte.', // Тэдний энэ хугацаанд гаргасан, хоёр дахь редакторыг хүлээж буй хүсэлт.
+		'teden-ü ene quγučaγan-du γarγaγsan, qoyar-daqi rēdakht1or-i qüliyeǰü bui qüselte.', // Тэдний энэ хугацаанд гаргасан, хоёр дахь редакторыг хүлээж буй хүсэлт.
 	admin_rollbackCommentsHidden: 'niγuγsan sedqiγdel', // Нуусан сэтгэгдэл
 	admin_rollbackRequestsCancelled: 'čučalaγsan qüselte', // Цуцалсан хүсэлт
 	admin_rollbackNothing: 'bučaγaqu ǰüil alaγ-a', // Буцаах зүйл алга
@@ -391,19 +408,19 @@ const ROMAN = {
 	admin_rollbackEventsSkipped: 'üledeγeγsen öγerečilelte', // Үлдээсэн өөрчлөлт
 	admin_rollbackAnother: 'öγer-e bučaγalta', // Өөр буцаалт
 	admin_version: 'qubilburi', // Хувилбар
-	admin_reviewedBy: 'qinaγsan', // Хянасан:
 	admin_replacedBy: 'orun-a ni oruγsan üge', // Оронд нь орсон үг:
 	admin_entryPublic: 'üγe-yin qaγudasu', // Үгийн хуудас
 	admin_entryHistory: 'teüqe', // Түүх
 	admin_entryApplied: 'qadaγalal-a.', // Хадгаллаа.
-	admin_entryPending: 'ileγel-e. qoyar-daqi rēdakht1ur ǰöbsiyereqü-yi qüliyeǰü bain-a.', // Илгээлээ. Хоёр дахь редактор зөвшөөрөхийг хүлээж байна.
+	admin_entryPending: 'ileγel-e. qoyar-daqi rēdakht1or ǰöbsiyereqü-yi qüliyeǰü bain-a.', // Илгээлээ. Хоёр дахь редактор зөвшөөрөхийг хүлээж байна.
 	admin_entryOpenSuggestion: 'sanal-i neγeγeqü', // Саналыг нээх
-	admin_secondTitle: 'ene üγe-yi siidügsen', // Энэ үгийг шийдсэн
+	admin_secondTitle: 'ene üge-yi öger-e rēdakht1or batulaγsan', // Энэ үгийг өөр редактор баталсан
 	admin_secondText:
-		'öγerečilelte tani siγud oruqu üγei. tan-u küliyen abuγsan sanal bolǰu, qoyar-daqi rēdakht1ur-i qüliyen-e.', // Өөрчлөлт тань шууд орохгүй. Таны хүлээн авсан санал болж, хоёр дахь редакторыг хүлээнэ.
-	admin_secondOwner: 'ene üγe-yi siidügsen. ta erqileγči tula öγerečilelte tani siγud orun-a.', // Энэ үгийг шийдсэн. Та эрхлэгч тул өөрчлөлт тань шууд орно.
-	admin_waitingTitle: 'qoyar-daqi rēdakht1ur-i qüliyeǰü bain-a', // Хоёр дахь редакторыг хүлээж байна
-	admin_waitingHint: 'öγer-e rēdakht1ur sanal-un qaγudasun-du ǰöbsiyerečü bolun-a.', // Өөр редактор саналын хуудсанд зөвшөөрч болно.
+		'öγerečilelte tani siγud oruqu üγei. tan-u küliyen abuγsan sanal bolǰu, qoyar-daqi rēdakht1or-i qüliyen-e.', // Өөрчлөлт тань шууд орохгүй. Таны хүлээн авсан санал болж, хоёр дахь редакторыг хүлээнэ.
+	admin_secondOwner:
+		'ene üge-yi öger-e rēdakht1or batulaγsan. ta erqileγči tula ögerečilelte tani siγud orun-a.', // Энэ үгийг өөр редактор баталсан. Та эрхлэгч тул өөрчлөлт тань шууд орно.
+	admin_waitingTitle: 'qoyar-daqi rēdakht1or-i qüliyeǰü bain-a', // Хоёр дахь редакторыг хүлээж байна
+	admin_waitingHint: 'öγer-e rēdakht1or sanal-un qaγudasun-du ǰöbsiyerečü bolun-a.', // Өөр редактор саналын хуудсанд зөвшөөрч болно.
 	admin_acceptedBy: 'küliyen abuγsan', // Хүлээн авсан:
 	admin_editTitle: 'ǰasaqu', // Засах
 	admin_fieldCyrillic: 'khirill', // Кирилл
@@ -415,16 +432,11 @@ const ROMAN = {
 	admin_fieldMisspellingsHint: 'γaliγ-iyar, mör büri-tü niγen.', // Галигаар, мөр бүрт нэг.
 	admin_fieldUnstableN: 'toγtaburi üγei n', // Тогтворгүй н
 	admin_fieldUnstableNHint: 'ečüs-ün n γarču, γegdedeg.', // Эцсийн н гарч, гээгддэг.
-	admin_fieldStatus: 'tölüb', // Төлөв
 	admin_fieldReplacedBy: 'orun-a ni oruγsan üge', // Оронд нь орсон үг
 	admin_fieldReplacedByHint:
 		'orun-a ni oruγsan üge-yin toγ-a-yi bičin-e. baiqu ügei bol qoγusun üldegen-e.', // Оронд нь орсон үгийн дугаарыг бичнэ. Байхгүй бол хоосон үлдээнэ.
 	admin_save: 'qadaγalaqu', // Хадгалах
-	admin_fileForSecond: 'qoyar-daqi rēdakht1ur-tü ileγeqü', // Хоёр дахь редакторт илгээх
-	admin_ruleTitle: 'baiγ-a-bar ni siidkü', // Байгаагаар нь шийдэх
-	admin_pointRule:
-		'üγe-yi odu baiγ-a-bar ni siidün-e. čaγasida qoyar-daqi rēdakht1ur ǰöbsiyerebel l öγerečileγden-e.', // Үгийг одоо байгаагаар нь шийднэ. Цаашид хоёр дахь редактор зөвшөөрвөл л өөрчлөгдөнө.
-	admin_rule: 'siidkü', // Шийдэх
+	admin_fileForSecond: 'qoyar-daqi rēdakht1or-tu ileγeqü', // Хоёр дахь редакторт илгээх
 	admin_rejectTitle: 'üγe-yi küčün ügei bolγaqu', // Үгийг хүчингүй болгох
 	admin_pointReject:
 		'küčün ügei üγe tolin-du üledeǰü, orun-a ni oruγsan üγe baibal teγün uruγu ǰiγan-a.', // Хүчингүй үг толинд үлдэж, оронд нь орсон үг байвал түүн рүү заана.
@@ -493,10 +505,6 @@ const ROMAN = {
 	word_cite: 'isi tataqu', // Иш татах
 	word_citeAuthors: 'gege toli-yin orulčaγčid', // Гэгэ толийн оролцогчид
 	word_copy: 'qaγulqu', // Хуулах
-	word_saidRuled: 'rēdakht1ur silγaǰu batulaγsan.', // Редактор шалгаж баталсан.
-	word_saidRuledByRule: 'rēdakht1ur neyitelig dürim-iyer batulaγsan.', // Редактор нийтлэг дүрмээр баталсан.
-	word_saidProposed: 'kümün silγaγsan, rēdakht1ur qaraqan batulaγ-a ügei.', // Хүн шалгасан, редактор хараахан батлаагүй.
-	word_saidUnreviewed: 'qaraqan ken-čü silγaγ-a ügei. yekengki-dü-ben ǰöb-čü batalγ-a ügei.', // Хараахан хэн ч шалгаагүй. Ихэнхдээ зөв ч баталгаагүй.
 	word_saidRejected: 'buruγu γeǰü qasuγsan bičilge.', // Буруу гэж хассан бичлэг.
 	word_rightOne: 'ǰöb ni', // Зөв нь
 	word_wrong: 'buruγu', // Буруу
@@ -527,9 +535,9 @@ const ROMAN = {
 	history_cyrillicRemoved: 'khirill üge qasuγsan', // Кирилл үг хассан
 	history_misspellingsAdded: 'buruγu bičilge nemegsen', // Буруу бичлэг нэмсэн
 	history_misspellingsRemoved: 'buruγu bičilge qasuγsan', // Буруу бичлэг хассан
-	history_reviewed: 'silγaγsan', // Шалгасан
-	history_reviewRemoved: 'silγalta-yi qasuγsan', // Шалгалтыг хассан
-	history_checked: 'silγaγsan', // Шалгасан
+	history_reviewed: 'batulaγsan', // Баталсан
+	history_reviewRemoved: 'batulaγsan ni küčün ügei boluγsan', // Баталсан нь хүчингүй болсон
+	history_checked: 'batulaγsan', // Баталсан
 
 	// Recent changes: /changes
 	changes_title: 'següle-yin ögerečilelte', // Сүүлийн өөрчлөлт
@@ -554,7 +562,7 @@ const ROMAN = {
 	log_typeEdit: 'ǰasaγsan', // Зассан
 	log_typeSplit: 'salγaγsan', // Салгасан
 	log_typeOpen: 'sanal iregsen', // Санал ирсэн
-	log_typePropose: 'rēdakht1ur-tü debsigülügsen', // Редакторт дэвшүүлсэн
+	log_typePropose: 'rēdakht1or-tu debsigülügsen', // Редакторт дэвшүүлсэн
 	log_typeAccept: 'sanal-i küliyen abuγsan', // Саналыг хүлээн авсан
 	log_typeReject: 'sanal-ača tataγalǰaγsan', // Саналаас татгалзсан
 	log_typeWithdraw: 'sanal-iyan bučaγaǰu abuγsan', // Саналаа буцааж авсан
@@ -727,7 +735,7 @@ const ROMAN = {
 	account_saved: 'qadaγalal-a.', // Хадгаллаа.
 	account_passkeys: 'nebterekü tülkigür', // Нэвтрэх түлхүүр
 	account_passkeysLead:
-		'nebterekü tülkigür-i utasu, khompyü1t1ēr esebel niγuča üge-yin meneǰer tan-u qadaγalan-a. rēdakht1ur erke-yin üiledel kikü-yin emün-e tegüber batulaγaǰiγulun-a.', // Нэвтрэх түлхүүрийг утас, компьютер эсвэл нууц үгийн менежер тань хадгална. Редактор эрхийн үйлдэл хийхийн өмнө түүгээр баталгаажуулна.
+		'nebterekü tülkigür-i utasu, khompyü1t1ēr esebel niγuča üge-yin meneǰer tan-u qadaγalan-a. rēdakht1or erke-yin üiledel kikü-yin emün-e tegüber batulaγaǰiγulun-a.', // Нэвтрэх түлхүүрийг утас, компьютер эсвэл нууц үгийн менежер тань хадгална. Редактор эрхийн үйлдэл хийхийн өмнө түүгээр баталгаажуулна.
 	account_passkeysNone: 'nebterekü tülkigür qaraqan alaγ-a.', // Нэвтрэх түлхүүр хараахан алга.
 	account_passkeyName: 'tülkigür-ün ner-e', // Түлхүүрийн нэр
 	account_passkeyNameHint: 'ilγaǰu tanikü-dü, ǰisiy-e ni 《aǰil-un khompyü1t1ēr》.', // Ялгаж танихад, жишээ нь «Ажлын компьютер».
@@ -749,7 +757,7 @@ const ROMAN = {
 	account_passkeyCancelled: 'tülkigür-i asiγlaγsan ügei. belen bolqu-bar-iyan daqin oruldun-a uu.', // Түлхүүрийг ашигласангүй. Бэлэн болохоороо дахин оролдоно уу.
 	account_passkeyFailed: 'batulaγaǰiγulǰu čidaγsan ügei. daqin oruldun-a uu.', // Баталгаажуулж чадсангүй. Дахин оролдоно уу.
 	account_passkeyWaiting: 'tülkigür-i küliyeǰü bain-a', // Түлхүүр хүлээж байна…
-	account_editorTitle: 'rēdakht1ur-un üiledel-dü tülkigür-iyer batulaγaǰiγulun-a', // Редакторын үйлдэлд түлхүүрээр баталгаажуулна
+	account_editorTitle: 'rēdakht1or-un üiledel-dü tülkigür-iyer batulaγaǰiγulun-a', // Редакторын үйлдэлд түлхүүрээр баталгаажуулна
 	account_editorNone: 'tülkigür nemeged batulaγaǰiγulun-a uu. batulaγaǰiγululta 12 čaγ küčün-tei.', // Түлхүүр нэмээд баталгаажуулна уу. Баталгаажуулалт 12 цаг хүчинтэй.
 	account_editorStale:
 		'tülkigür-iyer-iyen batulaγaǰiγulun-a uu. batulaγaǰiγululta 12 čaγ küčün-tei.', // Түлхүүрээрээ баталгаажуулна уу. Баталгаажуулалт 12 цаг хүчинтэй.
@@ -798,12 +806,11 @@ const ROMAN = {
 	ed_fieldStatus: 'tölüb', // Төлөв
 	ed_suggestTitle: 'ǰasaburi sanal bolγaqu', // Засвар санал болгох
 	ed_suggestLead:
-		'buruγu ǰüil-i ǰasaγad qamiγ-a bičigsen-i qaraγsan-iyan kelegerei. sanal büri-yi qinaγči, rēdakht1ur ungsin-a.', // Буруу зүйлийг засаад хаана бичсэнийг харснаа хэлээрэй. Санал бүрийг хянагч, редактор уншина.
+		'buruγu ǰüil-i ǰasaγad qamiγ-a bičigsen-i qaraγsan-iyan kelegerei. sanal büri-yi qinaγči, rēdakht1or ungsin-a.', // Буруу зүйлийг засаад хаана бичсэнийг харснаа хэлээрэй. Санал бүрийг хянагч, редактор уншина.
 	ed_suggestDescription:
 		'mongγul bičig-ün neγeγelte-tei toli gege toli-yin üγen-dü ǰasaburi sanal bolγaqu.', // Монгол бичгийн нээлттэй толь Гэгэ толийн үгэнд засвар санал болгох.
 	ed_yourOpen: 'ene üγen-dü tan-u siidügdegsen ügei sanal bain-a.', // Энэ үгэнд таны шийдэгдээгүй санал байна.
 	ed_openIt: 'negegekü', // Нээх
-	ed_ruledNote: 'ene üγe-yi siidügsen. qoyar rēdakht1ur ǰöbsiyerebel l öγerečilegden-e.', // Энэ үгийг шийдсэн. Хоёр редактор зөвшөөрвөл л өөрчлөгдөнө.
 	ed_rejectedNote:
 		'ene üγe küčün ügei boluγsan. öγerečilekü ügei ilegebel sergügekü-yi küsegsen gesen üγe.', // Энэ үг хүчингүй болсон. Өөрчлөхгүй илгээвэл сэргээхийг хүссэн гэсэн үг.
 	ed_newTitle: 'sin-e üγe sanal bolγaqu', // Шинэ үг санал болгох
@@ -817,7 +824,7 @@ const ROMAN = {
 	ed_listDescription:
 		'gege tolin-du sanal bolγaγsan sin-e üγe, ǰasaburi, demǰilγe, sedqiγdel, siidbüri-yin qamtu.', // Гэгэ толинд санал болгосон шинэ үг, засвар: дэмжлэг, сэтгэгдэл, шийдвэрийн хамт.
 	ed_listLead:
-		'nebtersen qümün büri üγe, ǰasaburi sanal bolγaǰu bolun-a. qinaγči notalaγ-a-yi silγaǰu, rēdakht1ur siidün-e.', // Нэвтэрсэн хүн бүр үг, засвар санал болгож болно. Хянагч нотолгоог шалгаж, редактор шийднэ.
+		'nebtersen qümün büri üγe, ǰasaburi sanal bolγaǰu bolun-a. qinaγči notalaγ-a-yi silγaǰu, rēdakht1or siidün-e.', // Нэвтэрсэн хүн бүр үг, засвар санал болгож болно. Хянагч нотолгоог шалгаж, редактор шийднэ.
 	ed_tabs: 'yamar sanal', // Ямар санал
 	ed_stateOpen: 'neγeγelte-tei', // Нээлттэй
 	ed_stateProposed: 'debsiγülüγsen', // Дэвшүүлсэн
@@ -867,32 +874,32 @@ const ROMAN = {
 	ed_evWord: 'üγe öγerečileγdeγsen', // Үг өөрчлөгдсөн
 	ed_withdraw: 'bučaγaǰu abqu', // Буцааж авах
 	ed_withdrawHint: 'bučaγaǰu abuγsan sanal-i daqin negegekü ügei.', // Буцааж авсан саналыг дахин нээхгүй.
-	ed_markProposed: 'rēdakht1ur-tü debsiγülqü', // Редакторт дэвшүүлэх
+	ed_markProposed: 'rēdakht1or-tu debsiγülqü', // Редакторт дэвшүүлэх
 	ed_reject: 'tataγalǰaqu', // Татгалзах
 	ed_accept: 'küliyen abqu', // Хүлээн авах
-	ed_agree: 'qoyar-daqi rēdakht1ur-iyar ǰöbsiyerekü', // Хоёр дахь редактороор зөвшөөрөх
+	ed_agree: 'qoyar-daqi rēdakht1or-iyar ǰöbsiyerekü', // Хоёр дахь редактороор зөвшөөрөх
 	ed_words: 'tailburi', // Тайлбар
 	ed_wordsHint: 'sanal bolγaγsan kümün qaran-a. 《busud》 siltaγan-du ǰabal bičin-e.', // Санал болгосон хүн харна. «Бусад» шалтгаанд заавал бичнэ.
 	ed_confirm: 'öγerečilelte, notalaγ-a-yi ungsiγsan', // Өөрчлөлт, нотолгоог уншсан
 	ed_confirmStale: 'odu-yin üγe-tei qaričaγuluγsan', // Одоогийн үгтэй харьцуулсан
 	ed_passkeyNeeded:
-		'rēdakht1ur-un siidbüri-dü segül-ün 12 čaγ-tu batulaγaǰiγuluγsan nebterekü tülkigür kereγtei.', // Редакторын шийдвэрт сүүлийн 12 цагт баталгаажуулсан нэвтрэх түлхүүр хэрэгтэй.
+		'rēdakht1or-un siidbüri-dü segül-ün 12 čaγ-tu batulaγaǰiγuluγsan nebterekü tülkigür kereγtei.', // Редакторын шийдвэрт сүүлийн 12 цагт баталгаажуулсан нэвтрэх түлхүүр хэрэгтэй.
 	ed_passkeyCheck: 'tülkigür-iyer batulaγaǰiγulqu', // Түлхүүрээр баталгаажуулах
-	ed_firstEditorNote: 'ta küliyen abuγsan tula qoyar-daqi rēdakht1ur öγer-e qümün bain-a.', // Та хүлээн авсан тул хоёр дахь редактор өөр хүн байна.
+	ed_firstEditorNote: 'ta küliyen abuγsan tula qoyar-daqi rēdakht1or öγer-e qümün bain-a.', // Та хүлээн авсан тул хоёр дахь редактор өөр хүн байна.
 	ed_doneSent: 'sanal ileγel-e. qinaγči üǰen-e.', // Санал илгээлээ. Хянагч үзнэ.
 	ed_doneWithdrawn: 'bučaγaǰu abul-a.', // Буцааж авлаа.
-	ed_doneProposed: 'rēdakht1ur-tü debsiγülül-e.', // Редакторт дэвшүүллээ.
+	ed_doneProposed: 'rēdakht1or-tu debsiγülül-e.', // Редакторт дэвшүүллээ.
 	ed_doneAccepted: 'küliyen abul-a. üγe öγerečileγdel-e.', // Хүлээн авлаа. Үг өөрчлөгдлөө.
-	ed_donePending: 'küliyen abul-a. qoyar-daqi rēdakht1ur ǰöbsiyerekü-ber üγe öγerečilegden-e.', // Хүлээн авлаа. Хоёр дахь редактор зөвшөөрөхөөр үг өөрчлөгдөнө.
+	ed_donePending: 'küliyen abul-a. qoyar-daqi rēdakht1or ǰöbsiyerekü-ber üγe öγerečilegden-e.', // Хүлээн авлаа. Хоёр дахь редактор зөвшөөрөхөөр үг өөрчлөгдөнө.
 	ed_doneRejected: 'tataγalǰal-a.', // Татгалзлаа.
 	ed_doneSplit: 'salγal-a. sin-e üγe belen.', // Салгалаа. Шинэ үг бэлэн.
 	ed_reviewDescription:
-		'gege toli-yin qinaqu daraγalal, qinaγči, rēdakht1ur-i qüliyeǰü bui sanal, üγe.', // Гэгэ толийн хянах дараалал: хянагч, редакторыг хүлээж буй санал, үг.
+		'gege toli-yin qinaqu daraγalal, qinaγči, rēdakht1or-i qüliyeǰü bui sanal, üγe.', // Гэгэ толийн хянах дараалал: хянагч, редакторыг хүлээж буй санал, үг.
 	ed_reviewLead:
-		'qinaγči, rēdakht1ur-i küliyeǰü bui ǰüil. neγeγelte-tei sanal-i eqileged qinaǰu, debsigülügsen-i rēdakht1ur siidün-e.', // Хянагч, редакторыг хүлээж буй зүйл. Нээлттэй саналыг эхлээд хянаж, дэвшүүлснийг редактор шийднэ.
+		'qinaγči, rēdakht1or-i küliyeǰü bui ǰüil. neγeγelte-tei sanal-i eqileged qinaǰu, debsigülügsen-i rēdakht1or siidün-e.', // Хянагч, редакторыг хүлээж буй зүйл. Нээлттэй саналыг эхлээд хянаж, дэвшүүлснийг редактор шийднэ.
 	ed_tabSplit: 'qedüi qedün üγe baiǰu maγad ügei', // Хэд хэдэн үг байж магадгүй
 	ed_splitHint:
-		'edeger üγe qedüi qedün khirill toluγai üγe-tei. öger-e öger-e üγe bol salγaǰu, niγen üγe bol siidügerei.', // Эдгээр үг хэд хэдэн кирилл толгой үгтэй. Өөр өөр үг бол салгаж, нэг үг бол шийдээрэй.
+		'edeger üγe qedüi qedün khirill toluγai üγe-tei. öger-e öger-e üγe bol salγaǰu, niγen üγe bol batulaγarai.', // Эдгээр үг хэд хэдэн кирилл толгой үгтэй. Өөр өөр үг бол салгаж, нэг үг бол батлаарай.
 	ed_queueEmpty: 'qüliyeǰü bui ǰüil alaγ-a', // Хүлээж буй зүйл алга
 	ed_queueEmptyHint: 'ende baiγsan bükün-i üǰegsen.', // Энд байсан бүхнийг үзсэн.
 	ed_splitTitle: 'üγe-yi salγaqu', // Үгийг салгах
@@ -903,11 +910,9 @@ const ROMAN = {
 	ed_moveMisspellings: 'sin-e üγen-dü silǰiqü buruγu bičilγe', // Шинэ үгэнд шилжих буруу бичлэг
 	ed_newEntry: 'sin-e üγe', // Шинэ үг
 	ed_thisEntry: 'ene üγe', // Энэ үг
-	ed_splitStatus: 'qoyar üγe-yin tölüb', // Хоёр үгийн төлөв
 	ed_whyHint: 'öγerečilelte-yin qamtu büridqel-dü üleden-e.', // Өөрчлөлтийн хамт бүртгэлд үлдэнэ.
 	ed_splitPreview: 'qoyar üγe-yi qaraqu', // Хоёр үгийг харах
 	ed_splitSubmit: 'salγaqu', // Салгах
-	ed_splitRuledNote: 'ene üγe-yi siidüγsen tula salγalta qoyar-daqi rēdakht1ur-i qüliyen-e.', // Энэ үгийг шийдсэн тул салгалт хоёр дахь редакторыг хүлээнэ.
 	ed_splitOne: 'ene üγe γaγča khirill toluγai üγe-tei tula salγaqu ǰüil alaγ-a.', // Энэ үг ганц кирилл толгой үгтэй тул салгах зүйл алга.
 	ed_splitNotLive: 'qüčü üγei üγe-yi salγaqu üγei.', // Хүчингүй үгийг салгахгүй.
 	ed_errRequired: 'eγün-i böγlen-e üü.', // Үүнийг бөглөнө үү.
@@ -928,16 +933,16 @@ const ROMAN = {
 	ed_errStale: 'tan-i qaraǰu baiqu-du üγe öγerečileγdeγsen. daqin qaran-a uu.', // Таныг харж байхад үг өөрчлөгдсөн. Дахин харна уу.
 	ed_errForbidden: 'ta eγün-i qiqü erqe üγei.', // Та үүнийг хийх эрхгүй.
 	ed_errState: 'sanal-un tölüb öγerečilegdegsen. qaγudasu-ban sinečilen-e üü.', // Саналын төлөв өөрчлөгдсөн. Хуудсаа шинэчилнэ үү.
-	ed_errSameEditor: 'qoyar-daqi rēdakht1ur öγer-e qümün bain-a.', // Хоёр дахь редактор өөр хүн байна.
+	ed_errSameEditor: 'qoyar-daqi rēdakht1or öγer-e qümün bain-a.', // Хоёр дахь редактор өөр хүн байна.
 	ed_errNotFound: 'oldaγsan ügei.', // Олдсонгүй.
 	ed_errRate: 'qetü olan udaγ-a ilegel-e. tür küliyeged daqin orulduγarai.', // Хэт олон удаа илгээлээ. Түр хүлээгээд дахин оролдоно уу.
 	ed_errInvalid: 'qadaγalaǰu čidaγsan ügei. talabur-ud-iyan silγan-a uu.', // Хадгалж чадсангүй. Талбаруудаа шалгана уу.
 	ed_errConfirm: 'čaγtalaǰu batulaγaǰiγulun-a uu.', // Чагталж баталгаажуулна уу.
 	ed_errOther: 'siltaγan-iyan öber-ün üγe-ber bičin-e üü.', // Шалтгаанаа өөрийн үгээр бичнэ үү.
-	ed_nextOpen: 'qinaγči notalaγ-a-yi ni silγaγad rēdakht1ur-tu debsiγülün-e.', // Хянагч нотолгоог нь шалгаад редакторт дэвшүүлнэ.
-	ed_nextProposed: 'qinaγči silγaγsan. odu rēdakht1ur siidün-e.', // Хянагч шалгасан. Одоо редактор шийднэ.
+	ed_nextOpen: 'qinaγči notalaγ-a-yi ni silγaγad rēdakht1or-tu debsiγülün-e.', // Хянагч нотолгоог нь шалгаад редакторт дэвшүүлнэ.
+	ed_nextProposed: 'qinaγči silγaγsan. odu rēdakht1or siidün-e.', // Хянагч шалгасан. Одоо редактор шийднэ.
 	ed_nextPending:
-		'rēdakht1ur küliyen abuγsan. öγer-e niγen rēdakht1ur ǰöbsiyerebel üγe öγerečileγden-e.', // Редактор хүлээн авсан. Өөр нэг редактор зөвшөөрвөл үг өөрчлөгдөнө.
+		'rēdakht1or küliyen abuγsan. öγer-e niγen rēdakht1or ǰöbsiyerebel üγe öγerečileγden-e.', // Редактор хүлээн авсан. Өөр нэг редактор зөвшөөрвөл үг өөрчлөгдөнө.
 	ed_nextAccepted: 'küliyen abču, tolin-du oruγsan.', // Хүлээн авч, толинд орсон.
 	ed_nextRejected: 'tataγalǰaγsan. siltaγan-i ni doγur-a bičiγsen.', // Татгалзсан. Шалтгааныг доор бичсэн.
 	ed_nextWithdrawn: 'sanal bolγaγsan kümün bučaγaǰu abuγsan.', // Санал болгосон хүн буцааж авсан.
@@ -945,7 +950,6 @@ const ROMAN = {
 	ed_tabPending: 'ǰöbsiyerel qüliyeǰü bui', // Зөвшөөрөл хүлээж буй
 	ed_forWord: 'ene üγe-yin sanal', // Энэ үгийн санал
 	ed_byPerson: 'ene kümün-ü sanal', // Энэ хүний санал
-	ed_acceptAs: 'küliyen abubal üγe-yin tölüb', // Хүлээн авбал үгийн төлөв
 	ed_kindStemHint: 'nöküčel, daγaburi ǰalγaγ-a ügei üγe, ǰišiy-e ni usu', // Нөхцөл, дагавар залгаагүй үг, жишээ нь ус
 	ed_kindFormHint: 'nöküčel, daγaburi-tai qelberi, ǰišiy-e ni usun-du', // Нөхцөл, дагавартай хэлбэр, жишээ нь усанд
 	ed_errDraft: 'eqileγed bičilγe-ben silγaǰu batulaγaǰiγulun-a uu.' // Эхлээд бичлэгээ шалгаж баталгаажуулна уу.

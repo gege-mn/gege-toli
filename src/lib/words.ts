@@ -3,7 +3,10 @@ import { setOf } from './sets.ts';
 
 const LANGS = ['mn'] as const;
 export const KINDS = ['stem', 'form'] as const;
-export const STATUSES = ['ruled', 'proposed', 'unreviewed', 'rejected'] as const;
+/** The first three say how many editors have confirmed an entry (`standingWith`). */
+export const STATUSES = ['verified', 'checked', 'unchecked', 'rejected'] as const;
+/** How many editors confirm an entry before it is verified. */
+export const VERIFIED_BY = 3;
 export const BASES = ['reviewed', 'rule'] as const;
 export const POS = [
 	'noun',
@@ -59,6 +62,13 @@ export type Pos = (typeof POS)[number];
 export type Names = (typeof NAMES)[number];
 export type Origin = (typeof ORIGINS)[number];
 
+/** An editor's word that an entry is right, or, of a rejected one, that it is wrong. */
+export interface Review {
+	by: number;
+	date: string;
+	basis: Basis;
+}
+
 export interface Word {
 	id: number;
 	lang: Lang;
@@ -86,7 +96,8 @@ export interface Word {
 	unstableN?: true;
 	/** Another right spelling of the same word: the entry of its leading one. */
 	variantOf?: number;
-	review?: { by: number; date: string; basis: Basis };
+	/** The editors who confirmed it, or who rejected it, the first of them first. */
+	reviews?: Review[];
 	replacedBy?: number;
 }
 
@@ -109,7 +120,7 @@ export const FIELDS = [
 	'misspellings',
 	'unstableN',
 	'variantOf',
-	'review',
+	'reviews',
 	'replacedBy'
 ] as const;
 const REQUIRED = ['id', 'lang', 'bichig', 'roman', 'cyrillic', 'kind', 'status'];
@@ -202,6 +213,43 @@ const isNumber = (v: unknown): v is number => Number.isInteger(v) && (v as numbe
 const inOrder = <T extends string>(list: readonly T[], values: readonly unknown[]) =>
 	values.every((v, i) => i === 0 || list.indexOf(values[i - 1] as T) < list.indexOf(v as T));
 
+/** Where an entry that is not rejected stands, by how many editors have confirmed it. */
+export const standingWith = (reviews: readonly unknown[] = []): Exclude<Status, 'rejected'> =>
+	reviews.length === 0 ? 'unchecked' : reviews.length < VERIFIED_BY ? 'checked' : 'verified';
+
+function reviewProblems(status: unknown, value: unknown): string[] {
+	const out: string[] = [];
+	const reviews = value === undefined ? [] : value;
+	if (!Array.isArray(reviews) || (value !== undefined && reviews.length === 0))
+		return ['reviews must be a non-empty list'];
+	let last = '';
+	const by = new Set<unknown>();
+	for (const r of reviews as (Record<string, unknown> | null)[]) {
+		if (typeof r !== 'object' || r === null || Object.keys(r).join() !== 'by,date,basis') {
+			out.push('a review must be { by, date, basis }');
+			continue;
+		}
+		if (!isNumber(r.by)) out.push('a review by no contributor number');
+		if (by.has(r.by)) out.push(`two reviews by contributor ${String(r.by)}`);
+		by.add(r.by);
+		if (typeof r.date !== 'string' || !DATE.test(r.date))
+			out.push('the date of a review is not YYYY-MM-DD');
+		else {
+			if (r.date < last) out.push('reviews must be in the order of their dates');
+			last = r.date;
+		}
+		if (!oneOf(BASES, r.basis)) out.push(`the basis of a review is one of ${BASES.join(', ')}`);
+	}
+	if (status === 'rejected') {
+		if (reviews.length === 0) out.push('a rejected word without a review');
+	} else if (oneOf(STATUSES, status) && status !== standingWith(reviews)) {
+		out.push(
+			`a word ${reviews.length === 0 ? 'nobody has' : `${reviews.length} editors have`} confirmed is ${standingWith(reviews)}, not ${status}`
+		);
+	}
+	return out;
+}
+
 const isPlace = (names: readonly Names[] | undefined) =>
 	names !== undefined && names[0] !== 'person' && names[0] !== 'body';
 
@@ -292,21 +340,7 @@ export function wordProblems(value: unknown): string[] {
 	}
 	if (w.unstableN !== undefined && w.unstableN !== true) out.push('unstableN is true or absent');
 
-	if (w.review !== undefined) {
-		const r = w.review as Record<string, unknown>;
-		if (typeof r !== 'object' || r === null || Object.keys(r).join() !== 'by,date,basis') {
-			out.push('review must be { by, date, basis }');
-		} else {
-			if (!Number.isInteger(r.by) || (r.by as number) < 1)
-				out.push('review.by is not a contributor number');
-			if (typeof r.date !== 'string' || !DATE.test(r.date))
-				out.push('review.date is not YYYY-MM-DD');
-			if (!oneOf(BASES, r.basis)) out.push(`review.basis is one of ${BASES.join(', ')}`);
-		}
-	}
-	if ((w.status === 'ruled' || w.status === 'rejected') && w.review === undefined) {
-		out.push(`a ${String(w.status)} word without review`);
-	}
+	out.push(...reviewProblems(w.status, w.reviews));
 	if (w.replacedBy !== undefined && w.status !== 'rejected')
 		out.push('replacedBy on a word not rejected');
 	if (w.variantOf !== undefined) {
@@ -386,10 +420,9 @@ export function checkWordFiles(
 			if (itself || !isPlace(byId.get(place)?.names))
 				out.push(`entry ${w.id}: within ${place}, which is not another place`);
 		}
-		if (w.review && !contributors.has(w.review.by)) {
-			out.push(
-				`entry ${w.id}: reviewed by contributor ${w.review.by}, who is not in contributors.jsonl`
-			);
+		for (const { by } of w.reviews ?? []) {
+			if (!contributors.has(by))
+				out.push(`entry ${w.id}: reviewed by contributor ${by}, who is not in contributors.jsonl`);
 		}
 		for (const m of w.misspellings ?? []) {
 			if (w.status !== 'rejected' && live.has(spelling(w, m.bichig))) {
@@ -408,18 +441,18 @@ const ordered = (value: Record<string, unknown>, keys: readonly string[]) => {
 };
 
 /**
- * The word with its fields, and those of its misspellings and review, in canonical order, and
+ * The word with its fields, and those of its misspellings and reviews, in canonical order, and
  * undefined fields dropped. Unknown fields are kept, last, so `wordProblems` still sees them.
  */
 export function canonicalWord(word: Word): Word {
 	const w = ordered(word as unknown as Record<string, unknown>, FIELDS);
-	if (Array.isArray(w.misspellings)) {
-		w.misspellings = (w.misspellings as Record<string, unknown>[]).map((m) =>
-			typeof m === 'object' && m !== null ? ordered(m, ['roman', 'bichig']) : m
-		);
-	}
-	if (typeof w.review === 'object' && w.review !== null) {
-		w.review = ordered(w.review as Record<string, unknown>, ['by', 'date', 'basis']);
-	}
+	const each = (list: unknown, keys: readonly string[]) =>
+		Array.isArray(list)
+			? (list as (Record<string, unknown> | null)[]).map((v) =>
+					typeof v === 'object' && v !== null ? ordered(v, keys) : v
+				)
+			: list;
+	if (w.misspellings !== undefined) w.misspellings = each(w.misspellings, ['roman', 'bichig']);
+	if (w.reviews !== undefined) w.reviews = each(w.reviews, ['by', 'date', 'basis']);
 	return w as unknown as Word;
 }

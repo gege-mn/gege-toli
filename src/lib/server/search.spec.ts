@@ -62,7 +62,7 @@ describe('search on D1', () => {
 			bichig: bichigOf(26027),
 			roman: 'ger',
 			cyrillic: ['гэр'],
-			status: 'proposed',
+			status: 'unchecked',
 			match: { kind: 'headword', stage: 'exact', folded: false, field: 'cyrillic', text: 'гэр' }
 		});
 	});
@@ -153,7 +153,7 @@ describe('search on D1', () => {
 			bichig: bichigOf(900_004),
 			roman: 'naran-u yeke qural',
 			cyrillic: ['Нарны Их Хурал'],
-			status: 'unreviewed',
+			status: 'unchecked',
 			names: ['body'],
 			short: ['НИХ'],
 			en: 'State Great Sun',
@@ -188,7 +188,7 @@ describe('search on D1', () => {
 		expect(saya[2]).toMatchObject({ status: 'rejected', replacedBy: 31916 });
 		const naim = (await search(db, 'найм')).hits;
 		expect(naim.slice(0, 2).map((h) => [h.id, h.status])).toEqual([
-			[10579, 'ruled'],
+			[10579, 'checked'],
 			[11255, 'rejected']
 		]);
 	});

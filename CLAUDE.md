@@ -36,11 +36,12 @@ byte. `pnpm run gen` writes the Worker's binding types
 - **`data/` is written by tools only**: the site's export, or a script that
   writes the canonical form. Never by hand.
 - **The data names no tool, converter or source**, and carries no notes. It is
-  the words, their review, and the contributors.
+  the words, their reviews, and the contributors.
 - **Every change to an entry is an event** (`src/lib/server/events.ts`); no
   code writes `words` without one.
-- **A ruled entry changes only by an editor, with a second editor's
-  agreement** unless the owner does it.
+- **`status` follows from `reviews`**: one editor's confirmation makes an entry
+  `checked`, three make it `verified`. One that somebody else has confirmed
+  changes only with a second editor's agreement, unless the owner does it.
 - **Bichig interface text is written as romanization** and turned into script
   by the build; the owner reviews it before it ships.
 - pnpm only. Commit the lockfile with any dependency change.

@@ -10,17 +10,18 @@ const word = (over: Partial<Word> = {}): Word => ({
 	roman: 'eimü',
 	cyrillic: ['ийм'],
 	kind: 'stem',
-	status: 'unreviewed',
+	status: 'unchecked',
 	...over
 });
 const review = { by: 1, date: '2026-11-27', basis: 'reviewed' } as const;
+const second = { by: 2, date: '2026-12-01', basis: 'reviewed' } as const;
 const miss = (roman: string) => ({ roman, bichig: toScript(roman) });
 
 describe('diffWords', () => {
 	it('gives every field of a first state as new, in the entry’s order', () => {
 		const changes = diffWords(
 			null,
-			word({ status: 'ruled', review, misspellings: [miss('iimü')] })
+			word({ status: 'checked', reviews: [review], misspellings: [miss('iimü')] })
 		);
 		expect(changes.map((c) => c.field)).toEqual([
 			'bichig',
@@ -29,7 +30,7 @@ describe('diffWords', () => {
 			'kind',
 			'status',
 			'misspellings',
-			'review'
+			'reviews'
 		]);
 		expect(changes[0]).toEqual({
 			field: 'bichig',
@@ -46,22 +47,46 @@ describe('diffWords', () => {
 	});
 
 	it('finds nothing between two equal states', () => {
-		expect(diffWords(word({ review }), word({ review: { ...review } }))).toEqual([]);
+		expect(diffWords(word({ reviews: [review] }), word({ reviews: [{ ...review }] }))).toEqual([]);
 	});
 
 	it('names each changed field, from and to', () => {
 		const before = word({ misspellings: [miss('eyimü')] });
 		const after = word({
-			status: 'ruled',
-			review,
+			status: 'checked',
+			reviews: [review],
 			pos: 'pronoun',
 			misspellings: [miss('eyimü'), miss('iimü')]
 		});
 		expect(diffWords(before, after)).toEqual([
 			{ field: 'pos', from: undefined, to: 'pronoun' },
-			{ field: 'status', from: 'unreviewed', to: 'ruled' },
+			{ field: 'status', from: 'unchecked', to: 'checked' },
 			{ field: 'misspellings', added: [miss('iimü')], removed: [] },
-			{ field: 'review', from: undefined, to: review }
+			{ field: 'reviews', from: [], to: [review], added: [review], removed: [] }
+		]);
+	});
+
+	it('says who confirmed it since, and whose word was taken away', () => {
+		const one = word({ status: 'checked', reviews: [review] });
+		const two = word({ status: 'checked', reviews: [review, second] });
+		expect(diffWords(one, two)).toEqual([
+			{
+				field: 'reviews',
+				from: [review],
+				to: [review, second],
+				added: [second],
+				removed: []
+			}
+		]);
+		expect(diffWords(two, word())).toEqual([
+			{ field: 'status', from: 'checked', to: 'unchecked' },
+			{
+				field: 'reviews',
+				from: [review, second],
+				to: [],
+				added: [],
+				removed: [review, second]
+			}
 		]);
 	});
 
@@ -147,11 +172,11 @@ describe('diffWords', () => {
 
 	it('shows a rejection with what replaced it, and a flag taken away', () => {
 		const before = word({ unstableN: true });
-		const after = word({ status: 'rejected', review, replacedBy: 46541 });
+		const after = word({ status: 'rejected', reviews: [review], replacedBy: 46541 });
 		expect(diffWords(before, after)).toEqual([
-			{ field: 'status', from: 'unreviewed', to: 'rejected' },
+			{ field: 'status', from: 'unchecked', to: 'rejected' },
 			{ field: 'unstableN', from: true, to: undefined },
-			{ field: 'review', from: undefined, to: review },
+			{ field: 'reviews', from: [], to: [review], added: [review], removed: [] },
 			{ field: 'replacedBy', from: undefined, to: 46541 }
 		]);
 	});

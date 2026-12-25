@@ -26,11 +26,17 @@ CREATE TABLE words (
   status       TEXT NOT NULL,
   unstable_n   INTEGER NOT NULL DEFAULT 0,
   variant_of   INTEGER REFERENCES words (id),
-  review_by    INTEGER REFERENCES contributors (id),
-  review_date  TEXT,
-  review_basis TEXT,
   replaced_by  INTEGER REFERENCES words (id)
 );
+
+CREATE TABLE reviews (
+  word_id     INTEGER NOT NULL REFERENCES words (id),
+  position    INTEGER NOT NULL,
+  contributor INTEGER NOT NULL REFERENCES contributors (id),
+  date        TEXT NOT NULL,
+  basis       TEXT NOT NULL,
+  PRIMARY KEY (word_id, position)
+) WITHOUT ROWID;
 
 CREATE TABLE cyrillic (
   word_id  INTEGER NOT NULL REFERENCES words (id),
@@ -176,7 +182,8 @@ export async function openSqlite(
 		return { count, size: count * bytes };
 	};
 	db.exec('BEGIN');
-	const word = prepare('INSERT INTO words VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+	const word = prepare('INSERT INTO words VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
+	const review = prepare('INSERT INTO reviews VALUES (?, ?, ?, ?, ?)');
 	const cyrillic = prepare('INSERT INTO cyrillic VALUES (?, ?, ?)');
 	const short = prepare('INSERT INTO short VALUES (?, ?, ?)');
 	const name = prepare('INSERT INTO names VALUES (?, ?)');
@@ -202,11 +209,9 @@ export async function openSqlite(
 					w.status,
 					w.unstableN ? 1 : 0,
 					w.variantOf ?? null,
-					w.review?.by ?? null,
-					w.review?.date ?? null,
-					w.review?.basis ?? null,
 					w.replacedBy ?? null
 				]);
+				w.reviews?.forEach((r, i) => review.run([w.id, i + 1, r.by, r.date, r.basis]));
 				w.cyrillic.forEach((c, i) => cyrillic.run([w.id, i + 1, c]));
 				w.short?.forEach((s, i) => short.run([w.id, i + 1, s]));
 				for (const n of w.names ?? []) name.run([w.id, n]);

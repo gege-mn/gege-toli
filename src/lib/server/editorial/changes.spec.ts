@@ -77,7 +77,7 @@ describe('changesIn', () => {
 	});
 
 	it('tells an entry brought back from one that stays as it is', async () => {
-		const id = await seed(db, word('aγula', { status: 'rejected', review: review() }));
+		const id = await seed(db, word('aγula', { status: 'rejected', reviews: [review()] }));
 		await openSuggestion(db, as(CARA), { wordId: id, proposal: proposal('aγula') });
 		const [item] = (await listSuggestions(db, {})).items;
 		expect((await changesIn(db, [item]))[1]).toEqual({ ...NOTHING_SAID, restores: true });

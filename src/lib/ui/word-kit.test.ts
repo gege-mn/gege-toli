@@ -163,7 +163,7 @@ describe('FieldChanges', () => {
 		expect(en).toMatch(/Changed the spelling .*Before: eimü.*After: iimü/);
 		expect(en).toMatch(/Part of speech Pronoun/);
 		expect(en).toMatch(/Added Cyrillic forms иймэрхүү/);
-		expect(en).toMatch(/Status Before: Ruled After: Rejected/);
+		expect(en).toMatch(/Status Before: Checked After: Rejected/);
 		expect(en).toMatch(/Removed misspellings .*iimü/);
 		expect(renderIn('en', FieldChanges, props).body).toContain('href="/en/w/4786"');
 		const bichig = renderIn('mn-Mong', FieldChanges, props).body;
@@ -172,7 +172,7 @@ describe('FieldChanges', () => {
 	});
 
 	it('says what a name names, where it lies and what it comes from, the places by name', () => {
-		const name = { ...eimu, misspellings: undefined, review: undefined };
+		const name = { ...eimu, misspellings: undefined, reviews: undefined };
 		const changes = diffWords(name, {
 			...name,
 			short: ['УБ'],
@@ -189,7 +189,7 @@ describe('FieldChanges', () => {
 			bichig: eimu.bichig,
 			roman: eimu.roman,
 			cyrillic: [cyrillic],
-			status: 'ruled' as const
+			status: 'checked' as const
 		});
 		const entries = { 104: place(104, 'Төв аймаг'), 105: place(105, 'ийм') };
 		for (const locale of ['mn-Mong', 'mn-MN', 'en'] as const) {
@@ -209,7 +209,7 @@ describe('FieldChanges', () => {
 		const props = { changes: diffWords(null, eimu), state: true, people: { 1: NAMED } };
 		const en = read(renderIn('en', FieldChanges, props).body);
 		expect(en).toContain('ᠡᠢᠮᠦ');
-		expect(en).toMatch(/Checked by Batmend Ganbaatar · Nov 27, 2026/);
+		expect(en).toMatch(/Confirmed by Batmend Ganbaatar · Nov 27, 2026/);
 		expect(en).toMatch(/wrong: eyimü/i);
 		expect(en).not.toContain('Language');
 	});

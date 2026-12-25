@@ -12,7 +12,7 @@ const WORDS: Word[] = [
 	madeUp(3, 'qara', { cyrillic: ['Хар'], names: ['person'], bearers: 12 }),
 	madeUp(4, 'qaru', { cyrillic: ['Хар'], names: ['person'], bearers: 40 }),
 	madeUp(5, 'qar-a', { cyrillic: ['хар'], variantOf: 1 }),
-	madeUp(6, 'qari', { cyrillic: ['хар'], status: 'rejected', review, replacedBy: 1 }),
+	madeUp(6, 'qari', { cyrillic: ['хар'], status: 'rejected', reviews: [review], replacedBy: 1 }),
 	// Spelled as 1 is, but another word.
 	madeUp(7, 'qara', { cyrillic: ['хара'] }),
 	madeUp(8, 'aγula', { cyrillic: ['уул', 'хар'] }),
@@ -27,7 +27,7 @@ const WORDS: Word[] = [
 		names: ['soum'],
 		within: [20],
 		status: 'rejected',
-		review
+		reviews: [review]
 	}),
 	// One entry for the aimag and the soum in it.
 	madeUp(25, 'bulaγan', { cyrillic: ['Булган'], names: ['aimag', 'soum'], within: [25] }),
@@ -68,7 +68,7 @@ describe('relatedTo', () => {
 			bichig: WORDS[3].bichig,
 			roman: 'qaru',
 			cyrillic: ['Хар'],
-			status: 'unreviewed',
+			status: 'unchecked',
 			names: ['person']
 		});
 		expect(homographs).toEqual([]);

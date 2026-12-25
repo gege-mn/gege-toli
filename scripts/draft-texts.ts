@@ -56,8 +56,8 @@ function words(text: string, keep: readonly string[]): string {
 }
 
 // The words of these texts the converter only guesses at, or reads as another word: as the
-// dictionary spells them, a ruled spelling first, or else its stem with the ending. вэ is written
-// bui and хэрэгтэй whole (entry 20956), as the owner ruled; -тай/-тэй otherwise stands apart by
+// dictionary spells them, a checked spelling first, or else its stem with the ending. вэ is written
+// bui and хэрэгтэй whole (entry 20956), as the owner decided; -тай/-тэй otherwise stands apart by
 // MVS, as in the interface (src/lib/shell/text.ts).
 const MENDED: Readonly<Record<string, string>> = {
 	аас: 'ača',
@@ -68,7 +68,12 @@ const MENDED: Readonly<Record<string, string>> = {
 	алдаатай: 'aldaγ-a-tai',
 	багтсан: 'baγtaγsan',
 	байршуулдаг: 'bairisiγuldaγ',
+	баталбал: 'batulabal',
+	баталгаажсан: 'batulaγaǰiγsan',
+	баталж: 'batulaǰu',
+	батална: 'batulan-a',
 	баталсан: 'batulaγsan',
+	батлаагүй: 'batulaγ-a ügei',
 	бичдэгийг: 'bičideg-i',
 	бичигддэг: 'bičigdedeg',
 	бичлээ: 'bičil-e',
@@ -128,6 +133,7 @@ const MENDED: Readonly<Record<string, string>> = {
 	өөрчлөгдвөл: 'ögerečilegdebel',
 	редакцийн: 'rēdakhci-yin',
 	редактортой: 'rēdakht1or-tai',
+	редакторууд: 'rēdakht1or-ud',
 	редакторын: 'rēdakht1or-un',
 	сайтынх: 'saitu-yin-ki',
 	салгасныг: 'salγaγsan-i',
@@ -144,6 +150,7 @@ const MENDED: Readonly<Record<string, string>> = {
 	тавигдана: 'talbiγdan-a',
 	тавьж: 'talbiǰu',
 	томоохон: 'tomuqan',
+	тооцогдоно: 'toγačaγdan-a',
 	тулд: 'tulada',
 	тусалсан: 'tusalaγsan',
 	тэгвэл: 'tegebel',
@@ -158,6 +165,7 @@ const MENDED: Readonly<Record<string, string>> = {
 	хадгалагдана: 'qadaγalaγdan-a',
 	хадгалдгийг: 'qadaγaladaγ-i',
 	хадгалсаар: 'qadaγalaγsaγar',
+	хассан: 'qasuγsan',
 	хамгаалаарай: 'qamaγalaγarai',
 	хараарай: 'qaraγarai',
 	харснаа: 'qaraγsan-iyan',

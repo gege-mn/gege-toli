@@ -10,9 +10,9 @@
 	import { numbered } from '#lib/people.ts';
 	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
-	import type { Kind, Names, Origin, Pos, Status } from '#lib/words.ts';
+	import type { Kind, Names, Origin, Pos, Review, Status } from '#lib/words.ts';
 	import Byline from './Byline.svelte';
-	import { changeLines, stateLines, type Held, type Review, type Spelled } from './changed.ts';
+	import { changeLines, stateLines, type Held, type Spelled } from './changed.ts';
 	import { ORIGIN_TERMS, personIn, type Entries, type EntryField, type People } from './events.ts';
 	import {
 		formatNumber,
@@ -75,7 +75,7 @@
 	{#if field === 'bichig'}
 		{@const spelling = value as Spelled}
 		{@render spelled(spelling.bichig, spelling.roman, 'mn-Latn')}
-	{:else if field === 'review'}
+	{:else if field === 'reviews'}
 		{@const review = value as Review}
 		<Byline person={personIn(people, review.by)} at={review.date} />
 		{#if review.basis === 'rule'}<Text of={termLabel(BASIS_TERMS.rule)} />{/if}

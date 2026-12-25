@@ -144,7 +144,7 @@ type Row = { id: number; doc: string; version: number };
 const used = new Set<number>();
 
 /** A word nothing else here has changed, with this many Cyrillic spellings. */
-function word(spellings = 1, status = 'unreviewed'): Row {
+function word(spellings = 1, status = 'unchecked'): Row {
 	const rows = db
 		.prepare(
 			`SELECT id, doc, version FROM words
@@ -163,13 +163,13 @@ function suggestion(
 ) {
 	const row = word();
 	const proposal = JSON.parse(row.doc) as Record<string, unknown> & { cyrillic: string[] };
-	for (const key of ['id', 'status', 'review']) delete proposal[key];
+	for (const key of ['id', 'status', 'reviews']) delete proposal[key];
 	proposal.cyrillic = [...proposal.cyrillic, 'туршилт'];
 	const now = new Date().toISOString();
 	const { lastInsertRowid } = db
 		.prepare(
 			`INSERT INTO suggestions (word_id, kind, actor, base_version, proposal, evidence, comment,
-			   state, decided_by, decided_at, accept_status, created_at, updated_at)
+			   state, decided_by, decided_at, verdict, created_at, updated_at)
 			 VALUES (?, 'edit', ?, ?, ?, 'Толь бичиг', NULL, ?, ?, ?, ?, ?, ?)`
 		)
 		.run(
@@ -180,7 +180,7 @@ function suggestion(
 			state,
 			decidedBy?.id ?? null,
 			decidedBy ? now : null,
-			decidedBy ? 'ruled' : null,
+			decidedBy ? 'checked' : null,
 			now,
 			now
 		);
@@ -627,11 +627,10 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await lands(page, success(page));
 			await expect(edit.locator('[name="reason"]')).toHaveValue('');
 
-			await unfold(page, 'form[action="?/rule"]');
-			const rule = page.locator('main form[action="?/rule"]');
-			await rule.locator('textarea').fill('Зөв');
-			await press(page, rule.locator('button[type="submit"]'));
+			const confirm = page.locator('main form[action="?/confirm"]');
+			await press(page, confirm.locator('button[type="submit"]'));
 			await lands(page, success(page));
+			await expect(confirm).toHaveCount(0);
 
 			await open(`/admin/entry/${word().id}`, person('editor'));
 			await unfold(page, 'form[action="?/reject"]');

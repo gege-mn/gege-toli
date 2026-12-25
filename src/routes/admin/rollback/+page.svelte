@@ -216,8 +216,8 @@
 											<PlanItem now={s.now}>
 												<p>
 													<Text
-														of={s.why === 'ruled'
-															? m.admin_rollbackWhyRuled
+														of={s.why === 'confirmed'
+															? m.admin_rollbackWhyConfirmed
 															: m.admin_rollbackWhyLater}
 													/>
 												</p>

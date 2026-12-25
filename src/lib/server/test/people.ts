@@ -13,7 +13,7 @@ import { seed } from '../seed.ts';
 
 const DATA = join(import.meta.dirname, '../../../../data');
 
-/** Ruled by contributor 1, and two that nobody has reviewed. */
+/** Confirmed by contributor 1, and two that nobody has. */
 const ENTRY_IDS = [45279, 45709, 46144, 24817, 24818];
 
 function realEntries(ids: readonly number[]): Map<string, string> {
@@ -95,8 +95,13 @@ export async function seedPeople(db: D1Database): Promise<void> {
 		type: 'word.edit',
 		actor: 3,
 		id: 24818,
-		doc: { ...word, status: 'proposed', review: { by: 3, date: '2026-11-28', basis: 'reviewed' } }
+		doc: { ...word, status: 'checked', reviews: [{ by: 3, date: '2026-11-28', basis: 'reviewed' }] }
 	});
-	const ruled = (await getEntry(db, 45279))!.word;
-	await changeEntry(db, { type: 'word.edit', actor: 1, id: 45279, doc: { ...ruled, pos: 'noun' } });
+	const checked = (await getEntry(db, 45279))!.word;
+	await changeEntry(db, {
+		type: 'word.edit',
+		actor: 1,
+		id: 45279,
+		doc: { ...checked, pos: 'noun' }
+	});
 }

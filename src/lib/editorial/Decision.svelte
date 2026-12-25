@@ -30,8 +30,8 @@
 		{#if s.secondBy !== null}
 			<Line label={m.ed_secondBy}><Person id={s.secondBy} {people} /></Line>
 		{/if}
-		{#if s.acceptStatus}
-			<Line label={m.ed_acceptedAs}><Text of={statusLabel(s.acceptStatus)} /></Line>
+		{#if s.verdict && s.verdict !== 'checked'}
+			<Line label={m.ed_acceptedAs}><Text of={statusLabel(s.verdict)} /></Line>
 		{/if}
 		{#if reason}
 			<Line label={m.ed_reason}>

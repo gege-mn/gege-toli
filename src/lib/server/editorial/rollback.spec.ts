@@ -40,13 +40,14 @@ const docOf = async (id: number) => (await getEntry(db, id))!.word;
 
 /**
  * EVE, in the window: edits e1 twice, edits e2 (which ED edits after her), splits e3 into e5,
- * accepts CARA's new entry e6, files a change to the ruled e4, and opens a suggestion.
+ * accepts CARA's new entry e6, files a change to e4, which the owner confirmed, and opens a
+ * suggestion.
  */
 async function scene() {
 	const e1 = await seed(db, word('aγula'));
 	const e2 = await seed(db, word('dalai'));
 	const e3 = await seed(db, word('ger', { cyrillic: ['гэр', 'гэрийн'] }));
-	const e4 = await seed(db, word('kele', { status: 'ruled', review: review() }));
+	const e4 = await seed(db, word('kele', { status: 'checked', reviews: [review()] }));
 	const before = new Map<number, Word>();
 	for (const id of [e1, e2, e3, e4]) before.set(id, await docOf(id));
 	const asked = await openSuggestion(
@@ -61,14 +62,14 @@ async function scene() {
 		db,
 		as(EVE),
 		e1,
-		{ proposal: proposal('aγula', { pos: 'noun' }), status: 'proposed', reason, version: 1 },
+		{ proposal: proposal('aγula', { pos: 'noun' }), confirm: true, reason, version: 1 },
 		t(1)
 	);
 	await editEntry(
 		db,
 		as(EVE),
 		e2,
-		{ proposal: proposal('dalai', { kind: 'form' }), status: 'proposed', reason, version: 1 },
+		{ proposal: proposal('dalai', { kind: 'form' }), confirm: false, reason, version: 1 },
 		t(2)
 	);
 	const split = await splitEntry(
@@ -84,7 +85,7 @@ async function scene() {
 		t(3)
 	);
 	const e5 = split.state === 'applied' ? split.into! : 0;
-	const accepted = await accept(db, as(EVE), asked.id, { status: 'proposed' }, t(4));
+	const accepted = await accept(db, as(EVE), asked.id, {}, t(4));
 	const e6 = accepted.state === 'accepted' ? accepted.wordId : 0;
 	await editEntry(
 		db,
@@ -92,7 +93,7 @@ async function scene() {
 		e1,
 		{
 			proposal: proposal('aγula', { pos: 'noun', cyrillic: ['агуул'] }),
-			status: 'proposed',
+			confirm: true,
 			reason,
 			version: 2
 		},
@@ -102,14 +103,14 @@ async function scene() {
 		db,
 		as(ED),
 		e2,
-		{ proposal: proposal('dalai', { pos: 'noun' }), status: 'proposed', reason, version: 2 },
+		{ proposal: proposal('dalai', { pos: 'noun' }), confirm: true, reason, version: 2 },
 		t(6)
 	);
 	const pending = await editEntry(
 		db,
 		as(EVE),
 		e4,
-		{ proposal: proposal('kele', { pos: 'noun' }), status: 'ruled', reason, version: 1 },
+		{ proposal: proposal('kele', { pos: 'noun' }), confirm: true, reason, version: 1 },
 		t(7)
 	);
 	const own = await openSuggestion(db, as(EVE), { proposal: proposal('čaγ') }, t(8));
@@ -147,9 +148,9 @@ describe('rollback', () => {
 		expect(dry.restore[2].doc).toMatchObject({
 			status: 'rejected',
 			replacedBy: s.e3,
-			review: { by: ED }
+			reviews: [{ by: ED }]
 		});
-		expect(dry.restore[3].doc).toMatchObject({ status: 'rejected', review: { by: ED } });
+		expect(dry.restore[3].doc).toMatchObject({ status: 'rejected', reviews: [{ by: ED }] });
 		expect(dry.restore[3].doc.replacedBy).toBeUndefined();
 		expect(dry.skipped).toMatchObject([
 			{ wordId: s.e2, why: 'changed-later', events: [expect.any(Number)] }
@@ -226,23 +227,25 @@ describe('rollback', () => {
 		});
 	});
 
-	it('leaves a ruled entry to the owner, or to an edit with a second editor', async () => {
-		const e = await seed(db, word('kele', { status: 'ruled', review: review() }));
+	it('leaves what another editor confirmed to them, to the owner, or to two editors', async () => {
+		const e = await seed(db, word('kele', { status: 'checked', reviews: [review()] }));
 		const was = await docOf(e);
 		const filed = await editEntry(
 			db,
 			as(EVE),
 			e,
-			{ proposal: proposal('kele', { pos: 'noun' }), status: 'ruled', reason: 'r', version: 1 },
+			{ proposal: proposal('kele', { pos: 'noun' }), confirm: true, reason: 'r', version: 1 },
 			t(1)
 		);
 		if (filed.state !== 'pending') throw new Error('not pending');
 		await agree(db, as(ED), filed.suggestionId, {}, t(2));
-		expect((await docOf(e)).pos).toBe('noun');
+		expect(await docOf(e)).toMatchObject({ pos: 'noun', status: 'verified' });
 
-		const byEditor = await planRollback(db, as(ED), input, LATER);
-		expect(byEditor.skipped).toMatchObject([{ wordId: e, why: 'ruled', later: [] }]);
-		expect(byEditor.restore).toEqual([]);
+		await db.prepare("UPDATE users SET role = 'editor' WHERE id = ?").bind(REV).run();
+		const byThird = await planRollback(db, as(REV, { role: 'editor' }), input, LATER);
+		expect(byThird.skipped).toMatchObject([{ wordId: e, why: 'confirmed', later: [] }]);
+		expect(byThird.restore).toEqual([]);
+		expect((await planRollback(db, as(ED), input, LATER)).restore).toHaveLength(1);
 		const byOwner = await rollback(db, as(OWNER), input, LATER);
 		expect(byOwner.plan.restore.map((r) => r.wordId)).toEqual([e]);
 		expect(await docOf(e)).toEqual(was);
@@ -257,9 +260,13 @@ describe('rollback', () => {
 			{ wordId: e, proposal: proposal('aγula', { pos: 'verb' }) },
 			t(1)
 		);
-		await accept(db, as(ED), s.id, { status: 'proposed' }, t(2));
+		await accept(db, as(ED), s.id, {}, t(2));
 		const other = await openSuggestion(db, as(CARA), { proposal: proposal('dalai') }, t(3));
-		const out = await rollback(db, as(EVE), { ...input, of: CARA, reason: 'bad' }, LATER);
+		const by = { ...input, of: CARA, reason: 'bad' };
+		expect((await planRollback(db, as(EVE), by, LATER)).skipped).toMatchObject([
+			{ wordId: e, why: 'confirmed' }
+		]);
+		const out = await rollback(db, as(ED), by, LATER);
 		expect(out.plan.restore.map((r) => r.wordId)).toEqual([e]);
 		expect(out.plan.suggestions).toEqual([other.id]);
 		expect((await docOf(e)).pos).toBeUndefined();
@@ -282,14 +289,14 @@ describe('rollback', () => {
 			db,
 			as(EVE),
 			e,
-			{ proposal: proposal('aγula', { pos: 'noun' }), status: 'proposed', reason: 'r', version: 1 },
+			{ proposal: proposal('aγula', { pos: 'noun' }), confirm: true, reason: 'r', version: 1 },
 			t(1)
 		);
 		await editEntry(
 			db,
 			as(EVE),
 			e,
-			{ proposal: proposal('aγula', { pos: 'verb' }), status: 'proposed', reason: 'r', version: 2 },
+			{ proposal: proposal('aγula', { pos: 'verb' }), confirm: true, reason: 'r', version: 2 },
 			at('2030-01-03T00:00:00.000Z')
 		);
 		const plan = await planRollback(db, as(ED), input, LATER);
@@ -307,7 +314,7 @@ describe('rollback', () => {
 			e,
 			{
 				proposal: proposal('aγula', { pos: 'noun' }),
-				status: 'unreviewed',
+				confirm: false,
 				reason: 'r',
 				version: 1
 			},
@@ -317,7 +324,7 @@ describe('rollback', () => {
 			db,
 			as(EVE),
 			e,
-			{ proposal: proposal('aγula'), status: 'unreviewed', reason: 'r', version: 2 },
+			{ proposal: proposal('aγula'), confirm: false, reason: 'r', version: 2 },
 			t(2)
 		);
 		const plan = await planRollback(db, as(ED), input, LATER);
@@ -351,7 +358,7 @@ describe('rollback', () => {
 				db,
 				as(by),
 				id,
-				{ proposal: proposal(roman, { pos: 'noun' }), status: 'proposed', reason: 'r', version: 1 },
+				{ proposal: proposal(roman, { pos: 'noun' }), confirm: true, reason: 'r', version: 1 },
 				at(iso)
 			);
 		await edit(e, EVE, 'aγula', '2030-01-01T01:00:00.000Z');
@@ -388,14 +395,14 @@ describe('rollback', () => {
 	});
 
 	it('hides her comments and cancels what waits on her as a first editor, all in its batch', async () => {
-		const ruled = await seed(db, word('kele', { status: 'ruled', review: review() }));
+		const confirmed = await seed(db, word('kele', { status: 'checked', reviews: [review()] }));
 		const theirs = await openSuggestion(
 			db,
 			as(CARA),
-			{ wordId: ruled, proposal: proposal('kele', { pos: 'noun' }) },
+			{ wordId: confirmed, proposal: proposal('kele', { pos: 'noun' }) },
 			at('2029-12-31T00:00:00.000Z')
 		);
-		const waiting = await accept(db, as(EVE), theirs.id, { status: 'ruled' }, t(1));
+		const waiting = await accept(db, as(EVE), theirs.id, {}, t(1));
 		expect(waiting.state).toBe('pending');
 		const said = await addComment(db, as(EVE), theirs.id, 'spam', t(2));
 		const shownAlready = await addComment(db, as(EVE), theirs.id, 'more', t(3));

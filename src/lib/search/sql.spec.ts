@@ -266,7 +266,7 @@ describe('searchQuery against the data', () => {
 		expect(top('čima-yi')).toMatchObject({ id: 46540, rank: 'misspelling' });
 	});
 
-	it('puts the ruled word before the rejected entry it replaced', () => {
+	it('puts the word before the rejected entry it replaced', () => {
 		const iimu = hits('iimü');
 		expect(iimu[0]).toMatchObject({ id: 3230, rank: 'misspelling' });
 		expect(iimu[1]).toMatchObject({ id: 4786, status: 'rejected', rank: 'roman' });
@@ -314,14 +314,14 @@ describe('searchQuery against the data', () => {
 		expect(top('baatar')).toMatchObject({ rank: 'headword' });
 	});
 
-	it('breaks ties ruled, then proposed, then the rest', () => {
+	it('breaks ties by how many editors confirmed each', () => {
 		const nar = hits('нар', { prefix: false, substring: false });
 		expect(nar.slice(0, 3).map((h) => [h.rank, h.status])).toEqual([
-			['headword', 'ruled'],
-			['headword', 'ruled'],
-			['headword', 'proposed']
+			['headword', 'checked'],
+			['headword', 'checked'],
+			['headword', 'unchecked']
 		]);
-		const order = { ruled: 0, proposed: 1, unreviewed: 2, rejected: 3 } as const;
+		const order = { verified: 0, checked: 1, unchecked: 2, rejected: 3 } as const;
 		for (const q of ['нар', 'хаяглах', 'сая', 'гэр', 'баатар', 'bai', toScript('naima')]) {
 			const list = hits(q);
 			for (let i = 1; i < list.length; i++) {
@@ -481,7 +481,7 @@ describe('searchQuery over words, places, bodies and people', () => {
 		roman: 'ger',
 		cyrillic: [cyrillic],
 		kind: 'stem',
-		status: 'unreviewed',
+		status: 'unchecked',
 		...over
 	});
 	const person = (id: number, cyrillic: string, bearers: number) =>
@@ -570,20 +570,17 @@ describe('searchQuery on homographs', () => {
 		...base,
 		id,
 		cyrillic,
-		status,
-		...(status === 'ruled' || status === 'rejected'
-			? { review: { by: 1, date: '2026-11-28', basis: 'reviewed' } }
-			: {})
+		status
 	});
 	const db = searchDb([
-		word(1, 'unreviewed', ['гэр']),
+		word(1, 'unchecked', ['гэр']),
 		word(2, 'rejected', ['гэр']),
-		word(3, 'ruled', ['гэр']),
-		word(4, 'proposed', ['гэр'])
+		word(3, 'verified', ['гэр']),
+		word(4, 'checked', ['гэр'])
 	]);
 	const order = (q: string) => db.search(q).rows.map((r: SearchRow) => r.id);
 
-	it('lists every entry of one spelling, ruled, proposed, the rest, rejected last', () => {
+	it('lists every entry of one spelling, verified, checked, unchecked, rejected last', () => {
 		expect(order('гэр')).toEqual([3, 4, 1, 2]);
 		expect(order(toScript('ger'))).toEqual([3, 4, 1, 2]);
 		expect(order('ger')).toEqual([3, 4, 1, 2]);

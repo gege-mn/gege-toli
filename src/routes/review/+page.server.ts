@@ -65,14 +65,14 @@ async function queueOf(
 
 /** A suggestion with all there is to decide it by, and what this person may do with it. */
 async function suggestionAt(db: D1Database, event: GuardEvent, n: number) {
-	const { suggestion, diff, split, stale, current, status, entry, votes, comments } =
+	const { suggestion, diff, split, stale, current, was, entry, votes, comments } =
 		await getSuggestion(db, event.locals.user, n);
 	const [people, definitions] = await Promise.all([
 		peopleByIds(db, [suggestion.actor, suggestion.decidedBy, suggestion.secondBy]),
 		suggestion.wordId === null ? [] : definitionsOf(db, suggestion.wordId)
 	]);
 	return {
-		view: { suggestion, diff, split, stale, current, status },
+		view: { suggestion, diff, split, stale, current, was },
 		people,
 		definitions,
 		votes,

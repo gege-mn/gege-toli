@@ -4,7 +4,16 @@ import { GENESIS } from '../events/hash.ts';
 import { checkWordFiles, type Word } from '../words.ts';
 import type { Value } from './db.ts';
 import { DEFINITION_COLUMNS, definitionRows } from './definitions.ts';
-import { KEY_COLUMNS, keyRows, TEXT_COLUMNS, textRow, WORD_COLUMNS, wordRow } from './entries.ts';
+import {
+	KEY_COLUMNS,
+	keyRows,
+	REVIEW_COLUMNS,
+	reviewRows,
+	TEXT_COLUMNS,
+	textRow,
+	WORD_COLUMNS,
+	wordRow
+} from './entries.ts';
 import { chain, COLUMNS, type Head } from './events.ts';
 import { dayWords } from './today.ts';
 
@@ -138,6 +147,7 @@ export async function writeSeed(sources: Sources, write: (sql: string) => void):
 				some.map((w, n) => wordRow(w, 1, events[n].id, at))
 			);
 			insert(write, 'search_keys', KEY_COLUMNS, some.flatMap(keyRows));
+			insert(write, 'reviews', REVIEW_COLUMNS, some.flatMap(reviewRows));
 		}
 	}
 	// In the order of their numbers: FTS5 writes out what it holds whenever a number goes back.

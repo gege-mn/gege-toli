@@ -49,6 +49,7 @@ const FEED_TEXT = {
 const ACTION: Record<string, [string, string]> = {
 	'word.create': both(m.log_typeCreate),
 	'word.edit': both(m.log_typeEdit),
+	'word.confirm': both(m.log_typeConfirm),
 	'word.split': both(m.log_typeSplit)
 };
 

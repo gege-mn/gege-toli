@@ -11,20 +11,20 @@ import {
 	entryErrors,
 	limited,
 	LIMITS,
-	reviewFor,
 	text,
 	type Options
 } from './common.ts';
 import {
 	diffProposal,
+	judged,
 	keepUnshown,
 	proposalOf,
 	readProposal,
 	sameProposal,
-	wordOf,
 	type FieldDiff,
 	type Proposal,
-	type SplitProposal
+	type SplitProposal,
+	type Verdict
 } from './proposal.ts';
 
 export const STATES = ['open', 'proposed', 'pending', 'accepted', 'rejected', 'withdrawn'] as const;
@@ -47,7 +47,8 @@ export interface Suggestion {
 	decidedBy: number | null;
 	decidedAt: string | null;
 	decision: string | null;
-	acceptStatus: Status | null;
+	/** What the editor who accepted it says of the entry once it is applied. */
+	verdict: Verdict | null;
 	secondBy: number | null;
 	createdAt: string;
 	updatedAt: string;
@@ -67,7 +68,7 @@ export interface SuggestionRow extends Record<string, unknown> {
 	decided_by: number | null;
 	decided_at: string | null;
 	decision: string | null;
-	accept_status: string | null;
+	verdict: string | null;
 	second_by: number | null;
 	created_at: string;
 	updated_at: string;
@@ -87,7 +88,7 @@ export const SUGGESTION_COLUMNS = [
 	'decided_by',
 	'decided_at',
 	'decision',
-	'accept_status',
+	'verdict',
 	'second_by',
 	'created_at',
 	'updated_at'
@@ -107,7 +108,7 @@ export const toSuggestion = (r: SuggestionRow): Suggestion => ({
 	decidedBy: r.decided_by,
 	decidedAt: r.decided_at,
 	decision: r.decision,
-	acceptStatus: r.accept_status as Status | null,
+	verdict: r.verdict as Verdict | null,
 	secondBy: r.second_by,
 	createdAt: r.created_at,
 	updatedAt: r.updated_at
@@ -167,22 +168,19 @@ export function updateSuggestion(
 }
 
 /**
- * The entry change a suggestion makes when it is applied: the proposal with `status` and a
- * review by `reviewBy`, against `entry` as it now stands, which keeps what no form shows.
+ * The entry change a suggestion makes when it is applied: the proposal with the `verdict` of the
+ * editors `by`, against `entry` as it now stands, which keeps what no form shows.
  */
 export function changeFor(
 	s: Suggestion,
 	entry: Entry | null,
-	o: { actor: number; status: Status; reviewBy: number; date: string }
+	o: { actor: number; verdict: Verdict; by: readonly number[]; date: string }
 ): Change {
-	const review = reviewFor(o.status, o.reviewBy, o.date);
+	const doc = (proposal: Proposal, before: Word | null) =>
+		judged(proposal, before, o.verdict, o.by, o.date);
 	const common = { actor: o.actor, reason: s.decision, suggestionId: s.id };
 	if (s.kind === 'new') {
-		return {
-			...common,
-			type: 'word.create',
-			doc: wordOf(s.proposal as Proposal, o.status, review)
-		};
+		return { ...common, type: 'word.create', doc: doc(s.proposal as Proposal, null) };
 	}
 	if (!entry) throw new Error(`suggestion ${s.id} has no entry`);
 	const against = { id: entry.word.id, expectedVersion: entry.version };
@@ -192,18 +190,18 @@ export function changeFor(
 			...common,
 			...against,
 			type: 'word.split',
-			doc: wordOf(keep, o.status, review),
-			into: wordOf(into, o.status, review)
+			doc: doc(keep, entry.word),
+			into: doc(into, null)
 		};
 	}
 	const proposal = keepUnshown(s.proposal as Proposal, entry.word);
-	return { ...common, ...against, type: 'word.edit', doc: wordOf(proposal, o.status, review) };
+	return { ...common, ...against, type: 'word.edit', doc: doc(proposal, entry.word) };
 }
 
 export interface OpenInput {
 	/** The entry to change; absent or null for a new entry. */
 	wordId?: number | null;
-	/** The proposed Word without id, status and review; checked here, so it may come from a form. */
+	/** The proposed Word without id, status and reviews; checked here, so it may come from a form. */
 	proposal: unknown;
 	evidence?: string | null;
 	comment?: string | null;
@@ -263,7 +261,7 @@ export async function openSuggestion(
 						throw new EditorialError('duplicate', [`suggestion ${open.id} of this word is open`]);
 					}
 				}
-				const doc = wordOf(proposal, 'proposed', undefined);
+				const doc = { ...proposal, status: 'unchecked' as const };
 				await planEntryChanges(db, [
 					entry
 						? { type: 'word.edit', actor: me.id, id: entry.word.id, doc }
@@ -458,8 +456,8 @@ export interface SuggestionView {
 	diff: FieldDiff[];
 	/** A split's two parts, each against the entry it was written against. */
 	split: { keep: FieldDiff[]; into: FieldDiff[] } | null;
-	/** The status the entry takes, from what it was. */
-	status: { before: Status | null; after: Status | null };
+	/** The status of the entry it was written against. */
+	was: Status | null;
 	/** Undecided, and the entry has changed since: the decider must compare again. */
 	stale: boolean;
 	/** For a stale suggestion, what it would change in the entry as it stands now. */
@@ -539,7 +537,7 @@ export async function getSuggestion(
 		entry,
 		diff,
 		split,
-		status: { before: base?.status ?? null, after: s.acceptStatus },
+		was: base?.status ?? null,
 		stale,
 		current,
 		votes: { up: votes?.up ?? 0, down: votes?.down ?? 0, mine: mine?.value ?? 0 },

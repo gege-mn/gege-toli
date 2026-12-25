@@ -5,7 +5,7 @@ export const about: Record<'mn-MN' | 'en', Page> = {
 		title: 'Гэгэ толийн тухай',
 		description:
 			'Монгол бичгийн нээлттэй толь: юу багтсан, хэн хянаж засдаг, юуг нь яаж ашиглаж болох вэ.',
-		updated: '2026-12-24',
+		updated: '2026-12-25',
 		body: `Гэгэ толь бол монгол бичгийн нээлттэй толь. Үг, нэрийг монгол бичгээр яаж бичдэгийг кирилл бичлэг, латин галигтай нь харуулна. Кирилл, галиг, монгол бичгээр хайж болно. Одоогоор {words} үг, нэр бий.
 
 ## Юу багтсан бэ?
@@ -20,10 +20,12 @@ export const about: Record<'mn-MN' | 'en', Page> = {
 
 Үг бүр дөрвөн төлвийн нэгтэй.
 
-- **Шийдсэн**: редактор шалгаж баталсан. Өөр нэг редактор зөвшөөрч, шинэ шийдвэр гарвал л өөрчлөгдөнө.
-- **Хянасан**: хүн шалгасан, редакторын шийдвэрийг хүлээж байна.
-- **Хянаагүй**: хараахан хэн ч шалгаагүй. Ихэнхдээ зөв байдаг ч баталсан бичлэг биш, сайн таамаг гэж л хараарай.
-- **Хүчингүй**: буруу гэж шийдсэн бичлэг. Оронд нь орсон үгийг заана.
+- **Баталгаажсан**: гурваас доошгүй редактор шалгаж баталсан.
+- **Шалгасан**: нэг эсвэл хоёр редактор шалгаж баталсан.
+- **Шалгаагүй**: хараахан хэн ч шалгаагүй. Ихэнхдээ зөв байдаг ч баталсан бичлэг биш, сайн таамаг гэж л хараарай.
+- **Хүчингүй**: редактор буруу гэж хассан бичлэг. Оронд нь орсон үгийг заана.
+
+Редактор баталсан үгийг өөр нэг редактор зөвшөөрсөн үед л өөрчилнө.
 
 ## Хэн засаж болох вэ?
 
@@ -51,7 +53,7 @@ export const about: Record<'mn-MN' | 'en', Page> = {
 		title: 'About Gege Toli',
 		description:
 			'The open dictionary of Mongol bichig: what it holds, who checks and changes it, and how you may use it.',
-		updated: '2026-12-24',
+		updated: '2026-12-25',
 		body: `Gege Toli is an open dictionary of Mongol bichig, the traditional Mongolian script. It shows how words and names are written in bichig, beside their Cyrillic spelling and their romanization, and you can search it in any of the three. It now holds {words} words and names.
 
 ## What it holds
@@ -66,10 +68,12 @@ export const about: Record<'mn-MN' | 'en', Page> = {
 
 Every entry has one of four statuses.
 
-- **Ruled**: an editor checked it and confirmed it. It changes only by a newer ruling, with a second editor's agreement.
-- **Proposed**: a person checked it, and it is waiting for an editor.
-- **Unreviewed**: nobody has checked it yet. It is usually right; treat it as a good guess, not an authority.
-- **Rejected**: a spelling ruled wrong. It points to the word that replaced it.
+- **Verified**: at least three editors checked it and confirmed it.
+- **Checked**: one or two editors checked it and confirmed it.
+- **Unchecked**: nobody has checked it yet. It is usually right; treat it as a good guess, not an authority.
+- **Rejected**: a spelling an editor found wrong. It points to the word that replaced it.
+
+An entry that an editor has confirmed changes only with a second editor's agreement.
 
 ## Who may change it
 

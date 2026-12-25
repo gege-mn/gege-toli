@@ -1,20 +1,21 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { toScript } from '../bichig/roman.ts';
+import type { Word } from '../words.ts';
 import { setNamed, shelfAround, shelfAt, shelfFrom } from './shelf.ts';
 import { freshDb } from './test/db.ts';
 import { madeUp as word, putWords } from './test/words.ts';
 
 const rejected = {
 	status: 'rejected',
-	review: { by: 1, date: '2026-11-28', basis: 'reviewed' }
-} as const;
+	reviews: [{ by: 1, date: '2026-11-28', basis: 'reviewed' }]
+} satisfies Partial<Word>;
 
 // In the order of the script: a, o, n, b, q, m, s, t, d, ǰ, y, r. Number 12 is spelled as 3 is.
 const WORDS = [
 	word(7, 'aγula', { cyrillic: ['уул', 'агуул'] }),
 	word(5, 'odu'),
 	word(3, 'nara'),
-	word(12, 'nara', { status: 'ruled' }),
+	word(12, 'nara', { status: 'checked' }),
 	word(9, 'mal', rejected),
 	word(1, 'sara'),
 	word(4, 'dalai'),

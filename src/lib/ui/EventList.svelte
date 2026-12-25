@@ -76,7 +76,7 @@
 	const reasonOf = (event: ListedEvent) => REASONS.find((r) => r.code === event.code);
 	/** Whether it says more than a word or two, which on the bichig site takes a row of its own. */
 	const isLong = (event: ListedEvent) =>
-		changed(event).some((change) => change.field !== 'review') ||
+		changed(event).some((change) => change.field !== 'reviews') ||
 		Boolean(event.split || event.state || event.reason);
 	/** The word's own spelling, which its misspellings are marked against. */
 	const rightOf = ({ entry }: ListedEvent) =>

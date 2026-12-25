@@ -97,7 +97,7 @@ export async function seed(): Promise<Seeded> {
 				last_event: number;
 			};
 			const proposal = JSON.parse(row.doc) as Record<string, unknown> & { cyrillic: string[] };
-			for (const key of ['id', 'status', 'review']) delete proposal[key];
+			for (const key of ['id', 'status', 'reviews']) delete proposal[key];
 			return { ...row, proposal };
 		};
 		const others = (p: { cyrillic: string[] }, ...more: string[]) => ({
@@ -181,7 +181,7 @@ export async function seed(): Promise<Seeded> {
 				const { lastInsertRowid } = db
 					.prepare(
 						`INSERT INTO suggestions (word_id, kind, actor, base_version, proposal, evidence, comment,
-						   state, reason_code, decided_by, decided_at, decision, accept_status, created_at, updated_at)
+						   state, reason_code, decided_by, decided_at, decision, verdict, created_at, updated_at)
 						 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
 					)
 					.run(
@@ -193,11 +193,11 @@ export async function seed(): Promise<Seeded> {
 						COMMENT,
 						key,
 						state,
-						state === 'rejected' ? 'contradicts-ruling' : null,
+						state === 'rejected' ? 'contradicts-confirmed' : null,
 						decided ? ids.editor : null,
 						decided ? now : null,
 						decided ? COMMENT : null,
-						state === 'pending' || state === 'accepted' ? 'ruled' : null,
+						state === 'pending' || state === 'accepted' ? 'checked' : null,
 						now,
 						now
 					);
@@ -215,7 +215,7 @@ export async function seed(): Promise<Seeded> {
 						actor: ids.editor,
 						word,
 						suggestion: id,
-						data: { code: 'contradicts-ruling' },
+						data: { code: 'contradicts-confirmed' },
 						reason: COMMENT
 					});
 				}
@@ -241,10 +241,9 @@ export async function seed(): Promise<Seeded> {
 			.get() as { id: number };
 		const before = db
 			.prepare(
-				`SELECT COUNT(*) AS n FROM words AS w, words AS long
-				 WHERE long.id = ? AND json_extract(w.doc, '$.review.by') = 1
-				 AND (json_extract(w.doc, '$.review.date'), w.id) >
-				     (json_extract(long.doc, '$.review.date'), long.id)`
+				`SELECT COUNT(*) AS n FROM reviews AS r, reviews AS long
+				 WHERE long.word_id = ? AND long.actor = 1 AND r.actor = 1
+				 AND (r.date, r.word_id) > (long.date, long.word_id)`
 			)
 			.get(LONG) as { n: number };
 		db.exec('COMMIT');
