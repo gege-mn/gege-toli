@@ -13,7 +13,7 @@ const NNBSP = String.fromCodePoint(0x202f);
 
 const IDS = [
 	26027, 12828, 24462, 22804, 3448, 6355, 31035, 237, 12821, 10579, 11255, 3230, 4786, 46540, 31913,
-	31916, 31911, 13194, 18615, 7927, 45314
+	31916, 31911, 13194, 18615, 108449, 45314
 ];
 // Two people, a country, a body and a term, which data/ may number otherwise.
 const NAMED: Word[] = [
@@ -134,11 +134,11 @@ describe('search on D1', () => {
 		const prefix = hits.filter((h) => h.match.stage === 'prefix');
 		expect(prefix.length).toBeGreaterThan(0);
 		for (const h of prefix) expect(h.match.text.startsWith('баатар'), h.match.text).toBe(true);
-		expect(hits.find((h) => h.id === 7927)?.match).toMatchObject({
+		expect(hits.find((h) => h.id === 108449)?.match).toMatchObject({
 			kind: 'substring',
 			stage: 'substring',
 			field: 'cyrillic',
-			text: 'улаанбаатар'
+			text: 'Улаанбаатар'
 		});
 		expect((await find(toScript('aγatur'), 13194))?.match).toMatchObject({
 			kind: 'substring',

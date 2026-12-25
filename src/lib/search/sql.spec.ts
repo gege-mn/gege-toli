@@ -390,8 +390,8 @@ describe('searchQuery against the data', () => {
 
 	it('finds a word inside another from three characters', () => {
 		const list = hits('баатар', { limit: MAX_LIMIT });
-		expect(list.find((h) => h.id === 7927)).toMatchObject({ stage: 'substring', rank: null });
-		expect(hits('улаанбаатар')[0]).toMatchObject({ id: 7927, stage: 'exact' });
+		expect(list.find((h) => h.id === 108449)).toMatchObject({ stage: 'substring', rank: null });
+		expect(hits('улаанбаатар')[0]).toMatchObject({ id: 108449, stage: 'exact' });
 		const inside = hits(toScript('aγatur'), { limit: MAX_LIMIT });
 		expect(inside.some((h) => h.id === 13194 && h.stage === 'substring')).toBe(true);
 		expect(hits('аа', { prefix: false }).every((h) => h.stage === 'exact')).toBe(true);

@@ -33,7 +33,10 @@ export const madeUp = (id: number, roman: string, over: Partial<Word> = {}): Wor
 	...over
 });
 
-/** Real entries of data/: those numbered, and those with a Cyrillic spelling that `starts`. */
+/**
+ * Real entries of data/: those numbered, and those with a Cyrillic spelling that `starts`.
+ * Without their parts of speech, so that a test can give them some.
+ */
 export function realWords(ids: readonly number[], starts: readonly string[] = []): Word[] {
 	const want = new Set(ids);
 	const out = loadWords().filter(
@@ -41,7 +44,7 @@ export function realWords(ids: readonly number[], starts: readonly string[] = []
 	);
 	const missing = ids.filter((id) => !out.some((w) => w.id === id));
 	if (missing.length > 0) throw new Error(`not in data/words: ${missing.join(', ')}`);
-	return out;
+	return out.map(({ pos: _pos, ...word }) => word);
 }
 
 /**
