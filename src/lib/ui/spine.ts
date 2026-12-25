@@ -1,4 +1,5 @@
 import { SPINE_PROBE, spineOffsetEm } from '@gege-mn/vertical-ui';
+import { faceCookie, faceInUse, faceOf, type FaceId } from '#lib/shell/faces.ts';
 import { isBichig } from '#lib/shell/locale.ts';
 
 /**
@@ -10,8 +11,6 @@ import { isBichig } from '#lib/shell/locale.ts';
  */
 export const centred = (): string | undefined => (isBichig() ? 'vui-spine-centered' : undefined);
 
-const FACE = '"Noto Sans Mongolian"';
-
 /**
  * Measures where the face's spine sits in a column and writes it to
  * `--vui-spine`. vertical-ui's own `applySpine` first loads a font from a
@@ -20,7 +19,7 @@ const FACE = '"Noto Sans Mongolian"';
  */
 export async function measureSpine(): Promise<void> {
 	const size = 100;
-	const font = `${size}px ${FACE}`;
+	const font = `${size}px "${faceInUse().family}"`;
 	await document.fonts.load(font, SPINE_PROBE);
 	if (!document.fonts.check(font, SPINE_PROBE)) return;
 	const canvas = document.createElement('canvas').getContext('2d');
@@ -38,4 +37,16 @@ export async function measureSpine(): Promise<void> {
 		size
 	);
 	document.documentElement.style.setProperty('--vui-spine', `${offset.toFixed(4)}em`);
+}
+
+let wanted: FaceId | undefined;
+
+/** Sets the page in a face, once its file is there so that no word goes missing, and remembers it. */
+export async function chooseFace(id: FaceId): Promise<void> {
+	wanted = id;
+	document.cookie = faceCookie(id, location.protocol === 'https:');
+	await document.fonts.load(`16px "${faceOf(id).family}"`, SPINE_PROBE).catch(() => undefined);
+	if (wanted !== id) return;
+	document.documentElement.dataset.face = id;
+	await measureSpine();
 }

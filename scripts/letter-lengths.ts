@@ -1,14 +1,16 @@
-// Works out how long each letter runs down a column in Noto Sans Mongolian, alone, first, last
+// Works out how long each letter runs down a column in the site's own face, alone, first, last
 // and between letters, into src/lib/ui/lengths.json: the average over every word of the
 // dictionary, shaped by HarfBuzz and shared out among its letters by least squares. With it
 // `lengthOf` (src/lib/ui/length.ts) knows how large a word can be set before any face has
-// loaded, so nothing on a page changes its size. Run it again when the face changes.
+// loaded, so nothing on a page changes its size. Run it again when the face changes; how much
+// longer a word runs in the others is `--stretch` in layout.css, which length.spec.ts checks.
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { shaper } from '../src/lib/server/card/harfbuzz.ts';
+import { EM, setter } from '../src/lib/server/card/script.ts';
+import { DEFAULT_FACE, isRare } from '../src/lib/shell/faces.ts';
 import { placesOf } from '../src/lib/ui/length.ts';
+import { harfbuzz, scriptFace } from './card-faces.ts';
 
 const root = join(import.meta.dirname, '..');
 const OUT = join(root, 'src/lib/ui/lengths.json');
@@ -17,14 +19,10 @@ const SEEN = 40;
 const ROUNDS = 60;
 const FIRST_GUESS = 0.5;
 
-const require = createRequire(import.meta.url);
-const { mongolian } = JSON.parse(
-	readFileSync(join(root, 'src/lib/server/card/faces.generated.json'), 'utf8')
-) as { mongolian: { upem: number; font: string } };
-const shape = await shaper(
-	await WebAssembly.compile(readFileSync(require.resolve('harfbuzzjs/dist/harfbuzz.wasm'))),
-	Uint8Array.from(atob(mongolian.font), (c) => c.charCodeAt(0))
-);
+const set = await setter(await harfbuzz(), {
+	own: scriptFace(DEFAULT_FACE),
+	rare: scriptFace('zuram')
+});
 
 const dir = join(root, 'data/words');
 const words = readdirSync(dir).flatMap((file) =>
@@ -34,16 +32,18 @@ const words = readdirSync(dir).flatMap((file) =>
 		.map((line) => (JSON.parse(line) as { bichig: string }).bichig)
 );
 
-const long = (text: string) => shape(text.replaceAll('-', '\u1806')).advance / mongolian.upem;
-const rows = words.map((word) => {
-	const places = new Map<string, number>();
-	let left = long(word);
-	for (const place of placesOf(word)) {
-		places.set(place, (places.get(place) ?? 0) + 1);
-		left -= FIRST_GUESS;
-	}
-	return { places, left };
-});
+const long = (text: string) => set(text.replaceAll('-', '\u1806')).length / EM;
+const rows = words
+	.filter((word) => !isRare(word))
+	.map((word) => {
+		const places = new Map<string, number>();
+		let left = long(word);
+		for (const place of placesOf(word)) {
+			places.set(place, (places.get(place) ?? 0) + 1);
+			left -= FIRST_GUESS;
+		}
+		return { places, left };
+	});
 const holding = new Map<string, { row: (typeof rows)[number]; times: number }[]>();
 for (const row of rows)
 	for (const [place, times] of row.places)

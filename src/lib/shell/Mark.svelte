@@ -1,11 +1,11 @@
 <script lang="ts">
-	// Gege's mark: a shape and no word, so it is the same beside every script. In the colour of
-	// what it stands in.
+	// The site's mark: a shape and no word, so it is the same beside every script. In the colour
+	// of what it stands in.
 	import { MARK, MARK_SIDE } from './mark.ts';
 
 	type Props = { size?: string };
 
-	let { size = '1.75rem' }: Props = $props();
+	let { size = '2.25rem' }: Props = $props();
 </script>
 
 <svg

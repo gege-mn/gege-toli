@@ -14,7 +14,7 @@ import type { Faces } from './faces.ts';
 import type { Renderer } from './render.ts';
 
 /** Raise when draw.ts draws differently, so that kept cards are drawn again. */
-const LOOK = 2;
+const LOOK = 3;
 const DAY = 86_400;
 const BRIEFLY = 300;
 

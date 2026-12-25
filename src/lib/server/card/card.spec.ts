@@ -9,8 +9,8 @@ import { CARD } from '#lib/ui/card.ts';
 import { drawCard, HEIGHT, PALETTE, WIDTH } from './draw.ts';
 import json from './faces.generated.json';
 import type { Faces } from './faces.ts';
-import { shaper, type Shaped } from './harfbuzz.ts';
 import { renderer } from './render.ts';
+import { setter, type SetScript } from './script.ts';
 
 const faces: Faces = json;
 const require = createRequire(import.meta.url);
@@ -19,12 +19,9 @@ const harfbuzz = await compiled('harfbuzzjs/dist/harfbuzz.wasm');
 const resvg = await compiled('@resvg/resvg-wasm/index_bg.wasm');
 const start = (set: Faces) => renderer({ resvg, harfbuzz }, set);
 
-let shape: (text: string) => Shaped;
+let set: SetScript;
 beforeAll(async () => {
-	shape = await shaper(
-		harfbuzz,
-		Uint8Array.from(atob(faces.mongolian.font), (c) => c.charCodeAt(0))
-	);
+	set = await setter(harfbuzz, faces.script);
 });
 
 const size = (png: Uint8Array) => {
@@ -32,28 +29,37 @@ const size = (png: Uint8Array) => {
 	return [view.getUint32(16), view.getUint32(20)];
 };
 
-describe('the shaper', () => {
+describe('a line of the script', () => {
+	const drawn = (text: string) => set(text).parts.map((part) => part.d);
+
 	it('joins letters: one stands otherwise alone than in a word', () => {
-		const alone = shape('ᠨ').glyphs;
-		const inWord = shape(toScript('nom')).glyphs;
-		expect(alone).toHaveLength(1);
-		expect(inWord[0].glyph).not.toBe(alone[0].glyph);
-		expect(inWord.every((g) => g.glyph > 0)).toBe(true);
+		const alone = drawn('ᠨ');
+		expect(alone.length).toBeGreaterThan(0);
+		expect(drawn(toScript('nom')).slice(0, alone.length)).not.toEqual(alone);
 	});
 
 	it('heeds the selectors and the connector, which no letter shows', () => {
-		const drawn = (text: string) =>
-			shape(text)
-				.glyphs.map((g) => faces.mongolian.outlines[faces.mongolian.glyphs[g.glyph]])
-				.join('|');
-		expect(drawn(toScript('čimay1i'))).not.toBe(drawn(toScript('čimayi')));
-		expect(drawn(toScript('ey-e'))).not.toBe(drawn(toScript('eye')));
+		expect(drawn(toScript('čimay1i'))).not.toEqual(drawn(toScript('čimayi')));
+		expect(drawn(toScript('ey-e'))).not.toEqual(drawn(toScript('eye')));
+	});
+
+	it('is Zuram’s whole when a letter is one only Zuram draws, and its hyphen always', async () => {
+		const { rare } = faces.script;
+		const zuram = await setter(harfbuzz, { own: rare, rare });
+		const journal = '\u183Aᠣᠮ';
+		expect(set(journal)).toEqual(zuram(journal));
+		const nom = toScript('nom');
+		expect(set(nom)).not.toEqual(zuram(nom));
+		const line = set(`${nom}\u1806${nom}`);
+		expect(line.length).toBeCloseTo(2 * set(nom).length + zuram('\u1806').length, 3);
+		// The spine runs on from one face to the other.
+		expect(line.parts.at(-1)?.y).toBeCloseTo(set(nom).parts.at(-1)?.y ?? NaN, 3);
 	});
 });
 
 describe('a card', () => {
 	const card = (cyrillic: string, bichig = toScript('nom'), note?: string) =>
-		drawCard({ bichig, cyrillic, note }, faces, shape);
+		drawCard({ bichig, cyrillic, note }, faces, set);
 	const inked = (svg: string) => svg.split(`<g fill="${PALETTE.ink}"`).length;
 
 	it('can be drawn for the words of the dictionary, names and phrases too', () => {

@@ -449,4 +449,11 @@
 		align-items: center;
 		gap: 0.5rem;
 	}
+
+	@media (width < 24rem) {
+		.stack.v,
+		.facts.v {
+			--down: 18rem;
+		}
+	}
 </style>

@@ -24,6 +24,7 @@ import { REASON_CODES, REASONS, reasonsMarkdown } from './reasons';
 import { bichigSource, KEEP_CYRILLIC } from './source';
 import { SENT_COOKIE } from '../server/account';
 import { CHALLENGE_COOKIE, SESSION_COOKIE } from '../server/auth/cookies';
+import { FACE_COOKIE } from '#lib/shell/faces.ts';
 import { LOCALE_COOKIE } from '../shell/locale';
 import { bichigMessages } from '../shell/text';
 
@@ -69,8 +70,9 @@ describe('the privacy page', () => {
 			for (const name of [SESSION_COOKIE, SENT_COOKIE, CHALLENGE_COOKIE]) {
 				expect(body, `${locale} ${name}`).toContain(`\`__Host-${name}\` (\`${name}\`)`);
 			}
-			expect(body, locale).toContain(`\`${LOCALE_COOKIE}\``);
-			expect(body.match(/`(?:__Host-)?toli-[a-z]+`/g)?.length, locale).toBe(7);
+			for (const name of [LOCALE_COOKIE, FACE_COOKIE])
+				expect(body, locale).toContain(`\`${name}\``);
+			expect(body.match(/`(?:__Host-)?toli-[a-z]+`/g)?.length, locale).toBe(8);
 		}
 	});
 });

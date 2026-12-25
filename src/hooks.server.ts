@@ -8,6 +8,7 @@ import { isDevelopment, isLocalHost, isSiteHost } from '#lib/server/auth/origin.
 import { securityHeaders, withHeaders } from '#lib/server/headers.ts';
 import { bindings } from '#lib/server/platform.ts';
 import { escapePage } from '#lib/ui/html.ts';
+import { FACE_COOKIE, faceOf } from '#lib/shell/faces.ts';
 import {
 	baseLocale,
 	delocalize,
@@ -32,16 +33,19 @@ const answer: Handle = async ({ event, resolve }) => {
 	if (remembered) return remembered;
 
 	event.locals.user = await loadUser(event);
+	const face = faceOf(event.cookies.get(FACE_COOKIE));
 
 	return paraglideMiddleware(event.request, async ({ locale }) => {
 		const response = await resolve(event, {
-			// The first paint is already in the language's mode: `app.html` has
-			// these as placeholders.
+			// The first paint is already in the language's mode and the reader's face:
+			// `app.html` has these as placeholders.
 			transformPageChunk: ({ html }) =>
 				escapePage(html)
 					.replace('%toli.lang%', locale)
 					.replace('%toli.dir%', getTextDirection(locale))
 					.replace('%toli.mode%', isVertical(locale) ? 'vertical' : 'horizontal')
+					.replace('%toli.face%', face.id)
+					.replace('%toli.font%', face.file)
 		});
 		if (!isUnlocalized(event.url.pathname)) response.headers.set('content-language', locale);
 		if (isPrivatePath(delocalize(event.url.pathname)))

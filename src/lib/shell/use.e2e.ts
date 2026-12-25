@@ -124,6 +124,30 @@ for (const language of LANGUAGES) {
 		});
 	}
 
+	test(`the script stands in the face one chooses, and stays in it: ${language.id}`, async ({
+		page
+	}) => {
+		const face = () =>
+			page
+				.locator('.shelf .spelling')
+				.first()
+				.evaluate((e) => getComputedStyle(e).fontFamily.split(',')[0].replace(/"/g, ''));
+		const choose = (name: string) =>
+			page.getByRole('contentinfo').locator('label', { hasText: name }).click();
+		await page.goto(at('/w/12299'));
+		await settled(page);
+		expect(await face()).toBe('Gege CMs Urga Revived');
+		await choose('Zuram');
+		await expect.poll(face).toBe('Zuram');
+		await page.reload();
+		await settled(page);
+		expect(await face()).toBe('Zuram');
+		await expect(page.getByRole('radio', { name: 'Zuram' })).toBeChecked();
+		await choose('CMs Urga');
+		await expect.poll(face).toBe('Gege CMs Urga Revived');
+		expect((await page.context().cookies()).filter((c) => c.name === 'toli-face')).toEqual([]);
+	});
+
 	test(`the keys walk along the shelf, one stop for all of it: ${language.id}`, async ({
 		page
 	}) => {

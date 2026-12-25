@@ -41,7 +41,7 @@
 		"draft": "node scripts/draft-bichig.ts",
 		"draft:texts": "node scripts/draft-texts.ts",
 		"owner:recover": "node scripts/owner-recover.ts",
-		"og": "node scripts/og-card.ts"
+		"pictures": "node scripts/pictures.ts"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",

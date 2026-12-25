@@ -10,6 +10,7 @@
 	import { onMount, tick, untrack } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
 	import Fold from '#lib/ui/Fold.svelte';
+	import { isRare } from '#lib/shell/faces.ts';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import { codePoints, describe } from '../bichig/codepoints';
 	import type { DraftCandidate } from '../bichig/draft';
@@ -295,7 +296,7 @@
 		<textarea
 			bind:this={wordEl}
 			id="{id}-word"
-			class={['word mongol', mode === 'roman' && 'idle']}
+			class={['word mongol', isRare(wordText) && 'rare', mode === 'roman' && 'idle']}
 			lang="mn-Mong"
 			autocomplete="off"
 			autocapitalize="off"
@@ -493,7 +494,7 @@
 		--leading: 1.3;
 		--size: min(
 			var(--most),
-			calc((var(--tall) - 2rem) / var(--length) * 0.92),
+			calc((var(--tall) - 2rem) / var(--length) / var(--stretch) * 0.92),
 			calc((var(--wide) - 1.5rem) / var(--lines) / var(--leading))
 		);
 		--side: calc((var(--wide) - 2px - var(--lines) * var(--leading) * var(--size)) / 2);
@@ -694,6 +695,10 @@
 		/* Seven keys, a finger wide each, beside the label's column. */
 		.v {
 			column-gap: 0.375rem;
+		}
+
+		.v .body > .more {
+			--down: 11rem;
 		}
 	}
 

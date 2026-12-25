@@ -6,6 +6,7 @@
 	// the spelling as stored. Invisible characters go into the page as
 	// character references, so no page source holds one as itself.
 	import type { ClassValue } from 'svelte/elements';
+	import { isRare } from '#lib/shell/faces.ts';
 	import { scriptHtml } from './html.ts';
 
 	type Props = {
@@ -34,7 +35,7 @@
 
 <!-- eslint-disable svelte/no-at-html-tags -- each part is escaped by scriptHtml -->
 <span
-	class={['mongol', 'bichig', className]}
+	class={['mongol', 'bichig', isRare(text) && 'rare', className]}
 	style:font-size={SIZES[size] ?? size}
 	lang="mn-Mong"
 	aria-hidden={twin ? 'true' : undefined}

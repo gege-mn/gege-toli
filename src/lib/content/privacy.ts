@@ -30,12 +30,13 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 
 ## Күүки
 
-Сайт дараах дөрвөн күүки л тавина. \`__Host-\` угтвартай күүкиг хөтөч зөвхөн энэ сайтад, шифрлэсэн холболтоор хадгална. Сайтыг компьютер дээрээ ажиллуулахад тэдгээр нь угтваргүй (хаалтанд бичсэн нэрээр) тавигдана.
+Сайт дараах таван күүки л тавина. \`__Host-\` угтвартай күүкиг хөтөч зөвхөн энэ сайтад, шифрлэсэн холболтоор хадгална. Сайтыг компьютер дээрээ ажиллуулахад тэдгээр нь угтваргүй (хаалтанд бичсэн нэрээр) тавигдана.
 
 - \`__Host-toli-session\` (\`toli-session\`): нэвтрэлт. Ашиглах бүрд шинэчлэгдэж, 30 хоног хадгалагдана.
 - \`__Host-toli-sent\` (\`toli-sent\`): нэвтрэх холбоос илгээсэн и-мэйл хаяг. «И-мэйлээ шалгана уу» хуудас түүнийг харуулна. Холбоос ажиллах 15 минутын турш л хадгалж, нэвтэрмэгц устгана.
 - \`__Host-toli-challenge\` (\`toli-challenge\`): нэвтрэх түлхүүр нэмэх, ашиглах үеийн шалгалтын дугаар. 5 минут хадгалагдана.
 - \`toli-locale\`: таны сонгосон хэл. Хэл сонгоход хөтөч өөрөө тавьж, нэг жил хадгална.
+- \`toli-face\`: монгол бичгийг харах үсгийн хэв. Өөр хэв сонгоход хөтөч өөрөө тавьж, нэг жил хадгална.
 
 Өөр күүки, хянах код байхгүй. Turnstile нь Cloudflare-ын цонхонд ажилладаг тул тэнд юу хадгалахыг Cloudflare өөрөө шийднэ.
 
@@ -97,12 +98,13 @@ The sign-in form is protected by Cloudflare Turnstile: to check that a person is
 
 ## Cookies
 
-The site sets these four cookies and no others. A cookie named \`__Host-\` is kept by your browser for this site alone, over an encrypted connection; when the site runs on a developer's own computer, the same cookies go without the prefix (the names in brackets).
+The site sets these five cookies and no others. A cookie named \`__Host-\` is kept by your browser for this site alone, over an encrypted connection; when the site runs on a developer's own computer, the same cookies go without the prefix (the names in brackets).
 
 - \`__Host-toli-session\` (\`toli-session\`): your session. Renewed each time you use the site, it lasts 30 days.
 - \`__Host-toli-sent\` (\`toli-sent\`): the email address a sign-in link was just sent to, which the "check your email" page shows. It lasts only as long as the link works, 15 minutes, and is cleared once you sign in.
 - \`__Host-toli-challenge\` (\`toli-challenge\`): the number of a passkey check while you add or use a passkey. It lasts 5 minutes.
 - \`toli-locale\`: the language you chose. Your browser sets it when you choose one, and keeps it for a year.
+- \`toli-face\`: the typeface you read the script in. Your browser sets it when you choose another, and keeps it for a year.
 
 There is no tracking. Turnstile runs in a frame of Cloudflare's own, and what it keeps there is Cloudflare's.
 

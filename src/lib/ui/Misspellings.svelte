@@ -7,6 +7,7 @@
 	import { isVertical } from '#lib/shell/locale.ts';
 	import { differs, widen, type Parts } from './differ.ts';
 	import { scriptHtml } from './html.ts';
+	import { isRare } from '#lib/shell/faces.ts';
 	import { lengthOf } from './length.ts';
 	import { spoken } from './words.ts';
 
@@ -45,6 +46,7 @@
 	const list = $derived(
 		wrong.map((w) => ({
 			...w,
+			rare: isRare(w.bichig),
 			length: lengthOf(w.bichig),
 			script: marked(widen(differs(w.bichig, right.bichig))),
 			latin: differs(w.roman, right.roman)
@@ -56,8 +58,11 @@
 	{#each list as one (one.bichig)}
 		<li style:--length={one.length.toFixed(2)}>
 			<span class="vh">{spoken(m.word_wrong)}: {one.roman}</span>
-			<!-- eslint-disable-next-line svelte/no-at-html-tags -- escaped by scriptHtml -->
-			<span class="spelling mongol" lang="mn-Mong" aria-hidden="true">{@html one.script}</span>
+			<!-- eslint-disable svelte/no-at-html-tags -- escaped by scriptHtml -->
+			<span class={['spelling mongol', one.rare && 'rare']} lang="mn-Mong" aria-hidden="true">
+				{@html one.script}
+			</span>
+			<!-- eslint-enable svelte/no-at-html-tags -->
 			<span class="latin figure" lang="mn-Latn" aria-hidden="true">
 				{one.latin[0]}{#if one.latin[1]}<mark>{one.latin[1]}</mark>{:else}<span class="gap"
 					></span>{/if}{one.latin[2]}
@@ -87,7 +92,7 @@
 	.spelling {
 		--leading: 1.3;
 		color: var(--color-dim);
-		font-size: min(1.75rem, calc(8rem / var(--length)));
+		font-size: min(1.75rem, calc(8rem / var(--length) / var(--stretch)));
 		white-space: nowrap;
 	}
 

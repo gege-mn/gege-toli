@@ -188,11 +188,11 @@
 
 		/* A word may be drawn a little longer than its letters say. */
 		.v h1 :global(.mongol) {
-			max-height: min(18rem, var(--title) * 1.1em);
+			max-height: min(18rem, var(--title) * var(--stretch) * 1.1em);
 		}
 
 		.v .lead :global(.mongol) {
-			max-height: min(18rem, var(--lead) * 1.06em);
+			max-height: min(18rem, var(--lead) * var(--stretch) * 1.06em);
 		}
 	}
 </style>

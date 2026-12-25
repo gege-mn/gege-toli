@@ -15,8 +15,8 @@
  * - Words are separated by one space. `-` is the MVS connector, `_` the
  *   nirugu (U+180A), `kh` the letter a Cyrillic к takes; γ/g and q/k are one
  *   letter each in the script.
- * - `,` is U+1802 and `.` is U+1803; `?` is the fullwidth U+FF1F, since
- *   Noto Sans Mongolian has no ASCII question mark. Whole sentences end in
+ * - `,` is U+1802 and `.` is U+1803; `?` is the fullwidth U+FF1F, the only
+ *   one Zuram has, and the only one that stands upright. Whole sentences end in
  *   `.`, labels and buttons do not.
  * - Numbers stay in Latin digits (`12`, `1000`), as every number on the site
  *   is: in a column they lie on their side with the words.
@@ -140,6 +140,7 @@ const ROMAN = {
 	ed_splitKind: 'sin-e üge-yin törül', // Шинэ үгийн төрөл
 	ed_splitConfirm: 'qoyar üge-yi silγaγsan', // Хоёр үгийг шалгасан
 	info_roleTools: 'erqe, qoriγ', // Эрх, хориг
+	foot_face: 'üsüg-ün keb', // Үсгийн хэв
 
 	// Errors
 	pageNotFound: 'qaγudasu oldaγsan ügei', // Хуудас олдсонгүй

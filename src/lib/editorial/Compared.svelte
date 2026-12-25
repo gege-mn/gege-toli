@@ -4,6 +4,7 @@
 	// each has its romanization under it, marked the same way. What holds it sets the size, as it
 	// does for a `Spelling`: `--max`, `--room`, `--across`.
 	import { m } from '#lib/paraglide/messages.js';
+	import { isRare } from '#lib/shell/faces.ts';
 	import { differs } from '#lib/ui/differ.ts';
 	import { spoken } from '#lib/ui/words.ts';
 	import { marked } from './marked.ts';
@@ -37,9 +38,10 @@
 	]);
 	const length = $derived(Math.max(...sides.map((side) => side.script.length)));
 	const lines = $derived(sides.reduce((sum, side) => sum + side.script.lines.length, 0));
+	const rare = $derived(isRare(before.bichig + after.bichig));
 </script>
 
-<div class="compared" style:--length={length.toFixed(2)} style:--lines={lines}>
+<div class={['compared', { rare }]} style:--length={length.toFixed(2)} style:--lines={lines}>
 	{#each sides as side (side.is)}
 		<svelte:element this={side.is} class="side">
 			<span class="vh">{side.said}</span>
@@ -60,7 +62,7 @@
 	.compared {
 		--size: min(
 			var(--max),
-			calc(var(--room) / var(--length) / 1.05),
+			calc(var(--room) / var(--length) / var(--stretch) / 1.05),
 			calc(var(--across) / (var(--lines) + 0.33) / 1.3)
 		);
 		display: flex;

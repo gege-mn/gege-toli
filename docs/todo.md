@@ -58,8 +58,6 @@ What is open. A line goes when it is done or decided.
 
 ## The site
 
-- `static/favicon.*` and the touch icon are an older drawing, not the mark at the head
-  of the page.
 - Watch the first runs of the nightly export and the monthly snapshot in production:
   they were measured only on a developer's machine, at 81 and 105 of the 128 MiB a
   Worker has.

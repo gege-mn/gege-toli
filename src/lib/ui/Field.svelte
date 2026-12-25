@@ -191,4 +191,10 @@
 	.upright .notes :global(.mongol) {
 		--leading: 1.4;
 	}
+
+	@media (width < 24rem) {
+		.upright .under {
+			--down: 10rem;
+		}
+	}
 </style>

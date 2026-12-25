@@ -14,7 +14,8 @@ commonly type.
   [toli.query.mn](https://toli.query.mn), under
   [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/): credit
   it, share alike, no commercial use. The exports and downloads leave them out.
-- **Code**: [MIT](LICENSE).
+- **Code**: [MIT](LICENSE). The typefaces in `static/fonts/` have licences of their own:
+  see [the note beside them](static/fonts/README.md).
 - **Site**: toli.gege.mn, where anyone will be able to suggest a word or a fix
   and trusted editors decide. Coming soon.
 - **Downloads**: monthly snapshots (JSONL, CSV, SQLite) will be served from the

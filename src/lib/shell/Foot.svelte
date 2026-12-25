@@ -1,11 +1,13 @@
 <script lang="ts">
-	// What closes every page: the parts of the dictionary, the pages of the site, and whose the
-	// words, the meanings and the counts are. On the bichig site the links stand as columns; the
-	// names of licences and of those credited stay in the letters they are written in.
+	// What closes every page: the parts of the dictionary, the pages of the site, whose the words,
+	// the meanings and the counts are, and the face the script is set in. On the bichig site the
+	// links stand as columns; the names of licences, of those credited and of faces stay in the
+	// letters they are written in.
 	import { m } from '#lib/paraglide/messages.js';
 	import type { SessionUser } from '#lib/session.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Message } from '#lib/ui/words.ts';
+	import Faces from './Faces.svelte';
 	import { isVertical, localize } from './locale.ts';
 	import { PARTS, SITE_PAGES } from './nav.ts';
 	import { CODE_LICENCE, COUNTS, DATA_LICENCE, MEANINGS, REPOSITORY } from './site.ts';
@@ -38,30 +40,33 @@
 <footer class={['foot', vertical ? 'v' : 'h']}>
 	{@render list(m.foot_parts, PARTS)}
 	{@render list(m.foot_site, SITE_PAGES)}
-	<ul class="credits">
-		<li>
-			<span class="what"><Text of={m.foot_words} /></span>
-			<a href={DATA_LICENCE.href} rel="license" lang="en">{DATA_LICENCE.name}</a>
-		</li>
-		<li>
-			<span class="what"><Text of={m.foot_meanings} /></span>
-			<span>
-				<a href={MEANINGS.href} lang="en">{MEANINGS.name}</a>,
-				<a href={MEANINGS.licence.href} rel="license" lang="en">{MEANINGS.licence.name}</a>
-			</span>
-		</li>
-		<li>
-			<span class="what"><Text of={m.foot_counts} /></span>
-			<span>
-				<a href={COUNTS.href}>{m.foot_statistics({}, { locale: COUNTS.locale() })}</a>,
-				<a href={COUNTS.licence.href} rel="license" lang="en">{COUNTS.licence.name}</a>
-			</span>
-		</li>
-		<li>
-			<span class="what"><Text of={m.footerCode} /></span>
-			<a href={CODE_LICENCE.href} lang="en">{CODE_LICENCE.name}</a>
-		</li>
-	</ul>
+	<div class="last">
+		<ul class="credits">
+			<li>
+				<span class="what"><Text of={m.foot_words} /></span>
+				<a href={DATA_LICENCE.href} rel="license" lang="en">{DATA_LICENCE.name}</a>
+			</li>
+			<li>
+				<span class="what"><Text of={m.foot_meanings} /></span>
+				<span>
+					<a href={MEANINGS.href} lang="en">{MEANINGS.name}</a>,
+					<a href={MEANINGS.licence.href} rel="license" lang="en">{MEANINGS.licence.name}</a>
+				</span>
+			</li>
+			<li>
+				<span class="what"><Text of={m.foot_counts} /></span>
+				<span>
+					<a href={COUNTS.href}>{m.foot_statistics({}, { locale: COUNTS.locale() })}</a>,
+					<a href={COUNTS.licence.href} rel="license" lang="en">{COUNTS.licence.name}</a>
+				</span>
+			</li>
+			<li>
+				<span class="what"><Text of={m.footerCode} /></span>
+				<a href={CODE_LICENCE.href} lang="en">{CODE_LICENCE.name}</a>
+			</li>
+		</ul>
+		<Faces />
+	</div>
 </footer>
 
 <style>
@@ -105,6 +110,12 @@
 		columns: 2;
 	}
 
+	.last {
+		display: grid;
+		align-content: start;
+		gap: 2rem;
+	}
+
 	.credits {
 		display: grid;
 		align-content: start;
@@ -112,10 +123,13 @@
 		font-size: 0.875rem;
 	}
 
+	.h .last {
+		--label: 7.75rem;
+	}
+
 	.h .credits li {
 		display: grid;
-		grid-template-columns: 7rem minmax(0, 1fr);
-		gap: 0.75rem;
+		grid-template-columns: var(--label) minmax(0, 1fr);
 	}
 
 	/* Links as columns, in rows as wide as the page. */
@@ -167,7 +181,7 @@
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
 		}
 
-		.credits {
+		.last {
 			grid-column: 1 / -1;
 		}
 

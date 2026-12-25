@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { handle } from './hooks.server.ts';
 
 const PAGE = '<html lang="%toli.lang%" dir="%toli.dir%" data-mode="%toli.mode%"></html>';
+const FACE = '<html data-face="%toli.face%"><link href="/fonts/%toli.font%"></html>';
 
 function event(
 	path: string,
@@ -27,7 +28,11 @@ function event(
 		url,
 		request: new Request(url, { method, headers }),
 		cookies: {
-			get: (name: string) => (name === 'toli-locale' ? cookie?.split('=')[1] : undefined)
+			get: (name: string) =>
+				cookie
+					?.split('; ')
+					.find((one) => one.startsWith(`${name}=`))
+					?.slice(name.length + 1)
 		},
 		locals: {},
 		platform: { env: { ORIGIN: origin } },
@@ -49,6 +54,14 @@ async function answer(path: string, options?: Parameters<typeof event>[1], page 
 }
 
 describe('the head of every page', () => {
+	it('names the reader’s face and asks for its file, before the first paint', async () => {
+		expect((await answer('/', {}, FACE)).html).toMatch(/"urga".*"\/fonts\/gege-cms-urga-/);
+		expect((await answer('/mn', { cookie: 'toli-face=zuram' }, FACE)).html).toMatch(
+			/"zuram".*"\/fonts\/zuram-/
+		);
+		expect((await answer('/', { cookie: 'toli-face="><script>' }, FACE)).html).toMatch(/"urga"/);
+	});
+
 	it('says its language, direction and mode before the first paint', async () => {
 		expect((await answer('/')).html).toBe(
 			'<html lang="mn-Mong" dir="ltr" data-mode="vertical"></html>'

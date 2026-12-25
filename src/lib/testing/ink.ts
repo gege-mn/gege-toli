@@ -192,11 +192,7 @@ export function problems(page: Page): Promise<string[]> {
 			const measure = (text: string, e: Element) => {
 				const s = style(e);
 				const script = /[\u{1800}-\u{18AF}]/u.test(text);
-				const family = script
-					? "'Noto Sans Mongolian'"
-					: s.fontFamily.includes('monospace')
-						? s.fontFamily
-						: 'Commissioner';
+				const family = script || s.fontFamily.includes('monospace') ? s.fontFamily : 'Commissioner';
 				const font = `${s.fontStyle} ${script ? 400 : s.fontWeight} ${s.fontSize} ${family}`;
 				const key = font + text;
 				let m = metrics.get(key);

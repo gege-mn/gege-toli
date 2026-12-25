@@ -101,9 +101,10 @@
 	/* As long as it runs if that is one column, else as tall as a column may be, or as tall as it
 	   takes to stand within the room: tan(atan2()) divides one length by another. */
 	.v :global(:is(p, li)) {
+		--run: calc(var(--long) * var(--stretch) * 1em);
 		height: min(
-			calc(var(--long) * 1.1em + 1em),
-			max(var(--down), calc(var(--long) * var(--leading) * 1.35em * tan(atan2(1em, 100cqw)) + 2em))
+			calc(var(--run) * 1.1 + 1em),
+			max(var(--down), calc(var(--run) * var(--leading) * 1.35 * tan(atan2(1em, 100cqw)) + 2em))
 		);
 		writing-mode: vertical-lr;
 	}

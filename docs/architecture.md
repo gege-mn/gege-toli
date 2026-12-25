@@ -101,6 +101,8 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
   internal link is `localize(path)`, and a server redirect keeps the
   request's language with `localizeAt(event.url, path)`. `hooks.server.ts` writes `lang`, `dir`
   and `data-mode` on `<html>` before the first paint.
+- The cookie `toli-face` is the typeface the reader chose for the script (the look, below);
+  `data-face` on `<html>` is set from it before the first paint, and the face preloaded.
 - The cookie `toli-locale` (a year, written in the browser by the language
   menu and the offer) is the only thing that moves a visitor: a `GET` of a
   document at an unprefixed address is sent (307, `vary: cookie`) to the same
@@ -250,7 +252,8 @@ cookie` either way; it is the one helper for this. `/account`,
   links, `hreflang`, `og:url` and structured data, so they name the same host
   as the sitemap, robots.txt and the feed.
 - `/favicon.ico` is `static/favicon.ico`, the mark of `favicon.svg` at 16, 32
-  and 48 pixels, for what asks for it by that name.
+  and 48 pixels, for what asks for it by that name. `pnpm run pictures` draws them and
+  the touch icon from the mark.
 
 ### Not localized
 
@@ -1359,14 +1362,16 @@ the history.
   Paper, ink, one accent, and a hairline where something begins: no cards, no
   panels, no shadows, no icon that only decorates. What few look for is folded
   under one line, and nothing is said that is seen.
-- **One shell** (`Shell.svelte`) for every language. `Head` holds Gege's mark
-  (`Mark`: a shape and no word, so it is the same beside every script), with the
+- **One shell** (`Shell.svelte`) for every language. `Head` holds the site's
+  mark (`Mark`: Gege's own with a handle, since «толь» is a mirror too; a shape and no
+  word, so it is the same beside every script), with the
   site's name beside it where words run across, the search field, the account of
   someone signed in (`AccountMenu`) and the language (`LanguageMenu`: a pill with a
   globe and ᠮᠣ, MN or EN, which opens the three); on a phone the field has a line of
   its own. `Foot` lists the parts of
   the dictionary and the pages of the site (`nav.ts`), and says whose the words,
-  the meanings and the counts are (`site.ts`). Every page scrolls down, in both
+  the meanings and the counts are (`site.ts`), with the choice of the script's typeface
+  under it (`Faces`). Every page scrolls down, in both
   modes; nothing scrolls sideways but the shelf.
 - **The offer of another language** (`LanguageOffer`) is made only on the
   bichig site, only to a browser that prefers Cyrillic or English and has
@@ -1402,8 +1407,9 @@ the history.
   few, `Found` the words a query named, each with its Cyrillic and the start of
   its meaning.
 - **A word's size is known from its letters** (`columnsOf` and `lengthOf` in
-  `src/lib/ui/length.ts`, from a table of each letter's length in Noto Sans
-  Mongolian, `lengths.json`, written by `scripts/letter-lengths.ts`), so a word is
+  `src/lib/ui/length.ts`, from a table of each letter's length in CMs
+  Urga, `lengths.json`, written by `scripts/letter-lengths.ts`; `--stretch` in
+  `layout.css` is how much longer another face runs), so a word is
   drawn at its size in the first paint, before any face has loaded, and nothing
   moves after. `Spelling` sets one at the largest size its place allows (`--max`,
   `--room`, `--across`), a phrase in as many columns as it is given, each word
@@ -1456,8 +1462,8 @@ the history.
   field is said in the page's words beside it (`ownWords` in `validity.ts`).
   `submit.e2e.ts` sends every form, in three languages, to a server of its own on
   a copy of the database.
-- **Share card.** Every page has `static/og/toli-2.png` (named in
-  `src/lib/ui/card.ts`), drawn by `pnpm run og` (`scripts/og-card.ts`) as an entry's
+- **Share card.** Every page has `static/og/toli-3.png` (named in
+  `src/lib/ui/card.ts`), drawn by `pnpm run pictures` (`scripts/pictures.ts`) as an entry's
   is: «Монгол бичиг» standing in the script, and beside it in Cyrillic the site's name
   with what the site is. A new drawing takes a new name, since apps keep a picture by
   its address.
@@ -1475,12 +1481,22 @@ the history.
   resvg's own shaping draws some words wrong. Letters go to resvg as
   outlines, so no font is read there. The faces are
   `src/lib/server/card/faces.generated.json`, which `pnpm run messages` writes
-  (`scripts/card-faces.ts`, not committed): Noto's shaping tables and the
-  outlines its letters need, and Commissioner's. A rejected spelling, no entry,
+  (`scripts/card-faces.ts`, not committed): the shaping tables of CMs Urga and Zuram,
+  the outlines their letters need, and Commissioner's. `script.ts` sets a word in them as
+  the page does. A rejected spelling, no entry,
   a letter the faces lack, or any failure gives the site's card, never an error
   (`serve.ts`), for five minutes. `vite dev` cannot load the wasm, so there
   every card is the site's; `pnpm run preview` draws them. Raise `LOOK` in
   `serve.ts` when the design changes.
+- **The script's typeface** (`src/lib/shell/faces.ts`). The reader chooses among three at
+  the foot of a page; the browser keeps the choice in `toli-face`, and the server only
+  reads it. `data-face` on `<html>` gives the family, where its spine hangs and how long
+  its words run (`layout.css`). A new face is put on the page only once its file is there
+  (`chooseFace` in `spine.ts`), so no word goes missing meanwhile. The two CMs faces lack
+  the letters of a few loanwords and names: such a word (`isRare`) is set in Zuram whole,
+  since letters of two faces do not join well, and so is the hyphen, which joins nothing.
+  The words that show the three are outlines (`samples.generated.json`, by
+  `scripts/card-faces.ts`), so no page loads a face only to show it.
 - **Bichig link cards.** On the bichig site `Seo` also writes `bg:title` and
   `bg:description`, the page's title and lead in the script, for apps that can
   set it, invisible characters as references; the `og:` ones stay Cyrillic.
@@ -1488,8 +1504,8 @@ the history.
   `head` the bundler of Workers takes the one for the other, and the page
   answers 500 in the built site alone; the browser tests run on the built site
   and open every page.
-- **The spine.** `measureSpine` (`src/lib/ui/spine.ts`) measures where Noto's
-  spine stands once fonts are ready. vertical-ui's own also loads a blank font
+- **The spine.** `measureSpine` (`src/lib/ui/spine.ts`) measures where the
+  face's spine stands once fonts are ready. vertical-ui's own also loads a blank font
   from a `data:` address, to find whether a nirugu is missing, which the policy
   (`font-src 'self'`) refuses; ours leaves that out, since the font is ours and
   has the nirugu, and the policy stays as it is.
@@ -1507,10 +1523,11 @@ draft 'Кирилл'` drafts the romanization from the converter and the
   `messages/en.json`, with every key, plus the offer's.
 - **Look.** Tokens are in `src/routes/layout.css` (`@theme static`): paper,
   ink, the violet accent, a night palette that follows the system, one
-  hairline, no shadows. Commissioner across, Noto Sans Mongolian 3.103 for the
-  script, both self-hosted in `static/fonts/` (`README.md` there). A status, a
+  hairline, no shadows. Commissioner across, CMs Urga for the script, or
+  CMs Ulaanbaatar or Zuram if the reader chose one (below), all self-hosted in
+  `static/fonts/` (`README.md` there). A status, a
   role or a state is a word among the others, never a badge. Each face falls back to
-  the other (Noto has no Latin or Cyrillic, Commissioner no Mongolian digits),
+  the other (the script's have no Latin or Cyrillic, Commissioner no Mongolian digits),
   so neither drops to a system face; until Commissioner comes one stands in, in
   its proportions, and nothing moves when it does. `src/lib/ui/contrast.test.ts` computes
   every text and background pair the site relies on from `layout.css`, day
@@ -1538,7 +1555,7 @@ they test; `*.full.spec.ts` run over all of `data/` (`test:seed`,
 | `src/lib/search/`                                   | `fold.ts` folding (shared with the browser), `keys.ts` an entry's search keys, `standing.ts` the order of entries matched equally well, `latin.ts` Latin-typed Cyrillic, `sql.ts` the search statement, `results.ts` the groups of a results page; `test/words.ts` reads `data/words` for tests (`loadWords`) and an in-memory search database                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `src/lib/bichig/`                                   | `roman.ts` romanization, `codepoints.ts` code points, `findings.ts` the checks, `draft.ts` drafts from Cyrillic, `keyboard.ts` a bichig keyboard laid out as the real one, `labels.ts` ScriptInput's words                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | `src/lib/content/`                                  | the long texts (`about`, `policy`, `terms`, `privacy`: Markdown in `.ts`), `markdown.ts` their renderer, `reasons.ts` rejection reasons, `glossary.ts` the terms (statuses, roles, kinds, parts of speech, bases); `index.ts` a text in a locale                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `src/lib/shell/`                                    | `locale.ts` the languages and their addresses (`localize`, `localizeAt`, `delocalize`), `text.ts` bichig interface text as romanization, `numbers.ts` counts, days and moments, `nav.ts` the places, `site.ts` the site's address and whose its contents are, `mark.ts` the outline of Gege's mark; `Shell`, `Head`, `Mark`, `Foot`, `AccountMenu`, `LanguageMenu`, `LanguageOffer`                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `src/lib/shell/`                                    | `locale.ts` the languages and their addresses (`localize`, `localizeAt`, `delocalize`), `text.ts` bichig interface text as romanization, `numbers.ts` counts, days and moments, `nav.ts` the places, `site.ts` the site's address and whose its contents are, `mark.ts` the outline of the site's mark, `faces.ts` the script's typefaces; `Shell`, `Head`, `Mark`, `Foot`, `Faces`, `AccountMenu`, `LanguageMenu`, `LanguageOffer`                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `src/lib/ui/`                                       | the components, each laid out in either mode; `words.ts` the `Label` they take (`say`, `spoken`), `format.ts` numbers, dates, sizes and their twins (`sayNumber`, `sayNumbered`, `sayDate`, …) and glossary labels (`termLabel`, `statusLabel`, `roleLabel`, `kindLabel`, `posLabel`), `length.ts` how long a word runs (`lengths.json`), `hyphen.ts` where a Cyrillic word may break, `events.ts` what each event and field is called, `changed.ts` and `differ.ts` what a change did and where two spellings part, `entry.ts` an entry in a list, `html.ts` `escapeHtml` and invisibles as references, `icons.ts`, `card.ts` the share card, `submit.ts` what comes of a form, `validity.ts` what the browser finds wrong, `pagination.ts`, `combobox.ts`, `caret.ts` the caret in a column, `copy.ts`, `spine.ts`, `script-labels.ts` |
 | `src/lib/shelf/`                                    | words standing side by side: `Shelf` and `strip.ts` that moves it, `Rack`, `Row`, `Found`, each word a `Column` or a `Spelling`, `caption.ts` how wide its caption is; `Index` and `letters.ts` the letters a list opens at, `Parts` the parts of a long page                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `src/lib/entry/`                                    | an entry's page: `Entry` the word, `Meanings` and `senses.ts` what it means, `facts.ts` what it is in a line, `Alike` others written so, `Details`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
@@ -1574,11 +1591,11 @@ they test; `*.full.spec.ts` run over all of `data/` (`test:seed`,
 | `src/lib/testing/render.ts`                         | `renderIn(locale, Component, props, page)`, `RAW_INVISIBLE`, heading and invisible checks; for the browser tests `ink.ts` the pages, and what is wrong with a page's ink, `settle.ts` when a page has come to rest, `seed.ts` people and suggestions to show                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | `src/routes/`                                       | pages, thin: they load through `src/lib/server` and render; `layout.css` the tokens; every route is in the tables above                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `worker/`                                           | the Worker entry: SvelteKit's fetch plus `scheduled`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `scripts/`                                          | `check-data.ts`, `check-sync.ts`, `seed.ts`, `owner.ts`, `owner-recover.ts`, `export-local.ts`, `definitions.ts` ties the definitions to the entries, `bichig-messages.ts`, `card-faces.ts` the faces of the share cards, `letter-lengths.ts` how long each letter runs, `draft-bichig.ts`, `draft-texts.ts`, `og-card.ts`, `paraglide.js`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `scripts/`                                          | `check-data.ts`, `check-sync.ts`, `seed.ts`, `owner.ts`, `owner-recover.ts`, `export-local.ts`, `definitions.ts` ties the definitions to the entries, `bichig-messages.ts`, `card-faces.ts` the faces of the share cards, `letter-lengths.ts` how long each letter runs, `draft-bichig.ts`, `draft-texts.ts`, `pictures.ts`, `paraglide.js`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `migrations/`                                       | D1 migrations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `schema/`                                           | JSON Schemas of a `data/words` line and a `data/contributors.jsonl` line                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `messages/`                                         | interface text: `en.json`, `mn-MN.json`, and `mn-Mong.json` written from `text.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `static/`                                           | `fonts/` (Commissioner, Noto Sans Mongolian, their licences), `og/` the share card, the favicons                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `static/`                                           | `fonts/` (Commissioner, CMs Urga, CMs Ulaanbaatar, Zuram, their licences), `og/` the share card, the favicons                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 
 Server modules take the `D1Database` (and other bindings) as arguments, so
 tests can pass a local one. Routes get them through `bindings(event)`

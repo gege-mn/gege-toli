@@ -889,5 +889,6 @@
 	"ed_moveHint": "The others stay in this entry.",
 	"ed_splitKind": "Kind of the new entry",
 	"ed_splitConfirm": "I have checked both entries",
-	"info_roleTools": "Role and blocking"
+	"info_roleTools": "Role and blocking",
+	"foot_face": "Typeface"
 }

@@ -1,11 +1,11 @@
 // The share card of one word, as SVG, laid out as its page is: the word standing large at the
 // left on bare paper, what it is in Cyrillic beside it, and at the foot, under the shelf's edge,
-// whose dictionary it is. The site's own card (scripts/og-card.ts) is drawn by it too.
+// whose dictionary it is. The site's own card (scripts/pictures.ts) is drawn by it too.
 
 import { MARK, MARK_SIDE } from '#lib/shell/mark.ts';
 import { columnsOf } from '#lib/ui/length.ts';
 import type { Faces, Line, TextFace } from './faces.ts';
-import type { Shaped } from './harfbuzz.ts';
+import { EM, type SetScript } from './script.ts';
 
 export const WIDTH = 1200;
 export const HEIGHT = 630;
@@ -46,20 +46,20 @@ class Box {
 	low = Infinity;
 	high = -Infinity;
 
-	add(d: string, x: number, y: number) {
+	add(d: string, x: number, y: number, scale: number) {
 		const points = d.match(/-?\d+(?:\.\d+)?/g) ?? [];
 		for (let i = 0; i + 1 < points.length; i += 2) {
-			this.left = Math.min(this.left, +points[i] + x);
-			this.right = Math.max(this.right, +points[i] + x);
-			this.low = Math.min(this.low, +points[i + 1] + y);
-			this.high = Math.max(this.high, +points[i + 1] + y);
+			this.left = Math.min(this.left, +points[i] * scale + x);
+			this.right = Math.max(this.right, +points[i] * scale + x);
+			this.low = Math.min(this.low, +points[i + 1] * scale + y);
+			this.high = Math.max(this.high, +points[i + 1] * scale + y);
 		}
 	}
 }
 
 /** The spelling in as many columns as let it be largest, its ink in the middle of its room. */
-function script(bichig: string, face: Faces['mongolian'], shape: (text: string) => Shaped): string {
-	const long = (text: string) => shape(text).advance / face.upem;
+function script(bichig: string, set: SetScript): string {
+	const long = (text: string) => set(text).length / EM;
 	const words = bichig.split(' ').length;
 	let best = { lines: [bichig], size: 0 };
 	for (let n = 1; n <= Math.min(SCRIPT.columns, words); n++) {
@@ -71,19 +71,15 @@ function script(bichig: string, face: Faces['mongolian'], shape: (text: string) 
 	let paths = '';
 	best.lines.forEach((line, column) => {
 		// The first column stands at the left: up, once the line is turned a quarter clockwise.
-		const up = column * LEADING * face.upem;
-		for (const { glyph, x, y } of shape(line).glyphs) {
-			// Glyph 0 is the box of a character the face has not got.
-			if (glyph === 0) throw new Error('a letter Noto Sans Mongolian has not got');
-			const d = face.outlines[face.glyphs[glyph]];
-			if (!d) continue;
-			box.add(d, x, y + up);
-			paths += `<path transform="translate(${x} ${fixed(y + up)})" d="${d}"/>`;
+		const up = column * LEADING * EM;
+		for (const { d, x, y, scale } of set(line).parts) {
+			box.add(d, x, y + up, scale);
+			paths += `<path transform="translate(${fixed(x)} ${fixed(y + up)}) scale(${scale})" d="${d}"/>`;
 		}
 	});
 	if (!paths) throw new Error('nothing to draw');
 	const k = Math.min(
-		best.size / face.upem,
+		best.size / EM,
 		SCRIPT.long / (box.right - box.left),
 		SCRIPT.wide / (box.high - box.low)
 	);
@@ -141,8 +137,8 @@ const draw = (line: Line, size: number, x: number, baseline: number, colour: str
 
 export function drawCard(
 	{ bichig, cyrillic, note }: CardWord,
-	{ mongolian, headword: face, lines }: Faces,
-	shape: (text: string) => Shaped
+	{ headword: face, lines }: Faces,
+	setScript: SetScript
 ): string {
 	const c = PALETTE;
 	const own = headword(cyrillic, face);
@@ -159,14 +155,14 @@ export function drawCard(
 		);
 	const foot = HEIGHT - 44;
 	const host = 30;
-	const mark = 40;
+	const mark = 50;
 	return `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}" viewBox="0 0 ${WIDTH} ${HEIGHT}">
 <rect width="${WIDTH}" height="${HEIGHT}" fill="${c.paper}"/>
-<g fill="${c.ink}">${script(bichig, mongolian, shape)}</g>
+<g fill="${c.ink}">${script(bichig, setScript)}</g>
 ${words.join('\n')}
 <rect y="${FOOT}" width="${WIDTH}" height="2" fill="${EDGE}"/>
 <rect x="${LEFT}" y="${FOOT - 2}" width="96" height="6" fill="${c.acc}"/>
-<path fill="${c.ink}" transform="translate(${LEFT} ${foot - 34}) scale(${fixed(mark / MARK_SIDE)})" d="${MARK}"/>
+<path fill="${c.ink}" transform="translate(${LEFT} ${foot - 39}) scale(${fixed(mark / MARK_SIDE)})" d="${MARK}"/>
 ${draw(lines.name, 40, LEFT + mark + 18, foot, c.ink)}
 ${draw(lines.host, host, WIDTH - MARGIN - (lines.host.width * host) / lines.host.upem, foot, c.dim)}
 </svg>`;

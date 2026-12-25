@@ -1,7 +1,7 @@
 import { initWasm, Resvg } from '@resvg/resvg-wasm';
 import { drawCard, type CardWord } from './draw.ts';
 import type { Faces } from './faces.ts';
-import { shaper } from './harfbuzz.ts';
+import { setter } from './script.ts';
 
 export interface Modules {
 	resvg: WebAssembly.Module;
@@ -27,12 +27,14 @@ function startResvg(module: WebAssembly.Module): Promise<void> {
 const drawn = (bichig: string) => bichig.replaceAll('-', '᠆');
 
 export async function renderer(modules: Modules, faces: Faces): Promise<Renderer> {
-	const font = Uint8Array.from(atob(faces.mongolian.font), (c) => c.charCodeAt(0));
-	const [shape] = await Promise.all([shaper(modules.harfbuzz, font), startResvg(modules.resvg)]);
+	const [set] = await Promise.all([
+		setter(modules.harfbuzz, faces.script),
+		startResvg(modules.resvg)
+	]);
 	return {
 		version: faces.version,
 		png: (word) => {
-			const svg = drawCard({ ...word, bichig: drawn(word.bichig) }, faces, shape);
+			const svg = drawCard({ ...word, bichig: drawn(word.bichig) }, faces, set);
 			const resvg = new Resvg(svg, { font: { loadSystemFonts: false } });
 			try {
 				const image = resvg.render();
