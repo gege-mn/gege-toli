@@ -92,29 +92,33 @@ describe('searchKeys', () => {
 		expect(keys.get('cimayi')).toBe(R.roman);
 	});
 
-	// A million assertions over the whole data: slow on a busy machine.
+	// One assertion for the whole data: one a key is a million, a minute on a busy machine.
 	it(
 		'writes no empty key, no control character into a folded key, no folded key without its prefix',
 		{ timeout: 60_000 },
 		() => {
-			for (const w of words) {
-				for (const { key, rank } of searchKeys(w)) {
-					expect(key).not.toBe('');
-					expect(key).not.toBe(FOLDED);
-					expect(Number.isInteger(rank) && rank >= 0 && rank < RANKS.length).toBe(true);
-					if (key.startsWith(FOLDED)) expect(key).not.toMatch(CONTROLS);
-					if (/^[\u1800-\u18AF]/u.test(key)) expect(key.includes(FOLDED)).toBe(false);
-				}
-			}
+			const wrong = words.flatMap((w) =>
+				searchKeys(w)
+					.filter(
+						({ key, rank }) =>
+							key === '' ||
+							key === FOLDED ||
+							!(Number.isInteger(rank) && rank >= 0 && rank < RANKS.length) ||
+							(key.startsWith(FOLDED) && key.match(CONTROLS) !== null) ||
+							(/^[\u1800-\u18AF]/u.test(key) && key.includes(FOLDED))
+					)
+					.map(({ key, rank }) => ({ id: w.id, key, rank }))
+			);
+			expect(wrong).toEqual([]);
 		}
 	);
 
 	it('gives every entry a headword, bichig and romanization key', () => {
-		for (const w of words) {
+		const without = words.filter((w) => {
 			const ranks = new Set(searchKeys(w).map((k) => k.rank));
-			expect(ranks.has(R.headword)).toBe(true);
-			expect(ranks.has(R.bichig)).toBe(true);
-		}
+			return !ranks.has(R.headword) || !ranks.has(R.bichig);
+		});
+		expect(without).toEqual([]);
 	});
 
 	it('stays small over the whole data', () => {

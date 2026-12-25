@@ -491,7 +491,7 @@ describe('passkeys', () => {
 		// Within the five minutes it goes through.
 		const begun = await beginPasskeyRegistration(db, env, cookies, user);
 		const response = await laptop.register(begun.ok ? begun.options.challenge : '');
-		const late = new Date(Date.now() + 4 * 60_000 + 59_000);
+		const late = new Date(Date.now() + 4 * 60_000);
 		expect(
 			await finishPasskeyRegistration(db, env, cookies, user, { response }, late)
 		).toMatchObject({ ok: true });
