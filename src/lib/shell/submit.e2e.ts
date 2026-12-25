@@ -149,6 +149,7 @@ function word(spellings = 1, status = 'unchecked'): Row {
 		.prepare(
 			`SELECT id, doc, version FROM words
 			 WHERE json_extract(doc, '$.status') = ? AND json_array_length(doc, '$.cyrillic') = ?
+			   AND json_extract(doc, '$.kind') = 'word'
 			 ORDER BY id LIMIT 400`
 		)
 		.all(status, spellings) as Row[];
