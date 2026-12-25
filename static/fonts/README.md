@@ -16,6 +16,9 @@ for Unicode: https://github.com/gege-mn/cms-revived, version 1.0.2, copied uncha
 > personal use. Not to be sold without the permission of dEgi, the original author,
 > which has not yet been obtained. No other rights in his work are granted.
 
+They are used here on the good-faith terms of that project's notice, which stand until he
+is reached: https://github.com/gege-mn/cms-revived/blob/main/NOTICE.md.
+
 They are drawn small on their em, so `src/routes/layout.css` sets them at 130%, where
 they stand as wide as Zuram. They have the letters of Mongol bichig and little else: a
 word with a letter they lack (a dozen loanwords, some names) is set in Zuram whole

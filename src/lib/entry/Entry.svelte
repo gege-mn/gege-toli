@@ -9,10 +9,11 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
+	import Icon from '#lib/ui/Icon.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Label } from '#lib/ui/words.ts';
 	import type { Names, Word } from '#lib/words.ts';
-	import { facts } from './facts.ts';
+	import { badge, facts } from './facts.ts';
 	import Meanings from './Meanings.svelte';
 
 	type Props = {
@@ -50,6 +51,7 @@
 	const headword = $derived(word.cyrillic[0]);
 	const others = $derived(word.cyrillic.slice(1));
 	const line = $derived(facts(word, places));
+	const confirmed = $derived(badge(word));
 	const size = $derived(
 		headword.length <= 13 ? 'short' : headword.length <= 26 ? 'long' : 'phrase'
 	);
@@ -84,6 +86,7 @@
 						</span>{')'}{/if}{/each}
 			</p>
 		{/if}
+		{#if confirmed}<p class="badge"><Icon name="done" size={18} />{confirmed}</p>{/if}
 	</header>
 
 	{#if definitions.length > 0}
@@ -184,6 +187,16 @@
 		font-size: 1.1875rem;
 		line-height: 1.45;
 		overflow-wrap: anywhere;
+	}
+
+	.badge {
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+		margin-top: 0.5rem;
+		color: var(--color-acc);
+		font-size: 1rem;
+		font-weight: 600;
 	}
 
 	.line a {

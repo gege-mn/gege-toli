@@ -1,5 +1,5 @@
 import { getLocale, isBichig, SPOKEN } from '#lib/shell/locale.ts';
-import { KIND_TERMS, NAME_TERMS, POS_TERMS } from '#lib/content/glossary.ts';
+import { KIND_TERMS, NAME_TERMS, POS_TERMS, STATUS_TERMS } from '#lib/content/glossary.ts';
 import { m } from '#lib/paraglide/messages.js';
 import { formatCount } from '#lib/shell/numbers.ts';
 import { termText } from '#lib/ui/format.ts';
@@ -48,4 +48,11 @@ export function facts(
 	for (const short of word.short ?? []) out.push({ text: short, lang: 'mn-Cyrl' });
 	if (word.en) out.push({ text: word.en, lang: 'en' });
 	return out;
+}
+
+/** The badge of a word that editors have confirmed. A person's name says nothing of its standing. */
+export function badge({ status, names }: Pick<Word, 'status' | 'names'>): string | null {
+	if ((status !== 'checked' && status !== 'verified') || names?.includes('person')) return null;
+	const locale = getLocale();
+	return termText(STATUS_TERMS[status], isBichig(locale) ? SPOKEN : locale);
 }

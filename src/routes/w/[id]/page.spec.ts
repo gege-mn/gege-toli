@@ -4,6 +4,7 @@ import { changeEntry, getEntry } from '#lib/server/entries.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import { pageEvent } from '#lib/server/test/page.ts';
 import { answer } from '#lib/server/test/route.ts';
+import type { Status } from '#lib/words.ts';
 import { RAW_INVISIBLE } from '#lib/testing/render.ts';
 import { clear, seedReal } from '#lib/server/test/words.ts';
 import { renderIn } from '#lib/testing/render.ts';
@@ -166,12 +167,26 @@ describe('the page of an entry', () => {
 		expect(show('en', data).body).not.toContain('class="meanings');
 	});
 
+	it('gives a badge to what editors have confirmed, and to nothing else', async () => {
+		const { data } = await open('3230');
+		const badge = (status: Status, locale: 'en' | 'mn-MN' = 'en') =>
+			/class="badge[^>]*>[\s\S]*?<\/svg>([^<]*)</.exec(
+				show(locale, { ...data, word: { ...data.word, status } }).body
+			)?.[1];
+		expect(badge('checked')).toBe('Checked');
+		expect(badge('checked', 'mn-MN')).toBe('Шалгасан');
+		expect(badge('verified')).toBe('Verified');
+		expect(badge('unchecked')).toBeUndefined();
+		expect(badge('rejected')).toBeUndefined();
+	});
+
 	it('says of a name what it names, how many bear it, and nothing of trust', async () => {
 		const { data } = await open('3230');
 		const word = { ...data.word, names: ['person' as const], bearers: 16479 };
 		const { body } = show('en', { ...data, word });
 		expect(body).toContain('16,479 people');
 		expect(body).not.toContain('An editor checked it');
+		expect(body).not.toContain('class="badge');
 		expect(show('mn-MN', { ...data, word }).body).toContain('хүний нэр');
 	});
 
