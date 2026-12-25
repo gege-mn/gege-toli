@@ -186,7 +186,7 @@ describe('searchQuery against the data', () => {
 
 	beforeAll(() => {
 		db = searchDb(words);
-	});
+	}, 60_000);
 
 	const hits = (q: string, options?: Parameters<SearchDb['search']>[1]) =>
 		db

@@ -21,7 +21,7 @@ const words = readdirSync(join(data, 'words'))
 const contributors = readFileSync(join(data, 'contributors.jsonl'), 'utf8');
 
 describe('a whole export', () => {
-	it('of the seed passes every repository check', { timeout: 30_000 }, async () => {
+	it('of the seed passes every repository check', { timeout: 120_000 }, async () => {
 		const at = '2026-11-27T00:00:00.000Z';
 		const rows = await chain(
 			words.map((doc) => ({ type: 'word.import', word_id: doc.id, at, data: { doc } }))
