@@ -346,7 +346,7 @@
 	}
 
 	.h.scripted {
-		--script: 3.75rem;
+		--script: 4.25rem;
 	}
 
 	.h li {

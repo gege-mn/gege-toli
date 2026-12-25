@@ -304,7 +304,7 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			const evidence = page.locator('main textarea[name="evidence"]');
 			await evidence.fill('Толь бичиг');
 			const kind = page.locator('main select[name="kind"]');
-			if (await kind.count()) await kind.selectOption('lemma');
+			if (await kind.count()) await kind.selectOption('word');
 			else
 				await page
 					.locator('main input[name="kind"]')
