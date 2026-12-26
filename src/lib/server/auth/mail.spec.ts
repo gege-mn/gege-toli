@@ -16,7 +16,7 @@ const HASH = 'a'.repeat(64);
 const PROD = {
 	ORIGIN: 'https://toli.gege.mn',
 	RAY_API_KEY: 'ck_live_test',
-	RAY_EMAIL_CHANNEL: 'channel-1',
+	RAY_EMAIL_CHANNEL_ID: 'channel-1',
 	MAIL_FROM: 'toli@gege.example'
 };
 
@@ -77,7 +77,7 @@ describe('sendSignInLink', () => {
 			sendSignInLink({ ...PROD, RAY_API_KEY: undefined }, input, fetchFn)
 		).rejects.toThrow();
 		await expect(
-			sendSignInLink({ ...PROD, RAY_EMAIL_CHANNEL: '' }, input, fetchFn)
+			sendSignInLink({ ...PROD, RAY_EMAIL_CHANNEL_ID: '' }, input, fetchFn)
 		).rejects.toThrow();
 		expect(fetchFn).not.toHaveBeenCalled();
 	});

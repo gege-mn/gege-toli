@@ -16,10 +16,10 @@ editors have confirmed it and the misspellings people commonly type.
   it, share alike, no commercial use. The exports and downloads leave them out.
 - **Code**: [MIT](LICENSE). The typefaces in `static/fonts/` have licences of their own:
   see [the note beside them](static/fonts/README.md).
-- **Site**: toli.gege.mn, where anyone will be able to suggest a word or a fix
-  and trusted editors decide. Coming soon.
-- **Downloads**: monthly snapshots (JSONL, CSV, SQLite) will be served from the
-  site. Until then, clone this repository or download it as a zip.
+- **Site**: [toli.gege.mn](https://toli.gege.mn), where anyone can suggest a word
+  or a fix and trusted editors decide.
+- **Downloads**: [monthly snapshots](https://toli.gege.mn/download) (JSONL, CSV,
+  SQLite). Or clone this repository, or download it as a zip.
 
 ## The data
 

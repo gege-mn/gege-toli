@@ -227,7 +227,7 @@ describe('requestSignIn', () => {
 				ORIGIN: 'https://toli.gege.mn',
 				TURNSTILE_SECRET: 'secret',
 				RAY_API_KEY: 'ck_test',
-				RAY_EMAIL_CHANNEL: 'channel-1'
+				RAY_EMAIL_CHANNEL_ID: 'channel-1'
 			},
 			{ email: 'secret.person@example.com', ip: null, turnstileToken: 'ok', locale: 'en' },
 			{

@@ -8,7 +8,7 @@ export interface MailEnv {
 	ORIGIN: string;
 	RAY_API_KEY?: string;
 	/** The Ray channel config (an SES or SMTP email channel) the link goes out through. */
-	RAY_EMAIL_CHANNEL?: string;
+	RAY_EMAIL_CHANNEL_ID?: string;
 	MAIL_FROM?: string;
 }
 
@@ -129,7 +129,7 @@ export function noticeMail(notice: Notice, locale: MailLocale, origin: string) {
 /** A deployed site that cannot mail: it refuses rather than write working links into its logs. */
 export class MailNotSetUp extends Error {
 	constructor() {
-		super('Mail is not set up: RAY_API_KEY and RAY_EMAIL_CHANNEL are needed');
+		super('Mail is not set up: RAY_API_KEY and RAY_EMAIL_CHANNEL_ID are needed');
 		this.name = 'MailNotSetUp';
 	}
 }
@@ -149,9 +149,9 @@ export function mailFailure(e: unknown): string {
 export type MailResult = { via: 'ray'; sendId: string } | { via: 'console' };
 
 function ray(env: MailEnv, fetchFn?: FetchLike) {
-	if (!env.RAY_API_KEY || !env.RAY_EMAIL_CHANNEL) throw new MailNotSetUp();
+	if (!env.RAY_API_KEY || !env.RAY_EMAIL_CHANNEL_ID) throw new MailNotSetUp();
 	return {
-		channel: env.RAY_EMAIL_CHANNEL,
+		channel: env.RAY_EMAIL_CHANNEL_ID,
 		ray: new Ray(env.RAY_API_KEY, {
 			timeoutMs: 10_000,
 			...(fetchFn ? { fetch: fetchFn } : { fetch: (url, init) => fetch(url, init) })

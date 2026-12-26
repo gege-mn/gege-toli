@@ -1,6 +1,9 @@
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "gege-toli",
+	// The account that holds the gege.mn zone.
+	"account_id": "7ef545d0a94a91766e13b6c9303e97a8",
+	"routes": [{ "pattern": "toli.gege.mn", "custom_domain": true }],
 	"compatibility_date": "2026-11-27",
 	"compatibility_flags": ["nodejs_als"],
 	"main": "worker/index.ts",
@@ -16,9 +19,8 @@
 		{
 			"binding": "DB",
 			"database_name": "gege-toli",
-			// A placeholder until the database is created at the first deploy, in Asia Pacific:
-			// `d1 create gege-toli --location apac` (docs/architecture.md).
-			"database_id": "00000000-0000-0000-0000-000000000000",
+			// In Asia Pacific (docs/architecture.md).
+			"database_id": "1724e740-2d1c-470f-96ef-052e5d60213b",
 			"migrations_dir": "migrations"
 		}
 	],
@@ -29,12 +31,10 @@
 	// machine for both `pnpm run dev` and `pnpm run preview`.
 	"vars": {
 		"ORIGIN": "https://toli.gege.mn",
-		// Turnstile's site key for toli.gege.mn; set the real one before the first deploy.
-		"TURNSTILE_SITE_KEY": "0x4AAAAAAAAAAAAAAAAAAAAA",
+		// Turnstile's site key for toli.gege.mn.
+		"TURNSTILE_SITE_KEY": "0x4AAAAAAHCZ5BS6mDSaDE06",
 		// Empty: the Ray channel's own sender.
-		"MAIL_FROM": "",
-		// The Ray email channel config id; set before the first deploy.
-		"RAY_EMAIL_CHANNEL": ""
+		"MAIL_FROM": ""
 	},
-	"secrets": { "required": ["RAY_API_KEY", "TURNSTILE_SECRET"] }
+	"secrets": { "required": ["RAY_API_KEY", "RAY_EMAIL_CHANNEL_ID", "TURNSTILE_SECRET"] }
 }

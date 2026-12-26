@@ -18,16 +18,18 @@ any code that departs from it.
   to the adapter's own `.svelte-kit/cloudflare/_worker.js`. TypeScript reads
   `worker/sveltekit.d.ts` for that built file.
 - D1 binding `DB`; R2 binding `FILES` (bucket `gege-toli`); secrets
-  `RAY_API_KEY`, `TURNSTILE_SECRET` (declared in `wrangler.jsonc`, set locally
-  in `.dev.vars`, see `.dev.vars.example`); vars `ORIGIN`, `TURNSTILE_SITE_KEY`,
-  `MAIL_FROM`, `RAY_EMAIL_CHANNEL` (the Ray email channel config the sign-in
-  link goes out through; Ray needs one on every send). `wrangler.jsonc` holds
+  `RAY_API_KEY`, `RAY_EMAIL_CHANNEL_ID` (the Ray email channel config the sign-in
+  link goes out through; Ray needs one on every send) and `TURNSTILE_SECRET`
+  (declared in `wrangler.jsonc`, set locally in `.dev.vars`, see
+  `.dev.vars.example`); vars `ORIGIN`, `TURNSTILE_SITE_KEY`, `MAIL_FROM`.
+  `wrangler.jsonc` holds
   the production values (`ORIGIN` `https://toli.gege.mn`; the Turnstile site
-  key and the Ray channel are placeholders to set before the first deploy;
-  `MAIL_FROM` empty, the channel's own sender); `workers_dev` and
-  `preview_urls` are off, so the site has no address but its own.
-- **The D1 database is created in Asia Pacific**, at the first deploy:
-  `pnpm wrangler d1 create gege-toli --location apac`, its id then into
+  key; `MAIL_FROM` empty, the channel's own sender), the account and the custom
+  domain; `workers_dev` and `preview_urls` are off, so the site has no address
+  but its own. A deploy is `pnpm run build && pnpm wrangler deploy`, after
+  `pnpm wrangler d1 migrations apply DB --remote` when there is a new migration.
+- **The D1 database is in Asia Pacific**, made with
+  `pnpm wrangler d1 create gege-toli --location apac`, its id in
   `wrangler.jsonc`. Visitors in Mongolia reach Cloudflare through Hong Kong.
   Without the hint the database lands near whoever ran the command, and a
   database cannot be moved afterwards: only made again, filled and swapped in.
@@ -730,7 +732,7 @@ across files, every hash recomputed, `actor`, `subject` and `word` resolving.
 - Sign-in is a link by email: a 32-byte token, kept only as its SHA-256, good
   for 15 minutes and once. In development (see "Development and production"
   below) the link is printed in the terminal instead of mailed; a deployed
-  site without `RAY_API_KEY` or `RAY_EMAIL_CHANNEL` refuses to sign anyone in
+  site without `RAY_API_KEY` or `RAY_EMAIL_CHANNEL_ID` refuses to sign anyone in
   rather than write working links into its logs. A failed send is logged as
   Ray's status, code and request id only (`mailFailure`), never its message,
   which can quote the address back. The mail is in Cyrillic for bichig and
