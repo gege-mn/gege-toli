@@ -125,6 +125,7 @@
 	}
 
 	h2 {
+		--weight: var(--bold);
 		grid-area: title;
 		margin: 0;
 		font-size: 1.375rem;

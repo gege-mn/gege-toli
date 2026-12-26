@@ -200,7 +200,7 @@ export function problems(page: Page): Promise<string[]> {
 				const s = style(e);
 				const script = /[\u{1800}-\u{18AF}]/u.test(text);
 				const family = script || s.fontFamily.includes('monospace') ? s.fontFamily : 'Commissioner';
-				const font = `${s.fontStyle} ${script ? 400 : s.fontWeight} ${s.fontSize} ${family}`;
+				const font = `${s.fontStyle} ${s.fontWeight} ${s.fontSize} ${family}`;
 				const key = font + text;
 				let m = metrics.get(key);
 				if (!m) {

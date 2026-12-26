@@ -136,10 +136,9 @@
 		content: counter(item) '.';
 	}
 
-	/* Only Bulga has a bold: what is bold across is a size larger here, in every face. */
 	.v :global(strong) {
-		font-size: 1.2em;
-		font-weight: 400;
+		font-size: var(--strong);
+		font-weight: var(--bold);
 		line-height: 1;
 	}
 

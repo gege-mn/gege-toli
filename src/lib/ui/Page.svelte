@@ -59,6 +59,7 @@
 	}
 
 	h1 {
+		--weight: var(--bold);
 		font-size: 2.5rem;
 		font-weight: 600;
 		letter-spacing: -0.02em;
@@ -137,6 +138,7 @@
 	}
 
 	.quiet h1 {
+		--weight: 400;
 		color: var(--color-dim);
 		font-size: 1.0625rem;
 		font-weight: 500;

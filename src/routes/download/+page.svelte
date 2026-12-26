@@ -500,6 +500,7 @@
 
 	.v .what strong :global(.mongol) {
 		--leading: 1.25;
+		--weight: var(--bold);
 		font-size: 1.5rem;
 	}
 

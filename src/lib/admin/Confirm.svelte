@@ -113,6 +113,7 @@
 	}
 
 	h4 {
+		--weight: var(--bold);
 		margin: 0;
 		font-size: 1.1875rem;
 		font-weight: 600;

@@ -1553,6 +1553,12 @@ the history.
   do not join well. CMs has no hyphen either; Zuram's, which joins nothing, stands in alone.
   The words that show the four are outlines (`samples.generated.json`, by
   `scripts/card-faces.ts`), so no page loads a face only to show it.
+- **Bold in bichig** is for the site's own titles (of a page, a part, a dialog, a notice)
+  and what is strong in a text: they set `--weight` to `--bold`, 600, which `.mongol` goes
+  by. A word of the dictionary, a person's name and all else is regular. Every weight of
+  Bulga takes the same room, so no length depends on it. The other faces have one weight,
+  and none is synthesized: there `--bold` is 400, and what is strong is a size larger
+  (`--strong`).
 - **Bichig link cards.** On the bichig site `Seo` also writes `bg:title` and
   `bg:description`, the page's title and lead in the script, for apps that can
   set it, invisible characters as references; the `og:` ones stay Cyrillic.

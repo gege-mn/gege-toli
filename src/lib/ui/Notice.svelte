@@ -100,6 +100,7 @@
 	}
 
 	.title {
+		--weight: var(--bold);
 		font-weight: 600;
 	}
 
@@ -116,7 +117,6 @@
 
 	.upright .title {
 		color: var(--tone);
-		font-weight: 400;
 	}
 
 	.upright :global(.mongol) {

@@ -51,6 +51,7 @@
 	h2,
 	h3,
 	h4 {
+		--weight: var(--bold);
 		margin: 0;
 		color: var(--color-ink);
 		font-size: 1.5rem;
@@ -64,6 +65,7 @@
 	}
 
 	.small :is(h2, h3, h4) {
+		--weight: 400;
 		color: var(--color-dim);
 		font-size: 0.9375rem;
 		font-weight: 500;

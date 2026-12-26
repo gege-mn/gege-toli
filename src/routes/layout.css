@@ -205,6 +205,9 @@
 		--vui-spine: 0em;
 		/* How much longer a word runs than in Bulga, whose lengths src/lib/ui/length.ts knows. */
 		--stretch: 1;
+		/* The weight of the site's own titles in bichig, and the size of what is strong in a text. */
+		--bold: 600;
+		--strong: 1em;
 
 		&[data-face='urga'] {
 			--face: 'Gege CMs Urga Revived';
@@ -222,6 +225,12 @@
 			--face: 'Zuram';
 			--vui-spine: 0em;
 			--stretch: 1.22;
+		}
+
+		/* These have one weight: a title is known by its size, and what is strong is larger. */
+		&:is([data-face='urga'], [data-face='ulaanbaatar'], [data-face='zuram']) {
+			--bold: 400;
+			--strong: 1.2em;
 		}
 	}
 
@@ -279,7 +288,8 @@
 		border-radius: 0.5rem;
 	}
 
-	/* Bichig is set in one weight: only Bulga has others, and a synthesized bold smears the joins. */
+	/* Bichig is regular unless it is a title (`--bold`), and never a synthesized bold, which
+	   smears the joins. */
 	:lang(mn-Mong) {
 		font-weight: 400;
 		font-synthesis: none;
@@ -288,12 +298,13 @@
 
 /* Vertical Mongolian script: words run top to bottom, columns advance left to
    right. Every piece of bichig carries this. Display sizes keep the tight
-   leading; running text sets `--leading` to open the columns up. */
+   leading; running text sets `--leading` to open the columns up, and a title
+   sets `--weight` to `--bold`. */
 @utility mongol {
 	writing-mode: vertical-lr;
 	text-orientation: mixed;
 	font-family: var(--font-mongol);
-	font-weight: 400;
+	font-weight: var(--weight, 400);
 	font-synthesis: none;
 	line-height: var(--leading, 1.05);
 }

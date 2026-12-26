@@ -143,6 +143,7 @@
 
 	h2,
 	h3 {
+		--weight: var(--bold);
 		font-size: 1.5rem;
 		font-weight: 600;
 		letter-spacing: -0.01em;

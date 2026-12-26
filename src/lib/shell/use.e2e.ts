@@ -187,6 +187,24 @@ for (const language of LANGUAGES) {
 	});
 }
 
+test('a title in bichig is bold in the face that has a bold, and in no other', async ({ page }) => {
+	const weights = () =>
+		page.evaluate(() =>
+			['h1 .mongol', 'main h2 .mongol', '.prose strong', '.prose p'].map(
+				(what) => getComputedStyle(document.querySelector(what)!).fontWeight
+			)
+		);
+	const choose = (name: string) =>
+		page.getByRole('contentinfo').locator('label', { hasText: name }).click();
+	await page.goto('/about');
+	await settled(page);
+	expect(await weights()).toEqual(['600', '600', '600', '400']);
+	for (const name of ['CMs Urga', 'CMs Ulaanbaatar', 'Zuram']) {
+		await choose(name);
+		await expect.poll(weights, name).toEqual(['400', '400', '400', '400']);
+	}
+});
+
 test('a browser that reads Cyrillic is offered it once, in the head, and nothing moves', async ({
 	browser
 }) => {
