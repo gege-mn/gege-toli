@@ -166,9 +166,9 @@ The admin pages:
   action `allowed` with its own action (`edit-entry`, `rollback`, `decide`),
   which also asks for setup and the fresh check; the domain then checks the
   action against the person or entry.
-- Every action is a plain form, without JavaScript: `?do=<step>` shows its
-  confirmation, what it will do, and a reason field where the action takes
-  one; the post goes back to the page with `?done=<outcome>`, or shows the
+- Every action is a plain form, without JavaScript: `?do=<step>` opens its
+  confirmation on a panel of its own right under who the person is, with what
+  it will do and a reason field where the action takes one; the post goes back to the page with `?done=<outcome>`, or shows the
   domain's refusal beside the form with what was typed, its problems in the
   page's language (`src/lib/admin/problems.ts`; one it does not know is not
   shown, the refusal's own message says enough). An entry opened from the

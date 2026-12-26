@@ -335,6 +335,11 @@
 		.v.beside.compact {
 			grid-template-columns: auto minmax(0, 1fr) minmax(17rem, 19rem);
 		}
+
+		/* What is unfolded there goes to the right, beside the rest, and not far down past it. */
+		.v.beside.compact:has(> .aside :global([open])) {
+			grid-template-columns: auto minmax(0, 1fr) minmax(17rem, 37rem);
+		}
 	}
 
 	/* A phone: the word and its Cyrillic side by side, two spellings over it, the rest under. */

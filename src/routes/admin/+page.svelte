@@ -64,7 +64,7 @@
 
 <div class={[vertical ? 'v' : 'h']}>
 	<Panels small>
-		<Panel title={m.admin_awaitingTitle} class="asked">
+		<Panel title={m.admin_awaitingTitle} class={o.awaiting.length > 0 ? 'asked' : 'empty'}>
 			{#snippet aside()}{@render many(o.awaiting.length)}{/snippet}
 			{#if o.awaiting.length === 0}
 				<EmptyState quiet title={m.admin_awaitingEmpty} />
@@ -82,7 +82,7 @@
 			</Panel>
 		{/if}
 
-		<Panel title={m.admin_candidatesTitle}>
+		<Panel title={m.admin_candidatesTitle} class={o.candidates.length > 0 ? undefined : 'empty'}>
 			{#snippet aside()}{@render many(o.candidates.length)}{/snippet}
 			{#if o.candidates.length === 0}
 				<EmptyState quiet title={m.admin_candidatesEmpty} />
@@ -177,6 +177,11 @@
 
 	.v :global(.counts) {
 		--basis: 13rem;
+	}
+
+	/* What says only that there is nothing leaves the room to the rest. */
+	.v :global(.empty) {
+		--basis: 10rem;
 	}
 
 	.v :is(.hint, .candidate) {

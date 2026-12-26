@@ -75,6 +75,7 @@
 <style>
 	.choices {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.choice {
@@ -131,13 +132,25 @@
 		font-size: 0.9375rem;
 	}
 
-	/* What comes of it at the line's far end, brighter for the one that is chosen. */
+	/* What comes of it at the line's far end, brighter for the one that is chosen, or under it
+	   where the line has no room for it. */
+	.choice:has(.show) {
+		flex-wrap: wrap;
+	}
+
 	.show {
 		align-self: center;
+		min-width: 0;
 		margin-left: auto;
 		padding-left: 0.5rem;
 		color: var(--color-dim);
 		font-size: 1.125rem;
+		text-align: end;
+		overflow-wrap: anywhere;
+	}
+
+	.show :global(.mongol) {
+		text-align: start;
 	}
 
 	.choice:has(input:checked) .show {

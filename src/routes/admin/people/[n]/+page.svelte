@@ -1,8 +1,8 @@
 <script lang="ts">
 	// One person, for editors: who they are; what waits for a second editor, how near the next role
 	// they stand and what they have done, and beside it what this editor may do about them; then
-	// their role and block history. Each action opens its confirmation where it stands (`?do=`),
-	// which says what will happen and asks why, and works without JavaScript.
+	// their role and block history. An action (`?do=`) opens its confirmation on a panel right under
+	// who they are, which says what will happen and asks why, and works without JavaScript.
 	import Confirm from '#lib/admin/Confirm.svelte';
 	import { actionsOn, answersTo, type Confirmation } from '#lib/admin/confirmations.ts';
 	import Facts from '#lib/admin/Facts.svelte';
@@ -42,6 +42,7 @@
 	const open = (step: Step) => `${here}?do=${step}`;
 	const actions = $derived(actionsOn(can));
 	const answers = $derived(answersTo(can));
+	const asked = $derived([...answers, ...actions].find((it) => it.step === data.step));
 
 	const DONE: Record<Outcome, Message> = {
 		promoted: m.admin_donePromoted,
@@ -82,7 +83,6 @@
 	<Confirm
 		id={it.step}
 		action="?do={it.step}&/{it.step}"
-		title={it.title}
 		points={it.points}
 		submit={it.submit}
 		tone={it.danger ? 'danger' : 'primary'}
@@ -137,6 +137,10 @@
 
 	{#if data.done}<Notice tone="success" text={DONE[data.done]} live />{/if}
 
+	{#if asked}
+		<Panel title={asked.title} level={3} id="{asked.step}-title">{@render confirm(asked)}</Panel>
+	{/if}
+
 	<Panels small>
 		{#if d.request}
 			<Panel title={m.admin_waitingTitle} level={3} class="wide">
@@ -144,15 +148,11 @@
 					{#if answers.length > 0}
 						<div class="answers">
 							{#each answers as it (it.step)}
-								{#if data.step === it.step}
-									{@render confirm(it)}
-								{:else}
-									<Button
-										label={it.submit}
-										href={open(it.step)}
-										variant={it.step === 'agree' ? 'primary' : undefined}
-									/>
-								{/if}
+								<Button
+									label={it.submit}
+									href={open(it.step)}
+									variant={it.step === 'agree' && !asked ? 'primary' : undefined}
+								/>
 							{/each}
 						</div>
 					{/if}
@@ -212,12 +212,10 @@
 					<ul class="actions">
 						{#each actions as it (it.step)}
 							<li>
-								{#if data.step === it.step}
-									{@render confirm(it)}
-								{:else}
-									<a href={open(it.step)}><Text of={it.title} /></a>
-									<p><Text of={it.does} /></p>
-								{/if}
+								<a href={open(it.step)} aria-current={it === asked ? 'step' : undefined}>
+									<Text of={it.title} />
+								</a>
+								<p><Text of={it.does} /></p>
 							</li>
 						{/each}
 					</ul>
@@ -385,7 +383,7 @@
 		text-decoration: none;
 	}
 
-	.actions a:hover {
+	.actions a:is(:hover, [aria-current]) {
 		color: var(--color-ink);
 	}
 
@@ -423,16 +421,6 @@
 
 	.h :global(.wide) {
 		--basis: 100%;
-	}
-
-	/* An open confirmation stands clear of what else can be done, in a line of its own. */
-	.answers > :global(.confirm) {
-		flex: 1 0 100%;
-		padding-block: 0.75rem;
-	}
-
-	.actions li:has(> :global(.confirm)) {
-		padding-block: 0.75rem;
 	}
 
 	/* In columns: the name, what is known of them and where to go, side by side. */
@@ -499,18 +487,13 @@
 		font-size: 1.1875rem;
 	}
 
-	.v .actions li:not(:has(> :global(.confirm))) {
+	.v .actions li {
 		display: flex;
 		gap: 0.625rem;
 	}
 
 	.v .actions a {
 		font-size: 1.25rem;
-	}
-
-	.v .actions li:has(> :global(.confirm)) {
-		flex-basis: 100%;
-		padding-block: 0;
 	}
 
 	.v .thresholds li {

@@ -738,6 +738,35 @@
 		}
 	}
 
+	/* In a narrow panel of a bichig page (a container) its label stands beside the ways to write
+	   it, and the word, the romanization and its keys have the whole width under them. */
+	@container (width < 17rem) {
+		.v:not(:global(dialog) .v) {
+			--tall: 13.5rem;
+			--wide: 5.5rem;
+			--most: 2.5rem;
+			grid-template:
+				'label modes' auto 'word word' auto 'roman roman' auto 'keys keys' auto
+				'notes notes' auto 'more more' auto / auto minmax(0, 1fr);
+		}
+
+		.v .body {
+			display: contents;
+		}
+
+		.v legend {
+			grid-area: label;
+		}
+
+		.v .body > .letters {
+			grid-area: keys;
+		}
+
+		.v .body > .more {
+			grid-area: more;
+		}
+	}
+
 	/* Without JavaScript it is a line of romanization. */
 	@media (scripting: none) {
 		.script-input .body {

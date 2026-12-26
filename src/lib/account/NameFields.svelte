@@ -5,9 +5,9 @@
 	// pressed and written by hand on the bichig keyboard, in a dialog. The family and the middle
 	// name, and the name in Latin letters, which few give, are folded. Without JavaScript the
 	// bichig is typed in romanization.
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { romanize } from '#lib/bichig/roman.ts';
-	import { NAME_PARTS, type NamePart } from '#lib/contributors.ts';
+	import { NAME_PARTS, type NamePart, type Script } from '#lib/contributors.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical } from '#lib/shell/locale.ts';
@@ -54,15 +54,26 @@
 	let enhanced = $state(false);
 	onMount(() => {
 		enhanced = true;
-		// What was typed before the page could answer.
-		for (const part of NAME_PARTS)
-			if (fields[`bichig.${part}`] === '') asks[part](fields[`cyrillic.${part}`]);
 		return () => NAME_PARTS.forEach((part) => asks[part].cancel());
 	});
+	// What was typed before the page could answer, or sent before the bichig had come.
+	$effect(() => {
+		const parts = NAME_PARTS.filter((part) => values[`bichig.${part}`] === '');
+		untrack(() => parts.forEach((part) => asks[part](fields[`cyrillic.${part}`])));
+	});
 
-	/** What the server refused, or, where it said the parts differ, the part that is missing. */
+	const changed = (field: keyof NameValues) => fields[field] !== values[field];
+	/** What the server refused stands until it is changed, or what it comes of is. */
+	const refused = (field: keyof NameValues) => {
+		const [script, part] = field.split('.') as [Script, NamePart];
+		if (changed(field) || (script === 'bichig' && changed(`cyrillic.${part}`))) return undefined;
+		// Either of the two is enough.
+		if (part === 'father' && changed(`${script}.family`)) return undefined;
+		return fieldError(errors, field);
+	};
+	/** That, or, where the server said the parts differ, the part that is missing. */
 	const wrong = (field: keyof NameValues) =>
-		fieldError(errors, field) ??
+		refused(field) ??
 		(errors.some((e) => e.code === 'parts-differ') ? missingPart(fields, field) : undefined);
 	/** The bichig comes of the Cyrillic: with neither, it is the Cyrillic that is asked for. */
 	const askedInCyrillic = (part: NamePart) => enhanced && fields[`cyrillic.${part}`].trim() === '';

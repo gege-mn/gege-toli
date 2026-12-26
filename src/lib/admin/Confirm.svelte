@@ -17,8 +17,6 @@
 	type Props = {
 		/** The form's action, `?…&/name`. */
 		action: string;
-		/** Its heading, where nothing around it (`{id}-title`) says it already. */
-		title?: Label;
 		/** What will happen, one point each. */
 		points: readonly Label[];
 		submit: Label;
@@ -42,7 +40,6 @@
 
 	let {
 		action,
-		title,
 		points,
 		submit,
 		tone = 'primary',
@@ -66,73 +63,68 @@
 	});
 </script>
 
-<svelte:element
-	this={title ? 'section' : 'div'}
-	bind:this={root}
-	class={['confirm', vertical ? 'v' : 'h']}
-	aria-labelledby={title ? `${id}-title` : undefined}
->
-	{#if title}<h4 id="{id}-title"><Text of={title} /></h4>{/if}
-	<div class="inside">
-		<ul class="points">
-			{#each points as point (point)}<li><Text of={point} /></li>{/each}
-		</ul>
-		{#if failure}<Refusal code={failure.code} problems={failure.problems} />{/if}
-		<form method="POST" {action}>
-			{#each Object.entries(hidden) as [name, value] (name)}
-				<input type="hidden" {name} {value} />
-			{/each}
-			{@render fields?.()}
-			{#if reason}
-				<TextArea
-					label={m.admin_reason}
-					hint={reasonHint ?? m.admin_reasonHint}
-					name="reason"
-					required
-					error={failure?.problems.some((p) => p.startsWith('reason is required'))
-						? m.ed_errRequired
-						: undefined}
-					maxlength={1000}
-					rows={3}
-					value={values.reason ?? ''}
-					id="{id}-reason"
-				/>
-			{/if}
-			<div class="buttons">
-				<Button label={submit} type="submit" variant={tone} {disabled} />
-				{#if cancel}<Button label={m.admin_cancel} href={cancel} variant="quiet" />{/if}
-			</div>
-		</form>
-	</div>
-</svelte:element>
+<div bind:this={root} class={['confirm', vertical ? 'v' : 'h']}>
+	{#if failure}<Refusal code={failure.code} problems={failure.problems} />{/if}
+	<ul class="points">
+		{#each points as point (point)}<li><Text of={point} /></li>{/each}
+	</ul>
+	<form method="POST" {action}>
+		{#each Object.entries(hidden) as [name, value] (name)}
+			<input type="hidden" {name} {value} />
+		{/each}
+		{@render fields?.()}
+		{#if reason}
+			<TextArea
+				label={m.admin_reason}
+				hint={reasonHint ?? m.admin_reasonHint}
+				name="reason"
+				required
+				error={failure?.problems.some((p) => p.startsWith('reason is required'))
+					? m.ed_errRequired
+					: undefined}
+				maxlength={1000}
+				rows={3}
+				value={values.reason ?? ''}
+				id="{id}-reason"
+			/>
+		{/if}
+		<div class="buttons">
+			<Button label={submit} type="submit" variant={tone} {disabled} />
+			{#if cancel}<Button label={m.admin_cancel} href={cancel} variant="quiet" />{/if}
+		</div>
+	</form>
+</div>
 
 <style>
-	.confirm {
-		width: 100%;
-		max-width: 40rem;
-	}
-
-	h4 {
-		--weight: var(--bold);
-		margin: 0;
-		font-size: 1.1875rem;
-		font-weight: 600;
-		line-height: 1.35;
-	}
-
-	.inside,
+	/* What will happen, and beside it, where there is room, why and the way to do it. */
+	.confirm,
 	form {
-		display: grid;
-		gap: 1.25rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 1.25rem 2.5rem;
 	}
 
 	.points {
 		display: grid;
+		flex: 1 1 15rem;
 		gap: 0.375rem;
 		margin: 0;
 		padding: 0;
 		line-height: 1.5;
 		list-style: none;
+	}
+
+	form {
+		flex: 2 1 18rem;
+		gap: 1.25rem;
+		min-width: 0;
+	}
+
+	.confirm > :global(.notice),
+	form > :global(.field) {
+		flex: 1 0 100%;
+		min-width: 0;
 	}
 
 	.buttons {
@@ -141,29 +133,15 @@
 		gap: 0.5rem;
 	}
 
-	.h {
-		display: grid;
-		gap: 0.75rem;
-	}
-
-	/* Its heading stands at the left of it all. */
-	section.v {
-		display: grid;
-		grid-template-columns: auto minmax(0, 1fr);
-		gap: 1rem;
-	}
-
-	.v h4 {
-		font-size: 1.375rem;
-	}
-
-	.v h4 :global(.mongol) {
-		--leading: 1.25;
+	/* In columns, what is pressed last down at the right. */
+	.v {
+		gap: 1.25rem 2rem;
 	}
 
 	.v .points {
 		--down: 16rem;
 		display: flex;
+		flex: 0 1 auto;
 		flex-wrap: wrap;
 		gap: 0.75rem 1rem;
 		font-size: 1.1875rem;
@@ -171,5 +149,18 @@
 
 	.v .points :global(.mongol) {
 		--leading: 1.45;
+	}
+
+	.v form {
+		flex: 1 1 15rem;
+	}
+
+	.v form > :global(.field) {
+		flex: 1 1 14rem;
+	}
+
+	.v .buttons {
+		align-self: flex-end;
+		margin-left: auto;
 	}
 </style>

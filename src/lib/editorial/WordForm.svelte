@@ -406,6 +406,11 @@
 		min-width: 0;
 	}
 
+	/* A field in it may be laid out by the width its panel has. */
+	.fields {
+		container-type: inline-size;
+	}
+
 	.cyrillic {
 		gap: 1rem;
 	}
