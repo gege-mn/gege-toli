@@ -133,6 +133,7 @@
 
 		.known .side {
 			gap: 0.375rem;
+			min-width: 0;
 		}
 
 		.field {

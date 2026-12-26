@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_LABELS } from '#lib/bichig/labels.ts';
 import Found from '#lib/shelf/Found.svelte';
 import Rack from '#lib/shelf/Rack.svelte';
-import { renderIn, strayInvisibles } from '#lib/testing/render.ts';
+import { renderIn, strayInvisibles, unhyphenated } from '#lib/testing/render.ts';
 import { lintLocale, scriptInputLabels } from './script-labels.ts';
 import SearchField from './SearchField.svelte';
 
@@ -41,7 +41,7 @@ describe('words on a shelf', () => {
 		for (const body of [
 			renderIn(locale, Rack, { words: [saya] }).body,
 			renderIn(locale, Found, { words: [saya] }).body
-		]) {
+		].map(unhyphenated)) {
 			expect(body).toContain(`href="${href}"`);
 			expect(body).toMatch(/lang="mn-Cyrl">сая</);
 			expect(body).toContain('дөнгөж');

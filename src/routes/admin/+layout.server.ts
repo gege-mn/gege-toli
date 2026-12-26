@@ -1,4 +1,4 @@
-import { allowed, hereOf, PASSKEY_CHECK, routeWithNext } from '#lib/server/guard.ts';
+import { allowed, andBack, PASSKEY_CHECK } from '#lib/server/guard.ts';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = (event) => {
@@ -11,8 +11,8 @@ export const load: LayoutServerLoad = (event) => {
 			role: viewer.role,
 			ready: viewer.ready,
 			passkeyFresh: viewer.passkeyFresh,
-			passkeyLink: routeWithNext(event.url, PASSKEY_CHECK, hereOf(event.url)),
-			setupLink: routeWithNext(event.url, '/account/setup', hereOf(event.url))
+			passkeyLink: andBack(event.url, PASSKEY_CHECK),
+			setupLink: andBack(event.url, '/account/setup')
 		}
 	};
 };

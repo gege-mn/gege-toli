@@ -436,16 +436,26 @@
 			justify-self: stretch;
 		}
 
+		/* In bichig what can be done with the word stands beside it, under its Cyrillic. */
 		.v,
 		.v.beside {
-			grid-template-areas: 'word top' 'means means' 'acts acts' 'more more' 'aside aside';
+			grid-template-areas: 'word top' 'word acts' 'means means' 'more more' 'aside aside';
 			grid-template-columns: auto minmax(0, 1fr);
 			grid-template-rows: auto;
 		}
 
+		.v .top {
+			align-self: end;
+		}
+
 		.v .acts {
-			gap: 0.75rem;
-			font-size: 1.25rem;
+			gap: 0.875rem;
+			padding-top: 1rem;
+			font-size: 1.1875rem;
+		}
+
+		.v .acts :global(.mongol) {
+			max-height: 8rem;
 		}
 	}
 </style>

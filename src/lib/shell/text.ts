@@ -493,6 +493,7 @@ const ROMAN = {
 	info_imported: 'oruγuluγsan üge', // Оруулсан үг
 	// An entry: /w/[id]
 	word_suggest: 'ǰasaburi sanal bolγaqu', // Засвар санал болгох
+	word_check: 'silγaqu', // Шалгах
 	word_history: 'teüke', // Түүх
 	word_copyBichig: 'bičig-i qaγulqu', // Бичгийг хуулах
 	word_copyRoman: 'γaliγ-i qaγulqu', // Галигийг хуулах
@@ -893,6 +894,8 @@ const ROMAN = {
 		'edeger üγe qedüi qedün khirill toluγai üγe-tei. öger-e öger-e üγe bol salγaǰu, niγen üγe bol batulaγarai.', // Эдгээр үг хэд хэдэн кирилл толгой үгтэй. Өөр өөр үг бол салгаж, нэг үг бол батлаарай.
 	ed_queueEmpty: 'qüliyeǰü bui ǰüil alaγ-a', // Хүлээж буй зүйл алга
 	ed_queueEmptyHint: 'ende baiγsan bükün-i üǰegsen.', // Энд байсан бүхнийг үзсэн.
+	ed_today: 'önüdür silγaγsan', // Өнөөдөр шалгасан
+	ed_checkWords: 'üge silγaqu', // Үг шалгах
 	ed_splitTitle: 'üγe-yi salγaqu', // Үгийг салгах
 	ed_splitDescription: 'gege toli-yin qedüi qedün üγe-tei bičilge-yi salγaqu.', // Гэгэ толийн хэд хэдэн үгтэй бичлэгийг салгах.
 	ed_splitLead:

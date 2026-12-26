@@ -5,7 +5,7 @@ import type { Locale } from '#lib/paraglide/runtime.js';
 import { freshDb } from '#lib/server/test/db.ts';
 import { pageEvent, props } from '#lib/server/test/page.ts';
 import { madeUp, putWords } from '#lib/server/test/words.ts';
-import { renderIn, skippedHeading, strayInvisibles } from '#lib/testing/render.ts';
+import { renderIn, skippedHeading, strayInvisibles, unhyphenated } from '#lib/testing/render.ts';
 import type { Names, Word } from '#lib/words.ts';
 import { load as kindLoad } from '../kinds/[kind]/+page.server.ts';
 import KindPage from '../kinds/[kind]/+page.svelte';
@@ -92,7 +92,7 @@ describe('the proper nouns', () => {
 		expect(body).toContain('href="/en/w/11"');
 		expect(body).toMatch(/href="\/en\/names\/lake"/);
 		expect(body).toContain('Orkhon');
-		expect(page(NamesPage, data, 'mn-MN')).toContain('Архангай');
+		expect(unhyphenated(page(NamesPage, data, 'mn-MN'))).toContain('Архангай');
 	});
 
 	it('open at a letter where they are many, people’s names at those most bear', async () => {

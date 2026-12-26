@@ -62,8 +62,8 @@
 	// Cloudflare's check that a visitor is a person, for a form that anyone can
 	// send. It puts its token in the form as `cf-turnstile-response`. Its words
 	// run across in both modes, in its nearly square shape on the bichig site,
-	// where it stands beside columns. Without JavaScript it cannot run, and
-	// says so.
+	// where it stands beside columns, and on a phone too narrow for the other.
+	// Without JavaScript it cannot run, and says so.
 	import type { Attachment } from 'svelte/attachments';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
@@ -98,7 +98,8 @@
 				widget = turnstile.render(el, {
 					sitekey: siteKey,
 					language,
-					size: vertical ? 'compact' : 'normal',
+					// The styles know which of its two sizes there is room for.
+					size: el.clientWidth < 300 ? 'compact' : 'normal',
 					theme: 'auto',
 					'refresh-expired': 'auto',
 					'error-callback': () => {
@@ -155,10 +156,22 @@
 		gap: 0.5rem;
 	}
 
+	.turnstile:not(.upright) {
+		container-type: inline-size;
+		width: 100%;
+	}
+
 	/* Its iframe's own sizes: 300 by 65 across, 150 by 140 compact. */
 	.box {
 		min-width: 300px;
 		min-height: 65px;
+	}
+
+	@container (width < 300px) {
+		.box {
+			min-width: 150px;
+			min-height: 140px;
+		}
 	}
 
 	.upright .box {

@@ -257,9 +257,21 @@ describe.each(locales)('the account pages in %s', (locale) => {
 			{ path: '/account/setup', routeId: '/account/setup' }
 		).body;
 		expect(skippedHeading(setup)).toBeNull();
-		// The preview is not a live region: it would be read out at every key typed.
-		expect(setup).not.toContain('aria-live="polite"><h');
-		expect(setup).toMatch(/<section class="[^"]*\bpreview\b[^"]*" aria-labelledby="[^"]*">/);
-		expect(setup).toContain('№ 12');
+		// Its three steps, each a part with a heading of its own.
+		expect(setup.match(/<h2[\s>]/g)?.length).toBeGreaterThanOrEqual(3);
+	});
+
+	it('show each way to be shown as it would look, with the number that is theirs', () => {
+		const setup = (values: ReturnType<typeof nameValues>) =>
+			renderIn(
+				locale,
+				SetupPage,
+				page({ number: 12, values, display: 'numbered', redirectTo: null }),
+				{ path: '/account/setup', routeId: '/account/setup' }
+			).body;
+		expect(setup(nameValues(null))).toContain('№ 12');
+		// A name is not a live region: it would be read out at every key typed.
+		expect(setup(nameValues(NAME))).not.toContain('aria-live');
+		if (!vertical) expect(setup(nameValues(NAME))).toContain('Баяр Дорж');
 	});
 });

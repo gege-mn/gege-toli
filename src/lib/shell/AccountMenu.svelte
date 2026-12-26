@@ -11,6 +11,7 @@
 	import { atLeast, type SessionUser } from '#lib/session.ts';
 	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { lengthOf } from '#lib/ui/length.ts';
+	import Icon from '#lib/ui/Icon.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Message } from '#lib/ui/words.ts';
 	import { delocalize, getLocale, isVertical, localize, SPOKEN } from './locale.ts';
@@ -31,6 +32,8 @@
 	const name = $derived(given ?? numbered(user.id));
 	const script = $derived(vertical ? givenName(user, getLocale()) : undefined);
 	const length = $derived(script ? lengthOf(script) : Infinity);
+	/** Whether nothing of the name but a letter or two would be left in the narrowest window. */
+	const long = $derived(name.length > 4);
 
 	const links = $derived(
 		(
@@ -51,7 +54,8 @@
 		'who',
 		vertical ? 'v' : 'h',
 		length > TALLEST && 'across',
-		length > TALLEST_ON_PHONE && 'across-on-phone'
+		length > TALLEST_ON_PHONE && 'across-on-phone',
+		long && 'long'
 	]}
 	type="button"
 	popovertarget="{id}-menu"
@@ -61,6 +65,7 @@
 		<span class="script" aria-hidden="true"><Spelling text={script} /></span>
 	{/if}
 	<span class={['name', !given && 'figure']}>{name}</span>
+	<span class="person"><Icon name="user" size={22} /></span>
 </button>
 
 <ul
@@ -93,6 +98,7 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		/* What the marks and the languages leave of the row. */
 		min-width: 2.75rem;
 		min-height: 2.75rem;
 		color: var(--color-ink);
@@ -108,7 +114,8 @@
 	}
 
 	.name,
-	.script {
+	.script,
+	.person {
 		anchor-name: --account;
 	}
 
@@ -132,7 +139,8 @@
 	}
 
 	.script + .name,
-	.across .script {
+	.across .script,
+	.person {
 		display: none;
 	}
 
@@ -202,9 +210,8 @@
 	}
 
 	@media (width < 48rem) {
-		/* What the mark, the site's name and the languages leave of the row. */
 		.name {
-			max-width: min(10rem, 100vw - 19.5rem);
+			max-width: 10rem;
 		}
 
 		.script {
@@ -216,6 +223,17 @@
 		}
 
 		.across-on-phone .script + .name {
+			display: block;
+		}
+	}
+
+	/* In the narrowest a mark stands for a name of which too little would be left. */
+	@media (width < 24rem) {
+		.long:is(.h, .across-on-phone) .name {
+			display: none;
+		}
+
+		.long:is(.h, .across-on-phone) .person {
 			display: block;
 		}
 	}

@@ -6,9 +6,11 @@
 	import Alike from '#lib/entry/Alike.svelte';
 	import Details from '#lib/entry/Details.svelte';
 	import Entry from '#lib/entry/Entry.svelte';
+	import { listPath } from '#lib/editorial/paths.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import Row from '#lib/shelf/Row.svelte';
 	import Shelf from '#lib/shelf/Shelf.svelte';
+	import { atLeast } from '#lib/session.ts';
 	import { getLocale, isBichig, localize, SPOKEN } from '#lib/shell/locale.ts';
 	import { DATA_LICENCE, siteOrigin } from '#lib/shell/site.ts';
 	import { wordCard } from '#lib/ui/card.ts';
@@ -48,6 +50,15 @@
 	const plain = (other: Other) => ({ ...column(other), under: undefined });
 
 	const alike = $derived([...data.alike, ...data.homographs].map(column));
+
+	/** An editor changes an entry at once, where others suggest a change to it. */
+	const editor = $derived(!!data.user && atLeast(data.user.role, 'editor'));
+	/** The review queue open at this entry, to be confirmed there with the ones after it. */
+	const queue = $derived(
+		data.needsSplit
+			? listPath('/review', { tab: 'split', before: word.id + 1 })
+			: listPath('/review', { tab: 'unchecked', at: word.id })
+	);
 </script>
 
 <Seo
@@ -98,6 +109,13 @@
 			<a class="go" href={localize(`/w/${right.id}`)}><Text of={m.word_goRight} /></a>
 		{:else}
 			<Copy text={word.bichig} what={m.word_copyBichig} />
+		{/if}
+		{#if editor}
+			{#if word.status === 'unchecked'}
+				<a href={localize(queue)}><Text of={m.word_check} /></a>
+			{/if}
+			<a href={localize(`/admin/entry/${word.id}`)}><Text of={m.admin_editTitle} /></a>
+		{:else if !right}
 			<a href={localize(`/w/${word.id}/suggest`)}><Text of={m.word_suggest} /></a>
 		{/if}
 	{/snippet}

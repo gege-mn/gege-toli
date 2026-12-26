@@ -38,6 +38,9 @@
 	const edit = $derived(form?.errors ? form : null);
 	const failed = (name: 'confirm' | 'reject') => (form?.code && form.form === name ? form : null);
 	const confirmable = $derived(w.status !== 'rejected' && !e.mine);
+	/** Where a form posts to: an action, with the way back to where the entry was opened from. */
+	const post = (action: string) =>
+		`?/${action}${data.back ? `&redirectTo=${encodeURIComponent(data.back)}` : ''}`;
 	const splittable = $derived(w.cyrillic.length >= 2 && w.status !== 'rejected');
 	// Letters drawn alike are told apart by the romanization, on the bichig site too.
 	const line = $derived([...(vertical ? [{ text: w.roman, lang: 'mn-Latn' }] : []), ...facts(w)]);
@@ -66,7 +69,7 @@
 		<Panel>
 			<div class={['whole', vertical && 'v']}>
 				{#if confirmable}
-					<form method="POST" action="?/confirm" class="confirm">
+					<form method="POST" action={post('confirm')} class="confirm">
 						{#if failed('confirm')}
 							{@const { code, problems } = failed('confirm')!}
 							<Refusal {code} {problems} />
@@ -80,7 +83,7 @@
 				<Fold title={m.admin_rejectTitle} level={3} id="reject-title" open={!!failed('reject')}>
 					<Confirm
 						id="reject"
-						action="?/reject"
+						action={post('reject')}
 						points={[m.admin_pointReject, ...(e.needsSecond ? [m.admin_pointRequest] : [])]}
 						submit={e.needsSecond ? m.admin_fileForSecond : m.admin_reject}
 						tone="danger"
@@ -126,6 +129,7 @@
 			</p>
 		{/if}
 		<p class="links">
+			{#if data.back}<a href={data.back}><Text of={m.review} /></a>{/if}
 			<a href={localize(`/w/${w.id}`)}><Text of={m.admin_entryPublic} /></a>
 			<a href={localize(`/w/${w.id}/history`)}><Text of={m.admin_entryHistory} /></a>
 		</p>
@@ -152,6 +156,7 @@
 		</Notice>
 	{/if}
 
+	{#if w.status === 'rejected'}<Notice tone="warning" text={m.ed_rejectedNote} />{/if}
 	{#if e.needsSecond}
 		<Notice tone="warning" title={m.admin_secondTitle} text={m.admin_secondText} />
 	{:else if e.confirmed}
@@ -187,7 +192,7 @@
 			locked: !fresh
 		}}
 		submit={e.needsSecond ? m.admin_fileForSecond : m.admin_save}
-		action="?/edit"
+		action={post('edit')}
 		level={3}
 	/>
 {/key}

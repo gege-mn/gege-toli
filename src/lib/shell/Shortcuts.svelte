@@ -45,6 +45,7 @@
 <style>
 	nav {
 		display: flex;
+		flex: none;
 		align-items: center;
 		gap: 0.25rem;
 	}
@@ -74,8 +75,9 @@
 		color: var(--color-acc);
 	}
 
-	@media (width < 24rem) {
-		.new {
+	/* In the narrowest window the account's menu alone has it, where the queue takes its room. */
+	@media (width < 21rem) {
+		.new:not(:only-child) {
 			display: none;
 		}
 	}

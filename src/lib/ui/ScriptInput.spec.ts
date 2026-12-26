@@ -106,9 +106,9 @@ describe('ScriptInput', () => {
 	it('posts the word under a name, and drafts from the page’s Cyrillic', () => {
 		const out = html({ value: ger, name: 'bichig', cyrillic: 'гэр' });
 		expect(out).toContain(`<input type="hidden" name="bichig" value="${ger}"`);
-		// The Cyrillic it starts from is on the button; there is no second field for it.
-		expect(out).toMatch(/<span class="from" lang="mn-Cyrl">гэр<\/span>/);
+		// The page has the Cyrillic it starts from: no second field for it, and it is not said again.
 		expect(out).not.toMatch(/<input[^>]+lang="mn-Cyrl"/);
+		expect(out).not.toContain('гэр');
 		expect(html({ value: ger })).toMatch(/<input[^>]+lang="mn-Cyrl"/);
 	});
 
@@ -120,7 +120,7 @@ describe('ScriptInput', () => {
 
 	it('says to write the Cyrillic first while there is none to draft from', () => {
 		const empty = html({ cyrillic: '' });
-		expect(empty).toMatch(/class="act draw" disabled="" aria-describedby="[^"]+-waiting"/);
+		expect(empty).toMatch(/<button aria-describedby="[^"]+-waiting"[^>]* disabled=""/);
 		expect(empty).toContain('Write the Cyrillic first.');
 		expect(html({ cyrillic: 'гэр' })).not.toContain('Write the Cyrillic first.');
 	});

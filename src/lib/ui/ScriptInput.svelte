@@ -697,7 +697,8 @@
 	}
 
 	@media (width < 40rem) {
-		.script-input {
+		.script-input,
+		.v.large {
 			--tall: 13.5rem;
 			--wide: 5.5rem;
 			--most: 2.5rem;
@@ -720,9 +721,16 @@
 			grid-area: keys;
 		}
 
-		/* Seven keys, a finger wide each, beside the label's column. */
+		/* Seven keys, a finger wide each, beside the label's column; and the line of romanization
+		   as long as they are, under the word, whose own words stand in columns beside it. */
 		.v {
 			column-gap: 0.375rem;
+		}
+
+		.v .body,
+		.v.large .body {
+			grid-template-areas: 'word modes' 'roman roman' 'keys keys' 'notes notes';
+			grid-template-rows: auto;
 		}
 
 		.v .body > .more {

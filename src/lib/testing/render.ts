@@ -66,6 +66,9 @@ export function strayInvisibles(html: string): string[] {
 	return found.map((m) => `U+${m[0].codePointAt(0)?.toString(16).toUpperCase()} at ${m.index}`);
 }
 
+/** What it says, without the soft hyphens at which a Cyrillic word may go on in the next line. */
+export const unhyphenated = (html: string) => html.replaceAll('\u00AD', '');
+
 /** Characters a page never carries as themselves; it writes them as references. */
 export const RAW_INVISIBLE = /[\u180A-\u180F\u200B-\u200F\u202F\u2060-\u206F\uFEFF]/u;
 

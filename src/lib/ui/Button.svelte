@@ -105,6 +105,8 @@
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
+		/* Its words stay on one line but where there is no room for them. */
+		max-width: 100%;
 		min-width: 2.75rem;
 		min-height: 2.75rem;
 		padding: 0.5rem 1.125rem;
@@ -117,7 +119,6 @@
 		font-weight: 500;
 		line-height: 1.3;
 		text-decoration: none;
-		white-space: nowrap;
 		cursor: pointer;
 		transition:
 			background-color 0.18s,
@@ -219,7 +220,6 @@
 		font-size: 1.1875rem;
 		font-weight: 400;
 		line-height: 1.4;
-		white-space: normal;
 	}
 
 	.upright :global(.mongol) {

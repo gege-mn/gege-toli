@@ -1,6 +1,7 @@
 import { isRedirect } from '@sveltejs/kit';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { insertSuggestion } from './editorial/suggestions.ts';
+import { checkedToday, lastConfirmed, UNCHECKED, uncheckedFrom } from './editorial/unchecked.ts';
 import { insertRows } from './db.ts';
 import { getEntry } from './entries.ts';
 import * as lists from './lists.ts';
@@ -192,6 +193,22 @@ describe('the queries of the public pages', () => {
 		for (const { sql, plan } of await plans(sent)) {
 			for (const step of plan) expect(step, sql).not.toMatch(FULL);
 		}
+	});
+
+	it('read the entries nobody has checked from where an editor is, along an index', async () => {
+		const { proxy, sent } = recorded(db);
+		for (const set of UNCHECKED) await uncheckedFrom(proxy, { from: null, set }, 5);
+		for (const from of [3230, 100001, 100002]) await uncheckedFrom(proxy, { from }, 5);
+		const read = (await plans(sent)).filter(({ sql }) => sql.includes("'unchecked'"));
+		expect(read).toHaveLength(9);
+		for (const { sql, plan } of read) {
+			for (const step of plan) expect(step, sql).not.toMatch(FULL);
+			expect(plan.join('\n'), sql).toMatch(/USING INDEX words_(shelf|borne|named)\b/);
+		}
+		const own = recorded(db);
+		await lastConfirmed(own.proxy, 1);
+		await checkedToday(own.proxy, 1);
+		for (const { sql, plan } of await plans(own.sent)) expect(plan[0], sql).toMatch(/^SEARCH /);
 	});
 
 	it('read the entries a person reviewed in order from the index', async () => {

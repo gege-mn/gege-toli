@@ -433,6 +433,8 @@
 		height: 100%;
 		margin: 0;
 		padding: 0 calc(var(--gutter) - 1.5rem);
+		/* Holds what only a screen reader hears, or that would widen the whole page. */
+		position: relative;
 		overflow: auto hidden;
 		overscroll-behavior-x: contain;
 		border-top: 1px solid var(--color-hairline);

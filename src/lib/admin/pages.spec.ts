@@ -642,8 +642,13 @@ describe('/admin/rollback', () => {
 
 describe('/admin/entry/[id]', () => {
 	const path = (id: number, a: string) => `/admin/entry/${id}?/${a}`;
-	const act = (id: number, a: 'edit' | 'confirm' | 'reject', user: SessionUser, form: Posted) =>
-		post(path(id, a), entryActions[a], user, form, { user, params: { id: String(id) } });
+	const act = (
+		id: number,
+		a: 'edit' | 'confirm' | 'reject',
+		user: SessionUser,
+		form: Posted,
+		query = ''
+	) => post(path(id, a) + query, entryActions[a], user, form, { user, params: { id: String(id) } });
 	const load = (id: number, user: SessionUser, query = '') =>
 		entryLoad(ev(`/admin/entry/${id}${query}`, { user, params: { id: String(id) } }).event);
 
@@ -727,6 +732,44 @@ describe('/admin/entry/[id]', () => {
 		});
 		await act(id, 'edit', as(ED), { ...confirmed, version: '4' });
 		expect((await load(id, as(ED))).entry.word).toMatchObject({ status: 'unchecked' });
+	});
+
+	it('goes back to the queue it was opened from once the change is made, and only there', async () => {
+		const [first, second, third] = [
+			await seed(db, word('aγula')),
+			await seed(db, word('nom', { cyrillic: ['ном'] })),
+			await seed(db, word('ger', { cyrillic: ['гэр'], status: 'checked', reviews: [review(EVE)] }))
+		];
+		const queue = `/review?tab=unchecked&at=${first}`;
+		const query = `&redirectTo=${encodeURIComponent(queue)}`;
+		expect((await load(first, as(ED), `?${query.slice(1)}`)).back).toBe(queue);
+		expect((await load(first, as(ED), '?redirectTo=//evil.example')).back).toBeNull();
+		const toQueue = { kind: 'redirect', status: 303, location: queue };
+		const change = { roman: 'aγula', cyrillic: 'уул', kind: 'word', pos: 'noun', reason: 'pos' };
+		expect(await act(first, 'edit', as(ED), { ...change, version: '1' }, query)).toEqual(toQueue);
+		expect(await act(first, 'confirm', as(ED), { version: '2' }, query)).toEqual(toQueue);
+		const reject = { version: '1', reason: 'no such word' };
+		expect(await act(second, 'reject', as(ED), reject, query)).toEqual(toQueue);
+		// One that waits for a second editor is said on the page: nothing has changed yet.
+		expect(await act(third, 'reject', as(ED), reject, query)).toMatchObject({
+			location: expect.stringMatching(`^/admin/entry/${third}\\?done=pending&s=\\d+$`) as string
+		});
+		const elsewhere = '&redirectTo=https://evil.example/';
+		expect(await act(first, 'confirm', as(EVE), { version: '3' }, elsewhere)).toMatchObject({
+			location: `/admin/entry/${first}?done=applied`
+		});
+
+		// Its forms keep the way back, and there is a link there for whoever changes nothing.
+		for (const locale of LOCALES) {
+			const at = `/admin/entry/${third}?${query.slice(1)}`;
+			const params = { id: String(third) };
+			const data = await view(at, entryLoad, { user: as(EVE), params, locale });
+			const { body } = renderIn(locale, Entry, { data, form: null } as never, { path: at });
+			const kept = `redirectTo=${encodeURIComponent(queue)}`;
+			for (const action of ['edit', 'reject'])
+				expect(body, locale).toContain(`action="?/${action}&amp;${kept}"`);
+			expect(body).toContain(`href="${queue.replace('&', '&amp;')}"`);
+		}
 	});
 
 	it('gives an entry back as it is when its form is posted untouched', async () => {

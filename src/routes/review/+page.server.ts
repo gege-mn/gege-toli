@@ -3,8 +3,15 @@ import { subjectOf } from '#lib/editorial/diff.ts';
 import { listPath } from '#lib/editorial/paths.ts';
 import type { Page } from '#lib/server/db.ts';
 import { definitionsOf } from '#lib/server/definitions.ts';
-import { deciding, decisions, type Place } from '#lib/server/editorial/deciding.ts';
-import { getSuggestion } from '#lib/server/editorial/index.ts';
+import {
+	act,
+	deciding,
+	decisions,
+	Refusal,
+	type Place,
+	type PostEvent
+} from '#lib/server/editorial/deciding.ts';
+import { confirmEntry, getSuggestion } from '#lib/server/editorial/index.ts';
 import {
 	awaitingSecondFor,
 	needsSplitEntries,
@@ -13,8 +20,14 @@ import {
 } from '#lib/server/editorial/pages.ts';
 import { formNumber } from '#lib/server/editorial/post.ts';
 import type { Suggestion } from '#lib/server/editorial/suggestions.ts';
+import {
+	checkedToday,
+	lastConfirmed,
+	uncheckedFrom,
+	uncheckedSet
+} from '#lib/server/editorial/unchecked.ts';
 import { getEntry } from '#lib/server/entries.ts';
-import { allowed, type GuardEvent } from '#lib/server/guard.ts';
+import { allowed, andBack, PASSKEY_CHECK, type GuardEvent } from '#lib/server/guard.ts';
 import { numberQuery } from '#lib/server/params.ts';
 import { people as peopleByIds } from '#lib/server/people.ts';
 import { bindings } from '#lib/server/platform.ts';
@@ -23,7 +36,7 @@ import type { SessionUser } from '#lib/session.ts';
 import type { Actions, PageServerLoad } from './$types';
 
 const PAGE_SIZE = 30;
-const TABS = ['open', 'proposed', 'pending', 'split'] as const;
+const TABS = ['open', 'proposed', 'pending', 'split', 'unchecked'] as const;
 type Tab = (typeof TABS)[number];
 
 /** Which part of the queue the address names, and from where on. */
@@ -45,10 +58,11 @@ const waiting = (id: number, word: { bichig: string; cyrillic: string[] }): Wait
 	cyrillic: word.cyrillic[0] ?? ''
 });
 
+/** One part of the queue, newest first. */
 async function queueOf(
 	db: D1Database,
 	user: SessionUser,
-	tab: Tab,
+	tab: Exclude<Tab, 'unchecked'>,
 	before: number | null
 ): Promise<Page<Waiting>> {
 	const options = { before, limit: PAGE_SIZE };
@@ -83,32 +97,81 @@ async function suggestionAt(db: D1Database, event: GuardEvent, n: number) {
 	};
 }
 
+/** The unchecked entries, on from the one asked for or from the one this editor confirmed last. */
+async function uncheckedOf(db: D1Database, user: SessionUser, url: URL) {
+	const set = uncheckedSet(url.searchParams.get('set'));
+	const from = numberQuery(url, 'at') ?? (set ? null : await lastConfirmed(db, user.id));
+	const found = await uncheckedFrom(db, { from, set: set ?? undefined }, PAGE_SIZE);
+	return {
+		set: found.set,
+		items: found.words.map((word) => waiting(word.id, word)),
+		back: found.back
+	};
+}
+
 async function entryAt(db: D1Database, id: number) {
 	const [entry, definitions] = await Promise.all([getEntry(db, id), definitionsOf(db, id)]);
-	return entry && { word: entry.word, definitions };
+	return entry && { word: entry.word, version: entry.version, definitions };
+}
+
+/** An entry to be checked, with the one after it, which the page shows before it is asked for. */
+async function checking(event: GuardEvent, db: D1Database, user: SessionUser, ids: number[]) {
+	const [[one, upcoming], today] = await Promise.all([
+		Promise.all(ids.slice(0, 2).map((id) => entryAt(db, id))),
+		checkedToday(db, user.id)
+	]);
+	return (
+		one && {
+			one,
+			upcoming: upcoming ?? null,
+			today,
+			passkeyHref: user.passkeyFresh ? null : andBack(event.url, PASSKEY_CHECK)
+		}
+	);
 }
 
 export const load = (async (event) => {
 	const user = allowed(event, 'see-queue');
 	const db = bindings(event).DB;
-	const { tab, before } = partOf(event.url);
-	const [counts, queue] = await Promise.all([
+	// Editors decide, split and confirm; a reviewer sees the same queue and does their part of it.
+	const editor = can({ ...user, passkeyFresh: true }, 'decide');
+	const part = partOf(event.url);
+	const { before } = part;
+	const tab = part.tab === 'unchecked' && !editor ? 'open' : part.tab;
+	const [counts, { items, ...list }] = await Promise.all([
 		queueCounts(db, user.id),
-		queueOf(db, user, tab, before)
+		tab === 'unchecked'
+			? uncheckedOf(db, user, event.url).then((found) => ({ ...found, next: null }))
+			: queueOf(db, user, tab, before).then((found) => ({ ...found, set: null, back: null }))
 	]);
+	// The one asked for or, once that is seen to, the one after it.
 	const asked = numberQuery(event.url, 'at');
-	const at = (queue.items.find((one) => one.id === asked) ?? queue.items[0])?.id ?? null;
+	const later =
+		tab === 'unchecked' ? 0 : items.findIndex((one) => asked !== null && one.id <= asked);
+	const place = Math.max(0, later);
+	const at = items[place]?.id ?? null;
+	const entries = tab === 'split' || tab === 'unchecked';
 	return {
 		tab,
 		before,
 		counts,
-		// Editors decide and split; a reviewer sees the same queue and does their part of it.
-		editor: can({ ...user, passkeyFresh: true }, 'decide'),
-		queue: queue.items,
-		next: queue.next,
+		editor,
+		queue: items,
+		/** Which of the unchecked entries these are, and the one before the first of them. */
+		set: list.set,
+		back: list.back,
+		next: list.next,
 		at,
-		suggestion: at === null || tab === 'split' ? null : await suggestionAt(db, event, at),
-		entry: at === null || tab !== 'split' ? null : await entryAt(db, at),
+		suggestion: at === null || entries ? null : await suggestionAt(db, event, at),
+		entry:
+			at === null || !entries
+				? null
+				: await checking(
+						event,
+						db,
+						user,
+						items.slice(place).map((one) => one.id)
+					),
 		done: event.url.searchParams.get('done')
 	};
 }) satisfies PageServerLoad;
@@ -116,8 +179,20 @@ export const load = (async (event) => {
 /** The queue decides the one it shows, and goes on to the one after it. */
 const inQueue: Place = {
 	number: (_, data) => formNumber(data, 'n') ?? error(404, 'No such suggestion'),
-	back: (event, _, done, data) =>
-		listPath('/review', { ...partOf(event.url), at: formNumber(data, 'next'), done })
+	back: (event, n, done, data) =>
+		listPath('/review', { ...partOf(event.url), at: formNumber(data, 'next') ?? n, done })
 };
 
-export const actions: Actions = decisions(inQueue);
+export const actions: Actions = {
+	...decisions(inQueue),
+
+	/** An unchecked entry is right as it stands. The next one says that it was done. */
+	confirm: (event: PostEvent) =>
+		act(event, 'confirm', inQueue, async (db, n, data) => {
+			const user = allowed(event, 'edit-entry');
+			const version = formNumber(data, 'version');
+			if (version === null) throw new Refusal({ form: 'invalid' });
+			await confirmEntry(db, user, n, { version });
+			return null;
+		})
+};

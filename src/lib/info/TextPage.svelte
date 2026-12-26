@@ -35,7 +35,7 @@
 	const updated = $derived(sayFormatted(m.info_updated, { date: { date: text.updated } }));
 	const titled = ({ title: shown, twin }: Section): Words =>
 		twin === undefined ? shown : { text: shown, twin };
-	/** How many columns a section's title takes, of at most 18 em each (`h2` below). */
+	/** How many columns a section's title takes, of at most some 13 em each (`h2` below). */
 	const columns = (title: string) => (lengthOf(title) > 12 ? 2 : 1);
 </script>
 

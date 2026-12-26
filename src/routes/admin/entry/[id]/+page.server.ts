@@ -5,7 +5,7 @@ import { entryAdmin } from '#lib/server/admin/entry.ts';
 import { attempt, failure, fields } from '#lib/server/admin/forms.ts';
 import { positive } from '#lib/server/params.ts';
 import { getEntry } from '#lib/server/entries.ts';
-import { allowed } from '#lib/server/guard.ts';
+import { allowed, nextOf } from '#lib/server/guard.ts';
 import {
 	confirmEntry,
 	editEntry,
@@ -45,12 +45,16 @@ export const load: PageServerLoad = async (event) => {
 		base,
 		start: formOf(base),
 		done: done === 'applied' || done === 'pending' ? done : null,
+		/** The part of the review queue the entry was opened from. */
+		back: nextOf(event.url),
 		suggestion: positive(q.get('s'))
 	};
 };
 
-/** Back to the page, which says what came of it. */
+/** Back to the queue it came from, or to the page, which says what came of it. */
 function said(event: RequestEvent, id: number, out: Direct): never {
+	const back = nextOf(event.url);
+	if (back && out.state === 'applied') redirect(303, back);
 	const query = out.state === 'pending' ? `done=pending&s=${out.suggestionId}` : 'done=applied';
 	redirect(303, localizeAt(event.url, `/admin/entry/${id}?${query}`));
 }

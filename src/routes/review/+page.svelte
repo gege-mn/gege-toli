@@ -2,22 +2,21 @@
 	// What waits for a reviewer or an editor, one at a time: the word large with all there is to
 	// decide it by, the decision right beside it, and under them the rest of the queue on a shelf.
 	// Enter ticks that it was read and, once more, goes forward with it, Delete opens what turning
-	// it down asks for, the arrows go to the ones before and after it.
+	// it down asks for, the arrows go to the ones before and after it. Entries that nobody has
+	// checked wait for an editor in a part of their own, where one Enter says that a word is right.
 	import { goto } from '$app/navigation';
 	import Decide from '#lib/editorial/Decide.svelte';
 	import Decision from '#lib/editorial/Decision.svelte';
 	import { errorText, type Refused } from '#lib/editorial/errors.ts';
-	import LargeWord from '#lib/editorial/LargeWord.svelte';
 	import Older from '#lib/editorial/Older.svelte';
 	import { listPath } from '#lib/editorial/paths.ts';
 	import Proposed from '#lib/editorial/Proposed.svelte';
+	import QuickCheck from '#lib/editorial/QuickCheck.svelte';
 	import { DONE, seoText, STATE_LABEL, STATE_NEXT } from '#lib/editorial/words.ts';
-	import { facts } from '#lib/entry/facts.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import Column from '#lib/shelf/Column.svelte';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import { formatCount } from '#lib/shell/numbers.ts';
-	import Act from '#lib/ui/Act.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import { statusLabel } from '#lib/ui/format.ts';
@@ -33,13 +32,18 @@
 
 	const vertical = isVertical();
 
-	type Query = { tab?: string; before?: number | null; at?: number };
+	type Query = { tab?: string; set?: string; before?: number | null; at?: number | null };
 	const path = (q: Query) => listPath('/review', q);
 	/** The address of one in this part of the queue. */
 	const to = (at: number) => localize(path({ tab: data.tab, before: data.before, at }));
 
-	const tabs = $derived(
-		(
+	const unchecked = $derived({
+		href: localize(path({ tab: 'unchecked' })),
+		label: statusLabel('unchecked'),
+		current: data.tab === 'unchecked'
+	});
+	const tabs = $derived([
+		...(
 			[
 				['open', STATE_LABEL.open],
 				['proposed', STATE_LABEL.proposed],
@@ -51,13 +55,29 @@
 			label,
 			count: data.counts[tab],
 			current: data.tab === tab
+		})),
+		...(data.editor ? [unchecked] : [])
+	]);
+	const part = $derived(tabs.find((tab) => tab.current)!);
+	/** Each from its start; the tab itself goes on from the word confirmed last. */
+	const sets = $derived(
+		(
+			[
+				['words', m.set_words],
+				['people', m.set_people],
+				['names', m.set_others]
+			] as const
+		).map(([set, label]) => ({
+			href: localize(path({ tab: 'unchecked', set })),
+			label,
+			current: data.set === set
 		}))
 	);
-	const part = $derived(tabs.find((tab) => tab.current)!);
 
 	const place = $derived(data.queue.findIndex((one) => one.id === data.at));
 	const after = $derived(data.queue[place + 1]);
-	const previous = $derived(place > 0 ? to(data.queue[place - 1].id) : undefined);
+	const before = $derived(place > 0 ? data.queue[place - 1].id : data.back);
+	const previous = $derived(before === null ? undefined : to(before));
 	const older = $derived(
 		data.next === null ? undefined : localize(path({ tab: data.tab, before: data.next }))
 	);
@@ -88,7 +108,8 @@
 	const refused = $derived(form as Refused | null);
 	const here = $derived(refused?.n === data.at ? refused : null);
 
-	let decide = $state<{ press: () => void; decline: () => void }>();
+	let decide = $state<Record<'press' | 'decline', () => void>>();
+	let quick = $state<Record<'confirm' | 'correct' | 'skip' | 'back', () => void>>();
 
 	function go(href: string | undefined) {
 		// Built by localize(), as every link is; resolve() takes only routes this build has.
@@ -96,12 +117,13 @@
 		if (href) void goto(href);
 	}
 
+	const decline = () => (quick ? quick.correct() : decide?.decline());
 	const KEYS: Record<string, () => void> = {
-		Enter: () => decide?.press(),
-		Delete: () => decide?.decline(),
-		Backspace: () => decide?.decline(),
-		ArrowLeft: () => go(previous),
-		ArrowRight: () => go(next)
+		Enter: () => (quick ? quick.confirm() : decide?.press()),
+		Delete: decline,
+		Backspace: decline,
+		ArrowLeft: () => (quick ? quick.back() : go(previous)),
+		ArrowRight: () => (quick ? quick.skip() : go(next))
 	};
 
 	/** The keys are the page's while nothing that has its own use for them holds the focus. */
@@ -109,8 +131,10 @@
 		const press = KEYS[event.key];
 		if (!press || event.repeat || event.defaultPrevented) return;
 		if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-		const busy = 'a, button, input, select, textarea, summary, dialog, [popover]';
-		if (event.target instanceof Element && event.target.closest(busy)) return;
+		const typed = 'input, select, textarea, dialog, [popover]';
+		const pressed = `${typed}, a, button, summary`;
+		const own = event.key === 'Enter' ? pressed : typed;
+		if (event.target instanceof Element && event.target.closest(own)) return;
 		event.preventDefault();
 		press();
 	}
@@ -123,7 +147,7 @@
 	description={seoText(m.ed_reviewDescription)}
 	bgTitle={m.review}
 	bgDescription={m.ed_reviewLead}
-	path={path({ tab: data.tab, before: data.before })}
+	path={path({ tab: data.tab, set: data.set ?? undefined, before: data.before })}
 	index={false}
 />
 
@@ -145,14 +169,19 @@
 {/snippet}
 
 <Page title={m.review} quiet>
-	{#snippet head()}<TabLinks label={m.ed_tabs} {tabs} />{/snippet}
+	{#snippet head()}
+		<div class={['parts', vertical && 'v']}>
+			<TabLinks label={m.ed_tabs} {tabs} />
+			{#if data.tab === 'unchecked'}<TabLinks label={m.part_all} tabs={sets} />{/if}
+		</div>
+	{/snippet}
 
 	<div class={['queue', vertical ? 'v' : 'h']}>
 		{#if done}<Notice tone="success" text={done} live />{/if}
 		{#if refused && !here}<Notice tone="error" text={errorText(refused.errors?.form)} />{/if}
 
-		{#key data.at}
-			{#if data.suggestion}
+		{#if data.suggestion}
+			{#key data.at}
 				{@const { view, people, definitions, comments, version, offer } = data.suggestion}
 				{@const s = view.suggestion}
 				<Proposed {view} {people} {definitions} level={2} state={false}>
@@ -190,32 +219,29 @@
 						</div>
 					{/snippet}
 				</Proposed>
-			{:else if data.entry}
-				{@const { word, definitions } = data.entry}
-				<LargeWord {word} facts={facts(word)} {definitions} level={2}>
-					{#snippet over()}<Text of={statusLabel(word.status)} />{/snippet}
-					<p class="more">
-						<a href={localize(`/w/${word.id}`)}><Text of={m.ed_seeWord} /></a>
-					</p>
-					{#snippet aside()}
-						<div class="aside">
-							<p class="note"><Text of={m.ed_splitHint} /></p>
-							{#if data.editor}
-								<Button
-									label={m.ed_splitTitle}
-									href={localize(`/w/${word.id}/split`)}
-									variant="primary"
-								/>
-							{/if}
-							<Act label={m.ed_suggestTitle} href={localize(`/w/${word.id}/suggest`)} />
-							{@render around()}
-						</div>
-					{/snippet}
-				</LargeWord>
-			{:else}
-				<EmptyState title={m.ed_queueEmpty} text={m.ed_queueEmptyHint} />
-			{/if}
-		{/key}
+			{/key}
+		{:else if data.entry}
+			<QuickCheck
+				bind:this={quick}
+				{...data.entry}
+				then={after?.id}
+				to={post}
+				here={to(data.entry.one.word.id)}
+				{previous}
+				{next}
+				several={data.tab === 'split'}
+				editor={data.editor}
+				refused={here}
+			/>
+		{:else}
+			<EmptyState title={m.ed_queueEmpty} text={m.ed_queueEmptyHint}>
+				{#snippet action()}
+					{#if data.editor && data.tab !== 'unchecked'}
+						<Button label={m.ed_checkWords} href={unchecked.href} variant="primary" />
+					{/if}
+				{/snippet}
+			</EmptyState>
+		{/if}
 
 		{#if data.queue.length > 1}
 			<nav aria-label={spoken(part.label)}>
@@ -242,6 +268,15 @@
 <style>
 	.queue {
 		display: grid;
+		gap: 2rem;
+	}
+
+	.parts {
+		display: grid;
+		gap: 0.25rem;
+	}
+
+	.parts.v {
 		gap: 2rem;
 	}
 

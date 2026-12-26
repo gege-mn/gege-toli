@@ -91,14 +91,15 @@
 
 	function reader(part: NamePart) {
 		const latest = new Latest(readingsOf);
-		return debounce(async (cyrillic: string) => {
+		async function read(cyrillic: string) {
 			const found = await latest.ask(cyrillic);
 			if (found === null) return;
 			// What was stored or written by hand stays, and the reading is then one to choose.
 			const follows = fields[`bichig.${part}`] === '' || source(part) !== undefined;
 			readings = { ...readings, [part]: found };
 			if (follows) fields[`bichig.${part}`] = found[0]?.script ?? '';
-		}, 160);
+		}
+		return debounce((cyrillic: string) => void read(cyrillic), 160);
 	}
 	const asks = Object.fromEntries(NAME_PARTS.map((part) => [part, reader(part)])) as Record<
 		NamePart,
@@ -143,7 +144,10 @@
 		autocapitalize="words"
 		spellcheck="false"
 		maxlength={80}
-		oninput={script === 'cyrillic' ? (event) => asks[part](event.currentTarget.value) : undefined}
+		oninput={script === 'cyrillic'
+			? (event: Event & { currentTarget: HTMLInputElement }) =>
+					asks[part](event.currentTarget.value)
+			: undefined}
 	/>
 {/snippet}
 

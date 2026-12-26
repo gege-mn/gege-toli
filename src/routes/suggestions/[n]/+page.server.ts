@@ -7,7 +7,7 @@ import {
 	vote
 } from '#lib/server/editorial/index.ts';
 import { act, deciding, decisions, Refusal, type Place } from '#lib/server/editorial/deciding.ts';
-import { allowed, hereOf, routeWithNext } from '#lib/server/guard.ts';
+import { allowed, andBack } from '#lib/server/guard.ts';
 import { numberParam } from '#lib/server/params.ts';
 import { formNumber, formText, overLimit } from '#lib/server/editorial/post.ts';
 import { publicPage } from '#lib/server/cache.ts';
@@ -39,7 +39,7 @@ export const load: PageServerLoad = async (event) => {
 		view: { ...view, entry: view.entry && { word: view.entry.word, version: view.entry.version } },
 		people,
 		...deciding(event, s, view.entry),
-		signInHref: routeWithNext(event.url, '/signin', hereOf(event.url)),
+		signInHref: andBack(event.url, '/signin'),
 		done: event.url.searchParams.get('done')
 	};
 };
