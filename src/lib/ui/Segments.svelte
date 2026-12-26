@@ -66,7 +66,7 @@
 	{#each groups as group, i (i)}
 		<div class="group" role="group" aria-label={spoken(group.label)}>
 			<span class="of" aria-hidden="true"><Text of={group.label} centre /></span>
-			{@render choices(group.options)}
+			<div class="set">{@render choices(group.options)}</div>
 		</div>
 	{/each}
 </div>
@@ -78,7 +78,8 @@
 		gap: 0.25rem 1.5rem;
 	}
 
-	.group {
+	.group,
+	.set {
 		display: contents;
 	}
 
@@ -149,7 +150,14 @@
 		border-color: var(--color-acc);
 	}
 
+	/* Its name at the left of what it holds. */
 	.v .group {
+		display: grid;
+		grid-template-columns: auto minmax(0, auto);
+		gap: 0.25rem;
+	}
+
+	.v .set {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: flex-start;
@@ -157,8 +165,7 @@
 	}
 
 	.v .of {
-		flex-basis: 100%;
-		margin: 0 0 0 0.75rem;
+		margin: 0;
 		font-size: 1.0625rem;
 	}
 

@@ -1,9 +1,8 @@
 <script lang="ts">
-	// One person, for editors: who they are, what waits for a second editor, what this editor may do
-	// about them, how near the next role they stand, what they have done, and their role and block
-	// history. Each action opens its confirmation where it stands (`?do=`), which says what will
-	// happen and asks why, and works without JavaScript.
-	import Fold from '#lib/ui/Fold.svelte';
+	// One person, for editors: who they are; what waits for a second editor, how near the next role
+	// they stand and what they have done, and beside it what this editor may do about them; then
+	// their role and block history. Each action opens its confirmation where it stands (`?do=`),
+	// which says what will happen and asks why, and works without JavaScript.
 	import Confirm from '#lib/admin/Confirm.svelte';
 	import { actionsOn, answersTo, type Confirmation } from '#lib/admin/confirmations.ts';
 	import Facts from '#lib/admin/Facts.svelte';
@@ -17,12 +16,14 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { numbered, spokenName } from '#lib/people.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
+	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
 	import { formatNumber, roleLabel, sayFigures } from '#lib/ui/format.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
-	import Part from '#lib/ui/Part.svelte';
+	import Panel from '#lib/ui/Panel.svelte';
+	import Panels from '#lib/ui/Panels.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -113,7 +114,7 @@
 	</span>
 {/snippet}
 
-<div class={['about', vertical && 'v']}>
+<div class={['about', vertical ? 'v' : 'h']}>
 	<header>
 		<h2><PersonName id={p.id} name={p.name} link={false} number /></h2>
 		<div class="facts">
@@ -136,128 +137,144 @@
 
 	{#if data.done}<Notice tone="success" text={DONE[data.done]} live />{/if}
 
-	{#if d.request}
-		<Part title={m.admin_waitingTitle} level={3}>
-			<RequestItem request={d.request} names={d.names} subject={false}>
-				{#if answers.length > 0}
-					<div class="answers">
-						{#each answers as it (it.step)}
-							{#if data.step === it.step}
-								{@render confirm(it)}
-							{:else}
-								<a href={open(it.step)}><Text of={it.submit} /></a>
-							{/if}
-						{/each}
-					</div>
-				{/if}
-			</RequestItem>
-		</Part>
-	{/if}
-
-	{#if p.blockedAt}
-		<Part title={m.admin_blockedTitle} level={3}>
-			{#snippet aside()}<span class="dim"><When at={p.blockedAt!} /></span>{/snippet}
-			<div class="blocked">
-				{#if p.blockedReason}<p><FreeText text={p.blockedReason} /></p>{/if}
-				<p class="dim"><Text of={m.admin_reasonPrivate} /></p>
-			</div>
-		</Part>
-	{/if}
-
-	{#if actions.length > 0}
-		<Fold title={m.admin_actionsTitle} level={3} open={actions.some((it) => it.step === data.step)}>
-			<ul class="actions">
-				{#each actions as it (it.step)}
-					<li>
-						{#if data.step === it.step}
-							{@render confirm(it)}
-						{:else}
-							<a href={open(it.step)}><Text of={it.title} /></a>
-							<p><Text of={it.does} /></p>
-						{/if}
-					</li>
-				{/each}
-			</ul>
-		</Fold>
-	{:else if answers.length === 0}
-		<EmptyState
-			quiet
-			title={p.id === data.viewer.id
-				? m.admin_noActionsSelf
-				: p.role === 'owner'
-					? m.admin_noActionsOwner
-					: m.admin_noActions}
-		/>
-	{/if}
-
-	{#if next}
-		<Part title={next === 'editor' ? m.admin_towardEditor : m.admin_towardReviewer} level={3}>
-			<ul class="thresholds">
-				{#each THRESHOLDS_FOR[next] as t (t)}
-					{@const met = !unmet.includes(t)}
-					{@const stands = data.progress?.[t]}
-					{@const unit = t === 'share' ? '%' : ''}
-					<li class={[met && 'met']}>
-						<span class="mark">
-							{#if met}<Icon name="done" size={18} />{/if}
-						</span>
-						<Text of={THRESHOLD[t]} />
-						{#if stands && t !== 'verified'}
-							<Figure
-								of={sayFigures(
-									() =>
-										`${formatNumber(stands.value)}${unit} / ${formatNumber(stands.target)}${unit}`
-								)}
-							/>
-						{/if}
-						<span class="vh"><Text of={met ? m.admin_met : m.admin_unmet} /></span>
-					</li>
-				{/each}
-			</ul>
-			{#if d.eligibility.next !== null && d.eligibility.eligible}
-				<p class="ready"><Text of={m.admin_eligible} /></p>
-			{/if}
-		</Part>
-	{/if}
-
-	<Part title={m.admin_statsTitle} level={3}><Facts facts={work} /></Part>
-
-	<Part title={m.admin_roleHistory} level={3}>
-		{#if d.roles.length === 0}
-			<EmptyState quiet title={m.admin_roleHistoryEmpty} />
-		{:else}
-			<Rows>
-				{#each d.roles as change (change.event)}
-					<li><RoleChangeItem {change} names={d.names} subject={false} /></li>
-				{/each}
-			</Rows>
+	<Panels small>
+		{#if d.request}
+			<Panel title={m.admin_waitingTitle} level={3} class="wide">
+				<RequestItem request={d.request} names={d.names} subject={false}>
+					{#if answers.length > 0}
+						<div class="answers">
+							{#each answers as it (it.step)}
+								{#if data.step === it.step}
+									{@render confirm(it)}
+								{:else}
+									<Button
+										label={it.submit}
+										href={open(it.step)}
+										variant={it.step === 'agree' ? 'primary' : undefined}
+									/>
+								{/if}
+							{/each}
+						</div>
+					{/if}
+				</RequestItem>
+			</Panel>
 		{/if}
-	</Part>
 
-	{#if d.blocks.length > 0 || d.resets.length > 0}
-		<Part title={m.admin_privateHistory} level={3}>
-			<p class="hint dim"><Text of={m.admin_privateHistoryHint} /></p>
-			<Rows>
-				{#each d.blocks as b (`b${b.id}`)}
-					<li class="past">
-						<span><Text of={b.action === 'block' ? m.admin_blocked : m.admin_unblocked} /></span>
-						<span class="dim"><When at={b.at} /></span>
-						{@render by(m.admin_by, b.actor)}
-						{#if b.first_by !== null}{@render by(m.admin_askedBy, b.first_by)}{/if}
-						{#if b.reason}<p><FreeText text={b.reason} /></p>{/if}
-					</li>
-				{/each}
-				{#each d.resets as r (`r${r.id}`)}
-					<li class="past">
-						<span><Text of={m.admin_passkeysCleared} /></span>
-						<span class="dim"><When at={r.at} /></span>
-						{@render by(m.admin_by, r.actor)}
-						<p><FreeText text={r.reason} /></p>
-					</li>
-				{/each}
-			</Rows>
-		</Part>
-	{/if}
+		{#if p.blockedAt}
+			<Panel title={m.admin_blockedTitle} level={3} class="wide">
+				{#snippet aside()}<span class="dim"><When at={p.blockedAt!} /></span>{/snippet}
+				<div class="blocked">
+					{#if p.blockedReason}<p><FreeText text={p.blockedReason} /></p>{/if}
+					<p class="dim"><Text of={m.admin_reasonPrivate} /></p>
+				</div>
+			</Panel>
+		{/if}
+
+		{#if next}
+			<Panel
+				title={next === 'editor' ? m.admin_towardEditor : m.admin_towardReviewer}
+				level={3}
+				class="brief"
+			>
+				<ul class="thresholds">
+					{#each THRESHOLDS_FOR[next] as t (t)}
+						{@const met = !unmet.includes(t)}
+						{@const stands = data.progress?.[t]}
+						{@const unit = t === 'share' ? '%' : ''}
+						<li class={[met && 'met']}>
+							<span class="mark">
+								{#if met}<Icon name="done" size={18} />{/if}
+							</span>
+							<Text of={THRESHOLD[t]} />
+							{#if stands && t !== 'verified'}
+								<Figure
+									of={sayFigures(
+										() =>
+											`${formatNumber(stands.value)}${unit} / ${formatNumber(stands.target)}${unit}`
+									)}
+								/>
+							{/if}
+							<span class="vh"><Text of={met ? m.admin_met : m.admin_unmet} /></span>
+						</li>
+					{/each}
+				</ul>
+				{#if d.eligibility.next !== null && d.eligibility.eligible}
+					<p class="ready"><Text of={m.admin_eligible} /></p>
+				{/if}
+			</Panel>
+		{/if}
+
+		<Panel title={m.admin_statsTitle} level={3} class="brief"><Facts facts={work} /></Panel>
+
+		{#snippet beside()}
+			<Panel title={m.admin_actionsTitle} level={3}>
+				{#if actions.length > 0}
+					<ul class="actions">
+						{#each actions as it (it.step)}
+							<li>
+								{#if data.step === it.step}
+									{@render confirm(it)}
+								{:else}
+									<a href={open(it.step)}><Text of={it.title} /></a>
+									<p><Text of={it.does} /></p>
+								{/if}
+							</li>
+						{/each}
+					</ul>
+				{:else if answers.length > 0}
+					<EmptyState quiet title={m.admin_waitingTitle} />
+				{:else}
+					<EmptyState
+						quiet
+						title={p.id === data.viewer.id
+							? m.admin_noActionsSelf
+							: p.role === 'owner'
+								? m.admin_noActionsOwner
+								: m.admin_noActions}
+					/>
+				{/if}
+			</Panel>
+		{/snippet}
+	</Panels>
+
+	<Panels small>
+		<Panel title={m.admin_roleHistory} level={3} class="past">
+			{#if d.roles.length === 0}
+				<EmptyState quiet title={m.admin_roleHistoryEmpty} />
+			{:else}
+				<Rows>
+					{#each d.roles as change (change.event)}
+						<li><RoleChangeItem {change} names={d.names} subject={false} /></li>
+					{/each}
+				</Rows>
+			{/if}
+		</Panel>
+
+		{#if d.blocks.length > 0 || d.resets.length > 0}
+			<Panel title={m.admin_privateHistory} level={3} class="past">
+				<p class="hint dim"><Text of={m.admin_privateHistoryHint} /></p>
+				<Rows>
+					{#each d.blocks as b (`b${b.id}`)}
+						<li class="event">
+							<span><Text of={b.action === 'block' ? m.admin_blocked : m.admin_unblocked} /></span>
+							<span class="dim"><When at={b.at} /></span>
+							{@render by(m.admin_by, b.actor)}
+							{#if b.first_by !== null}{@render by(m.admin_askedBy, b.first_by)}{/if}
+							{#if b.reason}<p><FreeText text={b.reason} /></p>{/if}
+						</li>
+					{/each}
+					{#each d.resets as r (`r${r.id}`)}
+						<li class="event">
+							<span><Text of={m.admin_passkeysCleared} /></span>
+							<span class="dim"><When at={r.at} /></span>
+							{@render by(m.admin_by, r.actor)}
+							<p><FreeText text={r.reason} /></p>
+						</li>
+					{/each}
+				</Rows>
+			</Panel>
+		{/if}
+	</Panels>
 </div>
 
 <style>
@@ -265,11 +282,12 @@
 	header {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: 2.5rem;
+		gap: 1.25rem;
 	}
 
 	header {
 		gap: 0.5rem;
+		padding-bottom: 0.75rem;
 	}
 
 	h2,
@@ -300,7 +318,7 @@
 	.facts,
 	.fact,
 	.by,
-	.past {
+	.event {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
@@ -327,8 +345,7 @@
 		gap: 0.75rem 1.75rem;
 	}
 
-	.links a,
-	.answers a {
+	.links a {
 		color: var(--color-dim);
 		font-weight: 550;
 		text-decoration: none;
@@ -338,12 +355,13 @@
 		padding-top: 0.5rem;
 	}
 
-	.answers a:first-child,
-	.actions a {
-		color: var(--color-acc);
+	.answers {
+		gap: 0.5rem;
+		padding-top: 0.5rem;
 	}
 
-	:is(.links, .answers) a:hover {
+	.actions a,
+	.links a:hover {
 		color: var(--color-acc);
 	}
 
@@ -398,9 +416,13 @@
 		margin-bottom: 1rem;
 	}
 
-	.past p {
+	.event p {
 		max-width: 40rem;
 		line-height: 1.5;
+	}
+
+	.h :global(.wide) {
+		--basis: 100%;
 	}
 
 	/* An open confirmation stands clear of what else can be done, in a line of its own. */
@@ -425,7 +447,7 @@
 	}
 
 	.v .facts,
-	.v .past {
+	.v .event {
 		align-items: flex-start;
 		gap: 0.75rem 1.25rem;
 		font-size: 1.1875rem;
@@ -436,10 +458,28 @@
 		align-items: center;
 	}
 
-	.v :is(.links, .answers) {
+	.v .links {
 		gap: 1rem 1.25rem;
 		padding: 0;
 		font-size: 1.25rem;
+	}
+
+	.v .answers {
+		padding: 0;
+	}
+
+	.v :global(:is(.wide, .past)) {
+		--basis: 24rem;
+		--share: 2;
+	}
+
+	.v :global(.brief) {
+		--basis: 13rem;
+	}
+
+	.v :global(.panels) {
+		--beside: 18rem;
+		--beside-share: 2;
 	}
 
 	.v .blocked,
@@ -484,7 +524,7 @@
 		height: 1.125rem;
 	}
 
-	.v .past p {
+	.v .event p {
 		font-size: 1rem;
 	}
 
@@ -493,7 +533,7 @@
 		font-size: 1.1875rem;
 	}
 
-	.v :is(.facts, .links, .answers, .blocked, .thresholds, .past, .hint) :global(.mongol) {
+	.v :is(.facts, .links, .blocked, .thresholds, .event, .hint) :global(.mongol) {
 		--leading: 1.3;
 	}
 

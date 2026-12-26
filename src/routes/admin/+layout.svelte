@@ -24,6 +24,7 @@
 		PLACES.map(({ path, label }) => ({
 			href: localize(path),
 			label,
+			count: path === '/review' ? data.waiting || undefined : undefined,
 			current: path === '/admin' ? here === path : here === path || here.startsWith(path + '/')
 		}))
 	);
@@ -46,7 +47,7 @@
 	);
 </script>
 
-<Page title={m.admin}>
+<Page title={m.admin} stacked>
 	{#snippet head()}
 		<TabLinks label={m.admin_navLabel} {tabs} />
 	{/snippet}

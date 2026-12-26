@@ -18,12 +18,22 @@
 		head?: Snippet;
 		/** A small, dim title, over a list that speaks for itself. */
 		quiet?: boolean;
+		/** On the bichig site what `head` holds stands under the title: the page needs its width. */
+		stacked?: boolean;
 		/** Across, as wide as a form or a text is read. In bichig the window is filled from the left. */
 		narrow?: boolean;
 		children?: Snippet;
 	};
 
-	let { title, lead, head, quiet = false, narrow = false, children }: Props = $props();
+	let {
+		title,
+		lead,
+		head,
+		quiet = false,
+		stacked = false,
+		narrow = false,
+		children
+	}: Props = $props();
 
 	const vertical = isVertical();
 
@@ -34,7 +44,7 @@
 </script>
 
 <div
-	class={['page', vertical ? 'v' : 'h', quiet && 'quiet', narrow && 'narrow']}
+	class={['page', vertical ? 'v' : 'h', quiet && 'quiet', stacked && 'stacked', narrow && 'narrow']}
 	style:--title={vertical ? tall.toFixed(2) : undefined}
 	style:--lead={vertical && lead ? long.toFixed(2) : undefined}
 >
@@ -113,6 +123,14 @@
 		align-items: flex-start;
 		align-self: start;
 		gap: 0.75rem;
+	}
+
+	@media (width >= 48rem) {
+		.v.stacked header {
+			flex-direction: column;
+			gap: 1.75rem;
+			max-width: 6rem;
+		}
 	}
 
 	.v h1 {

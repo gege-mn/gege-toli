@@ -18,9 +18,10 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
 	import Field from '#lib/ui/Field.svelte';
-
 	import Notice from '#lib/ui/Notice.svelte';
 	import Page from '#lib/ui/Page.svelte';
+	import Panel from '#lib/ui/Panel.svelte';
+	import Panels from '#lib/ui/Panels.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import { sent } from '#lib/ui/submit.ts';
@@ -75,7 +76,6 @@
 <Page
 	title={vertical ? { text: data.base.bichig, twin: headword } : headword}
 	lead={m.ed_splitTitle}
-	narrow
 >
 	{#snippet head()}
 		<Act label={m.ed_backToEntry} href={localize(`/w/${data.id}`)} />
@@ -92,87 +92,115 @@
 	{:else}
 		{#if data.second}<Notice tone="info" text={m.ed_splitSecondNote} />{/if}
 
-		<form method="POST" action="?/split" novalidate use:enhance={sent()}>
+		<form class={[vertical && 'v']} method="POST" action="?/split" novalidate use:enhance={sent()}>
 			<input type="hidden" name="version" value={data.version} />
 			{#if errors.form}<Notice tone="error" text={errorText(errors.form)} />{/if}
 
-			<Field
-				id="move"
-				label={m.ed_moveCyrillic}
-				hint={m.ed_moveHint}
-				error={errorText(errors.parts)}
-				group
-			>
-				<ul>
-					{#each data.base.cyrillic as c (c)}
-						<li>
-							<Checkbox label={c} name="move" value={c} bind:checked={move[c]} lang="mn-Cyrl" />
-						</li>
-					{/each}
-				</ul>
-			</Field>
+			<Panels>
+				<Panel class="pick">
+					<div class="fields">
+						<Field
+							id="move"
+							label={m.ed_moveCyrillic}
+							hint={m.ed_moveHint}
+							error={errorText(errors.parts)}
+							group
+						>
+							<ul>
+								{#each data.base.cyrillic as c (c)}
+									<li>
+										<Checkbox
+											label={c}
+											name="move"
+											value={c}
+											bind:checked={move[c]}
+											lang="mn-Cyrl"
+										/>
+									</li>
+								{/each}
+							</ul>
+						</Field>
 
-			{#if data.base.misspellings}
-				<Field id="move-misspellings" label={m.ed_moveMisspellings} optional group>
-					<ul>
-						{#each data.base.misspellings as s (s.bichig)}
-							<li>
-								<Checkbox
-									label={vertical ? { text: s.bichig, twin: s.roman } : s.roman}
-									name="moveMisspelling"
-									value={s.bichig}
-									bind:checked={moveMs[s.bichig]}
+						{#if data.base.misspellings}
+							<Field id="move-misspellings" label={m.ed_moveMisspellings} optional group>
+								<ul>
+									{#each data.base.misspellings as s (s.bichig)}
+										<li>
+											<Checkbox
+												label={vertical ? { text: s.bichig, twin: s.roman } : s.roman}
+												name="moveMisspelling"
+												value={s.bichig}
+												bind:checked={moveMs[s.bichig]}
+											/>
+											{#if !vertical}
+												<span class="script" aria-hidden="true"><Spelling text={s.bichig} /></span>
+											{/if}
+										</li>
+									{/each}
+								</ul>
+							</Field>
+						{/if}
+
+						{#if base.kind !== 'name'}
+							<Select label={m.ed_splitKind} name="kind" options={wordKinds()} bind:value={kind} />
+							{#if kind !== 'proverb'}<PosFields bind:value={pos} />{/if}
+						{/if}
+					</div>
+				</Panel>
+
+				<div class="both">
+					<Panel title={m.ed_thisEntry} class="one">
+						<DiffView diff={fresh(parts.keep)} fresh skip={['bichig']} />
+					</Panel>
+					<Panel title={m.ed_newEntry} class="one">
+						<DiffView diff={fresh(parts.into)} fresh skip={['bichig']} />
+					</Panel>
+				</div>
+
+				{#snippet beside()}
+					<Panel title={m.ed_reason}>
+						<div class="fields given">
+							<TextArea
+								label={m.ed_reason}
+								name="reason"
+								value={back?.reason ?? ''}
+								hint={m.ed_whyHint}
+								titled
+								required
+								rows={2}
+								maxlength={1000}
+								error={errorText(errors.words)}
+							/>
+							<Checkbox
+								label={m.ed_splitConfirm}
+								name="confirm"
+								value="1"
+								required
+								error={errorText(errors.confirm)}
+							/>
+							<Button label={m.ed_splitSubmit} type="submit" variant="primary" />
+							<noscript>
+								<Button
+									label={m.ed_splitPreview}
+									type="submit"
+									formaction="?/preview"
+									formnovalidate
 								/>
-								{#if !vertical}
-									<span class="script" aria-hidden="true"><Spelling text={s.bichig} /></span>
-								{/if}
-							</li>
-						{/each}
-					</ul>
-				</Field>
-			{/if}
-
-			{#if base.kind !== 'name'}
-				<Select label={m.ed_splitKind} name="kind" options={wordKinds()} bind:value={kind} />
-				{#if kind !== 'proverb'}<PosFields bind:value={pos} />{/if}
-			{/if}
-
-			<div class="both">
-				<DiffView diff={fresh(parts.keep)} title={m.ed_thisEntry} fresh skip={['bichig']} />
-				<DiffView diff={fresh(parts.into)} title={m.ed_newEntry} fresh skip={['bichig']} />
-			</div>
-
-			<TextArea
-				label={m.ed_reason}
-				name="reason"
-				value={back?.reason ?? ''}
-				hint={m.ed_whyHint}
-				required
-				rows={2}
-				maxlength={1000}
-				error={errorText(errors.words)}
-			/>
-			<Checkbox
-				label={m.ed_splitConfirm}
-				name="confirm"
-				value="1"
-				required
-				error={errorText(errors.confirm)}
-			/>
-			<div class="send">
-				<Button label={m.ed_splitSubmit} type="submit" variant="primary" />
-				<noscript>
-					<Button label={m.ed_splitPreview} type="submit" formaction="?/preview" formnovalidate />
-				</noscript>
-			</div>
+							</noscript>
+						</div>
+					</Panel>
+				{/snippet}
+			</Panels>
 		</form>
 	{/if}
 </Page>
 
 <style>
-	form {
+	form,
+	.fields {
 		display: grid;
-		gap: 1.75rem;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.5rem;
 		min-width: 0;
 	}
 
@@ -200,12 +228,21 @@
 	.both {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
-		gap: 1.75rem;
+		gap: 1.25rem;
+		min-width: 0;
 	}
 
-	.send {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
+	/* On the bichig site each stands among the page's panels. */
+	.v .both {
+		display: contents;
+	}
+
+	.v :global(.pick) {
+		--basis: 24rem;
+		--share: 2;
+	}
+
+	.v :global(.one) {
+		--basis: 13rem;
 	}
 </style>

@@ -84,8 +84,8 @@
 		{@render rest()}
 	</fieldset>
 {:else}
-	<div class={['field', vertical && 'upright framed', className]}>
-		<label class="label" for={id}>{@render title()}</label>
+	<div class={['field', vertical && 'upright framed', titled && 'titled', className]}>
+		<label id="{id}-label" class={titled ? 'vh' : 'label'} for={id}>{@render title()}</label>
 		{@render rest()}
 	</div>
 {/if}
@@ -188,7 +188,7 @@
 
 	/* The label's strip and what is typed, under one edge, which lights up as a whole. */
 	.framed {
-		--tall: 5.25rem;
+		--tall: var(--field, 5.25rem);
 		gap: 0;
 	}
 
@@ -206,7 +206,7 @@
 		border-color: var(--color-ink);
 	}
 
-	.framed:has(> .control :global([aria-invalid='true']))::before {
+	.framed:has(> .control :global(:is([aria-invalid='true'], [data-wrong])))::before {
 		border-color: var(--color-danger);
 	}
 
@@ -233,17 +233,23 @@
 		display: grid;
 	}
 
-	.framed .control :global(:is(input, textarea)) {
+	.framed .control :global(:is(input:not([type='radio']), textarea)) {
 		min-height: var(--tall);
 		border: 0;
 		border-radius: 0 var(--radius-md) var(--radius-md) 0;
 		outline: 0;
 	}
 
-	.framed .control :global(input) {
+	.framed .control :global(input:not([type='radio'])) {
 		height: 100%;
 		padding-inline: 1rem;
 		font-size: 1.375rem;
+	}
+
+	/* A date with its time is long for a box that holds its label too. */
+	.framed .control :global(input[type='datetime-local']:not([type='radio'])) {
+		padding-inline: 0.625rem 0.375rem;
+		font-size: 1rem;
 	}
 
 	.framed .control :global(textarea) {
@@ -256,8 +262,16 @@
 		padding-top: 0.625rem;
 	}
 
+	.framed.titled .control {
+		grid-area: 1 / 1 / 2 / 3;
+	}
+
+	.framed.titled .control :global(:is(input, textarea)) {
+		border-radius: var(--radius-md);
+	}
+
 	.upright .under {
-		--down: 4.75rem;
+		--down: var(--under, 4.75rem);
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem 1.25rem;

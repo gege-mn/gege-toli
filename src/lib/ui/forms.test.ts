@@ -8,7 +8,7 @@ import Select from './Select.svelte';
 import Turnstile from './Turnstile.svelte';
 
 const options = [
-	{ value: 'named', label: m.account_displayNamed, hint: m.account_displayNamedHint },
+	{ value: 'named', label: m.account_displayNamed, hint: m.account_displaySwitch },
 	{ value: 'numbered', label: m.account_displayNumbered }
 ] as const;
 

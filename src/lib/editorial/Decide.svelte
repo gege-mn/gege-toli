@@ -80,7 +80,9 @@
 		const fold = down?.querySelector('details');
 		if (!fold) return;
 		fold.open = true;
-		const first = fold.querySelector<HTMLElement>('select, input[type="radio"]');
+		const first = fold.querySelector<HTMLElement>(
+			'select, button[popovertarget], input[type="radio"]'
+		);
 		if (first) show(first);
 	}
 </script>

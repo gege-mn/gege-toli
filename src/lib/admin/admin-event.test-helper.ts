@@ -15,7 +15,7 @@ export interface AdminRequest {
 	locale?: Locale;
 	params?: Record<string, string>;
 	/** Posted fields: the request is a form POST. */
-	form?: Record<string, string>;
+	form?: Record<string, string | readonly string[]>;
 	/** The session cookie's token, which signs the rollback's plan. */
 	session?: string;
 }

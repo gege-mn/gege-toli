@@ -9,7 +9,8 @@
 	import type { Label } from './words.ts';
 
 	type Props = {
-		title: Label;
+		/** None where what is in it says it alone, as a decision does. */
+		title?: Label;
 		/** Of its heading, one under the heading it stands under. */
 		level?: 2 | 3;
 		id?: string;
@@ -38,17 +39,23 @@
 	const vertical = isVertical();
 </script>
 
-<section class={['panel', vertical ? 'v' : 'h', className]} aria-labelledby={id}>
-	<div class="title">
-		{#if step !== undefined}
-			<span class="step" aria-hidden="true"><span class="figure">{step}</span></span>
-		{/if}
-		<svelte:element this={`h${level}`} {id}><Text of={title} /></svelte:element>
-		{@render aside?.()}
-	</div>
+<svelte:element
+	this={title ? 'section' : 'div'}
+	class={['panel', vertical ? 'v' : 'h', !title && 'bare', className]}
+	aria-labelledby={title ? id : undefined}
+>
+	{#if title}
+		<div class="title">
+			{#if step !== undefined}
+				<span class="step" aria-hidden="true"><span class="figure">{step}</span></span>
+			{/if}
+			<svelte:element this={`h${level}`} {id}><Text of={title} /></svelte:element>
+			{@render aside?.()}
+		</div>
+	{/if}
 	<div class="inside">{@render children()}</div>
 	{#if foot}<div class="foot">{@render foot()}</div>{/if}
-</section>
+</svelte:element>
 
 <style>
 	/* How much room it asks for among others in a row, and its share of what is left. */
@@ -110,6 +117,10 @@
 		padding: 1.25rem;
 	}
 
+	.v.bare {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+
 	.v .title {
 		flex-direction: column;
 		flex-wrap: nowrap;
@@ -146,6 +157,10 @@
 			grid-template-columns: auto minmax(0, 1fr);
 			gap: 1rem 0.875rem;
 			padding: 1rem 0.875rem;
+		}
+
+		.v.bare {
+			grid-template-columns: minmax(0, 1fr);
 		}
 
 		.v .foot {

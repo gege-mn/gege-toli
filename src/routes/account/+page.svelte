@@ -437,15 +437,11 @@
 	}
 
 	/* All in one band where the window is wide; a name being changed takes a band of its own. */
-	:global(.panels.h) > :global(.name:has(.stack > details[open])) {
-		grid-column: 1 / -1;
-	}
-
 	:global(.panels.v) > :global(.name) {
 		--basis: 24rem;
 	}
 
-	:global(.panels.v) > :global(.name:has(.stack > details[open])) {
+	:global(.panels) > :global(.name:has(.stack > details[open])) {
 		--basis: 100%;
 	}
 

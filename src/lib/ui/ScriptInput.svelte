@@ -2,8 +2,8 @@
 	// A field for one bichig spelling. The word stands large in its column and is written right
 	// there on a bichig keyboard, drawn under it for whoever has none, or beside it in romanization;
 	// each shows what the other writes. One line says whether it is right, with the fix. With `draft`
-	// it can be written from Cyrillic too, and is then not `valid` until it is confirmed. What few
-	// need is under "Details".
+	// it can be written from Cyrillic too, which comes first, since most know no romanization; it is
+	// then not `valid` until it is confirmed. What few need is under "Details".
 	import type { Locale } from '@gege-mn/gege-linter';
 	import { LAYOUTS, layoutById, normalizePaste } from '@gege-mn/typepad';
 	import { attachKeyboard } from '@gege-mn/typepad/dom';
@@ -58,6 +58,8 @@
 		level?: 2 | 3 | 4 | 5;
 		/** What stands there, faint, while nothing is typed. */
 		example?: string;
+		/** The word larger, where the form around it is about the word. */
+		large?: boolean;
 		/** What Enter does, where it is not to send the form around the field. */
 		onenter?: () => void;
 	};
@@ -78,6 +80,7 @@
 		labels = {},
 		level = 3,
 		example = 'mongγul bičig',
+		large = false,
 		onenter
 	}: Props = $props();
 
@@ -289,7 +292,7 @@
 	const invalid = (way: Mode) => (mode === way && status.tone === 'bad') || undefined;
 </script>
 
-<fieldset class={['script-input', 'field', vertical ? 'v' : 'h']} {disabled}>
+<fieldset class={['script-input', 'field', vertical ? 'v' : 'h', large && 'large']} {disabled}>
 	<legend><Text of={w('label')} /></legend>
 
 	<div class="body">
@@ -321,6 +324,21 @@
 			{@attach keyboard}></textarea>
 
 		<div class="modes">
+			{#if draft}
+				<ScriptDraft
+					{cyrillic}
+					{value}
+					{drafted}
+					wrong={hasError(list)}
+					labels={L}
+					{w}
+					onuse={(candidate: DraftCandidate) => {
+						setScript(candidate.script);
+						drafted = candidate;
+					}}
+					onconfirm={() => (drafted = null)}
+				/>
+			{/if}
 			<Segments options={ways} bind:value={mode} label={L.modeGroup} onchange={begin} />
 		</div>
 
@@ -381,22 +399,6 @@
 		</div>
 
 		<div class="more">
-			{#if draft}
-				<ScriptDraft
-					{cyrillic}
-					{value}
-					{drafted}
-					wrong={hasError(list)}
-					labels={L}
-					{w}
-					onuse={(candidate: DraftCandidate) => {
-						setScript(candidate.script);
-						drafted = candidate;
-					}}
-					onconfirm={() => (drafted = null)}
-				/>
-			{/if}
-
 			<Fold title={w('details')}>
 				<div class="details">
 					{#if mode === 'keyboard'}
@@ -453,22 +455,18 @@
 		min-width: 0;
 	}
 
-	/* What comes of a draft and the details, once open, take the width; until then one line does. */
 	.body > .more {
-		display: flex;
-		flex-wrap: wrap;
 		grid-column: 1 / -1;
-		align-items: flex-start;
-		gap: 0 1.5rem;
 		min-width: 0;
 	}
 
-	.more > :global([open]) {
-		flex-basis: 100%;
-	}
-
+	/* The three ways to write it, beside one another where there is room. */
 	.body > .modes {
 		grid-area: modes;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.5rem;
 	}
 
 	.body > .letters {
@@ -649,8 +647,33 @@
 		column-gap: 1rem;
 	}
 
-	.v .modes {
+	/* The word stands down the left of all that it is written with. */
+	.large {
+		--tall: 20rem;
+		--wide: 8rem;
+		--most: 3.75rem;
+	}
+
+	.v.large {
+		--tall: 26rem;
+		--wide: 8.5rem;
+		--most: 4rem;
+	}
+
+	.large .body {
+		grid-template:
+			'word modes modes' auto 'word roman roman' auto 'word letters letters' auto
+			'word notes more' 1fr 'keys keys keys' auto / auto minmax(0, 1fr) auto;
+	}
+
+	.large .body > .more:not(:has(> :global([open]))) {
+		grid-area: more;
+	}
+
+	.v .body > .modes {
 		--down: 6rem;
+		align-items: flex-start;
+		gap: 1rem;
 	}
 
 	.v .notes {
@@ -660,7 +683,6 @@
 
 	.v .body > .more {
 		--down: 9rem;
-		row-gap: 0.75rem;
 	}
 
 	.v :global(.hint),
@@ -681,7 +703,13 @@
 			--most: 2.5rem;
 		}
 
-		.body {
+		.large .body > .more:not(:has(> :global([open]))) {
+			grid-area: auto;
+			grid-column: 1 / -1;
+		}
+
+		.body,
+		.large .body {
 			grid-template:
 				'word modes' auto 'word roman' auto 'word notes' 1fr 'keys keys' auto /
 				auto minmax(0, 1fr);

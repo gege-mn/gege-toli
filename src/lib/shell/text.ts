@@ -99,7 +99,6 @@ const ROMAN = {
 	ed_changesNothing: 'yaγu-ču öγerečilekü ügei', // Юу ч өөрчлөхгүй
 	ed_restores: 'küčün ügei boluγsan üge-yi sergügen-e', // Хүчингүй болсон үгийг сэргээнэ
 	ed_wordsAdd: 'tailburi bičikü', // Тайлбар бичих
-	account_nameRule: 'mongγul bičig-iyer ǰabal bičin-e, khirill, latin-iyar bičikü ni tan-u dur-a.', // Монгол бичгээр заавал бичнэ, кирилл, латинаар бичих нь таны дур.
 	account_sessions: 'nebterelte', // Нэвтрэлт
 	log_checkHint: 'kötüči tan-u {size} fayil tataγad qesi büri-yi daqin bodun-a.', // Хөтөч тань {size} файл татаад хэш бүрийг дахин бодно.
 	log_checkNone: 'silγaqu fayil qaraqan alaγ-a.', // Шалгах файл хараахан алга.
@@ -116,6 +115,8 @@ const ROMAN = {
 	info_dlFields: 'talabur-ud', // Талбарууд
 	info_dlId: 'd1uγar', // Дугаар
 	ed_wordOrName: 'üge üü, ner-e üü?', // Үг үү, нэр үү?
+	ed_partSpelling: 'bičilγe', // Бичлэг
+	ed_partAbout: 'üγe-yin tuqai', // Үгийн тухай
 	ed_aWord: 'üge', // Үг
 	ed_aName: 'onuγaγsan ner-e', // Оноосон нэр
 	ed_namesNone: 'ner-e bisi', // Нэр биш
@@ -129,7 +130,6 @@ const ROMAN = {
 	ed_addShort: 'tobčilal nemekü', // Товчлол нэмэх
 	ed_shortHint: 'talabur büri-tü nigen tobčilal, ǰišiy-e ni {example}.', // Талбар бүрт нэг товчлол, жишээ нь {example}.
 	ed_enHint: 'ǰöbqen γaǰar, baiγululγ-a, ner-e tomiyan-du bičin-e.', // Зөвхөн газар, байгууллага, нэр томьёонд бичнэ.
-	admin_fieldShortHint: 'mör büri-tü nigen tobčilal.', // Мөр бүрт нэг товчлол.
 	ed_fewHave: 'tobčilal, angγli ner-e, buruγu bičilge', // Товчлол, англи нэр, буруу бичлэг
 	ed_moveHint: 'songγuγ-a ügei ni ene ügen-dü üleden-e.', // Сонгоогүй нь энэ үгэнд үлдэнэ.
 	ed_splitKind: 'sin-e üge-yin törül', // Шинэ үгийн төрөл
@@ -430,13 +430,6 @@ const ROMAN = {
 	admin_waitingHint: 'öγer-e rēdakht1or sanal-un qaγudasun-du ǰöbsiyerečü bolun-a.', // Өөр редактор саналын хуудсанд зөвшөөрч болно.
 	admin_acceptedBy: 'küliyen abuγsan', // Хүлээн авсан:
 	admin_editTitle: 'ǰasaqu', // Засах
-	admin_fieldCyrillic: 'khirill', // Кирилл
-	admin_fieldCyrillicHint: 'mör büri-tü niγen bičilγe. eqin-ü ni toluγai üγe.', // Мөр бүрт нэг бичлэг. Эхнийх нь толгой үг.
-	admin_fieldKind: 'törül', // Төрөл
-	admin_fieldMisspellings: 'buruγu bičilγe', // Буруу бичлэг
-	admin_fieldMisspellingsHint: 'γaliγ-iyar, mör büri-tü niγen.', // Галигаар, мөр бүрт нэг.
-	admin_fieldUnstableN: 'toγtaburi üγei n', // Тогтворгүй н
-	admin_fieldUnstableNHint: 'ečüs-ün n γarču, γegdedeg.', // Эцсийн н гарч, гээгддэг.
 	admin_fieldReplacedBy: 'orun-a ni oruγsan üge', // Оронд нь орсон үг
 	admin_fieldReplacedByHint:
 		'orun-a ni oruγsan üge-yin toγ-a-yi bičin-e. baiqu ügei bol qoγusun üldegen-e.', // Оронд нь орсон үгийн дугаарыг бичнэ. Байхгүй бол хоосон үлдээнэ.
@@ -698,8 +691,6 @@ const ROMAN = {
 	account_guess: 'taγamaγ. üsüg büri-yi šalγaγarai.', // Таамаг. Үсэг бүрийг шалгаарай.
 	account_byHand: 'mongγul bičig-iyer bičikü', // Монгол бичгээр бичих
 	account_moreNames: 'uruγ-un obuγ, dumda ner-e', // Ургийн овог, дунд нэр
-	account_fatherOrFamily:
-		'ečige-yin ner-e, uruγ-un obuγ-un ali nige-yi esebel qoyaγula-yi ni bičin-e.', // Эцгийн нэр, ургийн овгийн аль нэгийг эсвэл хоёуланг нь бичнэ.
 	account_inBichig: 'mongγul bičig-iyer', // Монгол бичгээр
 	account_inCyrillic: 'khirill-iyer', // Кириллээр
 	account_inLatin: 'latin-iyar', // Латинаар
@@ -714,8 +705,6 @@ const ROMAN = {
 		'khirill, latin ner-e mongγul bičig-ün ner-e-tei adali kesüg-tei bain-a. ǰisiy-e ni, mongγul bičig-iyer ečige-yin ner-e-ben bičigsen bol khirill-iyer-čü bičin-e.', // Кирилл, латин нэр монгол бичгийн нэртэй ижил хэсэгтэй байна. Жишээ нь, монгол бичгээр эцгийн нэрээ бичсэн бол кириллээр ч бичнэ.
 	account_errorInvalid: 'ner-e-yi ingǰü qadaγalaǰu čidaγsan ügei. kesüg büri-yi silγan-a uu.', // Нэрийг ингэж хадгалж чадсангүй. Хэсэг бүрийг шалгана уу.
 	account_errorForm: 'temdeglegsen talbur-i ǰasan-a uu.', // Тэмдэглэсэн талбарыг засна уу.
-	account_preview: 'ner-e tan-u ingǰü qaraγdan-a', // Нэр тань ингэж харагдана
-	account_previewEmpty: 'ner-e-ben bičibel ende qaraγdan-a.', // Нэрээ бичвэл энд харагдана.
 	account_termsShort: 'nöküčel-ün tobči', // Нөхцөлийн товч
 	account_termsLicence:
 		'oruγuluγsan bükü ǰüil-iyen ken bükün-dü CC BY 4.0 licēn1z-iyer olγun-a. egün-i bučaγaǰu abqu arγ-a ügei.', // Оруулсан бүх зүйлээ хэн бүхэнд CC BY 4.0 лицензээр олгоно. Үүнийг буцааж авах аргагүй.
@@ -727,10 +716,7 @@ const ROMAN = {
 	account_termsRequired: 'ürgülǰilegülkü bol egün-i čaγtalan-a uu.', // Үргэлжлүүлэх бол үүнийг чагтална уу.
 	account_display: 'yaγakiǰu qaraγdaqu bui?', // Яаж харагдах вэ?
 	account_displayNamed: 'ner-e-ber-iyen', // Нэрээрээ
-	account_displayNamedHint:
-		'oruγuluγsan ǰüil-ün qaǰaγu-dur ner-e tan-u sayit, öggügdel-dü qaraγdan-a.', // Оруулсан зүйлийн хажууд нэр тань сайт, өгөгдөлд харагдана.
 	account_displayNumbered: 'd1uγar-iyar-iyan', // Дугаараараа
-	account_displayNumberedHint: 'd1uγar tan-u ner-e-yin orun-du qaraγdan-a.', // Дугаар тань нэрийн оронд харагдана.
 	account_displaySwitch:
 		'küsegsen üy-e-dü-ben soliǰu bolun-a. emün-e tataǰu abuγsan qaγulbur-tu qaγučin-iyar-iyan üleden-e.', // Хүссэн үедээ сольж болно. Өмнө татаж авсан хуулбарт хуучнаараа үлдэнэ.
 	account_setupDecline: 'nöküčel-i ǰöbsiyerekü ügei bol büridkel-iyen usadqaǰu bolun-a', // Нөхцөлийг зөвшөөрөхгүй бол бүртгэлээ устгаж болно
@@ -870,7 +856,6 @@ const ROMAN = {
 	ed_hide: 'niγuqu', // Нуух
 	ed_show: 'daqin qaraγulqu', // Дахин харуулах
 	ed_hidden: 'qinaγči niγuγsan.', // Хянагч нуусан.
-	ed_decision: 'siidbüri', // Шийдвэр
 	ed_decidedBy: 'siidüγsen', // Шийдсэн
 	ed_secondBy: 'ǰöbsiyereγsen', // Зөвшөөрсөн
 	ed_acceptedAs: 'üγe-yin tölüb', // Үгийн төлөв

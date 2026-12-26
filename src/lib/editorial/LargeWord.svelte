@@ -11,6 +11,7 @@
 	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import { hyphenated } from '#lib/ui/hyphen.ts';
+	import { inSight } from '#lib/ui/in-sight.ts';
 	import Compared from './Compared.svelte';
 	import type { Proposal } from './diff.ts';
 
@@ -25,6 +26,8 @@
 		definitions?: readonly Definition[];
 		/** A spelling found wrong. */
 		wrong?: boolean;
+		/** The word small, over a form that shows it large again. */
+		compact?: boolean;
 		/** Over the headword: what the word is doing here. */
 		over?: Snippet;
 		aside?: Snippet;
@@ -40,6 +43,7 @@
 		level = 1,
 		definitions = [],
 		wrong = false,
+		compact = false,
 		over,
 		aside,
 		children,
@@ -55,7 +59,7 @@
 </script>
 
 <!-- eslint-disable svelte/no-useless-mustaches -- Svelte trims the spaces at an element's ends -->
-<div class={['large', vertical ? 'v' : 'h', aside && 'beside', was && 'two']}>
+<div class={['large', vertical ? 'v' : 'h', aside && 'beside', was && 'two', compact && 'compact']}>
 	<div class={['word', wrong && 'wrong']}>
 		{#if was}
 			<Compared before={was} after={word} columns={3} />
@@ -85,7 +89,7 @@
 		<div class="means"><Meanings {definitions} open={3} /></div>
 	{/if}
 	{#if children}<div class="body">{@render children()}</div>{/if}
-	{#if aside}<div class="aside">{@render aside()}</div>{/if}
+	{#if aside}<div class="aside" {@attach inSight}>{@render aside()}</div>{/if}
 	{#if more}<div class="more">{@render more()}</div>{/if}
 </div>
 
@@ -122,6 +126,15 @@
 		display: grid;
 		justify-items: center;
 		color: var(--color-ink);
+	}
+
+	.compact .word {
+		--max: 4.5rem;
+		--room: 13rem;
+		--across: 9rem;
+		container-type: normal;
+		position: static;
+		min-width: 5rem;
 	}
 
 	.wrong {
@@ -198,7 +211,7 @@
 
 	.aside {
 		position: sticky;
-		top: 1.5rem;
+		top: min(1.5rem, calc(100dvh - 1.5rem - var(--tall, 0px)));
 		grid-area: aside;
 		align-self: start;
 		min-width: 0;
@@ -257,6 +270,10 @@
 		min-width: 0;
 	}
 
+	.v.compact .body > :global(.notice) {
+		flex: 0 1 auto;
+	}
+
 	@media (width >= 75rem) {
 		.v {
 			column-gap: 2.5rem;
@@ -298,8 +315,25 @@
 
 	/* A phone on its side: what is done with the word needs the width more than the word does. */
 	@media (48rem <= width < 60rem) {
-		.v.large:not(.two) {
+		.v.large:not(.two, .compact) {
 			grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+		}
+	}
+
+	@media (width >= 48rem) {
+		.large.compact {
+			grid-template-columns: auto minmax(0, 1fr);
+		}
+	}
+
+	/* Across, what is done with it is as wide as the last panel of the form under it. */
+	@media (width >= 75rem) {
+		.beside.compact {
+			grid-template-columns: auto minmax(0, 1fr) calc((100% - 1.25rem) / 2.7);
+		}
+
+		.v.beside.compact {
+			grid-template-columns: auto minmax(0, 1fr) minmax(17rem, 19rem);
 		}
 	}
 

@@ -219,9 +219,11 @@
 		font-size: 1.1875rem;
 		font-weight: 400;
 		line-height: 1.4;
+		white-space: normal;
 	}
 
 	.upright :global(.mongol) {
+		--down: 13rem;
 		--leading: 1.4;
 	}
 

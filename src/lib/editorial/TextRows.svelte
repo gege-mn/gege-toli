@@ -1,13 +1,14 @@
 <script lang="ts">
 	// A list of Cyrillic to type, a field each. One can be added, and all but the last taken out;
-	// where the first leads the rest (`ordered`), each can be moved up and down. Without JavaScript
-	// there are two spare fields instead.
+	// where the first leads the rest (`ordered`), each can be moved up and down, and the hint, which
+	// says so, waits until there are two. Without JavaScript there are two spare fields instead.
 	import { tick } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import Act from '#lib/ui/Act.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Field from '#lib/ui/Field.svelte';
 	import Input from '#lib/ui/Input.svelte';
+	import Text from '#lib/ui/Text.svelte';
 	import { spoken, type Label } from '#lib/ui/words.ts';
 
 	type Props = {
@@ -26,6 +27,7 @@
 
 	const id = $props.id();
 	let list = $state<HTMLOListElement>();
+	const told = $derived(!ordered || rows.length > 1);
 
 	async function focus(i: number) {
 		await tick();
@@ -48,7 +50,7 @@
 	}
 </script>
 
-<Field {id} {label} {hint} {error} group>
+<Field {id} {label} hint={told ? hint : undefined} {error} group>
 	{#snippet children({ describedby, invalid }: { describedby?: string; invalid: boolean })}
 		{@const field = {
 			name,
@@ -101,6 +103,7 @@
 				<li><Input {...field} /></li>
 				<li><Input {...field} /></li>
 			</ol>
+			{#if hint && !told}<p><Text of={hint} /></p>{/if}
 		</noscript>
 	{/snippet}
 	{#snippet after()}
@@ -125,6 +128,12 @@
 
 	noscript ol {
 		margin-top: 0.5rem;
+	}
+
+	p {
+		margin: 0.5rem 0 0;
+		color: var(--color-dim);
+		font-size: 0.9375rem;
 	}
 
 	@media (scripting: none) {

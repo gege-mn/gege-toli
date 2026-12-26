@@ -9,6 +9,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import { roleLabel } from '#lib/ui/format.ts';
+	import Panel from '#lib/ui/Panel.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -53,25 +54,27 @@
 <section class={['people', vertical ? 'v' : 'h']} aria-labelledby="people-title">
 	<h2 id="people-title" class="vh"><Text of={m.admin_peopleTitle} /></h2>
 
-	<form method="GET" action={localize('/admin/people')} role="search">
-		<TextField
-			label={m.admin_searchLabel}
-			hint={m.admin_searchHint}
-			name="q"
-			type="search"
-			value={data.filter.q}
-			lang="mn-Cyrl"
-			autocomplete="off"
-		/>
-		<Select label={m.admin_filterRole} name="role" options={roles} value={data.filter.role} />
-		<Select
-			label={m.admin_filterBlock}
-			name="blocked"
-			options={blocks}
-			value={data.filter.blocked}
-		/>
-		<Button label={m.admin_search} type="submit" variant="primary" />
-	</form>
+	<Panel>
+		<form method="GET" action={localize('/admin/people')} role="search">
+			<TextField
+				label={m.admin_searchLabel}
+				hint={m.admin_searchHint}
+				name="q"
+				type="search"
+				value={data.filter.q}
+				lang="mn-Cyrl"
+				autocomplete="off"
+			/>
+			<Select label={m.admin_filterRole} name="role" options={roles} value={data.filter.role} />
+			<Select
+				label={m.admin_filterBlock}
+				name="blocked"
+				options={blocks}
+				value={data.filter.blocked}
+			/>
+			<Button label={m.admin_search} type="submit" variant="primary" />
+		</form>
+	</Panel>
 
 	{#if data.people.length === 0}
 		<EmptyState
@@ -114,6 +117,7 @@
 <style>
 	.people {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 2.25rem;
 	}
 
@@ -156,10 +160,6 @@
 		text-align: end;
 	}
 
-	.h {
-		max-width: 58rem;
-	}
-
 	.h form {
 		display: grid;
 		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
@@ -174,7 +174,7 @@
 
 	.h li {
 		display: grid;
-		grid-template-columns: minmax(0, 20rem) minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, 26rem) minmax(0, 1fr) auto;
 		gap: 0.125rem 1.5rem;
 		align-items: baseline;
 		padding-block: 0.75rem;

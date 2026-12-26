@@ -20,6 +20,8 @@
 	import Figure from '#lib/ui/Figure.svelte';
 	import { moment, sayFigures, sayNumber, sayNumbered, termLabel } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
+	import Panel from '#lib/ui/Panel.svelte';
+	import Panels from '#lib/ui/Panels.svelte';
 	import Part from '#lib/ui/Part.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
@@ -88,10 +90,10 @@
 
 {#snippet hint(text: Message)}<p class="hint"><Text of={text} /></p>{/snippet}
 
-<div class={['steps', vertical && 'v']}>
+<div class={['steps', vertical ? 'v' : 'h']}>
 	{#if data.done}
 		{@const done = data.done}
-		<Part title={m.admin_rollbackTitle}>
+		<Panel title={m.admin_rollbackTitle}>
 			<div class="step">
 				<Notice tone="success" text={m.admin_rollbackDone} live />
 				{@render whose(done.of, data.names[done.of], done.from, done.to)}
@@ -105,10 +107,6 @@
 						{ label: m.admin_rollbackEventsSkipped, count: done.skipped.length }
 					].filter((fact) => fact.count > 0)}
 				/>
-				<p class="links">
-					<a href={localize(`/log/${done.event}`)}><Text of={m.admin_rollbackEvent} /></a>
-					<a href={localize('/admin/rollback')}><Text of={m.admin_rollbackAnother} /></a>
-				</p>
 				{#if done.entries.length > 0}
 					<Part title={m.admin_rollbackEntriesChanged} level={3} small>
 						<ul class="numbers">
@@ -126,12 +124,16 @@
 						<p class="numbers">{@render numbers(done.suggestions, 'suggestions')}</p>
 					</Part>
 				{/if}
+				<p class="links">
+					<a href={localize(`/log/${done.event}`)}><Text of={m.admin_rollbackEvent} /></a>
+					<a href={localize('/admin/rollback')}><Text of={m.admin_rollbackAnother} /></a>
+				</p>
 			</div>
-		</Part>
+		</Panel>
 	{:else}
-		<Part title={m.admin_rollbackTitle}>
+		<Panel title={m.admin_rollbackTitle} step={1}>
 			<div class="step">
-				{@render hint(m.admin_rollbackLead)}
+				{#if !plan}{@render hint(m.admin_rollbackLead)}{/if}
 				<form method="GET" action={localize('/admin/rollback')} class="ask">
 					<TextField
 						label={m.admin_rollbackWho}
@@ -144,26 +146,28 @@
 						value={data.ask.of}
 						error={data.invalid.includes('of') ? m.admin_rollbackWhoInvalid : undefined}
 					/>
-					<div class="window">
-						<TextField
-							label={m.admin_rollbackFrom}
-							name="from"
-							type="datetime-local"
-							required
-							value={ulaanbaatarField(data.ask.from)}
-							error={data.invalid.includes('from') ? m.admin_rollbackTimeInvalid : undefined}
-						/>
-						<TextField
-							label={m.admin_rollbackTo}
-							name="to"
-							type="datetime-local"
-							required
-							value={ulaanbaatarField(data.ask.to)}
-							error={data.invalid.includes('to') ? m.admin_rollbackTimeInvalid : undefined}
-						/>
-						{@render hint(m.admin_rollbackTimeHint)}
-					</div>
-					<Button label={m.admin_rollbackDry} type="submit" variant="primary" />
+					<TextField
+						label={m.admin_rollbackFrom}
+						hint={m.admin_rollbackTimeHint}
+						name="from"
+						type="datetime-local"
+						required
+						value={ulaanbaatarField(data.ask.from)}
+						error={data.invalid.includes('from') ? m.admin_rollbackTimeInvalid : undefined}
+					/>
+					<TextField
+						label={m.admin_rollbackTo}
+						name="to"
+						type="datetime-local"
+						required
+						value={ulaanbaatarField(data.ask.to)}
+						error={data.invalid.includes('to') ? m.admin_rollbackTimeInvalid : undefined}
+					/>
+					<Button
+						label={m.admin_rollbackDry}
+						type="submit"
+						variant={plan ? undefined : 'primary'}
+					/>
 				</form>
 				{#if data.locked}<Notice tone="warning" text={m.admin_rollbackLocked} />{/if}
 				{#if data.refused}
@@ -173,88 +177,11 @@
 					<Refusal code={failed.code} problems={failed.problems} />
 				{/if}
 			</div>
-		</Part>
+		</Panel>
 
 		{#if plan && view}
-			<Part title={m.admin_rollbackPlanTitle} id="plan-title">
-				<div class="step">
-					{#if data.subject}
-						{@render whose(data.subject.id, data.subject.name, plan.from, plan.to)}
-					{/if}
-					{#if view.problems.length > 0}
-						<Refusal code="invalid" problems={view.problems} />
-					{/if}
-					{#if nothing}
-						<EmptyState title={m.admin_rollbackNothing} />
-					{:else}
-						<Facts facts={parts} />
-						{#if view.restore.length === 0}
-							<EmptyState quiet title={m.admin_rollbackNoRestore} />
-						{/if}
-					{/if}
-
-					{#each parts as part (part.id)}
-						<Part title={part.label} level={3} small id="{part.id}-title">
-							{#snippet aside()}<Figure of={sayNumber(part.count)} />{/snippet}
-							{#if part.id === 'restore'}
-								{@render hint(m.admin_rollbackRestoreHint)}
-								<Rows beside>
-									{#each view.restore as r (r.now.id)}
-										<li>
-											<PlanItem now={r.now} after={r.created ? undefined : r.after}>
-												{#if r.created}<p><Text of={m.admin_rollbackCreated} /></p>{/if}
-												{@render events(m.admin_rollbackUndoes, r.events)}
-											</PlanItem>
-										</li>
-									{/each}
-								</Rows>
-							{:else if part.id === 'skipped'}
-								{@render hint(m.admin_rollbackSkippedHint)}
-								<Rows beside>
-									{#each view.skipped as s, i (i)}
-										<li>
-											<PlanItem now={s.now}>
-												<p>
-													<Text
-														of={s.why === 'confirmed'
-															? m.admin_rollbackWhyConfirmed
-															: m.admin_rollbackWhyLater}
-													/>
-												</p>
-												{@render events(m.admin_rollbackLeaves, s.events)}
-												{#if s.later.length > 0}
-													{@render events(m.admin_rollbackLater, s.later)}
-												{/if}
-											</PlanItem>
-										</li>
-									{/each}
-								</Rows>
-							{:else if part.id === 'unchanged'}
-								{@render hint(m.admin_rollbackUnchangedHint)}
-								<Rows beside>
-									{#each view.unchanged as u, i (i)}
-										<li>
-											<PlanItem now={u.now}>
-												<p class="events">{@render numbers(u.events, 'log')}</p>
-											</PlanItem>
-										</li>
-									{/each}
-								</Rows>
-							{:else if part.id === 'suggestions'}
-								{@render hint(m.admin_rollbackSuggestionsHint)}
-								<p class="numbers">{@render numbers(view.suggestions, 'suggestions')}</p>
-							{:else if part.id === 'comments'}
-								{@render hint(m.admin_rollbackCommentsHint)}
-							{:else}
-								{@render hint(m.admin_rollbackRequestsHint)}
-							{/if}
-						</Part>
-					{/each}
-				</div>
-			</Part>
-
-			{#if runnable}
-				<Part title={m.admin_rollbackRunTitle} id="run-title">
+			{#snippet run()}
+				<Panel title={m.admin_rollbackRunTitle} id="run-title" step={3}>
 					<Confirm
 						id="run"
 						action={runAction}
@@ -282,8 +209,89 @@
 							{/if}
 						{/snippet}
 					</Confirm>
-				</Part>
-			{/if}
+				</Panel>
+			{/snippet}
+
+			<Panels beside={runnable ? run : undefined}>
+				<Panel title={m.admin_rollbackPlanTitle} id="plan-title" step={2} class="plan">
+					<div class="step">
+						<div class="sum">
+							{#if data.subject}
+								{@render whose(data.subject.id, data.subject.name, plan.from, plan.to)}
+							{/if}
+							{#if nothing}
+								<EmptyState title={m.admin_rollbackNothing} />
+							{:else}
+								<Facts facts={parts} />
+								{#if view.restore.length === 0}
+									<EmptyState quiet title={m.admin_rollbackNoRestore} />
+								{/if}
+							{/if}
+						</div>
+						{#if view.problems.length > 0}
+							<Refusal code="invalid" problems={view.problems} />
+						{/if}
+
+						{#each parts as part (part.id)}
+							<Part title={part.label} level={3} small id="{part.id}-title">
+								{#snippet aside()}<Figure of={sayNumber(part.count)} />{/snippet}
+								{#if part.id === 'restore'}
+									{@render hint(m.admin_rollbackRestoreHint)}
+									<Rows beside>
+										{#each view.restore as r (r.now.id)}
+											<li>
+												<PlanItem now={r.now} after={r.created ? undefined : r.after}>
+													{#if r.created}<p><Text of={m.admin_rollbackCreated} /></p>{/if}
+													{@render events(m.admin_rollbackUndoes, r.events)}
+												</PlanItem>
+											</li>
+										{/each}
+									</Rows>
+								{:else if part.id === 'skipped'}
+									{@render hint(m.admin_rollbackSkippedHint)}
+									<Rows beside>
+										{#each view.skipped as s, i (i)}
+											<li>
+												<PlanItem now={s.now}>
+													<p>
+														<Text
+															of={s.why === 'confirmed'
+																? m.admin_rollbackWhyConfirmed
+																: m.admin_rollbackWhyLater}
+														/>
+													</p>
+													{@render events(m.admin_rollbackLeaves, s.events)}
+													{#if s.later.length > 0}
+														{@render events(m.admin_rollbackLater, s.later)}
+													{/if}
+												</PlanItem>
+											</li>
+										{/each}
+									</Rows>
+								{:else if part.id === 'unchanged'}
+									{@render hint(m.admin_rollbackUnchangedHint)}
+									<Rows beside>
+										{#each view.unchanged as u, i (i)}
+											<li>
+												<PlanItem now={u.now}>
+													<p class="events">{@render numbers(u.events, 'log')}</p>
+												</PlanItem>
+											</li>
+										{/each}
+									</Rows>
+								{:else if part.id === 'suggestions'}
+									{@render hint(m.admin_rollbackSuggestionsHint)}
+									<p class="numbers">{@render numbers(view.suggestions, 'suggestions')}</p>
+								{:else if part.id === 'comments'}
+									{@render hint(m.admin_rollbackCommentsHint)}
+								{:else}
+									{@render hint(m.admin_rollbackRequestsHint)}
+								{/if}
+							</Part>
+						{/each}
+					</div>
+				</Panel>
+			</Panels>
 		{/if}
 	{/if}
 </div>
@@ -293,11 +301,11 @@
 	.step {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		gap: 3rem;
+		gap: 1.25rem;
 	}
 
 	.step {
-		gap: 1.75rem;
+		gap: 1.5rem;
 	}
 
 	p {
@@ -313,6 +321,11 @@
 		color: var(--color-acc);
 	}
 
+	.sum {
+		display: grid;
+		gap: 0.5rem;
+	}
+
 	.hint {
 		max-width: 40rem;
 		color: var(--color-dim);
@@ -324,26 +337,26 @@
 		margin-top: 1rem;
 	}
 
-	.ask,
-	.window {
+	.ask {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: 1.25rem;
-		max-width: 40rem;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+		gap: 1.25rem 1rem;
 	}
 
-	.ask > :global(.button) {
+	/* Level with the fields, under their labels. */
+	.h .ask > :global(.button) {
+		align-self: start;
 		justify-self: start;
 	}
 
-	.window {
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-		gap: 0.75rem 1.25rem;
-	}
+	@media (width >= 64rem) {
+		.ask {
+			grid-template-columns: minmax(9rem, 1fr) repeat(2, minmax(15rem, 1fr)) auto;
+		}
 
-	.window > .hint {
-		grid-column: 1 / -1;
-		font-size: 0.9375rem;
+		.h .ask > :global(.button) {
+			margin-top: calc(0.9375rem * 1.45 + 0.375rem);
+		}
 	}
 
 	.whose,
@@ -395,8 +408,39 @@
 		font-size: 1.1875rem;
 	}
 
-	.v .window {
-		grid-template-columns: minmax(0, 1fr);
+	.v .ask > :global(.button) {
+		justify-self: start;
+	}
+
+	.v :global(.plan) {
+		--basis: 34rem;
+		--share: 3;
+	}
+
+	/* What a part is, then what is in it, beside it where there is room. */
+	.v :global(.plan .part > .inside) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.25rem 1.75rem;
+	}
+
+	.v :global(.plan .part > .inside > ul) {
+		flex: 1 1 min(100%, 24rem);
+		margin: 0;
+	}
+
+	.v .hint + .numbers {
+		margin: 0;
+	}
+
+	.v .sum {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.25rem 2rem;
+	}
+
+	.v :global(.panels) {
+		--beside: 20rem;
 	}
 
 	.v :is(.whose, .events, .links, .numbers, .numbers li) {
