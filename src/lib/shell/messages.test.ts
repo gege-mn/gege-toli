@@ -80,7 +80,6 @@ const PARAMS: Record<string, string[]> = {
 	seo_historyDescription: ['cyrillic'],
 	seo_logEventTitle: ['n'],
 	seo_logEventDescription: ['n'],
-	word_cpFvs: ['n'],
 	search_suggestCount: ['count'],
 	changes_began: ['count'],
 	log_checkHint: ['size'],

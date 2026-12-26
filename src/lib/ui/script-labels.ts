@@ -64,7 +64,6 @@ function labelsIn(locale: Locale): Partial<ScriptInputLabels> {
 		layout: m.scriptInput_layout({}, v),
 		layoutName: (id, name) => LAYOUT[id]?.({}, v) ?? name,
 		layoutSystem: m.scriptInput_layoutSystem({}, v),
-		codePoints: m.scriptInput_codePoints({}, v),
 		checks: m.scriptInput_checks({}, v),
 		clean: m.scriptInput_clean({}, v),
 		severity: {

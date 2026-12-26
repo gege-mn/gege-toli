@@ -19,7 +19,7 @@
 	"scripts": {
 		"dev": "pnpm run messages && vite dev",
 		"build": "pnpm run messages && wrangler types && vite build",
-		"preview": "wrangler dev --port 4173 --var ORIGIN:http://localhost:4173",
+		"preview": "wrangler dev --port 4173 --infer-origin-from-routes=false --var ORIGIN:http://localhost:4173",
 		"prepare": "svelte-kit sync || echo ''",
 		"check": "pnpm run messages && wrangler types && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "pnpm run messages && wrangler types && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",

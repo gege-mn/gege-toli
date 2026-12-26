@@ -45,7 +45,9 @@ any code that departs from it.
   it) and `pnpm run preview` (`wrangler dev`), with `ORIGIN`
   `http://localhost:5173`. `preview` serves on 4173 and passes
   `--var ORIGIN:http://localhost:4173`, so its links, passkeys, sitemap,
-  robots.txt and feed name the port it is on.
+  robots.txt and feed name the port it is on. Every `wrangler dev` here takes
+  `--infer-origin-from-routes=false`: without it each request comes to the site
+  as one to toli.gege.mn (`routes`), which it redirects to localhost for ever.
 - Development is `ORIGIN` being plain http on localhost (`isDevelopment` in
   `auth/origin.ts`). It alone gives Turnstile's test keys (and skips the
   hostname check), prints sign-in links and passkey notices in the terminal
@@ -1449,8 +1451,8 @@ the history.
 - **The word** (`src/lib/entry/Entry.svelte`) stands at the left with nothing round
   it, and beside it its Cyrillic, what it is in a line (`facts.ts`), its meanings
   (`Meanings`, five senses open, the rest under one line), what can be done with
-  it, and `Details`: how far the spelling can be trusted and who checked it, the
-  letters one by one, how it is often mistyped, how to cite it, its history. A
+  it, and `Details`: how far the spelling can be trusted and who checked it, its
+  romanization, which spells every letter and mark, how it is often mistyped, how to cite it, its history. A
   rejected spelling stands dim and struck beside the right one, which it leads to.
   It is the home page too, where the word is today's. A person's name says how
   many bear it and nothing of trust, and is never framed: a framed name can
@@ -1483,8 +1485,8 @@ the history.
   none), or beside it in romanization, each showing what the other writes. One line
   says whether it is right, with the fix. With `draft` it can be written from
   Cyrillic, and is then not valid until it is confirmed. A spelling looked at
-  closely, letter by letter and all the linter has to say of it, is under
-  "Details" (`ScriptDetails`).
+  closely, with all the linter has to say of it, is under "Details"
+  (`ScriptDetails`).
 - **What changed** in a spelling is two spellings side by side at one size, the old
   one dim, the letters where they part marked in both (`Compared`, `marked.ts`), each
   over its romanization, since many letters are drawn alike.

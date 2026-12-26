@@ -62,6 +62,7 @@ test.beforeAll(async () => {
 		'pnpm',
 		[
 			...['wrangler', 'dev', '--port', String(port), '--inspector-port', String(await freePort())],
+			'--infer-origin-from-routes=false',
 			...['--persist-to', dir, '--var', `ORIGIN:${site}`]
 		],
 		{ stdio: ['ignore', 'pipe', 'pipe'], detached: true }

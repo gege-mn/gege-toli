@@ -141,7 +141,10 @@ describe('the page of an entry', () => {
 		expect(folded).toContain('<span class="vh">Wrong: eyimü</span>');
 		expect(folded).toMatch(/ᠡ&#x200D;<span class="differs">&#x200D;ᠶ/);
 		expect(folded).toMatch(/e<mark[^>]*>y<\/mark>imü/);
-		expect(folded).toContain('U+1821');
+		// Its romanization, which says every letter; codes are for no reader.
+		expect(folded).toMatch(/<span lang="mn-Latn"[^>]*>eimü<\/span>/);
+		expect(folded).toContain('aria-label="Copy the romanization"');
+		expect(body).not.toContain('U+18');
 		expect(folded).toContain('href="/en/w/3230/history"');
 		expect(folded).toContain(
 			'Gege Toli contributors. “ийм” (eimü). Gege Toli, № 3230. CC BY 4.0. https://toli.gege.mn/w/3230'
@@ -261,9 +264,9 @@ describe('the page of an entry', () => {
 			expect(body, locale).toContain('&#x180E;');
 			expect(body, locale).not.toContain('MVS');
 		}
-		// The separator is named in plain words, inside the folded detail.
-		expect(show('en', data).body).toContain('vowel separator');
-		expect(show('mn-MN', data).body).toContain('эгшиг тусгаарлагч');
+		// The separator is seen in the romanization, inside the folded detail.
+		expect(data.word.roman).toContain('-');
+		expect(details(show('en', data).body)).toContain(`>${data.word.roman}</span>`);
 	});
 
 	it('shows the other Cyrillic spellings of the word under its headword', async () => {

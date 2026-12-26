@@ -14,7 +14,7 @@ export default defineConfig({
 	// The built site on the local Worker, reading the local database
 	// (`pnpm run db:reset` fills it).
 	webServer: {
-		command: `pnpm run build && pnpm wrangler dev --port ${PORT} --var ORIGIN:http://localhost:${PORT}`,
+		command: `pnpm run build && pnpm wrangler dev --port ${PORT} --infer-origin-from-routes=false --var ORIGIN:http://localhost:${PORT}`,
 		port: PORT,
 		timeout: 300_000,
 		// Never another checkout's server: it would serve another build.

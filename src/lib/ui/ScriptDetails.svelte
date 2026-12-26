@@ -1,12 +1,10 @@
 <script lang="ts">
-	// ScriptInput's spelling looked at closely, for those who want to: letter by letter, and all
-	// that the linter has to say of it, each finding with its fix. The linter's words are in
-	// Cyrillic on the bichig site.
+	// ScriptInput's spelling looked at closely, for those who want to: all that the linter has to
+	// say of it, each finding with its fix. The linter's words are in Cyrillic on the bichig site.
 	import type { DraftCandidate } from '../bichig/draft';
 	import { codePoints, describe } from '../bichig/codepoints';
 	import { fixChange, type Finding } from '../bichig/findings';
 	import type { PlainLabel, ScriptInputLabels } from '../bichig/labels';
-	import Letters from './Letters.svelte';
 	import Text from './Text.svelte';
 	import type { Words } from './words.ts';
 
@@ -36,14 +34,6 @@
 	};
 </script>
 
-{#if value !== ''}
-	<section aria-labelledby="{id}-letters">
-		<svelte:element this={heading} id="{id}-letters" class="heading">
-			<Text of={w('codePoints')} />
-		</svelte:element>
-		<Letters spelling={value} labelledby="{id}-letters" />
-	</section>
-{/if}
 {#if findings.length > 0}
 	<section aria-labelledby="{id}-checks">
 		<svelte:element this={heading} id="{id}-checks" class="heading">

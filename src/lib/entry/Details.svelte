@@ -1,6 +1,6 @@
 <script lang="ts">
 	// What few look for, folded away under one line: how far the spelling can be trusted and who
-	// checked it, the word letter by letter, the ways people get it wrong, how to cite it, and
+	// checked it, its romanization, the ways people get it wrong, how to cite it, and
 	// its history. A person's name says nothing of trust.
 	import { m } from '#lib/paraglide/messages.js';
 	import { numbered, type FullName } from '#lib/people.ts';
@@ -10,7 +10,6 @@
 	import Byline from '#lib/ui/Byline.svelte';
 	import Copy from '#lib/ui/Copy.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
-	import Letters from '#lib/ui/Letters.svelte';
 	import Misspellings from '#lib/ui/Misspellings.svelte';
 	import Part from '#lib/ui/Part.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -88,8 +87,7 @@
 			</Part>
 		{/if}
 
-		<Part title={m.word_letters} small>
-			<Letters spelling={word.bichig} />
+		<Part title={m.word_roman} small>
 			<p class="roman">
 				<span lang="mn-Latn">{word.roman}</span>
 				<Copy text={word.roman} what={m.word_copyRoman} />
@@ -203,7 +201,6 @@
 		flex-wrap: wrap;
 		align-items: baseline;
 		gap: 0.5rem 1rem;
-		margin-top: 0.75rem;
 	}
 
 	.roman span {

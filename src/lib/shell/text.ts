@@ -510,10 +510,7 @@ const ROMAN = {
 	word_saidRejected: 'buruγu γeǰü qasuγsan bičilge.', // Буруу гэж хассан бичлэг.
 	word_rightOne: 'ǰöb ni', // Зөв нь
 	word_wrong: 'buruγu', // Буруу
-	word_letters: 'üsüg üsüg-iyer ni', // Үсэг үсгээр нь
-	word_cpMvs: 'egesig tusγaγarlaγči', // эгшиг тусгаарлагч
-	word_cpFvs: 'qelberi songγuγči {n}', // хэлбэр сонгогч {n}
-	word_cpNnbsp: 'narin ǰai', // нарийн зай
+	word_roman: 'γaliγ', // Галиг
 
 	// The history of an entry: /w/[id]/history
 	word_goRight: 'ǰöb üge-dür očiqu', // Зөв үг рүү очих
@@ -634,7 +631,6 @@ const ROMAN = {
 	scriptInput_layoutLatin: 'lat1in', // Латин
 	scriptInput_layoutMonkhgal: 'möngkegal', // Мөнхгал
 	scriptInput_layoutSystem: 'öber-ün γar', // Өөрийн гар
-	scriptInput_codePoints: 'temdeg-tü-yin kod', // Тэмдэгтийн код
 	scriptInput_checks: 'silγalta', // Шалгалт
 	scriptInput_clean: 'aldaγ-a oldaγsan ügei.', // Алдаа олдсонгүй.
 	scriptInput_problem: 'bičilge-dü aldaγ-a bain-a.', // Бичлэгт алдаа байна.

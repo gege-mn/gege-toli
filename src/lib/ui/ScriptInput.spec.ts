@@ -37,7 +37,7 @@ describe('ScriptInput', () => {
 		expect(wordOf(out)).toBe(toScript('aγula'));
 		expect(out).toContain('value="aγula"');
 		expect(statusOf(out)).toBe('ok');
-		for (const hex of ['U+1820', 'U+182D', 'U+1824', 'U+182F']) expect(out).toContain(hex);
+		expect(out).not.toContain('U+18');
 	});
 
 	it('keeps the romanization it is given for a word that has several', () => {

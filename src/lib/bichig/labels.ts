@@ -35,7 +35,6 @@ export type ScriptInputLabels = {
 	layout: string;
 	layoutSystem: string;
 	layoutName: (id: string, name: string) => string;
-	codePoints: string;
 	checks: string;
 	clean: string;
 	severity: Record<Severity, string>;
@@ -100,7 +99,6 @@ export const DEFAULT_LABELS: ScriptInputLabels = {
 	layout: 'Keyboard layout',
 	layoutSystem: 'My own keyboard',
 	layoutName: (_id, name) => name,
-	codePoints: 'Code points',
 	checks: 'Checks',
 	clean: 'No problems found.',
 	severity: { error: 'Error', warning: 'Warning', info: 'Hint' },
