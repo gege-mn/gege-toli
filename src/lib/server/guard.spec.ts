@@ -4,6 +4,7 @@ import type { SessionUser } from '../session.ts';
 import { safeNext } from './auth/next.ts';
 import {
 	allowed,
+	andBack,
 	freshPasskey,
 	hereOf,
 	nextOr,
@@ -163,6 +164,11 @@ describe('the guards', () => {
 		const url = new URL('https://toli.gege.mn/en/account');
 		expect(routeWithNext(url, '/signin', '/en/w/5')).toBe('/en/signin?redirectTo=%2Fen%2Fw%2F5');
 		expect(routeWithNext(url, '/signin', null)).toBe('/en/signin');
+		// From a page to where something is asked, and back to it as it was, its form's action aside.
+		const asking = new URL('https://toli.gege.mn/en/review?tab=unchecked&at=5&/confirm');
+		expect(andBack(asking, '/account?passkey=1')).toBe(
+			'/en/account?passkey=1&redirectTo=%2Fen%2Freview%3Ftab%3Dunchecked%26at%3D5'
+		);
 		expect(nextOr(url, '/en/w/5')).toBe('/en/w/5');
 		expect(nextOr(url, 'https://evil.example')).toBe('/en');
 		expect(nextOr(new URL('https://toli.gege.mn/w/1'), null, '/account')).toBe('/account');

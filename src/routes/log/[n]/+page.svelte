@@ -59,7 +59,7 @@
 <Page title={EVENT_LABEL[event.type]}>
 	{#snippet head()}
 		<div class={['head', vertical && 'v']}>
-			<p class="number">{event.id}</p>
+			<p class="number figure">{event.id}</p>
 			<a class="act" href={localize('/log')}><Text of={m.log_title} /></a>
 		</div>
 	{/snippet}

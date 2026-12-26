@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { m } from '#lib/paraglide/messages.js';
 import { givenName, numbered } from '#lib/people.ts';
 import { atLeast, type SessionUser } from '#lib/session.ts';
 import { renderIn, snippet, strayInvisibles } from '#lib/testing/render.ts';
@@ -100,6 +101,27 @@ describe('someone signed in', () => {
 		expect(as('reviewer')).toContain('href="/en/review"');
 		expect(as('reviewer')).not.toContain('href="/en/admin"');
 		for (const role of ['editor', 'owner'] as const) expect(as(role)).toContain('href="/en/admin"');
+	});
+
+	it('has a new word at hand on every page, and, who decides, the queue with how many wait', () => {
+		for (const locale of locales) {
+			const head = (waiting: number | null) =>
+				between(
+					renderIn(locale, Shell, { user: person({ role: 'reviewer' }), waiting, children }).body,
+					'<header',
+					'<main'
+				);
+			const queue = new RegExp(`<a href="${localize('/review', locale)}" aria-label="([^"]*)"`);
+			expect(links(head(null)), locale).toContain(localize('/new', locale));
+			// The account's menu has it too, in words.
+			expect(queue.exec(head(null)), locale).toBeNull();
+			expect(queue.exec(head(12))?.[1], locale).toMatch(/: 12$/);
+			expect(head(12), locale).toMatch(/>12</);
+			expect(head(0), locale).not.toMatch(/>0</);
+		}
+		// Who has no name yet is asked for that first.
+		const unready = renderIn('en', Shell, { user: person({ ready: false }), children }).body;
+		expect(unready).not.toContain(`aria-label="${m.shortcuts({}, { locale: 'en' })}"`);
 	});
 
 	it('is shown by number if they chose it', () => {

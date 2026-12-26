@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { toScript } from '../bichig/roman.ts';
-import { columnsOf, evenLength, lengthOf, placesOf } from './length.ts';
+import { columnsOf, evenLength, lengthOf, longestWord, placesOf } from './length.ts';
 
 const script = (roman: string) => {
 	const text = toScript(roman);
@@ -19,6 +19,13 @@ describe('how long a word runs, from its letters', () => {
 	it('grows with the word, and is never less than a letter', () => {
 		expect(lengthOf(script('qaγan'))).toBeGreaterThan(lengthOf(script('qan')));
 		expect(lengthOf(script('a'))).toBeGreaterThanOrEqual(0.9);
+	});
+
+	it('of a text is that of the longest of its words, however they are parted', () => {
+		const words = ['mongγul', 'bičig'].map(script);
+		const longest = Math.max(...words.map(lengthOf));
+		expect(longestWord(words.join(' '))).toBe(longest);
+		expect(longestWord(words.join('\n'))).toBe(longest);
 	});
 });
 

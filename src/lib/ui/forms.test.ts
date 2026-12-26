@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
+import { REASONS } from '#lib/content/reasons.ts';
 import { m } from '#lib/paraglide/messages.js';
 import { renderIn } from '#lib/testing/render.ts';
-import { formatDate, formatNumber } from './format.ts';
+import { formatDate, formatNumber, termLabel } from './format.ts';
 import RadioGroup from './RadioGroup.svelte';
 import Segments from './Segments.svelte';
 import Select from './Select.svelte';
 import Turnstile from './Turnstile.svelte';
+import { spoken } from './words.ts';
 
 const options = [
 	{ value: 'named', label: m.account_displayNamed, hint: m.account_displaySwitch },
@@ -93,6 +95,22 @@ describe('Select', () => {
 		const bichig = renderIn('mn-Mong', Select, props).body;
 		expect(bichig).not.toContain('<select');
 		expect(bichig).toMatch(/name="kind"[^>]*value="word"[^>]*checked/);
+	});
+
+	it('keeps many out of the way on the bichig site, the chosen one in the field', () => {
+		const many = REASONS.map((r) => ({ value: r.code, label: termLabel(r) }));
+		const props = { label: m.ed_reason, name: 'reason', options: many, id: 'r' };
+		const { body } = renderIn('mn-Mong', Select, { ...props, value: many[1].value });
+		const [button, rest] = body.split('</button>');
+		expect(button).toMatch(/<button type="button" id="r"[^>]*popovertarget="r-list"/);
+		expect(button).toMatch(/aria-labelledby="r-label r"/);
+		expect(button).toContain(`>${spoken(many[1].label)}<`);
+		// All of them are there to choose without a script too, and post with the form.
+		expect(rest).toMatch(/<div id="r-list"[^>]*popover/);
+		expect(rest.match(/type="radio" name="reason"/g)).toHaveLength(many.length);
+		// Nothing chosen: the field is empty, and says so by what it is called.
+		const none = renderIn('mn-Mong', Select, props).body.split('</button>')[0];
+		for (const { label } of many) expect(none).not.toContain(`>${spoken(label)}<`);
 	});
 
 	it('chooses nothing by itself', () => {

@@ -113,8 +113,10 @@
 	<div class={['decide', vertical ? 'v' : 'h']}>
 		{#if offer.firstEditor}<p class="note"><Text of={m.ed_firstEditorNote} /></p>{/if}
 		{#if locked && (may.accept || may.agree)}
-			<p class="note"><Text of={m.ed_passkeyNeeded} /></p>
-			<Button label={m.ed_passkeyCheck} href={offer.passkeyHref} variant="primary" />
+			<div class="form locked">
+				<p class="note"><Text of={m.ed_passkeyNeeded} /></p>
+				<Button label={m.ed_passkeyCheck} href={offer.passkeyHref} variant="primary" />
+			</div>
 		{/if}
 
 		{#if forward}
@@ -255,6 +257,10 @@
 
 	.h .send > :global(.button) {
 		flex: 1;
+	}
+
+	.h .locked > :global(.button) {
+		justify-self: stretch;
 	}
 
 	kbd,

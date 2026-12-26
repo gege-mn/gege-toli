@@ -71,6 +71,31 @@ describe('WordForm', () => {
 		expect(html(base)).not.toMatch(/<details class="fold[^>]*open/);
 	});
 
+	it('asks an editor who changes an entry at once why, in place of where it was seen', () => {
+		const base = entry('aγula', ['уул']);
+		const direct = { version: 4, reason: 'As the old books have it', confirm: true, locked: false };
+		const form = (locked: boolean, locale: Locale = 'en') =>
+			renderIn(locale, WordForm, {
+				base,
+				start: formOf(base),
+				direct: { ...direct, locked },
+				submit: m.admin_save
+			}).body;
+		const out = form(false);
+		expect(hidden(out)).toContainEqual(['version', '4']);
+		expect(out).toMatch(/<textarea [^>]*name="reason"[^>]*>As the old books have it</);
+		const box = /<input [^>]*name="confirm"[^>]*>/.exec(out)?.[0];
+		expect(box).toContain('type="checkbox"');
+		expect(box).toContain('checked');
+		expect(out).not.toMatch(/name="(evidence|comment)"/);
+		expect(out).toContain(unchanged);
+		// Without a passkey checked lately the change can be read, and not sent.
+		const send = /<button[^>]*type="submit"[^>]*>/;
+		expect(send.exec(out)?.[0]).not.toContain('disabled');
+		expect(send.exec(form(true))?.[0]).toContain('disabled');
+		expect(form(false, 'mn-Mong')).toMatch(/name="reason"/);
+	});
+
 	it('says of a word that was a name why it cannot stop being one', () => {
 		expect(html(entry('aγula', ['уул']), { names: 'held' })).toMatch(
 			/role="alert"[\s\S]*Another entry points to this one/

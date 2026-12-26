@@ -1,5 +1,6 @@
 import { isRedirect } from '@sveltejs/kit';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { waitingFor } from './editorial/pages.ts';
 import { insertSuggestion } from './editorial/suggestions.ts';
 import { checkedToday, lastConfirmed, UNCHECKED, uncheckedFrom } from './editorial/unchecked.ts';
 import { insertRows } from './db.ts';
@@ -193,6 +194,14 @@ describe('the queries of the public pages', () => {
 		for (const { sql, plan } of await plans(sent)) {
 			for (const step of plan) expect(step, sql).not.toMatch(FULL);
 		}
+	});
+
+	it('count what waits for who decides, on every page they open, from indexes alone', async () => {
+		const { proxy, sent } = recorded(db);
+		await waitingFor(proxy, { id: 1, role: 'editor' });
+		const [{ sql, plan }] = await plans(sent);
+		expect(sent).toHaveLength(1);
+		for (const step of plan) expect(step, sql).not.toMatch(/^SCAN (suggestions|words)(?! USING )/);
 	});
 
 	it('read the entries nobody has checked from where an editor is, along an index', async () => {
