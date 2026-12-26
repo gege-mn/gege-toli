@@ -8,7 +8,7 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { EM, setter } from '../src/lib/server/card/script.ts';
-import { DEFAULT_FACE, isRare } from '../src/lib/shell/faces.ts';
+import { DEFAULT_FACE, lacking } from '../src/lib/shell/faces.ts';
 import { placesOf } from '../src/lib/ui/length.ts';
 import { harfbuzz, scriptFace } from './card-faces.ts';
 
@@ -34,7 +34,7 @@ const words = readdirSync(dir).flatMap((file) =>
 
 const long = (text: string) => set(text.replaceAll('-', '\u1806')).length / EM;
 const rows = words
-	.filter((word) => !isRare(word))
+	.filter((word) => lacking(word) !== 'rare')
 	.map((word) => {
 		const places = new Map<string, number>();
 		let left = long(word);

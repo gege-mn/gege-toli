@@ -1,7 +1,6 @@
-// A line of bichig set as the page sets it: in the site's own face, with Zuram's hyphen, and in
-// Zuram whole when a letter of it is one the site's face lacks.
+// A line of bichig set as the page sets it: in the site's own face, and in Zuram whole when a letter
+// of it is one that face lacks; a hyphen, which joins nothing, is Zuram's alone where it is lacking.
 
-import { isRare } from '#lib/shell/faces.ts';
 import type { ScriptFace } from './faces.ts';
 import { shaper, type Shaped } from './harfbuzz.ts';
 
@@ -16,6 +15,8 @@ export interface Run {
 export type SetScript = (text: string) => Run;
 
 const HYPHEN = '\u1806';
+/** The glyph of a character the face has not got: a box. */
+const LACKING = 0;
 
 function setIn(face: ScriptFace, shape: (text: string) => Shaped): SetScript {
 	const scale = EM / face.upem;
@@ -23,8 +24,7 @@ function setIn(face: ScriptFace, shape: (text: string) => Shaped): SetScript {
 		const { glyphs, advance } = shape(text);
 		const parts: Run['parts'] = [];
 		for (const { glyph, x, y } of glyphs) {
-			// Glyph 0 is the box of a character the face has not got.
-			if (glyph === 0) throw new Error('a letter the faces have not got');
+			if (glyph === LACKING) throw new Error('a letter the faces have not got');
 			const d = face.outlines[face.glyphs[glyph]];
 			if (d) parts.push({ d, x: x * scale, y: (y - face.spine) * scale, scale });
 		}
@@ -36,17 +36,23 @@ export async function setter(
 	harfbuzz: WebAssembly.Module,
 	faces: { own: ScriptFace; rare: ScriptFace }
 ): Promise<SetScript> {
-	const [own, rare] = await Promise.all(
-		[faces.own, faces.rare].map(async (face) => {
-			const font = Uint8Array.from(atob(face.font), (c) => c.charCodeAt(0));
-			return setIn(face, await shaper(harfbuzz, font));
-		})
+	const [shapeOwn, shapeRare] = await Promise.all(
+		[faces.own, faces.rare].map((face) =>
+			shaper(
+				harfbuzz,
+				Uint8Array.from(atob(face.font), (c) => c.charCodeAt(0))
+			)
+		)
 	);
+	const own = setIn(faces.own, shapeOwn);
+	const rare = setIn(faces.rare, shapeRare);
+	const lacks = (text: string) => shapeOwn(text).glyphs.some(({ glyph }) => glyph === LACKING);
 	return (text) => {
-		if (isRare(text)) return rare(text);
+		if (!lacks(text)) return own(text);
+		const pieces = text.split(/(\u1806)/).filter(Boolean);
+		if (pieces.some((piece) => piece !== HYPHEN && lacks(piece))) return rare(text);
 		const line: Run = { parts: [], length: 0 };
-		for (const piece of text.split(/(\u1806)/)) {
-			if (!piece) continue;
+		for (const piece of pieces) {
 			const { parts, length } = (piece === HYPHEN ? rare : own)(piece);
 			for (const part of parts) line.parts.push({ ...part, x: part.x + line.length });
 			line.length += length;

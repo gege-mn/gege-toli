@@ -136,7 +136,7 @@
 		content: counter(item) '.';
 	}
 
-	/* The face has one weight: what is bold across is a size larger here. */
+	/* Only Bulga has a bold: what is bold across is a size larger here, in every face. */
 	.v :global(strong) {
 		font-size: 1.2em;
 		font-weight: 400;

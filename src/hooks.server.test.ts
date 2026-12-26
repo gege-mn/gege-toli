@@ -55,11 +55,11 @@ async function answer(path: string, options?: Parameters<typeof event>[1], page 
 
 describe('the head of every page', () => {
 	it('names the reader’s face and asks for its file, before the first paint', async () => {
-		expect((await answer('/', {}, FACE)).html).toMatch(/"urga".*"\/fonts\/gege-cms-urga-/);
+		expect((await answer('/', {}, FACE)).html).toMatch(/"bulga".*"\/fonts\/bulga-variable-/);
 		expect((await answer('/mn', { cookie: 'toli-face=zuram' }, FACE)).html).toMatch(
 			/"zuram".*"\/fonts\/zuram-/
 		);
-		expect((await answer('/', { cookie: 'toli-face="><script>' }, FACE)).html).toMatch(/"urga"/);
+		expect((await answer('/', { cookie: 'toli-face="><script>' }, FACE)).html).toMatch(/"bulga"/);
 	});
 
 	it('says its language, direction and mode before the first paint', async () => {

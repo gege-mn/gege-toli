@@ -3,6 +3,7 @@
 // layout.css to go by, so that the first paint is already in it.
 
 export const FACES = [
+	{ id: 'bulga', name: 'Bulga', family: 'Bulga', file: 'bulga-variable-1.000.woff2' },
 	{
 		id: 'urga',
 		name: 'CMs Urga',
@@ -21,7 +22,7 @@ export const FACES = [
 export type Face = (typeof FACES)[number];
 export type FaceId = Face['id'];
 
-export const DEFAULT_FACE: FaceId = 'urga';
+export const DEFAULT_FACE: FaceId = 'bulga';
 
 export const FACE_COOKIE = 'toli-face';
 const YEAR = 60 * 60 * 24 * 365;
@@ -36,9 +37,14 @@ export const faceCookie = (id: FaceId, secure: boolean): string =>
 /** The face the page is set in (browser only). */
 export const faceInUse = (): Face => faceOf(document.documentElement.dataset.face);
 
+/** Letters of other languages than Mongolian, which only Zuram draws. */
+const RARE = /[\u1843-\u18AA]/;
+/** The k and ž of loanwords, which CMs lacks. */
+const LOAN = /[\u183A\u183F\u1841]/;
+
 /**
- * The letters only Zuram draws (the k and ž of loanwords, for the most part). A word with one is
- * set in it whole (`rare` in layout.css): letters of two faces do not join well.
+ * The class of a text with a letter that some face lacks. Where the page's face is one of those,
+ * layout.css sets the text in Zuram whole: letters of two faces do not join well.
  */
-const RARE = /[\u183A\u183F\u1841\u1843-\u18AA]/;
-export const isRare = (text: string): boolean => RARE.test(text);
+export const lacking = (text: string): 'rare' | 'loan' | undefined =>
+	RARE.test(text) ? 'rare' : LOAN.test(text) ? 'loan' : undefined;

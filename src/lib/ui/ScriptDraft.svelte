@@ -3,7 +3,7 @@
 	// waits to be confirmed, and the other readings of the word to choose from.
 	import type { DraftCandidate } from '../bichig/draft';
 	import type { PlainLabel, ScriptInputLabels } from '../bichig/labels';
-	import { isRare } from '#lib/shell/faces.ts';
+	import { lacking } from '#lib/shell/faces.ts';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Button from './Button.svelte';
 	import Text from './Text.svelte';
@@ -100,11 +100,7 @@
 					aria-pressed={candidate.script === value}
 					onclick={() => onuse(candidate)}
 				>
-					<span
-						class={['mongol', isRare(candidate.script) && 'rare']}
-						lang="mn-Mong"
-						aria-hidden="true"
-					>
+					<span class={['mongol', lacking(candidate.script)]} lang="mn-Mong" aria-hidden="true">
 						{candidate.script}
 					</span>
 				</button>

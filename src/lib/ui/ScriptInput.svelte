@@ -10,7 +10,7 @@
 	import { onMount, tick, untrack } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
 	import Fold from '#lib/ui/Fold.svelte';
-	import { isRare } from '#lib/shell/faces.ts';
+	import { lacking } from '#lib/shell/faces.ts';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import { codePoints, describe } from '../bichig/codepoints';
 	import type { DraftCandidate } from '../bichig/draft';
@@ -296,7 +296,7 @@
 		<textarea
 			bind:this={wordEl}
 			id="{id}-word"
-			class={['word mongol', isRare(wordText) && 'rare', mode === 'roman' && 'idle']}
+			class={['word mongol', lacking(wordText), mode === 'roman' && 'idle']}
 			lang="mn-Mong"
 			autocomplete="off"
 			autocapitalize="off"

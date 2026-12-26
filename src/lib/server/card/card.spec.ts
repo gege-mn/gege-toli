@@ -5,7 +5,9 @@ import { toScript } from '@gege-mn/mongol-bichig';
 import { freshDb } from '../test/db.ts';
 import { routeEvent } from '../test/route.ts';
 import { clear, seedReal } from '../test/words.ts';
+import { DEFAULT_FACE } from '#lib/shell/faces.ts';
 import { CARD } from '#lib/ui/card.ts';
+import { scriptFace } from '../../../../scripts/card-faces.ts';
 import { drawCard, HEIGHT, PALETTE, WIDTH } from './draw.ts';
 import json from './faces.generated.json';
 import type { Faces } from './faces.ts';
@@ -43,17 +45,29 @@ describe('a line of the script', () => {
 		expect(drawn(toScript('ey-e'))).not.toEqual(drawn(toScript('eye')));
 	});
 
-	it('is Zuram’s whole when a letter is one only Zuram draws, and its hyphen always', async () => {
+	it('is Zuram’s whole when the face lacks a letter, and only then', async () => {
+		const { own, rare } = faces.script;
+		const zuram = await setter(harfbuzz, { own: rare, rare });
+		const urga = await setter(harfbuzz, { own: scriptFace('urga'), rare });
+		const [nom, loan, foreign] = [toScript('nom'), '\u183Aᠣᠮ', '\u188Aᠣᠮ'];
+		expect(own).toEqual(scriptFace(DEFAULT_FACE));
+		expect(set(foreign)).toEqual(zuram(foreign));
+		expect(set(loan)).not.toEqual(zuram(loan));
+		expect(set(nom)).not.toEqual(zuram(nom));
+		expect(urga(loan)).toEqual(zuram(loan));
+		expect(urga(nom)).not.toEqual(zuram(nom));
+	});
+
+	it('takes the hyphen from Zuram where the face has none', async () => {
 		const { rare } = faces.script;
 		const zuram = await setter(harfbuzz, { own: rare, rare });
-		const journal = '\u183Aᠣᠮ';
-		expect(set(journal)).toEqual(zuram(journal));
+		const urga = await setter(harfbuzz, { own: scriptFace('urga'), rare });
 		const nom = toScript('nom');
-		expect(set(nom)).not.toEqual(zuram(nom));
-		const line = set(`${nom}\u1806${nom}`);
-		expect(line.length).toBeCloseTo(2 * set(nom).length + zuram('\u1806').length, 3);
+		const line = urga(`${nom}\u1806${nom}`);
+		expect(line.length).toBeCloseTo(2 * urga(nom).length + zuram('\u1806').length, 3);
 		// The spine runs on from one face to the other.
-		expect(line.parts.at(-1)?.y).toBeCloseTo(set(nom).parts.at(-1)?.y ?? NaN, 3);
+		expect(line.parts.at(-1)?.y).toBeCloseTo(urga(nom).parts.at(-1)?.y ?? NaN, 3);
+		expect(drawn('\u1806')).not.toEqual(zuram('\u1806').parts.map((part) => part.d));
 	});
 });
 

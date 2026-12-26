@@ -7,7 +7,7 @@
 	import { isVertical } from '#lib/shell/locale.ts';
 	import { differs, widen, type Parts } from './differ.ts';
 	import { scriptHtml } from './html.ts';
-	import { isRare } from '#lib/shell/faces.ts';
+	import { lacking } from '#lib/shell/faces.ts';
 	import { lengthOf } from './length.ts';
 	import { spoken } from './words.ts';
 
@@ -46,7 +46,7 @@
 	const list = $derived(
 		wrong.map((w) => ({
 			...w,
-			rare: isRare(w.bichig),
+			lacks: lacking(w.bichig),
 			length: lengthOf(w.bichig),
 			script: marked(widen(differs(w.bichig, right.bichig))),
 			latin: differs(w.roman, right.roman)
@@ -59,7 +59,7 @@
 		<li style:--length={one.length.toFixed(2)}>
 			<span class="vh">{spoken(m.word_wrong)}: {one.roman}</span>
 			<!-- eslint-disable svelte/no-at-html-tags -- escaped by scriptHtml -->
-			<span class={['spelling mongol', one.rare && 'rare']} lang="mn-Mong" aria-hidden="true">
+			<span class={['spelling mongol', one.lacks]} lang="mn-Mong" aria-hidden="true">
 				{@html one.script}
 			</span>
 			<!-- eslint-enable svelte/no-at-html-tags -->

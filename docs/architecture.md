@@ -1461,8 +1461,8 @@ the history.
   few, `Found` the words a query named, each with its Cyrillic and the start of
   its meaning.
 - **A word's size is known from its letters** (`columnsOf` and `lengthOf` in
-  `src/lib/ui/length.ts`, from a table of each letter's length in CMs
-  Urga, `lengths.json`, written by `scripts/letter-lengths.ts`; `--stretch` in
+  `src/lib/ui/length.ts`, from a table of each letter's length in
+  Bulga, `lengths.json`, written by `scripts/letter-lengths.ts`; `--stretch` in
   `layout.css` is how much longer another face runs), so a word is
   drawn at its size in the first paint, before any face has loaded, and nothing
   moves after. `Spelling` sets one at the largest size its place allows (`--max`,
@@ -1516,7 +1516,7 @@ the history.
   field is said in the page's words beside it (`ownWords` in `validity.ts`).
   `submit.e2e.ts` sends every form, in three languages, to a server of its own on
   a copy of the database.
-- **Share card.** Every page has `static/og/toli-3.png` (named in
+- **Share card.** Every page has `static/og/toli-4.png` (named in
   `src/lib/ui/card.ts`), drawn by `pnpm run pictures` (`scripts/pictures.ts`) as an entry's
   is: «Монгол бичиг» standing in the script, and beside it in Cyrillic the site's name
   with what the site is. A new drawing takes a new name, since apps keep a picture by
@@ -1535,21 +1535,23 @@ the history.
   resvg's own shaping draws some words wrong. Letters go to resvg as
   outlines, so no font is read there. The faces are
   `src/lib/server/card/faces.generated.json`, which `pnpm run messages` writes
-  (`scripts/card-faces.ts`, not committed): the shaping tables of CMs Urga and Zuram,
+  (`scripts/card-faces.ts`, not committed): the shaping tables of Bulga and Zuram,
   the outlines their letters need, and Commissioner's. `script.ts` sets a word in them as
   the page does. A rejected spelling, no entry,
   a letter the faces lack, or any failure gives the site's card, never an error
   (`serve.ts`), for five minutes. `vite dev` cannot load the wasm, so there
   every card is the site's; `pnpm run preview` draws them. Raise `LOOK` in
   `serve.ts` when the design changes.
-- **The script's typeface** (`src/lib/shell/faces.ts`). The reader chooses among three at
+- **The script's typeface** (`src/lib/shell/faces.ts`). The reader chooses among four at
   the foot of a page; the browser keeps the choice in `toli-face`, and the server only
   reads it. `data-face` on `<html>` gives the family, where its spine hangs and how long
   its words run (`layout.css`). A new face is put on the page only once its file is there
-  (`chooseFace` in `spine.ts`), so no word goes missing meanwhile. The two CMs faces lack
-  the letters of a few loanwords and names: such a word (`isRare`) is set in Zuram whole,
-  since letters of two faces do not join well, and so is the hyphen, which joins nothing.
-  The words that show the three are outlines (`samples.generated.json`, by
+  (`chooseFace` in `spine.ts`), so no word goes missing meanwhile. A face may lack
+  a letter: Bulga those of other languages (class `rare`), the two CMs faces the k and ž of
+  loanwords too (`loan`). `lacking` gives a text its class, and where the face in use is one
+  that lacks the letter, `layout.css` sets the text in Zuram whole, since letters of two faces
+  do not join well. CMs has no hyphen either; Zuram's, which joins nothing, stands in alone.
+  The words that show the four are outlines (`samples.generated.json`, by
   `scripts/card-faces.ts`), so no page loads a face only to show it.
 - **Bichig link cards.** On the bichig site `Seo` also writes `bg:title` and
   `bg:description`, the page's title and lead in the script, for apps that can
@@ -1577,8 +1579,8 @@ draft 'Кирилл'` drafts the romanization from the converter and the
   `messages/en.json`, with every key, plus the offer's.
 - **Look.** Tokens are in `src/routes/layout.css` (`@theme static`): paper,
   ink, the violet accent, a night palette that follows the system, one
-  hairline, no shadows. Commissioner across, CMs Urga for the script, or
-  CMs Ulaanbaatar or Zuram if the reader chose one (below), all self-hosted in
+  hairline, no shadows. Commissioner across, Bulga for the script, or
+  CMs Urga, CMs Ulaanbaatar or Zuram if the reader chose one (above), all self-hosted in
   `static/fonts/` (`README.md` there). A status, a
   role or a state is a word among the others, never a badge. Each face falls back to
   the other (the script's have no Latin or Cyrillic, Commissioner no Mongolian digits),
@@ -1649,7 +1651,7 @@ they test; `*.full.spec.ts` run over all of `data/` (`test:seed`,
 | `migrations/`                                       | D1 migrations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `schema/`                                           | JSON Schemas of a `data/words` line and a `data/contributors.jsonl` line                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `messages/`                                         | interface text: `en.json`, `mn-MN.json`, and `mn-Mong.json` written from `text.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `static/`                                           | `fonts/` (Commissioner, CMs Urga, CMs Ulaanbaatar, Zuram, their licences), `og/` the share card, the favicons                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `static/`                                           | `fonts/` (Commissioner, Bulga, CMs Urga, CMs Ulaanbaatar, Zuram, their licences), `og/` the share card, the favicons                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 Server modules take the `D1Database` (and other bindings) as arguments, so
 tests can pass a local one. Routes get them through `bindings(event)`

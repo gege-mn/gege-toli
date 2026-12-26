@@ -28,21 +28,23 @@
 
 <fieldset class={isVertical() ? 'v' : 'h'}>
 	<legend><Text of={m.foot_face} /></legend>
-	{#each FACES as face (face.id)}
-		<label>
-			<input
-				type="radio"
-				name="{id}-face"
-				value={face.id}
-				bind:group={chosen}
-				onchange={() => chooseFace(face.id)}
-			/>
-			<svg viewBox="{-across} 0 {2 * across} {down}" aria-hidden="true">
-				<path d={samples[face.id].d} />
-			</svg>
-			<span class="name" lang="en">{face.name}</span>
-		</label>
-	{/each}
+	<div class="faces">
+		{#each FACES as face (face.id)}
+			<label>
+				<input
+					type="radio"
+					name="{id}-face"
+					value={face.id}
+					bind:group={chosen}
+					onchange={() => chooseFace(face.id)}
+				/>
+				<svg viewBox="{-across} 0 {2 * across} {down}" aria-hidden="true">
+					<path d={samples[face.id].d} />
+				</svg>
+				<span class="name" lang="en">{face.name}</span>
+			</label>
+		{/each}
+	</div>
 </fieldset>
 
 <style>
@@ -53,6 +55,14 @@
 		margin: 0;
 		padding: 0;
 		border: 0;
+	}
+
+	.faces {
+		display: flex;
+		flex: 1;
+		flex-wrap: wrap;
+		row-gap: 0.75rem;
+		min-width: 0;
 	}
 
 	/* Beside the words, as the foot's other labels stand beside what they are of. */
@@ -126,8 +136,8 @@
 
 	@media (width < 30rem) {
 		.h {
-			flex-wrap: wrap;
-			row-gap: 0.75rem;
+			flex-direction: column;
+			gap: 0.75rem;
 		}
 
 		.h legend {

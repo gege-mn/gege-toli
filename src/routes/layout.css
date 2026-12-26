@@ -72,10 +72,23 @@
 	unicode-range: U+0020-052F, U+2010-2027, U+2030-205E, U+2116;
 }
 
-/* Mongolian script, in the face the reader chose (src/lib/shell/faces.ts), Urga unless they
+/* Mongolian script, in the face the reader chose (src/lib/shell/faces.ts), Bulga unless they
    did. `block`, not `swap`: the words are what every page is about, and a first paint in
-   another face is worse than a short wait for a preloaded file. CMs is drawn small on its em:
-   at 130% it stands as wide as Zuram, so one size does for all three. */
+   another face is worse than a short wait for a preloaded file. Bulga has digits and Latin
+   punctuation too, left out here: numbers are Commissioner's in every face. */
+@font-face {
+	font-family: 'Bulga';
+	src: url('/fonts/bulga-variable-1.000.woff2') format('woff2');
+	font-weight: 200 900;
+	font-display: block;
+	unicode-range:
+		U+20-21, U+28-29, U+3F, U+A0, U+B7, U+1800-1806, U+180A-1819, U+1820-1842, U+200C-200D, U+2014,
+		U+2018-2019, U+201C-201D, U+2026, U+202F, U+2048-2049, U+3008-300B, U+FF01, U+FF08-FF09, U+FF1B,
+		U+FF1F;
+}
+
+/* CMs is drawn small on its em: at 130% it stands as wide as the others, so one size does for
+   all four. */
 @font-face {
 	font-family: 'Gege CMs Urga Revived';
 	src: url('/fonts/gege-cms-urga-revived-1.0.2.woff2') format('woff2');
@@ -98,8 +111,8 @@
 		U+1842, U+200C-200D, U+202F, U+3008-300B;
 }
 
-/* Zuram has every letter, so it stands in for the few CMs lacks. Its hyphen and its question
-   mark, which are on many pages, are a file of their own. */
+/* Zuram has every letter, so it stands in for those the others lack. Its hyphen and its question
+   mark, which CMs lacks and many pages have, are a file of their own. */
 @font-face {
 	font-family: 'Zuram';
 	src: url('/fonts/zuram-1.000.woff2') format('woff2');
@@ -188,14 +201,21 @@
 
 		/* How far right of the middle of a column the face's spine hangs (`@gege-mn/vertical-ui`).
 		   Seeded for the first paint; measureSpine() measures it once the face loads. */
-		--face: 'Gege CMs Urga Revived';
-		--vui-spine: 0.022em;
-		/* How much longer a word runs than in Urga, whose lengths src/lib/ui/length.ts knows. */
+		--face: 'Bulga';
+		--vui-spine: 0em;
+		/* How much longer a word runs than in Bulga, whose lengths src/lib/ui/length.ts knows. */
 		--stretch: 1;
+
+		&[data-face='urga'] {
+			--face: 'Gege CMs Urga Revived';
+			--vui-spine: 0.022em;
+			--stretch: 1.06;
+		}
 
 		&[data-face='ulaanbaatar'] {
 			--face: 'Gege CMs Ulaanbaatar Revived';
 			--vui-spine: -0.005em;
+			--stretch: 1.03;
 		}
 
 		&[data-face='zuram'] {
@@ -259,7 +279,7 @@
 		border-radius: 0.5rem;
 	}
 
-	/* Bichig has no bold: a synthesized one smears the joins. */
+	/* Bichig is set in one weight: only Bulga has others, and a synthesized bold smears the joins. */
 	:lang(mn-Mong) {
 		font-weight: 400;
 		font-synthesis: none;
@@ -278,15 +298,17 @@
 	line-height: var(--leading, 1.05);
 }
 
-/* A word with a letter that only Zuram draws (`isRare`), or what holds such words. */
+/* A word with a letter that the page's face lacks (`lacking` in src/lib/shell/faces.ts), or what
+   holds such words. */
 @layer utilities {
-	.rare {
+	.rare,
+	:root:is([data-face='urga'], [data-face='ulaanbaatar']) .loan {
 		--stretch: 1.22;
-	}
 
-	.rare.mongol,
-	.rare .mongol {
-		font-family: 'Zuram', 'Commissioner', 'Commissioner Stand-in', sans-serif;
+		&.mongol,
+		.mongol {
+			font-family: 'Zuram', 'Commissioner', 'Commissioner Stand-in', sans-serif;
+		}
 	}
 }
 

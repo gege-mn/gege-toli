@@ -4,9 +4,11 @@ import { describe, expect, it } from 'vitest';
 import { EM, setter } from '#lib/server/card/script.ts';
 import { lengthOf } from '#lib/ui/length.ts';
 import { harfbuzz, scriptFace } from '../../../scripts/card-faces.ts';
-import { DEFAULT_FACE, faceCookie, faceOf, FACES, isRare } from './faces.ts';
+import { DEFAULT_FACE, faceCookie, faceOf, FACES, lacking } from './faces.ts';
 
 const css = readFileSync('src/routes/layout.css', 'utf8');
+/** Which faces set a word with a loan letter in Zuram whole. */
+const loanRule = /:root:is\((.*)\) \.loan \{/.exec(css)?.[1] ?? '';
 
 /** Some of the words of the dictionary, from all over it. */
 const words = ['a', 'qa', 'sa']
@@ -37,21 +39,27 @@ describe('the faces the script is set in', () => {
 		}
 	});
 
-	it('have every letter there is, but those only Zuram draws', () => {
+	it('have every letter there is, but those a text is known to lack in them', () => {
 		const letters = Array.from({ length: 0x18ab - 0x1820 }, (_, i) => 0x1820 + i).filter(
 			(code) => code < 0x1879 || code > 0x187f
 		);
+		const without = (...classes: (string | undefined)[]) =>
+			letters.filter((code) => classes.includes(lacking(String.fromCodePoint(code))));
+		const lacks = {
+			bulga: without('rare'),
+			urga: without('rare', 'loan'),
+			ulaanbaatar: without('rare', 'loan'),
+			zuram: []
+		};
 		for (const { id, file } of FACES) {
 			const face = open(file);
-			for (const code of letters)
-				expect
-					.soft(
-						face.hasGlyphForCodePoint(code) || isRare(String.fromCodePoint(code)),
-						`${id}: U+${code.toString(16)}`
-					)
-					.toBe(true);
-			if (id === 'zuram')
-				expect(letters.filter((code) => !face.hasGlyphForCodePoint(code))).toEqual([]);
+			expect(
+				letters.filter((code) => !face.hasGlyphForCodePoint(code)),
+				id
+			).toEqual(lacks[id]);
+			expect(css.includes(`[data-face='${id}']`) && loanRule.includes(`'${id}'`), id).toBe(
+				lacks[id].length > without('rare').length
+			);
 		}
 	});
 

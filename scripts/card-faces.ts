@@ -43,7 +43,7 @@ function shapingFont(face: fontkit.Font): Buffer {
 		stream: { buffer: Uint8Array };
 		directory: { tables: Record<string, { offset: number; length: number } | undefined> };
 	};
-	// CMs places no glyph against another, so it has no GPOS.
+	// Bulga and CMs place no glyph against another, so they have no GPOS.
 	const tags = ['GDEF', 'GPOS', 'GSUB', 'cmap', 'head', 'hhea', 'hmtx', 'maxp'];
 	const tables = tags.flatMap((tag) => {
 		const at = directory.tables[tag];

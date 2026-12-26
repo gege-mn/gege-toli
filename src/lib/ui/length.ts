@@ -1,9 +1,9 @@
 import LENGTHS from './lengths.json' with { type: 'json' };
 
 // How long bichig runs down its column, in em, known from its letters alone, so that a word is
-// set at its size in the first paint and never changes it. The lengths are those of Noto Sans
-// Mongolian, worked out by scripts/letter-lengths.ts; a word is within a tenth of its drawn
-// length nineteen times in twenty.
+// set at its size in the first paint and never changes it. The lengths are those of Bulga, worked
+// out by scripts/letter-lengths.ts; a word is within a tenth of its drawn length nineteen times
+// in twenty.
 
 const VOWELS = '\u1820\u1821\u1822\u1823\u1824\u1825\u1826\u1827';
 const isLetter = (char: string) => char >= '\u1820' && char <= '\u18AA';

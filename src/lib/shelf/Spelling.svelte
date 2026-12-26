@@ -4,7 +4,7 @@
 	// whole. Where it stands is up to what holds it: `--max` is the largest size, `--room` how
 	// long a column may run, `--across` how wide they may come to together.
 	import type { ClassValue } from 'svelte/elements';
-	import { isRare } from '#lib/shell/faces.ts';
+	import { lacking } from '#lib/shell/faces.ts';
 	import { columnsOf } from '#lib/ui/length.ts';
 	import { scriptHtml } from '#lib/ui/html.ts';
 
@@ -23,7 +23,7 @@
 
 <!-- eslint-disable svelte/no-at-html-tags -- escaped by scriptHtml -->
 <span
-	class={['spelling mongol', isRare(text) && 'rare', className]}
+	class={['spelling mongol', lacking(text), className]}
 	lang="mn-Mong"
 	style:--length={set.length.toFixed(2)}
 	style:--lines={set.lines.length}

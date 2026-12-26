@@ -136,7 +136,7 @@ for (const language of LANGUAGES) {
 			page.getByRole('contentinfo').locator('label', { hasText: name }).click();
 		await page.goto(at('/w/12299'));
 		await settled(page);
-		expect(await face()).toBe('Gege CMs Urga Revived');
+		expect(await face()).toBe('Bulga');
 		await choose('Zuram');
 		await expect.poll(face).toBe('Zuram');
 		await page.reload();
@@ -145,6 +145,8 @@ for (const language of LANGUAGES) {
 		await expect(page.getByRole('radio', { name: 'Zuram' })).toBeChecked();
 		await choose('CMs Urga');
 		await expect.poll(face).toBe('Gege CMs Urga Revived');
+		await choose('Bulga');
+		await expect.poll(face).toBe('Bulga');
 		expect((await page.context().cookies()).filter((c) => c.name === 'toli-face')).toEqual([]);
 	});
 
