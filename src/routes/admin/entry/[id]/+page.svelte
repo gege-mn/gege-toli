@@ -179,8 +179,8 @@
 	{/if}
 </LargeWord>
 
-<!-- The fields go with the version they were read at. -->
-{#key `${w.id} ${e.version}`}
+<!-- The fields go with the version they were read at, and start again once a change is filed. -->
+{#key `${w.id} ${e.version} ${data.suggestion ?? ''}`}
 	<WordForm
 		base={data.base}
 		start={edit?.values.form ?? data.start}

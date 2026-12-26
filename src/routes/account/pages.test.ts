@@ -1,5 +1,6 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
+import { romanize } from '#lib/bichig/roman.ts';
 import { nameValues } from '#lib/server/auth/names.ts';
 import { locales, type Locale } from '#lib/shell/locale.ts';
 import { renderIn, skippedHeading } from '#lib/testing/render.ts';
@@ -145,6 +146,17 @@ describe.each(locales)('the account pages in %s', (locale) => {
 		expect(body).toContain('type="radio"');
 		expect(body).toContain('name="terms"');
 		expect(body).toMatch(/href="[^"]*\/terms"/);
+	});
+
+	it('have the stored name in the fields that work without JavaScript', () => {
+		const { body } = renderIn(
+			locale,
+			SetupPage,
+			page({ number: 12, values: nameValues(NAME), display: 'named', redirectTo: null }),
+			{ path: '/account/setup', routeId: '/account/setup' }
+		);
+		const field = body.match(/<input[^>]*name="bichig\.given\.roman"[^>]*>/)?.[0];
+		expect(field).toContain(`value="${romanize(NAME.bichig.given)}"`);
 	});
 
 	it('let someone who will not accept the terms delete the sign-in', () => {

@@ -10,6 +10,7 @@
 	import type { Snippet } from 'svelte';
 	import { onMount, untrack } from 'svelte';
 	import { enhance } from '$app/forms';
+	import { refreshAll } from '$app/navigation';
 	import Fold from '#lib/ui/Fold.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
@@ -221,7 +222,15 @@
 	{action}
 	novalidate={js}
 	class={[vertical ? 'v' : 'h']}
-	use:enhance={sent({ before: complete })}
+	use:enhance={sent({
+		before: complete,
+		// Somebody else has changed the entry: it is shown as it is now, for the next sending.
+		after: async ({ result }) => {
+			if (result.type !== 'failure') return;
+			const { errors: said } = result.data as { errors?: FieldErrors };
+			if (said?.form === 'stale') await refreshAll();
+		}
+	})}
 >
 	{#if top}<Notice tone="error" text={top} />{/if}
 	{#if direct}<input type="hidden" name="version" value={direct.version} />{/if}

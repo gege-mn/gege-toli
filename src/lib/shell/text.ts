@@ -689,7 +689,7 @@ const ROMAN = {
 	account_partFamily: 'uruγ-un obuγ', // Ургийн овог
 	account_nameHow: 'khirill-iyer bičigerei, toli mongγul bičig-iyer bičin-e.', // Кириллээр бичээрэй, толь монгол бичгээр бичнэ.
 	account_fromToli: 'toli-ača', // Толиос
-	account_guess: 'taγamaγ. üsüg büri-yi šalγaγarai.', // Таамаг. Үсэг бүрийг шалгаарай.
+	account_guess: 'taγamaγ. üsüg büri-yi silγaγarai.', // Таамаг. Үсэг бүрийг шалгаарай.
 	account_byHand: 'mongγul bičig-iyer bičikü', // Монгол бичгээр бичих
 	account_moreNames: 'uruγ-un obuγ, dumda ner-e', // Ургийн овог, дунд нэр
 	account_inBichig: 'mongγul bičig-iyer', // Монгол бичгээр

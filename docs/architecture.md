@@ -850,7 +850,8 @@ account pages call), `hook.ts` (`loadUser`, for `hooks.server.ts`),
   commonest names its first reading is right for one in six. The other readings
   are there to choose from, and a press on the word opens `ScriptInput` to
   write it by hand. What was stored or written so stays, whatever is typed
-  after.
+  after. A reading is posted only while it is of the Cyrillic that stands
+  there: sent before the new one has come, the bichig is missing, and refused.
 - The name form posts `bichig.given`, `cyrillic.father`, … (`NAME_FIELDS`).
   Where JavaScript does not run there is no hidden script field but one for the
   romanization, `bichig.<part>.roman`, which the server reads instead

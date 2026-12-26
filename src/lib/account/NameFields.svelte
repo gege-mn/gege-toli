@@ -58,8 +58,14 @@
 	});
 	// What was typed before the page could answer, or sent before the bichig had come.
 	$effect(() => {
-		const parts = NAME_PARTS.filter((part) => values[`bichig.${part}`] === '');
-		untrack(() => parts.forEach((part) => asks[part](fields[`cyrillic.${part}`])));
+		const missing = NAME_PARTS.map((part) => values[`bichig.${part}`] === '');
+		untrack(() =>
+			NAME_PARTS.forEach((part, i) => {
+				// Before an answer the page has none for a moment, and the fields are then as they began.
+				if (missing[i]) asks[part](fields[`cyrillic.${part}`]);
+				else asks[part].cancel();
+			})
+		);
 	});
 
 	const changed = (field: keyof NameValues) => fields[field] !== values[field];
@@ -94,23 +100,32 @@
 
 	/** The readings of each part's Cyrillic. */
 	let readings = $state.raw<Partial<Record<NamePart, Reading[]>>>({});
+	/** The Cyrillic they are the readings of. */
+	let read = $state.raw<Partial<Record<NamePart, string>>>({});
 	/** The reading that stands for a part now, unless it was stored or written by hand. */
 	const source = (part: NamePart) =>
 		readings[part]?.find((one) => one.script === fields[`bichig.${part}`]);
+	/**
+	 * What is sent for a part: not the reading of what was typed before, while the new one is still
+	 * to come. The server then misses it, and nobody has the bichig of another name.
+	 */
+	const given = (part: NamePart) =>
+		source(part) && read[part] !== fields[`cyrillic.${part}`] ? '' : fields[`bichig.${part}`];
 	const others = (part: NamePart) =>
 		(readings[part] ?? []).filter((one) => one.script !== fields[`bichig.${part}`]).slice(0, 3);
 
 	function reader(part: NamePart) {
 		const latest = new Latest(readingsOf);
-		async function read(cyrillic: string) {
+		async function ask(cyrillic: string) {
 			const found = await latest.ask(cyrillic);
 			if (found === null) return;
 			// What was stored or written by hand stays, and the reading is then one to choose.
 			const follows = fields[`bichig.${part}`] === '' || source(part) !== undefined;
 			readings = { ...readings, [part]: found };
+			read = { ...read, [part]: cyrillic };
 			if (follows) fields[`bichig.${part}`] = found[0]?.script ?? '';
 		}
-		return debounce((cyrillic: string) => void read(cyrillic), 160);
+		return debounce((cyrillic: string) => void ask(cyrillic), 160);
 	}
 	const asks = Object.fromEntries(NAME_PARTS.map((part) => [part, reader(part)])) as Record<
 		NamePart,
@@ -175,6 +190,7 @@
 				<TextField
 					label={m.account_inBichig}
 					name="bichig.{part}.roman"
+					value={romanize(script) ?? script}
 					hint={m.scriptInput_romanHint}
 					error={problem}
 					lang="mn-Latn"
@@ -230,7 +246,7 @@
 				</div>
 			{/if}
 		</div>
-		{#if enhanced}<input type="hidden" name="bichig.{part}" value={script} />{/if}
+		{#if enhanced}<input type="hidden" name="bichig.{part}" value={given(part)} />{/if}
 	</div>
 {/snippet}
 
