@@ -20,6 +20,24 @@ export const NAME_PART: Readonly<Record<Script, RegExp>> = {
 	latin: /^\p{Lu}[\p{Ll}'’]*(?:[- ]\p{Lu}[\p{Ll}'’]*)*$/u
 };
 
+// Zero-width spaces and byte-order marks come along with pasted text.
+const STRAY = /[\u200B\uFEFF]/g;
+const HYPHENS = /[\u2010\u2011]/g;
+
+const capitalize = (word: string) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+
+/** One part as typed, in the form the contributors file keeps it. */
+export function normalizePart(script: Script, raw: unknown): string {
+	if (typeof raw !== 'string') return '';
+	let text = raw.normalize('NFC').replace(STRAY, '').trim().replace(/\s+/g, ' ');
+	if (script === 'bichig') return text;
+	text = text.replace(HYPHENS, '-').replace(/ ?- ?/g, '-');
+	return text
+		.split(/([ -])/)
+		.map((piece) => (piece === ' ' || piece === '-' ? piece : capitalize(piece)))
+		.join('');
+}
+
 export const formatContributor = (c: Contributor) => escapeInvisibles(JSON.stringify(c));
 
 /** A name written out in one script: given, middle, father's, family. */

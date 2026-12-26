@@ -31,9 +31,20 @@
 		aside?: Snippet;
 		/** After what the person wrote. */
 		children?: Snippet;
+		/** What people say of it, after all of that. */
+		more?: Snippet;
 	};
 
-	let { view, people, level = 1, state = true, definitions, aside, children }: Props = $props();
+	let {
+		view,
+		people,
+		level = 1,
+		state = true,
+		definitions,
+		aside,
+		children,
+		more
+	}: Props = $props();
 
 	const s = $derived(view.suggestion);
 	const fresh = $derived(s.kind === 'new');
@@ -52,7 +63,7 @@
 	const others = $derived(view.diff.some((d) => d.change !== 'same' && !SHOWN.includes(d.field)));
 </script>
 
-<LargeWord {word} {was} facts={line} {level} {definitions} {aside}>
+<LargeWord {word} {was} facts={line} {level} {definitions} {aside} {more}>
 	{#snippet over()}
 		<span><Text of={KIND_LABEL[s.kind]} /></span>
 		{#if state}
@@ -89,7 +100,7 @@
 			/>{/if}
 	{/if}
 
-	<dl>
+	<dl class="lines">
 		<Line label={m.ed_evidence}>
 			{#if s.evidence}<p class="quoted" lang={langOf(s.evidence)}>{s.evidence}</p>
 			{:else}<p class="none"><Text of={m.ed_noEvidence} /></p>{/if}
@@ -108,12 +119,6 @@
 </LargeWord>
 
 <style>
-	dl {
-		display: grid;
-		gap: 0.875rem;
-		margin: 0;
-	}
-
 	p {
 		margin: 0;
 	}

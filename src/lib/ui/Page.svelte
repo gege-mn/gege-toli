@@ -1,8 +1,9 @@
 <script lang="ts">
 	// A page under its title: what it is, a line about it, and then the page itself. Across they
 	// stand one under another. On the bichig site the title stands down the left, as on the spine
-	// of a book, with the line about it in the columns after it, and the page goes on down at
-	// their right; on a phone the title's columns come first and the page under them.
+	// of a book, with the line about it in the columns after it, and the page fills the rest of
+	// the window from the left before it goes on down; on a phone the title's columns come first
+	// and the page under them.
 	import type { Snippet } from 'svelte';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import { evenLength } from './length.ts';
@@ -17,7 +18,7 @@
 		head?: Snippet;
 		/** A small, dim title, over a list that speaks for itself. */
 		quiet?: boolean;
-		/** As wide as a form or a text is read. */
+		/** Across, as wide as a form or a text is read. In bichig the window is filled from the left. */
 		narrow?: boolean;
 		children?: Snippet;
 	};
@@ -101,7 +102,7 @@
 
 	.v {
 		grid-template-columns: auto minmax(0, 1fr);
-		gap: clamp(1.5rem, 4vw, 3.5rem);
+		gap: clamp(1.5rem, 3.5vw, 3rem);
 		max-width: none;
 	}
 
@@ -127,10 +128,6 @@
 	.v .lead :global(.mongol) {
 		--leading: 1.5;
 		max-height: min(28rem, calc(100dvh - 3rem));
-	}
-
-	.v.narrow .inside {
-		max-width: 44rem;
 	}
 
 	.quiet .inside {

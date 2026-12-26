@@ -1,234 +1,516 @@
 <script lang="ts">
-	// The fields of a person's name, for the setup and the account page. Each part is asked in
-	// Cyrillic and Latin, which may be left empty, and in bichig, which is required and can be
-	// written from that Cyrillic with one press. The given name and the father's stand open; the
-	// middle and the family name, which few write, are folded. Under them, the name as it will be
-	// shown.
-	import type { NamePart } from '#lib/contributors.ts';
+	// The fields of a person's name, for the setup and the account page. One types it in Cyrillic,
+	// and the bichig, which is what is asked for, comes up beside it as the dictionary spells that
+	// name; a name it lacks is guessed, and says so. Either can be changed for another reading, or
+	// pressed and written by hand on the bichig keyboard, in a dialog. The family and the middle
+	// name, and the name in Latin letters, which few give, are folded. Without JavaScript the
+	// bichig is typed in romanization.
+	import { onMount } from 'svelte';
+	import { romanize } from '#lib/bichig/roman.ts';
+	import { NAME_PARTS, type NamePart } from '#lib/contributors.ts';
 	import { m } from '#lib/paraglide/messages.js';
+	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical } from '#lib/shell/locale.ts';
-	import Figure from '#lib/ui/Figure.svelte';
-	import { sayNumbered } from '#lib/ui/format.ts';
-	import ScriptInput from '#lib/ui/ScriptInput.svelte';
-	import { lintLocale as scriptLintLocale } from '#lib/ui/script-labels.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import { debounce, Latest } from '#lib/ui/combobox.ts';
+	import Dialog from '#lib/ui/Dialog.svelte';
+	import Fold from '#lib/ui/Fold.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import { lintLocale } from '#lib/ui/script-labels.ts';
 	import Text from '#lib/ui/Text.svelte';
 	import TextField from '#lib/ui/TextField.svelte';
-	import Fold from '#lib/ui/Fold.svelte';
+	import { spoken, tooltip } from '#lib/ui/words.ts';
 	import {
 		fieldError,
-		fullIn,
 		missingPart,
 		nameInputLabels,
 		PART_LABEL,
-		SCRIPT_LABEL,
 		type NameError,
 		type NameValues
 	} from './name.ts';
-	import OwnName from './OwnName.svelte';
+	import { readingsOf, type Reading } from './spell.ts';
 
 	type Props = {
+		/** The name as it is in the fields, for whoever shows it elsewhere. */
+		typed?: NameValues;
+		/** What the server last said: the stored name, or what was sent and refused. */
 		values: NameValues;
 		errors?: readonly NameError[];
-		display: 'named' | 'numbered';
-		/** The contributor's number, for the preview of a person shown by it. */
-		number: number;
-		/** The level of each part's heading and the preview's, one under the heading the fields are under. */
-		level?: 2 | 3;
 	};
 
-	let { values, errors = [], display, number, level = 3 }: Props = $props();
+	let { typed = $bindable(), values, errors = [] }: Props = $props();
 
 	const id = $props.id();
 	const vertical = isVertical();
 
-	// The fields start again from what the server last said: the stored name,
-	// or what was sent and refused.
 	const fields = $derived.by(() => {
 		const state = $state({ ...values });
 		return state;
 	});
+	$effect(() => {
+		typed = { ...fields };
+	});
 
-	const labels = nameInputLabels(m.account_inBichig);
-	const lintLocale = scriptLintLocale();
+	let enhanced = $state(false);
+	onMount(() => {
+		enhanced = true;
+		// What was typed before the page could answer.
+		for (const part of NAME_PARTS)
+			if (fields[`bichig.${part}`] === '') asks[part](fields[`cyrillic.${part}`]);
+		return () => NAME_PARTS.forEach((part) => asks[part].cancel());
+	});
+
 	/** What the server refused, or, where it said the parts differ, the part that is missing. */
-	const error = (field: keyof NameValues) =>
+	const wrong = (field: keyof NameValues) =>
 		fieldError(errors, field) ??
 		(errors.some((e) => e.code === 'parts-differ') ? missingPart(fields, field) : undefined);
-	const inUse = (name: NamePart) =>
-		(['bichig', 'cyrillic', 'latin'] as const).some(
-			(s) => values[`${s}.${name}`] !== '' || !!fieldError(errors, `${s}.${name}`)
+	/** The bichig comes of the Cyrillic: with neither, it is the Cyrillic that is asked for. */
+	const askedInCyrillic = (part: NamePart) => enhanced && fields[`cyrillic.${part}`].trim() === '';
+	const error = (field: keyof NameValues) => {
+		const [script, part] = field.split('.') as [string, NamePart];
+		if (script === 'bichig' && askedInCyrillic(part)) return undefined;
+		if (script === 'cyrillic' && askedInCyrillic(part))
+			return wrong(field) ?? wrong(`bichig.${part}`);
+		return wrong(field);
+	};
+	const inUse = (
+		scripts: readonly ('bichig' | 'cyrillic' | 'latin')[],
+		parts: readonly NamePart[]
+	) =>
+		scripts.some((script) =>
+			parts.some((part) => values[`${script}.${part}`] !== '' || !!wrong(`${script}.${part}`))
 		);
+
+	/** The readings of each part's Cyrillic. */
+	let readings = $state.raw<Partial<Record<NamePart, Reading[]>>>({});
+	/** The reading that stands for a part now, unless it was stored or written by hand. */
+	const source = (part: NamePart) =>
+		readings[part]?.find((one) => one.script === fields[`bichig.${part}`]);
+	const others = (part: NamePart) =>
+		(readings[part] ?? []).filter((one) => one.script !== fields[`bichig.${part}`]).slice(0, 3);
+
+	function reader(part: NamePart) {
+		const latest = new Latest(readingsOf);
+		return debounce(async (cyrillic: string) => {
+			const found = await latest.ask(cyrillic);
+			if (found === null) return;
+			// What was stored or written by hand stays, and the reading is then one to choose.
+			const follows = fields[`bichig.${part}`] === '' || source(part) !== undefined;
+			readings = { ...readings, [part]: found };
+			if (follows) fields[`bichig.${part}`] = found[0]?.script ?? '';
+		}, 160);
+	}
+	const asks = Object.fromEntries(NAME_PARTS.map((part) => [part, reader(part)])) as Record<
+		NamePart,
+		ReturnType<typeof reader>
+	>;
+
+	/** The part being written by hand, and what is written. */
+	let hand = $state<NamePart>('given');
+	let written = $state('');
+	let writing = $state(false);
+	const labels = nameInputLabels(m.account_inBichig);
+
+	function write(part: NamePart) {
+		hand = part;
+		written = fields[`bichig.${part}`];
+		writing = true;
+	}
+
+	function take() {
+		if (written.trim() === '') return;
+		fields[`bichig.${hand}`] = written.trim();
+		writing = false;
+	}
+
+	const EXAMPLE: Record<NamePart, string> = {
+		given: 'Болд',
+		middle: 'Энх',
+		father: 'Дорж',
+		family: 'Боржигин'
+	};
 </script>
 
-{#snippet text(script: 'cyrillic' | 'latin', name: NamePart)}
+{#snippet text(script: 'cyrillic' | 'latin', part: NamePart)}
 	<TextField
-		label={SCRIPT_LABEL[script]}
-		name="{script}.{name}"
-		bind:value={fields[`${script}.${name}`]}
-		error={error(`${script}.${name}`)}
+		label={PART_LABEL[part]}
+		name="{script}.{part}"
+		bind:value={fields[`${script}.${part}`]}
+		error={error(`${script}.${part}`)}
 		lang={script === 'cyrillic' ? 'mn-Cyrl' : 'mn-Latn'}
+		placeholder={script === 'cyrillic' ? EXAMPLE[part] : undefined}
 		autocomplete="off"
 		autocapitalize="words"
 		spellcheck="false"
 		maxlength={80}
+		oninput={script === 'cyrillic' ? (event) => asks[part](event.currentTarget.value) : undefined}
 	/>
 {/snippet}
 
-{#snippet part(name: NamePart)}
-	<div class="fields" role="group" aria-labelledby="{id}-{name}">
-		{#if name === 'father'}<p class="hint"><Text of={m.account_fatherOrFamily} /></p>{/if}
-		<div class="across">
-			{@render text('cyrillic', name)}
-			{@render text('latin', name)}
-		</div>
-		<ScriptInput
-			bind:value={fields[`bichig.${name}`]}
-			name="bichig.{name}"
-			romanName="bichig.{name}.roman"
-			cyrillic={fields[`cyrillic.${name}`]}
-			error={error(`bichig.${name}`)}
-			{labels}
-			{lintLocale}
-			level={level === 2 ? 3 : 4}
-		/>
-	</div>
-{/snippet}
-
-{#snippet heading(at: string, label: (typeof PART_LABEL)[NamePart])}
-	<svelte:element this={`h${level}`} id="{id}-{at}"><Text of={label} /></svelte:element>
-{/snippet}
-
-<div class={['names', vertical ? 'v' : 'h']}>
-	<p class="hint"><Text of={m.account_nameRule} /></p>
-
-	{#each ['given', 'father'] as const as name (name)}
-		<div class="part">
-			{@render heading(name, PART_LABEL[name])}
-			{@render part(name)}
-		</div>
-	{/each}
-
-	<div class="few">
-		{#each ['family', 'middle'] as const as name (name)}
-			<Fold title={PART_LABEL[name]} {level} id="{id}-{name}" open={inUse(name)}>
-				{@render part(name)}
-			</Fold>
-		{/each}
-	</div>
-
-	<!-- Not a live region: it would be read out again at every key typed. -->
-	<section class="part preview" aria-labelledby="{id}-preview">
-		{@render heading('preview', m.account_preview)}
-		{#if display === 'numbered'}
-			<p class="number"><Figure of={sayNumbered(number)} /></p>
-		{:else if fullIn(fields, 'bichig') === ''}
-			<p class="hint"><Text of={m.account_previewEmpty} /></p>
-		{:else}
-			<OwnName values={fields} />
+<!-- A part of the name as one types it, and as it stands in bichig. Nothing is drawn round the
+     word: a framed name can read as a death notice. -->
+{#snippet pair(part: NamePart)}
+	{@const script = fields[`bichig.${part}`]}
+	{@const from = source(part)}
+	{@const problem = error(`bichig.${part}`)}
+	<div class="typed">
+		{@render text('cyrillic', part)}
+		{#if !enhanced}
+			<div class="plain">
+				<TextField
+					label={m.account_inBichig}
+					name="bichig.{part}.roman"
+					hint={m.scriptInput_romanHint}
+					error={problem}
+					lang="mn-Latn"
+					autocomplete="off"
+					autocapitalize="off"
+					spellcheck="false"
+				/>
+			</div>
 		{/if}
-	</section>
+	</div>
+	<div
+		class="stands"
+		role="group"
+		aria-labelledby="{id}-{part}"
+		data-wrong={enhanced && problem ? '' : undefined}
+	>
+		<span id="{id}-{part}" class="vh">
+			{[spoken(PART_LABEL[part]), script && romanize(script)].filter(Boolean).join(': ')}
+		</span>
+		<button
+			type="button"
+			class="word"
+			aria-label={spoken(script === '' ? m.account_byHand : m.change)}
+			title={tooltip(script === '' ? m.account_byHand : m.change)}
+			disabled={!enhanced}
+			onclick={() => write(part)}
+		>
+			<span class={[script === '' && 'none']} aria-hidden="true">
+				<Spelling text={script || PART_LABEL[part]({}, { locale: 'mn-Mong' })} columns={2} />
+			</span>
+			<Icon name="edit" size={18} />
+		</button>
+		<div class="side">
+			{#if enhanced && problem}
+				<p class="wrong"><Icon name="error" size={18} /><Text of={problem} /></p>
+			{:else if from}
+				<p class={from.known ? 'known' : 'guess'}>
+					<Icon name={from.known ? 'done' : 'warning'} size={18} />
+					<Text of={from.known ? m.account_fromToli : m.account_guess} />
+				</p>
+			{/if}
+			{#if enhanced && others(part).length > 0}
+				<div class="others" role="group" aria-label={spoken(m.scriptInput_draftOthers)}>
+					{#each others(part) as other (other.script)}
+						<button
+							type="button"
+							aria-label={romanize(other.script) ?? undefined}
+							onclick={() => (fields[`bichig.${part}`] = other.script)}
+						>
+							<Spelling text={other.script} />
+						</button>
+					{/each}
+				</div>
+			{/if}
+		</div>
+		{#if enhanced}<input type="hidden" name="bichig.{part}" value={script} />{/if}
+	</div>
+{/snippet}
+
+<div class={['name', vertical ? 'v' : 'h']}>
+	<p class="how"><Text of={m.account_nameHow} /></p>
+	<div class="pairs">
+		{@render pair('given')}
+		{@render pair('father')}
+	</div>
+	<div class="few">
+		<Fold title={m.account_moreNames} open={inUse(['bichig', 'cyrillic'], ['family', 'middle'])}>
+			<div class="pairs">
+				{@render pair('family')}
+				{@render pair('middle')}
+			</div>
+		</Fold>
+		<Fold title={m.account_inLatin} open={inUse(['latin'], NAME_PARTS)}>
+			<div class="latin">
+				{#each ['given', 'father', 'family', 'middle'] as const as part (part)}
+					{@render text('latin', part)}
+				{/each}
+			</div>
+		</Fold>
+	</div>
 </div>
 
+{#if enhanced}
+	<Dialog bind:open={writing} title={PART_LABEL[hand]} size="lg">
+		{#if writing}
+			{#await import('#lib/ui/ScriptInput.svelte') then { default: ScriptInput }}
+				<ScriptInput
+					bind:value={written}
+					draft={false}
+					{labels}
+					lintLocale={lintLocale()}
+					example="bolud"
+					onenter={take}
+				/>
+			{/await}
+		{/if}
+		{#snippet actions()}
+			<Button
+				label={m.done}
+				icon="done"
+				variant="primary"
+				disabled={written.trim() === ''}
+				onclick={take}
+			/>
+		{/snippet}
+	</Dialog>
+{/if}
+
 <style>
-	.names {
-		display: grid;
-		gap: 2rem;
-	}
-
-	h2,
-	h3,
-	p {
-		margin: 0;
-	}
-
-	h2,
-	h3 {
-		--weight: var(--bold);
-		font-size: 1.5rem;
-		font-weight: 600;
-		letter-spacing: -0.01em;
-		line-height: 1.25;
-	}
-
-	h3 {
-		font-size: 1.1875rem;
-	}
-
-	.hint {
-		color: var(--color-dim);
-		line-height: 1.45;
-		text-wrap: pretty;
-	}
-
-	.part {
-		display: grid;
-		gap: 1rem;
-		padding-top: 1.5rem;
-		border-top: 1px solid var(--color-hairline);
-	}
-
-	.fields {
+	.name {
 		display: grid;
 		gap: 1.25rem;
 		min-width: 0;
 	}
 
-	.across {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1rem 1.25rem;
+	p {
+		margin: 0;
 	}
 
-	/* Side by side, until one is open. */
+	.how {
+		color: var(--color-dim);
+		line-height: 1.45;
+		text-wrap: pretty;
+	}
+
+	/* Across, each field over its word, side by side. */
+	.pairs {
+		display: grid;
+		grid-template-rows: repeat(2, auto);
+		grid-auto-columns: minmax(0, 1fr);
+		grid-auto-flow: column;
+		gap: 1.25rem 1.5rem;
+	}
+
+	.typed,
+	.latin {
+		display: grid;
+		gap: 1rem;
+		align-content: start;
+		min-width: 0;
+	}
+
+	.latin {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+	}
+
+	.stands {
+		--room: 11rem;
+		--max: 3.25rem;
+		--across: 7.5rem;
+		display: flex;
+		align-items: flex-start;
+		gap: 0.5rem 1rem;
+		min-width: 0;
+	}
+
+	.word {
+		display: grid;
+		grid-template-rows: var(--room) auto;
+		justify-items: center;
+		gap: 0.5rem;
+		min-width: 3.5rem;
+		padding: 0.25rem 0.375rem;
+		border-radius: var(--radius-md);
+		color: var(--color-ink);
+		cursor: pointer;
+	}
+
+	.word > :global(svg) {
+		color: var(--color-dim);
+	}
+
+	.word:hover:enabled,
+	.word:hover > :global(svg) {
+		color: var(--color-acc);
+	}
+
+	/* Where the word will stand, while there is none. */
+	.none {
+		opacity: 0.16;
+	}
+
+	.side {
+		display: grid;
+		justify-items: start;
+		gap: 0.875rem;
+		min-width: 0;
+		padding-top: 0.25rem;
+	}
+
+	.side p {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.25rem;
+		font-size: 0.9375rem;
+		line-height: 1.35;
+	}
+
+	.known {
+		color: var(--color-ok);
+	}
+
+	.guess {
+		color: var(--color-warn);
+	}
+
+	.wrong {
+		color: var(--color-danger);
+	}
+
+	.others {
+		--max: 1.375rem;
+		--room: 5.5rem;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+	}
+
+	.others button {
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		padding: 0.25rem 0.5rem;
+		border-radius: var(--radius-sm);
+		background: var(--color-wash);
+		color: var(--color-dim);
+		cursor: pointer;
+	}
+
+	.others button:hover {
+		background: var(--color-acc-wash);
+		color: var(--color-acc);
+	}
+
 	.few {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0 1.5rem;
-		padding-top: 0.75rem;
-		border-top: 1px solid var(--color-hairline);
+		gap: 0 1.75rem;
 	}
 
 	.few > :global([open]) {
 		flex-basis: 100%;
 	}
 
-	.number {
-		font-size: 1.5rem;
-		line-height: 1.3;
-	}
-
-	/* The part's name down its left, and its fields at the right. */
-	.v .part {
+	/* On the bichig site the fields stand under one another, and their words at the right. */
+	.v {
 		grid-template-columns: auto minmax(0, 1fr);
-		gap: 1.25rem;
+		gap: 1rem 1.5rem;
 	}
 
-	/* The tails of the letters reach a little left of their column. */
-	.v :is(.part, .few) {
-		margin-left: -0.375rem;
-		padding-left: 0.375rem;
+	.v .how {
+		--down: 11rem;
+		font-size: 1.125rem;
 	}
 
-	.v :is(h2, h3) :global(.mongol) {
-		--leading: 1.25;
-	}
-
-	.v .hint {
-		--down: 9rem;
-		font-size: 1.0625rem;
-	}
-
-	.v .hint :global(.mongol) {
+	.v .how :global(.mongol) {
 		--leading: 1.4;
 	}
 
+	.v .pairs {
+		grid-template-columns: minmax(14rem, 1fr) auto auto;
+		grid-template-rows: auto 1fr;
+		grid-auto-flow: row;
+		gap: 1rem 1.25rem;
+	}
+
+	.v .typed {
+		grid-column: 1;
+	}
+
+	.v .stands {
+		--room: 9.25rem;
+		--max: 2.75rem;
+		grid-area: 1 / 2 / 3;
+		gap: 0.25rem;
+	}
+
+	.v .stands:nth-of-type(4) {
+		grid-column: 3;
+	}
+
+	.v .side p {
+		--down: 9rem;
+		flex-direction: column;
+		align-items: center;
+		font-size: 1.0625rem;
+	}
+
+	.v .few {
+		--down: 7rem;
+		grid-column: 1 / -1;
+	}
+
+	/* Without JavaScript nothing can write the bichig but romanization. */
+	.plain {
+		display: none;
+	}
+
+	@media (scripting: none) {
+		.plain {
+			display: contents;
+		}
+
+		.stands {
+			display: none;
+		}
+	}
+
 	@media (width < 48rem) {
-		.across {
+		.pairs {
+			grid-template: auto auto auto / 1fr 1fr;
+			grid-auto-flow: row;
+			gap: 1rem;
+		}
+
+		.typed {
+			grid-column: 1 / -1;
+		}
+
+		.typed:nth-of-type(3) {
+			grid-row: 2;
+		}
+
+		.stands,
+		.v .stands {
+			--room: 9rem;
+			--max: 2.75rem;
+			grid-row: 3;
+		}
+
+		.v {
 			grid-template-columns: minmax(0, 1fr);
 		}
 
-		.v .part {
-			gap: 0.875rem;
+		.v .how {
+			--down: 6rem;
+		}
+
+		.v .pairs {
+			grid-template: auto auto auto / 1fr 1fr;
+		}
+
+		.v .typed {
+			grid-column: 1 / -1;
+		}
+
+		.v .stands {
+			grid-area: 3 / 1;
+		}
+
+		.v .stands:nth-of-type(4) {
+			grid-column: 2;
 		}
 	}
 </style>

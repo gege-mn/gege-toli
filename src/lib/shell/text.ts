@@ -176,6 +176,9 @@ const ROMAN = {
 
 	// The components
 	close: 'qaγaqu', // Хаах
+	done: 'boluγsan', // Болсон
+	change: 'ǰasaqu', // Засах
+	shortcuts: 'türgen qolbuγasu', // Түргэн холбоос
 	previous: 'emüneki', // Өмнөх
 	next: 'daraγaki', // Дараах
 	pages: 'qaγudasu', // Хуудас (the pagination, read out)
@@ -690,6 +693,11 @@ const ROMAN = {
 	account_partMiddle: 'dumda ner-e', // Дунд нэр
 	account_partFather: 'ečige-yin ner-e', // Эцгийн нэр
 	account_partFamily: 'uruγ-un obuγ', // Ургийн овог
+	account_nameHow: 'khirill-iyer bičigerei, toli mongγul bičig-iyer bičin-e.', // Кириллээр бичээрэй, толь монгол бичгээр бичнэ.
+	account_fromToli: 'toli-ača', // Толиос
+	account_guess: 'taγamaγ. üsüg büri-yi šalγaγarai.', // Таамаг. Үсэг бүрийг шалгаарай.
+	account_byHand: 'mongγul bičig-iyer bičikü', // Монгол бичгээр бичих
+	account_moreNames: 'uruγ-un obuγ, dumda ner-e', // Ургийн овог, дунд нэр
 	account_fatherOrFamily:
 		'ečige-yin ner-e, uruγ-un obuγ-un ali nige-yi esebel qoyaγula-yi ni bičin-e.', // Эцгийн нэр, ургийн овгийн аль нэгийг эсвэл хоёуланг нь бичнэ.
 	account_inBichig: 'mongγul bičig-iyer', // Монгол бичгээр

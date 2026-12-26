@@ -1,7 +1,9 @@
 <script lang="ts">
 	// The frame of a form control: its label, a hint and an error, tied to the control for screen
-	// readers. Across they stand over and under it; on the bichig site the label stands in a column
-	// at its left, and the hint and the error in short columns under it.
+	// readers. Across they stand over and under it. On the bichig site a field is one box as tall as
+	// its label, which stands in a strip at the box's left, what is typed large at its right, and the
+	// hint and the error in short columns under it. A set of choices has no box: its label stands at
+	// their left.
 	import type { Snippet } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
@@ -18,6 +20,8 @@
 		error?: Label;
 		/** Marks the field as one that may be left empty. */
 		optional?: boolean;
+		/** What it asks stands over it already, as the title of its panel: the label is only read out. */
+		titled?: boolean;
 		/** A set of choices (radios, checkboxes): a fieldset with a legend. */
 		group?: boolean;
 		children: Snippet<[{ describedby: string | undefined; invalid: boolean }]>;
@@ -32,6 +36,7 @@
 		hint,
 		error,
 		optional = false,
+		titled = false,
 		group = false,
 		children,
 		after,
@@ -71,15 +76,15 @@
 
 {#if group}
 	<fieldset
-		class={['field', vertical && 'upright', className]}
+		class={['field', vertical && 'upright', titled && 'titled', className]}
 		aria-describedby={describedby}
 		data-wrong={error ? '' : undefined}
 	>
-		<legend class="label">{@render title()}</legend>
+		<legend class={titled ? 'vh' : 'label'}>{@render title()}</legend>
 		{@render rest()}
 	</fieldset>
 {:else}
-	<div class={['field', vertical && 'upright', className]}>
+	<div class={['field', vertical && 'upright framed', className]}>
 		<label class="label" for={id}>{@render title()}</label>
 		{@render rest()}
 	</div>
@@ -159,6 +164,10 @@
 		gap: 0.5rem 0.75rem;
 	}
 
+	.upright.titled {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
 	.upright .label {
 		--down: 9rem;
 		grid-row: 1 / span 2;
@@ -177,8 +186,78 @@
 		font-size: 1rem;
 	}
 
+	/* The label's strip and what is typed, under one edge, which lights up as a whole. */
+	.framed {
+		--tall: 5.25rem;
+		gap: 0;
+	}
+
+	.framed::before {
+		content: '';
+		z-index: 1;
+		grid-area: 1 / 1 / 2 / 3;
+		border: 1px solid var(--color-edge);
+		border-radius: var(--radius-md);
+		pointer-events: none;
+		transition: border-color 0.15s;
+	}
+
+	.framed:hover::before {
+		border-color: var(--color-ink);
+	}
+
+	.framed:has(> .control :global([aria-invalid='true']))::before {
+		border-color: var(--color-danger);
+	}
+
+	.framed:has(> .control :global(:focus-visible))::before {
+		border-color: var(--color-acc);
+		outline: 1px solid var(--color-acc);
+	}
+
+	.framed .label {
+		--down: calc(var(--tall) - 1.25rem);
+		grid-area: 1 / 1;
+		align-self: stretch;
+		justify-content: center;
+		min-width: 3.5rem;
+		padding: 0.625rem 0.5rem;
+		border-radius: var(--radius-md) 0 0 var(--radius-md);
+		background: var(--color-wash);
+		font-size: 1.125rem;
+		cursor: text;
+	}
+
+	.framed .control {
+		grid-area: 1 / 2;
+		display: grid;
+	}
+
+	.framed .control :global(:is(input, textarea)) {
+		min-height: var(--tall);
+		border: 0;
+		border-radius: 0 var(--radius-md) var(--radius-md) 0;
+		outline: 0;
+	}
+
+	.framed .control :global(input) {
+		height: 100%;
+		padding-inline: 1rem;
+		font-size: 1.375rem;
+	}
+
+	.framed .control :global(textarea) {
+		padding: 0.875rem 1rem;
+		font-size: 1.125rem;
+	}
+
+	.framed .under {
+		grid-area: 2 / 1 / 3 / 3;
+		padding-top: 0.625rem;
+	}
+
 	.upright .under {
-		--down: 7.5rem;
+		--down: 4.75rem;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem 1.25rem;
@@ -190,11 +269,5 @@
 
 	.upright .notes :global(.mongol) {
 		--leading: 1.4;
-	}
-
-	@media (width < 24rem) {
-		.upright .under {
-			--down: 10rem;
-		}
 	}
 </style>

@@ -1,8 +1,8 @@
 <script lang="ts">
 	// The head of every page, the same in both modes: the mark, with the site's name beside it
-	// where words run across, the search field, and the language at the far end, with the account
-	// of someone signed in before it, or the offer of a visitor's own language. On a phone the
-	// field has a line of its own under the rest.
+	// where words run across, the search field, and the language at the far end, with what someone
+	// signed in comes for and their account before it, or the offer of a visitor's own language.
+	// On a phone the field has a line of its own under the rest.
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { SessionUser } from '#lib/session.ts';
@@ -14,10 +14,11 @@
 	import LanguageOffer from './LanguageOffer.svelte';
 	import { isVertical, localize } from './locale.ts';
 	import Mark from './Mark.svelte';
+	import Shortcuts from './Shortcuts.svelte';
 
-	type Props = { user: SessionUser | null };
+	type Props = { user: SessionUser | null; waiting: number | null };
 
-	let { user }: Props = $props();
+	let { user, waiting }: Props = $props();
 
 	const vertical = isVertical();
 	const home = $derived(page.route.id === '/');
@@ -29,7 +30,7 @@
 	});
 </script>
 
-<header class={['head', vertical ? 'v' : 'h']}>
+<header class={['head', vertical ? 'v' : 'h', user && 'known']}>
 	<a
 		class="home"
 		href={localize('/')}
@@ -42,6 +43,7 @@
 	<div class="field"><SearchField {q} autofocus={page.route.id === '/search' && q === ''} /></div>
 	<div class={['side', vertical && !user && 'offers']}>
 		{#if user}
+			{#if user.ready}<Shortcuts {waiting} />{/if}
 			<AccountMenu {user} />
 		{:else if vertical}
 			<LanguageOffer />
@@ -122,6 +124,15 @@
 
 		.home {
 			justify-self: start;
+		}
+
+		/* The mark alone says it, where someone's own marks need the room. */
+		.known .name {
+			display: none;
+		}
+
+		.known .side {
+			gap: 0.375rem;
 		}
 
 		.field {

@@ -1,16 +1,18 @@
 <script lang="ts">
-	// The person's own account: their name and how it is shown, their passkeys, what they have
-	// done, signing out, and deleting the account. Each part is its own form, so each works without
-	// JavaScript; only passkeys need it, as the browser's passkey prompt does.
+	// The person's own account, a panel to each part of it: who they are, how they are shown, their
+	// passkeys, signing out; and under them, folded, deleting the account. Each part is its own
+	// form, so each works without JavaScript; only passkeys need it, as the browser's passkey
+	// prompt does.
 	import { onMount, untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { refreshAll } from '$app/navigation';
 	import Fold from '#lib/ui/Fold.svelte';
 	import NameFields from '#lib/account/NameFields.svelte';
-	import { nameError } from '#lib/account/name.ts';
+	import { nameError, shownIn } from '#lib/account/name.ts';
 	import OwnName from '#lib/account/OwnName.svelte';
 	import PasskeyAction from '#lib/account/PasskeyAction.svelte';
 	import { m } from '#lib/paraglide/messages.js';
+	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
@@ -18,7 +20,8 @@
 	import { roleLabel, sayNumbered } from '#lib/ui/format.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Page from '#lib/ui/Page.svelte';
-	import Part from '#lib/ui/Part.svelte';
+	import Panel from '#lib/ui/Panel.svelte';
+	import Panels from '#lib/ui/Panels.svelte';
 	import RadioGroup from '#lib/ui/RadioGroup.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import { sent } from '#lib/ui/submit.ts';
@@ -31,7 +34,8 @@
 
 	let { data, form }: PageProps = $props();
 
-	const mode = isVertical() ? 'v' : 'h';
+	const vertical = isVertical();
+	const mode = vertical ? 'v' : 'h';
 
 	let display = $state(untrack(() => data.display));
 	let busy = $state<string | null>(null);
@@ -61,6 +65,7 @@
 	const nameForm = $derived(form?.form === 'name' ? form : null);
 	const nameErrors = $derived((nameForm && 'errors' in nameForm && nameForm.errors) || []);
 	const named = $derived(data.values['bichig.given'] !== '');
+	const name = $derived(shownIn(data.values));
 	const saved = $derived(
 		!done && (form?.form === 'name' || form?.form === 'display') && 'saved' in form
 	);
@@ -86,189 +91,204 @@
 
 <Seo title={m.seoAccountTitle()} path="/account" index={false} />
 
-<Page title={m.account} narrow>
+{#snippet shows(way: 'named' | 'numbered')}
+	{#if way === 'numbered' || !name}
+		<Figure of={sayNumbered(data.number)} />
+	{:else if vertical || name.script === 'bichig'}
+		<Spelling text={name.text} columns={2} />
+	{:else}
+		{name.text}
+	{/if}
+{/snippet}
+
+<Page title={m.account}>
 	{#if done?.part === 'call'}<Notice tone="success" live text={done.text} />{/if}
 
-	{#if called}
-		<Part title={m.account_editorTitle} id="editor-title">
-			<div class={['stack', mode]}>
-				<p><Text of={hasPasskeys ? m.account_editorStale : m.account_editorNone} /></p>
-				{#if hasPasskeys}
-					<PasskeyAction
-						kind="confirm"
-						auto={data.check}
-						ondone={() =>
-							data.redirectTo
-								? location.assign(data.redirectTo)
-								: did('call', m.account_passkeyConfirmed)}
-					/>
-				{:else}
-					<PasskeyAction kind="add" ondone={() => did('call', m.account_passkeyAdded)} />
-				{/if}
-			</div>
-		</Part>
-	{/if}
+	<Panels small class="account">
+		{#if called}
+			<Panel title={m.account_editorTitle} id="editor-title" class="call">
+				<div class={['stack', mode]}>
+					<p><Text of={hasPasskeys ? m.account_editorStale : m.account_editorNone} /></p>
+					{#if hasPasskeys}
+						<PasskeyAction
+							kind="confirm"
+							auto={data.check}
+							ondone={() =>
+								data.redirectTo
+									? location.assign(data.redirectTo)
+									: did('call', m.account_passkeyConfirmed)}
+						/>
+					{:else}
+						<PasskeyAction kind="add" ondone={() => did('call', m.account_passkeyAdded)} />
+					{/if}
+				</div>
+			</Panel>
+		{/if}
 
-	<Part title={m.account_nameTitle}>
-		<div class={['stack', mode]}>
-			{#if saved}<Notice tone="success" live text={m.account_saved} />{/if}
-			{#if named}<OwnName values={data.values} />{/if}
-			<p class={['who dim', mode]}>
-				<Figure of={sayNumbered(data.number)} />
-				<Text of={roleLabel(data.role)} />
-			</p>
-			<div class={['folds', mode]}>
+		<Panel title={m.account_nameTitle} class="name">
+			<div class={['stack', mode]}>
+				{#if saved && form?.form === 'name'}
+					<Notice tone="success" live text={m.account_saved} />
+				{/if}
+				<div class={['me', mode]}>
+					{#if named}<OwnName values={data.values} />{/if}
+					<p class={['who dim', mode]}>
+						<Figure of={sayNumbered(data.number)} />
+						<Text of={roleLabel(data.role)} />
+					</p>
+					<p class={['links', mode]}>
+						<a href={localize(`/u/${data.number}`)}><Text of={m.info_changes} /></a>
+						<a href={localize(`/suggestions?person=${data.number}`)}>
+							<Text of={m.navSuggestions} />
+						</a>
+					</p>
+				</div>
 				<Fold title={m.account_nameEdit} open={nameErrors.length > 0 || !named}>
-					<form method="POST" action="?/name" class={['stack', mode]} use:enhance={keep('name')}>
+					<form method="POST" action="?/name" class={['edit', mode]} use:enhance={keep('name')}>
 						{#if nameErrors.length > 0}
 							<Notice tone="error" text={nameError(nameErrors) ?? m.account_errorForm} />
 						{/if}
 						<NameFields
 							values={(nameForm && 'values' in nameForm && nameForm.values) || data.values}
 							errors={nameErrors}
-							display={data.display}
-							number={data.number}
 						/>
 						<Button type="submit" variant="primary" label={m.account_save} busy={busy === 'name'} />
 					</form>
 				</Fold>
-				<Fold
-					title={m.account_display}
-					now={data.display === 'named' ? m.account_displayNamed : m.account_displayNumbered}
-				>
-					<form
-						method="POST"
-						action="?/display"
-						class={['stack', mode]}
-						use:enhance={keep('display')}
-					>
-						<RadioGroup
-							label={m.account_display}
-							name="display"
-							bind:value={display}
-							hint={m.account_displaySwitch}
-							options={DISPLAY_OPTIONS}
-							class="asked"
-						/>
-						<Button type="submit" label={m.account_save} busy={busy === 'display'} />
-					</form>
-				</Fold>
 			</div>
-		</div>
-	</Part>
+		</Panel>
 
-	<Part title={m.account_passkeys} id="passkeys-title">
-		<div class={['stack', mode]}>
-			<p class="dim"><Text of={m.account_passkeysLead} /></p>
-			{#if done?.part === 'passkeys'}<Notice tone="success" live text={done.text} />{/if}
-			{#if passkeyProblem}
-				<Notice tone="error" text={passkeyProblem} />
-			{:else if passkeys}
-				<Notice
-					tone="success"
-					live
-					text={'removed' in passkeys ? m.account_passkeyRemoved : m.account_saved}
+		<Panel title={m.account_display} class="display">
+			<form method="POST" action="?/display" class={['edit', mode]} use:enhance={keep('display')}>
+				{#if saved && form?.form === 'display'}
+					<Notice tone="success" live text={m.account_saved} />
+				{/if}
+				<RadioGroup
+					label={m.account_display}
+					name="display"
+					bind:value={display}
+					options={DISPLAY_OPTIONS}
+					show={shows}
+					titled
 				/>
-			{/if}
-			{#if hasPasskeys}
-				<ul>
-					{#each data.passkeys as passkey (passkey.id)}
-						<li class={['stack', mode]}>
-							<p class="passkey">
-								{#if passkey.name}{passkey.name}{:else}<Text of={m.account_passkeyUnnamed} />{/if}
-							</p>
-							<p class={['dates dim', mode]}>
-								<span><Text of={m.account_passkeyCreated} /> <When at={passkey.createdAt} /></span>
-								<span>
-									{#if passkey.usedAt}
-										<Text of={m.account_passkeyUsed} /> <When at={passkey.usedAt} />
-									{:else}
-										<Text of={m.account_passkeyNeverUsed} />
-									{/if}
-								</span>
-							</p>
-							<div class={['folds', mode]}>
-								<Fold title={m.account_passkeyRename}>
-									<form
-										method="POST"
-										action="?/rename"
-										class={['stack', mode]}
-										use:enhance={keep('rename')}
-									>
-										<input type="hidden" name="id" value={passkey.id} />
-										<TextField
-											label={m.account_passkeyName}
-											name="name"
-											value={passkey.name ?? ''}
-											maxlength={60}
-											autocomplete="off"
-											class="short"
-										/>
-										<Button type="submit" label={m.account_save} />
-									</form>
-								</Fold>
-								<Fold title={m.account_passkeyRemove}>
-									<form
-										method="POST"
-										action="?/remove"
-										class={['stack', mode]}
-										use:enhance={keep('remove')}
-									>
-										<input type="hidden" name="id" value={passkey.id} />
-										<p><Text of={m.account_passkeyRemoveAsk} /></p>
-										<Button
-											type="submit"
-											variant="danger"
-											label={m.account_passkeyRemove}
-											disabled={!data.passkeyRecent}
-										/>
-									</form>
-								</Fold>
-							</div>
-						</li>
-					{/each}
-				</ul>
-			{:else}
-				<p class="dim"><Text of={m.account_passkeysNone} /></p>
-			{/if}
-			{#if !mayChange}
-				<p class="dim"><Text of={m.account_passkeyChangeFirst} /></p>
-				{#if !called}
-					<PasskeyAction
-						kind="confirm"
-						variant="secondary"
-						ondone={() => did('passkeys', m.account_passkeyConfirmed)}
+				<Button
+					type="submit"
+					variant={display === data.display ? 'secondary' : 'primary'}
+					label={m.account_save}
+					busy={busy === 'display'}
+				/>
+			</form>
+		</Panel>
+
+		<Panel title={m.account_passkeys} id="passkeys-title" class="passkeys">
+			<div class={['stack', mode]}>
+				<p class="dim"><Text of={m.account_passkeysLead} /></p>
+				{#if done?.part === 'passkeys'}<Notice tone="success" live text={done.text} />{/if}
+				{#if passkeyProblem}
+					<Notice tone="error" text={passkeyProblem} />
+				{:else if passkeys}
+					<Notice
+						tone="success"
+						live
+						text={'removed' in passkeys ? m.account_passkeyRemoved : m.account_saved}
 					/>
 				{/if}
-			{:else if hasPasskeys || !called}
-				<Fold title={m.account_passkeyAdd}>
-					<PasskeyAction
-						kind="add"
-						variant="secondary"
-						ondone={() => did('passkeys', m.account_passkeyAdded)}
-					/>
-				</Fold>
-			{/if}
-		</div>
-	</Part>
+				{#if hasPasskeys}
+					<ul>
+						{#each data.passkeys as passkey (passkey.id)}
+							<li class={mode}>
+								<p class="passkey">
+									{#if passkey.name}{passkey.name}{:else}<Text of={m.account_passkeyUnnamed} />{/if}
+								</p>
+								<p class={['dates dim', mode]}>
+									<span>
+										<Text of={m.account_passkeyCreated} />
+										<When at={passkey.createdAt} />
+									</span>
+									<span>
+										{#if passkey.usedAt}
+											<Text of={m.account_passkeyUsed} /> <When at={passkey.usedAt} />
+										{:else}
+											<Text of={m.account_passkeyNeverUsed} />
+										{/if}
+									</span>
+								</p>
+								<div class={['folds', mode]}>
+									<Fold title={m.account_passkeyRename}>
+										<form
+											method="POST"
+											action="?/rename"
+											class={['edit', mode]}
+											use:enhance={keep('rename')}
+										>
+											<input type="hidden" name="id" value={passkey.id} />
+											<TextField
+												label={m.account_passkeyName}
+												name="name"
+												value={passkey.name ?? ''}
+												maxlength={60}
+												autocomplete="off"
+												class="short"
+											/>
+											<Button type="submit" label={m.account_save} />
+										</form>
+									</Fold>
+									<Fold title={m.account_passkeyRemove}>
+										<form
+											method="POST"
+											action="?/remove"
+											class={['edit', mode]}
+											use:enhance={keep('remove')}
+										>
+											<input type="hidden" name="id" value={passkey.id} />
+											<p><Text of={m.account_passkeyRemoveAsk} /></p>
+											<Button
+												type="submit"
+												variant="danger"
+												label={m.account_passkeyRemove}
+												disabled={!data.passkeyRecent}
+											/>
+										</form>
+									</Fold>
+								</div>
+							</li>
+						{/each}
+					</ul>
+				{:else}
+					<p class="dim"><Text of={m.account_passkeysNone} /></p>
+				{/if}
+				{#if !mayChange}
+					<p class="dim"><Text of={m.account_passkeyChangeFirst} /></p>
+					{#if !called}
+						<PasskeyAction
+							kind="confirm"
+							variant="secondary"
+							ondone={() => did('passkeys', m.account_passkeyConfirmed)}
+						/>
+					{/if}
+				{:else if hasPasskeys || !called}
+					<Fold title={m.account_passkeyAdd}>
+						<PasskeyAction
+							kind="add"
+							variant="secondary"
+							ondone={() => did('passkeys', m.account_passkeyAdded)}
+						/>
+					</Fold>
+				{/if}
+			</div>
+		</Panel>
 
-	<Part title={m.info_work}>
-		<p class="links">
-			<a href={localize(`/u/${data.number}`)}><Text of={m.info_changes} /></a>
-			<a href={localize(`/suggestions?person=${data.number}`)}><Text of={m.navSuggestions} /></a>
-		</p>
-	</Part>
-
-	<Part title={m.account_sessions}>
-		<div class="buttons">
-			<form method="POST" action={localize('/signout')}>
-				<Button type="submit" label={m.signOut} />
-			</form>
-			<form method="POST" action="?/everywhere">
-				<Button type="submit" label={m.account_signOutAll} />
-			</form>
-		</div>
-	</Part>
+		<Panel title={m.account_sessions} class="sessions">
+			<div class="buttons">
+				<form method="POST" action={localize('/signout')}>
+					<Button type="submit" label={m.signOut} />
+				</form>
+				<form method="POST" action="?/everywhere">
+					<Button type="submit" label={m.account_signOutAll} />
+				</form>
+			</div>
+		</Panel>
+	</Panels>
 
 	<Fold title={m.account_delete} level={2} open={form?.form === 'delete'}>
 		{#if data.role === 'owner'}
@@ -311,17 +331,18 @@
 </Page>
 
 <style>
-	.stack {
+	.stack,
+	.edit {
 		display: grid;
 		gap: 1.25rem;
 		line-height: 1.5;
 	}
 
-	.stack > :global(.button) {
+	:is(.stack, .edit) > :global(.button) {
 		justify-self: start;
 	}
 
-	.stack > :global(.short) {
+	.edit > :global(.short) {
 		max-width: 26rem;
 	}
 
@@ -332,6 +353,16 @@
 
 	.dim {
 		color: var(--color-dim);
+	}
+
+	/* While it is being changed, the name stands in its fields. */
+	.stack:has(> :global(details[open])) > .me {
+		display: none;
+	}
+
+	.me {
+		display: grid;
+		gap: 0.75rem;
 	}
 
 	.who {
@@ -350,19 +381,6 @@
 		flex-basis: 100%;
 	}
 
-	/* The fold's own line has asked it. */
-	.stack > :global(.asked) {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.stack > :global(.asked > .label) {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-	}
-
 	ul {
 		margin: 0;
 		padding: 0;
@@ -370,6 +388,7 @@
 	}
 
 	li {
+		display: grid;
 		gap: 0.25rem;
 		padding-block: 1rem 0.25rem;
 		border-top: 1px solid var(--color-hairline);
@@ -393,13 +412,13 @@
 	}
 
 	a {
-		color: var(--color-dim);
+		display: inline-flex;
+		align-items: center;
+		min-width: 1.75rem;
+		min-height: 2.75rem;
+		color: var(--color-acc);
 		font-weight: 550;
 		text-decoration: none;
-	}
-
-	a:first-child {
-		color: var(--color-acc);
 	}
 
 	a:hover {
@@ -417,23 +436,73 @@
 		gap: 0.75rem;
 	}
 
+	/* All in one band where the window is wide; a name being changed takes a band of its own. */
+	:global(.panels.h) > :global(.name:has(.stack > details[open])) {
+		grid-column: 1 / -1;
+	}
+
+	:global(.panels.v) > :global(.name) {
+		--basis: 24rem;
+	}
+
+	:global(.panels.v) > :global(.name:has(.stack > details[open])) {
+		--basis: 100%;
+	}
+
+	:global(.panels.v) > :global(.display) {
+		--basis: 17rem;
+	}
+
+	:global(.panels.v) > :global(.passkeys) {
+		--basis: 19rem;
+	}
+
+	:global(.panels.v) > :global(.sessions) {
+		--basis: 9.5rem;
+		--share: 0.25;
+	}
+
 	/* Everything of a part side by side, columns after columns; what is filled in has its own row. */
-	.stack.v,
-	.facts.v {
-		--down: 15rem;
+	:is(.stack, .facts).v,
+	li.v {
+		--down: 13rem;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: flex-start;
-		gap: 1.25rem 1.5rem;
+		gap: 1rem 1.25rem;
 	}
 
-	.stack.v > :global(:is(.notice, .field, .names, form, ul)),
-	.v > .passkey {
+	.stack.v > :global(:is(.notice, .names, form, ul)),
+	li.v > .passkey,
+	li.v > .folds > :global([open]) {
 		flex-basis: 100%;
 	}
 
-	.folds.v {
+	.folds.v,
+	.me.v {
 		display: contents;
+	}
+
+	/* What is pressed comes last, down at the right. */
+	.edit.v {
+		--down: 13rem;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 1rem 1.25rem;
+	}
+
+	.edit.v > :global(.name) {
+		flex: 1 1 30rem;
+	}
+
+	.edit.v > :global(.notice) {
+		flex-basis: 100%;
+	}
+
+	.edit.v > :global(.button) {
+		align-self: flex-end;
+		margin-left: auto;
 	}
 
 	p :global(.mongol) {
@@ -450,10 +519,11 @@
 		gap: 0.5rem;
 	}
 
-	@media (width < 24rem) {
-		.stack.v,
-		.facts.v {
-			--down: 18rem;
-		}
+	.links.v {
+		gap: 0.25rem;
+	}
+
+	.links.v a {
+		align-items: flex-start;
 	}
 </style>

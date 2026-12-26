@@ -54,6 +54,9 @@ export const lengthOf = (text: string): number =>
 		placesOf(text).reduce((sum, place) => sum + lengthAt(place), 0)
 	);
 
+/** How long the longest word of a text runs, in em: no column of it can be shorter. */
+export const longestWord = (text: string): number => Math.max(...text.split(/\s+/).map(lengthOf));
+
 /** A phrase as the columns it is set in, and how long the longest runs, in em. */
 export interface Columns {
 	lines: string[];

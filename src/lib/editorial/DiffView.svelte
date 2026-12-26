@@ -165,12 +165,6 @@
 		min-width: 0;
 	}
 
-	.lines {
-		display: grid;
-		gap: 0.875rem;
-		margin: 0;
-	}
-
 	p {
 		margin: 0;
 	}

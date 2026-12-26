@@ -1,8 +1,8 @@
 <script lang="ts">
-	// The decision on a suggestion: the way forward this person may take (pass it to the editors,
-	// accept it, agree as the second editor) with what that asks for, and under a line of their own
-	// turning it down and taking it back, which ask for more. Each is a form of its own and works
-	// without JavaScript.
+	// The decision on a suggestion, on a panel of its own: the way forward this person may take
+	// (pass it to the editors, accept it, agree as the second editor) with what that asks for, and
+	// under a line of their own turning it down and taking it back, which ask for more. Each is a
+	// form of its own and works without JavaScript.
 	import type { Snippet } from 'svelte';
 	import { enhance } from '$app/forms';
 	import Fold from '#lib/ui/Fold.svelte';
@@ -66,9 +66,15 @@
 
 	let ahead = $state<HTMLFormElement>();
 	let down = $state<HTMLElement>();
+	/** The box that says the change and its evidence were read. */
+	let read = $state(false);
 
-	/** Presses the way forward, which asks first for the box that says the evidence was read. */
-	export const press = () => ahead?.requestSubmit();
+	/** Takes the way forward a step: ticks the box first, and, once it is ticked, goes. */
+	export function press() {
+		if (!ahead) return;
+		if (read) ahead.requestSubmit();
+		else read = true;
+	}
 	/** Opens what turning it down asks for. */
 	export function decline() {
 		const fold = down?.querySelector('details');
@@ -82,6 +88,11 @@
 {#snippet top(errors: FieldErrors)}
 	{@render extra?.()}
 	{#if errors.form}<Notice tone="error" text={errorText(errors.form)} />{/if}
+{/snippet}
+
+<!-- Beside what a key does now, the key. -->
+{#snippet key(name: string)}
+	{#if keys}<kbd class="figure" aria-hidden="true">{name}</kbd>{/if}
 {/snippet}
 
 {#snippet words(errors: FieldErrors, hint = false)}
@@ -118,16 +129,20 @@
 				{#if version !== null && forward !== 'propose'}
 					<input type="hidden" name="version" value={version} />
 				{/if}
+				<div class="read">
+					<Checkbox
+						label={version === null ? m.ed_confirm : m.ed_confirmStale}
+						name="confirm"
+						value="1"
+						bind:checked={read}
+						required
+						error={errorText(errors.confirm)}
+					/>
+					{#if !read}{@render key('Enter')}{/if}
+				</div>
 				<Fold title={m.ed_wordsAdd} open={errors.words !== undefined}>
 					{@render words(errors)}
 				</Fold>
-				<Checkbox
-					label={version === null ? m.ed_confirm : m.ed_confirmStale}
-					name="confirm"
-					value="1"
-					required
-					error={errorText(errors.confirm)}
-				/>
 				<div class="send">
 					<Button
 						label={FORWARD[forward]}
@@ -135,7 +150,7 @@
 						variant="primary"
 						aria-keyshortcuts={keys ? 'Enter' : undefined}
 					/>
-					{#if keys}<kbd class="figure" aria-hidden="true">Enter</kbd>{/if}
+					{#if read}{@render key('Enter')}{/if}
 				</div>
 			</form>
 		{/if}
@@ -190,31 +205,54 @@
 {/if}
 
 <style>
+	.decide {
+		width: 100%;
+		padding: 1.25rem;
+		border: 1px solid var(--color-hairline);
+		border-radius: var(--radius-xl);
+		background: var(--color-sheet);
+	}
+
 	.decide,
 	.form {
 		display: grid;
-		justify-items: start;
-		gap: 1rem;
+		gap: 0.75rem;
 	}
 
 	.h {
 		max-width: 34rem;
 	}
 
-	.h .down,
-	.h .form,
-	.h .form > :global(:is(.field, .fold)) {
-		width: 100%;
+	/* What else may be done stands under a line of its own. */
+	.decide > :global(* + :is(.down, .fold)) {
+		padding-top: 0.5rem;
+		border-top: 1px solid var(--color-hairline);
+	}
+
+	.form > :global(.button) {
+		justify-self: start;
 	}
 
 	.note {
 		margin: 0;
+		line-height: 1.5;
+	}
+
+	.read,
+	.send {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 0.75rem;
 	}
 
 	.send {
-		display: flex;
 		align-items: center;
-		gap: 0.75rem;
+		justify-content: flex-start;
+	}
+
+	.h .send > :global(.button) {
+		flex: 1;
 	}
 
 	kbd,
@@ -224,22 +262,27 @@
 		font-size: 0.875rem;
 	}
 
-	/* Side by side as columns; what is opened, and what is written, on a row of its own. */
-	.v,
+	/* A key and its line of words end on one line. */
+	.h .read kbd {
+		line-height: 1.75;
+	}
+
+	/* Side by side as columns; what is opened, and what is written, on a row of its own; what is
+	   pressed last, down at the right. */
 	.v .form {
+		--down: 13rem;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: flex-start;
-		gap: 1.5rem 2rem;
+		gap: 1.25rem 1.5rem;
 	}
 
-	.v .down:has(> :global([open])),
-	.v .form > :global(:is(.fold[open], .notice, .field:has(textarea, .choice:nth-child(3)))) {
+	.v .form > :global(:is(.fold[open], .notice, .field)) {
 		width: 100%;
 	}
 
-	.v .form :global(.field:has(textarea)) {
-		max-width: 36rem;
+	.v .note {
+		--down: 12rem;
 	}
 
 	.v .note :global(.mongol) {
@@ -247,8 +290,16 @@
 		font-size: 1.1875rem;
 	}
 
-	.v .send {
+	.v :is(.read, .send) {
 		flex-direction: column;
+		align-items: center;
+		justify-content: flex-start;
+	}
+
+	.v .send,
+	.v .form > :global(.button) {
+		align-self: flex-end;
+		margin-left: auto;
 	}
 
 	/* A key is of use to who has one. */

@@ -132,22 +132,25 @@
 		grid-template-columns: var(--label) minmax(0, 1fr);
 	}
 
-	/* Links as columns, in rows as wide as the page. */
+	/* Links as columns, and the rest at their right while the window has room, all in one band. */
 	.v {
-		grid-template-columns: auto auto minmax(16rem, 1fr);
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.75rem clamp(1.5rem, 2.5vw, 2.5rem);
+		padding-block: 1.75rem 2rem;
 	}
 
 	.v nav ul {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1.5rem 0.75rem;
+		gap: 1.25rem 0.375rem;
 	}
 
 	.v nav a {
 		display: block;
 		min-width: 1.75rem;
 		color: var(--color-ink);
-		font-size: 1.0625rem;
+		font-size: 1rem;
 	}
 
 	.v nav a:hover {
@@ -163,17 +166,25 @@
 		white-space: nowrap;
 	}
 
-	.v .credits {
+	.v .last {
 		display: flex;
+		flex: 1 1 36rem;
 		flex-wrap: wrap;
-		align-content: start;
-		gap: 1.5rem 2rem;
+		justify-content: space-between;
+		gap: 1.75rem clamp(1.5rem, 2.5vw, 2.5rem);
+	}
+
+	.v .credits {
+		display: grid;
+		flex: 1 1 18rem;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: 1rem 1.5rem;
 	}
 
 	.v .credits li {
 		display: flex;
 		gap: 0.5rem;
-		max-width: 16rem;
+		max-width: 15rem;
 	}
 
 	@media (width < 64rem) {
@@ -184,15 +195,15 @@
 		.last {
 			grid-column: 1 / -1;
 		}
-
-		.v {
-			grid-template-columns: minmax(0, 1fr);
-		}
 	}
 
 	@media (width < 30rem) {
 		.h nav:nth-child(2) ul {
 			columns: 1;
+		}
+
+		.v .credits {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 </style>

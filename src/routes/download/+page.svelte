@@ -463,6 +463,22 @@
 
 	/* ---------- in columns ---------- */
 
+	/* The parts stand side by side while the window has room. */
+	.v {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 2.5rem clamp(2rem, 4vw, 3.5rem);
+	}
+
+	.v .licences {
+		display: contents;
+	}
+
+	.v .newest {
+		flex: 1 1 36rem;
+	}
+
 	.v :global(.mongol) {
 		--leading: 1.45;
 		font-size: 1.1875rem;
@@ -529,7 +545,7 @@
 	}
 
 	.v .line {
-		max-width: 21rem;
+		max-width: 16rem;
 	}
 
 	.v .counts a {
@@ -553,6 +569,7 @@
 	/* The folded titles stand side by side, and what one holds opens under them all. */
 	.v .more {
 		display: flex;
+		flex: 1 0 100%;
 		flex-wrap: wrap;
 		align-items: flex-start;
 		gap: 0 1.75rem;

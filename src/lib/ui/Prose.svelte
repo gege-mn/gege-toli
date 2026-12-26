@@ -1,18 +1,25 @@
 <script lang="ts">
 	// A text from its Markdown, set for reading. Across: paragraphs, lists and quotes. In bichig
-	// each paragraph and each item of a list is a block of columns; the blocks stand beside one
-	// another and go on underneath where the room ends. A paragraph with more columns than a
-	// narrow window has room for gets taller ones: how long it runs (`--long`) comes with it from
-	// the renderer. Links are not underlined there: a rule beside a column reads as a stroke.
+	// each paragraph and each item of a list is a block of columns; the blocks stand in the line
+	// beside one another, as words do, and go on in the next where the room ends, so what holds the
+	// text decides what they stand beside (`TextPage`). It is a container (`inline-size`), since a
+	// paragraph with more columns than a narrow window has room for gets taller ones: how long it
+	// runs (`--long`) comes with it from the renderer. Links are not underlined there: a rule
+	// beside a column reads as a stroke.
 	import { isVertical } from '#lib/shell/locale.ts';
 
 	/** `html` is from `renderMarkdown`, which escapes everything it is given. */
 	let { html }: { html: string } = $props();
+
+	const vertical = isVertical();
+	/** What stands between two blocks in the source: in a line of blocks it would be a space. */
+	const BETWEEN = /(<\/?(?:p|ul|ol|li|blockquote)\b[^>]*>)\s+(?=<\/?(?:p|ul|ol|li|blockquote)\b)/g;
+	const set = $derived(vertical ? html.trim().replace(BETWEEN, '$1') : html);
 </script>
 
-<div class={['prose', isVertical() ? 'v' : 'h']}>
+<div class={['prose', vertical ? 'v' : 'h']}>
 	<!-- eslint-disable-next-line svelte/no-at-html-tags -- the site's own Markdown, escaped by its renderer -->
-	{@html html}
+	{@html set}
 </div>
 
 <style>
@@ -88,29 +95,33 @@
 
 	.v {
 		--leading: 1.6;
-		container-type: inline-size;
-		display: flex;
-		flex-wrap: wrap;
-		align-items: flex-start;
-		gap: 1.75rem 1.5rem;
+		display: inline;
 		font-family: var(--font-mongol);
 		font-size: 1.1875rem;
-		line-height: var(--leading);
 	}
 
 	/* As long as it runs if that is one column, else as tall as a column may be, or as tall as it
-	   takes to stand within the room: tan(atan2()) divides one length by another. */
+	   takes to stand within the room, with what stands before it in its line (`--beside`):
+	   tan(atan2()) divides one length by another. */
 	.v :global(:is(p, li)) {
 		--run: calc(var(--long) * var(--stretch) * 1em);
+		--room: calc(100cqw - 1.75rem - var(--beside, 0rem));
+		display: inline-block;
+		margin: 0 1.75rem 2rem 0;
 		height: min(
 			calc(var(--run) * 1.1 + 1em),
-			max(var(--down), calc(var(--run) * var(--leading) * 1.35 * tan(atan2(1em, 100cqw)) + 2em))
+			max(
+				var(--down),
+				calc(var(--run) * var(--leading) * 1.35 * tan(atan2(1em, var(--room))) + 2em)
+			)
 		);
+		line-height: var(--leading);
+		vertical-align: top;
 		writing-mode: vertical-lr;
 	}
 
 	.v :global(:is(ul, ol)) {
-		display: contents;
+		display: inline;
 		list-style: none;
 		counter-reset: item;
 	}

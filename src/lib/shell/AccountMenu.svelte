@@ -36,6 +36,7 @@
 		(
 			[
 				['contributor', '/account', m.account],
+				['contributor', '/new', m.ed_newTitle],
 				['reviewer', '/review', m.review],
 				['editor', '/admin', m.admin]
 			] as const satisfies readonly [SessionUser['role'], string, Message][]
@@ -203,11 +204,7 @@
 	@media (width < 48rem) {
 		/* What the mark, the site's name and the languages leave of the row. */
 		.name {
-			max-width: min(10rem, 100vw - 16.75rem);
-		}
-
-		.v .name {
-			max-width: min(10rem, 100vw - 11rem);
+			max-width: min(10rem, 100vw - 19.5rem);
 		}
 
 		.script {

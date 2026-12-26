@@ -1,8 +1,8 @@
 <script lang="ts">
 	// What waits for a reviewer or an editor, one at a time: the word large with all there is to
-	// decide it by, the decision right beside it, and under them the rest of the queue. Enter goes
-	// forward with it, Delete opens what turning it down asks for, the arrows go to the ones
-	// before and after it.
+	// decide it by, the decision right beside it, and under them the rest of the queue on a shelf.
+	// Enter ticks that it was read and, once more, goes forward with it, Delete opens what turning
+	// it down asks for, the arrows go to the ones before and after it.
 	import { goto } from '$app/navigation';
 	import Decide from '#lib/editorial/Decide.svelte';
 	import Decision from '#lib/editorial/Decision.svelte';
@@ -250,6 +250,7 @@
 		margin: 0;
 	}
 
+	/* As a `Rack` stands: a row is as deep as its longest word. */
 	ol {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(var(--column), 1fr));
@@ -257,16 +258,33 @@
 		list-style: none;
 	}
 
+	li,
+	li a,
+	li :global(.column) {
+		display: grid;
+		grid-row: span 2;
+		grid-template-rows: subgrid;
+	}
+
 	li {
-		padding-bottom: 1rem;
+		padding-bottom: 0.875rem;
 		border-top: 1px solid var(--color-hairline);
 	}
 
 	li a {
-		display: block;
-		height: 100%;
 		color: inherit;
 		text-decoration: none;
+	}
+
+	li :global(.column) {
+		justify-items: center;
+		align-items: start;
+	}
+
+	li :global(.hung) {
+		--hung: 7.5rem;
+		min-height: 0;
+		padding-bottom: 0.5rem;
 	}
 
 	li a:hover :global(:is(.column, .caption)) {
@@ -280,7 +298,7 @@
 	.aside {
 		display: grid;
 		justify-items: start;
-		gap: 1rem;
+		gap: 0.75rem;
 	}
 
 	.note {
@@ -294,10 +312,14 @@
 		gap: 0.25rem 1.75rem;
 	}
 
+	/* The one before at the left, the one after at the right, as they stand in the queue. */
 	.around {
+		justify-content: space-between;
 		width: 100%;
-		padding-top: 0.5rem;
-		border-top: 1px solid var(--color-hairline);
+	}
+
+	.around [rel='next'] {
+		margin-left: auto;
 	}
 
 	:is(.more, .around) :is(a, .cast) {
@@ -324,10 +346,6 @@
 	kbd {
 		font-family: inherit;
 		font-weight: 400;
-	}
-
-	.v .aside {
-		gap: 1.5rem;
 	}
 
 	.v .note {

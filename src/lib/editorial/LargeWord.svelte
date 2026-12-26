@@ -1,8 +1,9 @@
 <script lang="ts">
 	// A word at work: standing large at the left, as an entry's own page shows it, or what its
 	// spelling was and what it becomes, and beside it its Cyrillic and all there is to decide it
-	// by. It stays in sight while that is read. What can be done with it stands at the right
-	// where the window is wide enough (`aside`), else after the rest.
+	// by; in bichig that goes on from the left in rows. What can be done with it stands at the
+	// right where the window is wide enough (`aside`), else after the rest. The word and what is
+	// done with it stay in sight while the rest is read.
 	import type { Snippet } from 'svelte';
 	import type { Definition } from '#lib/definitions.ts';
 	import Meanings from '#lib/entry/Meanings.svelte';
@@ -28,6 +29,8 @@
 		over?: Snippet;
 		aside?: Snippet;
 		children?: Snippet;
+		/** What comes of it after that, and after what can be done with it: what people say. */
+		more?: Snippet;
 	};
 
 	let {
@@ -39,7 +42,8 @@
 		wrong = false,
 		over,
 		aside,
-		children
+		children,
+		more
 	}: Props = $props();
 
 	const vertical = isVertical();
@@ -82,19 +86,20 @@
 	{/if}
 	{#if children}<div class="body">{@render children()}</div>{/if}
 	{#if aside}<div class="aside">{@render aside()}</div>{/if}
+	{#if more}<div class="more">{@render more()}</div>{/if}
 </div>
 
 <style>
 	.large {
 		display: grid;
-		grid-template-areas: 'word top' 'word means' 'word body';
+		grid-template-areas: 'word top' 'word means' 'word body' 'word more';
 		grid-template-columns: minmax(12rem, 25rem) minmax(0, 44rem);
-		grid-template-rows: auto auto 1fr;
+		grid-template-rows: auto auto auto 1fr;
 		column-gap: clamp(1.5rem, 4vw, 3.5rem);
 	}
 
 	.beside {
-		grid-template-areas: 'word top aside' 'word means aside' 'word body aside';
+		grid-template-areas: 'word top aside' 'word means aside' 'word body aside' 'word more aside';
 		grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr) minmax(14rem, 1fr);
 	}
 
@@ -182,8 +187,21 @@
 		padding-top: 2rem;
 	}
 
+	.more {
+		grid-area: more;
+		display: grid;
+		gap: 3rem;
+		align-content: start;
+		min-width: 0;
+		padding-top: 3rem;
+	}
+
 	.aside {
+		position: sticky;
+		top: 1.5rem;
 		grid-area: aside;
+		align-self: start;
+		min-width: 0;
 	}
 
 	/* What the word is doing here stands in the column the labels under it have. */
@@ -226,6 +244,38 @@
 		padding-left: 2.5rem;
 	}
 
+	.v .body {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 1.75rem 2.25rem;
+	}
+
+	/* A part of the page, and what is said, take a row; what changes takes its own width. */
+	.v .body > :global(:is(.part, .lines, .notice)) {
+		flex: 1 0 100%;
+		min-width: 0;
+	}
+
+	@media (width >= 75rem) {
+		.v {
+			column-gap: 2.5rem;
+			grid-template-columns: 12rem minmax(0, 1fr);
+		}
+
+		.v.two {
+			grid-template-columns: 19rem minmax(0, 1fr);
+		}
+
+		.v.beside {
+			grid-template-columns: 12rem minmax(0, 1fr) 17rem;
+		}
+
+		.v.two.beside {
+			grid-template-columns: 17rem minmax(0, 1fr) 17rem;
+		}
+	}
+
 	@media (width < 75rem) {
 		.word {
 			--max: 7rem;
@@ -236,11 +286,12 @@
 		}
 
 		.beside {
-			grid-template-areas: 'word top' 'word means' 'word body' 'word aside';
-			grid-template-rows: auto auto auto 1fr;
+			grid-template-areas: 'word top' 'word means' 'word body' 'word aside' 'word more';
+			grid-template-rows: auto auto auto auto 1fr;
 		}
 
 		.aside {
+			position: static;
 			padding-top: 2.25rem;
 		}
 	}
@@ -255,14 +306,14 @@
 	/* A phone: the word and its Cyrillic side by side, two spellings over it, the rest under. */
 	@media (width < 48rem) {
 		.large {
-			grid-template-areas: 'word top' 'means means' 'body body' 'aside aside';
+			grid-template-areas: 'word top' 'means means' 'body body' 'aside aside' 'more more';
 			grid-template-columns: auto minmax(0, 1fr);
 			grid-template-rows: auto;
 			column-gap: 1.25rem;
 		}
 
 		.two {
-			grid-template-areas: 'word' 'top' 'means' 'body' 'aside';
+			grid-template-areas: 'word' 'top' 'means' 'body' 'aside' 'more';
 			grid-template-columns: minmax(0, 1fr);
 		}
 
