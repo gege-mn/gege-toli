@@ -5,12 +5,12 @@
 
 <script lang="ts">
 	// The search field in the head of every page: a form that sends the query to /search, which is
-	// all it is without JavaScript. With it, what matches stands on the shelf as one types, at the
-	// foot of the window, or right under the field on a phone, whose keyboard covers the foot. The
-	// first match is marked and Enter opens it; the arrow keys walk along the rest, and the last
-	// column leads to everything found. A button opens the bichig keyboard, for those who have none.
+	// all it is without JavaScript. With it, what matches stands on a shelf right under the field as
+	// one types. The first that starts with it is marked and Enter opens it; the arrow keys walk along
+	// the rest, and the last column leads to everything found. When nothing matches, the closest
+	// words stand there. A button opens the bichig keyboard, for those who have none.
 	import { onMount, tick } from 'svelte';
-	import { goto } from '$app/navigation';
+	import { afterNavigate, beforeNavigate, goto } from '$app/navigation';
 	import { m } from '#lib/paraglide/messages.js';
 	import { captionNeeds } from '#lib/shelf/caption.ts';
 	import Column from '#lib/shelf/Column.svelte';
@@ -42,9 +42,16 @@
 		gist?: string;
 	}
 
+	/** An answer of `/api/suggest`. */
+	interface Answer {
+		items: Match[];
+		near?: { q: string; items: Match[] };
+	}
+
 	type Props = {
 		/** The query, kept in the field. */
 		q?: string;
+		/** The page is there to be typed into. */
 		autofocus?: boolean;
 	};
 
@@ -62,6 +69,8 @@
 	/** What the matches are of; they are not shown for anything else. */
 	let asked = $state('');
 	let items = $state.raw<Match[]>([]);
+	/** What the matches start with, when nothing matches all that was typed. */
+	let near = $state<string>();
 	let list = $state<ListState>({ open: false, active: -1, count: 0 });
 	let form = $state<HTMLFormElement>();
 	let input = $state<HTMLInputElement>();
@@ -70,40 +79,75 @@
 	let scriptOpen = $state(false);
 	let script = $state('');
 
-	const matches = new Latest<Match[]>(async (text, signal) => {
-		const response = await fetch(`/api/suggest?q=${encodeURIComponent(text)}`, { signal });
-		if (!response.ok) throw new Error(String(response.status));
-		return (await response.json<{ items: Match[] }>()).items;
+	const forget = () => {
+		items = [];
+		near = undefined;
+		asked = '';
+		list = withOptions(0, focused);
+	};
+
+	const matches = new Latest<Answer>(async (text, signal) => {
+		try {
+			const response = await fetch(`/api/suggest?q=${encodeURIComponent(text)}`, { signal });
+			if (!response.ok) throw new Error(String(response.status));
+			return await response.json<Answer>();
+		} catch (error) {
+			// What stands there is of another query, and nothing comes in its place.
+			if (!signal.aborted) forget();
+			throw error;
+		}
 	});
 
 	async function show(text: string) {
 		const found = await matches.ask(text);
 		if (found === null || text !== value.trim()) return;
-		items = found;
+		near = found.near?.q;
+		items = found.near?.items ?? found.items;
 		asked = text;
-		// The last option is everything found.
-		list = withOptions(found.length > 0 ? found.length + 1 : 0, focused);
+		// The last option is everything found, of which there is nothing when these are only close.
+		const count = near || items.length === 0 ? items.length : items.length + 1;
+		list = withOptions(count, focused, !near && items[0]?.match !== 'substring');
 		await tick();
 		options?.scrollTo({ left: 0, behavior: 'instant' });
 	}
 
 	const ask = debounce((text: string) => void show(text), PAUSE);
-	const none = $derived(focused && asked !== '' && asked === value.trim() && items.length === 0);
-	const open = $derived(focused && ((list.open && items.length > 0) || none));
+	const none = $derived(
+		asked !== '' && (near !== undefined || (items.length === 0 && asked === value.trim()))
+	);
+	const open = $derived(focused && (items.length > 0 ? list.open : none));
 
 	const clear = () => {
 		ask.cancel();
 		matches.cancel();
-		items = [];
-		asked = '';
-		list = withOptions(0, focused);
+		forget();
 	};
 
 	onMount(() => {
 		enhanced = true;
 		// Focused as the page came in, before anything listened for it.
 		focused = document.activeElement === input;
+		// It has done its work, and SvelteKit would focus the field again on every page after this one.
+		if (input) input.autofocus = false;
 		return clear;
+	});
+
+	let left = '';
+	beforeNavigate(() => {
+		left = value;
+	});
+
+	afterNavigate(({ type }) => {
+		if (type === 'enter' || document.activeElement === input) return;
+		// What was typed and not sent stays behind with the page it was typed on; what was typed
+		// while this one was on its way does not.
+		if (value === left || value === q) {
+			clear();
+			value = q;
+		}
+		if (!autofocus || document.activeElement !== document.body) return;
+		// On a phone the keyboard would come up over the page.
+		if (matchMedia('(pointer: fine)').matches) input?.focus({ preventScroll: true });
 	});
 
 	const captionOf = (match: Match) =>
@@ -178,11 +222,11 @@
 	const announcement = $derived(
 		!focused || asked === '' || asked !== value.trim()
 			? ''
-			: spoken(
-					items.length > 0
-						? say(m.search_suggestCount, { count: items.length })
-						: m.search_suggestNone
-				)
+			: none
+				? [m.search_suggestNone, ...(near ? [say(m.search_nearHint, { q: near })] : [])]
+						.map(spoken)
+						.join('. ')
+				: spoken(say(m.search_suggestCount, { count: items.length }))
 	);
 </script>
 
@@ -199,14 +243,14 @@
 	<label class="vh" for={id}>{spoken(m.search_label)}</label>
 	<div class="line">
 		<span class="lens"><Icon name="search" size={22} /></span>
-		<!-- Only an empty search page asks for autofocus: it is there to be typed into. -->
+		<!-- Only home and an empty search page ask for autofocus: they are there to be typed into. -->
 		<!-- svelte-ignore a11y_autofocus -->
 		<input
 			bind:this={input}
 			{id}
 			name="q"
 			type="search"
-			{value}
+			bind:value={() => value, typed}
 			{autofocus}
 			placeholder={m.search_placeholder({}, { locale: isBichig() ? SPOKEN : getLocale() })}
 			autocomplete="off"
@@ -216,10 +260,9 @@
 			maxlength={256}
 			role={enhanced ? 'combobox' : undefined}
 			aria-autocomplete={enhanced ? 'list' : undefined}
-			aria-expanded={enhanced ? open && !none : undefined}
+			aria-expanded={enhanced ? open && items.length > 0 : undefined}
 			aria-controls={enhanced ? listId : undefined}
 			aria-activedescendant={active}
-			oninput={(e) => typed(e.currentTarget.value)}
 			onkeydown={keydown}
 			onfocus={() => (focused = arrived = true)}
 			onclick={() => {
@@ -266,10 +309,15 @@
 	{#if enhanced}
 		<!-- Pressing on the matches keeps the field focused, or they would be gone before the press ends. -->
 		<!-- svelte-ignore a11y_no_static_element_interactions -->
-		<div class="matches" hidden={!open} onmousedown={(e) => e.preventDefault()}>
+		<div
+			class={['matches', vertical ? 'v' : 'h', near && 'near']}
+			hidden={!open}
+			onmousedown={(e) => e.preventDefault()}
+		>
 			{#if none}
 				<div class="none">
 					<p><Text of={m.search_suggestNone} /></p>
+					{#if near}<p class="hint"><Text of={say(m.search_nearHint, { q: near })} /></p>{/if}
 					<a href={localize(`/new?cyrillic=${encodeURIComponent(value.trim())}`)}>
 						<Text of={m.search_noneNew} />
 					</a>
@@ -282,7 +330,7 @@
 				role="listbox"
 				aria-label={spoken(m.search_suggestions)}
 				aria-orientation="horizontal"
-				hidden={none}
+				hidden={items.length === 0}
 				{@attach strip(() => {})}
 			>
 				{#each items as match, i (match.id)}
@@ -304,7 +352,7 @@
 						/>
 					</li>
 				{/each}
-				{#if items.length > 0}
+				{#if items.length > 0 && !near}
 					<!-- svelte-ignore a11y_click_events_have_key_events -->
 					<li
 						id={optionId(items.length)}
@@ -411,12 +459,14 @@
 		color: var(--color-acc);
 	}
 
-	/* Over the shelf at the foot of the window, and as tall. */
+	/* Under the head, over the page, and as tall as the shelf at its foot. */
 	.matches {
-		position: fixed;
-		inset: auto 0 0;
+		position: absolute;
+		inset: 100% 0 auto;
 		z-index: 30;
+		display: flex;
 		height: var(--shelf);
+		border-block: 1px solid var(--color-hairline);
 		background: var(--color-paper);
 	}
 
@@ -430,6 +480,8 @@
 		--hung: 8.5rem;
 		--script: 1.75rem;
 		display: flex;
+		flex: 1;
+		min-width: 0;
 		height: 100%;
 		margin: 0;
 		padding: 0 calc(var(--gutter) - 1.5rem);
@@ -437,7 +489,6 @@
 		position: relative;
 		overflow: auto hidden;
 		overscroll-behavior-x: contain;
-		border-top: 1px solid var(--color-hairline);
 		list-style: none;
 		scrollbar-width: none;
 		animation: arrive 0.18s var(--ease-reveal);
@@ -482,12 +533,25 @@
 
 	.none {
 		display: flex;
-		align-items: baseline;
+		align-items: flex-start;
 		gap: 0.5rem 1.5rem;
 		height: 100%;
 		padding: 2rem var(--gutter);
-		border-top: 1px solid var(--color-hairline);
 		font-size: 1.0625rem;
+	}
+
+	/* Beside the words that come close. */
+	.near .none {
+		flex: none;
+		padding-right: 1.5rem;
+	}
+
+	.near.h .none {
+		flex-direction: column;
+	}
+
+	.hint {
+		color: var(--color-dim);
 	}
 
 	.none p {
@@ -505,18 +569,28 @@
 		max-height: 10rem;
 	}
 
-	/* A phone's keyboard covers the foot of the window, so what matches stands under the field. */
 	@media (width < 48rem) {
-		.matches {
-			position: absolute;
-			inset: 100% 0 auto;
-			border-bottom: 1px solid var(--color-hairline);
-		}
-
 		.strip {
 			--least: 6rem;
 			--hung: 7.25rem;
 			padding: 0 0.25rem;
+		}
+
+		/* Lines that run across leave no room beside them. */
+		.near.h {
+			flex-direction: column;
+			height: auto;
+		}
+
+		.near.h .none {
+			flex-flow: row wrap;
+			height: auto;
+			padding-block: 0.875rem 0;
+		}
+
+		.near.h .strip {
+			flex: none;
+			height: var(--shelf);
 		}
 
 		.line {

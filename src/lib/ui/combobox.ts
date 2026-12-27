@@ -101,8 +101,8 @@ const at = (s: ListState, active: number): KeyResult => ({
 });
 
 /**
- * A key in the field, whose options stand in a row under it, the first one marked as soon as
- * there are any (ARIA's list autocomplete with automatic selection). ↓ and ↑ walk along them;
+ * A key in the field, whose options stand in a row under it, the first one marked when it starts
+ * as the query does (ARIA's list autocomplete with automatic selection). ↓ and ↑ walk along them;
  * so do → once the caret is at the end of what is typed, and ← on the way back, but ← on the
  * first moves in the text. Enter takes the marked one, or else submits the form; Escape closes
  * the list, and a second one empties the field.
@@ -130,9 +130,12 @@ export function onKey(state: ListState, key: string, { atEnd }: { atEnd: boolean
 	}
 }
 
-/** The state after the list is given new options: open if there are any, the first one marked. */
-export const withOptions = (count: number, focused: boolean): ListState => ({
+/**
+ * The state after the list is given new options: open if there are any, the first one marked
+ * unless Enter should not take it.
+ */
+export const withOptions = (count: number, focused: boolean, marked = true): ListState => ({
 	open: focused && count > 0,
-	active: count > 0 ? 0 : -1,
+	active: marked && count > 0 ? 0 : -1,
 	count
 });

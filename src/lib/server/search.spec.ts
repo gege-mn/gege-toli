@@ -4,7 +4,7 @@ import { GET as suggestGET } from '../../routes/api/suggest/+server';
 import { MAX_OFFSET } from '../search/sql';
 import { all } from './db';
 import { lookupSpelling, search, type Hit } from './search';
-import { SUGGEST_CACHE, SUGGEST_LIMIT, suggestions, type Suggestion } from './suggest';
+import { SUGGEST_CACHE, SUGGEST_LIMIT, suggestions, type Suggested } from './suggest';
 import { freshDb } from './test/db';
 import type { Word } from '../words';
 import { madeUp, putDefinitions, putWords, realWords } from './test/words';
@@ -374,7 +374,7 @@ describe('GET /api/suggest', () => {
 			platform: { env: { DB: db, ORIGIN: 'http://localhost:5173' } }
 		} as unknown as Parameters<typeof suggestGET>[0];
 		const response = await suggestGET(event);
-		return { response, body: await response.json<{ items: Suggestion[] }>() };
+		return { response, body: await response.json<Suggested>() };
 	};
 
 	it('suggests at most ten live entries, short, and lets them be cached', async () => {
@@ -448,9 +448,20 @@ describe('GET /api/suggest', () => {
 		expect(asked).toBe(1);
 	});
 
-	it('never searches inside words', async () => {
-		const { body } = await call('аатар');
-		expect(body.items.every((s) => s.match !== 'substring')).toBe(true);
+	it('looks inside words only when none starts with the query, and before the closest', async () => {
+		expect((await call('баа')).body.items.every((s) => s.match !== 'substring')).toBe(true);
+		const { items, near } = (await call('рны их')).body;
+		expect(items.map((s) => [s.id, s.match])).toEqual([[900_004, 'substring']]);
+		expect(near).toBeUndefined();
+	});
+
+	it('gives the closest words when nothing matches, and only then', async () => {
+		expect((await call('баатар')).body.near).toBeUndefined();
+		const { items, near } = (await call('баатарщщ')).body;
+		expect(items).toEqual([]);
+		expect(near?.q).toBe('баатар');
+		expect(near?.items).toEqual((await call('баатар')).body.items);
+		expect((await call('щщщщщщщ')).body).toEqual({ items: [] });
 	});
 
 	it('answers an empty or hostile query with an empty list', async () => {

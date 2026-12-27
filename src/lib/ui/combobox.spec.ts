@@ -142,5 +142,10 @@ describe('the keys of the combobox', () => {
 		expect(withOptions(4, true)).toEqual({ open: true, active: 0, count: 4 });
 		expect(withOptions(4, false)).toEqual({ open: false, active: 0, count: 4 });
 		expect(withOptions(0, true)).toEqual({ open: false, active: -1, count: 0 });
+		// Words that only come close: Enter searches, and → goes to the first of them.
+		const close = withOptions(3, true, false);
+		expect(close).toEqual({ open: true, active: -1, count: 3 });
+		expect(onKey(close, 'Enter', { atEnd: true })).toEqual({ do: 'none' });
+		expect(onKey(close, 'ArrowRight', { atEnd: true })).toMatchObject({ state: { active: 0 } });
 	});
 });

@@ -55,7 +55,7 @@ for (const language of LANGUAGES) {
 					expect(await shifted(page)).toBeLessThan(0.01);
 				});
 
-			test('what matches stands on the shelf as one types, and the keys walk along it', async ({
+			test('what matches stands under the field as one types, and the keys walk along it', async ({
 				page
 			}) => {
 				await page.goto(at('/about'));
@@ -66,6 +66,15 @@ for (const language of LANGUAGES) {
 				await expect(options.first()).toBeVisible();
 				await expect(options.first()).toHaveAttribute('aria-selected', 'true');
 				expect(await inWindow(page, '[role="option"][aria-selected="true"]')).toBe(true);
+				const under = async () => {
+					const [line, first] = await Promise.all([
+						field.boundingBox(),
+						options.first().boundingBox()
+					]);
+					return first!.y - (line!.y + line!.height);
+				};
+				expect(await under()).toBeGreaterThanOrEqual(0);
+				expect(await under()).toBeLessThan(40);
 				await field.press('ArrowRight');
 				await expect(options.nth(1)).toHaveAttribute('aria-selected', 'true');
 				await field.press('ArrowLeft');
@@ -73,6 +82,30 @@ for (const language of LANGUAGES) {
 				await expect(page).toHaveURL(new RegExp(`${language.prefix}/w/\\d+$`));
 				await expect(field).toHaveValue('ном');
 				await expect(page.getByRole('listbox')).toHaveCount(0);
+			});
+
+			test('the closest words stand there when nothing matches, none of them taken by Enter', async ({
+				page
+			}) => {
+				await page.goto(at('/about'));
+				await settled(page);
+				const field = page.getByRole('combobox');
+				const options = page.getByRole('option');
+				// Inside entries, where the search page finds it too.
+				await field.fill('ард улс');
+				await expect(page.locator('[role="option"].all')).toBeVisible();
+				await expect(page.locator('.matches .none')).toHaveCount(0);
+				await expect(page.locator('[role="option"][aria-selected="true"]')).toHaveCount(0);
+				await field.fill('монгл');
+				await expect(page.locator('.matches .none')).toBeVisible();
+				await expect(options.filter({ hasText: 'монгол' }).first()).toBeVisible();
+				await expect(page.locator('[role="option"][aria-selected="true"]')).toHaveCount(0);
+				expect(await inWindow(page, '.matches .none')).toBe(true);
+				await field.press('Escape');
+				await expect(options.first()).toBeHidden();
+				await expect(field).toHaveValue('монгл');
+				await field.press('Enter');
+				await expect(page).toHaveURL(new RegExp(`${language.prefix}/search\\?q=`));
 			});
 
 			test('the word of the page stands in the middle of its shelf', async ({ page }) => {
@@ -123,6 +156,69 @@ for (const language of LANGUAGES) {
 			});
 		});
 	}
+
+	test(`one types at once on the home page, and on no other: ${language.id}`, async ({ page }) => {
+		// The scripts come late, once something is typed.
+		let come = () => {};
+		const late = new Promise<void>((resolve) => (come = resolve));
+		await page.route('**/*.js', async (route) => {
+			await late;
+			await route.continue().catch(() => {});
+		});
+		await page.goto(at(''), { waitUntil: 'commit' });
+		const field = page.locator('header input[name="q"]');
+		await expect(field).toBeFocused();
+		await page.keyboard.type('ном');
+		come();
+		await expect(page.getByRole('option').first()).toBeVisible();
+		await expect(field).toHaveValue('ном');
+		await page.keyboard.press('Enter');
+		await expect(page).toHaveURL(new RegExp(`${language.prefix}/w/\\d+$`));
+		await settled(page);
+		await expect(field).not.toBeFocused();
+		await page.locator('header a.home').click();
+		await expect(page).toHaveURL(new RegExp(`${at('')}$`));
+		await expect(field).toBeFocused();
+		await expect(field).toHaveValue('');
+	});
+
+	test(`what was typed on another page does not follow one home: ${language.id}`, async ({
+		page
+	}) => {
+		const field = page.getByRole('combobox');
+		for (const path of ['/w/12299', '/about']) {
+			await page.goto(at(path));
+			await settled(page);
+			await field.fill('ном');
+			await expect(page.getByRole('option').first()).toBeVisible();
+			await page.locator('header a.home').click();
+			await expect(page).toHaveURL(new RegExp(`${at('')}$`));
+			await expect(field).toBeFocused();
+			await expect(field).toHaveValue('');
+			await expect(page.getByRole('listbox')).toHaveCount(0);
+		}
+	});
+
+	test(`what is typed while home is on its way stays: ${language.id}`, async ({ page }) => {
+		let come = () => {};
+		const slow = new Promise<void>((resolve) => (come = resolve));
+		await page.goto(at('/about'));
+		await settled(page);
+		await page.route(/__data\.json/, async (route) => {
+			await slow;
+			await route.continue().catch(() => {});
+		});
+		await page.locator('header a.home').click();
+		const field = page.getByRole('combobox');
+		await field.click();
+		await page.keyboard.type('мон');
+		await expect(page).toHaveURL(/\/about$/);
+		come();
+		await expect(page).toHaveURL(new RegExp(`${at('')}$`));
+		await expect(field).toBeFocused();
+		await page.keyboard.type('гол');
+		await expect(field).toHaveValue('монгол');
+	});
 
 	test(`the script stands in the face one chooses, and stays in it: ${language.id}`, async ({
 		page

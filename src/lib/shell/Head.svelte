@@ -40,7 +40,9 @@
 		<Mark />
 		{#if !vertical}<span class="name">{m.siteName()}</span>{/if}
 	</a>
-	<div class="field"><SearchField {q} autofocus={page.route.id === '/search' && q === ''} /></div>
+	<div class="field">
+		<SearchField {q} autofocus={home || (page.route.id === '/search' && q === '')} />
+	</div>
 	<div class={['side', vertical && !user && 'offers']}>
 		{#if user}
 			{#if user.ready}<Shortcuts {waiting} />{/if}

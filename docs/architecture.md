@@ -1023,10 +1023,14 @@ places, state bodies and people; people by how many bear the name; then `verifie
   checked `eimü` and the rejected `iimü` that points to it, and goes to `eimü`,
   whose page lists `iimü` under "Replaces".
 - `/api/suggest?q=` (`src/lib/server/suggest.ts`) gives at most ten live
-  entries, exact and prefix matches only, as `{ items: [{ id, bichig, roman,
+  entries, exact and prefix matches, as `{ items: [{ id, bichig, roman,
 cyrillic, match, text?, names?, short?, en?, gist? }] }`, `cyrillic`
   the headword, `text` the form matched when it is not (`ХХК` for `match`
   `short`), and `gist` cut to about 60 characters: one statement a keystroke.
+  Only when there are none does it ask further: for the entries with the query inside
+  them (`match` `substring`), and when nothing matches at all for `near`,
+  `{ q, items }`, the closest words, as the search page finds them (`nearWords`), and
+  what they start with.
   It is cached a minute in the browser and five minutes in the data centre,
   through the Cache API under the query lower-cased, since a Worker's responses
   are not cached otherwise.
@@ -1085,8 +1089,9 @@ cyrillic, match, text?, names?, short?, en?, gist? }] }`, `cyrillic`
   spellings last. Its tabs are the sets that have a match, with how many, `in` one of
   them. Pages go by `offset`, numbered by `Pagination`. The same D1 batch counts the
   entries matched (`countSql`, at most `MAX_COUNT`, 1,000, shown as "1,000+"). A query
-  that finds nothing gets `near`: the words that start with it once one to four letters
-  are cut off its end (never under two letters, rejected left out). It is `noindex`.
+  that finds nothing gets `near` (`nearWords`): the words that start with it once one to
+  four letters are cut off its end (never under two letters, rejected left out). It is
+  `noindex`.
 - `/` shows the word of the day as its own page would, on its shelf, and how much each
   part of the dictionary holds ("Shelves, definitions and lists" above).
 - `/s/[spelling]` answers one entry with a 307 to `/w/[id]` in the language
@@ -1590,12 +1595,16 @@ the history.
   whole. A caption's width is known the same way (`caption.ts`), and a long
   Cyrillic word breaks at a syllable (`hyphen.ts`).
 - **The search field** (`SearchField`) is a form that sends the query to `/search`,
-  which is all it is without JavaScript. With it, what matches stands on the shelf
-  as one types, at the foot of the window, or under the field on a phone, whose
-  keyboard covers the foot. The first match is marked and Enter opens it; the
-  arrows walk along the rest, and the last column leads to all that was found. The
-  field holds the word a page is about. Its button opens the bichig keyboard
-  (`ScriptInput` in a `Dialog`), loaded only then.
+  which is all it is without JavaScript. With it, what matches stands on a shelf
+  right under the field as one types. The first match is marked and Enter opens it; the
+  arrows walk along the rest, and the last column leads to all that was found. When
+  no entry starts with the query, those with it inside them stand there, and when
+  nothing matches, the closest words, with a line that says so; of these none is
+  marked, so Enter searches. The field holds the word a page is about. Home and
+  the empty search page focus it, so that one types at once: on a full load by
+  `autofocus`, and what is typed before the scripts run is kept; within the site only
+  where there is a mouse, since a phone's keyboard would come up over the page. Its
+  button opens the bichig keyboard (`ScriptInput` in a `Dialog`), loaded only then.
 - **Writing bichig** (`ScriptInput`): the word stands large in its column and is
   written there on a bichig keyboard (`ScriptKeys`, drawn under it for whoever has
   none), or beside it in romanization, each showing what the other writes. One line
@@ -1619,8 +1628,8 @@ the history.
   upright numbers in a column; `text.ts` leaves digits as they are. Numbers and
   dates from data go through `sayNumber`, `sayNumeral`, `sayNumbered` (`№ n`),
   `sayDate` or `sayFigures` (`src/lib/ui/format.ts`) into `Figure.svelte`.
-- **Focus.** One ring for the whole site, always seen. The first stop of every page
-  leads past the head. A busy `Button` is `aria-disabled`, not `disabled`, so a
+- **Focus.** One ring for the whole site, always seen. The first stop of a page
+  leads past the head; home and the empty search page begin in the search field, after it. A busy `Button` is `aria-disabled`, not `disabled`, so a
   pressed submit keeps its focus. Touch targets are 44px in one direction at least,
   grown with `::after` where the box is drawn smaller.
 - **Sending a form** (`src/lib/ui/submit.ts`). What comes of it is brought into

@@ -24,7 +24,7 @@
 <Foot {user} />
 
 <style>
-	/* The first stop of the keyboard on every page, seen only while focused. */
+	/* The first stop of the keyboard, seen only while focused. */
 	.skip {
 		position: fixed;
 		top: 0.5rem;

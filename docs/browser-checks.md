@@ -34,7 +34,9 @@ on its side (844×390).
 
 6. On a phone: the matches come right under the field, clear of the keyboard,
    and the first is marked. ← and → walk along them; Enter opens the marked
-   one; with none marked it searches.
+   one; with none marked it searches. The same for a word that is not there
+   (`монгл`), on the Cyrillic site too, where the closest words stand lower.
+   Neither opening home nor going there by the mark brings the keyboard up.
 7. The bichig keyboard (the button in the field): it opens in a dialog that
    fits the window; the letters press well with a thumb, and the word stands
    as it is typed.
@@ -45,8 +47,8 @@ on its side (844×390).
 9. The language button: its menu opens under it, closes at a press beside it
    and at Esc, and leads to the same page. With a browser set to Cyrillic or
    English and no cookie, the bichig site offers that language beside it, once.
-10. Tab from the top of a page: the link past the head comes first, the shelf
-    is one stop, and focus is always seen.
+10. Tab from the top of a page: the link past the head comes first (home begins
+    in the search field, after it), the shelf is one stop, and focus is always seen.
 11. `/download` and `/policy`: links within a page stop clear of the top.
 
 ## First sign-in and the queue

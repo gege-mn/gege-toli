@@ -62,7 +62,7 @@ const ROMAN = {
 	privacyTitle: 'niγučalal', // Нууцлал
 	policyTitle: 'rēdakhci-yin bodulγ-a', // Редакцийн бодлого
 
-	// The shelf, the search over it, the foot of the page
+	// The shelf, the search, the foot of the page
 	shelf_label: 'qaǰaγu-yin üges', // Хажуугийн үгс
 	search_placeholder: 'üge qaiqu', // Үг хайх
 	search_all: 'büqü ilereče', // Бүх илэрц

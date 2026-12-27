@@ -68,6 +68,7 @@ const PAGES: { path: string; file: string; params?: Record<string, string> }[] =
 	{ path: '/abbreviations', file: '/abbreviations/+page.server.ts' },
 	{ path: `/api/suggest?q=${q('ий')}`, file: '/api/suggest/+server.ts' },
 	{ path: '/api/suggest?q=eimu', file: '/api/suggest/+server.ts' },
+	{ path: `/api/suggest?q=${q('ийммм')}`, file: '/api/suggest/+server.ts' },
 	{ path: '/api/shelf?set=words', file: '/api/shelf/+server.ts' },
 	{ path: '/api/shelf?set=words&at=3230', file: '/api/shelf/+server.ts' },
 	{ path: '/api/shelf?set=people&after=3230', file: '/api/shelf/+server.ts' },

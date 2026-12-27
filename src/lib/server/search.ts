@@ -107,6 +107,28 @@ export async function find(db: D1Database, q: string, options: SearchOptions): P
 	return page(results, query.limit).rows.map((r) => toHit(r, query.plan));
 }
 
+/** How many letters may come off the end of a query that found nothing. */
+const NEAR_TRIES = 4;
+
+/**
+ * Words close to a query that found nothing: those that start as it starts, one
+ * letter off its end at a time, down to two letters. A slip near the end of a
+ * word is the commonest kind.
+ */
+export async function nearWords(
+	db: D1Database,
+	q: string,
+	options: Pick<SearchOptions, 'limit' | 'set'>
+): Promise<{ q: string; hits: Hit[] } | null> {
+	const letters = [...q];
+	for (let cut = 1; cut <= NEAR_TRIES && letters.length - cut >= 2; cut++) {
+		const shorter = letters.slice(0, -cut).join('').trim();
+		const hits = await find(db, shorter, { ...options, substring: false, rejected: false });
+		if (hits.length > 0) return { q: shorter, hits };
+	}
+	return null;
+}
+
 /**
  * A page of results for a query in any script: exact matches, then prefixes, then (three
  * characters or more) the query inside an entry; rejected entries after the live ones of each.
