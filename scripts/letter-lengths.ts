@@ -3,7 +3,7 @@
 // dictionary, shaped by HarfBuzz and shared out among its letters by least squares. With it
 // `lengthOf` (src/lib/ui/length.ts) knows how large a word can be set before any face has
 // loaded, so nothing on a page changes its size. Run it again when the face changes; how much
-// longer a word runs in the others is `--stretch` in layout.css, which length.spec.ts checks.
+// longer a word runs in Zuram is `--stretch` in layout.css, which faces.test.ts checks.
 
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -34,7 +34,7 @@ const words = readdirSync(dir).flatMap((file) =>
 
 const long = (text: string) => set(text.replaceAll('-', '\u1806')).length / EM;
 const rows = words
-	.filter((word) => lacking(word) !== 'rare')
+	.filter((word) => !lacking(word))
 	.map((word) => {
 		const places = new Map<string, number>();
 		let left = long(word);

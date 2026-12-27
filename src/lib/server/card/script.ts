@@ -1,5 +1,5 @@
 // A line of bichig set as the page sets it: in the site's own face, and in Zuram whole when a letter
-// of it is one that face lacks; a hyphen, which joins nothing, is Zuram's alone where it is lacking.
+// of it is one that face lacks.
 
 import type { ScriptFace } from './faces.ts';
 import { shaper, type Shaped } from './harfbuzz.ts';
@@ -14,7 +14,6 @@ export interface Run {
 
 export type SetScript = (text: string) => Run;
 
-const HYPHEN = '\u1806';
 /** The glyph of a character the face has not got: a box. */
 const LACKING = 0;
 
@@ -47,16 +46,5 @@ export async function setter(
 	const own = setIn(faces.own, shapeOwn);
 	const rare = setIn(faces.rare, shapeRare);
 	const lacks = (text: string) => shapeOwn(text).glyphs.some(({ glyph }) => glyph === LACKING);
-	return (text) => {
-		if (!lacks(text)) return own(text);
-		const pieces = text.split(/(\u1806)/).filter(Boolean);
-		if (pieces.some((piece) => piece !== HYPHEN && lacks(piece))) return rare(text);
-		const line: Run = { parts: [], length: 0 };
-		for (const piece of pieces) {
-			const { parts, length } = (piece === HYPHEN ? rare : own)(piece);
-			for (const part of parts) line.parts.push({ ...part, x: part.x + line.length });
-			line.length += length;
-		}
-		return line;
-	};
+	return (text) => (lacks(text) ? rare : own)(text);
 }

@@ -7,8 +7,6 @@ import { harfbuzz, scriptFace } from '../../../scripts/card-faces.ts';
 import { DEFAULT_FACE, faceCookie, faceOf, FACES, lacking } from './faces.ts';
 
 const css = readFileSync('src/routes/layout.css', 'utf8');
-/** Which faces set a word with a loan letter in Zuram whole. */
-const loanRule = /:root:is\((.*)\) \.loan \{/.exec(css)?.[1] ?? '';
 
 /** Some of the words of the dictionary, from all over it. */
 const words = ['a', 'qa', 'sa']
@@ -43,12 +41,8 @@ describe('the faces the script is set in', () => {
 		const letters = Array.from({ length: 0x18ab - 0x1820 }, (_, i) => 0x1820 + i).filter(
 			(code) => code < 0x1879 || code > 0x187f
 		);
-		const without = (...classes: (string | undefined)[]) =>
-			letters.filter((code) => classes.includes(lacking(String.fromCodePoint(code))));
 		const lacks = {
-			bulga: without('rare'),
-			urga: without('rare', 'loan'),
-			ulaanbaatar: without('rare', 'loan'),
+			bulga: letters.filter((code) => lacking(String.fromCodePoint(code))),
 			zuram: []
 		};
 		for (const { id, file } of FACES) {
@@ -57,9 +51,6 @@ describe('the faces the script is set in', () => {
 				letters.filter((code) => !face.hasGlyphForCodePoint(code)),
 				id
 			).toEqual(lacks[id]);
-			expect(css.includes(`[data-face='${id}']`) && loanRule.includes(`'${id}'`), id).toBe(
-				lacks[id].length > without('rare').length
-			);
 		}
 	});
 

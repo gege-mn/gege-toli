@@ -9,7 +9,6 @@ export interface Faces {
 }
 
 export interface ScriptFace {
-	/** How many units make an em as the page sets the face (`size-adjust` in layout.css). */
 	upem: number;
 	/** How high over the baseline the spine runs. */
 	spine: number;

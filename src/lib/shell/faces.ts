@@ -4,18 +4,6 @@
 
 export const FACES = [
 	{ id: 'bulga', name: 'Bulga', family: 'Bulga', file: 'bulga-variable-1.000.woff2' },
-	{
-		id: 'urga',
-		name: 'CMs Urga',
-		family: 'Gege CMs Urga Revived',
-		file: 'gege-cms-urga-revived-1.0.2.woff2'
-	},
-	{
-		id: 'ulaanbaatar',
-		name: 'CMs Ulaanbaatar',
-		family: 'Gege CMs Ulaanbaatar Revived',
-		file: 'gege-cms-ulaanbaatar-revived-1.0.2.woff2'
-	},
 	{ id: 'zuram', name: 'Zuram', family: 'Zuram', file: 'zuram-1.000.woff2' }
 ] as const;
 
@@ -37,14 +25,11 @@ export const faceCookie = (id: FaceId, secure: boolean): string =>
 /** The face the page is set in (browser only). */
 export const faceInUse = (): Face => faceOf(document.documentElement.dataset.face);
 
-/** Letters of other languages than Mongolian, which only Zuram draws. */
+/** Letters of other languages than Mongolian, which Bulga lacks. */
 const RARE = /[\u1843-\u18AA]/;
-/** The k and ž of loanwords, which CMs lacks. */
-const LOAN = /[\u183A\u183F\u1841]/;
 
 /**
- * The class of a text with a letter that some face lacks. Where the page's face is one of those,
- * layout.css sets the text in Zuram whole: letters of two faces do not join well.
+ * The class of a text with such a letter. layout.css sets it in Zuram whole: letters of two faces
+ * do not join well.
  */
-export const lacking = (text: string): 'rare' | 'loan' | undefined =>
-	RARE.test(text) ? 'rare' : LOAN.test(text) ? 'loan' : undefined;
+export const lacking = (text: string): 'rare' | undefined => (RARE.test(text) ? 'rare' : undefined);

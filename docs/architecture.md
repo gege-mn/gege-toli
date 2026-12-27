@@ -1652,23 +1652,20 @@ the history.
   (`serve.ts`), for five minutes. `vite dev` cannot load the wasm, so there
   every card is the site's; `pnpm run preview` draws them. Raise `LOOK` in
   `serve.ts` when the design changes.
-- **The script's typeface** (`src/lib/shell/faces.ts`). The reader chooses among four at
-  the foot of a page; the browser keeps the choice in `toli-face`, and the server only
-  reads it. `data-face` on `<html>` gives the family, where its spine hangs and how long
-  its words run (`layout.css`). A new face is put on the page only once its file is there
-  (`chooseFace` in `spine.ts`), so no word goes missing meanwhile. A face may lack
-  a letter: Bulga those of other languages (class `rare`), the two CMs faces the k and ž of
-  loanwords too (`loan`). `lacking` gives a text its class, and where the face in use is one
-  that lacks the letter, `layout.css` sets the text in Zuram whole, since letters of two faces
-  do not join well. CMs has no hyphen either; Zuram's, which joins nothing, stands in alone.
-  The words that show the four are outlines (`samples.generated.json`, by
+- **The script's typeface** (`src/lib/shell/faces.ts`). It is Bulga, or Zuram if the reader
+  chooses it at the foot of a page; the browser keeps the choice in `toli-face`, and the
+  server only reads it. `data-face` on `<html>` gives the family and how long its words run
+  (`layout.css`). A new face is put on the page only once its file is there
+  (`chooseFace` in `spine.ts`), so no word goes missing meanwhile. Bulga lacks the letters
+  of other languages: `lacking` gives a text with one the class `rare`, which `layout.css`
+  sets in Zuram whole, since letters of two faces do not join well.
+  The words that show the two are outlines (`samples.generated.json`, by
   `scripts/card-faces.ts`), so no page loads a face only to show it.
 - **Bold in bichig** is for the site's own titles (of a page, a part, a dialog, a notice)
   and what is strong in a text: they set `--weight` to `--bold`, 600, which `.mongol` goes
   by. A word of the dictionary, a person's name and all else is regular. Every weight of
-  Bulga takes the same room, so no length depends on it. The other faces have one weight,
-  and none is synthesized: there `--bold` is 400, and what is strong is a size larger
-  (`--strong`).
+  Bulga takes the same room, so no length depends on it. Zuram has one weight, and none is
+  synthesized: there `--bold` is 400, and what is strong is a size larger (`--strong`).
 - **Bichig link cards.** On the bichig site `Seo` also writes `bg:title` and
   `bg:description`, the page's title and lead in the script, for apps that can
   set it, invisible characters as references; the `og:` ones stay Cyrillic.
@@ -1696,7 +1693,7 @@ draft 'Кирилл'` drafts the romanization from the converter and the
 - **Look.** Tokens are in `src/routes/layout.css` (`@theme static`): paper,
   ink, the violet accent, a night palette that follows the system, one
   hairline, no shadows. Commissioner across, Bulga for the script, or
-  CMs Urga, CMs Ulaanbaatar or Zuram if the reader chose one (above), all self-hosted in
+  Zuram if the reader chose it (above), all self-hosted in
   `static/fonts/` (`README.md` there). A status, a
   role or a state is a word among the others, never a badge. Each face falls back to
   the other (the script's have no Latin or Cyrillic, Commissioner no Mongolian digits),
@@ -1767,7 +1764,7 @@ they test; `*.full.spec.ts` run over all of `data/` (`test:seed`,
 | `migrations/`                                       | D1 migrations                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `schema/`                                           | JSON Schemas of a `data/words` line and a `data/contributors.jsonl` line                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `messages/`                                         | interface text: `en.json`, `mn-MN.json`, and `mn-Mong.json` written from `text.ts`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `static/`                                           | `fonts/` (Commissioner, Bulga, CMs Urga, CMs Ulaanbaatar, Zuram, their licences), `og/` the share card, the favicons                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `static/`                                           | `fonts/` (Commissioner, Bulga, Zuram, their licences), `og/` the share card, the favicons                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 
 Server modules take the `D1Database` (and other bindings) as arguments, so
 tests can pass a local one. Routes get them through `bindings(event)`

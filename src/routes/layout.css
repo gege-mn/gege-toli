@@ -87,49 +87,15 @@
 		U+FF1F;
 }
 
-/* CMs is drawn small on its em: at 130% it stands as wide as the others, so one size does for
-   all four. */
-@font-face {
-	font-family: 'Gege CMs Urga Revived';
-	src: url('/fonts/gege-cms-urga-revived-1.0.2.woff2') format('woff2');
-	font-weight: 400;
-	font-display: block;
-	size-adjust: 130%;
-	unicode-range:
-		U+20-21, U+28-29, U+3F, U+A0, U+1801-1805, U+180A-1819, U+1820-1839, U+183B-183E, U+1840,
-		U+1842, U+200C-200D, U+202F, U+3008-300B;
-}
-
-@font-face {
-	font-family: 'Gege CMs Ulaanbaatar Revived';
-	src: url('/fonts/gege-cms-ulaanbaatar-revived-1.0.2.woff2') format('woff2');
-	font-weight: 400;
-	font-display: block;
-	size-adjust: 130%;
-	unicode-range:
-		U+20-21, U+28-29, U+3F, U+A0, U+1801-1805, U+180A-1819, U+1820-1839, U+183B-183E, U+1840,
-		U+1842, U+200C-200D, U+202F, U+3008-300B;
-}
-
-/* Zuram has every letter, so it stands in for those the others lack. Its hyphen and its question
-   mark, which CMs lacks and many pages have, are a file of their own. */
+/* Zuram has every letter, so it stands in for those Bulga lacks. */
 @font-face {
 	font-family: 'Zuram';
 	src: url('/fonts/zuram-1.000.woff2') format('woff2');
 	font-weight: 400;
 	font-display: block;
 	unicode-range:
-		U+20, U+A0, U+1800-1805, U+1807-18AA, U+200C-200D, U+202F, U+2048-2049, U+3000-3002, U+3008-300F;
-}
-
-@font-face {
-	font-family: 'Zuram';
-	src: url('/fonts/zuram-marks-1.000.woff2') format('woff2');
-	font-weight: 400;
-	font-display: block;
-	unicode-range:
-		U+B7, U+1806, U+2014, U+2018-2019, U+201C-201D, U+2026, U+FF01, U+FF08-FF09, U+FF0C,
-		U+FF1A-FF1B, U+FF1F;
+		U+20, U+A0, U+B7, U+1800-18AA, U+200C-200D, U+2014, U+2018-2019, U+201C-201D, U+2026, U+202F,
+		U+2048-2049, U+3000-3002, U+3008-300F, U+FF01, U+FF08-FF09, U+FF0C, U+FF1A-FF1B, U+FF1F;
 }
 
 /* The company's colours, the ones its other sites use, so they read as one
@@ -212,26 +178,10 @@
 		--bold: 600;
 		--strong: 1em;
 
-		&[data-face='urga'] {
-			--face: 'Gege CMs Urga Revived';
-			--vui-spine: 0.022em;
-			--stretch: 1.06;
-		}
-
-		&[data-face='ulaanbaatar'] {
-			--face: 'Gege CMs Ulaanbaatar Revived';
-			--vui-spine: -0.005em;
-			--stretch: 1.03;
-		}
-
+		/* Zuram has one weight: a title is known by its size, and what is strong is larger. */
 		&[data-face='zuram'] {
 			--face: 'Zuram';
-			--vui-spine: 0em;
 			--stretch: 1.22;
-		}
-
-		/* These have one weight: a title is known by its size, and what is strong is larger. */
-		&:is([data-face='urga'], [data-face='ulaanbaatar'], [data-face='zuram']) {
 			--bold: 400;
 			--strong: 1.2em;
 		}
@@ -313,11 +263,10 @@
 	line-height: var(--leading, 1.05);
 }
 
-/* A word with a letter that the page's face lacks (`lacking` in src/lib/shell/faces.ts), or what
-   holds such words. */
+/* A word with a letter that Bulga lacks (`lacking` in src/lib/shell/faces.ts), or what holds such
+   words. */
 @layer utilities {
-	.rare,
-	:root:is([data-face='urga'], [data-face='ulaanbaatar']) .loan {
+	.rare {
 		--stretch: 1.22;
 
 		&.mongol,

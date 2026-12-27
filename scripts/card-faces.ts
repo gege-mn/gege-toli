@@ -43,7 +43,7 @@ function shapingFont(face: fontkit.Font): Buffer {
 		stream: { buffer: Uint8Array };
 		directory: { tables: Record<string, { offset: number; length: number } | undefined> };
 	};
-	// Bulga and CMs place no glyph against another, so they have no GPOS.
+	// Bulga places no glyph against another, so it has no GPOS.
 	const tags = ['GDEF', 'GPOS', 'GSUB', 'cmap', 'head', 'hhea', 'hmtx', 'maxp'];
 	const tables = tags.flatMap((tag) => {
 		const at = directory.tables[tag];
@@ -67,17 +67,8 @@ function shapingFont(face: fontkit.Font): Buffer {
 	return Buffer.concat(parts);
 }
 
-/** How large the page sets a face, against its own em. */
-function adjusted(family: string): number {
-	const css = readFileSync(join(root, 'src/routes/layout.css'), 'utf8');
-	const rule = css.split('@font-face').find((r) => r.includes(`font-family: '${family}';`));
-	if (!rule) throw new Error(`layout.css has no ${family}`);
-	return Number(/size-adjust: ([\d.]+)%/.exec(rule.split('}')[0])?.[1] ?? 100) / 100;
-}
-
 export function scriptFace(id: FaceId): ScriptFace {
-	const { file, family } = FACES.find((f) => f.id === id)!;
-	const face = open(file);
+	const face = open(FACES.find((f) => f.id === id)!.file);
 	// Reading a glyph makes fontkit unpack the WOFF2.
 	face.getGlyph(0);
 	const { minY, maxY } = face.glyphForCodePoint(NIRUGU).bbox;
@@ -93,7 +84,7 @@ export function scriptFace(id: FaceId): ScriptFace {
 		return at;
 	});
 	return {
-		upem: face.unitsPerEm / adjusted(family),
+		upem: face.unitsPerEm,
 		spine: (minY + maxY) / 2,
 		font: shapingFont(face).toString('base64'),
 		outlines,
