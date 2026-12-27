@@ -7,6 +7,7 @@ import { personDetail } from '#lib/server/admin/people.ts';
 import { OUTCOMES, STEPS, type Outcome, type Step } from '#lib/admin/steps.ts';
 import { resetPasskeys, setVerified } from '#lib/server/admin/recovery.ts';
 import { acceptName, declineName } from '#lib/server/auth/name-requests.ts';
+import { nameValues } from '#lib/server/auth/names.ts';
 import {
 	agreeRequest,
 	block,
@@ -69,6 +70,7 @@ export const load: PageServerLoad = async (event) => {
 			blocked: p.blockedAt !== null,
 			deleted: p.deleted,
 			verified: p.verified !== null,
+			named: p.name !== null,
 			passkeys: detail.passkeys,
 			asksName: detail.nameRequest !== null
 		},
@@ -80,6 +82,7 @@ export const load: PageServerLoad = async (event) => {
 	const done = event.url.searchParams.get('done');
 	return {
 		detail,
+		values: nameValues(p.name ?? null),
 		can,
 		step: step && offered(can, step) ? step : null,
 		done: OUTCOMES.find((o) => o === done) ?? null,
@@ -179,12 +182,12 @@ export const actions: Actions = {
 		await resetPasskeys(db, me, n, { reason: f.reason });
 		return 'passkeys-cleared';
 	}),
-	verify: act('verify', false, async (db, me, n) => {
-		await setVerified(db, me, n, true);
+	verify: act('verify', false, async (db, me, n, f) => {
+		await setVerified(db, me, n, f.name ?? '');
 		return 'verified';
 	}),
 	unverify: act('unverify', false, async (db, me, n) => {
-		await setVerified(db, me, n, false);
+		await setVerified(db, me, n, null);
 		return 'unverified';
 	}),
 	acceptName: act('acceptName', false, async (db, me, n, f, files) => {

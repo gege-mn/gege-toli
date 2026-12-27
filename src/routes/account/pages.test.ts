@@ -1,8 +1,9 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
 import { romanize } from '#lib/bichig/roman.ts';
+import { m } from '#lib/paraglide/messages.js';
 import { nameValues } from '#lib/server/auth/names.ts';
-import { locales, type Locale } from '#lib/shell/locale.ts';
+import { locales, SPOKEN, type Locale } from '#lib/shell/locale.ts';
 import { renderIn, skippedHeading } from '#lib/testing/render.ts';
 import VerifyPage from '../auth/verify/+page.svelte';
 import SentPage from '../signin/sent/+page.svelte';
@@ -251,11 +252,52 @@ describe.each(locales)('the account pages in %s', (locale) => {
 				errors: [{ code: 'script', field: 'latin.family' }]
 			}
 		);
-		// The form, and in it the family name, which is folded while nothing is in it.
-		expect(body.match(/<details[^>]* open/g)).toHaveLength(2);
+		// The form, and in it the name in Latin and the family name, folded while nothing is in them.
+		expect(body.match(/<details[^>]* open/g)).toHaveLength(3);
 		expect(body).toContain('value="borjigin"');
 		expect(body).toContain('role="alert"');
 		expect(skippedHeading(body)).toBeNull();
+	});
+
+	it('help to take a part out of a name: its fields stay in sight, and what is left of it is marked', () => {
+		const stored = nameValues({
+			bichig: { given: toScript('bayar'), family: toScript('borjigin') },
+			cyrillic: { given: 'Баяр', family: 'Боржигин' },
+			latin: { given: 'Bayar', family: 'Borjigin' }
+		});
+		const refused = (sent: Partial<typeof stored>, ...errors: object[]) =>
+			account({ values: stored }, { form: 'name', values: { ...stored, ...sent }, errors });
+		const marked = (body: string) =>
+			[...body.matchAll(/<input[^>]*aria-invalid="true"[^>]*>/g)].map(
+				([tag]) => /name="([^"]+)"/.exec(tag)?.[1]
+			);
+		const father = { 'bichig.father': toScript('dorji'), 'cyrillic.father': 'Дорж' };
+		const emptied = { 'cyrillic.family': '', 'bichig.family': '' };
+
+		const left = refused(
+			{ ...father, 'latin.father': 'Dorj', ...emptied },
+			{ code: 'parts-differ' }
+		);
+		expect(marked(left)).toEqual(['latin.family']);
+		expect(left).toContain(
+			m.account_errorOnlyHere({}, { locale: locale === 'en' ? 'en' : SPOKEN })
+		);
+
+		const none = refused(
+			{ ...emptied, 'latin.family': '' },
+			...(['bichig', 'cyrillic', 'latin'] as const).map((script) => ({
+				code: 'father-or-family',
+				script
+			}))
+		);
+		expect(marked(none)).not.toContain('cyrillic.family');
+		expect(none.match(/<details[^>]* open/g)).toHaveLength(3);
+
+		// Without scripts the bichig is emptied by hand, and what was sent comes back.
+		const byHand = refused({ ...father, 'cyrillic.family': '' }, { code: 'parts-differ' });
+		expect(/<input[^>]*name="bichig\.family\.roman"[^>]*>/.exec(byHand)?.[0]).toContain(
+			`value="${romanize(stored['bichig.family'])}"`
+		);
 	});
 
 	it('have every part of a name on the account page', () => {
@@ -309,6 +351,24 @@ describe.each(locales)('the account pages in %s', (locale) => {
 			expect(body).toContain('action="?/withdrawName"');
 			expect(body).not.toContain('action="?/name"');
 			expect(skippedHeading(body)).toBeNull();
+		});
+
+		it('say so when something else happened first, whatever stands there now', () => {
+			const waiting = { nameAsked: { values: other, waits: true, reason: null } };
+			const gone = { form: 'name', gone: true };
+			const open = { form: 'name', values: other, errors: [], proof: 'open' };
+			expect(locked(waiting)).not.toContain('role="alert"');
+			expect(locked({}, gone).match(/role="alert"/g)).toHaveLength(1);
+			expect(locked({}, gone)).not.toMatch(/<details[^>]* open/);
+			expect(locked(waiting, open).match(/role="alert"/g)).toHaveLength(1);
+		});
+
+		it('say that what waits goes with the account', () => {
+			const goes = m.account_deleteNameAsked({}, { locale: locale === 'en' ? 'en' : SPOKEN });
+			const asked = { values: other, reason: null };
+			expect(locked({ nameAsked: { ...asked, waits: true } })).toContain(goes);
+			expect(locked({ nameAsked: { ...asked, waits: false } })).not.toContain(goes);
+			expect(locked()).not.toContain(goes);
 		});
 
 		it('say why it was turned down, or that nobody came to it, and let them send it again', () => {

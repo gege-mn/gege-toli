@@ -15,6 +15,7 @@
 	import FreeText from '#lib/admin/FreeText.svelte';
 	import { THRESHOLD, THRESHOLDS_FOR } from '#lib/admin/labels.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
+	import Refusal from '#lib/admin/Refusal.svelte';
 	import RequestItem from '#lib/admin/RequestItem.svelte';
 	import RoleChangeItem from '#lib/admin/RoleChangeItem.svelte';
 	import Rows from '#lib/admin/Rows.svelte';
@@ -46,7 +47,7 @@
 	const fresh = $derived(data.viewer.passkeyFresh && data.viewer.ready);
 	const here = $derived(localize(`/admin/people/${p.id}`));
 	const open = (step: Step) => `${here}?do=${step}`;
-	const actions = $derived(actionsOn(can));
+	const actions = $derived(actionsOn(can, p));
 	const answers = $derived(answersTo(can));
 	const nameAnswers = $derived(
 		can.decideName && d.nameRequest ? answersToName(d.nameRequest.id) : []
@@ -99,7 +100,7 @@
 		submit={it.submit}
 		tone={it.danger ? 'danger' : 'primary'}
 		cancel={here}
-		hidden={it.request === undefined ? {} : { request: it.request }}
+		hidden={it.of}
 		reason={it.reason !== undefined}
 		reasonHint={it.reason?.hint}
 		disabled={!fresh || it.barred}
@@ -107,6 +108,7 @@
 		failure={failed}
 	>
 		{#snippet fields()}
+			{#if it.step === 'verify'}<OwnName values={data.values} />{/if}
 			{#if it.roles}
 				<Select
 					label={it.roles.label}
@@ -151,6 +153,9 @@
 
 	{#if asked}
 		<Panel title={asked.title} level={3} id="{asked.step}-title">{@render confirm(asked)}</Panel>
+	{:else if form}
+		<!-- It can no longer be done: somebody else did it, or it was taken back. -->
+		<Refusal code={form.code} problems={form.problems} />
 	{/if}
 
 	<Panels small>
@@ -181,9 +186,11 @@
 				<div class="new-name">
 					<OwnName values={d.nameRequest.values} />
 					{#if nameAnswers.length > 0}
-						{#if fresh && d.nameRequest.type === 'application/pdf'}
+						{#if !fresh}
+							<p class="dim"><Text of={m.admin_proofPasskey} /></p>
+						{:else if d.nameRequest.type === 'application/pdf'}
 							<Button label={m.admin_proofOpen} href={proof} target="_blank" icon="book" />
-						{:else if fresh}
+						{:else}
 							<a class="proof" href={proof} target="_blank">
 								<img src={proof} alt={spoken(m.admin_proofOpen)} />
 							</a>

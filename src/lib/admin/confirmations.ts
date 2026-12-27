@@ -3,6 +3,7 @@
 
 import { m } from '#lib/paraglide/messages.js';
 import type { Abilities, Mode } from '#lib/server/admin/abilities.ts';
+import type { PersonRow } from '#lib/server/admin/people.ts';
 import type { Role } from '#lib/session.ts';
 import type { Label } from '#lib/ui/words.ts';
 import { REQUEST } from './labels.ts';
@@ -21,8 +22,8 @@ export interface Confirmation {
 	reason?: { hint: Label };
 	/** The role to give, the first of them chosen. */
 	roles?: { label: Label; options: Role[] };
-	/** The open request it answers. */
-	request?: number | string;
+	/** What its form names: the open request it answers, or the name that was compared. */
+	of?: { request: number | string } | { name: string };
 	/** Shown but not to be done: the person does not meet what it takes. */
 	barred?: boolean;
 }
@@ -31,7 +32,10 @@ const waits = (mode: Mode): Label[] => (mode === 'request' ? [m.admin_pointReque
 const submit = (mode: Mode, own: Label) => (mode === 'request' ? m.admin_askSecond : own);
 const WHY = { hint: m.admin_reasonHint };
 
-export function actionsOn(can: Abilities): Confirmation[] {
+export function actionsOn(
+	can: Abilities,
+	{ role, name }: Pick<PersonRow, 'role' | 'name'>
+): Confirmation[] {
 	const out: Confirmation[] = [];
 	if (can.promote) {
 		const { to, mode, eligible } = can.promote;
@@ -76,20 +80,23 @@ export function actionsOn(can: Abilities): Confirmation[] {
 		});
 	}
 	if (can.verify) {
+		const does = role === 'editor' ? m.admin_pointVerifyEditor : m.admin_pointVerifyWhy;
 		out.push({
 			step: 'verify',
 			title: m.admin_verifyTitle,
-			does: m.admin_pointVerifyWhy,
-			points: [m.admin_pointVerify, m.admin_pointVerifyWhy],
-			submit: m.admin_verify
+			does,
+			points: [m.admin_pointVerify, does],
+			submit: m.admin_verify,
+			of: { name: JSON.stringify(name) }
 		});
 	}
 	if (can.unverify) {
+		const does = role === 'editor' ? m.admin_pointUnverifyEditor : m.admin_pointUnverify;
 		out.push({
 			step: 'unverify',
 			title: m.admin_unverifyTitle,
-			does: m.admin_pointUnverify,
-			points: [m.admin_pointUnverify],
+			does,
+			points: [does],
 			submit: m.admin_unverify,
 			danger: true
 		});
@@ -142,7 +149,7 @@ export const answersToName = (id: string): Confirmation[] => [
 		does: m.admin_pointNameAccept,
 		points: [m.admin_pointNameCompare, m.admin_pointNameAccept],
 		submit: m.ed_accept,
-		request: id
+		of: { request: id }
 	},
 	{
 		step: 'declineName',
@@ -152,7 +159,7 @@ export const answersToName = (id: string): Confirmation[] => [
 		submit: m.admin_decline,
 		danger: true,
 		reason: { hint: m.admin_declineNameHint },
-		request: id
+		of: { request: id }
 	}
 ];
 
@@ -166,7 +173,7 @@ export function answersTo({ agree, cancel }: Abilities): Confirmation[] {
 			does: m.admin_pointAgree,
 			points: [REQUEST[agree.action], m.admin_pointAgree],
 			submit: m.admin_agree,
-			request: agree.id
+			of: { request: agree.id }
 		});
 	}
 	if (cancel) {
@@ -177,7 +184,7 @@ export function answersTo({ agree, cancel }: Abilities): Confirmation[] {
 			points: [REQUEST[cancel.request.action], m.admin_pointCancel],
 			submit: cancel.own ? m.admin_withdraw : m.admin_decline,
 			danger: true,
-			request: cancel.request.id
+			of: { request: cancel.request.id }
 		});
 	}
 	return out;

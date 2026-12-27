@@ -121,6 +121,13 @@ describe('a name', () => {
 		expect((await person(ED)).name).toEqual(OLD);
 	});
 
+	it('is still to be given by an editor marked checked before they had one', async () => {
+		await db.prepare('UPDATE users SET name = NULL WHERE id = ?').bind(ED).run();
+		expect(await nameLocked(db, ED)).toBe(false);
+		expect(await setUserName(db, ED, NEW)).toBe(true);
+		expect(await person(ED)).toEqual({ name: NEW, verified: null });
+	});
+
 	it('loses its check when it becomes another, and keeps it when it does not', async () => {
 		await check(REV);
 		await setUserName(db, REV, OLD);
@@ -179,6 +186,19 @@ describe('asking for another name', () => {
 			}
 		} as unknown as D1Database;
 		await expect(askForName(broken, files, ED, NEW, proof())).rejects.toThrow('D1 is away');
+		expect(await kept()).toEqual([]);
+	});
+
+	it('is not kept for an account deleted while its file was on the way', async () => {
+		const slow = {
+			put: async (key: string, value: Uint8Array) => {
+				await db.prepare('UPDATE users SET email = NULL WHERE id = ?').bind(ED).run();
+				return files.put(key, value);
+			},
+			delete: (key: string) => files.delete(key)
+		} as unknown as R2Bucket;
+		expect((await askForName(db, slow, ED, NEW, proof())).ok).toBe(false);
+		expect(await count(db, 'name_requests')).toBe(0);
 		expect(await kept()).toEqual([]);
 	});
 

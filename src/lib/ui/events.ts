@@ -42,7 +42,7 @@ const language = (mn: string, en: string, roman: string) => ({ label: { 'mn-MN':
 export const ORIGIN_TERMS: Readonly<Record<Origin, Pick<Term, 'label' | 'roman'>>> = {
 	mn: language('монгол', 'Mongolian', 'mongγul'),
 	bo: language('төвөд', 'Tibetan', 'töbed'),
-	sa: language('санскрит', 'Sanskrit', 'sanskhrit'),
+	sa: language('санскрит', 'Sanskrit', 'san1skhrit'),
 	kk: language('казах', 'Kazakh', 'qazaq'),
 	mnc: language('манж', 'Manchu', 'manǰu'),
 	zh: language('хятад', 'Chinese', 'qitad'),

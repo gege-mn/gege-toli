@@ -18,6 +18,7 @@ import {
 	seed,
 	word
 } from '../editorial/test/fixtures.ts';
+import { setUserName } from '../auth/store.ts';
 import { freshDb } from '../test/db.ts';
 import { abilities, NONE, type Subject } from './abilities.ts';
 import { ulaanbaatarField, ulaanbaatarTime } from '#lib/admin/time.ts';
@@ -169,6 +170,7 @@ describe('abilities', () => {
 		blocked: false,
 		deleted: false,
 		verified: false,
+		named: true,
 		passkeys: 1,
 		asksName: false,
 		...over
@@ -238,6 +240,14 @@ describe('abilities', () => {
 		expect([a.clearPasskeys, a.verify, a.rollback]).toEqual([false, false, false]);
 	});
 
+	it('offers the name check of someone who has given a name', () => {
+		const verify = (over: Partial<Subject>) =>
+			abilities(as(ED), person(CARA, over), null, none).verify;
+		expect(verify({})).toBe(true);
+		expect(verify({ verified: true })).toBe(false);
+		expect(verify({ named: false })).toBe(false);
+	});
+
 	it('offers the open request to a second editor to agree, and to its first to withdraw', () => {
 		const request = {
 			id: 9,
@@ -302,6 +312,7 @@ describe('the name someone asks for', () => {
 			blocked: false,
 			deleted: false,
 			verified: true,
+			named: true,
 			passkeys: 1,
 			asksName: true
 		};
@@ -316,24 +327,38 @@ describe('the name someone asks for', () => {
 });
 
 describe('the legal name check', () => {
+	const stored = async (id: number) =>
+		(await first<{ name: string }>(db, 'SELECT name FROM users WHERE id = ?', id))!.name;
+	let name: string;
+	beforeEach(async () => (name = await stored(REV)));
+
 	it('is marked and withdrawn by an editor, and makes an editor possible', async () => {
-		await setVerified(db, as(ED), REV, true, at(NOW));
+		await setVerified(db, as(ED), REV, name, at(NOW));
 		expect(await first(db, 'SELECT verified FROM users WHERE id = ?', REV)).toEqual({
 			verified: JSON.stringify({ by: ED, at: NOW })
 		});
-		expect((await fails(setVerified(db, as(EVE), REV, true))).code).toBe('unchanged');
+		expect((await fails(setVerified(db, as(EVE), REV, name))).code).toBe('unchanged');
 		expect((await personDetail(db, REV, new Date(NOW)))?.person.verified).toEqual({
 			by: ED,
 			at: NOW
 		});
-		await setVerified(db, as(EVE), REV, false);
-		expect((await fails(setVerified(db, as(EVE), REV, false))).code).toBe('unchanged');
+		await setVerified(db, as(EVE), REV, null);
+		expect((await fails(setVerified(db, as(EVE), REV, null))).code).toBe('unchanged');
+	});
+
+	it('is of the name the editor compared, and of no other', async () => {
+		await setUserName(db, REV, { bichig: { given: toScript('bolud'), father: toScript('dorji') } });
+		for (const other of [name, '', 'null'])
+			expect((await fails(setVerified(db, as(ED), REV, other))).code).toBe('stale');
+		expect((await personDetail(db, REV, new Date(NOW)))?.person.verified).toBeNull();
+		// Someone who has given none has none to check.
+		expect((await fails(setVerified(db, as(ED), NEW, 'null'))).code).toBe('stale');
 	});
 
 	it('is not a reviewer’s, and not on oneself or the owner', async () => {
-		expect((await fails(setVerified(db, as(REV), CARA, true))).code).toBe('forbidden');
-		expect((await fails(setVerified(db, as(ED), ED, true))).code).toBe('forbidden');
-		expect((await fails(setVerified(db, as(ED), OWNER, true))).code).toBe('forbidden');
+		expect((await fails(setVerified(db, as(REV), CARA, name))).code).toBe('forbidden');
+		expect((await fails(setVerified(db, as(ED), ED, name))).code).toBe('forbidden');
+		expect((await fails(setVerified(db, as(ED), OWNER, name))).code).toBe('forbidden');
 	});
 });
 

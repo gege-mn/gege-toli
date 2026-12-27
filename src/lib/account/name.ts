@@ -2,7 +2,14 @@
 // next to which field, and the name as it will be shown.
 
 import type { ScriptInputLabels } from '#lib/bichig/labels.ts';
-import { fullName, NAME_PARTS, normalizePart, type Name, type Script } from '#lib/contributors.ts';
+import {
+	fullName,
+	NAME_PARTS,
+	normalizePart,
+	type Name,
+	type NamePart,
+	type Script
+} from '#lib/contributors.ts';
 import { m } from '#lib/paraglide/messages.js';
 import { SCRIPT_ORDER } from '#lib/people.ts';
 import type { NameError, NameField, NameValues } from '#lib/server/auth/names.ts';
@@ -86,12 +93,17 @@ export function nameInputLabels(
 }
 
 /**
- * Where Cyrillic or Latin is given for some parts and not for one the bichig
- * has: that part, so the message stands beside the empty field.
+ * Where the scripts differ in their parts, what is wrong at this field: a part the bichig has is
+ * missing in the Cyrillic or the Latin that the rest is written in, or stands in the Latin alone.
  */
-export function missingPart(values: NameValues, field: NameField): Message | undefined {
-	const [script, part] = field.split('.') as [Script, (typeof NAME_PARTS)[number]];
-	if (script === 'bichig' || values[field].trim() !== '') return undefined;
-	const used = NAME_PARTS.some((p) => values[`${script}.${p}`].trim() !== '');
-	return used && values[`bichig.${part}`].trim() !== '' ? m.account_errorAlsoHere : undefined;
+export function differingPart(values: NameValues, field: NameField): Message | undefined {
+	const [script, part] = field.split('.') as [Script, NamePart];
+	const has = (script: Script, of = part) => values[`${script}.${of}`].trim() !== '';
+	if (script === 'bichig') return undefined;
+	if (has(script)) {
+		const alone = script === 'latin' && !has('cyrillic') && !has('bichig');
+		return alone ? m.account_errorOnlyHere : undefined;
+	}
+	const used = NAME_PARTS.some((one) => has(script, one));
+	return used && has('bichig') ? m.account_errorAlsoHere : undefined;
 }

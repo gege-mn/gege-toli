@@ -521,15 +521,34 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await unfold(page, 'form[action="?/name"]');
 			const edit = page.locator('main form[action="?/name"]');
 			const family = edit.locator('input[name="cyrillic.family"]');
+			const bichig = (part: string) => edit.locator(`input[name="bichig.${part}"]`);
 			await family.fill('');
 			await press(page, edit.locator('button[type="submit"]').last());
 			await lands(page, edit.locator('.field:has([aria-invalid="true"])'));
 			await family.fill('Боржигид');
 			// The bichig stored with the old spelling gives way, after a refusal too.
-			await expect(edit.locator('input[name="bichig.family"]')).toHaveValue(/^(?!ᠪᠣᠷᠵᠢᠭᠢᠨ$)./);
+			await expect(bichig('family')).toHaveValue(/^(?!ᠪᠣᠷᠵᠢᠭᠢᠨ$)./);
 			await press(page, edit.locator('button[type="submit"]').last());
 			await lands(page, success(page));
 			await expect(edit).toBeHidden();
+
+			await unfold(page, 'form[action="?/name"]');
+			const latin = (part: string) => edit.locator(`input[name="latin.${part}"]`);
+			await edit.locator('input[name="cyrillic.father"]').fill('Дорж');
+			await expect(bichig('father')).toHaveValue(/./);
+			await press(page, edit.locator('button[type="submit"]').last());
+			await lands(page, edit.locator('.field:has(input[name="latin.father"])'));
+			await latin('father').fill('Dorj');
+			// A part is taken out by emptying its Cyrillic: its bichig goes with it, and its Latin is
+			// left to be emptied.
+			await family.fill('');
+			await expect(bichig('family')).toHaveValue('');
+			await expect(family).not.toHaveAttribute('aria-invalid', 'true');
+			await expect(latin('family')).toHaveAttribute('aria-invalid', 'true');
+			await latin('family').fill('');
+			await expect(edit.locator('[aria-invalid="true"]')).toHaveCount(0);
+			await press(page, edit.locator('button[type="submit"]').last());
+			await lands(page, success(page));
 
 			const display = page.locator('main form[action="?/display"]');
 			await display
@@ -549,10 +568,7 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 				bichig: { given: toScript('batu'), father: toScript('dorji') },
 				cyrillic: { given: 'Бат', father: 'Дорж' }
 			};
-			db.prepare("UPDATE users SET name = ?, verified = '{}' WHERE id = ?").run(
-				JSON.stringify(name),
-				me.id
-			);
+			db.prepare('UPDATE users SET name = ? WHERE id = ?').run(JSON.stringify(name), me.id);
 			await open('/account', me);
 			const edit = page.locator('main form[action="?/name"]');
 			const send = edit.locator('button[type="submit"]').last();
@@ -567,6 +583,10 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 				await expect(edit.locator('input[name="bichig.given"]')).toHaveValue(toScript('bolud'));
 			};
 			await rename();
+			// Checked while the page was open, which asks for the document once it knows.
+			db.prepare("UPDATE users SET verified = '{}' WHERE id = ?").run(me.id);
+			await press(page, send);
+			await lands(page, field);
 			await refused(send);
 			await lands(page, field);
 			await document.setInputFiles({ ...pdf, name: 'id.txt', mimeType: 'text/plain' });
@@ -680,7 +700,8 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			// One types the Cyrillic, and the dictionary has the bichig, so nothing is wrong any more.
 			await form.locator('input[name="cyrillic.given"]').fill('Бат');
 			await expect(bichig('given')).toHaveValue(toScript('batu'));
-			await form.locator('input[name="cyrillic.father"]').fill('Дорж');
+			// As a phone may leave it, which the server gives back mended.
+			await form.locator('input[name="cyrillic.father"]').fill('дорж ');
 			await expect(bichig('father')).toHaveValue(/./);
 			await expect(form.locator('.name :is([data-wrong], [aria-invalid="true"])')).toHaveCount(0);
 			// Refused for the terms alone, the name stays as it stood.

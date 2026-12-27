@@ -73,7 +73,7 @@ export const parseName = (text: string | null): Contributor['name'] | null =>
 	text ? (JSON.parse(text) as Contributor['name']) : null;
 
 /** An editor's name once it has been checked: it changes only with proof (`name-requests.ts`). */
-export const NAME_LOCKED = "role = 'editor' AND verified IS NOT NULL";
+export const NAME_LOCKED = "role = 'editor' AND name IS NOT NULL AND verified IS NOT NULL";
 
 /**
  * Sets the person's name unless it is locked, and says whether it did. A check is of the name it

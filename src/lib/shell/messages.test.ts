@@ -147,19 +147,21 @@ describe('the bichig messages (mn-Mong)', () => {
 	});
 
 	it('pass the linter with no findings', () => {
-		// редактор keeps its second o, as the dictionary writes it (entry 53232), and дугаар is a word
-		// of its own in регистрийн дугаар (108343), not the ending it is asked about.
+		// редактор and доор keep their second o, as the dictionary writes them (entries 53232 and
+		// 43444), and дугаар is a word of its own, as in регистрийн дугаар (108343), not the ending
+		// it is asked about.
 		const known = (text: string) =>
 			text
 				.replaceAll(phrase('rēdakht1or'), phrase('rēdakht1ur'))
-				.replaceAll(phrase('rēgist1ēr-ün d1uγar'), phrase('d1uγar'));
+				.replaceAll(phrase('door-a'), phrase('dour-a'))
+				.replaceAll(` ${phrase('d1uγar')}`, ` ${phrase('toγ-a')}`);
 		for (const key of keys) expect(lint(known(bichigMessages[key])), key).toEqual([]);
 	});
 
 	it('set -тай/-тэй apart by MVS, but in the words written whole', () => {
 		// хэрэгтэй is written whole (entry 20956) and холбоотой is written so (22221); the others are
 		// not a stem with it.
-		const whole = ['qereγtei', 'qolbuγatai', 'tabtai', 'töstei'].map(phrase);
+		const whole = ['qereγtei', 'qolbuγatai', 'tabatai', 'töstei'].map(phrase);
 		for (const key of keys) {
 			for (const [word] of bichigMessages[key].matchAll(/[\u180B-\u180F\u1820-\u1842]+/g)) {
 				if (whole.includes(word)) continue;

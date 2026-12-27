@@ -89,11 +89,9 @@ export async function nameRequestOf(db: D1Database, userId: number): Promise<Nam
 	return row ? toRequest(row) : null;
 }
 
-/** Those that wait to be decided, the oldest first. */
 export const openNameRequests = async (db: D1Database): Promise<NameRequest[]> =>
 	(await all<Row>(db, `${REQUEST} closed_at IS NULL ORDER BY created_at`)).map(toRequest);
 
-/** Whether the person's name changes only with proof. */
 export const nameLocked = async (db: D1Database, userId: number) =>
 	(await first(db, `SELECT 1 FROM users WHERE id = ? AND ${NAME_LOCKED}`, userId)) !== null;
 
@@ -133,7 +131,7 @@ export async function askForName(
 		const { meta } = await run(
 			db,
 			`INSERT INTO name_requests (id, user_id, name, type, created_at)
-			SELECT ?, id, ?, ?, ? FROM users WHERE id = ? AND ${NAME_LOCKED}
+			SELECT ?, id, ?, ?, ? FROM users WHERE id = ? AND email IS NOT NULL AND ${NAME_LOCKED}
 			ON CONFLICT (user_id) DO UPDATE SET id = excluded.id, name = excluded.name,
 				type = excluded.type, created_at = excluded.created_at,
 				closed_at = NULL, closed_by = NULL, reason = NULL
@@ -151,7 +149,6 @@ export async function askForName(
 	return filed ? { ok: true } : { ok: false, code: 'open' };
 }
 
-/** Takes one's own request back while it waits. */
 export async function withdrawName(db: D1Database, files: R2Bucket, userId: number) {
 	const gone = await first<{ id: string }>(
 		db,
@@ -170,7 +167,6 @@ async function decider(db: D1Database, user: SessionUser | null, subject: number
 
 const closed = () => new EditorialError('state', ['that request is closed']);
 
-/** Gives the person the name they asked for, checked now by this editor. */
 export async function acceptName(
 	db: D1Database,
 	files: R2Bucket,

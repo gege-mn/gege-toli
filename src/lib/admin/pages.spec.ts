@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { toScript } from '#lib/bichig/roman.ts';
+import { m } from '#lib/paraglide/messages.js';
 import type { Locale } from '#lib/paraglide/runtime.js';
 import { first } from '#lib/server/db.ts';
 import { getEntry } from '#lib/server/entries.ts';
@@ -29,6 +30,7 @@ import {
 } from '#lib/server/editorial/test/fixtures.ts';
 import { sealPlan } from '#lib/server/admin/seal.ts';
 import { askForName } from '#lib/server/auth/name-requests.ts';
+import { setUserName } from '#lib/server/auth/store.ts';
 import { readWordPost } from '#lib/server/editorial/post.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import type { SessionUser } from '#lib/session.ts';
@@ -396,7 +398,8 @@ describe('/admin/people/[n]', () => {
 
 	it('makes an editor only when a second editor agrees, never the same one', async () => {
 		await setRole(db, as(OWNER), CARA, { to: 'reviewer' }, at('2026-01-01T00:00:00.000Z'));
-		expect(await act(CARA, 'verify', as(ED), {})).toEqual({
+		const { name } = (await load(CARA, as(ED))).detail.person;
+		expect(await act(CARA, 'verify', as(ED), { name: JSON.stringify(name) })).toEqual({
 			kind: 'redirect',
 			status: 303,
 			location: '/admin/people/5?done=verified'
@@ -442,6 +445,48 @@ describe('/admin/people/[n]', () => {
 		expect(await roleOf(CARA)).toBe('editor');
 		const roles = (await load(CARA, as(OWNER))).detail.roles;
 		expect(roles[0]).toMatchObject({ actor: EVE, from: 'reviewer', to: 'editor', first: ED });
+	});
+
+	it('marks the whole name that was shown as checked, and not one put in its place', async () => {
+		const path = '/admin/people/5?do=verify';
+		const r = { user: as(ED), params: { n: String(CARA) } };
+		const shown = async (form: unknown = null) =>
+			renderIn('en', Person, { data: await view(path, personLoad, r), form } as never, { path })
+				.body;
+		const send = (body: string) =>
+			post(`${path}&/verify`, personActions.verify, as(ED), posted(body, '?do=verify&/verify'), r);
+
+		const before = await shown();
+		await setUserName(db, CARA, ASKED);
+		const refused = (await send(before)) as { data: unknown };
+		expect(refused).toMatchObject({ kind: 'fail', status: 409, data: { code: 'stale' } });
+		expect((await load(CARA, as(ED))).detail.person.verified).toBeNull();
+
+		const again = await shown(refused.data);
+		expect(again).toContain(m.admin_errorStale({}, { locale: 'en' }));
+		expect(again.split('<form ')[1]).toContain('Болд Дорж');
+		expect(await send(again)).toMatchObject({ location: '/admin/people/5?done=verified' });
+		expect((await load(CARA, as(ED))).detail.person.verified?.by).toBe(ED);
+	});
+
+	it('says what a check, or taking it back, does to the name of an editor', async () => {
+		const says = async (n: number, step: 'verify' | 'unverify', text: typeof m.admin_verify) => {
+			const path = `/admin/people/${n}?do=${step}`;
+			const data = await view(path, personLoad, { user: as(ED), params: { n: String(n) } });
+			const { body } = renderIn('en', Person, { data, form: null } as never, { path });
+			return body.split(text({}, { locale: 'en' })).length - 1;
+		};
+		for (const [n, editor] of [
+			[EVE, true],
+			[REV, false]
+		] as const) {
+			await db.prepare('UPDATE users SET verified = NULL WHERE id = ?').bind(n).run();
+			expect(await says(n, 'verify', m.admin_pointVerifyEditor)).toBe(editor ? 2 : 0);
+			expect(await says(n, 'verify', m.admin_pointVerifyWhy)).toBe(editor ? 0 : 2);
+			await db.prepare("UPDATE users SET verified = '{}' WHERE id = ?").bind(n).run();
+			expect(await says(n, 'unverify', m.admin_pointUnverifyEditor)).toBe(editor ? 2 : 0);
+			expect(await says(n, 'unverify', m.admin_pointUnverify)).toBe(editor ? 0 : 2);
+		}
 	});
 
 	it('lets an editor withdraw a request and another decline one', async () => {
@@ -570,6 +615,17 @@ describe('a name asked for with proof', () => {
 		expect(after.can.decideName).toBe(false);
 	});
 
+	it('says so when the answer comes after another editor’s', async () => {
+		const request = await asksName(ED);
+		await act('declineName', as(EVE), { request, reason: 'too dark' });
+		const late = (await act('acceptName', as(OWNER), { request })) as { data: unknown };
+		expect(late).toMatchObject({ kind: 'fail', data: { code: 'state' } });
+		const r = { user: as(OWNER), params };
+		const data = await view(`${path}?do=acceptName`, personLoad, r);
+		const { body } = renderIn('en', Person, { data, form: late.data } as never, { path });
+		expect(body).toContain(m.admin_errorState({}, { locale: 'en' }));
+	});
+
 	it('shows its document to who decides, and to nobody else', async () => {
 		const request = await asksName(ED);
 		const { got, headers } = file(as(EVE), request);
@@ -618,9 +674,15 @@ describe('a name asked for with proof', () => {
 				expect(asked).toContain('action="?do=declineName&amp;/declineName"');
 				expect(asked).toContain(`name="request" value="${request}"`);
 			}
-			// Without a passkey checked lately the document would not come, so it is not asked for.
-			expect(await shown('en', as(OWNER, { passkeyFresh: false }))).not.toContain('/proof?of=');
-			expect(await shown('en', as(n))).not.toContain('/proof?of=');
+			// Without a passkey checked lately the document would not come, so that is asked for instead.
+			const passkey = m.admin_proofPasskey({}, { locale: 'en' });
+			const stale = await shown('en', as(OWNER, { passkeyFresh: false }));
+			expect(stale).not.toContain('/proof?of=');
+			expect(stale).toContain(passkey);
+			expect(await shown('en', as(OWNER))).not.toContain(passkey);
+			const own = await shown('en', as(n, { passkeyFresh: false }));
+			expect(own).not.toContain('/proof?of=');
+			expect(own).not.toContain(passkey);
 		}
 	});
 });

@@ -60,7 +60,7 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 - Нэвтрэх холбоос: хүчингүй болмогц устгана.
 - IP хаяг: нэг өдрийн дотор устгана.
 - Нэр солих албан бичиг: шийдмэгц устгана. Хэн ч шийдээгүй бол 30 хоногийн дотор устгана.
-- Нэр солих хүсэлтээс татгалзсан хариу: 30 хоног.
+- Нэр солих хүсэлтийн хариу (татгалзсан, эсвэл хэн ч шийдээгүй): 30 хоног.
 - Оруулсан зүйл: үүрд.
 
 ## Хүсэлт
@@ -131,7 +131,7 @@ There are no ads, no visitor analytics and no tracking. The site loads no third-
 - A sign-in link: deleted once it is no longer valid.
 - IP addresses: deleted within a day.
 - A document for a new name: deleted once the change is decided, or within 30 days if nobody decides.
-- The answer to a change of name that was declined: 30 days.
+- The answer to a change of name that was declined, or that nobody decided: 30 days.
 - What you contribute: for good.
 
 ## Asking us

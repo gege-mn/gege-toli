@@ -11,6 +11,8 @@ export interface Subject {
 	blocked: boolean;
 	deleted: boolean;
 	verified: boolean;
+	/** They have given a name. */
+	named: boolean;
 	passkeys: number;
 	/** They ask for another name, with proof. */
 	asksName: boolean;
@@ -124,7 +126,7 @@ export function abilities(
 	if (can(me, 'set-role', ctx)) out.setRole = SETTABLE.filter((r) => r !== subject.role);
 
 	out.clearPasskeys = subject.passkeys > 0 && mayClearPasskeys(me, ctx.subject);
-	out.verify = can(me, 'decide') && !subject.verified;
+	out.verify = can(me, 'decide') && subject.named && !subject.verified;
 	out.unverify = can(me, 'decide') && subject.verified;
 	out.decideName = can(me, 'decide') && subject.asksName;
 	return out;

@@ -58,10 +58,12 @@
 		sent({
 			keep: true,
 			before: () => void (busy = part),
-			after: ({ result, formElement }) => {
+			after: async ({ result, formElement }) => {
 				busy = null;
 				done = undefined;
 				if (result.type !== 'failure') formElement.closest('details')?.removeAttribute('open');
+				// The name was checked, or what waited was decided, since the page was opened.
+				else if (result.data?.proof || result.data?.gone) await refreshAll();
 			}
 		});
 
@@ -94,6 +96,10 @@
 						: undefined
 	);
 	const asked = $derived(data.nameAsked);
+	/** Refused since something else happened first: said above whatever stands there now. */
+	const late = $derived(
+		nameForm && 'gone' in nameForm ? m.admin_errorState : asked?.waits ? nameProblem : undefined
+	);
 	/** The name its form begins with: one that was turned down may only need a clearer picture. */
 	const begun = $derived((data.nameLocked && asked?.values) || data.values);
 	const named = $derived(data.values['bichig.given'] !== '');
@@ -157,6 +163,7 @@
 		<Panel title={m.account_nameTitle} class="name">
 			<div class={['stack', mode]}>
 				{#if nameDone}<Notice tone="success" live text={nameDone} />{/if}
+				{#if late}<Notice tone="error" text={late} />{/if}
 				<div class={['me', mode]}>
 					{#if named}<OwnName values={data.values} />{/if}
 					<p class={['who dim', mode]}>
@@ -179,9 +186,6 @@
 					>
 						<p class="dim"><Text of={m.account_nameWaiting} /></p>
 						<OwnName values={asked.values} />
-						{#if nameForm && 'gone' in nameForm}
-							<Notice tone="error" text={m.admin_errorState} />
-						{/if}
 						<Button type="submit" label={m.ed_withdraw} busy={busy === 'withdrawName'} />
 					</form>
 				{:else}
@@ -384,6 +388,7 @@
 			>
 				<div class={['facts', mode]}>
 					<p><Text of={m.account_deleteGoes} /></p>
+					{#if asked?.waits}<p><Text of={m.account_deleteNameAsked} /></p>{/if}
 					<p><Text of={m.account_deleteStays} /></p>
 					<p><Text of={m.account_deleteAgain} /></p>
 				</div>

@@ -163,8 +163,9 @@ The admin pages:
 
 - Editors and the owner only: the signed out go to sign in, anyone else gets
   403, and nothing there is cached (`private, no-store`). Looking needs no
-  passkey; every action, and the rollback's dry run, needs one confirmed in
-  the last 12 hours, and the pages link the check
+  passkey, but for the document sent with a name; that, every action and the
+  rollback's dry run need one confirmed in the last 12 hours, and the pages
+  link the check
   (`/account?passkey=1&redirectTo=…`) until then. They guard with
   `src/lib/server/guard.ts`: `allowed(event, 'see-admin')` to look, and each
   action `allowed` with its own action (`edit-entry`, `rollback`, `decide`),
@@ -172,10 +173,11 @@ The admin pages:
   action against the person or entry.
 - Every action is a plain form, without JavaScript: `?do=<step>` opens its
   confirmation on a panel of its own right under who the person is, with what
-  it will do and a reason field where the action takes one; the post goes back to the page with `?done=<outcome>`, or shows the
-  domain's refusal beside the form with what was typed, its problems in the
-  page's language (`src/lib/admin/problems.ts`; one it does not know is not
-  shown, the refusal's own message says enough). An entry opened from the
+  it will do and a reason field where the action takes one; the post goes back
+  to the page with `?done=<outcome>`, or shows the domain's refusal beside the
+  form with what was typed (alone, once the step can no longer be taken), its
+  problems in the page's language (`src/lib/admin/problems.ts`; one it does not
+  know is not shown, the refusal's own message says enough). An entry opened from the
   review queue carries the way back (`redirectTo`) in the addresses its forms
   post to, and leads there once its change is made. What a viewer is
   offered (`abilities()`) follows `can()` and the second-editor rules; the
@@ -850,11 +852,15 @@ for the nightly cron), `csrf.ts`, `email.ts`.
 Once an editor's name has been checked against an official document
 (`users.verified`), it does not change on their word alone.
 
-- The rule is `NAME_LOCKED` in `store.ts`: the role is `editor` and the name has
-  been checked. `setUserName` holds to it in the statement that writes the name,
-  so no form gets past it. Anyone else changes their name freely, and a name that
-  was checked and is changed loses the check, which was of the other one. The
-  owner's is never locked: nobody is above them to decide.
+- The rule is `NAME_LOCKED` in `store.ts`: the role is `editor`, and there is a
+  name, which has been checked. `setUserName` holds to it in the statement that
+  writes the name, so no form gets past it. Anyone else changes their name
+  freely, and a name that was checked and is changed loses the check, which was
+  of the other one. The owner's is never locked: nobody is above them to decide.
+- So marking an editor's name as checked locks it, and withdrawing the check opens
+  it again; the person's admin page says so before either. The mark is of the name
+  the marker was shown, which the form names: one changed meanwhile is refused
+  (`stale`), and shown.
 - The editor sends the new name with a photo or a PDF of a document that shows it
   (`askForName`): JPEG, PNG, WebP or PDF by its first bytes, whatever it is
   called, up to 10 MB. It is a `name_requests` row, one a person, and the file is
@@ -865,7 +871,8 @@ Once an editor's name has been checked against an official document
   accepted it) or declines with a reason (`declineName`), which the person reads
   on their account page, where they can send another. Nobody decides on their own.
 - The file is deleted as soon as the request is decided, withdrawn or gone with
-  the account. The nightly cleanup (`cleanNameRequests`) gives up a request nobody
+  the account; an account deleted while its file is on the way gets no request.
+  The nightly cleanup (`cleanNameRequests`) gives up a request nobody
   decided in 29 days, drops an answer as old, and deletes any file no request
   waits with: so none is kept past the 30 days `/privacy` promises.
 - The request is not public, not an event and not in the export. The new name
@@ -901,7 +908,10 @@ Once an editor's name has been checked against an official document
   stored bichig gives way to the reading of another name if it was itself a
   reading of the Cyrillic stored with it. A reading is posted only while it is
   of the Cyrillic that stands there: sent before the new one has come, the
-  bichig is missing, and refused.
+  bichig is missing, and refused. A part is taken out by emptying its Cyrillic,
+  and its stored bichig goes with it (without JavaScript, by emptying both);
+  with no Cyrillic left in any part, the name stays, in bichig alone. Its Latin
+  is not touched: the refusal says at that field that it stands there alone.
 - The name form posts `bichig.given`, `cyrillic.father`, … (`NAME_FIELDS`), and
   with a checked name the file as `proof` (`FileField`). A file over its size is
   refused by the length of the post, before any of it is read.
@@ -1382,7 +1392,8 @@ cannot be rejected before those are changed.
   from the last `role.change` to `reviewer`, the checked name from
   `users.verified`, which an editor marks from the person's admin page after
   checking the name against an official document (`setVerified`; it is not an
-  event). An editor's checked name then changes only as "A checked name" says. The owner promotes without it.
+  event). The owner promotes without it. An editor's checked name then changes
+  only as "A checked name" says.
 - A request that waits is a `role_requests` row, one open per person. The
   second agrees by taking the same action or through `agreeRequest`, and so
   does the owner, whose doing so carries the request out (`first` is still

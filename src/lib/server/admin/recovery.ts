@@ -1,5 +1,5 @@
 import type { SessionUser } from '../../session.ts';
-import { batch, prepare } from '../db.ts';
+import { batch, first, prepare, run } from '../db.ts';
 import {
 	acting,
 	allow,
@@ -48,12 +48,16 @@ export async function resetPasskeys(
 	return { removed: removed.meta.changes };
 }
 
-/** An editor has checked the person's legal name: promotion to editor needs it. */
+/**
+ * An editor has checked the person's legal name: promotion to editor needs it. `name` is the one
+ * they compared, as it is stored, since the person can change it meanwhile; `null` withdraws the
+ * check.
+ */
 export async function setVerified(
 	db: D1Database,
 	user: SessionUser | null,
 	subject: number,
-	verified: boolean,
+	name: string | null,
 	options: Options = {}
 ): Promise<void> {
 	const me = await acting(db, user);
@@ -63,15 +67,30 @@ export async function setVerified(
 	if (p.id === me.id || p.role === 'owner') {
 		throw new EditorialError('forbidden', ['not on yourself or the owner']);
 	}
-	const value = verified ? JSON.stringify({ by: me.id, at: nowOf(options) }) : null;
-	const out = await prepare(
+	const { meta } =
+		name === null
+			? await run(
+					db,
+					'UPDATE users SET verified = NULL WHERE id = ? AND verified IS NOT NULL',
+					subject
+				)
+			: await run(
+					db,
+					'UPDATE users SET verified = ? WHERE id = ? AND verified IS NULL AND name = ?',
+					JSON.stringify({ by: me.id, at: nowOf(options) }),
+					subject,
+					name
+				);
+	if (meta.changes > 0) return;
+	if (name === null) throw new EditorialError('unchanged', ['not checked']);
+	const checked = await first(
 		db,
-		`UPDATE users SET verified = ? WHERE id = ? AND verified IS ${verified ? 'NULL' : 'NOT NULL'}`,
-		[value, subject]
-	).run();
-	if (out.meta.changes === 0) {
-		throw new EditorialError('unchanged', [verified ? 'already checked' : 'not checked']);
-	}
+		'SELECT 1 FROM users WHERE id = ? AND verified IS NOT NULL',
+		subject
+	);
+	throw checked
+		? new EditorialError('unchanged', ['already checked'])
+		: new EditorialError('stale', ['another name now']);
 }
 
 /** The owner is contributor 1, and the site cannot recover the owner. */

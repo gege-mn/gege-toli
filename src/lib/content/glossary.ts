@@ -51,7 +51,7 @@ export const BASIS_TERMS: Readonly<Record<Basis, Term>> = {
 	reviewed: term(
 		'Нэг бүрчлэн',
 		'One by one',
-		'nige bürčilen',
+		'nige büričilen',
 		'Хүн энэ үгийг дангаар нь шалгасан.',
 		'A person checked this word on its own.'
 	),
@@ -284,7 +284,7 @@ export const NAME_TERMS: Readonly<Record<Names, Pick<Term, 'label' | 'roman'> & 
 			'sonin, sedkül',
 			'newspapers and magazines'
 		),
-		work: thing('урлагийн бүтээл', 'work of art', 'uralaγ-un bütüγel', 'works of art'),
+		work: thing('урлагийн бүтээл', 'work of art', 'uraliγ-un bütüγel', 'works of art'),
 		award: thing('одон, шагнал', 'award', 'odun, šangnal'),
 		planet: thing('гараг', 'planet', 'γaraγ'),
 		star: thing('од', 'star', 'odu'),

@@ -35,23 +35,9 @@ What is open. A line goes when it is done or decided.
 
 ## The bichig of the site
 
-- Every interface text and the long texts (`/about`, `/policy`, `/terms`, `/privacy`)
-  are drafts until the owner has read them. New since the last reading: all of the
-  suggestion form (`ed_…`), the notices about names and meanings, and «санскрит» as
-  `sanskhrit` in `src/lib/ui/events.ts`, which is a guess; and, in `text.ts`, `done`,
-  `change`, `shortcuts`, `word_check`, `account_nameHow`, `account_fromToli`,
-  `account_guess`, `account_byHand`, `account_moreNames`, `ed_partSpelling`,
-  `ed_partAbout`, `ed_today` and `ed_checkWords`. Since 2026-12-27 also what is said of a
-  checked name and its proof: `account_errorMissingFather`, `account_proof…`,
-  `account_errorProof…`, `account_errorSameName`, `account_nameLocked`, `account_nameSen…`,
-  `account_nameWaiting`, `account_nameDeclined`, `account_nameLapsed`, `admin_doneNameChanged`,
-  `admin_requestName`, `admin_proofOpen`, `admin_pointName…` and `admin_declineNameHint`, with a
-  line in `/terms` and four in `/privacy`.
-- **ингэж** is `ingǰü` in `entry_variants`, `spelling_whichHint` and `account_errorInvalid` and
-  `inggiǰü` in the long texts, while the dictionary has `ingγiqü` (4931) and `ingγüqü` (4938) for
-  ингэх: which is it?
-- **редакторууд** is `rēdakht1or-nar` in the interface and `rēdakht1or-ud` in the long texts:
-  which is it?
+- Every interface text and the long texts (`/about`, `/policy`, `/terms`, `/privacy`) were
+  converted and checked against the dictionary on 2026-12-27. The owner has not read them
+  through.
 
 ## The data
 

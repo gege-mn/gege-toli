@@ -7,7 +7,13 @@
 	// folded. Without JavaScript the bichig is typed in romanization.
 	import { onMount, untrack } from 'svelte';
 	import { romanize } from '#lib/bichig/roman.ts';
-	import { NAME_PARTS, type NamePart, type Script } from '#lib/contributors.ts';
+	import {
+		NAME_PARTS,
+		normalizePart,
+		SCRIPTS,
+		type NamePart,
+		type Script
+	} from '#lib/contributors.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical } from '#lib/shell/locale.ts';
@@ -21,8 +27,8 @@
 	import TextField from '#lib/ui/TextField.svelte';
 	import { spoken, tooltip } from '#lib/ui/words.ts';
 	import {
+		differingPart,
 		fieldError,
-		missingPart,
 		nameInputLabels,
 		PART_LABEL,
 		type NameError,
@@ -82,10 +88,27 @@
 		if (part === 'father' && changed(`${script}.family`)) return undefined;
 		return fieldError(errors, field);
 	};
-	/** That, or, where the server said the parts differ, the part that is missing. */
-	const wrong = (field: keyof NameValues) =>
-		refused(field) ??
-		(errors.some((e) => e.code === 'parts-differ') ? missingPart(fields, field) : undefined);
+	/** One name to the server too: a small letter, or a space after it, makes no other. */
+	const same = (a: string | undefined, b: string) =>
+		normalizePart('cyrillic', a) === normalizePart('cyrillic', b);
+	/**
+	 * The bichig a part stands in. A stored one goes when its Cyrillic is emptied, which is how a
+	 * part is taken out; with all of the Cyrillic emptied, the name is left in bichig alone. Without
+	 * JavaScript it is a field of its own, emptied by hand.
+	 */
+	const bichigOf = (part: NamePart) => {
+		const [cyrillic, bichig] = [`cyrillic.${part}`, `bichig.${part}`] as const;
+		const emptied = enhanced && fields[cyrillic].trim() === '' && stored[cyrillic] !== '';
+		const rest = NAME_PARTS.some((one) => fields[`cyrillic.${one}`].trim() !== '');
+		return emptied && rest && fields[bichig] === stored[bichig] ? '' : fields[bichig];
+	};
+	/** That, or, where the server said the parts differ, how this one does as the fields stand now. */
+	const wrong = (field: keyof NameValues) => {
+		const part = field.split('.')[1] as NamePart;
+		const now = { ...fields, [`bichig.${part}`]: bichigOf(part) };
+		const differ = errors.some((e) => e.code === 'parts-differ');
+		return refused(field) ?? (differ ? differingPart(now, field) : undefined);
+	};
 	/** The bichig comes of the Cyrillic: with neither, it is the Cyrillic that is asked for. */
 	const askedInCyrillic = (part: NamePart) => enhanced && fields[`cyrillic.${part}`].trim() === '';
 	const error = (field: keyof NameValues) => {
@@ -95,12 +118,13 @@
 			return wrong(field) ?? wrong(`bichig.${part}`);
 		return wrong(field);
 	};
-	const inUse = (
-		scripts: readonly ('bichig' | 'cyrillic' | 'latin')[],
-		parts: readonly NamePart[]
-	) =>
-		scripts.some((script) =>
-			parts.some((part) => values[`${script}.${part}`] !== '' || !!wrong(`${script}.${part}`))
+	/**
+	 * Whether something is in these fields, stored or sent, so that they are not folded. What is typed
+	 * does not count: no fold shuts on a field while it is being written in.
+	 */
+	const inUse = (scripts: readonly Script[], parts: readonly NamePart[]) =>
+		[stored, values].some((name) =>
+			scripts.some((script) => parts.some((part) => name[`${script}.${part}`] !== ''))
 		);
 
 	/** The readings of each part's Cyrillic. */
@@ -114,16 +138,16 @@
 	const doubtful = (part: NamePart) => {
 		const [cyrillic, bichig] = [`cyrillic.${part}`, `bichig.${part}`] as const;
 		const stands = fields[bichig] !== '' && fields[bichig] === stored[bichig];
-		return stands && fields[cyrillic].trim() !== '' && fields[cyrillic] !== stored[cyrillic];
+		return stands && fields[cyrillic].trim() !== '' && !same(fields[cyrillic], stored[cyrillic]);
 	};
 	/**
 	 * What is sent for a part: not the reading of what was typed before, while the new one is still
 	 * to come. The server then misses it, and nobody has the bichig of another name.
 	 */
 	const given = (part: NamePart) =>
-		read[part] !== fields[`cyrillic.${part}`] && (source(part) || doubtful(part))
+		!same(read[part], fields[`cyrillic.${part}`]) && (source(part) || doubtful(part))
 			? ''
-			: fields[`bichig.${part}`];
+			: bichigOf(part);
 	const others = (part: NamePart) =>
 		(readings[part] ?? []).filter((one) => one.script !== fields[`bichig.${part}`]).slice(0, 3);
 
@@ -141,11 +165,13 @@
 			// A reading gives way to that of the new name, a stored one too. What was written by hand
 			// stays, and the reading is then one to choose.
 			const stands = fields[`bichig.${part}`];
-			const follows = !stands || !!source(part) || before.some((one) => one.script === stands);
+			const another = !same(read[part], cyrillic);
+			const follows =
+				!stands || (another && (!!source(part) || before.some((one) => one.script === stands)));
 			readings = { ...readings, [part]: found };
 			read = { ...read, [part]: cyrillic };
 			if (!follows) return;
-			const own = cyrillic === stored[`cyrillic.${part}`] ? stored[`bichig.${part}`] : '';
+			const own = same(cyrillic, stored[`cyrillic.${part}`]) ? stored[`bichig.${part}`] : '';
 			fields[`bichig.${part}`] = own || (found[0]?.script ?? '');
 		}
 		return debounce((cyrillic: string) => void ask(cyrillic), 160);
@@ -159,16 +185,17 @@
 	let hand = $state<NamePart>('given');
 	let written = $state('');
 	let writing = $state(false);
+	const nothing = $derived(written.trim() === '' && bichigOf(hand) === '');
 	const labels = nameInputLabels(m.account_inBichig);
 
 	function write(part: NamePart) {
 		hand = part;
-		written = fields[`bichig.${part}`];
+		written = bichigOf(part);
 		writing = true;
 	}
 
 	function take() {
-		if (written.trim() === '') return;
+		if (nothing) return;
 		fields[`bichig.${hand}`] = written.trim();
 		writing = false;
 	}
@@ -204,7 +231,7 @@
 <!-- A part of the name as one types it, and as it stands in bichig. Nothing is drawn round the
      word: a framed name can read as a death notice. -->
 {#snippet pair(part: NamePart)}
-	{@const script = fields[`bichig.${part}`]}
+	{@const script = bichigOf(part)}
 	{@const from = source(part)}
 	{@const problem = error(`bichig.${part}`)}
 	<div class="typed">
@@ -282,7 +309,7 @@
 	</div>
 	<div class="few">
 		{#if parts.includes('family')}
-			<Fold title={m.account_moreNames} open={inUse(['bichig', 'cyrillic'], ['family', 'middle'])}>
+			<Fold title={m.account_moreNames} open={inUse(SCRIPTS, ['family', 'middle'])}>
 				<div class="pairs">
 					{@render pair('family')}
 					{@render pair('middle')}
@@ -314,13 +341,7 @@
 			{/await}
 		{/if}
 		{#snippet actions()}
-			<Button
-				label={m.done}
-				icon="done"
-				variant="primary"
-				disabled={written.trim() === ''}
-				onclick={take}
-			/>
+			<Button label={m.done} icon="done" variant="primary" disabled={nothing} onclick={take} />
 		{/snippet}
 	</Dialog>
 {/if}
