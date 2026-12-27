@@ -21,7 +21,7 @@
 </script>
 
 {#if s.decidedBy !== null}
-	<dl>
+	<dl class="lines">
 		<Line label={m.ed_decidedBy}>
 			{#if s.decidedAt}
 				<Byline person={people[s.decidedBy] ?? { id: s.decidedBy, name: null }} at={s.decidedAt} />
@@ -50,14 +50,6 @@
 {/if}
 
 <style>
-	dl {
-		display: grid;
-		gap: 0.875rem;
-		width: 100%;
-		margin: 0;
-		padding-block: 0.25rem;
-	}
-
 	p {
 		margin: 0;
 	}

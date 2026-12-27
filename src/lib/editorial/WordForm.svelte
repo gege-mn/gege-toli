@@ -1,17 +1,24 @@
 <script lang="ts">
-	// The form of a suggestion, in the order a person thinks of a word: whether it is a word or a
-	// name, its Cyrillic spellings (the headword first), its bichig (for a new word, from the first
-	// Cyrillic if wanted), then only what such a word has, with what few have under one line; where
-	// it was seen written; and, of an entry, what the form changes. It posts without JavaScript
-	// too: the bichig is then typed as romanization, and the lists have spare fields.
+	// All that is said of a word, for one who suggests it or a change to it and for an editor who
+	// changes it at once (`direct`), on three panels in the order a person thinks of it. How it is
+	// spelled: whether it is a word or a name, its Cyrillic, the headword first, and its bichig, for
+	// a new word from the first Cyrillic if wanted. What it is: only what such a word has, with what
+	// few have under one line. And why: where it was seen written, or an editor's reason, beside
+	// what the form changes of an entry. It stays in sight at the right of the other two, which
+	// stand side by side on the bichig site, and across one under the other. It posts without
+	// JavaScript too: the bichig is then typed as romanization, and the lists have spare fields.
 	import type { Snippet } from 'svelte';
 	import { onMount, untrack } from 'svelte';
 	import { enhance } from '$app/forms';
+	import { refreshAll } from '$app/navigation';
 	import Fold from '#lib/ui/Fold.svelte';
 	import { m } from '#lib/paraglide/messages.js';
+	import { isVertical } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
+	import Panel from '#lib/ui/Panel.svelte';
+	import Panels from '#lib/ui/Panels.svelte';
 	import Segments from '#lib/ui/Segments.svelte';
 	import Select from '#lib/ui/Select.svelte';
 	import { sent } from '#lib/ui/submit.ts';
@@ -37,11 +44,23 @@
 		evidence?: string;
 		comment?: string;
 		errors?: FieldErrors;
+		/** An editor's own change, made at once: why, in place of where it was seen written. */
+		direct?: {
+			/** The version of the entry it is made to. */
+			version: number;
+			reason: string;
+			/** This editor stands by the entry as it will be. */
+			confirm: boolean;
+			/** Nothing can be sent yet: no passkey was checked lately. */
+			locked: boolean;
+		};
 		/** Offer to write the bichig from Cyrillic (a new word). */
 		draft?: boolean;
 		submit: Label;
 		/** The form's action, such as `?/send`; the page's default when absent. */
 		action?: string;
+		/** The level of the panels' headings. */
+		level?: 2 | 3;
 		/** Told the proposal as it changes, for the page's own checks. */
 		onchange?: (proposal: Proposal) => void;
 		/** What the page says of the spelling, under it. */
@@ -54,12 +73,16 @@
 		evidence = '',
 		comment = '',
 		errors = {},
+		direct,
 		draft = false,
 		submit,
 		action,
+		level = 2,
 		onchange,
 		found
 	}: Props = $props();
+
+	const vertical = isVertical();
 
 	let js = $state(false);
 	onMount(() => (js = true));
@@ -86,6 +109,7 @@
 	let misspelling = $state({ bichig: '', roman: '' });
 	let seen = $state(untrack(() => evidence));
 	let note = $state(untrack(() => comment));
+	let reason = $state(untrack(() => direct?.reason ?? ''));
 
 	/** Until it is said what a name is of, and for a person's, it has no abbreviation or English. */
 	const more = $derived(what === 'word' || (names !== undefined && names !== 'person'));
@@ -135,7 +159,12 @@
 	let asked = $state(false);
 
 	// What a field was refused for is said until something else is put in it.
-	const fields = $derived<Record<string, unknown>>({ ...written, evidence: seen, comment: note });
+	const fields = $derived<Record<string, unknown>>({
+		...written,
+		evidence: seen,
+		comment: note,
+		words: reason
+	});
 	const refused = $derived({ errors, of: untrack(() => $state.snapshot(fields)) });
 	const stands = ([field]: [string, unknown]) =>
 		JSON.stringify(fields[field]) === JSON.stringify(refused.of[field]);
@@ -164,6 +193,8 @@
 	);
 
 	const nothing = { value: '' as const, label: m.ed_namesNone };
+	/** A new word is made in steps; of an entry, any part may be what is wrong. */
+	const step = $derived((n: number) => (base ? undefined : n));
 </script>
 
 {#snippet others()}
@@ -186,152 +217,279 @@
 	/>
 {/snippet}
 
-<form method="POST" {action} novalidate={js} use:enhance={sent({ before: complete })}>
+<form
+	method="POST"
+	{action}
+	novalidate={js}
+	class={[vertical ? 'v' : 'h']}
+	use:enhance={sent({
+		before: complete,
+		// Somebody else has changed the entry: it is shown as it is now, for the next sending.
+		after: async ({ result }) => {
+			if (result.type !== 'failure') return;
+			const { errors: said } = result.data as { errors?: FieldErrors };
+			if (said?.form === 'stale') await refreshAll();
+		}
+	})}
+>
 	{#if top}<Notice tone="error" text={top} />{/if}
+	{#if direct}<input type="hidden" name="version" value={direct.version} />{/if}
 
-	<div class="what">
-		<Segments
-			label={m.ed_wordOrName}
-			options={[
-				{ value: 'word', label: m.ed_aWord },
-				{ value: 'name', label: m.ed_aName }
-			]}
-			bind:value={what}
-			onchange={named}
-		/>
-	</div>
-	{#if what === 'name'}
-		<Select
-			label={m.ed_fieldNames}
-			name="names"
-			options={[]}
-			groups={namedThings()}
-			bind:value={names}
-			error={err('names')}
-		/>
-		<input type="hidden" name="kind" value="name" />
-		{#if written.unstableN}<input type="hidden" name="unstableN" value="1" />{/if}
-	{:else if !js}
-		<noscript>
-			<Select
-				label={m.ed_fieldNames}
-				name="names"
-				options={[nothing, ...wordlyThings()]}
-				groups={namedThings()}
-				value={wordly}
-			/>
-		</noscript>
-	{/if}
+	<Panels>
+		<Panel title={m.ed_partSpelling} step={step(1)} {level} class="spelled">
+			<div class="fields">
+				<div class="cyrillic">
+					<div class="what">
+						<Segments
+							label={m.ed_wordOrName}
+							options={[
+								{ value: 'word', label: m.ed_aWord },
+								{ value: 'name', label: m.ed_aName }
+							]}
+							bind:value={what}
+							onchange={named}
+						/>
+					</div>
+					<TextRows
+						label={m.ed_fieldCyrillic}
+						name="cyrillic"
+						bind:rows={cyrillic}
+						add={m.ed_addCyrillic}
+						ordered
+						hint={m.ed_cyrillicHint}
+						error={err('cyrillic')}
+					/>
+				</div>
+				<SpellingInput
+					bind:value={bichig}
+					bind:roman
+					bind:valid={bichigValid}
+					name="bichig"
+					romanName="roman"
+					label={m.ed_fieldBichig}
+					{draft}
+					cyrillic={cyrillic[0]?.text ?? ''}
+					error={err('bichig')}
+					level={level === 2 ? 3 : 4}
+					large
+				/>
+				{@render found?.()}
+			</div>
+		</Panel>
 
-	<TextRows
-		label={m.ed_fieldCyrillic}
-		name="cyrillic"
-		bind:rows={cyrillic}
-		add={m.ed_addCyrillic}
-		ordered
-		hint={m.ed_cyrillicHint}
-		error={err('cyrillic')}
-	/>
-
-	<SpellingInput
-		bind:value={bichig}
-		bind:roman
-		bind:valid={bichigValid}
-		name="bichig"
-		romanName="roman"
-		label={m.ed_fieldBichig}
-		{draft}
-		cyrillic={cyrillic[0]?.text ?? ''}
-		error={err('bichig')}
-	/>
-	{@render found?.()}
-
-	{#if what === 'word'}
-		<Select
-			label={m.ed_fieldKind}
-			name="kind"
-			options={wordKinds()}
-			value={kindNow}
-			onchange={(picked: Kind) => (kind = picked)}
-			error={err('kind')}
-		/>
-		{#if kindNow !== 'proverb'}<PosFields bind:value={pos} error={err('pos')} />{/if}
-		<Checkbox
-			label={m.ed_fieldUnstableN}
-			name="unstableN"
-			value="1"
-			hint={m.ed_unstableNHint}
-			bind:checked={unstableN}
-		/>
-	{:else if more}
-		{@render others()}
-	{/if}
-	{#if !more}
-		{#each written.short as abbreviation (abbreviation)}
-			<input type="hidden" name="short" value={abbreviation} />
-		{/each}
-		<input type="hidden" name="en" value={written.en} />
-	{/if}
-
-	<Fold title={what === 'word' ? m.ed_fewHave : m.ed_fieldMisspellings} open={!!folded}>
-		<div class="few">
-			{#if what === 'word'}
-				{@render others()}
-				{#if js}
+		<Panel title={m.ed_partAbout} step={step(2)} {level} class="about">
+			<div class="fields said">
+				{#if what === 'name'}
 					<Select
-						label={m.ed_fieldWordly}
+						label={m.ed_fieldNames}
 						name="names"
-						options={[nothing, ...wordlyThings()]}
-						bind:value={wordly}
+						options={[]}
+						groups={namedThings()}
+						bind:value={names}
 						error={err('names')}
 					/>
+					<input type="hidden" name="kind" value="name" />
+					{#if written.unstableN}<input type="hidden" name="unstableN" value="1" />{/if}
+					{#if more}{@render others()}{/if}
+				{:else}
+					{#if !js}
+						<noscript>
+							<Select
+								label={m.ed_fieldNames}
+								name="names"
+								options={[nothing, ...wordlyThings()]}
+								groups={namedThings()}
+								value={wordly}
+							/>
+						</noscript>
+					{/if}
+					<Select
+						label={m.ed_fieldKind}
+						name="kind"
+						options={wordKinds()}
+						value={kindNow}
+						onchange={(picked: Kind) => (kind = picked)}
+						error={err('kind')}
+					/>
+					{#if kindNow !== 'proverb'}
+						<div class="poses"><PosFields bind:value={pos} error={err('pos')} /></div>
+					{/if}
+					<Checkbox
+						label={m.ed_fieldUnstableN}
+						name="unstableN"
+						value="1"
+						hint={m.ed_unstableNHint}
+						bind:checked={unstableN}
+					/>
 				{/if}
-			{/if}
-			<MisspellingRows
-				bind:list={misspellings}
-				bind:typed={misspelling}
-				error={err('misspellings')}
-			/>
-		</div>
-	</Fold>
+				{#if !more}
+					{#each written.short as abbreviation (abbreviation)}
+						<input type="hidden" name="short" value={abbreviation} />
+					{/each}
+					<input type="hidden" name="en" value={written.en} />
+				{/if}
 
-	<TextArea
-		label={m.ed_fieldEvidence}
-		name="evidence"
-		bind:value={seen}
-		hint={m.ed_evidenceHint}
-		error={err('evidence')}
-		required
-		rows={3}
-		maxlength={2000}
-	/>
-	<Fold title={m.ed_wordsAdd} open={comment !== '' || !!errors.comment}>
-		<TextArea
-			label={m.ed_fieldComment}
-			name="comment"
-			bind:value={note}
-			hint={m.ed_commentHint}
-			error={err('comment')}
-			rows={3}
-			maxlength={2000}
-		/>
-	</Fold>
+				<Fold title={what === 'word' ? m.ed_fewHave : m.ed_fieldMisspellings} open={!!folded}>
+					<div class="fields">
+						{#if what === 'word'}
+							{@render others()}
+							{#if js}
+								<Select
+									label={m.ed_fieldWordly}
+									name="names"
+									options={[nothing, ...wordlyThings()]}
+									bind:value={wordly}
+									error={err('names')}
+								/>
+							{/if}
+						{/if}
+						<MisspellingRows
+							bind:list={misspellings}
+							bind:typed={misspelling}
+							error={err('misspellings')}
+						/>
+					</div>
+				</Fold>
+			</div>
+		</Panel>
 
-	{#if base}<DiffView diff={diffProposal(base, proposal)} title={m.ed_preview} />{/if}
-
-	<div class="send"><Button label={submit} type="submit" variant="primary" /></div>
+		{#snippet beside()}
+			<Panel title={base ? m.ed_preview : m.ed_fieldEvidence} step={step(3)} {level}>
+				<div class="fields given">
+					{#if base}<DiffView diff={diffProposal(base, proposal)} />{/if}
+					{#if direct}
+						<TextArea
+							label={m.admin_reason}
+							name="reason"
+							bind:value={reason}
+							hint={m.admin_reasonHint}
+							error={err('words')}
+							required
+							rows={2}
+							maxlength={1000}
+						/>
+						<Checkbox
+							label={m.admin_fieldConfirm}
+							hint={m.admin_fieldConfirmHint}
+							name="confirm"
+							checked={direct.confirm}
+						/>
+					{:else}
+						<TextArea
+							label={m.ed_fieldEvidence}
+							name="evidence"
+							bind:value={seen}
+							hint={m.ed_evidenceHint}
+							error={err('evidence')}
+							titled={!base}
+							required
+							rows={3}
+							maxlength={2000}
+						/>
+						<Fold title={m.ed_wordsAdd} open={comment !== '' || !!errors.comment}>
+							<TextArea
+								label={m.ed_fieldComment}
+								name="comment"
+								bind:value={note}
+								hint={m.ed_commentHint}
+								error={err('comment')}
+								rows={3}
+								maxlength={2000}
+							/>
+						</Fold>
+					{/if}
+					<Button label={submit} type="submit" variant="primary" disabled={direct?.locked} />
+				</div>
+			</Panel>
+		{/snippet}
+	</Panels>
 </form>
 
 <style>
 	form,
-	.few {
+	.fields,
+	.cyrillic {
 		display: grid;
-		gap: 1.75rem;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.5rem;
 		min-width: 0;
 	}
 
-	.what {
+	/* A field in it may be laid out by the width its panel has. */
+	.fields {
+		container-type: inline-size;
+	}
+
+	.cyrillic {
+		gap: 1rem;
+	}
+
+	.poses {
+		display: grid;
+		gap: 1rem;
+	}
+
+	@media (width >= 64rem) {
+		.h .poses {
+			grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		}
+	}
+
+	.v :global(.spelled) {
+		--basis: 28rem;
+		--share: 2;
+	}
+
+	.v :global(.about) {
+		--basis: 17rem;
+		--share: 2;
+	}
+
+	.v .what {
 		--down: 11rem;
+	}
+
+	/* What is short stands beside the next, as far as there is room. */
+	.v .cyrillic,
+	.v .said,
+	.v .given,
+	.v .poses {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 1.25rem;
+	}
+
+	.v .cyrillic > :global(.field) {
+		flex: 1 1 14rem;
+	}
+
+	.v :global(.about) {
+		--down: 11rem;
+	}
+
+	.v :global(.about .fold[open]) {
+		flex-basis: 100%;
+	}
+
+	/* What is written here is long: it has the width, and the way to send it is at the right end. */
+	.v .given {
+		--down: 11rem;
+		--field: 11rem;
+		--under: 8rem;
+	}
+
+	.v .given > :global(.field) {
+		flex: 1 1 13rem;
+	}
+
+	.v .given > :global(:is(.lines, .fold[open])) {
+		flex: 1 0 100%;
+	}
+
+	.v .given > :global(.button) {
+		align-self: flex-end;
+		margin-left: auto;
 	}
 
 	@media (scripting: none) {

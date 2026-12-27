@@ -1,8 +1,9 @@
 <script lang="ts">
 	// A word at work: standing large at the left, as an entry's own page shows it, or what its
 	// spelling was and what it becomes, and beside it its Cyrillic and all there is to decide it
-	// by. It stays in sight while that is read. What can be done with it stands at the right
-	// where the window is wide enough (`aside`), else after the rest.
+	// by; in bichig that goes on from the left in rows. What can be done with it stands at the
+	// right where the window is wide enough (`aside`), else after the rest. The word and what is
+	// done with it stay in sight while the rest is read.
 	import type { Snippet } from 'svelte';
 	import type { Definition } from '#lib/definitions.ts';
 	import Meanings from '#lib/entry/Meanings.svelte';
@@ -10,6 +11,7 @@
 	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import { hyphenated } from '#lib/ui/hyphen.ts';
+	import { inSight } from '#lib/ui/in-sight.ts';
 	import Compared from './Compared.svelte';
 	import type { Proposal } from './diff.ts';
 
@@ -24,10 +26,14 @@
 		definitions?: readonly Definition[];
 		/** A spelling found wrong. */
 		wrong?: boolean;
+		/** The word small, over a form that shows it large again. */
+		compact?: boolean;
 		/** Over the headword: what the word is doing here. */
 		over?: Snippet;
 		aside?: Snippet;
 		children?: Snippet;
+		/** What comes of it after that, and after what can be done with it: what people say. */
+		more?: Snippet;
 	};
 
 	let {
@@ -37,9 +43,11 @@
 		level = 1,
 		definitions = [],
 		wrong = false,
+		compact = false,
 		over,
 		aside,
-		children
+		children,
+		more
 	}: Props = $props();
 
 	const vertical = isVertical();
@@ -51,7 +59,7 @@
 </script>
 
 <!-- eslint-disable svelte/no-useless-mustaches -- Svelte trims the spaces at an element's ends -->
-<div class={['large', vertical ? 'v' : 'h', aside && 'beside', was && 'two']}>
+<div class={['large', vertical ? 'v' : 'h', aside && 'beside', was && 'two', compact && 'compact']}>
 	<div class={['word', wrong && 'wrong']}>
 		{#if was}
 			<Compared before={was} after={word} columns={3} />
@@ -81,20 +89,21 @@
 		<div class="means"><Meanings {definitions} open={3} /></div>
 	{/if}
 	{#if children}<div class="body">{@render children()}</div>{/if}
-	{#if aside}<div class="aside">{@render aside()}</div>{/if}
+	{#if aside}<div class="aside" {@attach inSight}>{@render aside()}</div>{/if}
+	{#if more}<div class="more">{@render more()}</div>{/if}
 </div>
 
 <style>
 	.large {
 		display: grid;
-		grid-template-areas: 'word top' 'word means' 'word body';
+		grid-template-areas: 'word top' 'word means' 'word body' 'word more';
 		grid-template-columns: minmax(12rem, 25rem) minmax(0, 44rem);
-		grid-template-rows: auto auto 1fr;
+		grid-template-rows: auto auto auto 1fr;
 		column-gap: clamp(1.5rem, 4vw, 3.5rem);
 	}
 
 	.beside {
-		grid-template-areas: 'word top aside' 'word means aside' 'word body aside';
+		grid-template-areas: 'word top aside' 'word means aside' 'word body aside' 'word more aside';
 		grid-template-columns: minmax(11rem, 1fr) minmax(0, 2fr) minmax(14rem, 1fr);
 	}
 
@@ -117,6 +126,15 @@
 		display: grid;
 		justify-items: center;
 		color: var(--color-ink);
+	}
+
+	.compact .word {
+		--max: 4.5rem;
+		--room: 13rem;
+		--across: 9rem;
+		container-type: normal;
+		position: static;
+		min-width: 5rem;
 	}
 
 	.wrong {
@@ -182,8 +200,21 @@
 		padding-top: 2rem;
 	}
 
+	.more {
+		grid-area: more;
+		display: grid;
+		gap: 3rem;
+		align-content: start;
+		min-width: 0;
+		padding-top: 3rem;
+	}
+
 	.aside {
+		position: sticky;
+		top: min(1.5rem, calc(100dvh - 1.5rem - var(--tall, 0px)));
 		grid-area: aside;
+		align-self: start;
+		min-width: 0;
 	}
 
 	/* What the word is doing here stands in the column the labels under it have. */
@@ -226,6 +257,42 @@
 		padding-left: 2.5rem;
 	}
 
+	.v .body {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 1.75rem 2.25rem;
+	}
+
+	/* A part of the page, and what is said, take a row; what changes takes its own width. */
+	.v .body > :global(:is(.part, .lines, .notice)) {
+		flex: 1 0 100%;
+		min-width: 0;
+	}
+
+	.v.compact .body > :global(.notice) {
+		flex: 0 1 auto;
+	}
+
+	@media (width >= 75rem) {
+		.v {
+			column-gap: 2.5rem;
+			grid-template-columns: 12rem minmax(0, 1fr);
+		}
+
+		.v.two {
+			grid-template-columns: 19rem minmax(0, 1fr);
+		}
+
+		.v.beside {
+			grid-template-columns: 12rem minmax(0, 1fr) 17rem;
+		}
+
+		.v.two.beside {
+			grid-template-columns: 17rem minmax(0, 1fr) 17rem;
+		}
+	}
+
 	@media (width < 75rem) {
 		.word {
 			--max: 7rem;
@@ -236,33 +303,56 @@
 		}
 
 		.beside {
-			grid-template-areas: 'word top' 'word means' 'word body' 'word aside';
-			grid-template-rows: auto auto auto 1fr;
+			grid-template-areas: 'word top' 'word means' 'word body' 'word aside' 'word more';
+			grid-template-rows: auto auto auto auto 1fr;
 		}
 
 		.aside {
+			position: static;
 			padding-top: 2.25rem;
 		}
 	}
 
 	/* A phone on its side: what is done with the word needs the width more than the word does. */
 	@media (48rem <= width < 60rem) {
-		.v.large:not(.two) {
+		.v.large:not(.two, .compact) {
 			grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+		}
+	}
+
+	@media (width >= 48rem) {
+		.large.compact {
+			grid-template-columns: auto minmax(0, 1fr);
+		}
+	}
+
+	/* Across, what is done with it is as wide as the last panel of the form under it. */
+	@media (width >= 75rem) {
+		.beside.compact {
+			grid-template-columns: auto minmax(0, 1fr) calc((100% - 1.25rem) / 2.7);
+		}
+
+		.v.beside.compact {
+			grid-template-columns: auto minmax(0, 1fr) minmax(17rem, 19rem);
+		}
+
+		/* What is unfolded there goes to the right, beside the rest, and not far down past it. */
+		.v.beside.compact:has(> .aside :global([open])) {
+			grid-template-columns: auto minmax(0, 1fr) minmax(17rem, 37rem);
 		}
 	}
 
 	/* A phone: the word and its Cyrillic side by side, two spellings over it, the rest under. */
 	@media (width < 48rem) {
 		.large {
-			grid-template-areas: 'word top' 'means means' 'body body' 'aside aside';
+			grid-template-areas: 'word top' 'means means' 'body body' 'aside aside' 'more more';
 			grid-template-columns: auto minmax(0, 1fr);
 			grid-template-rows: auto;
 			column-gap: 1.25rem;
 		}
 
 		.two {
-			grid-template-areas: 'word' 'top' 'means' 'body' 'aside';
+			grid-template-areas: 'word' 'top' 'means' 'body' 'aside' 'more';
 			grid-template-columns: minmax(0, 1fr);
 		}
 

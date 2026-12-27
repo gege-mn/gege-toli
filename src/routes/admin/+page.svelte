@@ -13,8 +13,10 @@
 	import type { RoleRequest } from '#lib/server/editorial/people.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
-	import { roleLabel } from '#lib/ui/format.ts';
-	import Part from '#lib/ui/Part.svelte';
+	import Figure from '#lib/ui/Figure.svelte';
+	import { roleLabel, sayNumber } from '#lib/ui/format.ts';
+	import Panel from '#lib/ui/Panel.svelte';
+	import Panels from '#lib/ui/Panels.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import type { PageProps } from './$types';
@@ -56,67 +58,78 @@
 	</Rows>
 {/snippet}
 
-{#if o.awaiting.length === 0}
-	<EmptyState title={m.admin_awaitingEmpty} />
-{:else}
-	<Part title={m.admin_awaitingTitle}>
-		<p class={['hint', vertical && 'v']}><Text of={m.admin_awaitingHint} /></p>
-		{@render requests(o.awaiting)}
-	</Part>
-{/if}
+{#snippet many(count: number)}
+	{#if count > 0}<Figure of={sayNumber(count)} />{/if}
+{/snippet}
 
-{#if o.mine.length > 0}
-	<Part title={m.admin_mineTitle}>
-		<p class={['hint', vertical && 'v']}><Text of={m.admin_mineHint} /></p>
-		{@render requests(o.mine)}
-	</Part>
-{/if}
+<div class={[vertical ? 'v' : 'h']}>
+	<Panels small>
+		<Panel title={m.admin_awaitingTitle} class={o.awaiting.length > 0 ? 'asked' : 'empty'}>
+			{#snippet aside()}{@render many(o.awaiting.length)}{/snippet}
+			{#if o.awaiting.length === 0}
+				<EmptyState quiet title={m.admin_awaitingEmpty} />
+			{:else}
+				<p class="hint"><Text of={m.admin_awaitingHint} /></p>
+				{@render requests(o.awaiting)}
+			{/if}
+		</Panel>
 
-{#if o.candidates.length === 0}
-	<EmptyState quiet title={m.admin_candidatesEmpty} />
-{:else}
-	<Part title={m.admin_candidatesTitle}>
-		<p class={['hint', vertical && 'v']}><Text of={m.admin_candidatesHint} /></p>
-		<Rows>
-			{#each o.candidates as c (c.id)}
-				<li class={['candidate', vertical && 'v']}>
-					<PersonName id={c.id} name={c.name} />
-					{#if c.eligibility.next}
-						<RoleStep from={c.role} to={c.eligibility.next} />
-						{#if c.eligibility.eligible}
-							<span class="ready"><Text of={m.admin_eligible} /></span>
-						{:else}
-							<span class="lack">
-								<Text of={m.admin_notYet} />
-								{#each c.eligibility.unmet as threshold, i (threshold)}
-									<span class="unmet">
-										<Text
-											of={THRESHOLD[threshold]}
-										/>{#if !vertical && i < c.eligibility.unmet.length - 1},{/if}
+		{#if o.mine.length > 0}
+			<Panel title={m.admin_mineTitle} class="asked">
+				{#snippet aside()}{@render many(o.mine.length)}{/snippet}
+				<p class="hint"><Text of={m.admin_mineHint} /></p>
+				{@render requests(o.mine)}
+			</Panel>
+		{/if}
+
+		<Panel title={m.admin_candidatesTitle} class={o.candidates.length > 0 ? undefined : 'empty'}>
+			{#snippet aside()}{@render many(o.candidates.length)}{/snippet}
+			{#if o.candidates.length === 0}
+				<EmptyState quiet title={m.admin_candidatesEmpty} />
+			{:else}
+				<p class="hint"><Text of={m.admin_candidatesHint} /></p>
+				<Rows>
+					{#each o.candidates as c (c.id)}
+						<li class="candidate">
+							<PersonName id={c.id} name={c.name} />
+							{#if c.eligibility.next}
+								<RoleStep from={c.role} to={c.eligibility.next} />
+								{#if c.eligibility.eligible}
+									<span class="ready"><Text of={m.admin_eligible} /></span>
+								{:else}
+									<span class="lack">
+										<Text of={m.admin_notYet} />
+										{#each c.eligibility.unmet as threshold, i (threshold)}
+											<span class="unmet">
+												<Text
+													of={THRESHOLD[threshold]}
+												/>{#if !vertical && i < c.eligibility.unmet.length - 1},{/if}
+											</span>
+										{/each}
 									</span>
-								{/each}
-							</span>
-						{/if}
-					{/if}
-				</li>
-			{/each}
-		</Rows>
-	</Part>
-{/if}
+								{/if}
+							{/if}
+						</li>
+					{/each}
+				</Rows>
+			{/if}
+		</Panel>
 
-<Part title={m.admin_peopleTitle}><Facts facts={people} /></Part>
+		<Panel title={m.admin_peopleTitle} class="counts"><Facts facts={people} /></Panel>
 
-<Part title={m.admin_recentTitle}>
-	{#if o.recent.length === 0}
-		<EmptyState quiet title={m.admin_recentEmpty} />
-	{:else}
-		<Rows>
-			{#each o.recent as change (change.event)}
-				<li><RoleChangeItem {change} names={o.names} /></li>
-			{/each}
-		</Rows>
-	{/if}
-</Part>
+		<Panel title={m.admin_recentTitle} class="recent">
+			{#if o.recent.length === 0}
+				<EmptyState quiet title={m.admin_recentEmpty} />
+			{:else}
+				<Rows>
+					{#each o.recent as change (change.event)}
+						<li><RoleChangeItem {change} names={o.names} /></li>
+					{/each}
+				</Rows>
+			{/if}
+		</Panel>
+	</Panels>
+</div>
 
 <style>
 	.hint {
@@ -153,24 +166,42 @@
 		color: var(--color-ok);
 	}
 
-	.v {
+	.h :global(.recent) {
+		--basis: 100%;
+	}
+
+	.v :global(:is(.asked, .recent)) {
+		--basis: 26rem;
+		--share: 2;
+	}
+
+	.v :global(.counts) {
+		--basis: 13rem;
+	}
+
+	/* What says only that there is nothing leaves the room to the rest. */
+	.v :global(.empty) {
+		--basis: 10rem;
+	}
+
+	.v :is(.hint, .candidate) {
 		font-size: 1.1875rem;
 	}
 
-	.hint.v {
+	.v .hint {
 		--down: 14rem;
 	}
 
-	.v :global(.mongol) {
+	.v :is(.hint, .candidate) :global(.mongol) {
 		--leading: 1.35;
 	}
 
-	.candidate.v,
+	.v .candidate,
 	.v .lack {
 		align-items: flex-start;
 	}
 
-	.candidate.v {
+	.v .candidate {
 		gap: 0.75rem 1.25rem;
 	}
 </style>

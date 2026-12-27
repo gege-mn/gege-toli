@@ -7,7 +7,7 @@ import type { FieldErrors } from '../../editorial/errors.ts';
 import { atLeast } from '../../session.ts';
 import { localizeAt } from '../../shell/locale.ts';
 import type { Entry } from '../entries.ts';
-import { allowed, hereOf, PASSKEY_CHECK, ready, routeWithNext, type GuardEvent } from '../guard.ts';
+import { allowed, andBack, PASSKEY_CHECK, ready, type GuardEvent } from '../guard.ts';
 import { bindings } from '../platform.ts';
 import { can, needsSecondEditor } from '../policy.ts';
 import { EditorialError } from './common.ts';
@@ -49,7 +49,7 @@ export function deciding(event: GuardEvent, s: Suggestion, entry: Entry | null) 
 			entry !== null &&
 			needsSecondEditor(entry.word, user ?? { id: 0, role: 'contributor' }),
 		passkeyFresh: user?.passkeyFresh ?? false,
-		passkeyHref: routeWithNext(event.url, PASSKEY_CHECK, hereOf(event.url))
+		passkeyHref: andBack(event.url, PASSKEY_CHECK)
 	};
 }
 

@@ -1,5 +1,6 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
+import { romanize } from '#lib/bichig/roman.ts';
 import { nameValues } from '#lib/server/auth/names.ts';
 import { locales, type Locale } from '#lib/shell/locale.ts';
 import { renderIn, skippedHeading } from '#lib/testing/render.ts';
@@ -147,6 +148,17 @@ describe.each(locales)('the account pages in %s', (locale) => {
 		expect(body).toMatch(/href="[^"]*\/terms"/);
 	});
 
+	it('have the stored name in the fields that work without JavaScript', () => {
+		const { body } = renderIn(
+			locale,
+			SetupPage,
+			page({ number: 12, values: nameValues(NAME), display: 'named', redirectTo: null }),
+			{ path: '/account/setup', routeId: '/account/setup' }
+		);
+		const field = body.match(/<input[^>]*name="bichig\.given\.roman"[^>]*>/)?.[0];
+		expect(field).toContain(`value="${romanize(NAME.bichig.given)}"`);
+	});
+
 	it('let someone who will not accept the terms delete the sign-in', () => {
 		const { body } = renderIn(
 			locale,
@@ -257,9 +269,21 @@ describe.each(locales)('the account pages in %s', (locale) => {
 			{ path: '/account/setup', routeId: '/account/setup' }
 		).body;
 		expect(skippedHeading(setup)).toBeNull();
-		// The preview is not a live region: it would be read out at every key typed.
-		expect(setup).not.toContain('aria-live="polite"><h');
-		expect(setup).toMatch(/<section class="[^"]*\bpreview\b[^"]*" aria-labelledby="[^"]*">/);
-		expect(setup).toContain('№ 12');
+		// Its three steps, each a part with a heading of its own.
+		expect(setup.match(/<h2[\s>]/g)?.length).toBeGreaterThanOrEqual(3);
+	});
+
+	it('show each way to be shown as it would look, with the number that is theirs', () => {
+		const setup = (values: ReturnType<typeof nameValues>) =>
+			renderIn(
+				locale,
+				SetupPage,
+				page({ number: 12, values, display: 'numbered', redirectTo: null }),
+				{ path: '/account/setup', routeId: '/account/setup' }
+			).body;
+		expect(setup(nameValues(null))).toContain('№ 12');
+		// A name is not a live region: it would be read out at every key typed.
+		expect(setup(nameValues(NAME))).not.toContain('aria-live');
+		if (!vertical) expect(setup(nameValues(NAME))).toContain('Баяр Дорж');
 	});
 });

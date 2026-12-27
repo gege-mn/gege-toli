@@ -1,6 +1,7 @@
 <script lang="ts">
-	// One thing said of a suggestion: what it is, dim, and beside it the thing itself, one under
-	// another in a `dl`. On the bichig site what it is stands in a column at the left.
+	// One thing said of a suggestion: what it is, dim, and beside it the thing itself. In a `dl`
+	// (`.lines` in layout.css) they stand one under another; on the bichig site what it is stands
+	// in a column at the left, and they stand side by side.
 	import type { Snippet } from 'svelte';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Text from '#lib/ui/Text.svelte';
@@ -49,8 +50,10 @@
 
 	.v {
 		--down: 11rem;
-		grid-template-columns: minmax(1.75rem, auto) minmax(0, 1fr);
+		grid-template-columns: minmax(1.75rem, auto) minmax(0, auto);
+		justify-content: start;
 		gap: 0.75rem;
+		max-width: min(100%, 38rem);
 	}
 
 	.v dt {

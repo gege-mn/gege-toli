@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Many words on shelves one under another, as many to a shelf as the page is wide: a list of
-	// names or places, what a search found. Each is a link to its entry.
+	// names or places, what a search found. Each is a link to its entry. A shelf is as deep as its
+	// longest word, and the captions under it stand in one line.
 	import { localize } from '#lib/shell/locale.ts';
 	import Column from './Column.svelte';
 	import type { RowWord } from './row.ts';
@@ -46,21 +47,38 @@
 	}
 
 	.wide {
-		--column: 9.5rem;
+		--column: 8.5rem;
 		--hung: 10rem;
 	}
 
+	/* The word, its caption and the line under it are three rows that a whole shelf shares. */
+	li,
+	a,
+	.rack :global(.column) {
+		display: grid;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+	}
+
 	li {
-		padding-bottom: 1rem;
+		padding-bottom: 1.125rem;
 		border-top: 1px solid var(--color-hairline);
 		scroll-margin-top: 1.5rem;
 	}
 
 	a {
-		display: block;
-		height: 100%;
 		color: inherit;
 		text-decoration: none;
+	}
+
+	.rack :global(.column) {
+		justify-items: center;
+		align-items: start;
+	}
+
+	.rack :global(.hung) {
+		min-height: 0;
+		padding-bottom: 0.625rem;
 	}
 
 	a:hover :global(.column),

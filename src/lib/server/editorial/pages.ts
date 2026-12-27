@@ -3,6 +3,7 @@
 // already be.
 
 import type { Duplicate, EntryLine } from '../../editorial/types.ts';
+import { atLeast, type SessionUser } from '../../session.ts';
 import type { Word } from '../../words.ts';
 import { first, page, type Page } from '../db.ts';
 import { entriesByBichig } from '../entries.ts';
@@ -102,6 +103,12 @@ export async function queueCounts(db: D1Database, viewer: number): Promise<Queue
 		pending: row?.pending ?? 0,
 		split: row?.split ?? 0
 	};
+}
+
+/** How many suggestions wait for `user`: a first look, and from an editor a decision or a second. */
+export async function waitingFor(db: D1Database, user: Pick<SessionUser, 'id' | 'role'>) {
+	const { open, proposed, pending } = await queueCounts(db, user.id);
+	return atLeast(user.role, 'editor') ? open + proposed + pending : open;
 }
 
 /** The tabs of `/suggestions`, and which states each lists. */

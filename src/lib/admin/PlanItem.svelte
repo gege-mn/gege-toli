@@ -1,7 +1,7 @@
 <script lang="ts">
 	// An entry in a rollback's plan: the entry as it stands, then only what would be otherwise,
 	// what it is now dim and what it becomes in ink; then what of the person's is undone or left
-	// (`children`). Across, a line each, on a phone stacked beside the word.
+	// (`children`): at its right where there is room, else under it.
 	import type { Snippet } from 'svelte';
 	import Compared from '#lib/editorial/Compared.svelte';
 	import { m } from '#lib/paraglide/messages.js';
@@ -139,23 +139,16 @@
 		overflow-wrap: anywhere;
 	}
 
-	@media (width >= 60rem) {
+	/* Where the list is wide enough, what is undone or left stands at the right of it. */
+	@container (width >= 36rem) {
 		.h {
-			grid-template-columns: 3.25rem minmax(8rem, 15rem) minmax(0, 1fr) minmax(0, 22rem);
+			grid-template-columns: 3.25rem minmax(0, 1fr) minmax(0, 15rem);
 			column-gap: 1.25rem;
 		}
 
-		.h > * {
-			grid-row: 1;
-			grid-column: auto;
-		}
-
-		.h .word {
-			grid-row: 1;
-		}
-
 		.h .theirs {
-			grid-column: 4;
+			grid-row: 1 / span 3;
+			grid-column: 3;
 		}
 	}
 

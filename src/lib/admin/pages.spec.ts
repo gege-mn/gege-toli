@@ -28,6 +28,7 @@ import {
 	word
 } from '#lib/server/editorial/test/fixtures.ts';
 import { sealPlan } from '#lib/server/admin/seal.ts';
+import { readWordPost } from '#lib/server/editorial/post.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import type { SessionUser } from '#lib/session.ts';
 import { answer } from '#lib/server/test/route.ts';
@@ -109,36 +110,50 @@ const unescaped = (html: string) =>
 		.replace(/&lt;/g, '<')
 		.replace(/&amp;/g, '&');
 
-/** What a browser without JavaScript would post of the page's form for `action`, untouched. */
-function posted(body: string, action: string): Record<string, string> {
+/**
+ * What a browser without JavaScript would post of the page's form for `action`, untouched: each
+ * field with all of its values.
+ */
+function posted(body: string, action: string): Record<string, string[]> {
 	const form = body
 		.split(/(?=<form )/)
 		.find((part) => part.startsWith('<form ') && attribute(part, 'action') === action)!
 		.split('</form>')[0];
-	const out: Record<string, string> = {};
-	for (const [tag, name] of form.matchAll(/<input [^>]*?\sname="([^"]+)"[^>]*>/g)) {
+	const out: Record<string, string[]> = {};
+	const put = (name: string, value: string) => (out[name] ??= []).push(value);
+	for (const [tag, name] of form.matchAll(/<input\b[^>]*?\sname="([^"]+)"[^>]*>/g)) {
 		const picked = !/type="(?:checkbox|radio)"/.test(tag) || /\schecked/.test(tag);
-		if (picked) out[name] = attribute(tag, 'value') || (/type="checkbox"/.test(tag) ? 'on' : '');
+		if (picked) put(name, attribute(tag, 'value') || (/type="checkbox"/.test(tag) ? 'on' : ''));
 	}
 	for (const [, name, text] of form.matchAll(
-		/<textarea [^>]*?\sname="([^"]+)"[^>]*>([\s\S]*?)<\/textarea>/g
+		/<textarea\b[^>]*?\sname="([^"]+)"[^>]*>([\s\S]*?)<\/textarea>/g
 	))
-		out[name] = unescaped(text);
+		put(name, unescaped(text));
 	for (const [, name, options] of form.matchAll(
-		/<select [^>]*?\sname="([^"]+)"[^>]*>([\s\S]*?)<\/select>/g
+		/<select\b[^>]*?\sname="([^"]+)"[^>]*>([\s\S]*?)<\/select>/g
 	)) {
 		const chosen = /<option [^>]*\sselected[^>]*>/.exec(options);
-		if (chosen) out[name] = attribute(chosen[0], 'value');
+		if (chosen) put(name, attribute(chosen[0], 'value'));
 	}
 	return out;
 }
+
+type Posted = Record<string, string | readonly string[]>;
+
+const formData = (fields: Posted) => {
+	const data = new FormData();
+	for (const [name, values] of Object.entries(fields)) {
+		for (const value of [values].flat()) data.append(name, value);
+	}
+	return data;
+};
 
 /** Posts a form to an action, as `user`. */
 async function post(
 	path: string,
 	action: ((e: never) => unknown) | undefined,
 	user: SessionUser | null,
-	form: Record<string, string>,
+	form: Posted,
 	more: Req = { user }
 ) {
 	return answer(() => action!(ev(path, { ...more, user, form }).event));
@@ -631,8 +646,9 @@ describe('/admin/entry/[id]', () => {
 		id: number,
 		a: 'edit' | 'confirm' | 'reject',
 		user: SessionUser,
-		form: Record<string, string>
-	) => post(path(id, a), entryActions[a], user, form, { user, params: { id: String(id) } });
+		form: Posted,
+		query = ''
+	) => post(path(id, a) + query, entryActions[a], user, form, { user, params: { id: String(id) } });
 	const load = (id: number, user: SessionUser, query = '') =>
 		entryLoad(ev(`/admin/entry/${id}${query}`, { user, params: { id: String(id) } }).event);
 
@@ -643,16 +659,12 @@ describe('/admin/entry/[id]', () => {
 			word('aγula', { cyrillic: ['уул', 'уулын'], misspellings: undefined })
 		);
 		const d = await load(id, as(ED), '?done=pending&s=3');
-		expect(d.edit).toMatchObject({
-			roman: 'aγula',
-			cyrillic: 'уул\nуулын',
-			kind: 'word',
-			confirm: ''
-		});
-		expect([d.done, d.suggestion, d.entry.version, d.entry.needsSecond]).toEqual([
+		expect(d.start).toMatchObject({ roman: 'aγula', cyrillic: ['уул', 'уулын'], kind: 'word' });
+		expect([d.done, d.suggestion, d.entry.version, d.entry.needsSecond, d.entry.mine]).toEqual([
 			'pending',
 			3,
 			1,
+			false,
 			false
 		]);
 	});
@@ -669,7 +681,7 @@ describe('/admin/entry/[id]', () => {
 		expect(await act(id, 'edit', as(ED), edit)).toMatchObject({
 			kind: 'fail',
 			status: 400,
-			data: { form: 'edit' }
+			data: { form: 'edit', errors: { form: 'invalid' } }
 		});
 		expect(await act(id, 'edit', as(ED), { ...edit, version: '1' })).toEqual({
 			kind: 'redirect',
@@ -679,12 +691,14 @@ describe('/admin/entry/[id]', () => {
 		expect(await act(id, 'edit', as(ED), { ...edit, pos: 'verb', version: '1' })).toMatchObject({
 			kind: 'fail',
 			status: 409,
-			data: { code: 'stale' }
+			data: { errors: { form: 'stale' }, values: { form: { pos: ['verb'] }, reason: 'pos' } }
 		});
-		expect(await act(id, 'edit', as(ED), { ...edit, roman: '', version: '2' })).toMatchObject({
+		expect(
+			await act(id, 'edit', as(ED), { ...edit, roman: '', reason: ' ', version: '2' })
+		).toMatchObject({
 			kind: 'fail',
 			status: 400,
-			data: { code: 'invalid', values: { roman: '' } }
+			data: { errors: { bichig: 'required', words: 'required' }, values: { reason: '' } }
 		});
 		expect((await load(id, as(ED))).entry).toMatchObject({
 			word: { status: 'unchecked', pos: ['noun'] },
@@ -707,10 +721,8 @@ describe('/admin/entry/[id]', () => {
 			confirmed: false,
 			needsSecond: false
 		});
-		expect(mine.edit.confirm).toBe('on');
 		expect(await load(id, as(EVE))).toMatchObject({
-			entry: { mine: false, confirmed: true, needsSecond: true },
-			edit: { confirm: '' }
+			entry: { mine: false, confirmed: true, needsSecond: true }
 		});
 		const confirmed = { ...edit, pos: 'verb', pos2: 'noun', version: '3' };
 		await act(id, 'edit', as(ED), { ...confirmed, confirm: 'on' });
@@ -720,6 +732,44 @@ describe('/admin/entry/[id]', () => {
 		});
 		await act(id, 'edit', as(ED), { ...confirmed, version: '4' });
 		expect((await load(id, as(ED))).entry.word).toMatchObject({ status: 'unchecked' });
+	});
+
+	it('goes back to the queue it was opened from once the change is made, and only there', async () => {
+		const [first, second, third] = [
+			await seed(db, word('aγula')),
+			await seed(db, word('nom', { cyrillic: ['ном'] })),
+			await seed(db, word('ger', { cyrillic: ['гэр'], status: 'checked', reviews: [review(EVE)] }))
+		];
+		const queue = `/review?tab=unchecked&at=${first}`;
+		const query = `&redirectTo=${encodeURIComponent(queue)}`;
+		expect((await load(first, as(ED), `?${query.slice(1)}`)).back).toBe(queue);
+		expect((await load(first, as(ED), '?redirectTo=//evil.example')).back).toBeNull();
+		const toQueue = { kind: 'redirect', status: 303, location: queue };
+		const change = { roman: 'aγula', cyrillic: 'уул', kind: 'word', pos: 'noun', reason: 'pos' };
+		expect(await act(first, 'edit', as(ED), { ...change, version: '1' }, query)).toEqual(toQueue);
+		expect(await act(first, 'confirm', as(ED), { version: '2' }, query)).toEqual(toQueue);
+		const reject = { version: '1', reason: 'no such word' };
+		expect(await act(second, 'reject', as(ED), reject, query)).toEqual(toQueue);
+		// One that waits for a second editor is said on the page: nothing has changed yet.
+		expect(await act(third, 'reject', as(ED), reject, query)).toMatchObject({
+			location: expect.stringMatching(`^/admin/entry/${third}\\?done=pending&s=\\d+$`) as string
+		});
+		const elsewhere = '&redirectTo=https://evil.example/';
+		expect(await act(first, 'confirm', as(EVE), { version: '3' }, elsewhere)).toMatchObject({
+			location: `/admin/entry/${first}?done=applied`
+		});
+
+		// Its forms keep the way back, and there is a link there for whoever changes nothing.
+		for (const locale of LOCALES) {
+			const at = `/admin/entry/${third}?${query.slice(1)}`;
+			const params = { id: String(third) };
+			const data = await view(at, entryLoad, { user: as(EVE), params, locale });
+			const { body } = renderIn(locale, Entry, { data, form: null } as never, { path: at });
+			const kept = `redirectTo=${encodeURIComponent(queue)}`;
+			for (const action of ['edit', 'reject'])
+				expect(body, locale).toContain(`action="?/${action}&amp;${kept}"`);
+			expect(body).toContain(`href="${queue.replace('&', '&amp;')}"`);
+		}
 	});
 
 	it('gives an entry back as it is when its form is posted untouched', async () => {
@@ -775,16 +825,14 @@ describe('/admin/entry/[id]', () => {
 					path: `/admin/entry/${id}`
 				});
 				const fields = { ...posted(body, '?/edit'), reason: 'r' };
-				const { unstableN, confirm, short, en, ...always } = (data as EntryData).edit;
-				expect(fields, `${locale} ${id}`).toMatchObject({
-					...always,
-					...(unstableN ? { unstableN } : {}),
-					...(confirm ? { confirm } : {}),
-					...(always.names === 'person' ? {} : { short, en })
-				});
+				const { form } = readWordPost(formData(fields), { suggested: false });
+				// A misspelling posts its script alone, and the entry's romanization of it is kept.
+				const { misspellings, ...start } = (data as EntryData).start;
+				expect(form, `${locale} ${id}`).toMatchObject(start);
+				expect(form.misspellings.map((s) => s.bichig)).toEqual(misspellings.map((s) => s.bichig));
 				expect(await act(id, 'edit', as(ED), fields), `${locale} ${id}`).toMatchObject({
 					kind: 'fail',
-					data: { code: 'unchanged' }
+					data: { errors: { form: 'unchanged' } }
 				});
 			}
 		}

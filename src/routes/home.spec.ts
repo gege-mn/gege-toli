@@ -146,6 +146,6 @@ describe('the root layout', () => {
 			locals: { user: null },
 			platform: { env: { ORIGIN: 'http://localhost:4173/' } }
 		} as never);
-		expect(data).toEqual({ user: null, origin: 'http://localhost:4173' });
+		expect(data).toEqual({ user: null, waiting: null, origin: 'http://localhost:4173' });
 	});
 });

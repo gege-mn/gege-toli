@@ -18,11 +18,22 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
+		container-type: inline-size;
 	}
 
 	ul > :global(li) {
 		padding-block: 0.875rem;
 		border-top: 1px solid var(--color-hairline);
+	}
+
+	/* The first in a panel has the panel's own edge over it. */
+	:global(.panel) ul > :global(li:first-child) {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	ul > :global(li:last-child) {
+		padding-bottom: 0;
 	}
 
 	.beside {

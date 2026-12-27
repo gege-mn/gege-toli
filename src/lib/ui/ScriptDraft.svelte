@@ -67,16 +67,12 @@
 			}}
 		/>
 	{/if}
-	<button
-		type="button"
-		class="act draw"
+	<Button
+		label={w(drafting ? 'drafting' : 'draft')}
 		disabled={!canDraft}
 		aria-describedby={waiting ? `${id}-waiting` : undefined}
 		onclick={draft}
-	>
-		<Text of={w(drafting ? 'drafting' : 'draft')} />
-		{#if cyrillic}<span class="from" lang="mn-Cyrl">{cyrillic}</span>{/if}
-	</button>
+	/>
 	{#if waiting}<p id="{id}-waiting" class="hint"><Text of={w('draftWaiting')} /></p>{/if}
 	<div class="said" aria-live="polite">
 		{#if failed}
@@ -114,7 +110,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: 0.375rem 1rem;
+		gap: 0.625rem 0.875rem;
 	}
 
 	.draft:not(.upright) > :is(label, input, .said, .others) {
@@ -124,17 +120,6 @@
 	p {
 		margin: 0;
 		text-wrap: pretty;
-	}
-
-	.draw {
-		min-height: 2.75rem;
-	}
-
-	.from {
-		color: var(--color-dim);
-		font-size: 1rem;
-		font-weight: 400;
-		overflow-wrap: anywhere;
 	}
 
 	.said {
@@ -157,8 +142,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: flex-start;
-		gap: 0.75rem;
-		padding-top: 0.5rem;
+		gap: 0.25rem 0.5rem;
 	}
 
 	.others .hint {
@@ -187,12 +171,9 @@
 	}
 
 	.upright {
+		--down: 8.5rem;
 		align-items: flex-start;
-		gap: 0.75rem 1.25rem;
-	}
-
-	.upright .others {
-		padding-top: 0;
+		gap: 0.75rem 1rem;
 	}
 
 	.upright .others .hint {

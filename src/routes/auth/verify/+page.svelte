@@ -5,8 +5,8 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import { localize } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
+	import Gate from '#lib/ui/Gate.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
-	import Page from '#lib/ui/Page.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import { sent } from '#lib/ui/submit.ts';
 	import type { PageProps } from './$types';
@@ -25,26 +25,30 @@
 <Seo title={m.seoAccountVerifyTitle()} path="/auth/verify" index={false} />
 
 {#if form?.code === 'blocked'}
-	<Page title={m.signIn} narrow>
+	<Gate title={m.signIn}>
 		<Notice tone="error" text={m.account_blocked} />
-	</Page>
+	</Gate>
 {:else if usable}
-	<Page title={m.account_verifyTitle} narrow>
-		<form
-			method="POST"
-			use:enhance={sent({
-				keep: true,
-				before: () => void (signingIn = true),
-				after: () => (signingIn = false)
-			})}
-		>
-			<input type="hidden" name="token" value={data.token} />
-			{#if data.redirectTo}<input type="hidden" name="redirectTo" value={data.redirectTo} />{/if}
-			<Button type="submit" variant="primary" label={m.signIn} busy={signingIn} />
-		</form>
-	</Page>
+	<form
+		method="POST"
+		use:enhance={sent({
+			keep: true,
+			before: () => void (signingIn = true),
+			after: () => (signingIn = false)
+		})}
+	>
+		<input type="hidden" name="token" value={data.token} />
+		{#if data.redirectTo}<input type="hidden" name="redirectTo" value={data.redirectTo} />{/if}
+		<Gate title={m.account_verifyTitle}>
+			{#snippet foot()}
+				<Button type="submit" variant="primary" label={m.signIn} busy={signingIn} />
+			{/snippet}
+		</Gate>
+	</form>
 {:else}
-	<Page title={m.account_linkBad} lead={m.account_linkBadText} narrow>
-		<div><Button href={again} variant="primary" label={m.account_newLink} /></div>
-	</Page>
+	<Gate title={m.account_linkBad} lead={m.account_linkBadText}>
+		{#snippet foot()}
+			<Button href={again} variant="primary" label={m.account_newLink} />
+		{/snippet}
+	</Gate>
 {/if}

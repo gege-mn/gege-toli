@@ -2,8 +2,9 @@
 // next to which field, and the name as it will be shown.
 
 import type { ScriptInputLabels } from '#lib/bichig/labels.ts';
-import { fullName, NAME_PARTS, type Name, type Script } from '#lib/contributors.ts';
+import { fullName, NAME_PARTS, normalizePart, type Name, type Script } from '#lib/contributors.ts';
 import { m } from '#lib/paraglide/messages.js';
+import { SCRIPT_ORDER } from '#lib/people.ts';
 import type { NameError, NameField, NameValues } from '#lib/server/auth/names.ts';
 import { getLocale, SPOKEN, type Locale } from '#lib/shell/locale.ts';
 import { scriptInputLabels } from '#lib/ui/script-labels.ts';
@@ -56,9 +57,21 @@ export function nameError(errors: readonly NameError[]): Message | undefined {
 /** The name in one script as it would be written out, or '' when nothing is typed in it. */
 export function fullIn(values: NameValues, script: Script): string {
 	const name = Object.fromEntries(
-		NAME_PARTS.map((p) => [p, values[`${script}.${p}`].trim()]).filter(([, v]) => v !== '')
+		NAME_PARTS.map((p) => [p, normalizePart(script, values[`${script}.${p}`])]).filter(
+			([, v]) => v !== ''
+		)
 	) as unknown as Name;
 	return fullName(name);
+}
+
+/** The name as the pages of this language show it: in its own script first, then the others. */
+export function shownIn(
+	values: NameValues,
+	locale: string = getLocale()
+): { script: Script; text: string } | undefined {
+	return (SCRIPT_ORDER[locale] ?? SCRIPT_ORDER.en)
+		.map((script) => ({ script, text: fullIn(values, script) }))
+		.find(({ text }) => text !== '');
 }
 
 /** The bichig field's own words in the page's language, its legend `label`. */

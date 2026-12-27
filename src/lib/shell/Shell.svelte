@@ -8,13 +8,18 @@
 	import Foot from './Foot.svelte';
 	import Head from './Head.svelte';
 
-	type Props = { user: SessionUser | null; children: Snippet };
+	type Props = {
+		user: SessionUser | null;
+		/** How many suggestions wait for them; none for who decides nothing. */
+		waiting?: number | null;
+		children: Snippet;
+	};
 
-	let { user, children }: Props = $props();
+	let { user, waiting = null, children }: Props = $props();
 </script>
 
 <a class="skip" href="#main">{spoken(m.skipToContent)}</a>
-<Head {user} />
+<Head {user} {waiting} />
 <main id="main" tabindex="-1">{@render children()}</main>
 <Foot {user} />
 

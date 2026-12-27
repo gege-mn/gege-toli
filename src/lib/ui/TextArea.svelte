@@ -18,6 +18,8 @@
 		hint?: Label;
 		error?: Label;
 		optional?: boolean;
+		/** What it asks stands over it already: the label is only read out. */
+		titled?: boolean;
 		id?: string;
 		class?: string;
 	} & Omit<HTMLTextareaAttributes, 'value' | 'class' | 'id' | 'rows'>;
@@ -32,6 +34,7 @@
 		hint,
 		error,
 		optional = false,
+		titled = false,
 		id: given,
 		class: className,
 		...rest
@@ -43,7 +46,7 @@
 	let own = $state<Label>();
 </script>
 
-<Field {id} {label} {hint} error={error ?? own} {optional} class={className}>
+<Field {id} {label} {hint} error={error ?? own} {optional} {titled} class={className}>
 	{#snippet children({ describedby, invalid })}
 		<textarea
 			{...rest}

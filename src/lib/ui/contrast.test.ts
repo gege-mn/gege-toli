@@ -72,7 +72,7 @@ for (const [name, t] of [
 		};
 
 		it('has every token it is checked against', () => {
-			for (const token of [...TEXT, 'paper', 'sheet', 'wash', 'edge', 'hairline']) {
+			for (const token of [...TEXT, 'paper', 'sheet', 'wash', 'acc-wash', 'edge', 'hairline']) {
 				expect(t[token], token).toMatch(/^#/);
 			}
 		});
@@ -91,6 +91,12 @@ for (const [name, t] of [
 			expect(ratio(solid('on-bar'), solid('bar'))).toBeGreaterThanOrEqual(4.5);
 			// A danger button, pressed: paper on danger.
 			expect(ratio(paper, solid('danger'))).toBeGreaterThanOrEqual(4.5);
+		});
+
+		it('sets the accent on its own wash, as a step’s number, at 4.5:1 or better', () => {
+			const wash = paint(t['acc-wash'], sheet);
+			expect(ratio(solid('acc'), wash)).toBeGreaterThanOrEqual(4.5);
+			expect(ratio(solid('ink'), wash)).toBeGreaterThanOrEqual(4.5);
 		});
 
 		it("draws a field's edge and the focus ring at 3:1 or better", () => {

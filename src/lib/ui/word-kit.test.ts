@@ -86,7 +86,7 @@ describe('numbers and dates', () => {
 		const bichig = renderIn('mn-Mong', When, { at: '2026-11-27' }).body;
 		// Latin digits lie in the column as they are: no twin.
 		expect(bichig).toMatch(
-			/<span class="mongol text[^"]*" lang="und-Latn">\s*2026\.11\.27\s*<\/span>/
+			/<span class="mongol text[^"]*" lang="und-Latn"[^>]*>\s*2026\.11\.27\s*<\/span>/
 		);
 		expect(bichig).not.toContain('class="vh"');
 		expect(bichig).not.toMatch(RAW_INVISIBLE);

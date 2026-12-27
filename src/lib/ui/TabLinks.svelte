@@ -88,4 +88,11 @@
 	.v a :global(.mongol) {
 		--leading: 1.3;
 	}
+
+	/* On a phone the page begins close under them: a long one takes a second column. */
+	@media (width < 48rem) {
+		.v a {
+			--down: 9.5rem;
+		}
+	}
 </style>

@@ -104,7 +104,12 @@
 		font-weight: 600;
 	}
 
-	/* On the bichig site its columns stand side by side after the icon. */
+	/* On the bichig site its columns stand side by side after the icon, short, since what the
+	   message is about comes right under it. */
+	.upright {
+		--down: 8rem;
+	}
+
 	.upright .body {
 		flex-flow: row wrap;
 		align-items: flex-start;

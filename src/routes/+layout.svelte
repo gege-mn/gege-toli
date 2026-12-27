@@ -40,4 +40,4 @@
 	});
 </script>
 
-<Shell user={data.user}>{@render children()}</Shell>
+<Shell user={data.user} waiting={data.waiting}>{@render children()}</Shell>

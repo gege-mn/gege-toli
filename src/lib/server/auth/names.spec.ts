@@ -1,6 +1,7 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
-import { nameValues, normalizePart, readName } from './names.ts';
+import { normalizePart } from '../../contributors.ts';
+import { nameValues, readName } from './names.ts';
 
 const BAYAR = toScript('bayar');
 const DORJI = toScript('dorji');

@@ -84,7 +84,7 @@
 	index={false}
 />
 
-<Page title={m.ed_newTitle} lead={m.ed_newLead} narrow>
+<Page title={m.ed_newTitle} lead={m.ed_newLead}>
 	<WordForm
 		action="?/send"
 		base={null}
@@ -107,7 +107,7 @@
 								caption: d.cyrillic.join('; ')
 							}))}
 						/>
-						<p><Text of={m.ed_dupText} /></p>
+						<p class="instead"><Text of={m.ed_dupText} /></p>
 					</Part>
 				{:else if duplicates}
 					<p><Text of={m.ed_dupNone} /></p>
@@ -121,11 +121,9 @@
 </Page>
 
 <style>
-	/* Close under the spelling, and as tall as a line before anything is said, so that most often
-	   nothing under it moves. */
+	/* As tall as a line before anything is said, so that most often nothing under it moves. */
 	div {
 		min-height: 1.5rem;
-		margin-top: -0.75rem;
 	}
 
 	p {
@@ -133,6 +131,10 @@
 		color: var(--color-dim);
 		font-size: 0.9375rem;
 		line-height: 1.5;
+	}
+
+	.instead {
+		margin-top: 0.75rem;
 	}
 
 	p :global(.mongol) {

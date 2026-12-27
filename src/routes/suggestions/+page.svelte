@@ -108,14 +108,27 @@
 	.list {
 		display: grid;
 		gap: 1.5rem;
+	}
+
+	.h {
 		max-width: 60rem;
 	}
 
 	ul {
 		margin: 0;
 		padding: 0;
-		border-bottom: 1px solid var(--color-hairline);
 		list-style: none;
+	}
+
+	.h ul {
+		border-bottom: 1px solid var(--color-hairline);
+	}
+
+	/* Side by side, as many as the window has room for. */
+	.v ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr));
+		column-gap: clamp(1.5rem, 3vw, 3rem);
 	}
 
 	.filter {

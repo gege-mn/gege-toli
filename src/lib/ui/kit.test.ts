@@ -116,7 +116,7 @@ describe('the form controls', () => {
 			error: 'Not an address',
 			optional: true
 		});
-		expect(body).toContain('<label class="label');
+		expect(body).toContain('<label id="mail-label" class="label');
 		expect(body).toContain('for="mail"');
 		expect(body).toContain('id="mail"');
 		expect(body).toContain('aria-describedby="mail-hint mail-error"');

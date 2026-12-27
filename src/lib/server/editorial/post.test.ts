@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { postedPoses, readWordPost } from './post.ts';
+import { toScript } from '../../bichig/roman.ts';
+import type { Proposal } from '../../editorial/diff.ts';
+import { postedPoses, proposalOfPost, readWordPost } from './post.ts';
 
 function posted(fields: readonly (readonly [string, string])[]) {
 	const data = new FormData();
@@ -48,5 +50,88 @@ describe('the kind as posted', () => {
 		expect(readWordPost(name).errors).toEqual({ names: 'choose' });
 		name.append('names', 'river');
 		expect(readWordPost(name)).toMatchObject({ form: { names: 'river' }, errors: {} });
+	});
+});
+
+describe('the word form as posted', () => {
+	it('asks where it was seen written of a suggestion only', () => {
+		const data = posted(WORD);
+		data.delete('evidence');
+		expect(readWordPost(data).errors).toEqual({ evidence: 'required' });
+		expect(readWordPost(data, { suggested: false }).errors).toEqual({});
+	});
+
+	it('spells the bichig from the romanization where no script is posted', () => {
+		const read = (roman: string) =>
+			readWordPost(
+				posted([
+					['roman', roman],
+					['cyrillic', 'Уул'],
+					['cyrillic', ' '],
+					['cyrillic', 'уулын'],
+					['kind', 'word'],
+					['misspellingRoman', 'aqula']
+				]),
+				{ suggested: false }
+			);
+		const { form, errors } = read(' aγula ');
+		expect(errors).toEqual({});
+		expect(proposalOfPost(form, null)).toMatchObject({
+			bichig: toScript('aγula'),
+			cyrillic: ['уул', 'уулын'],
+			misspellings: [{ roman: 'aqula', bichig: toScript('aqula') }]
+		});
+		expect(read('aγulα')).toMatchObject({
+			form: { bichig: '', roman: 'aγulα' },
+			errors: { bichig: 'unreadable' }
+		});
+		expect(read('').errors).toEqual({ bichig: 'required' });
+	});
+
+	it('keeps a name’s capitals and commas, its abbreviations and its English name', () => {
+		const { form } = readWordPost(
+			posted([
+				['roman', 'orqun'],
+				['cyrillic', 'Хөдөлмөр,  нийгмийн хамгааллын яам'],
+				['kind', 'name'],
+				['names', 'body'],
+				['short', 'ХНХЯ'],
+				['short', ''],
+				['en', " Ministry of Labour and Citizens' Protection "]
+			]),
+			{ suggested: false }
+		);
+		expect(proposalOfPost(form, null)).toMatchObject({
+			kind: 'name',
+			cyrillic: ['Хөдөлмөр, нийгмийн хамгааллын яам'],
+			names: ['body'],
+			short: ['ХНХЯ'],
+			en: 'Ministry of Labour and Citizens’ Protection'
+		});
+	});
+
+	it('tells a field the form does not have from one left empty', () => {
+		const base: Proposal = {
+			lang: 'mn',
+			bichig: toScript('orqun'),
+			roman: 'orqun',
+			cyrillic: ['Орхон'],
+			kind: 'name',
+			names: ['river'],
+			short: ['ОА'],
+			en: 'Orkhon'
+		};
+		const shown = [
+			['roman', 'orqun'],
+			['cyrillic', 'Орхон'],
+			['kind', 'name']
+		] as const;
+		const without = readWordPost(posted([...shown, ['names', 'river']]), { suggested: false });
+		expect(proposalOfPost(without.form, base)).toEqual(base);
+		const empty = readWordPost(posted([...shown, ['names', 'river'], ['short', ''], ['en', ' ']]), {
+			suggested: false
+		});
+		const now = proposalOfPost(empty.form, base);
+		expect([now.short, now.en]).toEqual([undefined, undefined]);
 	});
 });

@@ -43,9 +43,10 @@ export interface WordPost {
 /**
  * The word form as posted. A spelling comes as script (ScriptInput) or, without JavaScript, as
  * romanization, which is read here; what cannot be read, and what the page requires that the
- * domain does not (a bichig, a Cyrillic spelling, the evidence), is an error on its field.
+ * domain does not (a bichig, a Cyrillic spelling, of a suggestion its evidence), is an error on
+ * its field.
  */
-export function readWordPost(data: FormData): WordPost {
+export function readWordPost(data: FormData, { suggested = true } = {}): WordPost {
 	const errors: FieldErrors = {};
 	const spelling = (script: string, roman: string): Spelling | 'unreadable' | null => {
 		const s = script.trim();
@@ -88,7 +89,7 @@ export function readWordPost(data: FormData): WordPost {
 	}
 
 	const evidence = str(data.get('evidence')).trim();
-	if (evidence === '') errors.evidence = 'required';
+	if (suggested && evidence === '') errors.evidence = 'required';
 
 	return {
 		form: {

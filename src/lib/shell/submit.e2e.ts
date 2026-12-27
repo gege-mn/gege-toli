@@ -5,6 +5,7 @@ import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { toScript } from '@gege-mn/mongol-bichig';
 import { expect, test, type Locator, type Page, type Request } from '@playwright/test';
 import { settled } from '../testing/settle.ts';
 
@@ -351,6 +352,53 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 		}
 	},
 	{
+		id: 'entries confirmed one after another, and one put right',
+		run: async ({ page, open }) => {
+			const me = person('editor');
+			const from = word();
+			await open(`/review?tab=unchecked&at=${from.id}`, me);
+			const shown = page.locator('main .quick h2');
+			const confirmed = () =>
+				(
+					db.prepare('SELECT word_id AS id FROM reviews WHERE actor = ?').all(me.id) as {
+						id: number;
+					}[]
+				).map(({ id }) => id);
+			/** Another word stands there at once, and the page is at it once it is answered. */
+			const next = async (go: () => Promise<void>) => {
+				const [was, at] = [await shown.innerText(), page.url()];
+				await go();
+				await expect(shown).not.toHaveText(was);
+				await expect(page).not.toHaveURL(at);
+				await settled(page);
+				await expect(shown).toBeInViewport({ ratio: 1 });
+			};
+			await next(() => page.locator('main .quick form button').click());
+			expect(confirmed()).toEqual([from.id]);
+			// The second press is for the word that has come, whether or not the first is answered.
+			await next(async () => {
+				await page.keyboard.press('Enter');
+				await page.keyboard.press('Enter');
+			});
+			await expect.poll(() => confirmed().length).toBe(3);
+			await settled(page);
+			await next(() => page.keyboard.press('ArrowRight'));
+			expect(confirmed()).toHaveLength(3);
+
+			await page.keyboard.press('Delete');
+			await expect(page).toHaveURL(/\/admin\/entry\/\d+\?redirectTo=/);
+			await settled(page);
+			const edit = page.locator('main form[action^="?/edit"]');
+			// Right of any kind of entry the queue comes to: a pair is several words, a form is one.
+			await edit.locator('[name="cyrillic"]').first().fill('туршилт-үг');
+			await edit.locator('[name="reason"]').fill('Засвар');
+			await press(page, edit.locator('button[type="submit"]').last());
+			await expect(page).toHaveURL(/\/review\?tab=unchecked&at=\d+/);
+			await expect(page.locator('main .quick')).toContainText('туршилт-үг');
+			expect(confirmed()).toHaveLength(3);
+		}
+	},
+	{
 		id: 'accepting, refused unticked, then done',
 		run: async ({ page, open }) => {
 			await open(`/suggestions/${suggestion(person('contributor'))}`, person('editor'));
@@ -481,7 +529,6 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await lands(page, success(page));
 			await expect(edit).toBeHidden();
 
-			await unfold(page, 'form[action="?/display"]');
 			const display = page.locator('main form[action="?/display"]');
 			await display
 				.locator('input[name="display"]')
@@ -489,7 +536,7 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 				.evaluate((e: HTMLElement) => e.click());
 			await press(page, display.locator('button[type="submit"]'));
 			await lands(page, success(page));
-			await expect(display).toBeHidden();
+			await expect(display.locator('input[name="display"]').last()).toBeChecked();
 		}
 	},
 	{
@@ -554,15 +601,86 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 		run: async ({ page, open }) => {
 			await open('/account/setup', person('contributor', { setUp: false }));
 			const form = page.locator('main form.setup');
-			await press(page, form.locator('button[type="submit"]').last());
-			await lands(page, form.locator('.script-input').first());
-			await typeBichig(page, 'test');
-			await typeBichig(page, 'batu', 1);
+			const save = form.locator('button[type="submit"]').last();
+			const bichig = (part: string) => form.locator(`input[name="bichig.${part}"]`);
+			await press(page, save);
+			await lands(page, form.locator('.field:has(input[name="cyrillic.given"])'));
+			// One types the Cyrillic, and the dictionary has the bichig, so nothing is wrong any more.
+			await form.locator('input[name="cyrillic.given"]').fill('Бат');
+			await expect(bichig('given')).toHaveValue(toScript('batu'));
+			await form.locator('input[name="cyrillic.father"]').fill('Дорж');
+			await expect(bichig('father')).toHaveValue(/./);
+			await expect(form.locator('.name :is([data-wrong], [aria-invalid="true"])')).toHaveCount(0);
+			// Refused for the terms alone, the name stays as it stood.
+			await press(page, save);
+			await lands(page, form.locator('.checkbox:has(input[name="terms"])'));
+			await page.waitForTimeout(600);
+			await expect(bichig('given')).toHaveValue(toScript('batu'));
+			await expect(bichig('father')).toHaveValue(/./);
 			await form.locator('input[name="terms"]').evaluate((e: HTMLElement) => e.click());
-			await press(page, form.locator('button[type="submit"]').last());
+			await press(page, save);
 			await expect(page).not.toHaveURL(/setup/);
 			// Home, whose heading is there for those who listen.
 			await expect(page.locator('main h1').first()).toBeFocused();
+		}
+	},
+	{
+		id: 'setting up faster than the dictionary answers',
+		run: async ({ page, open }) => {
+			await open('/account/setup', person('contributor', { setUp: false }));
+			const form = page.locator('main form.setup');
+			const save = form.locator('button[type="submit"]').last();
+			let answer = () => {};
+			const slow = new Promise<void>((resolve) => (answer = resolve));
+			await page.route('**/api/suggest?*', async (route) => {
+				await slow;
+				await route.continue().catch(() => {});
+			});
+			await form.locator('input[name="cyrillic.given"]').fill('Бат');
+			await form.locator('input[name="cyrillic.father"]').fill('Дорж');
+			await form.locator('input[name="terms"]').evaluate((e: HTMLElement) => e.click());
+			await press(page, save);
+			// Nobody is taken in under a spelling they have not seen.
+			await lands(page, form.locator('.stands[data-wrong] .word').first());
+			answer();
+			await expect(form.locator('input[name="bichig.given"]')).toHaveValue(toScript('batu'));
+			await expect(form.locator('.stands[data-wrong]')).toHaveCount(0);
+			// Another name in its place is not sent with the bichig of the one before it.
+			await page.unroute('**/api/suggest?*');
+			let late = () => {};
+			const later = new Promise<void>((resolve) => (late = resolve));
+			await page.route('**/api/suggest?*', async (route) => {
+				await later;
+				await route.continue().catch(() => {});
+			});
+			await form.locator('input[name="cyrillic.given"]').fill('Болд');
+			await press(page, save);
+			await lands(page, form.locator('.stands[data-wrong] .word').first());
+			late();
+			await expect(form.locator('input[name="bichig.given"]')).toHaveValue(toScript('bolud'));
+			await expect(form.locator('.stands[data-wrong]')).toHaveCount(0);
+			await press(page, save);
+			await expect(page).not.toHaveURL(/setup/);
+		}
+	},
+	{
+		id: 'a name written in bichig by hand, which stays',
+		run: async ({ page, open }) => {
+			await open('/account/setup', person('contributor', { setUp: false }));
+			const form = page.locator('main form.setup');
+			const given = form.locator('input[name="bichig.given"]');
+			await form.locator('.stands .word').first().click();
+			const roman = page.locator('dialog[open] .script-input input.roman');
+			await roman.fill('test');
+			await roman.press('Enter');
+			await expect(page.locator('dialog[open]')).toHaveCount(0);
+			await expect(given).toHaveValue(toScript('test'));
+			// What is typed after asks the dictionary, and changes nothing one wrote.
+			const asked = page.waitForResponse((r) => r.url().includes('/api/suggest'));
+			await form.locator('input[name="cyrillic.given"]').fill('Бат');
+			await asked;
+			await expect(form.locator('.others button').first()).toBeVisible();
+			await expect(given).toHaveValue(toScript('test'));
 		}
 	},
 	{
@@ -581,7 +699,6 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			const who = person('contributor');
 			const me = person('editor');
 			await open(`/admin/people/${who.id}`, me);
-			await unfold(page, 'a[href$="?do=block"]');
 			await page.locator('main a[href$="?do=block"]').click();
 			const confirm = page.locator('main .confirm');
 			await lands(page, confirm);
@@ -595,7 +712,6 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 
 			const reader = person('contributor');
 			await open(`/admin/people/${reader.id}`, me);
-			await unfold(page, 'a[href$="?do=verify"]');
 			await page.locator('main a[href$="?do=verify"]').click();
 			await lands(page, confirm);
 			await press(page, confirm.locator('button[type="submit"]'));
@@ -604,7 +720,6 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 
 			const reviewer = person('reviewer');
 			await open(`/admin/people/${reviewer.id}`, me);
-			await unfold(page, 'a[href$="?do=demote"]');
 			await page.locator('main a[href$="?do=demote"]').click();
 			await lands(page, confirm);
 			await confirm.locator('textarea').fill('Өөрөө хүссэн');
@@ -616,15 +731,14 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 	{
 		id: 'an entry edited and rejected by an editor',
 		run: async ({ page, open }) => {
-			const row = word();
-			await open(`/admin/entry/${row.id}`, person('editor'));
-			await unfold(page, 'form[action="?/edit"]');
+			await open(`/admin/entry/${word().id}`, person('editor'));
 			const edit = page.locator('main form[action="?/edit"]');
-			await edit.locator('[name="cyrillic"]').fill('туршилт');
-			await refused(edit.locator('button[type="submit"]'));
+			const save = edit.locator('button[type="submit"]').last();
+			await edit.locator('[name="cyrillic"]').first().fill('туршилт');
+			await press(page, save);
 			await lands(page, edit.locator('.field:has([name="reason"])'));
 			await edit.locator('[name="reason"]').fill('Засвар');
-			await press(page, edit.locator('button[type="submit"]'));
+			await press(page, save);
 			await expect(page).toHaveURL(/done=/);
 			await lands(page, success(page));
 			await expect(edit.locator('[name="reason"]')).toHaveValue('');
@@ -643,15 +757,48 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 		}
 	},
 	{
+		id: 'an entry changed by another editor meanwhile, and one that needs a second',
+		run: async ({ page, open }) => {
+			const one = word();
+			const mine = `/admin/entry/${one.id}`;
+			await open(mine, person('editor'));
+			const edit = page.locator('main form[action="?/edit"]');
+			const save = edit.locator('button[type="submit"]').last();
+			const first = edit.locator('[name="cyrillic"]').first();
+			await first.fill('туршилт-үг');
+			await edit.locator('[name="reason"]').fill('Засвар');
+			db.prepare('UPDATE words SET version = version + 1 WHERE id = ?').run(one.id);
+			await press(page, save);
+			await expect(page.locator('main [data-result="error"]').first()).toBeVisible();
+			// What was typed is still there, and goes when it is sent once more.
+			await expect(first).toHaveValue('туршилт-үг');
+			await expect(edit.locator('[name="reason"]')).toHaveValue('Засвар');
+			await press(page, save);
+			await expect(page).toHaveURL(/done=applied/);
+
+			await press(page, page.locator('main form[action="?/confirm"] button[type="submit"]'));
+			await lands(page, success(page));
+
+			// Another editor's change to it waits for a second; the form is then as the entry stands.
+			await open(mine, person('editor'));
+			await first.fill('туршилт-үгс');
+			await edit.locator('[name="reason"]').fill('Засвар');
+			await press(page, save);
+			await expect(page).toHaveURL(/done=pending/);
+			await lands(page, success(page));
+			await expect(first).toHaveValue('туршилт-үг');
+			await expect(edit.locator('[name="reason"]')).toHaveValue('');
+		}
+	},
+	{
 		id: 'a rollback run',
 		run: async ({ page, open }) => {
 			const author = person('editor');
 			await open(`/admin/entry/${word().id}`, author);
-			await unfold(page, 'form[action="?/edit"]');
 			const edit = page.locator('main form[action="?/edit"]');
-			await edit.locator('[name="cyrillic"]').fill('туршилт');
+			await edit.locator('[name="cyrillic"]').first().fill('туршилт');
 			await edit.locator('[name="reason"]').fill('Засвар');
-			await press(page, edit.locator('button[type="submit"]'));
+			await press(page, edit.locator('button[type="submit"]').last());
 			await lands(page, success(page));
 
 			await open('/admin/rollback', person('editor'));

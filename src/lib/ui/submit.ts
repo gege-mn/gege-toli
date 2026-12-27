@@ -13,9 +13,10 @@ const TYPED = ':is(input[type="text"], textarea, select):not([tabindex="-1"])';
 const FOCUSABLE =
 	'input:not([type="hidden"]), textarea, select, button, a[href], [tabindex]:not([tabindex="-1"])';
 
-/** Whether all of it, or as much as the window holds, is seen and nothing lies over it. */
+/** Whether all of it is seen, and nothing lies over it. */
 function inSight(element: Element): boolean {
 	const r = element.getBoundingClientRect();
+	if (r.top < 0 || r.left < 0 || r.bottom > innerHeight || r.right > innerWidth) return false;
 	const inset = 4;
 	const points = [
 		[r.left + inset, r.top + inset],

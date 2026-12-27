@@ -29,6 +29,7 @@ import {
 import { act, dataOf, load, seedReal, type Answer } from '#lib/server/editorial/test/route.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import type { Locale } from '#lib/paraglide/runtime.js';
+import { localize } from '#lib/shell/locale.ts';
 import { RAW_INVISIBLE, renderIn } from '#lib/testing/render.ts';
 import * as newPage from './new/+page.server.ts';
 import NewPage from './new/+page.svelte';
@@ -788,7 +789,7 @@ describe('/review', () => {
 			await load(reviewPage, { db, path: '/review?tab=split', user: as(REV) })
 		);
 		expect(split.queue.map((one) => one.id)).toEqual([A]);
-		expect(split).toMatchObject({ at: A, suggestion: null, entry: { word: { id: A } } });
+		expect(split).toMatchObject({ at: A, suggestion: null, entry: { one: { word: { id: A } } } });
 		expect(split.editor).toBe(false);
 	});
 
@@ -837,7 +838,26 @@ describe('/review', () => {
 			user: as(REV),
 			form: { n: String(second), confirm: '1' }
 		});
-		expect(redirectTo(last)).toBe('/en/review?before=99&done=proposed');
+		// Nothing stands after it: from its place on.
+		expect(redirectTo(last)).toBe(`/en/review?before=99&at=${second}&done=proposed`);
+	});
+
+	it('goes on to the one after when the one asked for is seen to, or to the first', async () => {
+		const [first, second] = await two();
+		const at = async (n: number) =>
+			dataOf<Datas['review']>(
+				await load(reviewPage, { db, path: `/review?at=${n}`, user: as(REV) })
+			).at;
+		expect(await at(second)).toBe(second);
+		await markProposed(db, as(REV), first);
+		expect(await at(first)).toBe(second);
+		const third = await openSuggestion(db, as(CARL), {
+			wordId: IIM,
+			proposal: { ...(await base(IIM)), pos: ['pronoun'] },
+			evidence: 'x'
+		});
+		await markProposed(db, as(REV), second);
+		expect(await at(second)).toBe(third.id);
 	});
 
 	it('says why it was refused beside the one it is about, and on top of any other', async () => {
@@ -849,6 +869,134 @@ describe('/review', () => {
 		const late = page({ action: 'reject', n: second, errors: { form: 'state' } });
 		expect(late).not.toMatch(/<details[^>]* open/);
 		expect(late).toContain('role="alert"');
+	});
+
+	describe('the entries nobody has checked', () => {
+		const queue = async (query: string, user = as(ED)) =>
+			dataOf<Datas['review']>(await load(reviewPage, { db, path: `/review?tab=${query}`, user }));
+		const confirm = (form: Record<string, string>, user = as(ED), query = '?tab=unchecked') =>
+			act(reviewPage, 'confirm', { db, path: `/review${query}`, user, form });
+
+		/** Two more words that wait, in the order of the script before and after цаас. */
+		const more = async () => [
+			await seed(db, word('aqa', { cyrillic: ['ах'] })),
+			await seed(db, word('yamun', { cyrillic: ['яам'] }))
+		];
+
+		it('wait for an editor in a part of their own, which a reviewer has not', async () => {
+			const [first, last] = await more();
+			const data = await queue('unchecked');
+			expect(data).toMatchObject({ tab: 'unchecked', set: 'words', at: first, back: null });
+			expect(data.queue.map((one) => one.id)).toEqual([first, TSAAS, last]);
+			expect(data.entry).toMatchObject({
+				one: { word: { id: first }, version: 1 },
+				upcoming: { word: { id: TSAAS } },
+				today: 0,
+				passkeyHref: null
+			});
+			expect(JSON.parse(JSON.stringify(data))).toEqual(data);
+			expect((await queue('unchecked', as(REV))).tab).toBe('open');
+			const { body } = show('en', ReviewPage, await queue('open', as(REV)), '/review', '/review');
+			expect(body).not.toContain('tab=unchecked');
+		});
+
+		it('open at the one asked for, a set at its first, and else after the last confirmed', async () => {
+			const [first, last] = await more();
+			const bat = await seed(db, word('batu', { cyrillic: ['Бат'], names: ['person'] }));
+			expect(await queue(`unchecked&at=${last}`)).toMatchObject({ at: last, back: TSAAS });
+			expect(await queue('unchecked&set=people')).toMatchObject({ set: 'people', at: bat });
+			await confirm({ n: String(TSAAS), version: '1' });
+			expect(await queue('unchecked')).toMatchObject({ at: last, back: first });
+			expect(await queue('unchecked&set=words')).toMatchObject({ at: first, back: null });
+			expect(await queue('unchecked&set=names')).toMatchObject({
+				at: null,
+				queue: [],
+				entry: null
+			});
+			expect((await queue('unchecked')).entry?.today).toBe(1);
+		});
+
+		it('are confirmed one after another, without a word about each', async () => {
+			const [first] = await more();
+			const r = await confirm({ n: String(first), version: '1', next: String(TSAAS) });
+			expect(redirectTo(r)).toBe(`/en/review?tab=unchecked&at=${TSAAS}`);
+			expect((await getEntry(db, first))?.word).toMatchObject({
+				status: 'checked',
+				reviews: [{ by: ED, basis: 'reviewed' }]
+			});
+			// The last there is: from its place on.
+			expect(redirectTo(await confirm({ n: String(TSAAS), version: '1' }))).toBe(
+				`/en/review?tab=unchecked&at=${TSAAS}`
+			);
+		});
+
+		it('are confirmed by an editor with a fresh passkey, as they were read', async () => {
+			const one = { n: String(TSAAS), version: '1' };
+			expect(await confirm(one, as(REV))).toEqual({ kind: 'error', status: 403 });
+			expect(redirectTo(await confirm(one, as(ED, { passkeyFresh: false })))).toMatch(
+				/^\/en\/account\?passkey=1&redirectTo=/
+			);
+			expect(failed(await confirm({ n: one.n }))).toEqual({
+				status: 400,
+				errors: { form: 'invalid' }
+			});
+			const word = (await getEntry(db, TSAAS))!.word;
+			await changeEntry(db, {
+				type: 'word.edit',
+				actor: OWNER,
+				id: TSAAS,
+				doc: { ...word, pos: ['noun'] }
+			});
+			const late = await confirm(one);
+			expect(failed(late)).toEqual({ status: 409, errors: { form: 'stale' } });
+			expect((await getEntry(db, TSAAS))?.word.status).toBe('unchecked');
+			// It says so beside the word, which it shows as it is now.
+			const { body } = show(
+				'en',
+				ReviewPage,
+				await queue(`unchecked&at=${TSAAS}`),
+				'/review',
+				'/review',
+				late.kind === 'fail' ? late.data : null
+			);
+			expect(body).toContain('role="alert"');
+			expect(body).toContain('name="version" value="2"');
+		});
+
+		it('show the word with what can be done, in every language and without JavaScript', async () => {
+			const [first, last] = await more();
+			const data = await queue(`unchecked&at=${TSAAS}`);
+			for (const locale of LOCALES) {
+				const { body } = show(locale, ReviewPage, data, '/review', '/review');
+				const to = (at: number) => `${localize('/review', locale)}?tab=unchecked&amp;at=${at}`;
+				expect(body).toContain(`action="?tab=unchecked&amp;at=${TSAAS}&amp;/confirm"`);
+				expect(body).toContain(`name="n" value="${TSAAS}"`);
+				expect(body).toContain(`name="next" value="${last}"`);
+				expect(body).toContain(`href="${to(first)}" rel="prev"`);
+				expect(body).toContain(`href="${to(last)}" rel="next"`);
+				// Its editor comes back here.
+				const back = encodeURIComponent(`${localize('/review', locale)}?tab=unchecked&at=${TSAAS}`);
+				expect(body).toContain(`/admin/entry/${TSAAS}?redirectTo=${back}"`);
+				expect(body).toContain('tab=unchecked&amp;set=people');
+			}
+			const tired = await queue('unchecked', as(ED, { passkeyFresh: false }));
+			const { body } = show('en', ReviewPage, tired, '/review', '/review');
+			expect(body).not.toContain('/confirm"');
+			expect(body).toMatch(/href="\/en\/account\?passkey=1&amp;redirectTo=/);
+		});
+
+		it('that may be several words are confirmed as one, or split, in theirs', async () => {
+			const data = await queue('split');
+			expect(data).toMatchObject({ set: null, back: null, entry: { upcoming: null } });
+			const { body } = show('en', ReviewPage, data, '/review', '/review');
+			expect(body).toContain(`action="?tab=split&amp;at=${A}&amp;/confirm"`);
+			expect(body).toContain(`/w/${A}/split`);
+			await confirm({ n: String(A), version: '1' }, as(ED), '?tab=split');
+			expect(await queue('split')).toMatchObject({ queue: [], counts: { split: 0 } });
+			// A reviewer, who confirms nothing, is shown where to suggest a change.
+			const seen = await queue('split', as(REV));
+			expect(show('en', ReviewPage, seen, '/review', '/review').body).not.toContain('/confirm"');
+		});
 	});
 
 	it('renders in every language, with what can be done and the way to the next', async () => {

@@ -14,10 +14,7 @@ const PROBLEMS: [RegExp, Message | null][] = [
 	[/: narrow the window$/, m.admin_problemMany],
 	[/about this person is (already )?open/, m.admin_problemOpen],
 	[/is no longer an editor: cancel the request$/, m.admin_problemAsker],
-	[/^not yet eligible/, m.admin_problemEligible],
-	[/^at least one Cyrillic spelling/, m.ed_errEmptyPart],
-	[/does not spell a word$/, m.ed_errUnreadable],
-	[/^bad (kind|pos)$/, m.ed_errChoose]
+	[/^not yet eligible/, m.admin_problemEligible]
 ];
 
 /** The messages for a refusal's problems, each once. */

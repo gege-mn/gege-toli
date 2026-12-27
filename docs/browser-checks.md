@@ -49,22 +49,32 @@ on its side (844×390).
     is one stop, and focus is always seen.
 11. `/download` and `/policy`: links within a page stop clear of the top.
 
+## First sign-in and the queue
+
+12. On a phone, `/account/setup` as someone new: a name typed in Cyrillic brings
+    its bichig up beside it, which a press opens to be written by hand; the
+    three steps follow one another, and nothing jumps while one types.
+13. As an editor on a phone, `/review?tab=unchecked`: the bar at the foot stays
+    clear of the browser's own, a press on «Батлах» brings the next word at once
+    and to the top of the window, and a word pressed twice fast confirms two.
+    On a computer the same with Enter, the arrows and Delete.
+
 ## Screen readers
 
-12. With VoiceOver (Safari) and NVDA (Firefox), on the bichig site: words are
+14. With VoiceOver (Safari) and NVDA (Firefox), on the bichig site: words are
     read by their Cyrillic, numbers and dates as numbers, and the matches of
     the search are told as they change.
-13. Submit the sign-in form with a bad address, and setup with a missing name:
+15. Submit the sign-in form with a bad address, and setup with a missing name:
     focus moves to the field, and its error is heard. Submit a good sign-in:
     focus stays on the button while it works, and it cannot be pressed twice.
 
 ## Colours
 
-14. In dark mode as well as light: the edges of fields are seen, and dim text
+16. In dark mode as well as light: the edges of fields are seen, and dim text
     is easy to read. `src/lib/ui/contrast.test.ts` checks the numbers; this
     checks that nothing paints text in a colour the test does not know.
 
 ## The share card
 
-15. Paste a page's address into a chat that unfurls links (Telegram, Slack,
+17. Paste a page's address into a chat that unfurls links (Telegram, Slack,
     Facebook's sharing debugger): the card shows, large, with the word.

@@ -49,8 +49,11 @@ export const nextOr = (url: URL, next: unknown, route = '/') =>
 /** The account page, opened to confirm a passkey, then back to `redirectTo`. */
 export const PASSKEY_CHECK = '/account?passkey=1';
 
+/** A route in the language of `url`, which leads back to where the person is now. */
+export const andBack = (url: URL, route: string) => routeWithNext(url, route, hereOf(url));
+
 function sendTo(url: URL, route: string): never {
-	redirect(303, routeWithNext(url, route, hereOf(url)));
+	redirect(303, andBack(url, route));
 }
 
 export function signedIn(event: GuardEvent): SessionUser {

@@ -33,7 +33,6 @@
 <Page
 	title={vertical ? { text: data.base.bichig, twin: headword } : headword}
 	lead={m.ed_suggestTitle}
-	narrow
 >
 	{#snippet head()}
 		<Act label={m.ed_backToEntry} href={localize(`/w/${data.id}`)} />

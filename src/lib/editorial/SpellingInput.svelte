@@ -18,7 +18,9 @@
 		cyrillic?: string;
 		error?: Label;
 		/** The level of the headings under its details, one under the heading it is under. */
-		level?: 2 | 4;
+		level?: 2 | 3 | 4;
+		/** The word the form is about, larger. */
+		large?: boolean;
 		onenter?: () => void;
 	};
 
@@ -33,6 +35,7 @@
 		cyrillic = '',
 		error,
 		level = 2,
+		large = false,
 		onenter
 	}: Props = $props();
 
@@ -54,5 +57,6 @@
 	{onenter}
 	{labels}
 	{level}
+	{large}
 	lintLocale={lintLocale()}
 />

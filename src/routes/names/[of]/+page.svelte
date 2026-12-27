@@ -7,7 +7,7 @@
 	import Index from '#lib/shelf/Index.svelte';
 	import { lettered } from '#lib/shelf/letters.ts';
 	import Rack from '#lib/shelf/Rack.svelte';
-	import { getLocale, isBichig, localize, SPOKEN } from '#lib/shell/locale.ts';
+	import { getLocale, isBichig, isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
 	import { formatCount } from '#lib/shell/numbers.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import { groupLabel, namesLabel } from '#lib/ui/format.ts';
@@ -59,6 +59,7 @@
 					current: letter === data.letter
 				}))
 	);
+	const vertical = isVertical();
 	/** A list seen at a glance needs no letters to open it at. */
 	const indexed = $derived(data.letter !== null || data.names.length > 60);
 </script>
@@ -70,21 +71,26 @@
 	path={data.letter ? `${path}?letter=${encodeURIComponent(data.letter)}` : path}
 />
 
+{#snippet beside()}
+	{#if data.beside.length > 1}
+		<TabLinks
+			label={groupLabel(data.group)}
+			tabs={data.beside.map(({ name, count }) => ({
+				href: localize(`/names/${name}`),
+				label: capital(namesLabel(name)),
+				count,
+				current: name === data.of
+			}))}
+		/>
+	{/if}
+{/snippet}
+
 <Page {title}>
 	{#snippet head()}
-		{#if data.beside.length > 1}
-			<TabLinks
-				label={groupLabel(data.group)}
-				tabs={data.beside.map(({ name, count }) => ({
-					href: localize(`/names/${name}`),
-					label: capital(namesLabel(name)),
-					count,
-					current: name === data.of
-				}))}
-			/>
-		{/if}
+		{#if !vertical}{@render beside()}{/if}
 		{#if indexed}<Index label={m.names_letters} {letters} />{/if}
 	{/snippet}
+	{#if vertical}{@render beside()}{/if}
 	<Rack words={list.words} {columns} />
 	{#if data.letter && data.next}
 		<div><Button label={m.next} href={address(data.letter, data.next)} rel="next" /></div>

@@ -96,15 +96,17 @@ describe.each(TEXTS)('$path', ({ path, load, Page, en, mn }) => {
 	};
 
 	it('stands under its title with the day it changed, every section a part of it', async () => {
+		// In bichig its blocks stand in a line, where what is between them would be a space.
+		const joined = (html: string) => html.trim().replace(/>\s+</g, '><');
 		for (const locale of LOCALES) {
 			const { data, body, head } = await render(locale);
 			const { intro, sections, updated } = data.text;
-			expect(body).toContain(intro);
+			expect(joined(body)).toContain(joined(intro));
 			for (const { id, html } of sections) {
 				expect(body, `${locale} ${id}`).toMatch(new RegExp(`<h2[^>]* id="${id}"`));
-				expect(body).toContain(html);
+				expect(joined(body)).toContain(joined(html));
 			}
-			expect(body).toContain(`<time datetime="${updated}">`);
+			expect(body).toMatch(new RegExp(`<time datetime="${updated}"[ >]`));
 			expect(skippedHeading(body)).toBeNull();
 			expect(body + head).not.toMatch(RAW_INVISIBLE);
 		}
@@ -117,12 +119,15 @@ describe.each(TEXTS)('$path', ({ path, load, Page, en, mn }) => {
 		const { data, body, head } = await render('mn-Mong');
 		expect(head).toContain(`<title>${mn} · Гэгэ толь</title>`);
 		expect(body).toMatch(
-			new RegExp(`aria-hidden="true">[^<]*</span><span class="vh" lang="mn-Cyrl">${mn}</span></h1>`)
+			new RegExp(
+				`aria-hidden="true"[^>]*>[^<]*</span><span class="vh[^"]*" lang="mn-Cyrl">${mn}</span></h1>`
+			)
 		);
 		expect(body).toContain(scriptHtml(formatDate(data.text.updated, 'mn-Mong')));
 		for (const { title, twin } of data.text.sections) {
 			expect(title).toMatch(/[\u1820-\u18AF]/);
-			expect(body).toContain(`<span class="vh" lang="mn-Cyrl">${twin}</span></h2>`);
+			expect(body).toMatch(/<span class="vh[^"]*" lang="mn-Cyrl">/);
+			expect(body).toContain(`lang="mn-Cyrl">${twin}</span></h2>`);
 		}
 	});
 
