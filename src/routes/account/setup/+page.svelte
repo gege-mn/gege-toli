@@ -1,12 +1,14 @@
 <script lang="ts">
-	// A new contributor's first page, in three steps that stand together: their name (bichig
-	// required), how they are shown, and the terms, accepted in so many words. Nothing they do on
-	// the site counts before this is done. Someone who will not accept them can delete the sign-in
-	// instead, from a fold at the end.
+	// A new contributor's first page, in three steps that stand together: their given and their
+	// father's name (bichig required; the rest of a name is added later, on the account page), how
+	// they are shown, and the terms, accepted in so many words. Nothing they do on the site counts
+	// before this is done. Someone who will not accept them can delete the sign-in instead, from a
+	// fold at the end.
 	import { untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import NameFields from '#lib/account/NameFields.svelte';
 	import { nameError, PART_LABEL, shownIn } from '#lib/account/name.ts';
+	import { SETUP_PARTS } from '#lib/contributors.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
@@ -69,7 +71,13 @@
 
 		<Panels class="steps">
 			<Panel step={1} title={m.account_nameTitle} class="name">
-				<NameFields bind:typed values={form?.values ?? data.values} {errors} />
+				<NameFields
+					bind:typed
+					stored={data.values}
+					sent={form?.values}
+					{errors}
+					parts={SETUP_PARTS}
+				/>
 			</Panel>
 
 			<Panel step={2} title={m.account_display} class="display">

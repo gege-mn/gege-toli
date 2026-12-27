@@ -14,6 +14,7 @@ export const ICONS = {
 	],
 	changes: ['M3.5 12a8.5 8.5 0 1 0 2.5-6', 'M3.5 4v4h4', 'M12 7.5V12l3 2'],
 	download: ['M12 4v11m-5-5 5 5 5-5M5 20h14'],
+	upload: ['M12 15V4m-5 5 5-5 5 5M5 20h14'],
 	about: [CIRCLE, 'M12 11v5.5', 'M12 7.75v.5'],
 	info: [CIRCLE, 'M12 11v5.5', 'M12 7.75v.5'],
 	user: [

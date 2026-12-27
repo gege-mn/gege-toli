@@ -12,6 +12,8 @@ export interface Subject {
 	deleted: boolean;
 	verified: boolean;
 	passkeys: number;
+	/** They ask for another name, with proof. */
+	asksName: boolean;
 }
 
 export interface Abilities {
@@ -28,6 +30,8 @@ export interface Abilities {
 	clearPasskeys: boolean;
 	verify: boolean;
 	unverify: boolean;
+	/** Accept or decline the name they ask for. */
+	decideName: boolean;
 	rollback: boolean;
 }
 
@@ -42,6 +46,7 @@ export const NONE: Abilities = {
 	clearPasskeys: false,
 	verify: false,
 	unverify: false,
+	decideName: false,
 	rollback: false
 };
 
@@ -121,5 +126,6 @@ export function abilities(
 	out.clearPasskeys = subject.passkeys > 0 && mayClearPasskeys(me, ctx.subject);
 	out.verify = can(me, 'decide') && !subject.verified;
 	out.unverify = can(me, 'decide') && subject.verified;
+	out.decideName = can(me, 'decide') && subject.asksName;
 	return out;
 }

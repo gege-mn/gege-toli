@@ -170,6 +170,7 @@ describe('abilities', () => {
 		deleted: false,
 		verified: false,
 		passkeys: 1,
+		asksName: false,
 		...over
 	});
 	const none = { next: null } as const;
@@ -290,6 +291,27 @@ describe('clearing passkeys', () => {
 			(await fails(resetPasskeys(db, as(ED, { passkeyFresh: false }), CARA, { reason: 'r' }))).code
 		).toBe('forbidden');
 		expect(await resetPasskeys(db, as(OWNER), EVE, { reason: 'r' })).toEqual({ removed: 2 });
+	});
+});
+
+describe('the name someone asks for', () => {
+	it('is for another editor or the owner to decide', () => {
+		const subject: Subject = {
+			id: ED,
+			role: 'editor',
+			blocked: false,
+			deleted: false,
+			verified: true,
+			passkeys: 1,
+			asksName: true
+		};
+		const may = (user: Parameters<typeof abilities>[0], over: Partial<Subject> = {}) =>
+			abilities(user, { ...subject, ...over }, null, { next: null }).decideName;
+		expect(may(as(EVE))).toBe(true);
+		expect(may(as(OWNER))).toBe(true);
+		expect(may(as(ED))).toBe(false);
+		expect(may(as(REV))).toBe(false);
+		expect(may(as(EVE), { asksName: false })).toBe(false);
 	});
 });
 

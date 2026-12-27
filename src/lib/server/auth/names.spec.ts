@@ -1,6 +1,6 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { describe, expect, it } from 'vitest';
-import { normalizePart } from '../../contributors.ts';
+import { normalizePart, SETUP_PARTS } from '../../contributors.ts';
 import { nameValues, readName } from './names.ts';
 
 const BAYAR = toScript('bayar');
@@ -79,6 +79,29 @@ describe('readName', () => {
 		expect(readName({ 'bichig.given': BAYAR, 'bichig.middle': BAYAR })).toMatchObject({
 			ok: false,
 			errors: [{ code: 'father-or-family', script: 'bichig' }]
+		});
+	});
+
+	it('passes over the parts a form does not ask for, and then needs the father’s name', () => {
+		const input = {
+			'bichig.given': BAYAR,
+			'bichig.father': DORJI,
+			'bichig.family': DORJI,
+			'cyrillic.given': 'Баяр',
+			'cyrillic.father': 'Дорж',
+			'cyrillic.middle': 'Энх'
+		};
+		expect(readName(input, SETUP_PARTS)).toMatchObject({
+			ok: true,
+			name: {
+				bichig: { given: BAYAR, father: DORJI },
+				cyrillic: { given: 'Баяр', father: 'Дорж' }
+			},
+			values: { 'bichig.family': '', 'cyrillic.middle': '' }
+		});
+		expect(readName({ ...input, 'bichig.father': '' }, SETUP_PARTS)).toMatchObject({
+			ok: false,
+			errors: [{ code: 'missing', field: 'bichig.father' }, { code: 'parts-differ' }]
 		});
 	});
 

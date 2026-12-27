@@ -56,6 +56,9 @@ describe.each(locales)('the account pages in %s', (locale) => {
 					editor: false,
 					check: false,
 					redirectTo: null,
+					nameLocked: false,
+					nameAsked: null,
+					proofMax: 1024,
 					...data
 				},
 				form
@@ -139,8 +142,10 @@ describe.each(locales)('the account pages in %s', (locale) => {
 			{ path: '/account/setup', routeId: '/account/setup' }
 		);
 		looksRight(locale, body);
-		for (const field of ['bichig.given.roman', 'cyrillic.given', 'latin.father', 'cyrillic.family'])
+		for (const field of ['bichig.given.roman', 'cyrillic.given', 'latin.father'])
 			expect(body).toContain(`name="${field}"`);
+		// These are for the account page, once there is time for them.
+		expect(body).not.toMatch(/name="[^"]*(?:family|middle)/);
 		// Without JavaScript only the romanization posts: the script's own field could not follow it.
 		expect(body).not.toContain('name="bichig.given"');
 		expect(body).toContain('type="radio"');
@@ -251,6 +256,77 @@ describe.each(locales)('the account pages in %s', (locale) => {
 		expect(body).toContain('value="borjigin"');
 		expect(body).toContain('role="alert"');
 		expect(skippedHeading(body)).toBeNull();
+	});
+
+	it('have every part of a name on the account page', () => {
+		const body = account({});
+		for (const part of ['given', 'father', 'middle', 'family'])
+			expect(body).toContain(`name="bichig.${part}.roman"`);
+		expect(body).not.toContain('type="file"');
+		expect(body).not.toContain('multipart/form-data');
+	});
+
+	describe('of an editor whose name was checked', () => {
+		const other = nameValues({
+			bichig: { given: toScript('bolud'), father: toScript('dorji') },
+			cyrillic: { given: 'Болд', father: 'Дорж' }
+		});
+		const locked = (data: object = {}, form: object | null = null) =>
+			account({ role: 'editor', nameLocked: true, ...data }, form);
+		const tag = (body: string, pattern: RegExp) => pattern.exec(body)?.[0] ?? '';
+
+		it('ask for a document with the new name', () => {
+			const body = locked();
+			looksRight(locale, body);
+			expect(tag(body, /<form[^>]*action="\?\/name"[^>]*>/)).toContain(
+				'enctype="multipart/form-data"'
+			);
+			const file = tag(body, /<input[^>]*type="file"[^>]*>/);
+			expect(file).toContain('name="proof"');
+			expect(file).toContain('accept="image/jpeg,image/png,image/webp,application/pdf"');
+			expect(file).toContain('required');
+			expect(file).toMatch(/aria-describedby="[^"]+"/);
+			expect(body).not.toMatch(/<details[^>]* open/);
+		});
+
+		it('say what is wrong with it, open', () => {
+			const body = locked({}, { form: 'name', values: other, errors: [], proof: 'proof' });
+			expect(body.match(/<details[^>]* open/g)).toHaveLength(1);
+			expect(body).toContain('value="Болд"');
+			expect(body).toContain('role="alert"');
+			expect(tag(body, /<input[^>]*type="file"[^>]*>/)).toContain('aria-invalid="true"');
+			// Nothing is wrong with the file here, so nothing is said at it.
+			const same = locked({}, { form: 'name', values: other, errors: [], proof: 'same' });
+			expect(same).toContain('role="alert"');
+			expect(tag(same, /<input[^>]*type="file"[^>]*>/)).not.toContain('aria-invalid');
+		});
+
+		it('show the name that waits, which can only be taken back', () => {
+			const body = locked({ nameAsked: { values: other, waits: true, reason: null } });
+			looksRight(locale, body);
+			expect(body).toContain('Болд Дорж');
+			expect(body).toContain('Баяр Дорж');
+			expect(body).toContain('action="?/withdrawName"');
+			expect(body).not.toContain('action="?/name"');
+			expect(skippedHeading(body)).toBeNull();
+		});
+
+		it('say why it was turned down, or that nobody came to it, and let them send it again', () => {
+			const why = 'Зураг бүдэг байна';
+			const declined = locked({ nameAsked: { values: other, waits: false, reason: why } });
+			looksRight(locale, declined);
+			expect(declined).toContain(why);
+			expect(declined).toContain('action="?/name"');
+			expect(declined).toContain('value="Болд"');
+			const lapsed = locked({ nameAsked: { values: other, waits: false, reason: null } });
+			looksRight(locale, lapsed);
+			expect(lapsed).toContain('class="notice');
+			expect(lapsed).toContain('action="?/name"');
+			// No editor any more: the name is theirs to change, and the old answer says nothing.
+			const free = account({ nameAsked: { values: other, waits: false, reason: why } });
+			expect(free).not.toContain(why);
+			expect(free).toContain('value="Баяр"');
+		});
 	});
 
 	it('let a contributor delete their account, saying what stays', () => {

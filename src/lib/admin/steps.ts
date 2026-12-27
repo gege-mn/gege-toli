@@ -11,7 +11,9 @@ export const STEPS = [
 	'cancel',
 	'clearPasskeys',
 	'verify',
-	'unverify'
+	'unverify',
+	'acceptName',
+	'declineName'
 ] as const;
 export type Step = (typeof STEPS)[number];
 
@@ -26,6 +28,7 @@ export const OUTCOMES = [
 	'cancelled',
 	'passkeys-cleared',
 	'verified',
-	'unverified'
+	'unverified',
+	'name-changed'
 ] as const;
 export type Outcome = (typeof OUTCOMES)[number];

@@ -28,6 +28,7 @@ import {
 	word
 } from '#lib/server/editorial/test/fixtures.ts';
 import { sealPlan } from '#lib/server/admin/seal.ts';
+import { askForName } from '#lib/server/auth/name-requests.ts';
 import { readWordPost } from '#lib/server/editorial/post.ts';
 import { freshDb } from '#lib/server/test/db.ts';
 import type { SessionUser } from '#lib/session.ts';
@@ -49,6 +50,7 @@ import {
 	load as personLoadRaw
 } from '../../routes/admin/people/[n]/+page.server.ts';
 import Person from '../../routes/admin/people/[n]/+page.svelte';
+import { GET as proof } from '../../routes/admin/people/[n]/proof/+server.ts';
 import {
 	actions as rollbackActions,
 	load as rollbackLoadRaw
@@ -72,11 +74,13 @@ const personLoad = (event: never) => personLoadRaw(event) as Promise<PersonData>
 const rollbackLoad = (event: never) => rollbackLoadRaw(event) as Promise<RollbackData>;
 
 let db: D1Database;
+let files: R2Bucket;
 let dispose: () => Promise<void>;
-beforeAll(async () => ({ db, dispose } = await freshDb()));
+beforeAll(async () => ({ db, files, dispose } = await freshDb()));
 afterAll(() => dispose());
 beforeEach(async () => {
 	await reset(db);
+	for (const { key } of (await files.list()).objects) await files.delete(key);
 	await db.batch(
 		['passkeys', 'sessions', 'challenges', 'passkey_resets'].map((t) =>
 			db.prepare(`DELETE FROM ${t}`)
@@ -89,13 +93,29 @@ beforeEach(async () => {
 const LOCALES: Locale[] = ['mn-Mong', 'mn-MN', 'en'];
 
 type Req = Omit<AdminRequest, 'db'> & { db?: D1Database };
-const ev = (path: string, r: Req) => adminEvent(path, { db, ...r });
+const ev = (path: string, r: Req) => adminEvent(path, { db, files, ...r });
 
 /** A load's result, the layout's data with it, as the page gets them. */
 async function view(path: string, load: (e: never) => unknown, r: Req) {
 	const { event } = ev(path, r);
 	const layout = layoutLoad(ev(path, r).event);
 	return { ...layout, ...((await load(event)) as object) } as never;
+}
+
+const ASKED = {
+	bichig: { given: toScript('bolud'), father: toScript('dorji') },
+	cyrillic: { given: 'Болд', father: 'Дорж' }
+};
+const PDF = '%PDF-1.7';
+const PNG = String.fromCharCode(0x89) + 'PNG\r\n' + String.fromCharCode(0x1a) + '\n';
+
+/** An editor whose name was checked asks for another, with a file that starts like this. */
+async function asksName(id: number, head = PDF) {
+	await db.prepare("UPDATE users SET verified = '{}' WHERE id = ?").bind(id).run();
+	const file = new File([Uint8Array.from(head, (c) => c.charCodeAt(0))], 'proof');
+	expect(await askForName(db, files, id, ASKED, file)).toEqual({ ok: true });
+	const row = await first<{ id: string }>(db, 'SELECT id FROM name_requests WHERE user_id = ?', id);
+	return row!.id;
 }
 
 const roleOf = async (id: number) =>
@@ -278,6 +298,26 @@ describe('/admin', () => {
 		const eve = (await overviewLoad(ev('/admin', { user: as(EVE) }).event)).overview;
 		expect(eve.awaiting.map((r) => [r.subject, r.firstBy])).toEqual([[REV, ED]]);
 		expect(eve.mine).toEqual([]);
+	});
+
+	it('shows who asks for another name, but not oneself', async () => {
+		await asksName(ED);
+		const asked = async (user: SessionUser) =>
+			(await overviewLoad(ev('/admin', { user }).event)).overview.nameRequests.map(
+				(r) => r.subject
+			);
+		expect(await asked(as(EVE))).toEqual([ED]);
+		expect(await asked(as(OWNER))).toEqual([ED]);
+		expect(await asked(as(ED))).toEqual([]);
+		for (const locale of LOCALES) {
+			const { body } = renderIn(
+				locale,
+				Overview,
+				{ data: await view('/admin', overviewLoad, { user: as(EVE), locale }) } as never,
+				{ path: '/admin' }
+			);
+			expect(body).toMatch(new RegExp(`href="[^"]*/admin/people/${ED}"`));
+		}
 	});
 });
 
@@ -469,6 +509,119 @@ describe('/admin/people/[n]', () => {
 		const d = await load(CARA, as(EVE));
 		expect(d.detail.passkeys).toBe(0);
 		expect(d.detail.resets).toMatchObject([{ actor: ED, reason: 'asked by phone', removed: 1 }]);
+	});
+});
+
+describe('a name asked for with proof', () => {
+	const path = `/admin/people/${ED}`;
+	const params = { n: String(ED) };
+	const load = (user: SessionUser, query = '') =>
+		personLoad(ev(path + query, { user, params }).event);
+	const act = (name: keyof typeof personActions, user: SessionUser, form: Posted) =>
+		post(`${path}?do=${name}&/${name}`, personActions[name], user, form, { user, params });
+	const file = (user: SessionUser | null, of: string, n = ED) => {
+		const { event, headers } = ev(`/admin/people/${n}/proof?of=${of}`, {
+			user,
+			params: { n: String(n) }
+		});
+		return { got: () => proof(event), headers };
+	};
+
+	it('is accepted by another editor, who gives the name and checks it anew', async () => {
+		const request = await asksName(ED);
+		const d = await load(as(EVE), '?do=acceptName');
+		expect(d.step).toBe('acceptName');
+		expect(d.detail.nameRequest).toMatchObject({
+			id: request,
+			type: 'application/pdf',
+			values: { 'cyrillic.given': 'Болд' }
+		});
+		expect((await load(as(ED), '?do=acceptName')).step).toBeNull();
+		expect(await act('acceptName', as(EVE), { request: 'another' })).toMatchObject({
+			kind: 'fail',
+			status: 409,
+			data: { form: 'acceptName', code: 'state' }
+		});
+		expect(await act('acceptName', as(EVE), { request })).toEqual({
+			kind: 'redirect',
+			status: 303,
+			location: `${path}?done=name-changed`
+		});
+		const after = await load(as(EVE), '?done=name-changed&do=acceptName');
+		expect(after).toMatchObject({ done: 'name-changed', step: null });
+		expect(after.detail.person.name).toMatchObject({ cyrillic: ASKED.cyrillic });
+		expect(after.detail.person.verified?.by).toBe(EVE);
+		expect(after.detail.nameRequest).toBeNull();
+	});
+
+	it('is declined with a reason', async () => {
+		const request = await asksName(ED);
+		expect(await act('declineName', as(EVE), { request, reason: ' ' })).toMatchObject({
+			kind: 'fail',
+			status: 400
+		});
+		expect(await act('declineName', as(EVE), { request, reason: 'too dark' })).toEqual({
+			kind: 'redirect',
+			status: 303,
+			location: `${path}?done=cancelled`
+		});
+		const after = await load(as(EVE));
+		expect(after.detail.nameRequest).toBeNull();
+		expect(after.can.decideName).toBe(false);
+	});
+
+	it('shows its document to who decides, and to nobody else', async () => {
+		const request = await asksName(ED);
+		const { got, headers } = file(as(EVE), request);
+		const response = await got();
+		expect(await response.text()).toBe(PDF);
+		expect(response.headers.get('content-type')).toBe('application/pdf');
+		expect(response.headers.get('content-disposition')).toBe('inline');
+		expect(headers['cache-control']).toBe('private, no-store');
+
+		const refused = (user: SessionUser | null, of = request, n = ED) =>
+			answer(() => file(user, of, n).got());
+		expect(await refused(as(REV))).toEqual({ kind: 'error', status: 403 });
+		expect(await refused(as(CARA))).toEqual({ kind: 'error', status: 403 });
+		expect(await refused(null)).toMatchObject({ kind: 'redirect' });
+		expect(await refused(as(EVE, { passkeyFresh: false }))).toMatchObject({
+			kind: 'redirect',
+			location: expect.stringContaining('passkey=1') as string
+		});
+		expect(await refused(as(ED))).toEqual({ kind: 'error', status: 404 });
+		expect(await refused(as(EVE), 'another')).toEqual({ kind: 'error', status: 404 });
+		expect(await refused(as(EVE), request, REV)).toEqual({ kind: 'error', status: 404 });
+		await act('declineName', as(EVE), { request, reason: 'too dark' });
+		expect(await refused(as(EVE))).toEqual({ kind: 'error', status: 404 });
+	});
+
+	it('is laid beside the name in each language, a picture as one and a PDF as a link', async () => {
+		for (const [n, head] of [
+			[ED, PNG],
+			[EVE, PDF]
+		] as const) {
+			const request = await asksName(n, head);
+			const shown = async (locale: Locale, user: SessionUser, query = '') => {
+				const r = { user, locale, params: { n: String(n) } };
+				const data = await view(`/admin/people/${n}${query}`, personLoad, r);
+				return renderIn(locale, Person, { data, form: null } as never, {
+					path: `/admin/people/${n}`
+				}).body;
+			};
+			for (const locale of LOCALES) {
+				const body = await shown(locale, as(OWNER));
+				expect(body).not.toMatch(RAW_INVISIBLE);
+				expect(body).toContain('Болд Дорж');
+				expect(body).toContain(`/admin/people/${n}/proof?of=${request}`);
+				expect(body.includes('<img')).toBe(n === ED);
+				const asked = await shown(locale, as(OWNER), '?do=declineName');
+				expect(asked).toContain('action="?do=declineName&amp;/declineName"');
+				expect(asked).toContain(`name="request" value="${request}"`);
+			}
+			// Without a passkey checked lately the document would not come, so it is not asked for.
+			expect(await shown('en', as(OWNER, { passkeyFresh: false }))).not.toContain('/proof?of=');
+			expect(await shown('en', as(n))).not.toContain('/proof?of=');
+		}
 	});
 });
 

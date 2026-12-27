@@ -288,6 +288,7 @@ const ROMAN = {
 	admin_donePasskeysCleared: 'tülqiγür-i ni usadqaǰu, büqü töqüγeremǰi-eče γarγal-a.', // Түлхүүрийг нь устгаж, бүх төхөөрөмжөөс гаргалаа.
 	admin_doneVerified: 'ner-e-yi silγaγsan γeǰü temdeγlebe.', // Нэрийг шалгасан гэж тэмдэглэлээ.
 	admin_doneUnverified: 'ner-e silγaγsan temdeγ-i čučalaba.', // Нэр шалгасан тэмдгийг цуцаллаа.
+	admin_doneNameChanged: 'ner-e-yi solil-a.', // Нэрийг солилоо.
 	admin_promoteReviewerTitle: 'qinaγči bolγaqu', // Хянагч болгох
 	admin_promoteEditorTitle: 'rēdakht1or bolγaqu', // Редактор болгох
 	admin_pointReviewer:
@@ -336,6 +337,12 @@ const ROMAN = {
 	admin_unverifyTitle: 'ner-e silγaγsan temdeγ-i čučalaqu', // Нэр шалгасан тэмдгийг цуцлах
 	admin_pointUnverify: 'ner-e-yi daqin silγaǰu temdeγleqü qürtel-e rēdakht1or bolǰu čadaqu üγei.', // Нэрийг дахин шалгаж тэмдэглэх хүртэл редактор болж чадахгүй.
 	admin_unverify: 'temdeγ-i čučalaqu', // Тэмдгийг цуцлах
+	admin_requestName: 'ner-e soliqu', // Нэр солих
+	admin_proofOpen: 'alban bičig-i negegekü', // Албан бичгийг нээх
+	admin_pointNameCompare: 'sin-e ner-e alban bičig-tei yaγ taγaraǰu baiγ-a-yi silγaγarai.', // Шинэ нэр албан бичигтэй яг таарч байгааг шалгаарай.
+	admin_pointNameAccept: 'ner-e ni siγud soliγdaǰu, fail-i usadqan-a.', // Нэр нь шууд солигдож, файлыг устгана.
+	admin_pointNameDecline: 'ner-e ni keb-iyer üledeǰü, fail-i usadqan-a. daqin ilegeǰü bolun-a.', // Нэр нь хэвээр үлдэж, файлыг устгана. Дахин илгээж болно.
+	admin_declineNameHint: 'ilegegsen kümün ni ungsin-a. 1000 temdeγ-tü kürtel-e.', // Илгээсэн хүн нь уншина. 1000 тэмдэгт хүртэл.
 	admin_actionsTitle: 'qiǰü bolqu ǰüil', // Хийж болох зүйл
 	admin_noActions: 'ende öγerečileqü ǰüil alaγ-a', // Энд өөрчлөх зүйл алга
 	admin_noActionsSelf: 'ene bol ta. öber-ün-iyen erqe-yi öγerečilen bolqu üγei.', // Энэ бол та. Өөрийнхөө эрхийг өөрчилж болохгүй.
@@ -696,6 +703,7 @@ const ROMAN = {
 	account_inCyrillic: 'khirill-iyer', // Кириллээр
 	account_inLatin: 'latin-iyar', // Латинаар
 	account_errorMissing: 'ner-e-ben bičin-e üü.', // Нэрээ бичнэ үү.
+	account_errorMissingFather: 'ečige-yin ner-e-ben bičin-e üü.', // Эцгийн нэрээ бичнэ үү.
 	account_errorBichig: 'mongγul bičig-iyer bičin-e üü.', // Монгол бичгээр бичнэ үү.
 	account_errorCyrillic: 'khirill-iyer, tomu üsüg-iyer ekileǰü bičin-e üü.', // Кириллээр, том үсгээр эхэлж бичнэ үү.
 	account_errorLatin: 'latin-iyar, tomu üsüg-iyer ekileǰü bičin-e üü.', // Латинаар, том үсгээр эхэлж бичнэ үү.
@@ -724,6 +732,20 @@ const ROMAN = {
 	account_setupSave: 'qadaγalaγad ürgülǰilegülkü', // Хадгалаад үргэлжлүүлэх
 	account_nameTitle: 'ner-e', // Нэр
 	account_nameEdit: 'ner-e ǰasaqu', // Нэр засах
+	account_nameLocked:
+		'ner-e-yi tani alban bičig-tei tulγaǰu silγaγsan. soliqu bol sin-e ner-e-tei alban bičig-ün-iyen ǰiruγ-i qabsurγaγarai. öger-e rēdakht1or silγaγad solin-a.', // Нэрийг тань албан бичигтэй тулгаж шалгасан. Солих бол шинэ нэртэй албан бичгийнхээ зургийг хавсаргаарай. Өөр редактор шалгаад солино.
+	account_proof: 'alban bičig-ün ǰiruγ esebel PDF', // Албан бичгийн зураг эсвэл PDF
+	account_proofHint:
+		'rēgist1ēr-ün d1uγar-iyan qalqalaǰu bolun-a. ǰöbqen rēdakht1or-nar qaran-a. siidümegče usadqan-a.', // Регистрийн дугаараа халхалж болно. Зөвхөн редакторууд харна. Шийдмэгц устгана.
+	account_proofChoose: 'fail songγuqu', // Файл сонгох
+	account_errorProof: 'JPEG, PNG, WebP ǰiruγ esebel PDF qabsurγan-a uu.', // JPEG, PNG, WebP зураг эсвэл PDF хавсаргана уу.
+	account_errorProofSize: 'qamuγ-un yeke-dü-ben 10 MB.', // Хамгийн ихдээ 10 МБ.
+	account_errorSameName: 'odu-yin ner-e-tei tani iǰil bain-a.', // Одоогийн нэртэй тань ижил байна.
+	account_nameSend: 'ilegekü', // Илгээх
+	account_nameSent: 'ilegel-e.', // Илгээлээ.
+	account_nameWaiting: 'sin-e ner-e-yi tani öger-e rēdakht1or silγaqu-yi küliyeǰü bain-a.', // Шинэ нэрийг тань өөр редактор шалгахыг хүлээж байна.
+	account_nameDeclined: 'ner-e soliqu küselte-eče tani tataγalǰaγsan.', // Нэр солих хүсэлтээс тань татгалзсан.
+	account_nameLapsed: '30 qonuγ-tu ken-čü silγaγ-a ügei tula fail-i usadqaγsan. daqin ilegen-e üü.', // 30 хоногт хэн ч шалгаагүй тул файлыг устгасан. Дахин илгээнэ үү.
 	account_save: 'qadaγalaqu', // Хадгалах
 	account_saved: 'qadaγalal-a.', // Хадгаллаа.
 	account_passkeys: 'nebterekü tülkigür', // Нэвтрэх түлхүүр

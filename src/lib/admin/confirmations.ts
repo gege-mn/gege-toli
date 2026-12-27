@@ -22,7 +22,7 @@ export interface Confirmation {
 	/** The role to give, the first of them chosen. */
 	roles?: { label: Label; options: Role[] };
 	/** The open request it answers. */
-	request?: number;
+	request?: number | string;
 	/** Shown but not to be done: the person does not meet what it takes. */
 	barred?: boolean;
 }
@@ -133,6 +133,28 @@ export function actionsOn(can: Abilities): Confirmation[] {
 	}
 	return out;
 }
+
+/** The answers to the name they ask for, `id` its request. */
+export const answersToName = (id: string): Confirmation[] => [
+	{
+		step: 'acceptName',
+		title: m.admin_requestName,
+		does: m.admin_pointNameAccept,
+		points: [m.admin_pointNameCompare, m.admin_pointNameAccept],
+		submit: m.ed_accept,
+		request: id
+	},
+	{
+		step: 'declineName',
+		title: m.admin_declineTitle,
+		does: m.admin_pointNameDecline,
+		points: [m.admin_pointNameDecline],
+		submit: m.admin_decline,
+		danger: true,
+		reason: { hint: m.admin_declineNameHint },
+		request: id
+	}
+];
 
 /** The answers to the request that waits. */
 export function answersTo({ agree, cancel }: Abilities): Confirmation[] {

@@ -26,15 +26,17 @@ import * as setupPage from './setup/+page.server.ts';
 import * as accountPage from './+page.server.ts';
 
 let db: D1Database;
+let files: R2Bucket;
 let dispose: () => Promise<void>;
-beforeAll(async () => ({ db, dispose } = await freshDb()));
+beforeAll(async () => ({ db, files, dispose } = await freshDb()));
 afterAll(() => dispose());
 beforeEach(async () => {
 	await db.batch(
-		['users', 'sessions', 'login_tokens', 'passkeys', 'challenges', 'limits'].map((t) =>
-			db.prepare(`DELETE FROM ${t}`)
+		['users', 'sessions', 'login_tokens', 'passkeys', 'challenges', 'limits', 'name_requests'].map(
+			(t) => db.prepare(`DELETE FROM ${t}`)
 		)
 	);
+	for (const { key } of (await files.list()).objects) await files.delete(key);
 	// Cloudflare's test secret, which this site uses on localhost, passes any token.
 	vi.stubGlobal(
 		'fetch',
@@ -46,7 +48,7 @@ afterEach(() => {
 	vi.restoreAllMocks();
 });
 
-const call = (c: Omit<Call, 'db'>) => routeEvent({ db, ...c });
+const call = (c: Omit<Call, 'db'>) => routeEvent({ db, files, ...c });
 type Loader = (event: never) => unknown;
 const load = (page: { load: unknown }, c: Omit<Call, 'db'>) =>
 	answer(() => (page.load as Loader)(call(c) as never));
@@ -337,11 +339,41 @@ describe('/account/setup', () => {
 			expect.arrayContaining([
 				'script:bichig.given',
 				'script:cyrillic.given',
-				'missing:latin.given'
+				'missing:latin.given',
+				'missing:bichig.father'
 			])
 		);
-		expect(data.errors.some((e) => e.code === 'father-or-family')).toBe(true);
 		expect((await reload(db, person.cookies)).ready).toBe(false);
+	});
+
+	it('takes a given and a father’s name, and leaves the rest for the account page', async () => {
+		const person = await signedInAs(db, 'new@example.com');
+		const r = await act(setupPage, 'default', {
+			path: '/en/account/setup',
+			user: await person.user(),
+			form: {
+				...BICHIG_NAME,
+				'bichig.family': toScript('borjigin'),
+				'bichig.middle': toScript('bolud'),
+				display: 'named',
+				terms: 'yes'
+			}
+		});
+		expect(r).toMatchObject({ kind: 'redirect', status: 303 });
+		expect((await reload(db, person.cookies)).name).toEqual({
+			bichig: { given: BICHIG_NAME['bichig.given'], father: BICHIG_NAME['bichig.father'] }
+		});
+	});
+
+	it('is not a second way to change a name', async () => {
+		const person = await ready('editor@example.com', 'editor');
+		const r = await act(setupPage, 'default', {
+			path: '/en/account/setup',
+			user: person.now,
+			form: { ...BICHIG_NAME, 'bichig.given': toScript('sarangerel'), terms: 'yes' }
+		});
+		expect(r).toMatchObject({ kind: 'redirect', status: 303 });
+		expect((await reload(db, person.cookies)).name).toEqual(person.now.name);
 	});
 
 	it('reads a romanized part when the page ran without JavaScript, and saves all of it', async () => {
@@ -419,6 +451,87 @@ describe('/account', () => {
 		});
 		expect(good).toEqual({ kind: 'data', data: { form: 'name', saved: true } });
 		expect((await reload(db, person.cookies)).name?.bichig.given).toBe(toScript('sarangerel'));
+	});
+
+	describe('of an editor whose name was checked', () => {
+		const other = { ...BICHIG_NAME, 'bichig.given': toScript('sarangerel') };
+		const pdf = () => new File(['%PDF-1.7'], 'id.pdf', { type: 'application/pdf' });
+
+		async function checked() {
+			const person = await ready('editor@example.com', 'editor');
+			await db.prepare("UPDATE users SET verified = '{}' WHERE id = ?").bind(person.id).run();
+			const name = (form: NonNullable<Call['form']>, headers = {}) =>
+				act(accountPage, 'name', { path: '/en/account', user: person.now, form, headers });
+			const shown = async () =>
+				dataOf<{ nameLocked: boolean; nameAsked: unknown }>(
+					await load(accountPage, { path: '/en/account', user: person.now })
+				);
+			return { ...person, name, shown };
+		}
+
+		it('takes another name only with proof, and keeps the old one until it is accepted', async () => {
+			const person = await checked();
+			expect(await person.shown()).toMatchObject({ nameLocked: true, nameAsked: null });
+			expect(await person.name(other)).toMatchObject({
+				kind: 'fail',
+				status: 400,
+				data: { form: 'name', proof: 'proof', values: other, errors: [] }
+			});
+			expect(await person.name({ ...BICHIG_NAME, proof: pdf() })).toMatchObject({
+				data: { proof: 'same' }
+			});
+			expect(await person.name({ 'bichig.given': '', proof: pdf() })).toMatchObject({
+				kind: 'fail',
+				data: { errors: [{ code: 'missing' }, { code: 'father-or-family' }] }
+			});
+			expect((await files.list()).objects).toEqual([]);
+
+			expect(await person.name({ ...other, proof: pdf() })).toEqual({
+				kind: 'data',
+				data: { form: 'name', sent: true }
+			});
+			expect(await person.shown()).toMatchObject({
+				nameLocked: true,
+				values: BICHIG_NAME,
+				nameAsked: { waits: true, reason: null, values: other }
+			});
+			expect((await reload(db, person.cookies)).name).toEqual(person.now.name);
+			expect(await person.name({ ...other, proof: pdf() })).toMatchObject({
+				data: { proof: 'open' }
+			});
+		});
+
+		it('takes it back', async () => {
+			const person = await checked();
+			await person.name({ ...other, proof: pdf() });
+			const back = () =>
+				act(accountPage, 'withdrawName', { path: '/en/account', user: person.now, form: {} });
+			expect(await back()).toEqual({ kind: 'data', data: { form: 'name', withdrawn: true } });
+			expect(await person.shown()).toMatchObject({ nameAsked: null });
+			expect((await files.list()).objects).toEqual([]);
+			expect(await back()).toEqual({
+				kind: 'fail',
+				status: 409,
+				data: { form: 'name', gone: true }
+			});
+		});
+
+		it('does not read a file far too large', async () => {
+			const person = await checked();
+			const event = call({
+				path: '/en/account',
+				user: person.now,
+				form: { ...other, proof: pdf() },
+				headers: { 'content-length': String(50 * 1024 * 1024) }
+			});
+			const read = vi.spyOn(event.request, 'formData');
+			expect(await answer(() => accountPage.actions.name(event as never))).toEqual({
+				kind: 'fail',
+				status: 413,
+				data: { form: 'name', proof: 'too-large' }
+			});
+			expect(read).not.toHaveBeenCalled();
+		});
 	});
 
 	it('switches between named and numbered', async () => {

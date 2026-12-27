@@ -1,5 +1,5 @@
 import type { Cookies } from '@sveltejs/kit';
-import { fullName } from '../../contributors.ts';
+import { fullName, type NamePart } from '../../contributors.ts';
 import type { SessionUser } from '../../session.ts';
 import {
 	challengeId,
@@ -15,7 +15,8 @@ import { dropEndedIpRows, limitSignInEmail, limitSignInIp } from './limits.ts';
 import { isPasskeyRecent } from '../policy.ts';
 import { mailFailure, sendNotice, sendSignInLink, type MailEnv, type Notice } from './mail.ts';
 import { safeNext } from './next.ts';
-import { readName, type NameResult } from './names.ts';
+import { dropProof } from './name-requests.ts';
+import { readName, type FullName, type NameResult, type NameValues } from './names.ts';
 import {
 	authenticationOptions,
 	registrationOptions,
@@ -207,15 +208,20 @@ export async function signOutEverywhere(
 
 // The person's own settings
 
+/** `locked`: the name is a good one, but it takes proof to change to it (`askForName`). */
+export type SetNameResult =
+	NameResult | { ok: false; errors: []; values: NameValues; locked: FullName };
+
 /** Reads and stores the person's name from the setup or account form. */
 export async function setName(
 	db: D1Database,
 	userId: number,
-	input: FormData | Record<string, unknown>
-): Promise<NameResult> {
-	const result = readName(input);
-	if (result.ok) await setUserName(db, userId, result.name);
-	return result;
+	input: FormData | Record<string, unknown>,
+	asked?: readonly NamePart[]
+): Promise<SetNameResult> {
+	const result = readName(input, asked);
+	if (!result.ok || (await setUserName(db, userId, result.name))) return result;
+	return { ok: false, errors: [], values: result.values, locked: result.name };
 }
 
 export async function setDisplay(db: D1Database, userId: number, display: unknown) {
@@ -231,15 +237,15 @@ export const acceptTerms = (db: D1Database, userId: number, now = new Date()) =>
 export type DeleteResult = { ok: true } | Fail<'owner' | 'passkey-needed'>;
 
 /**
- * Deletes the account as the terms describe: the address, sessions, passkeys
- * and pending links go; the number, the name and every contribution stay
+ * Deletes the account as the terms describe: the address, sessions, passkeys,
+ * pending links and a name that waits go; the number, the name and every contribution stay
  * (the licence cannot be withdrawn), shown by number from now on. Signing in
  * with the same address later makes a new contributor. Someone with passkeys
  * confirms one just before, so a stolen session cannot do this. The owner cannot.
  */
 export async function deleteAccount(
 	db: D1Database,
-	env: AuthEnv,
+	env: AuthEnv & { FILES: R2Bucket },
 	cookies: Cookies,
 	user: SessionUser,
 	now = new Date()
@@ -251,7 +257,8 @@ export async function deleteAccount(
 	) {
 		return { ok: false, code: 'passkey-needed' };
 	}
-	await db.batch([
+	const [asked] = await db.batch<{ id: string }>([
+		db.prepare('DELETE FROM name_requests WHERE user_id = ? RETURNING id').bind(user.id),
 		db
 			.prepare(
 				'DELETE FROM login_tokens WHERE email = (SELECT email FROM users WHERE id = ? AND email IS NOT NULL)'
@@ -262,6 +269,7 @@ export async function deleteAccount(
 		db.prepare('DELETE FROM passkeys WHERE user_id = ?').bind(user.id),
 		db.prepare('DELETE FROM challenges WHERE user_id = ?').bind(user.id)
 	]);
+	for (const { id } of asked.results) await dropProof(env.FILES, id);
 	clearSessionCookie(cookies, env.ORIGIN);
 	clearChallengeCookie(cookies, env.ORIGIN);
 	return { ok: true };

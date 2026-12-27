@@ -4,7 +4,7 @@ export const terms: Record<'mn-MN' | 'en', Page> = {
 	'mn-MN': {
 		title: 'Оролцох, ашиглах нөхцөл',
 		description: 'Гэгэ толинд оролцох, толийн өгөгдлийг ашиглах нөхцөл.',
-		updated: '2026-12-24',
+		updated: '2026-12-27',
 		body: `Гэгэ толийг (toli.gege.mn) Монгол Улсад бүртгэлтэй «Лателиэр Гэгэ ХХК» ажиллуулдаг. Бүртгэл үүсгэж оролцвол энэ нөхцөлийг зөвшөөрсөнд тооцно. Өгөгдлийг ашиглахад доорх лиценз үйлчилнэ.
 
 ## Оруулсан зүйл тань
@@ -19,7 +19,7 @@ export const terms: Record<'mn-MN' | 'en', Page> = {
 
 Сольсон даруйд сайт дээр, татаж авах өгөгдөлд 24 цагийн дотор шинэчлэгдэнэ. Өмнө нь татаж авсан хуулбар, GitHub дээрх өмнөх хувилбарт хуучнаараа үлдэнэ. Тэдгээрийг бид буцааж авч чадахгүй.
 
-Жинхэнэ нэрээ бичнэ үү. Редактор болохын өмнө нэрийг тань өөр редактор шалгана.
+Жинхэнэ нэрээ бичнэ үү. Редактор болохын өмнө нэрийг тань өөр редактор шалгана. Түүнээс хойш нэрээ солих бол албан бичиг хэрэгтэй.
 
 ## Түүх үүрд ил
 
@@ -63,7 +63,7 @@ export const terms: Record<'mn-MN' | 'en', Page> = {
 	en: {
 		title: 'Terms of contribution and use',
 		description: 'The terms for contributing to Gege Toli and for using its data.',
-		updated: '2026-12-24',
+		updated: '2026-12-27',
 		body: `Gege Toli (toli.gege.mn) is run by L'Atelier Gege LLC, registered in Mongolia. By creating an account and contributing, you accept these terms. Using the data is covered by its licence, below.
 
 ## What you contribute
@@ -78,7 +78,7 @@ Your contributions carry your legal name or, if you prefer, your contributor num
 
 The switch applies on the site at once and in the next nightly export. Copies already downloaded and earlier versions on GitHub keep what they showed: we cannot recall them.
 
-Write your real name. Before you become an editor, another editor checks it.
+Write your real name. Before you become an editor, another editor checks it. After that, changing it takes an official document.
 
 ## History is public and permanent
 

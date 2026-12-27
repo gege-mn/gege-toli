@@ -6,6 +6,7 @@ import { allowed } from '#lib/server/guard.ts';
 import { personDetail } from '#lib/server/admin/people.ts';
 import { OUTCOMES, STEPS, type Outcome, type Step } from '#lib/admin/steps.ts';
 import { resetPasskeys, setVerified } from '#lib/server/admin/recovery.ts';
+import { acceptName, declineName } from '#lib/server/auth/name-requests.ts';
 import {
 	agreeRequest,
 	block,
@@ -38,6 +39,9 @@ const offered = (a: Abilities, step: Step): boolean => {
 		case 'verify':
 		case 'unverify':
 			return a[step];
+		case 'acceptName':
+		case 'declineName':
+			return a.decideName;
 		default:
 			return a[step] !== null;
 	}
@@ -65,7 +69,8 @@ export const load: PageServerLoad = async (event) => {
 			blocked: p.blockedAt !== null,
 			deleted: p.deleted,
 			verified: p.verified !== null,
-			passkeys: detail.passkeys
+			passkeys: detail.passkeys,
+			asksName: detail.nameRequest !== null
 		},
 		detail.request,
 		detail.eligibility
@@ -108,7 +113,8 @@ type Run = (
 	db: D1Database,
 	me: SessionUser,
 	n: number,
-	f: Record<string, string>
+	f: Record<string, string>,
+	files: R2Bucket
 ) => Promise<Outcome>;
 
 const fromResult = (r: PersonResult, applied: Outcome): Outcome =>
@@ -125,7 +131,8 @@ function act(name: Step, needsReason: boolean, run: Run) {
 		if (needsReason && (f.reason ?? '').trim() === '') {
 			return failure(name, 'invalid', ['reason is required'], f);
 		}
-		const r = await attempt(name, f, () => run(bindings(event).DB, me, n, f));
+		const { DB, FILES } = bindings(event);
+		const r = await attempt(name, f, () => run(DB, me, n, f, FILES));
 		if (!r.ok) return r.failure;
 		redirect(303, localizeAt(event.url, `/admin/people/${n}?done=${r.value}`));
 	};
@@ -179,5 +186,13 @@ export const actions: Actions = {
 	unverify: act('unverify', false, async (db, me, n) => {
 		await setVerified(db, me, n, false);
 		return 'unverified';
+	}),
+	acceptName: act('acceptName', false, async (db, me, n, f, files) => {
+		await acceptName(db, files, me, n, f.request ?? '');
+		return 'name-changed';
+	}),
+	declineName: act('declineName', true, async (db, me, n, f, files) => {
+		await declineName(db, files, me, n, f.request ?? '', { reason: f.reason });
+		return 'cancelled';
 	})
 };

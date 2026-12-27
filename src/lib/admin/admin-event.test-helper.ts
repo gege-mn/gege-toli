@@ -18,11 +18,12 @@ export interface AdminRequest {
 	form?: Record<string, string | readonly string[]>;
 	/** The session cookie's token, which signs the rollback's plan. */
 	session?: string;
+	files?: R2Bucket;
 }
 
 export function adminEvent(
 	path: string,
-	{ db, user, locale = 'mn-Mong', params, form, session = 'session-token' }: AdminRequest
+	{ db, user, locale = 'mn-Mong', params, form, session = 'session-token', files }: AdminRequest
 ) {
 	const event = routeEvent({
 		db,
@@ -31,6 +32,7 @@ export function adminEvent(
 		params,
 		form,
 		user,
+		files,
 		origin: ORIGIN,
 		cookies: new FakeCookies({ [cookieName(SESSION_COOKIE, ORIGIN)]: session })
 	});

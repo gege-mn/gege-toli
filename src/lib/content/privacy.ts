@@ -4,7 +4,7 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 	'mn-MN': {
 		title: 'Нууцлалын бодлого',
 		description: 'Гэгэ толь таны тухай юу хадгалдаг, яагаад, хэр удаан.',
-		updated: '2026-12-24',
+		updated: '2026-12-27',
 		body: `Гэгэ толийг «Лателиэр Гэгэ ХХК» ажиллуулдаг. Сайт таны тухай юу хадгалдаг, яагаад, хэр удаан хадгалдгийг энд бичлээ. Толийг уншиж, хайхад бүртгэл хэрэггүй, таны тухай юу ч хадгалахгүй.
 
 Толинд байгаа хүний нэр бол нэрсийн жагсаалт болохоос хүмүүсийн жагсаалт биш: аль нэр хэнийх болохыг хаана ч бичээгүй.
@@ -14,6 +14,7 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 - **И-мэйл хаяг**: нэвтрэх холбоос илгээхэд л хэрэглэнэ. Хэзээ ч нийтэд харуулахгүй, татаж авах өгөгдөлд оруулахгүй, худалдахгүй. Доорх и-мэйл илгээх үйлчилгээнээс өөр хэнд ч өгөхгүй.
 - **Нэр**: таны бичсэнээр. Нэрээр харагдахыг сонгосон бол оруулсан зүйл, оролцогчийн хуудас, татаж авах өгөгдөлд тань нийтэд харагдана. Дугаараар харагдахыг сонгосон бол нэрийг хадгалсаар байх ч харуулахгүй, өгөгдөлд оруулахгүй.
 - **Бүртгэлийн мэдээлэл**: эрх, бүртгэл үүсгэсэн огноо, нөхцөлийг зөвшөөрсөн огноо, нэрийг тань редактор шалгасан эсэх. Эрх тань солигдвол өөрчлөлтийн бүртгэл, татаж авах өгөгдөлд оролцогчийн дугаартай тань нийтэд харагдана. Дугаараар харагдахыг сонгосон ч ийм байна.
+- **Нэр солих албан бичиг**: нэрээ шалгуулсан редактор нэр солихдоо албан бичгийн зураг эсвэл PDF илгээнэ. Түүнийг зөвхөн бусад редактор харна, нийтэд хэзээ ч харуулахгүй. Регистрийн дугаар зэрэг хэрэггүй хэсгийг нь халхалж болно.
 - **Оруулсан зүйл**: санал, засвар, дэмжлэг, сэтгэгдэл. Эдгээр нийтэд ил, үүрд хадгалагдана ([нөхцөлийг](/terms) үзнэ үү).
 
 ## Нэвтрэх
@@ -58,11 +59,13 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 - Нэвтрэлт: дуусах хүртэл.
 - Нэвтрэх холбоос: хүчингүй болмогц устгана.
 - IP хаяг: нэг өдрийн дотор устгана.
+- Нэр солих албан бичиг: шийдмэгц устгана. Хэн ч шийдээгүй бол 30 хоногийн дотор устгана.
+- Нэр солих хүсэлтээс татгалзсан хариу: 30 хоног.
 - Оруулсан зүйл: үүрд.
 
 ## Хүсэлт
 
-Нэр, нэрээр эсвэл дугаараар харагдахаа бүртгэлийнхээ хуудаснаас өөрөө сольж, бүртгэлээ тэндээс устгаж болно. Таны тухай юу хадгалж байгааг асуух бол [GitHub дээр](https://github.com/gege-mn/gege-toli/issues) бичээрэй. Хувийн мэдээллээ тэнд бүү бичээрэй: юу хүсэж байгаагаа л бичвэл бид хариулж, таныг мөн эсэхийг яаж батлахыг хэлнэ.
+Нэр, нэрээр эсвэл дугаараар харагдахаа бүртгэлийнхээ хуудаснаас өөрөө сольж, бүртгэлээ тэндээс устгаж болно. Нэрээ шалгуулсан редактор нэр солихдоо албан бичиг илгээнэ. Таны тухай юу хадгалж байгааг асуух бол [GitHub дээр](https://github.com/gege-mn/gege-toli/issues) бичээрэй. Хувийн мэдээллээ тэнд бүү бичээрэй: юу хүсэж байгаагаа л бичвэл бид хариулж, таныг мөн эсэхийг яаж батлахыг хэлнэ.
 
 ## Өөрчлөлт
 
@@ -72,7 +75,7 @@ export const privacy: Record<'mn-MN' | 'en', Page> = {
 	en: {
 		title: 'Privacy',
 		description: 'What Gege Toli keeps about you, why, and for how long.',
-		updated: '2026-12-24',
+		updated: '2026-12-27',
 		body: `Gege Toli is run by L'Atelier Gege LLC. This page says what the site keeps about you, why, and for how long. Reading and searching the dictionary needs no account, and nothing about you is kept.
 
 The personal names in the dictionary are a list of names, not of people: nothing in it says who bears them.
@@ -82,6 +85,7 @@ The personal names in the dictionary are a list of names, not of people: nothing
 - **Your email address**: used only to send you sign-in links. It is never shown, never in the downloads, never sold, and given to no one but the email delivery service below.
 - **Your name**: as you write it. If you choose to be shown by name, it is public on your contributions, on your contributor page and in the downloads. If you choose to be shown by number, the name is still kept, but it is not shown or exported.
 - **About the account**: your role, when you joined, when you accepted the terms, and whether an editor has checked your name. If your role changes, the change is public in the log and the downloads under your contributor number, even if you are shown by number.
+- **A document for a new name**: an editor whose name has been checked sends a photo or a PDF of an official document to change it. Only other editors see it, and it is never public. What is not needed, such as your registration number, can be covered.
 - **What you contribute**: suggestions, edits, votes and comments. These are public and kept for good (see the [terms](/terms)).
 
 ## Signing in
@@ -126,11 +130,13 @@ There are no ads, no visitor analytics and no tracking. The site loads no third-
 - A session: until it expires.
 - A sign-in link: deleted once it is no longer valid.
 - IP addresses: deleted within a day.
+- A document for a new name: deleted once the change is decided, or within 30 days if nobody decides.
+- The answer to a change of name that was declined: 30 days.
 - What you contribute: for good.
 
 ## Asking us
 
-You can change your name and whether you are shown by name or by number, and delete your account, yourself on your account page. To ask what we keep about you, write [on GitHub](https://github.com/gege-mn/gege-toli/issues). Do not put personal details there: say what you need, and we will answer and tell you how to show that it is you.
+You can change your name and whether you are shown by name or by number, and delete your account, yourself on your account page. An editor whose name has been checked sends a document to change it. To ask what we keep about you, write [on GitHub](https://github.com/gege-mn/gege-toli/issues). Do not put personal details there: say what you need, and we will answer and tell you how to show that it is you.
 
 ## Changes
 

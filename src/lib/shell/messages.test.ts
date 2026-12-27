@@ -147,11 +147,13 @@ describe('the bichig messages (mn-Mong)', () => {
 	});
 
 	it('pass the linter with no findings', () => {
-		// редактор keeps its second o, as the dictionary writes it (entry 53232).
-		const editor = phrase('rēdakht1or');
-		const other = phrase('rēdakht1ur');
-		for (const key of keys)
-			expect(lint(bichigMessages[key].replaceAll(editor, other)), key).toEqual([]);
+		// редактор keeps its second o, as the dictionary writes it (entry 53232), and дугаар is a word
+		// of its own in регистрийн дугаар (108343), not the ending it is asked about.
+		const known = (text: string) =>
+			text
+				.replaceAll(phrase('rēdakht1or'), phrase('rēdakht1ur'))
+				.replaceAll(phrase('rēgist1ēr-ün d1uγar'), phrase('d1uγar'));
+		for (const key of keys) expect(lint(known(bichigMessages[key])), key).toEqual([]);
 	});
 
 	it('set -тай/-тэй apart by MVS, but in the words written whole', () => {

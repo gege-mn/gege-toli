@@ -36,11 +36,18 @@ const read = (input: FormData | Record<string, unknown>, field: NameField): unkn
 /**
  * Reads a name from the setup or account form (fields `bichig.given`,
  * `cyrillic.father` and so on). Bichig is required; Cyrillic and Latin are
- * optional, but each one given has the same parts as the bichig.
+ * optional, but each one given has the same parts as the bichig. A part the
+ * form does not ask for is passed over.
  */
-export function readName(input: FormData | Record<string, unknown>): NameResult {
+export function readName(
+	input: FormData | Record<string, unknown>,
+	asked: readonly NamePart[] = NAME_PARTS
+): NameResult {
 	const values = Object.fromEntries(
-		NAME_FIELDS.map((f) => [f, normalizePart(f.split('.')[0] as Script, read(input, f))])
+		NAME_FIELDS.map((f) => {
+			const [script, part] = f.split('.') as [Script, NamePart];
+			return [f, asked.includes(part) ? normalizePart(script, read(input, f)) : ''];
+		})
 	) as NameValues;
 	const errors: NameError[] = [];
 	const name: Partial<Record<Script, Name>> = {};
@@ -58,7 +65,11 @@ export function readName(input: FormData | Record<string, unknown>): NameResult 
 		}
 		if (!parts.includes('given')) errors.push({ code: 'missing', field: `${script}.given` });
 		if (!parts.includes('father') && !parts.includes('family')) {
-			errors.push({ code: 'father-or-family', script });
+			errors.push(
+				asked.includes('family')
+					? { code: 'father-or-family', script }
+					: { code: 'missing', field: `${script}.father` }
+			);
 		}
 		name[script] = out as Name;
 	}

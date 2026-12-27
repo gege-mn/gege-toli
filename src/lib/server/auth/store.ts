@@ -72,8 +72,29 @@ export async function findOrCreateUser(
 export const parseName = (text: string | null): Contributor['name'] | null =>
 	text ? (JSON.parse(text) as Contributor['name']) : null;
 
-export const setUserName = (db: D1Database, id: number, name: NonNullable<Contributor['name']>) =>
-	run(db, 'UPDATE users SET name = ? WHERE id = ?', JSON.stringify(name), id);
+/** An editor's name once it has been checked: it changes only with proof (`name-requests.ts`). */
+export const NAME_LOCKED = "role = 'editor' AND verified IS NOT NULL";
+
+/**
+ * Sets the person's name unless it is locked, and says whether it did. A check is of the name it
+ * was made of: another name is an unchecked one.
+ */
+export async function setUserName(
+	db: D1Database,
+	id: number,
+	name: NonNullable<Contributor['name']>
+): Promise<boolean> {
+	const value = JSON.stringify(name);
+	const { meta } = await run(
+		db,
+		`UPDATE users SET name = ?, verified = CASE WHEN name = ? THEN verified END
+		WHERE id = ? AND NOT (${NAME_LOCKED})`,
+		value,
+		value,
+		id
+	);
+	return meta.changes > 0;
+}
 
 export const setUserDisplay = (db: D1Database, id: number, display: 'named' | 'numbered') =>
 	run(db, 'UPDATE users SET display = ? WHERE id = ?', display, id);

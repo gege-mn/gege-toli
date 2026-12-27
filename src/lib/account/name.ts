@@ -36,7 +36,8 @@ export function fieldError(errors: readonly NameError[], field: NameField): Mess
 	const [script, part] = field.split('.') as [Script, string];
 	for (const e of errors) {
 		if ('field' in e && e.field === field) {
-			if (e.code === 'missing') return m.account_errorMissing;
+			if (e.code === 'missing')
+				return part === 'father' ? m.account_errorMissingFather : m.account_errorMissing;
 			if (e.code === 'too-long') return m.account_errorTooLong;
 			return WRONG_SCRIPT[script];
 		}

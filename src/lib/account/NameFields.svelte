@@ -3,8 +3,8 @@
 	// and the bichig, which is what is asked for, comes up beside it as the dictionary spells that
 	// name; a name it lacks is guessed, and says so. Either can be changed for another reading, or
 	// pressed and written by hand on the bichig keyboard, in a dialog. The family and the middle
-	// name, and the name in Latin letters, which few give, are folded. Without JavaScript the
-	// bichig is typed in romanization.
+	// name, which the setup does not ask for, and the name in Latin letters, which few give, are
+	// folded. Without JavaScript the bichig is typed in romanization.
 	import { onMount, untrack } from 'svelte';
 	import { romanize } from '#lib/bichig/roman.ts';
 	import { NAME_PARTS, type NamePart, type Script } from '#lib/contributors.ts';
@@ -33,16 +33,21 @@
 	type Props = {
 		/** The name as it is in the fields, for whoever shows it elsewhere. */
 		typed?: NameValues;
-		/** What the server last said: the stored name, or what was sent and refused. */
-		values: NameValues;
+		/** The name as it is stored, each bichig with the Cyrillic it goes with. */
+		stored: NameValues;
+		/** What was sent in its place and refused, and why. */
+		sent?: NameValues;
 		errors?: readonly NameError[];
+		/** The parts of the name it asks for. */
+		parts?: readonly NamePart[];
 	};
 
-	let { typed = $bindable(), values, errors = [] }: Props = $props();
+	let { typed = $bindable(), stored, sent, errors = [], parts = NAME_PARTS }: Props = $props();
 
 	const id = $props.id();
 	const vertical = isVertical();
 
+	const values = $derived(sent ?? stored);
 	const fields = $derived.by(() => {
 		const state = $state({ ...values });
 		return state;
@@ -105,25 +110,43 @@
 	/** The reading that stands for a part now, unless it was stored or written by hand. */
 	const source = (part: NamePart) =>
 		readings[part]?.find((one) => one.script === fields[`bichig.${part}`]);
+	/** The stored bichig stands, and another name is typed for it: it may be that of the old one. */
+	const doubtful = (part: NamePart) => {
+		const [cyrillic, bichig] = [`cyrillic.${part}`, `bichig.${part}`] as const;
+		const stands = fields[bichig] !== '' && fields[bichig] === stored[bichig];
+		return stands && fields[cyrillic].trim() !== '' && fields[cyrillic] !== stored[cyrillic];
+	};
 	/**
 	 * What is sent for a part: not the reading of what was typed before, while the new one is still
 	 * to come. The server then misses it, and nobody has the bichig of another name.
 	 */
 	const given = (part: NamePart) =>
-		source(part) && read[part] !== fields[`cyrillic.${part}`] ? '' : fields[`bichig.${part}`];
+		read[part] !== fields[`cyrillic.${part}`] && (source(part) || doubtful(part))
+			? ''
+			: fields[`bichig.${part}`];
 	const others = (part: NamePart) =>
 		(readings[part] ?? []).filter((one) => one.script !== fields[`bichig.${part}`]).slice(0, 3);
 
 	function reader(part: NamePart) {
-		const latest = new Latest(readingsOf);
+		const latest = new Latest((cyrillic: string, signal: AbortSignal) =>
+			Promise.all([
+				readingsOf(cyrillic, signal),
+				readingsOf(doubtful(part) ? stored[`cyrillic.${part}`] : '', signal)
+			])
+		);
 		async function ask(cyrillic: string) {
-			const found = await latest.ask(cyrillic);
-			if (found === null) return;
-			// What was stored or written by hand stays, and the reading is then one to choose.
-			const follows = fields[`bichig.${part}`] === '' || source(part) !== undefined;
+			const answer = await latest.ask(cyrillic);
+			if (answer === null) return;
+			const [found, before] = answer;
+			// A reading gives way to that of the new name, a stored one too. What was written by hand
+			// stays, and the reading is then one to choose.
+			const stands = fields[`bichig.${part}`];
+			const follows = !stands || !!source(part) || before.some((one) => one.script === stands);
 			readings = { ...readings, [part]: found };
 			read = { ...read, [part]: cyrillic };
-			if (follows) fields[`bichig.${part}`] = found[0]?.script ?? '';
+			if (!follows) return;
+			const own = cyrillic === stored[`cyrillic.${part}`] ? stored[`bichig.${part}`] : '';
+			fields[`bichig.${part}`] = own || (found[0]?.script ?? '');
 		}
 		return debounce((cyrillic: string) => void ask(cyrillic), 160);
 	}
@@ -150,6 +173,7 @@
 		writing = false;
 	}
 
+	const ORDER = ['given', 'father', 'family', 'middle'] as const;
 	const EXAMPLE: Record<NamePart, string> = {
 		given: 'Болд',
 		middle: 'Энх',
@@ -257,15 +281,17 @@
 		{@render pair('father')}
 	</div>
 	<div class="few">
-		<Fold title={m.account_moreNames} open={inUse(['bichig', 'cyrillic'], ['family', 'middle'])}>
-			<div class="pairs">
-				{@render pair('family')}
-				{@render pair('middle')}
-			</div>
-		</Fold>
-		<Fold title={m.account_inLatin} open={inUse(['latin'], NAME_PARTS)}>
+		{#if parts.includes('family')}
+			<Fold title={m.account_moreNames} open={inUse(['bichig', 'cyrillic'], ['family', 'middle'])}>
+				<div class="pairs">
+					{@render pair('family')}
+					{@render pair('middle')}
+				</div>
+			</Fold>
+		{/if}
+		<Fold title={m.account_inLatin} open={inUse(['latin'], parts)}>
 			<div class="latin">
-				{#each ['given', 'father', 'family', 'middle'] as const as part (part)}
+				{#each ORDER.filter((part) => parts.includes(part)) as part (part)}
 					{@render text('latin', part)}
 				{/each}
 			</div>

@@ -5,6 +5,8 @@ export const NAME_PARTS = ['given', 'middle', 'father', 'family'] as const;
 
 export type Script = (typeof SCRIPTS)[number];
 export type NamePart = (typeof NAME_PARTS)[number];
+/** The parts asked for as one signs up; the others are added from the account page. */
+export const SETUP_PARTS = ['given', 'father'] as const satisfies readonly NamePart[];
 export type Name = { given: string } & Partial<Record<Exclude<NamePart, 'given'>, string>>;
 
 export interface Contributor {

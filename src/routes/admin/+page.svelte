@@ -1,7 +1,7 @@
 <script lang="ts">
-	// The admin overview: what waits for this editor (requests another editor started), their own
-	// requests, the people who could be promoted, how many people hold each role, and the latest
-	// role changes.
+	// The admin overview: what waits for this editor (requests another editor started, and the
+	// names other editors ask for), their own requests, the people who could be promoted, how many
+	// people hold each role, and the latest role changes.
 	import Facts from '#lib/admin/Facts.svelte';
 	import { THRESHOLD } from '#lib/admin/labels.ts';
 	import PersonName from '#lib/admin/PersonName.svelte';
@@ -19,12 +19,14 @@
 	import Panels from '#lib/ui/Panels.svelte';
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
+	import When from '#lib/ui/When.svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
 	const vertical = isVertical();
 	const o = $derived(data.overview);
+	const waiting = $derived(o.awaiting.length + o.nameRequests.length);
 	const people = $derived([
 		{ label: m.admin_filterAll, count: o.people.total, href: localize('/admin/people') },
 		...[
@@ -44,18 +46,25 @@
 
 <Seo title={m.seo_adminTitle()} path="/admin" index={false} />
 
-{#snippet requests(list: RoleRequest[])}
-	<Rows>
-		{#each list as request (request.id)}
-			<li>
-				<RequestItem {request} names={o.names}>
-					<a class="open" href={localize(`/admin/people/${request.subject}`)}>
-						<Text of={m.admin_open} />
-					</a>
-				</RequestItem>
-			</li>
-		{/each}
-	</Rows>
+{#snippet role(request: RoleRequest)}
+	<li>
+		<RequestItem {request} names={o.names}>
+			<a class="open" href={localize(`/admin/people/${request.subject}`)}>
+				<Text of={m.admin_open} />
+			</a>
+		</RequestItem>
+	</li>
+{/snippet}
+
+{#snippet newName(request: (typeof o.nameRequests)[number])}
+	<li class="new-name">
+		<PersonName id={request.subject} name={o.names[request.subject]} />
+		<Text of={m.admin_requestName} />
+		<span class="dim"><When at={request.createdAt} /></span>
+		<a class="open" href={localize(`/admin/people/${request.subject}`)}>
+			<Text of={m.admin_open} />
+		</a>
+	</li>
 {/snippet}
 
 {#snippet many(count: number)}
@@ -64,13 +73,16 @@
 
 <div class={[vertical ? 'v' : 'h']}>
 	<Panels small>
-		<Panel title={m.admin_awaitingTitle} class={o.awaiting.length > 0 ? 'asked' : 'empty'}>
-			{#snippet aside()}{@render many(o.awaiting.length)}{/snippet}
-			{#if o.awaiting.length === 0}
+		<Panel title={m.admin_awaitingTitle} class={waiting > 0 ? 'asked' : 'empty'}>
+			{#snippet aside()}{@render many(waiting)}{/snippet}
+			{#if waiting === 0}
 				<EmptyState quiet title={m.admin_awaitingEmpty} />
 			{:else}
 				<p class="hint"><Text of={m.admin_awaitingHint} /></p>
-				{@render requests(o.awaiting)}
+				<Rows>
+					{#each o.awaiting as request (request.id)}{@render role(request)}{/each}
+					{#each o.nameRequests as request (request.subject)}{@render newName(request)}{/each}
+				</Rows>
 			{/if}
 		</Panel>
 
@@ -78,7 +90,9 @@
 			<Panel title={m.admin_mineTitle} class="asked">
 				{#snippet aside()}{@render many(o.mine.length)}{/snippet}
 				<p class="hint"><Text of={m.admin_mineHint} /></p>
-				{@render requests(o.mine)}
+				<Rows>
+					{#each o.mine as request (request.id)}{@render role(request)}{/each}
+				</Rows>
 			</Panel>
 		{/if}
 
@@ -149,7 +163,12 @@
 		color: var(--color-ink);
 	}
 
+	.dim {
+		color: var(--color-dim);
+	}
+
 	.candidate,
+	.new-name,
 	.lack {
 		display: flex;
 		flex-wrap: wrap;
@@ -184,7 +203,7 @@
 		--basis: 10rem;
 	}
 
-	.v :is(.hint, .candidate) {
+	.v :is(.hint, .candidate, .new-name) {
 		font-size: 1.1875rem;
 	}
 
@@ -192,16 +211,15 @@
 		--down: 14rem;
 	}
 
-	.v :is(.hint, .candidate) :global(.mongol) {
+	.v :is(.hint, .candidate, .new-name) :global(.mongol) {
 		--leading: 1.35;
 	}
 
-	.v .candidate,
-	.v .lack {
+	.v :is(.candidate, .new-name, .lack) {
 		align-items: flex-start;
 	}
 
-	.v .candidate {
+	.v :is(.candidate, .new-name) {
 		gap: 0.75rem 1.25rem;
 	}
 </style>

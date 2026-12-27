@@ -44,6 +44,7 @@ const TABLES = [
 	'comments',
 	'role_requests',
 	'blocks',
+	'name_requests',
 	'limits'
 ];
 

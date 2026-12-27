@@ -1,5 +1,12 @@
 import { fail, redirect } from '@sveltejs/kit';
 import { nameInput } from '#lib/server/account.ts';
+import {
+	askForName,
+	nameLocked,
+	nameRequestOf,
+	PROOF_MAX_BYTES,
+	withdrawName
+} from '#lib/server/auth/name-requests.ts';
 import { nameValues } from '#lib/server/auth/names.ts';
 import {
 	deleteAccount,
@@ -26,12 +33,25 @@ export const load: PageServerLoad = async (event) => {
 	const redirectTo = nextOf(event.url);
 	if (check && user.passkeyFresh && redirectTo) redirect(303, redirectTo);
 	const env = bindings(event);
-	const passkeys = await listPasskeys(env.DB, user.id);
+	const [passkeys, locked, asked] = await Promise.all([
+		listPasskeys(env.DB, user.id),
+		nameLocked(env.DB, user.id),
+		nameRequestOf(env.DB, user.id)
+	]);
 	return {
 		number: user.id,
 		role: user.role,
 		display: user.display,
 		values: nameValues(user.name ?? null),
+		/** An editor's name that has been checked changes only with proof, a file no larger than this. */
+		nameLocked: locked,
+		proofMax: PROOF_MAX_BYTES,
+		/** The name they asked for with it: it waits, or was declined (`reason`), or nobody decided. */
+		nameAsked: asked && {
+			values: nameValues(asked.name),
+			waits: asked.closedAt === null,
+			reason: asked.reason
+		},
 		passkeys: passkeys.map((p) => ({
 			id: p.id,
 			name: p.name,
@@ -48,17 +68,31 @@ export const load: PageServerLoad = async (event) => {
 	};
 };
 
+/** What the rest of the name form comes to, beside the file. */
+const FORM_MAX_BYTES = 64 * 1024;
+
 export const actions: Actions = {
 	name: async (event) => {
 		const user = ready(event);
-		const result = await setName(
-			bindings(event).DB,
-			user.id,
-			nameInput(await event.request.formData())
-		);
-		if (!result.ok)
-			return fail(400, { form: 'name', values: result.values, errors: result.errors });
-		return { form: 'name', saved: true };
+		const { DB, FILES } = bindings(event);
+		// A file this large is not read at all: what was typed cannot be given back then.
+		if (Number(event.request.headers.get('content-length')) > PROOF_MAX_BYTES + FORM_MAX_BYTES)
+			return fail(413, { form: 'name', proof: 'too-large' });
+		const form = await event.request.formData();
+		const result = await setName(DB, user.id, nameInput(form));
+		if (result.ok) return { form: 'name', saved: true };
+		const { values, errors } = result;
+		if (!('locked' in result)) return fail(400, { form: 'name', values, errors });
+		const asked = await askForName(DB, FILES, user.id, result.locked, form.get('proof'));
+		if (!asked.ok) return fail(400, { form: 'name', values, errors, proof: asked.code });
+		return { form: 'name', sent: true };
+	},
+
+	withdrawName: async (event) => {
+		const user = ready(event);
+		const { DB, FILES } = bindings(event);
+		if (!(await withdrawName(DB, FILES, user.id))) return fail(409, { form: 'name', gone: true });
+		return { form: 'name', withdrawn: true };
 	},
 
 	display: async (event) => {

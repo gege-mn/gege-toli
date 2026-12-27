@@ -20,8 +20,8 @@ export interface Call {
 	/** Puts `path` in this language and makes it the page's. */
 	locale?: Locale;
 	params?: Record<string, string>;
-	/** Posts this form; a list posts each of its values. */
-	form?: Record<string, string | readonly string[]>;
+	/** Posts this form; a list posts each of its values. With a file it goes as a browser sends one. */
+	form?: Record<string, string | File | readonly string[]>;
 	/** The form action, such as `vote`, put in the address as SvelteKit does. */
 	action?: string;
 	json?: unknown;
@@ -48,9 +48,11 @@ export function routeEvent(call: Call): RouteEvent {
 	const headers = new Headers(call.headers);
 	let body: BodyInit | undefined;
 	if (call.form) {
-		const form = new URLSearchParams();
+		const filed = Object.values(call.form).some((v) => v instanceof File);
+		const form = filed ? new FormData() : new URLSearchParams();
 		for (const [k, v] of Object.entries(call.form)) {
-			for (const one of typeof v === 'string' ? [v] : v) form.append(k, one);
+			if (v instanceof File) (form as FormData).append(k, v);
+			else for (const one of typeof v === 'string' ? [v] : v) form.append(k, one);
 		}
 		body = form;
 	} else if (call.json !== undefined) {

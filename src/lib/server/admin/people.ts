@@ -1,5 +1,12 @@
 import type { Contributor } from '../../contributors.ts';
 import { ROLES, type Role } from '../../session.ts';
+import {
+	nameRequestOf,
+	openNameRequests,
+	type NameRequest,
+	type ProofType
+} from '../auth/name-requests.ts';
+import { nameValues, type NameValues } from '../auth/names.ts';
 import { all, first, page, type Page, type Value } from '../db.ts';
 import { eligibility, type ContributorStats, type Eligibility } from '../policy.ts';
 import {
@@ -239,8 +246,17 @@ export interface PersonDetail {
 	eligibility: Eligibility;
 	/** The open request about them, if any. */
 	request: RoleRequest | null;
+	/** The name they ask for with proof, if one waits. */
+	nameRequest: { id: string; type: ProofType; createdAt: string; values: NameValues } | null;
 	names: Record<number, Name>;
 }
+
+const shownRequest = ({ id, type, createdAt, name }: NameRequest) => ({
+	id,
+	type,
+	createdAt,
+	values: nameValues(name)
+});
 
 export async function personDetail(
 	db: D1Database,
@@ -249,14 +265,15 @@ export async function personDetail(
 ): Promise<PersonDetail | null> {
 	const person = await getPerson(db, id);
 	if (!person) return null;
-	const [passkeys, roles, blocks, resets, stats, promotion, request] = await Promise.all([
+	const [passkeys, roles, blocks, resets, stats, promotion, request, asked] = await Promise.all([
 		first<{ n: number }>(db, 'SELECT COUNT(*) AS n FROM passkeys WHERE user_id = ?', id),
 		roleHistory(db, id),
 		blockHistory(db, id),
 		passkeyResets(db, id),
 		profileStats(db, id),
 		contributorStats(db, id),
-		openRequests(db).then((list) => list.find((r) => r.subject === id) ?? null)
+		openRequests(db).then((list) => list.find((r) => r.subject === id) ?? null),
+		nameRequestOf(db, id)
 	]);
 	const names = await namesOf(db, [
 		...roles.flatMap((r) => [r.actor, r.first]),
@@ -275,6 +292,7 @@ export async function personDetail(
 		promotion,
 		eligibility: promotion ? eligibility(promotion, now) : { next: null },
 		request,
+		nameRequest: asked?.closedAt === null ? shownRequest(asked) : null,
 		names
 	};
 }
@@ -285,6 +303,8 @@ export interface Overview {
 	people: RoleCounts & { total: number; blocked: number };
 	/** Requests another editor started, which this one may agree to or decline. */
 	awaiting: RoleRequest[];
+	/** The other editors who ask for another name, and when they did. */
+	nameRequests: { subject: number; createdAt: string }[];
 	/** This editor's own requests, waiting for someone else. */
 	mine: RoleRequest[];
 	recent: RoleChange[];
@@ -295,14 +315,15 @@ export interface Overview {
 const OVERVIEW_CANDIDATES = 20;
 
 export async function overview(db: D1Database, viewer: number, now: Date): Promise<Overview> {
-	const [counts, requests, recent, candidates] = await Promise.all([
+	const [counts, requests, recent, candidates, asked] = await Promise.all([
 		all<{ role: string; n: number; blocked: number }>(
 			db,
 			'SELECT role, COUNT(*) AS n, SUM(blocked_at IS NOT NULL) AS blocked FROM users GROUP BY role'
 		),
 		openRequests(db),
 		recentRoleChanges(db),
-		promotionCandidates(db, now)
+		promotionCandidates(db, now),
+		openNameRequests(db)
 	]);
 	const people = { contributor: 0, reviewer: 0, editor: 0, owner: 0, total: 0, blocked: 0 };
 	for (const c of counts) {
@@ -313,10 +334,14 @@ export async function overview(db: D1Database, viewer: number, now: Date): Promi
 	const shown = candidates.slice(0, OVERVIEW_CANDIDATES);
 	const awaiting = requests.filter((r) => r.firstBy !== viewer);
 	const mine = requests.filter((r) => r.firstBy === viewer);
+	const nameRequests = asked
+		.filter((r) => r.subject !== viewer)
+		.map(({ subject, createdAt }) => ({ subject, createdAt }));
 	const names = await namesOf(db, [
 		...requests.flatMap((r) => [r.subject, r.firstBy]),
+		...nameRequests.map((r) => r.subject),
 		...recent.flatMap((r) => [r.subject, r.actor, r.first])
 	]);
 	for (const c of shown) names[c.id] = c.name;
-	return { people, awaiting, mine, recent, candidates: shown, names };
+	return { people, awaiting, nameRequests, mine, recent, candidates: shown, names };
 }

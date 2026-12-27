@@ -36,8 +36,9 @@ import {
 } from './store.ts';
 
 let db: D1Database;
+let files: R2Bucket;
 let dispose: () => Promise<void>;
-beforeAll(async () => ({ db, dispose } = await freshDb()));
+beforeAll(async () => ({ db, files, dispose } = await freshDb()));
 afterAll(() => dispose());
 beforeEach(async () => {
 	await db.batch(
@@ -364,11 +365,12 @@ describe('cleanup', () => {
 		await limitSignInEmail(db, 'b@example.com', '1.2.3.4', later(31 * DAY));
 
 		const now = later(31 * DAY);
-		expect(await cleanup({ DB: db }, now)).toEqual({
+		expect(await cleanup({ DB: db, FILES: files }, now)).toEqual({
 			loginTokens: 2,
 			sessions: 1,
 			challenges: 1,
-			limits: 4
+			limits: 4,
+			proofs: 0
 		});
 		expect(await peekLoginToken(db, oldLink, T0)).toBe(false);
 		expect(await peekLoginToken(db, newLink, later(DAY))).toBe(false);

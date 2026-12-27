@@ -4,7 +4,13 @@
 	// their role and block history. An action (`?do=`) opens its confirmation on a panel right under
 	// who they are, which says what will happen and asks why, and works without JavaScript.
 	import Confirm from '#lib/admin/Confirm.svelte';
-	import { actionsOn, answersTo, type Confirmation } from '#lib/admin/confirmations.ts';
+	import OwnName from '#lib/account/OwnName.svelte';
+	import {
+		actionsOn,
+		answersTo,
+		answersToName,
+		type Confirmation
+	} from '#lib/admin/confirmations.ts';
 	import Facts from '#lib/admin/Facts.svelte';
 	import FreeText from '#lib/admin/FreeText.svelte';
 	import { THRESHOLD, THRESHOLDS_FOR } from '#lib/admin/labels.ts';
@@ -28,7 +34,7 @@
 	import Seo from '#lib/ui/Seo.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import When from '#lib/ui/When.svelte';
-	import type { Message } from '#lib/ui/words.ts';
+	import { spoken, type Message } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -42,7 +48,12 @@
 	const open = (step: Step) => `${here}?do=${step}`;
 	const actions = $derived(actionsOn(can));
 	const answers = $derived(answersTo(can));
-	const asked = $derived([...answers, ...actions].find((it) => it.step === data.step));
+	const nameAnswers = $derived(
+		can.decideName && d.nameRequest ? answersToName(d.nameRequest.id) : []
+	);
+	const asked = $derived(
+		[...answers, ...nameAnswers, ...actions].find((it) => it.step === data.step)
+	);
 
 	const DONE: Record<Outcome, Message> = {
 		promoted: m.admin_donePromoted,
@@ -55,7 +66,8 @@
 		cancelled: m.admin_doneCancelled,
 		'passkeys-cleared': m.admin_donePasskeysCleared,
 		verified: m.admin_doneVerified,
-		unverified: m.admin_doneUnverified
+		unverified: m.admin_doneUnverified,
+		'name-changed': m.admin_doneNameChanged
 	};
 
 	const next = $derived(d.eligibility.next);
@@ -157,6 +169,36 @@
 						</div>
 					{/if}
 				</RequestItem>
+			</Panel>
+		{/if}
+
+		{#if d.nameRequest}
+			{@const proof = `${here}/proof?of=${d.nameRequest.id}`}
+			<Panel title={m.admin_requestName} level={3} class="wide with-proof">
+				{#snippet aside()}
+					<span class="dim"><When at={d.nameRequest!.createdAt} /></span>
+				{/snippet}
+				<div class="new-name">
+					<OwnName values={d.nameRequest.values} />
+					{#if nameAnswers.length > 0}
+						{#if fresh && d.nameRequest.type === 'application/pdf'}
+							<Button label={m.admin_proofOpen} href={proof} target="_blank" icon="book" />
+						{:else if fresh}
+							<a class="proof" href={proof} target="_blank">
+								<img src={proof} alt={spoken(m.admin_proofOpen)} />
+							</a>
+						{/if}
+						<div class="answers">
+							{#each nameAnswers as it (it.step)}
+								<Button
+									label={it.submit}
+									href={open(it.step)}
+									variant={it.step === 'acceptName' && !asked ? 'primary' : undefined}
+								/>
+							{/each}
+						</div>
+					{/if}
+				</div>
 			</Panel>
 		{/if}
 
@@ -363,6 +405,21 @@
 		color: var(--color-acc);
 	}
 
+	.new-name {
+		display: grid;
+		justify-items: start;
+		gap: 1.25rem;
+	}
+
+	/* As large before it has come as after, so nothing moves. */
+	.proof img {
+		display: block;
+		width: 100%;
+		height: 24rem;
+		object-fit: contain;
+		object-position: left top;
+	}
+
 	.blocked,
 	.actions,
 	.thresholds {
@@ -461,6 +518,10 @@
 		--share: 2;
 	}
 
+	.v :global(.with-proof) {
+		--basis: 34rem;
+	}
+
 	.v :global(.brief) {
 		--basis: 13rem;
 	}
@@ -468,6 +529,23 @@
 	.v :global(.panels) {
 		--beside: 18rem;
 		--beside-share: 2;
+	}
+
+	/* The document stands beside the name; what is pressed comes last, down at the right. */
+	.v .new-name {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: 1rem 1.5rem;
+	}
+
+	.v .proof {
+		width: 17rem;
+	}
+
+	.v .new-name .answers {
+		align-self: flex-end;
+		margin-left: auto;
 	}
 
 	.v .blocked,

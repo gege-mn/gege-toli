@@ -525,6 +525,8 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await press(page, edit.locator('button[type="submit"]').last());
 			await lands(page, edit.locator('.field:has([aria-invalid="true"])'));
 			await family.fill('Боржигид');
+			// The bichig stored with the old spelling gives way, after a refusal too.
+			await expect(edit.locator('input[name="bichig.family"]')).toHaveValue(/^(?!ᠪᠣᠷᠵᠢᠭᠢᠨ$)./);
 			await press(page, edit.locator('button[type="submit"]').last());
 			await lands(page, success(page));
 			await expect(edit).toBeHidden();
@@ -537,6 +539,76 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await press(page, display.locator('button[type="submit"]'));
 			await lands(page, success(page));
 			await expect(display.locator('input[name="display"]').last()).toBeChecked();
+		}
+	},
+	{
+		id: 'a checked name, changed with proof once another editor accepts it',
+		run: async ({ page, open }) => {
+			const me = person('editor');
+			const name = {
+				bichig: { given: toScript('batu'), father: toScript('dorji') },
+				cyrillic: { given: 'Бат', father: 'Дорж' }
+			};
+			db.prepare("UPDATE users SET name = ?, verified = '{}' WHERE id = ?").run(
+				JSON.stringify(name),
+				me.id
+			);
+			await open('/account', me);
+			const edit = page.locator('main form[action="?/name"]');
+			const send = edit.locator('button[type="submit"]').last();
+			const back = page.locator('main form[action="?/withdrawName"]');
+			const document = edit.locator('input[name="proof"]');
+			const field = edit.locator('.field:has(input[name="proof"])');
+			const pdf = { name: 'id.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.7') };
+			const rename = async () => {
+				await unfold(page, 'form[action="?/name"]');
+				// The bichig was the dictionary's for the old name, so it is that of the new one now.
+				await edit.locator('input[name="cyrillic.given"]').fill('Болд');
+				await expect(edit.locator('input[name="bichig.given"]')).toHaveValue(toScript('bolud'));
+			};
+			await rename();
+			await refused(send);
+			await lands(page, field);
+			await document.setInputFiles({ ...pdf, name: 'id.txt', mimeType: 'text/plain' });
+			await refused(send);
+			await lands(page, field);
+			// Named as a picture and not one: only the server can tell, and only of that file.
+			await document.setInputFiles({
+				...pdf,
+				name: 'id.png',
+				mimeType: 'image/png',
+				buffer: Buffer.from('?')
+			});
+			await expect(document).not.toHaveAttribute('aria-invalid');
+			await press(page, send);
+			await lands(page, field);
+			await expect(document).toHaveAttribute('aria-invalid', 'true');
+			await document.setInputFiles(pdf);
+			await expect(document).not.toHaveAttribute('aria-invalid');
+			await press(page, send);
+			await lands(page, success(page));
+			await expect(edit).toHaveCount(0);
+
+			await press(page, back.locator('button[type="submit"]'));
+			await lands(page, success(page));
+			await expect(back).toHaveCount(0);
+			await rename();
+			await document.setInputFiles(pdf);
+			await press(page, send);
+			await expect(back).toHaveCount(1);
+
+			await open(`/admin/people/${me.id}`, person('editor'));
+			await page.locator('main a[href$="?do=acceptName"]').click();
+			const confirm = page.locator('main .confirm');
+			await lands(page, confirm);
+			await press(page, confirm.locator('button[type="submit"]'));
+			await expect(page).toHaveURL(/done=name-changed/);
+			await lands(page, success(page));
+			const now = db.prepare('SELECT name FROM users WHERE id = ?').get(me.id) as { name: string };
+			expect(JSON.parse(now.name)).toEqual({
+				bichig: { ...name.bichig, given: toScript('bolud') },
+				cyrillic: { ...name.cyrillic, given: 'Болд' }
+			});
 		}
 	},
 	{

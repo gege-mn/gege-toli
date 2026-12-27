@@ -9,6 +9,7 @@ import { CHALLENGE_COOKIE, SESSION_COOKIE } from './cookies.ts';
 import { ownerEmailSql } from './email.ts';
 import { loadUserAt } from './hook.ts';
 import { sendSignInLink } from './mail.ts';
+import { askForName } from './name-requests.ts';
 import {
 	acceptTerms,
 	beginPasskeyCheck,
@@ -32,16 +33,20 @@ import {
 import { blockUser } from './store.ts';
 
 const ORIGIN = 'http://localhost:5173';
-const env: AuthEnv = { ORIGIN };
+let env: AuthEnv & { FILES: R2Bucket };
 
 let db: D1Database;
 let dispose: () => Promise<void>;
-beforeAll(async () => ({ db, dispose } = await freshDb()));
+beforeAll(async () => {
+	const fresh = await freshDb();
+	({ db, dispose } = fresh);
+	env = { ORIGIN, FILES: fresh.files };
+});
 afterAll(() => dispose());
 beforeEach(async () => {
 	await db.batch(
-		['users', 'sessions', 'login_tokens', 'passkeys', 'challenges', 'limits'].map((t) =>
-			db.prepare(`DELETE FROM ${t}`)
+		['users', 'sessions', 'login_tokens', 'passkeys', 'challenges', 'limits', 'name_requests'].map(
+			(t) => db.prepare(`DELETE FROM ${t}`)
 		)
 	);
 	await db
@@ -367,6 +372,32 @@ describe('settings', () => {
 		});
 		expect(await loadUserAt(event, new Date())).toMatchObject({ ready: true });
 	});
+
+	it('does not set an editor’s name that has been checked, but says which it would be', async () => {
+		await signIn('a@example.com');
+		const input = {
+			'bichig.given': toScript('bolud'),
+			'bichig.father': toScript('dorji')
+		};
+		await db
+			.prepare(
+				"UPDATE users SET role = 'editor', name = ?, verified = '{}', terms_at = 'now' WHERE id = 2"
+			)
+			.bind(JSON.stringify({ bichig: { given: toScript('bayar'), father: toScript('dorji') } }))
+			.run();
+		const { name: before } = (await first<{ name: string }>(
+			db,
+			'SELECT name FROM users WHERE id = 2'
+		))!;
+		expect(await setName(db, 2, input)).toMatchObject({
+			ok: false,
+			errors: [],
+			values: input,
+			locked: { bichig: { given: toScript('bolud') } }
+		});
+		expect(await setName(db, 2, { 'bichig.given': 'Bolud' })).not.toHaveProperty('locked');
+		expect(await first(db, 'SELECT name FROM users WHERE id = 2')).toEqual({ name: before });
+	});
 });
 
 describe('sign out', () => {
@@ -645,6 +676,19 @@ describe('deleteAccount', () => {
 
 		const again = await signIn('a@example.com');
 		expect(again.result).toMatchObject({ ok: true, userId: 3, created: true });
+	});
+
+	it('takes the name that waits with it, and its proof', async () => {
+		const { cookies, user } = await signIn('a@example.com');
+		await setName(db, 2, { 'bichig.given': toScript('bayar'), 'bichig.father': toScript('dorji') });
+		await db.prepare("UPDATE users SET role = 'editor', verified = '{}' WHERE id = 2").run();
+		const other = { bichig: { given: toScript('bolud'), father: toScript('dorji') } };
+		const proof = new File(['%PDF-1.7'], 'id.pdf');
+		expect(await askForName(db, env.FILES, 2, other, proof)).toEqual({ ok: true });
+		expect((await env.FILES.list()).objects).toHaveLength(1);
+		expect(await deleteAccount(db, env, cookies, user!)).toEqual({ ok: true });
+		expect(await all(db, 'SELECT * FROM name_requests')).toEqual([]);
+		expect((await env.FILES.list()).objects).toEqual([]);
 	});
 
 	it('is not the owner’s to do', async () => {

@@ -1,12 +1,15 @@
 <script lang="ts">
 	// The person's own account, a panel to each part of it: who they are, how they are shown, their
-	// passkeys, signing out; and under them, folded, deleting the account. Each part is its own
+	// passkeys, signing out; and under them, folded, deleting the account. An editor's checked name
+	// is not changed here but asked for, with proof, and waits for another editor. Each part is its own
 	// form, so each works without JavaScript; only passkeys need it, as the browser's passkey
 	// prompt does.
 	import { onMount, untrack } from 'svelte';
 	import { enhance } from '$app/forms';
 	import { refreshAll } from '$app/navigation';
+	import FileField from '#lib/ui/FileField.svelte';
 	import Fold from '#lib/ui/Fold.svelte';
+	import FreeText from '#lib/admin/FreeText.svelte';
 	import NameFields from '#lib/account/NameFields.svelte';
 	import { nameError, shownIn } from '#lib/account/name.ts';
 	import OwnName from '#lib/account/OwnName.svelte';
@@ -62,13 +65,39 @@
 			}
 		});
 
+	const NAME_REFUSED: Record<string, Message> = {
+		same: m.account_errorSameName,
+		open: m.admin_errorDuplicate,
+		proof: m.account_errorForm,
+		'too-large': m.account_errorForm
+	};
+	const PROOF_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+
 	const nameForm = $derived(form?.form === 'name' ? form : null);
 	const nameErrors = $derived((nameForm && 'errors' in nameForm && nameForm.errors) || []);
+	/** What was wrong with a checked name's proof, or with asking at all. */
+	const refusal = $derived(nameForm && 'proof' in nameForm ? nameForm.proof : undefined);
+	const nameProblem = $derived(
+		nameErrors.length > 0
+			? (nameError(nameErrors) ?? m.account_errorForm)
+			: refusal && NAME_REFUSED[refusal]
+	);
+	const nameDone = $derived(
+		done || !nameForm
+			? undefined
+			: 'saved' in nameForm
+				? m.account_saved
+				: 'sent' in nameForm
+					? m.account_nameSent
+					: 'withdrawn' in nameForm
+						? m.ed_doneWithdrawn
+						: undefined
+	);
+	const asked = $derived(data.nameAsked);
+	/** The name its form begins with: one that was turned down may only need a clearer picture. */
+	const begun = $derived((data.nameLocked && asked?.values) || data.values);
 	const named = $derived(data.values['bichig.given'] !== '');
 	const name = $derived(shownIn(data.values));
-	const saved = $derived(
-		!done && (form?.form === 'name' || form?.form === 'display') && 'saved' in form
-	);
 	/** The page asks for a check at its head; the passkeys' own part then does not ask again. */
 	const called = $derived((data.editor || data.check) && !data.passkeyFresh);
 	const hasPasskeys = $derived(data.passkeys.length > 0);
@@ -86,7 +115,7 @@
 		owner: m.account_deleteOwner,
 		'passkey-needed': m.account_deletePasskeyFirst
 	};
-	const refusal = $derived(form?.form === 'delete' && 'code' in form ? form.code : undefined);
+	const undeleted = $derived(form?.form === 'delete' && 'code' in form ? form.code : undefined);
 </script>
 
 <Seo title={m.seoAccountTitle()} path="/account" index={false} />
@@ -127,9 +156,7 @@
 
 		<Panel title={m.account_nameTitle} class="name">
 			<div class={['stack', mode]}>
-				{#if saved && form?.form === 'name'}
-					<Notice tone="success" live text={m.account_saved} />
-				{/if}
+				{#if nameDone}<Notice tone="success" live text={nameDone} />{/if}
 				<div class={['me', mode]}>
 					{#if named}<OwnName values={data.values} />{/if}
 					<p class={['who dim', mode]}>
@@ -143,24 +170,78 @@
 						</a>
 					</p>
 				</div>
-				<Fold title={m.account_nameEdit} open={nameErrors.length > 0 || !named}>
-					<form method="POST" action="?/name" class={['edit', mode]} use:enhance={keep('name')}>
-						{#if nameErrors.length > 0}
-							<Notice tone="error" text={nameError(nameErrors) ?? m.account_errorForm} />
+				{#if asked?.waits}
+					<form
+						method="POST"
+						action="?/withdrawName"
+						class={['edit', mode]}
+						use:enhance={keep('withdrawName')}
+					>
+						<p class="dim"><Text of={m.account_nameWaiting} /></p>
+						<OwnName values={asked.values} />
+						{#if nameForm && 'gone' in nameForm}
+							<Notice tone="error" text={m.admin_errorState} />
 						{/if}
-						<NameFields
-							values={(nameForm && 'values' in nameForm && nameForm.values) || data.values}
-							errors={nameErrors}
-						/>
-						<Button type="submit" variant="primary" label={m.account_save} busy={busy === 'name'} />
+						<Button type="submit" label={m.ed_withdraw} busy={busy === 'withdrawName'} />
 					</form>
-				</Fold>
+				{:else}
+					{#if asked && data.nameLocked}
+						<Notice
+							tone="warning"
+							text={asked.reason ? m.account_nameDeclined : m.account_nameLapsed}
+						>
+							{#if asked.reason}<p><FreeText text={asked.reason} /></p>{/if}
+						</Notice>
+					{/if}
+					<Fold title={m.account_nameEdit} open={!!nameProblem || !named}>
+						<form
+							method="POST"
+							action="?/name"
+							enctype={data.nameLocked ? 'multipart/form-data' : undefined}
+							class={['edit', mode]}
+							use:enhance={keep('name')}
+						>
+							{#if nameProblem}<Notice tone="error" text={nameProblem} />{/if}
+							{#if data.nameLocked}<p class="why"><Text of={m.account_nameLocked} /></p>{/if}
+							<NameFields
+								stored={begun}
+								sent={nameForm && 'values' in nameForm ? nameForm.values : undefined}
+								errors={nameErrors}
+							/>
+							{#if data.nameLocked}
+								<FileField
+									label={m.account_proof}
+									name="proof"
+									choose={m.account_proofChoose}
+									types={PROOF_TYPES}
+									wanted={m.account_errorProof}
+									max={data.proofMax}
+									tooLarge={m.account_errorProofSize}
+									hint={m.account_proofHint}
+									error={refusal === 'proof'
+										? m.account_errorProof
+										: refusal === 'too-large'
+											? m.account_errorProofSize
+											: undefined}
+									required
+									class="proof"
+								/>
+							{/if}
+							<Button
+								type="submit"
+								variant="primary"
+								label={data.nameLocked ? m.account_nameSend : m.account_save}
+								busy={busy === 'name'}
+							/>
+						</form>
+					</Fold>
+				{/if}
 			</div>
 		</Panel>
 
 		<Panel title={m.account_display} class="display">
 			<form method="POST" action="?/display" class={['edit', mode]} use:enhance={keep('display')}>
-				{#if saved && form?.form === 'display'}
+				{#if !done && form?.form === 'display' && 'saved' in form}
 					<Notice tone="success" live text={m.account_saved} />
 				{/if}
 				<RadioGroup
@@ -310,11 +391,11 @@
 					label={m.account_deleteSure}
 					name="sure"
 					value="yes"
-					error={refusal === 'unsure' ? m.account_deleteSureRequired : undefined}
+					error={undeleted === 'unsure' ? m.account_deleteSureRequired : undefined}
 					required
 				/>
-				{#if refusal && refusal in DELETE_PROBLEM}
-					<Notice tone="error" text={DELETE_PROBLEM[refusal]} />
+				{#if undeleted && undeleted in DELETE_PROBLEM}
+					<Notice tone="error" text={DELETE_PROBLEM[undeleted]} />
 				{:else if hasPasskeys && !data.passkeyRecent}
 					<p class="dim"><Text of={m.account_deletePasskeyFirst} /></p>
 				{/if}
@@ -342,7 +423,8 @@
 		justify-self: start;
 	}
 
-	.edit > :global(.short) {
+	.edit > :global(.short),
+	.edit :global(.proof) {
 		max-width: 26rem;
 	}
 
