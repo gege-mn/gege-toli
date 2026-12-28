@@ -29,7 +29,7 @@
 		description?: string;
 		/**
 		 * The page's title and description in bichig, said by the bichig site only, for link cards
-		 * that set the script (gege-pub reads `bg:title` and `bg:description` before OpenGraph).
+		 * that set the script: `bg:title` and `bg:description`, to be read before OpenGraph.
 		 * Without one, the site's own.
 		 */
 		bgTitle?: Label;

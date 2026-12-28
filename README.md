@@ -245,7 +245,7 @@ and its hash. CI runs it on every change.
 
 ## Contributing
 
-Suggestions will go through the site, where every change is credited to the
-person who made it and kept in each word's history. Until it opens, open an
-issue with the word, the spelling you expect, and where you have seen it
-written.
+Sign in at [toli.gege.mn](https://toli.gege.mn) and suggest a new word or a
+change to one, with where you have seen it written. Editors decide, and every
+change is credited to the person who made it and kept in the word's history.
+For the code, the format of the data or the site itself, open an issue.
