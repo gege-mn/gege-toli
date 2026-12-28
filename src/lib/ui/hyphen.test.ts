@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { hyphenated } from './hyphen.ts';
+import { hyphenated, longestPart } from './hyphen.ts';
 
 const cut = (text: string) => hyphenated(text).replaceAll('\u00AD', '-');
 
@@ -14,6 +14,12 @@ test('a word with a hyphen is left to break there, unless a part of it is long',
 	expect(cut('Нандин-Эрдэнэ')).toBe('Нандин-Эрдэнэ');
 	expect(cut('Эрдэнэ-Очир')).toBe('Эрдэнэ-Очир');
 	expect(cut('Мөнх-Жаргалсайхан')).toBe('Мөнх-Жар-гал-сай-хан');
+});
+
+test('a line needs room for the longest part of a text', () => {
+	expect(longestPart('хар')).toBe(3);
+	expect(longestPart('Гэр бүлийн тухай хууль')).toBe(6);
+	expect(longestPart('Мөнх-Жаргалсайхан')).toBe(12);
 });
 
 test('a short word and what is not Cyrillic stay whole', () => {

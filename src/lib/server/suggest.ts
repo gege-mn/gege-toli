@@ -1,5 +1,5 @@
+import { cut } from '../cut.ts';
 import { capQuery } from '../search/fold.ts';
-import { cut } from './definitions.ts';
 import { find, nearWords, type Hit, type MatchKind } from './search.ts';
 
 export const SUGGEST_LIMIT = 10;

@@ -8,6 +8,8 @@
 	const WIDEST = 15;
 	/** What one line of script takes across at its largest, in rem. */
 	const LINE = 2.5;
+	/** The longest that gliding to a word takes, in ms. */
+	const GLIDE = 1000;
 </script>
 
 <script lang="ts">
@@ -15,7 +17,7 @@
 	// shelf of a printed dictionary: one strip, the only thing on the site that scrolls sideways.
 	// It goes on both ways for as long as there are words. Going to a word on it glides to it;
 	// it is one stop for the keyboard, whose arrows walk along it.
-	import { onMount, tick, untrack } from 'svelte';
+	import { flushSync, onMount, tick, untrack } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { WordSet } from '#lib/sets.ts';
 	import type { Shelf } from '#lib/shelf.ts';
@@ -29,15 +31,19 @@
 		shelf: Shelf;
 		/** The entry the page is about. */
 		current?: number;
+		/** The one it is open at, where that is another: the right spelling of a rejected one. */
+		at?: number;
 	};
 
-	let { shelf, current }: Props = $props();
+	let { shelf, current, at = current }: Props = $props();
 
 	let box = $state<HTMLElement>();
 	let held = $state.raw(untrack(() => shelf));
 	/** The one the keyboard stops at. */
-	let stop = $state(untrack(() => current ?? shelf.words[0]?.id));
+	let stop = $state(untrack(() => at ?? shelf.words[0]?.id));
 	let asking = { before: false, after: false };
+	/** When it has come to the word it glides to: words that come in sooner would cut that short. */
+	let there = 0;
 
 	const wide = $derived(PHRASES.has(held.set));
 
@@ -48,6 +54,7 @@
 		const column = columnOf(id);
 		if (!box || !column) return;
 		const left = column.offsetLeft - (box.clientWidth - column.offsetWidth) / 2;
+		if (behavior === 'smooth') there = performance.now() + GLIDE;
 		box.scrollTo({ left, behavior });
 	}
 
@@ -57,14 +64,14 @@
 		const next = shelf;
 		untrack(() => {
 			if (next === held) return;
-			const here = held.set === next.set && held.words.some((word) => word.id === current);
+			const here = held.set === next.set && held.words.some((word) => word.id === at);
 			if (!here) held = next;
-			stop = current ?? next.words[0]?.id;
-			void tick().then(() => bring(current, here ? 'smooth' : 'instant'));
+			stop = at ?? next.words[0]?.id;
+			void tick().then(() => bring(at, here ? 'smooth' : 'instant'));
 		});
 	});
 
-	onMount(() => bring(current, 'instant'));
+	onMount(() => bring(at, 'instant'));
 
 	async function near(side: 'before' | 'after') {
 		const from = side === 'before' ? held.words[0] : held.words.at(-1);
@@ -75,31 +82,34 @@
 			const response = await fetch(`/api/shelf?set=${set}&${side}=${from.id}&limit=${MORE}`);
 			if (!response.ok) return;
 			const more = await response.json<Shelf>();
+			while (performance.now() < there)
+				await new Promise((done) => setTimeout(done, there - performance.now()));
 			// The shelf was changed for another while this was on its way.
 			const edge = side === 'before' ? held.words[0] : held.words.at(-1);
 			if (held.set !== set || edge?.id !== from.id) return;
-			await add(side, more);
+			add(side, more);
 		} finally {
 			asking[side] = false;
 		}
 	}
 
 	/** Puts words at an end, takes as many from the other past `MOST`, and keeps what is seen in its place. */
-	async function add(side: 'before' | 'after', more: Shelf) {
+	function add(side: 'before' | 'after', more: Shelf) {
 		const words =
 			side === 'before' ? [...more.words, ...held.words] : [...held.words, ...more.words];
 		const extra = Math.max(0, words.length - MOST);
 		const kept = side === 'before' ? words.slice(0, MOST) : words.slice(extra);
 		const seen = columnOf(side === 'before' ? held.words[0].id : held.words.at(-1)?.id);
-		const at = seen?.offsetLeft ?? 0;
+		const was = seen?.offsetLeft ?? 0;
 		held = {
 			...held,
 			words: kept,
 			before: side === 'before' ? more.before : held.before || extra > 0,
 			after: side === 'after' ? more.after : held.after || extra > 0
 		};
-		await tick();
-		if (box && seen) box.scrollLeft += seen.offsetLeft - at;
+		// At once, so that what comes in at the other end does not count the same words again.
+		flushSync();
+		if (box && seen) box.scrollLeft += seen.offsetLeft - was;
 	}
 
 	function keydown(event: KeyboardEvent) {
@@ -107,8 +117,7 @@
 		const by = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
 		if (by === 0) return;
 		event.preventDefault();
-		const at = held.words.findIndex((word) => word.id === stop);
-		const next = held.words[at + by];
+		const next = held.words[held.words.findIndex((word) => word.id === stop) + by];
 		if (!next) return;
 		stop = next.id;
 		void tick().then(() => {
@@ -134,6 +143,7 @@
 			<li style:--needs="{needs.toFixed(2)}rem">
 				<a
 					href={localize(`/w/${word.id}`)}
+					class={[word.id === at && 'at']}
 					data-id={word.id}
 					tabindex={word.id === stop ? 0 : -1}
 					aria-current={word.id === current ? 'page' : undefined}
@@ -201,8 +211,8 @@
 	}
 
 	/* In the middle from the first paint, where the browser can; the script does the same. */
-	a[aria-current] {
+	.at {
 		scroll-initial-target: nearest;
-		scroll-margin-inline: calc(50vw - var(--column) / 2);
+		scroll-snap-align: none center;
 	}
 </style>

@@ -48,7 +48,7 @@ for (const language of LANGUAGES) {
 		test.describe(`${language.id} at ${size.width}×${size.height}`, () => {
 			test.use({ viewport: size });
 
-			for (const path of ['', '/w/12299', '/search?q=ном', '/names'])
+			for (const path of ['', '/w/12299', '/w/19786?tab=phrases', '/search?q=ном', '/names'])
 				test(`nothing moves as ${path || 'the home page'} comes in`, async ({ page }) => {
 					await page.goto(at(path));
 					await settled(page);
@@ -112,6 +112,7 @@ for (const language of LANGUAGES) {
 				await page.goto(at('/w/12299'));
 				await settled(page);
 				expect(Math.abs(await offMiddle(page))).toBeLessThanOrEqual(2);
+				const stood = await page.locator('.shelf li').count();
 				const next = page.locator('.shelf li:has([aria-current="page"]) + li a');
 				const href = await next.getAttribute('href');
 				await next.click();
@@ -121,6 +122,10 @@ for (const language of LANGUAGES) {
 					'page'
 				);
 				await expect.poll(() => offMiddle(page).then(Math.abs)).toBeLessThanOrEqual(2);
+				// On a wide window more words come in on the way, and leave it there.
+				if (size.width > 1000)
+					await expect.poll(() => page.locator('.shelf li').count()).toBeGreaterThan(stood);
+				expect(Math.abs(await offMiddle(page))).toBeLessThanOrEqual(2);
 			});
 
 			test('the shelf goes on at both ends, and stays where it was', async ({ page }) => {
@@ -258,6 +263,37 @@ for (const language of LANGUAGES) {
 		await expect(page.locator('.shelf a[tabindex="0"]')).toHaveCount(1);
 	});
 
+	test(`the tabs of a word stand still over what they lead to: ${language.id}`, async ({
+		page
+	}) => {
+		await page.setViewportSize(DESKTOP);
+		await page.goto(at('/w/19786'));
+		await settled(page);
+		const tabs = page.locator('nav.tabs.large');
+		const phrases = page.locator('main .content li[lang="mn-Cyrl"], main .content .standing li');
+		const field = page.locator('main input[name="q"]');
+		const from = await tabs.boundingBox();
+		await tabs.locator('a[href$="?tab=phrases"]').click();
+		await expect(page).toHaveURL(/\?tab=phrases$/);
+		await settled(page);
+		expect(await tabs.boundingBox()).toEqual(from);
+		// The list follows what is typed, which the address keeps once it is entered.
+		const all = await phrases.count();
+		await field.fill('цай');
+		await expect.poll(() => phrases.count()).toBeLessThan(all / 4);
+		await expect(page).toHaveURL(/\?tab=phrases$/);
+		await field.press('Enter');
+		await expect(page).toHaveURL(/\?tab=phrases&q=/);
+		await page.locator('main nav.ways a').nth(1).click();
+		await expect(page).toHaveURL(/\?tab=phrases&of=1&q=/);
+		await expect(field).toHaveValue('цай');
+		// Narrowing is no page of its own to go back through; a tab is.
+		await page.goBack();
+		await expect(page).toHaveURL(new RegExp(`${language.prefix}/w/19786$`));
+		await page.goForward();
+		await expect(field).toHaveValue('цай');
+	});
+
 	test(`the language switch leads to the same page: ${language.id}`, async ({ page }) => {
 		await page.goto(at('/w/12299'));
 		const open = page.locator('header button.open');
@@ -280,6 +316,28 @@ for (const language of LANGUAGES) {
 		await expect(page.locator('main')).toBeFocused();
 	});
 }
+
+test.describe('without scripts', () => {
+	test.use({ javaScriptEnabled: false, viewport: DESKTOP });
+	for (const { id, prefix } of LANGUAGES)
+		test(`the parts of a word are links and a form: ${id}`, async ({ page }) => {
+			await page.goto(`${prefix}/w/19786`);
+			const strip = (await page.locator('.shelf .strip').boundingBox())!;
+			const word = (await page.locator('.shelf [aria-current="page"]').boundingBox())!;
+			expect(Math.abs(word.x + word.width / 2 - (strip.x + strip.width / 2))).toBeLessThan(3);
+			await page.locator('nav.tabs.large a[href$="?tab=phrases"]').click();
+			const phrases = page.locator('main .content li[lang="mn-Cyrl"], main .content .standing li');
+			const all = await phrases.count();
+			await page.locator('main nav.ways a').nth(1).click();
+			await expect(page).toHaveURL(/\?tab=phrases&of=1$/);
+			const some = await phrases.count();
+			expect(some).toBeLessThan(all);
+			await page.locator('main input[name="q"]').fill('цай');
+			await page.locator('main input[name="q"]').press('Enter');
+			await expect(page).toHaveURL(/\?tab=phrases&q=[^&]+&of=1$/);
+			expect(await phrases.count()).toBeLessThan(some);
+		});
+});
 
 test('a title in bichig is bold in the face that has a bold, and not in Zuram', async ({
 	page

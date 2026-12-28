@@ -198,6 +198,12 @@ function comment(on: number, by: Person) {
 	return Number(lastInsertRowid);
 }
 
+/** The words somebody has confirmed. */
+const confirmedBy = (who: Person) =>
+	(
+		db.prepare('SELECT word_id AS id FROM reviews WHERE actor = ?').all(who.id) as { id: number }[]
+	).map(({ id }) => id);
+
 // ---------- sending ----------
 
 /** Presses twice at once, and expects it sent once; `/new` also checks as one types. */
@@ -352,18 +358,31 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 		}
 	},
 	{
-		id: 'entries confirmed one after another, and one put right',
+		id: 'an entry confirmed on its page, and no other brought up after it',
+		run: async ({ page, open }) => {
+			const me = person('editor');
+			const { id } = word();
+			await open(`/w/${id}`, me);
+			const form = page.locator('main form[action$="/confirm"]');
+			await press(page, form.locator('button[type="submit"]'));
+			await expect(page).toHaveURL(new RegExp(`/w/${id}$`));
+			await lands(page, page.locator('main #trust'));
+			await expect(form).toHaveCount(0);
+			await expect(page.locator('main a[href*="/review"]')).toHaveCount(0);
+			// Nothing there takes another press.
+			await page.keyboard.press('Enter');
+			await settled(page);
+			await expect(page).toHaveURL(new RegExp(`/w/${id}$`));
+			expect(confirmedBy(me)).toEqual([id]);
+		}
+	},
+	{
+		id: 'an entry of the queue confirmed, the next only once it is asked for, and one put right',
 		run: async ({ page, open }) => {
 			const me = person('editor');
 			const from = word();
 			await open(`/review?tab=unchecked&at=${from.id}`, me);
 			const shown = page.locator('main .quick h2');
-			const confirmed = () =>
-				(
-					db.prepare('SELECT word_id AS id FROM reviews WHERE actor = ?').all(me.id) as {
-						id: number;
-					}[]
-				).map(({ id }) => id);
 			/** Another word stands there at once, and the page is at it once it is answered. */
 			const next = async (go: () => Promise<void>) => {
 				const [was, at] = [await shown.innerText(), page.url()];
@@ -373,17 +392,25 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 				await settled(page);
 				await expect(shown).toBeInViewport({ ratio: 1 });
 			};
-			await next(() => page.locator('main .quick form button').click());
-			expect(confirmed()).toEqual([from.id]);
-			// The second press is for the word that has come, whether or not the first is answered.
-			await next(async () => {
-				await page.keyboard.press('Enter');
-				await page.keyboard.press('Enter');
-			});
-			await expect.poll(() => confirmed().length).toBe(3);
+			// However often it is pressed, it is said of the word that stands there, which stays.
+			const first = await shown.innerText();
+			await press(page, page.locator('main .quick form button'));
+			await page.keyboard.press('Enter');
+			await page.keyboard.press('Enter');
+			await expect(page.locator('main .quick .vouched')).toBeInViewport({ ratio: 1 });
+			await expect(page.locator('main .quick form')).toHaveCount(0);
+			await settled(page);
+			await expect(shown).toHaveText(first);
+			expect(confirmedBy(me)).toEqual([from.id]);
+			// The next one comes when it is asked for, and waits for a press of its own.
+			await next(() => page.keyboard.press('ArrowRight'));
+			await expect(page.locator('main .quick form')).toHaveCount(1);
+			expect(confirmedBy(me)).toHaveLength(1);
+			await page.keyboard.press('Enter');
+			await expect.poll(() => confirmedBy(me).length).toBe(2);
 			await settled(page);
 			await next(() => page.keyboard.press('ArrowRight'));
-			expect(confirmed()).toHaveLength(3);
+			expect(confirmedBy(me)).toHaveLength(2);
 
 			await page.keyboard.press('Delete');
 			await expect(page).toHaveURL(/\/admin\/entry\/\d+\?redirectTo=/);
@@ -395,7 +422,7 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await press(page, edit.locator('button[type="submit"]').last());
 			await expect(page).toHaveURL(/\/review\?tab=unchecked&at=\d+/);
 			await expect(page.locator('main .quick')).toContainText('туршилт-үг');
-			expect(confirmed()).toHaveLength(3);
+			expect(confirmedBy(me)).toHaveLength(2);
 		}
 	},
 	{

@@ -12,6 +12,7 @@ import { bindings } from '../platform.ts';
 import { can, needsSecondEditor } from '../policy.ts';
 import { EditorialError } from './common.ts';
 import { accept, agree, markProposed, reject } from './decisions.ts';
+import { confirmEntry } from './direct.ts';
 import { formNumber, formText, refused } from './post.ts';
 import { LIVE, withdrawSuggestion, type Suggestion } from './suggestions.ts';
 
@@ -70,7 +71,7 @@ export function confirmed(data: FormData, errors: FieldErrors = {}) {
 
 export type PostEvent = GuardEvent & Pick<RequestEvent, 'params' | 'platform' | 'request'>;
 
-/** Which suggestion a post is about, and where the person goes once it is done. */
+/** Which suggestion or entry a post is about, and where the person goes once it is done. */
 export interface Place {
 	number: (event: PostEvent, data: FormData) => number;
 	/** The address to go to, as bichig has it; `done` names what was done, where a page says it. */
@@ -150,5 +151,17 @@ export const decisions = (place: Place) => ({
 			confirmed(data);
 			await withdrawSuggestion(db, user, n);
 			return 'withdrawn';
+		})
+});
+
+/** The post by which an editor says that an entry is right as it stands, in the version they read. */
+export const confirming = (place: Place) => ({
+	confirm: (event: PostEvent) =>
+		act(event, 'confirm', place, async (db, n, data) => {
+			const user = allowed(event, 'edit-entry');
+			const version = formNumber(data, 'version');
+			if (version === null) throw new Refusal({ form: 'invalid' });
+			await confirmEntry(db, user, n, { version });
+			return null;
 		})
 });

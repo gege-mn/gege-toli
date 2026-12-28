@@ -1,6 +1,7 @@
 // The definitions of the entries, which stand in a table of their own as they do in the
 // repository: `definitions/definitions.jsonl`, never part of an entry or its export.
 
+import { cut } from '../cut.ts';
 import type { Definition } from '../definitions.ts';
 import { senseOf } from '../search/sql.ts';
 import { all, type Value } from './db.ts';
@@ -30,13 +31,6 @@ export async function definitionsOf(db: D1Database, wordId: number): Promise<Def
 		...(JSON.parse(r.doc) as Omit<Definition, 'words'>),
 		words: [wordId]
 	}));
-}
-
-/** The start of a text, about `max` characters of it, cut at a word's end. */
-export function cut(text: string, max: number): string {
-	if (text.length <= max) return text;
-	const end = text.lastIndexOf(' ', max);
-	return `${text.slice(0, end > 0 ? end : max).replace(/[^\p{L}\p{N}»”)]+$/u, '')}…`;
 }
 
 /** What each entry means in a line: its first sense with any text, by number. */

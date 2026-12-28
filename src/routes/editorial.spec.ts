@@ -39,6 +39,8 @@ import * as listPage from './suggestions/+page.server.ts';
 import ListPage from './suggestions/+page.svelte';
 import * as onePage from './suggestions/[n]/+page.server.ts';
 import OnePage from './suggestions/[n]/+page.svelte';
+import * as wordPage from './w/[id]/+page.server.ts';
+import WordPage from './w/[id]/+page.svelte';
 import * as splitPage from './w/[id]/split/+page.server.ts';
 import SplitPage from './w/[id]/split/+page.svelte';
 import * as suggestPage from './w/[id]/suggest/+page.server.ts';
@@ -916,18 +918,48 @@ describe('/review', () => {
 			expect((await queue('unchecked')).entry?.today).toBe(1);
 		});
 
-		it('are confirmed one after another, without a word about each', async () => {
-			const [first] = await more();
-			const r = await confirm({ n: String(first), version: '1', next: String(TSAAS) });
-			expect(redirectTo(r)).toBe(`/en/review?tab=unchecked&at=${TSAAS}`);
+		it('stay once they are confirmed, and no other comes up until it is asked for', async () => {
+			const [first, last] = await more();
+			const r = await confirm({ n: String(first), version: '1' });
+			expect(redirectTo(r)).toBe(`/en/review?tab=unchecked&at=${first}&done=confirmed`);
 			expect((await getEntry(db, first))?.word).toMatchObject({
 				status: 'checked',
 				reviews: [{ by: ED, basis: 'reviewed' }]
 			});
-			// The last there is: from its place on.
-			expect(redirectTo(await confirm({ n: String(TSAAS), version: '1' }))).toBe(
-				`/en/review?tab=unchecked&at=${TSAAS}`
-			);
+			const data = await queue(`unchecked&at=${first}&done=confirmed`);
+			expect(data).toMatchObject({
+				at: first,
+				entry: { one: { word: { id: first } }, vouched: true, upcoming: { word: { id: TSAAS } } }
+			});
+			for (const locale of LOCALES) {
+				const { body } = show(locale, ReviewPage, data, '/review', '/review');
+				// It says so, with nothing there that confirms a word and one way on.
+				expect(body).toMatch(/<p class="vouched[^>]*role="status">[\s\S]*?(Шалгасан|Checked)/);
+				expect(body).not.toContain('/confirm"');
+				expect(body.match(new RegExp(`at=${TSAAS}\\b`, 'g'))).toHaveLength(1);
+				expect(body).toContain(`at=${TSAAS}" rel="next"`);
+				expect(body).not.toContain(`at=${last}`);
+			}
+			// Asked for, the next waits like any other.
+			expect(await queue(`unchecked&at=${TSAAS}`)).toMatchObject({
+				at: TSAAS,
+				entry: { vouched: false, upcoming: { word: { id: last } } }
+			});
+			// Of the last there is no way on.
+			await confirm({ n: String(TSAAS), version: '1' });
+			await confirm({ n: String(last), version: '1' });
+			const end = await queue(`unchecked&at=${last}&done=confirmed`);
+			expect(end).toMatchObject({ at: last, queue: [], entry: { vouched: true, upcoming: null } });
+			expect(show('en', ReviewPage, end, '/review', '/review').body).not.toContain('rel="next"');
+		});
+
+		it('are not said to be confirmed because an address says so', async () => {
+			const [first] = await more();
+			for (const at of [first, 99999, 'x']) {
+				const data = await queue(`unchecked&at=${at}&done=confirmed`);
+				expect(data.entry?.vouched, String(at)).toBe(false);
+				expect(data.entry?.one.word.status).toBe('unchecked');
+			}
 		});
 
 		it('are confirmed by an editor with a fresh passkey, as they were read', async () => {
@@ -971,7 +1003,6 @@ describe('/review', () => {
 				const to = (at: number) => `${localize('/review', locale)}?tab=unchecked&amp;at=${at}`;
 				expect(body).toContain(`action="?tab=unchecked&amp;at=${TSAAS}&amp;/confirm"`);
 				expect(body).toContain(`name="n" value="${TSAAS}"`);
-				expect(body).toContain(`name="next" value="${last}"`);
 				expect(body).toContain(`href="${to(first)}" rel="prev"`);
 				expect(body).toContain(`href="${to(last)}" rel="next"`);
 				// Its editor comes back here.
@@ -991,7 +1022,8 @@ describe('/review', () => {
 			const { body } = show('en', ReviewPage, data, '/review', '/review');
 			expect(body).toContain(`action="?tab=split&amp;at=${A}&amp;/confirm"`);
 			expect(body).toContain(`/w/${A}/split`);
-			await confirm({ n: String(A), version: '1' }, as(ED), '?tab=split');
+			const r = await confirm({ n: String(A), version: '1' }, as(ED), '?tab=split');
+			expect(redirectTo(r)).toBe(`/en/review?tab=split&at=${A}&done=confirmed`);
 			expect(await queue('split')).toMatchObject({ queue: [], counts: { split: 0 } });
 			// A reviewer, who confirms nothing, is shown where to suggest a change.
 			const seen = await queue('split', as(REV));
@@ -1023,6 +1055,79 @@ describe('/review', () => {
 		expect(show('en', ReviewPage, empty, '/review', '/review').body).toContain(
 			'Nothing waits here'
 		);
+	});
+});
+
+describe('vouching on /w/[id]', () => {
+	const at = (id: number, query = '') => ({ path: `/w/${id}${query}`, params: { id: String(id) } });
+	const confirm = (
+		id: number,
+		form: Record<string, string>,
+		{ user = as(ED), query = '' }: { user?: ReturnType<typeof as> | null; query?: string } = {}
+	) => act(wordPage, 'confirm', { db, ...at(id, query), user, form });
+	const reviewsOf = async (id: number) => (await getEntry(db, id))?.word.reviews;
+
+	it('confirms that word and stays on it, in the tab it was done in', async () => {
+		const r = await confirm(TSAAS, { version: '1' });
+		expect(redirectTo(r)).toBe(`/en/w/${TSAAS}`);
+		expect((await getEntry(db, TSAAS))?.word).toMatchObject({
+			status: 'checked',
+			reviews: [{ by: ED, basis: 'reviewed' }]
+		});
+		expect(await reviewsOf(A)).toBeUndefined();
+		const data = dataOf(await load(wordPage, { db, ...at(TSAAS), user: as(ED) }));
+		for (const locale of LOCALES) {
+			const props = { ...data, user: as(ED) };
+			const { body } = show(locale, WordPage, props, `/w/${TSAAS}`, '/w/[id]');
+			// It is said, with nothing there to press again and nothing that leads to another.
+			expect(body).not.toContain('/confirm"');
+			expect(body).not.toContain(localize('/review', locale));
+			expect(body).toMatch(/Редактор шалгаж баталсан|An editor checked it and confirmed it/);
+		}
+		const spelling = await confirm(A, { version: '1' }, { query: '?tab=spelling' });
+		expect(redirectTo(spelling)).toBe(`/en/w/${A}?tab=spelling`);
+	});
+
+	it('is an editor’s, with a fresh passkey', async () => {
+		const one = { version: '1' };
+		for (const user of [as(REV), as(CARA)])
+			expect(await confirm(TSAAS, one, { user })).toEqual({ kind: 'error', status: 403 });
+		expect(redirectTo(await confirm(TSAAS, one, { user: null }))).toMatch(/^\/en\/signin\?/);
+		expect(
+			redirectTo(await confirm(TSAAS, one, { user: as(ED, { passkeyFresh: false }) }))
+		).toMatch(/^\/en\/account\?passkey=1&redirectTo=%2Fen%2Fw%2F45355$/);
+		expect(await reviewsOf(TSAAS)).toBeUndefined();
+	});
+
+	it('is once an editor, and of the word as it was read', async () => {
+		expect(failed(await confirm(TSAAS, {}))).toEqual({ status: 400, errors: { form: 'invalid' } });
+		expect(failed(await confirm(TSAAS, { version: '9' }))).toEqual({
+			status: 409,
+			errors: { form: 'stale' }
+		});
+		expect(await reviewsOf(TSAAS)).toBeUndefined();
+		await confirm(TSAAS, { version: '1' });
+		// A second press, before the page has come back, does nothing more.
+		for (const [version, form] of [
+			['1', 'stale'],
+			['2', 'unchanged']
+		]) {
+			expect(failed(await confirm(TSAAS, { version })).errors).toEqual({ form });
+			expect(await reviewsOf(TSAAS)).toHaveLength(1);
+		}
+	});
+
+	it('is of an entry there is, which was not found wrong', async () => {
+		expect(failed(await confirm(99999, { version: '1' })).status).toBe(404);
+		const { word } = (await getEntry(db, TSAAS))!;
+		const reviews = [{ by: OWNER, date: '2026-11-28', basis: 'reviewed' as const }];
+		await changeEntry(db, {
+			type: 'word.edit',
+			actor: OWNER,
+			id: TSAAS,
+			doc: { ...word, status: 'rejected', reviews }
+		});
+		expect(failed(await confirm(TSAAS, { version: '2' })).errors).toEqual({ form: 'state' });
 	});
 });
 

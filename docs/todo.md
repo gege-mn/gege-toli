@@ -45,7 +45,7 @@ What is open. A line goes when it is done or decided.
   of them, or their spelling is not known. What an editor finds right is added and its row taken out.
 - The entries of 2026-12-25 (from 210347 on) were each read once or agreed with a second list, and no editor has seen them: they are unchecked,
   as nearly all of the dictionary is. The last part of the review queue (`/review?tab=unchecked`) goes
-  through them, one Enter a word: 67,000 words, 102,000 names of people and 7,000 others wait there.
+  through them, a word at a time: 67,000 words, 102,000 names of people and 7,000 others wait there.
 - A term with a name in it (Пифагорын теорем, Шинэ Зеланд доллар) has no place: the format keeps a word
   that is not a name in lower case.
 - The state register of place names would settle the rivers, springs and mountains of Mongolia, which

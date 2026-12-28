@@ -18,6 +18,9 @@ export type EntrySummary = Pick<
 /** An entry in a list that also says what the word means: the start of its first sense. */
 export type EntryWithGist = EntrySummary & { gist?: string };
 
+/** One written like another, with what may tell the two apart. */
+export type LookAlike = EntryWithGist & Pick<Word, 'pos'>;
+
 export function summary(w: EntrySummary): EntrySummary {
 	const s: EntrySummary = {
 		id: w.id,

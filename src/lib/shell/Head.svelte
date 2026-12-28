@@ -26,7 +26,8 @@
 	const q = $derived.by(() => {
 		const data = page.data as { q?: string; word?: Word };
 		if (page.route.id === '/search') return data.q ?? '';
-		return page.route.id === '/w/[id]' ? (data.word?.cyrillic[0] ?? '') : '';
+		const about = page.route.id === '/w/[id]' || page.route.id === '/w/[id]/history';
+		return about ? (data.word?.cyrillic[0] ?? '') : '';
 	});
 </script>
 

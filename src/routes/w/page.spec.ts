@@ -69,22 +69,17 @@ describe('an entry', () => {
 		}
 	});
 
-	it('is changed at once by an editor, who can check it in the queue while nobody has', async () => {
+	it('is changed at once by an editor, who can vouch for it there while nobody has', async () => {
 		for (const locale of locales) {
-			const edit = (id: number) => `href="${localize(`/admin/entry/${id}`, locale)}"`;
-			const queue = `href="${localize('/review', locale)}?tab=`;
-			const unchecked = (await show(UNCHECKED, as(ED), locale)).body;
-			expect(unchecked).toContain(edit(UNCHECKED));
-			expect(unchecked).toContain(`${queue}unchecked&amp;at=${UNCHECKED}"`);
-			expect(unchecked).not.toContain('/suggest"');
-			// What may be several words waits in a part of its own, newest first.
-			expect((await show(SEVERAL, as(ED), locale)).body).toContain(
-				`${queue}split&amp;before=${SEVERAL + 1}"`
-			);
-			for (const id of [CHECKED, REJECTED]) {
+			for (const { id } of WORDS) {
 				const { body } = await show(id, as(ED), locale);
-				expect(body).toContain(edit(id));
-				expect(body).not.toContain(queue);
+				expect(body).toContain(`href="${localize(`/admin/entry/${id}`, locale)}"`);
+				expect(body).not.toContain('/suggest"');
+				const vouch = `action="${localize(`/w/${id}`, locale)}?/confirm"`;
+				if (id === UNCHECKED || id === SEVERAL) expect(body).toContain(vouch);
+				else expect(body).not.toContain('/confirm"');
+				// That is one act about this word: nothing leads from it to others that wait.
+				expect(body).not.toContain(localize('/review', locale));
 			}
 		}
 	});

@@ -1,3 +1,4 @@
+import { cut } from '../cut.ts';
 import { classify, type Script } from '../search/fold.ts';
 import {
 	keyedForms,
@@ -24,7 +25,7 @@ import { SET_ORDER } from '../search/standing.ts';
 import { SETS, type WordSet } from '../sets.ts';
 import { summary, type EntryWithGist } from '../ui/entry.ts';
 import type { Word } from '../words.ts';
-import { cut, GIST } from './definitions.ts';
+import { GIST } from './definitions.ts';
 
 /** How an entry matched: a rank of `RANKS`, or `substring` for the query found inside it. */
 export type MatchKind = Rank | 'substring';

@@ -10,7 +10,7 @@
 	let { words, columns = 2 }: Props = $props();
 </script>
 
-<ul class="row">
+<ul class={['row', columns > 2 && 'wide']}>
 	{#each words as word (word.id)}
 		<li>
 			<a href={localize(`/w/${word.id}`)}>
@@ -37,6 +37,11 @@
 		margin: 0 0 0 -0.75rem;
 		padding: 0;
 		list-style: none;
+	}
+
+	/* Names and phrases of several words fill their columns, and need no moving to the left. */
+	.wide {
+		margin-left: 0;
 	}
 
 	li {

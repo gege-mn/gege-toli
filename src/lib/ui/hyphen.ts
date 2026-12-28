@@ -1,3 +1,7 @@
+/** How many letters the longest part of a text has, which a line must have room for. */
+export const longestPart = (text: string) =>
+	Math.max(...text.split(/[\s-]+/u).map((part) => part.length));
+
 const SHY = '\u00AD';
 const VOWEL = 'аэиоуөүеёюяы';
 const LETTER = /[а-яёөү]/i;

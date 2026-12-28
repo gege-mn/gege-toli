@@ -3,15 +3,8 @@ import { subjectOf } from '#lib/editorial/diff.ts';
 import { listPath } from '#lib/editorial/paths.ts';
 import type { Page } from '#lib/server/db.ts';
 import { definitionsOf } from '#lib/server/definitions.ts';
-import {
-	act,
-	deciding,
-	decisions,
-	Refusal,
-	type Place,
-	type PostEvent
-} from '#lib/server/editorial/deciding.ts';
-import { confirmEntry, getSuggestion } from '#lib/server/editorial/index.ts';
+import { confirming, deciding, decisions, type Place } from '#lib/server/editorial/deciding.ts';
+import { getSuggestion } from '#lib/server/editorial/index.ts';
 import {
 	awaitingSecondFor,
 	needsSplitEntries,
@@ -114,15 +107,35 @@ async function entryAt(db: D1Database, id: number) {
 	return entry && { word: entry.word, version: entry.version, definitions };
 }
 
-/** An entry to be checked, with the one after it, which the page shows before it is asked for. */
-async function checking(event: GuardEvent, db: D1Database, user: SessionUser, ids: number[]) {
-	const [[one, upcoming], today] = await Promise.all([
-		Promise.all(ids.slice(0, 2).map((id) => entryAt(db, id))),
+/** How the address says that the entry it is open at has just been vouched for. */
+const VOUCHED = 'confirmed';
+
+/** The entry that was vouched for just now: it stays on the page until another is asked for. */
+async function vouchedAt(db: D1Database, url: URL) {
+	const id = url.searchParams.get('done') === VOUCHED ? numberQuery(url, 'at') : null;
+	const entry = id === null ? null : await entryAt(db, id);
+	return entry && ['checked', 'verified'].includes(entry.word.status) ? entry : null;
+}
+
+type EntryAt = Awaited<ReturnType<typeof entryAt>>;
+
+/** An entry to be checked, or `vouched` for, with the one after it, which the page holds ready. */
+async function checking(
+	event: GuardEvent,
+	db: D1Database,
+	user: SessionUser,
+	vouched: EntryAt,
+	ids: number[]
+) {
+	const [[first, second], today] = await Promise.all([
+		Promise.all(ids.slice(0, vouched ? 1 : 2).map((id) => entryAt(db, id))),
 		checkedToday(db, user.id)
 	]);
+	const [one, upcoming] = vouched ? [vouched, first] : [first, second];
 	return (
 		one && {
 			one,
+			vouched: vouched !== null,
 			upcoming: upcoming ?? null,
 			today,
 			passkeyHref: user.passkeyFresh ? null : andBack(event.url, PASSKEY_CHECK)
@@ -138,8 +151,10 @@ export const load = (async (event) => {
 	const part = partOf(event.url);
 	const { before } = part;
 	const tab = part.tab === 'unchecked' && !editor ? 'open' : part.tab;
-	const [counts, { items, ...list }] = await Promise.all([
+	const entries = tab === 'split' || tab === 'unchecked';
+	const [counts, vouched, { items, ...list }] = await Promise.all([
 		queueCounts(db, user.id),
+		entries ? vouchedAt(db, event.url) : null,
 		tab === 'unchecked'
 			? uncheckedOf(db, user, event.url).then((found) => ({ ...found, next: null }))
 			: queueOf(db, user, tab, before).then((found) => ({ ...found, set: null, back: null }))
@@ -149,8 +164,7 @@ export const load = (async (event) => {
 	const later =
 		tab === 'unchecked' ? 0 : items.findIndex((one) => asked !== null && one.id <= asked);
 	const place = Math.max(0, later);
-	const at = items[place]?.id ?? null;
-	const entries = tab === 'split' || tab === 'unchecked';
+	const at = vouched?.word.id ?? items[place]?.id ?? null;
 	return {
 		tab,
 		before,
@@ -162,6 +176,8 @@ export const load = (async (event) => {
 		back: list.back,
 		next: list.next,
 		at,
+		/** Where in the queue the ones after it begin. */
+		rest: vouched ? place : place + 1,
 		suggestion: at === null || entries ? null : await suggestionAt(db, event, at),
 		entry:
 			at === null || !entries
@@ -170,6 +186,7 @@ export const load = (async (event) => {
 						event,
 						db,
 						user,
+						vouched,
 						items.slice(place).map((one) => one.id)
 					),
 		done: event.url.searchParams.get('done')
@@ -185,14 +202,9 @@ const inQueue: Place = {
 
 export const actions: Actions = {
 	...decisions(inQueue),
-
-	/** An unchecked entry is right as it stands. The next one says that it was done. */
-	confirm: (event: PostEvent) =>
-		act(event, 'confirm', inQueue, async (db, n, data) => {
-			const user = allowed(event, 'edit-entry');
-			const version = formNumber(data, 'version');
-			if (version === null) throw new Refusal({ form: 'invalid' });
-			await confirmEntry(db, user, n, { version });
-			return null;
-		})
+	// An unchecked entry is right as it stands. It stays on the page, which says so.
+	...confirming({
+		...inQueue,
+		back: (event, n) => listPath('/review', { ...partOf(event.url), at: n, done: VOUCHED })
+	})
 };

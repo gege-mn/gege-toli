@@ -81,6 +81,20 @@ const ROMAN = {
 	entry_bearers: '{count} kümün', // {count} хүн
 	entry_variants: 'basa inggiǰü bičideg', // Бас ингэж бичдэг
 	entry_sameCountry: 'ene ulus-un öger-e ner-e', // Энэ улсын өөр нэр
+	entry_about: 'üge-yin tuqai', // Үгийн тухай
+	entry_meaning: 'udq-a', // Утга
+	entry_phrases: 'kelelge', // Хэллэг
+	entry_spelling: 'bičilge', // Бичлэг
+	entry_phraseCount: '{count} kelelge', // {count} хэллэг
+	entry_phraseOne: '{count} kelelge', // {count} хэллэг
+	entry_findPhrase: 'kelelge qaiqu', // Хэллэг хайх
+	entry_byMeaning: 'ali udq-a-bar', // Аль утгаар
+	entry_otherPhrases: 'busud', // Бусад
+	entry_inBichig: 'mongγul bičig-tei', // Монгол бичигтэй
+	entry_noPhrase: 'eimü kelelge alaγ-a', // Ийм хэллэг алга
+	entry_saidBy: '《{word}》 üge-yin kelelge-eče', // «{word}» үгийн хэллэгээс
+	entry_parts: 'doturaqi üge', // Доторх үг
+	entry_alike: 'adali bičilge-tei', // Ижил бичлэгтэй
 	set_all: 'bügüde', // Бүгд
 	set_words: 'üge', // Үг
 	set_places: 'γaǰar-un ner-e', // Газрын нэр

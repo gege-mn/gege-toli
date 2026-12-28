@@ -1,10 +1,10 @@
 <script lang="ts">
-	// Unchecked entries, one after another, for an editor who confirms those that are right as fast
-	// as they are read. The word stands large with what it means, and what is done with it always in
-	// one place: beside it, or on a phone at the foot of the window. Enter says that it is right,
-	// Delete opens it to be put right, the arrows pass over it and go back. The next word is in the
-	// page before the answer about this one is, so nobody waits between two words; what is pressed
-	// meanwhile is done once the answer is there.
+	// Unchecked entries for an editor who confirms those that are right. The word stands large with
+	// what it means, and what is done with it always in one place: beside it, or on a phone at the
+	// foot of the window. Enter says that it is right, Delete opens it to be put right, the arrows
+	// go to the next and back. A word that is confirmed stays, and says so: no other comes up by
+	// itself or stands under the hand that has just pressed, so that nobody vouches for one they
+	// did not mean to. The next is in the page already, so nobody waits for it once they ask.
 	import { tick, untrack } from 'svelte';
 	import { enhance, type SubmitFunction } from '$app/forms';
 	import { goto, refreshAll } from '$app/navigation';
@@ -15,7 +15,8 @@
 	import Act from '#lib/ui/Act.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
-	import { sayNumber, sayNumbered } from '#lib/ui/format.ts';
+	import { sayNumber, sayNumbered, statusLabel } from '#lib/ui/format.ts';
+	import Icon from '#lib/ui/Icon.svelte';
 	import Misspellings from '#lib/ui/Misspellings.svelte';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Text from '#lib/ui/Text.svelte';
@@ -27,10 +28,10 @@
 	type One = { word: Word; version: number; definitions: readonly Definition[] };
 	type Props = {
 		one: One;
+		/** Whether this editor has just confirmed it. */
+		vouched: boolean;
 		/** The one after it. */
 		upcoming: One | null;
-		/** Its number, where the queue goes on once this one is confirmed. */
-		then?: number;
 		/** Where the form posts to, before the action's name. */
 		to: string;
 		/** This page, open at this word, for the entry's editor to come back to. */
@@ -50,8 +51,8 @@
 
 	let {
 		one,
+		vouched,
 		upcoming,
-		then,
 		to,
 		here,
 		previous,
@@ -73,9 +74,9 @@
 	let ahead: number | undefined;
 	let pressed: (() => void) | null = null;
 
-	const shown = $derived(upcoming && (going === 'confirm' || going === 'skip') ? upcoming : one);
+	const shown = $derived(upcoming && going === 'skip' ? upcoming : one);
 	const word = $derived(shown.word);
-	const done = $derived(today + (going === 'confirm' ? 1 : 0));
+	const confirmed = $derived(vouched && shown === one);
 	const confirms = $derived(editor && !passkeyHref);
 	const edit = $derived(localize(`/admin/entry/${word.id}?redirectTo=${encodeURIComponent(here)}`));
 	// Letters drawn alike are told apart by the romanization, on the bichig site too.
@@ -85,12 +86,12 @@
 	]);
 
 	function leave(how: 'confirm' | 'skip' | 'back') {
-		ahead = how === 'back' ? undefined : upcoming?.word.id;
+		ahead = how === 'confirm' ? one.word.id : how === 'skip' ? upcoming?.word.id : undefined;
 		pressed = null;
 		going = how;
 	}
 
-	/** The page holds the other word: does with it what was pressed once it was seen. */
+	/** The answer is there: does with the word on the page what was pressed once it was seen. */
 	async function arrive() {
 		going = null;
 		await tick();
@@ -104,7 +105,7 @@
 		else act();
 	}
 
-	/** Says that the word is right. */
+	/** Says that the word is right; of one that is confirmed nothing more. */
 	export const confirm = () => when(() => form?.requestSubmit());
 
 	/** Opens it to be put right. */
@@ -151,13 +152,14 @@
 		return async ({ result, update }) => {
 			try {
 				const on = result.type === 'redirect' ? new URL(result.location, location.href) : null;
-				// A hundred words confirmed are one step in the browser's history.
 				if (on?.pathname === location.pathname)
 					// eslint-disable-next-line svelte/no-navigation-without-resolve
 					await goto(on, { replace: true, reset: false, refreshAll: true });
 				else {
 					await update({ reset: false });
-					// Refused, somebody else has changed it, or checked it before.
+					// Refused, somebody else has changed it, or checked it before: that is to be read
+					// before anything else is done.
+					pressed = null;
 					if (result.type === 'failure') await refreshAll();
 				}
 			} finally {
@@ -202,21 +204,27 @@
 			{#if refused?.errors?.form}
 				<Notice tone="error" text={errorText(refused.errors.form)} />
 			{/if}
+			<p class={['vouched', confirmed || 'none']} role="status">
+				{#if confirmed}
+					<Icon name="done" size={20} /><Text of={statusLabel(word.status)} />
+				{/if}
+			</p>
 			{#if confirms}
-				<form method="POST" action="{to}/confirm" bind:this={form} use:enhance={send}>
-					<input type="hidden" name="n" value={shown.word.id} />
-					<input type="hidden" name="version" value={shown.version} />
-					{#if then}<input type="hidden" name="next" value={then} />{/if}
-					<Button
-						label={m.admin_confirm}
-						type="submit"
-						variant="primary"
-						aria-keyshortcuts="Enter"
-						busy={going !== null && !upcoming}
-					/>
-					{@render key('Enter')}
-				</form>
-				{#if several}
+				{#if !confirmed}
+					<form method="POST" action="{to}/confirm" bind:this={form} use:enhance={send}>
+						<input type="hidden" name="n" value={shown.word.id} />
+						<input type="hidden" name="version" value={shown.version} />
+						<Button
+							label={m.admin_confirm}
+							type="submit"
+							variant="primary"
+							aria-keyshortcuts="Enter"
+							busy={going === 'confirm' || (going !== null && !upcoming)}
+						/>
+						{@render key('Enter')}
+					</form>
+				{/if}
+				{#if several && !confirmed}
 					<a class="act" href={localize(`/w/${word.id}/split`)}><Text of={m.admin_split} /></a>
 				{/if}
 				<a class="act" href={edit} aria-keyshortcuts="Delete">
@@ -252,13 +260,13 @@
 					{/if}
 				</div>
 			{/if}
-			{#if confirms && done > 0}
-				<p class="today"><Text of={m.ed_today} /><Figure of={sayNumber(done)} /></p>
+			{#if confirms && today > 0}
+				<p class="today"><Text of={m.ed_today} /><Figure of={sayNumber(today)} /></p>
 			{/if}
 		</div>
 		{#if several}
 			<p class="say"><Text of={m.ed_splitHint} /></p>
-		{:else if confirms && done === 0}
+		{:else if confirms && today === 0}
 			<p class="say"><Text of={m.admin_confirmText} /></p>
 		{/if}
 	</div>
@@ -298,13 +306,26 @@
 		flex-basis: 100%;
 	}
 
-	form {
+	form,
+	.vouched {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
 	}
 
-	.h form,
+	/* As tall as the button it stands in the place of. */
+	.vouched {
+		gap: 0.375rem;
+		min-height: 2.75rem;
+		color: var(--color-acc);
+		font-weight: 600;
+	}
+
+	.none {
+		display: contents;
+	}
+
+	.h :is(form, .vouched),
 	.h .today {
 		flex-basis: 100%;
 	}
@@ -382,7 +403,13 @@
 		font-weight: 400;
 	}
 
-	.v :is(.act, .link, .around, .today) :global(.mongol) {
+	.v .vouched {
+		flex-direction: column;
+		min-width: 3rem;
+		font-size: 1.375rem;
+	}
+
+	.v :is(.act, .link, .around, .today, .vouched) :global(.mongol) {
 		--leading: 1.3;
 	}
 
@@ -417,6 +444,25 @@
 		}
 	}
 
+	/* A phone on its side, a tablet: the tabs of the bichig site leave no room beside the word for
+	   what is done with it, so that stands over it. */
+	@media (48rem <= width < 75rem) {
+		.quick.v {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+			gap: 1.5rem;
+		}
+
+		.v .side {
+			display: contents;
+		}
+
+		.v .dock {
+			order: -1;
+		}
+	}
+
 	/* A phone held upright: under the thumb, at the foot of the window, while the word is read. */
 	@media (width < 48rem) {
 		.quick {
@@ -445,7 +491,7 @@
 			background: var(--color-paper);
 		}
 
-		.h .ready form {
+		.h .ready :is(form, .vouched) {
 			flex-basis: auto;
 		}
 

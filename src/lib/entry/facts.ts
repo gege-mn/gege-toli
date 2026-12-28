@@ -50,9 +50,16 @@ export function facts(
 	return out;
 }
 
-/** The badge of a word that editors have confirmed. A person's name says nothing of its standing. */
-export function badge({ status, names }: Pick<Word, 'status' | 'names'>): string | null {
-	if ((status !== 'checked' && status !== 'verified') || names?.includes('person')) return null;
+/**
+ * How far a word can be trusted, at the end of that line: an editor has confirmed it, or nobody has
+ * looked yet. A person's name says nothing of it, and a rejected spelling says it over its headword.
+ */
+export function standing({
+	status,
+	names
+}: Pick<Word, 'status' | 'names'>): { text: string; sure: boolean } | null {
+	if (status === 'rejected' || names?.includes('person')) return null;
 	const locale = getLocale();
-	return termText(STATUS_TERMS[status], isBichig(locale) ? SPOKEN : locale);
+	const text = termText(STATUS_TERMS[status], isBichig(locale) ? SPOKEN : locale);
+	return status === 'unchecked' ? { text: text.toLowerCase(), sure: false } : { text, sure: true };
 }

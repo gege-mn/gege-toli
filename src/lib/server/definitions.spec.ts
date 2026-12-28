@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Definition } from '../definitions.ts';
-import { cut, definitionsOf, gists } from './definitions.ts';
+import { definitionsOf, gists } from './definitions.ts';
 import { freshDb } from './test/db.ts';
 import { putDefinitions } from './test/words.ts';
 
@@ -58,10 +58,4 @@ describe('gists', () => {
 		);
 		expect((await gists(db, [6], 34)).get(6)).toBe('газрын гадаргаас өндөрт өргөгдсөн…');
 	});
-});
-
-it('cut leaves a short text alone, and breaks a word only when it must', () => {
-	expect(cut('уул ус', 6)).toBe('уул ус');
-	expect(cut('уул ус', 5)).toBe('уул…');
-	expect(cut('халдваргүйжүүлэгч', 8)).toBe('халдварг…');
 });

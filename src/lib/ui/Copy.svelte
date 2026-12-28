@@ -1,9 +1,11 @@
 <script lang="ts">
 	// Copies a piece of text: a plain word to press, which says so for a moment once it has. Both
 	// of its words are laid in one place, so nothing beside it moves. It appears once the page
-	// runs; until then the text itself is there to select.
+	// runs; until then the text itself is there to select. Where copying is what a page is for, it
+	// is a button filled as the kit's primary one is.
 	import { onMount } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
+	import { isVertical } from '#lib/shell/locale.ts';
 	import { copyText } from './copy.ts';
 	import Text from './Text.svelte';
 	import { spoken, type Label } from './words.ts';
@@ -13,11 +15,13 @@
 		label?: Label;
 		/** What it copies, for screen readers, where the word alone does not say. */
 		what?: Label;
+		filled?: boolean;
 		class?: string;
 	};
 
-	let { text, label = m.word_copy, what, class: className }: Props = $props();
+	let { text, label = m.word_copy, what, filled = false, class: className }: Props = $props();
 
+	const vertical = isVertical();
 	let ready = $state(false);
 	let done = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
@@ -39,13 +43,15 @@
 
 <button
 	type="button"
-	class={['copy', className]}
+	class={['copy', filled && 'filled', vertical && 'upright', className]}
 	disabled={!ready}
 	aria-label={what ? spoken(what) : spoken(label)}
 	onclick={copy}
 >
-	<span class={[done && 'gone']} aria-hidden="true"><Text of={label} /></span>
-	<span class={[!done && 'gone']} aria-hidden="true"><Text of={m.word_copied} /></span>
+	<span class={[done && 'gone']} aria-hidden="true"><Text of={label} centre={filled} /></span>
+	<span class={[!done && 'gone']} aria-hidden="true">
+		<Text of={m.word_copied} centre={filled} />
+	</span>
 </button>
 <span class="vh" role="status">{done ? spoken(m.word_copied) : ''}</span>
 
@@ -73,5 +79,34 @@
 
 	.copy:hover {
 		color: var(--color-ink);
+	}
+
+	.filled {
+		place-content: center;
+		place-items: center;
+		min-height: 3.25rem;
+		padding: 0.5rem 1.5rem;
+		border-radius: var(--radius-md);
+		background: var(--color-acc-fill);
+		color: var(--color-on-acc);
+		font-size: 1.0625rem;
+		font-weight: 600;
+		text-align: center;
+		transition:
+			background-color 0.18s,
+			color 0.18s;
+	}
+
+	.filled:hover {
+		background: var(--color-bar);
+		color: var(--color-on-bar);
+	}
+
+	.filled.upright {
+		min-width: 3.5rem;
+		min-height: 11rem;
+		padding: 1rem 0.5rem;
+		font-size: 1.375rem;
+		font-weight: 400;
 	}
 </style>

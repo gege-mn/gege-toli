@@ -18,6 +18,13 @@ describe('TabLinks', () => {
 		expect(body).toContain('1,200');
 	});
 
+	it('can part a whole page, on a line of its own', () => {
+		const { body } = renderIn('en', TabLinks, { label: m.ed_tabs, tabs, large: true });
+		expect(body).toMatch(/<nav class="tabs h large/);
+		const small = renderIn('en', TabLinks, { label: m.ed_tabs, tabs }).body;
+		expect(small).not.toContain('large');
+	});
+
 	it('stands in columns on the bichig site, its count in Latin digits, a Cyrillic name to read out', () => {
 		const { body } = renderIn('mn-Mong', TabLinks, { label: m.ed_tabs, tabs });
 		expect(body).toContain('class="tabs v');

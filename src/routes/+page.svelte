@@ -68,14 +68,7 @@
 {/snippet}
 
 {#if today}
-	<Entry
-		word={today.word}
-		definitions={today.definitions}
-		over={m.home_today}
-		level={2}
-		brief
-		aside={parts}
-	>
+	<Entry word={today.word} definitions={today.definitions} over={m.home_today} aside={parts}>
 		{#snippet acts()}
 			<Copy text={today.word.bichig} what={m.word_copyBichig} />
 			<a href={localize(`/w/${today.word.id}`)}><Text of={m.entry_details} /></a>

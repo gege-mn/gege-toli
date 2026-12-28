@@ -27,7 +27,12 @@ beforeAll(async () => {
 		madeUp(100004, 'aq-a degüü', { cyrillic: ['ах дүү'], kind: 'pair' })
 	]);
 	await putDefinitions(db, [
-		{ n: 1, cyrillic: ['ийм'], words: [3230], senses: [{ text: 'энэ мэт' }] }
+		{
+			n: 1,
+			cyrillic: ['ийм'],
+			words: [3230],
+			senses: [{ text: 'энэ мэт', phrases: [{ text: 'ах дүү' }] }]
+		}
 	]);
 	await db.batch(insertRows(db, 'day_words', ['n', 'word_id'], [[0, 3230]]));
 	const entry = await getEntry(db, 3230);
@@ -79,6 +84,7 @@ const PAGES: { path: string; file: string; params?: Record<string, string> }[] =
 	{ path: '/w/100001', file: '/w/[id]/+page.server.ts', params: { id: '100001' } },
 	{ path: '/w/100002', file: '/w/[id]/+page.server.ts', params: { id: '100002' } },
 	{ path: '/w/100003', file: '/w/[id]/+page.server.ts', params: { id: '100003' } },
+	{ path: '/w/100004', file: '/w/[id]/+page.server.ts', params: { id: '100004' } },
 	{ path: '/w/3230/history', file: '/w/[id]/history/+page.server.ts', params: { id: '3230' } },
 	{ path: '/log', file: '/log/+page.server.ts' },
 	{ path: '/log?before=5', file: '/log/+page.server.ts' },

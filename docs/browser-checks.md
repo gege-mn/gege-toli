@@ -24,11 +24,14 @@ on its side (844×390).
    mouse: it glides, goes on at both ends, and a press opens a word, a pull
    never does. In Safari and Firefox the word of the page stands in the middle
    of the shelf from the first paint.
-4. A long entry (`/w/10048`): the word stays in sight while the meanings go
-   on, and the shelf stands at the foot of the window over nothing one is
-   reading.
-5. A phrase of many words (a ministry under `/names/body`): its columns whole,
-   none longer than the window.
+4. A word with tabs (`/w/19786`), upright and on its side: the tabs stand on one
+   line, the word stays in sight while the meanings go on, and a tab opened from
+   far down begins at its top. Among the phrases the list follows what is typed,
+   clear of a phone's keyboard; Back leads to the tab before.
+5. The button that copies the word, on a phone: pasted into a chat or a
+   document, the word comes whole, with its endings joined. The same for a
+   phrase of many words (a ministry under `/names/body`), whose columns stand
+   whole, none longer than the window.
 
 ## The search
 
@@ -57,9 +60,11 @@ on its side (844×390).
     its bichig up beside it, which a press opens to be written by hand; the
     three steps follow one another, and nothing jumps while one types.
 13. As an editor on a phone, `/review?tab=unchecked`: the bar at the foot stays
-    clear of the browser's own, a press on «Батлах» brings the next word at once
-    and to the top of the window, and a word pressed twice fast confirms two.
-    On a computer the same with Enter, the arrows and Delete.
+    clear of the browser's own, a press on «Батлах» says «Шалгасан» in its place
+    with nothing moving, however often it is pressed, and «Дараах» brings the next
+    word at once and to the top of the window. On a computer the same with Enter,
+    the arrows and Delete. On an unchecked word's own page «Батлах» leaves one
+    there, with who confirmed it.
 
 ## Screen readers
 

@@ -152,7 +152,7 @@ export const sent =
 			const { result, update } = ending;
 			const next = result.type === 'redirect' ? new URL(result.location, location.href) : null;
 			try {
-				if (next && next.pathname === location.pathname && next.search === '') {
+				if (next?.pathname === location.pathname && ['', location.search].includes(next.search)) {
 					await refreshAll();
 					await applyAction({ type: 'success', status: 200, location: location.href });
 				} else await update({ reset: false });

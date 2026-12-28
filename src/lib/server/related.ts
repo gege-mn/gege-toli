@@ -3,7 +3,7 @@
 
 import { foldCyrillic } from '../search/fold.ts';
 import { groupOf, NAMES } from '../names.ts';
-import { summary, type EntrySummary, type EntryWithGist } from '../ui/entry.ts';
+import { summary, type EntrySummary, type LookAlike } from '../ui/entry.ts';
 import { lies, placesOf } from '../within.ts';
 import type { Names, Word } from '../words.ts';
 import { prepare, type Value } from './db.ts';
@@ -26,9 +26,9 @@ export interface Related {
 	/** For a place, those it lies in, by what it is there. */
 	places: Partial<Record<Names, EntrySummary[]>>;
 	/** Other words with the same headword: ordinary words first, then names, the most borne first. */
-	alike: EntryWithGist[];
+	alike: LookAlike[];
 	/** Other words spelled the same in bichig, with another headword. */
-	homographs: EntryWithGist[];
+	homographs: LookAlike[];
 }
 
 const headword = (w: Word) => w.cyrillic[0].toLowerCase();
@@ -90,9 +90,13 @@ export async function relatedTo(db: D1Database, word: Word): Promise<Related> {
 		db,
 		[...alike, ...homographs].map((w) => w.id)
 	);
-	const described = (w: Word): EntryWithGist => {
+	const described = (w: Word): LookAlike => {
 		const text = gist.get(w.id);
-		return text === undefined ? summary(w) : { ...summary(w), gist: text };
+		return {
+			...summary(w),
+			...(w.pos !== undefined && { pos: w.pos }),
+			...(text !== undefined && { gist: text })
+		};
 	};
 	const holders = found('places').sort(byHeadword);
 	const inside = found('inside').sort(byHeadword);

@@ -3,7 +3,8 @@
 	// decide it by, the decision right beside it, and under them the rest of the queue on a shelf.
 	// Enter ticks that it was read and, once more, goes forward with it, Delete opens what turning
 	// it down asks for, the arrows go to the ones before and after it. Entries that nobody has
-	// checked wait for an editor in a part of their own, where one Enter says that a word is right.
+	// checked wait for an editor in a part of their own, where Enter says that a word is right and
+	// the word stays: the one after it is always asked for.
 	import { goto } from '$app/navigation';
 	import Decide from '#lib/editorial/Decide.svelte';
 	import Decision from '#lib/editorial/Decision.svelte';
@@ -74,9 +75,10 @@
 		}))
 	);
 
-	const place = $derived(data.queue.findIndex((one) => one.id === data.at));
-	const after = $derived(data.queue[place + 1]);
-	const before = $derived(place > 0 ? data.queue[place - 1].id : data.back);
+	const after = $derived(data.queue[data.rest]);
+	const before = $derived(
+		data.queue.slice(0, data.rest).findLast((one) => one.id !== data.at)?.id ?? data.back
+	);
 	const previous = $derived(before === null ? undefined : to(before));
 	const older = $derived(
 		data.next === null ? undefined : localize(path({ tab: data.tab, before: data.next }))
@@ -224,7 +226,6 @@
 			<QuickCheck
 				bind:this={quick}
 				{...data.entry}
-				then={after?.id}
 				to={post}
 				here={to(data.entry.one.word.id)}
 				{previous}
@@ -243,25 +244,31 @@
 			</EmptyState>
 		{/if}
 
-		{#if data.queue.length > 1}
-			<nav aria-label={spoken(part.label)}>
-				<ol>
-					{#each data.queue as one (one.id)}
-						<li>
-							<a href={to(one.id)} aria-current={one.id === data.at ? 'true' : undefined}>
-								<Column
-									bichig={one.bichig}
-									caption={one.cyrillic}
-									columns={2}
-									marked={one.id === data.at}
-								/>
-							</a>
-						</li>
-					{/each}
-				</ol>
-			</nav>
+		<!-- Under a word that was vouched for no other is held out: the next one is asked for. -->
+		{#if !data.entry?.vouched}
+			{#if data.queue.length > 1}
+				<nav aria-label={spoken(part.label)}>
+					<ol>
+						{#each data.queue as one (one.id)}
+							<li>
+								<a href={to(one.id)} aria-current={one.id === data.at ? 'true' : undefined}>
+									<Column
+										bichig={one.bichig}
+										caption={one.cyrillic}
+										columns={2}
+										marked={one.id === data.at}
+									/>
+								</a>
+							</li>
+						{/each}
+					</ol>
+				</nav>
+			{/if}
+			<Older
+				newest={data.before === null ? undefined : localize(path({ tab: data.tab }))}
+				{older}
+			/>
 		{/if}
-		<Older newest={data.before === null ? undefined : localize(path({ tab: data.tab }))} {older} />
 	</div>
 </Page>
 

@@ -74,7 +74,7 @@ describe('the history of an entry', () => {
 		const { head, body } = show('en', data);
 		expect(head).toContain('<title>History of ийм (eimü) · Gege Toli</title>');
 		expect(head).toContain('<link rel="canonical" href="https://toli.gege.mn/en/w/3230/history"/>');
-		expect(body).toMatch(/<h1[^>]*>ийм<\/h1>/);
+		expect(body).toMatch(/<h1[^>]*>\s*ийм\s*<\/h1>/);
 		expect(body).toContain('Back to the entry');
 		expect(body).toContain('href="/en/w/3230"');
 		expect(body).toContain('Suggestion made');
@@ -92,6 +92,25 @@ describe('the history of an entry', () => {
 		// Hashes are the log's to show; here they are noise.
 		expect(body).not.toContain(data.events[0].hash.slice(0, 12));
 		expect(body.indexOf('Suggestion made')).toBeLessThan(body.indexOf('Pronoun'));
+	});
+
+	it('says at its end how the entry is cited', async () => {
+		const { body } = show('en', (await open('3230')).data);
+		expect(body).toMatch(
+			/Cite this entry[\s\S]*Gege Toli contributors\. “ийм” \(eimü\)\. Gege Toli, № 3230\. CC BY 4\.0\. https:\/\/toli\.gege\.mn\/w\/3230</
+		);
+	});
+
+	it('is a tab beside the others of a word with much to say', async () => {
+		const { data } = await open('3230');
+		const phrases = Array.from({ length: 7 }, (_, i) => ({ text: `ийм хэлц${i + 1}` }));
+		const senses = [{ text: 'энэ мэт', phrases }];
+		const defined = { ...data, definitions: [{ n: 1, cyrillic: ['ийм'], words: [3230], senses }] };
+		const { body } = show('en', defined);
+		expect(body).toMatch(/<a href="\/en\/w\/3230\/history" aria-current="page"[^>]*>History/);
+		expect(body).toContain('href="/en/w/3230?tab=phrases"');
+		expect(body).not.toContain('Back to the entry');
+		expect(skippedHeading(body)).toBeNull();
 	});
 
 	it('folds what the entry was after each change under it', async () => {
@@ -125,8 +144,10 @@ describe('the history of an entry', () => {
 		const { head, body } = show('mn-Mong', data);
 		expect(head).toContain('<title>ийм (eimü): өөрчлөлтийн түүх · Гэгэ толь</title>');
 		expect(body).toMatch(/class="events v[ "]/);
-		for (const twin of ['ийм', 'Өөрчлөлтийн түүх', 'Анх оруулсан', 'Батмэнд Ганбаатар'])
+		expect(body).toMatch(/<h1[^>]*lang="mn-Cyrl"[^>]*>\s*ийм\s*<\/h1>/);
+		for (const twin of ['Өөрчлөлтийн түүх', 'Анх оруулсан', 'Батмэнд Ганбаатар'])
 			expect(body).toContain(`<span class="vh" lang="mn-Cyrl">${twin}</span>`);
+		expect(body).toContain('Гэгэ толийн оролцогчид. «ийм» (eimü). Гэгэ толь, № 3230.');
 		expect(body).not.toMatch(/[\u1810-\u1819]/);
 		expect(body).toContain('href="/w/3230"');
 		expect(body).not.toMatch(RAW_INVISIBLE);

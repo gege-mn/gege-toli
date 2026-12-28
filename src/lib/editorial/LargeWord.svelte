@@ -6,8 +6,9 @@
 	// done with it stay in sight while the rest is read.
 	import type { Snippet } from 'svelte';
 	import type { Definition } from '#lib/definitions.ts';
-	import Meanings from '#lib/entry/Meanings.svelte';
 	import type { Fact } from '#lib/entry/facts.ts';
+	import Meanings from '#lib/entry/Meanings.svelte';
+	import { groupsOf } from '#lib/entry/senses.ts';
 	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import { hyphenated } from '#lib/ui/hyphen.ts';
@@ -86,7 +87,7 @@
 	</header>
 
 	{#if definitions.length > 0}
-		<div class="means"><Meanings {definitions} open={3} /></div>
+		<div class="means"><Meanings groups={groupsOf(definitions)} open={3} /></div>
 	{/if}
 	{#if children}<div class="body">{@render children()}</div>{/if}
 	{#if aside}<div class="aside" {@attach inSight}>{@render aside()}</div>{/if}
