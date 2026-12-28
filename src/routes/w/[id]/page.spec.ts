@@ -423,6 +423,12 @@ describe('the tabs of a word with much to say', () => {
 	});
 });
 
+it('shows the romanization of a word in every language', async () => {
+	const { data } = await open('3230');
+	for (const [locale] of LANGUAGES)
+		expect(show(locale, data).body, locale).toMatch(/lang="mn-Latn"[^>]*>eimü</);
+});
+
 describe('vouching for a word on its page', () => {
 	const vouch = (body: string) =>
 		/<form method="POST"[^>]*\/confirm"[\s\S]*?<\/form>/.exec(body)?.[0];
@@ -482,5 +488,10 @@ describe('vouching for a word on its page', () => {
 		const refused = { action: 'confirm', n: 45355, errors: { form: 'stale' } };
 		const { body } = show('en', { ...data, user: as('editor', true) }, '', refused);
 		expect(body).toMatch(/id="trust"[\s\S]*role="alert"[\s\S]*\/confirm"/);
+		// Somebody else has confirmed it meanwhile: nothing is left to press, and it still says why.
+		const checked = (await open('3230')).data;
+		const late = show('en', { ...checked, user: as('editor', true) }, '', { ...refused, n: 3230 });
+		expect(vouch(late.body)).toBeUndefined();
+		expect(late.body).toMatch(/role="alert"[\s\S]*id="trust"/);
 	});
 });

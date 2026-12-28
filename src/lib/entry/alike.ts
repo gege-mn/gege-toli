@@ -25,7 +25,8 @@ const lower = (text: string) => text.toLowerCase();
  * Words written alike, ordinary ones before names, each with what it is called among them: its
  * Cyrillic, what it names, its part of speech or what it means, the first of these that no other
  * is. Where two are the same in all, the first is called what they are, and the other unchecked,
- * or by its romanization. So a word has one place and one caption on the pages of them all. The
+ * if one of them is not, or by its romanization. Of a person's name it is never said that nobody
+ * has checked it (`standing`). So a word has one place and one caption on the pages of them all. The
  * bichig site says it in Cyrillic, as it does every caption.
  */
 export function toldApart(words: readonly LookAlike[]): Told[] {
@@ -43,18 +44,23 @@ export function toldApart(words: readonly LookAlike[]): Told[] {
 				pos && termText(POS_TERMS[pos[0]], said),
 				gist && nameOf(gist)
 			].flatMap((text) => (text ? [lower(text)] : [])),
-			besides: [
-				...(status === 'unchecked' ? [lower(termText(STATUS_TERMS.unchecked, said))] : []),
-				roman,
-				numbered(id)
-			]
+			unsure: status === 'unchecked',
+			person: names?.includes('person') === true
 		}));
 	const taken = new Set<string>();
 	return all.map((word, i) => {
-		const { id, bichig, roman, headword, is, besides } = word;
+		const { id, bichig, roman, headword, is, unsure, person } = word;
 		const others = all.filter((other) => other !== word);
+		const namesakes = others.filter((other) => lower(other.headword) === lower(headword));
+		const besides = [
+			...(unsure && !person && namesakes.some((other) => !other.unsure)
+				? [lower(termText(STATUS_TERMS.unchecked, said))]
+				: []),
+			roman,
+			numbered(id)
+		];
 		const caption =
-			(others.some((other) => lower(other.headword) === lower(headword)) ? undefined : headword) ??
+			(namesakes.length > 0 ? undefined : headword) ??
 			is.find((text) => !others.some((other) => other.is.includes(text))) ??
 			is.find((text) => !all.slice(0, i).some((other) => other.is.includes(text))) ??
 			besides.find((text) => !taken.has(text)) ??

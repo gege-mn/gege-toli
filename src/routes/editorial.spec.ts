@@ -10,6 +10,7 @@ import {
 	markProposed,
 	openSuggestion,
 	proposalOf,
+	rejectEntry,
 	type Proposal
 } from '#lib/server/editorial/index.ts';
 import {
@@ -921,20 +922,20 @@ describe('/review', () => {
 		it('stay once they are confirmed, and no other comes up until it is asked for', async () => {
 			const [first, last] = await more();
 			const r = await confirm({ n: String(first), version: '1' });
-			expect(redirectTo(r)).toBe(`/en/review?tab=unchecked&at=${first}&done=confirmed`);
+			expect(redirectTo(r)).toBe(`/en/review?tab=unchecked&at=${first}`);
 			expect((await getEntry(db, first))?.word).toMatchObject({
 				status: 'checked',
 				reviews: [{ by: ED, basis: 'reviewed' }]
 			});
-			const data = await queue(`unchecked&at=${first}&done=confirmed`);
+			const data = await queue(`unchecked&at=${first}`);
 			expect(data).toMatchObject({
 				at: first,
-				entry: { one: { word: { id: first } }, vouched: true, upcoming: { word: { id: TSAAS } } }
+				entry: { one: { word: { id: first } }, settled: true, upcoming: { word: { id: TSAAS } } }
 			});
 			for (const locale of LOCALES) {
 				const { body } = show(locale, ReviewPage, data, '/review', '/review');
 				// It says so, with nothing there that confirms a word and one way on.
-				expect(body).toMatch(/<p class="vouched[^>]*role="status">[\s\S]*?(Шалгасан|Checked)/);
+				expect(body).toMatch(/<p class="settled[^>]*role="status">[\s\S]*?(Шалгасан|Checked)/);
 				expect(body).not.toContain('/confirm"');
 				expect(body.match(new RegExp(`at=${TSAAS}\\b`, 'g'))).toHaveLength(1);
 				expect(body).toContain(`at=${TSAAS}" rel="next"`);
@@ -943,21 +944,44 @@ describe('/review', () => {
 			// Asked for, the next waits like any other.
 			expect(await queue(`unchecked&at=${TSAAS}`)).toMatchObject({
 				at: TSAAS,
-				entry: { vouched: false, upcoming: { word: { id: last } } }
+				entry: { settled: false, upcoming: { word: { id: last } } }
 			});
 			// Of the last there is no way on.
 			await confirm({ n: String(TSAAS), version: '1' });
 			await confirm({ n: String(last), version: '1' });
-			const end = await queue(`unchecked&at=${last}&done=confirmed`);
-			expect(end).toMatchObject({ at: last, queue: [], entry: { vouched: true, upcoming: null } });
+			const end = await queue(`unchecked&at=${last}`);
+			expect(end).toMatchObject({ at: last, queue: [], entry: { settled: true, upcoming: null } });
 			expect(show('en', ReviewPage, end, '/review', '/review').body).not.toContain('rel="next"');
 		});
 
-		it('are not said to be confirmed because an address says so', async () => {
+		it('stay when somebody else has confirmed them meanwhile, and say so', async () => {
+			const [first] = await more();
+			await confirm({ n: String(first), version: '1' }, as(EVE));
+			const late = await confirm({ n: String(first), version: '1' });
+			expect(failed(late)).toEqual({ status: 409, errors: { form: 'stale' } });
+			const data = await queue(`unchecked&at=${first}`);
+			expect(data).toMatchObject({ at: first, entry: { settled: true } });
+			const form = late.kind === 'fail' ? late.data : null;
+			const { body } = show('en', ReviewPage, data, '/review', '/review', form);
+			expect(body).toMatch(/class="dock[\s\S]*role="alert"[\s\S]*Checked/);
+			expect(body).not.toContain('/confirm"');
+			// One that was found wrong stays too, so that a second press is about no other.
+			const id = TSAAS;
+			await rejectEntry(db, as(EVE), id, { reason: 'r', version: 1 });
+			const again = await confirm({ n: String(id), version: '1' });
+			const wrong = await queue(`unchecked&at=${id}`);
+			expect(wrong).toMatchObject({ at: id, entry: { settled: true } });
+			const answer = again.kind === 'fail' ? again.data : null;
+			const shown = show('en', ReviewPage, wrong, '/review', '/review', answer).body;
+			expect(shown).toMatch(/class="dock[\s\S]*role="alert"[\s\S]*Rejected/);
+			expect(shown).not.toContain('/confirm"');
+		});
+
+		it('are not said to be confirmed until they are', async () => {
 			const [first] = await more();
 			for (const at of [first, 99999, 'x']) {
-				const data = await queue(`unchecked&at=${at}&done=confirmed`);
-				expect(data.entry?.vouched, String(at)).toBe(false);
+				const data = await queue(`unchecked&at=${at}`);
+				expect(data.entry?.settled, String(at)).toBe(false);
 				expect(data.entry?.one.word.status).toBe('unchecked');
 			}
 		});
@@ -1023,8 +1047,15 @@ describe('/review', () => {
 			expect(body).toContain(`action="?tab=split&amp;at=${A}&amp;/confirm"`);
 			expect(body).toContain(`/w/${A}/split`);
 			const r = await confirm({ n: String(A), version: '1' }, as(ED), '?tab=split');
-			expect(redirectTo(r)).toBe(`/en/review?tab=split&at=${A}&done=confirmed`);
+			expect(redirectTo(r)).toBe(`/en/review?tab=split&at=${A}`);
 			expect(await queue('split')).toMatchObject({ queue: [], counts: { split: 0 } });
+			// After the oldest of them there is no other, though a newer one still waits.
+			const newer = await seed(db, word('ebüge', { cyrillic: ['өвөг', 'өвөө'] }));
+			const end = await queue(`split&at=${A}`);
+			expect(end).toMatchObject({ at: A, entry: { settled: true, upcoming: null } });
+			const last = show('en', ReviewPage, end, '/review', '/review').body;
+			expect(last).not.toContain('rel="next"');
+			expect(last).toContain(`at=${newer}" rel="prev"`);
 			// A reviewer, who confirms nothing, is shown where to suggest a change.
 			const seen = await queue('split', as(REV));
 			expect(show('en', ReviewPage, seen, '/review', '/review').body).not.toContain('/confirm"');

@@ -6,8 +6,8 @@
 	// itself or stands under the hand that has just pressed, so that nobody vouches for one they
 	// did not mean to. The next is in the page already, so nobody waits for it once they ask.
 	import { tick, untrack } from 'svelte';
-	import { enhance, type SubmitFunction } from '$app/forms';
-	import { goto, refreshAll } from '$app/navigation';
+	import { applyAction, enhance, type SubmitFunction } from '$app/forms';
+	import { goto } from '$app/navigation';
 	import type { Definition } from '#lib/definitions.ts';
 	import { facts } from '#lib/entry/facts.ts';
 	import { m } from '#lib/paraglide/messages.js';
@@ -28,8 +28,8 @@
 	type One = { word: Word; version: number; definitions: readonly Definition[] };
 	type Props = {
 		one: One;
-		/** Whether this editor has just confirmed it. */
-		vouched: boolean;
+		/** Whether it waits no more: confirmed by this editor just now, or seen to by another. */
+		settled: boolean;
 		/** The one after it. */
 		upcoming: One | null;
 		/** Where the form posts to, before the action's name. */
@@ -51,7 +51,7 @@
 
 	let {
 		one,
-		vouched,
+		settled,
 		upcoming,
 		to,
 		here,
@@ -76,7 +76,7 @@
 
 	const shown = $derived(upcoming && going === 'skip' ? upcoming : one);
 	const word = $derived(shown.word);
-	const confirmed = $derived(vouched && shown === one);
+	const done = $derived(settled && shown === one);
 	const confirms = $derived(editor && !passkeyHref);
 	const edit = $derived(localize(`/admin/entry/${word.id}?redirectTo=${encodeURIComponent(here)}`));
 	// Letters drawn alike are told apart by the romanization, on the bichig site too.
@@ -155,13 +155,14 @@
 				if (on?.pathname === location.pathname)
 					// eslint-disable-next-line svelte/no-navigation-without-resolve
 					await goto(on, { replace: true, reset: false, refreshAll: true });
-				else {
-					await update({ reset: false });
+				else if (result.type === 'failure') {
 					// Refused, somebody else has changed it, or checked it before: that is to be read
-					// before anything else is done.
+					// before anything else is done, beside this word and not the one after it.
+					// eslint-disable-next-line svelte/no-navigation-without-resolve
+					await goto(here, { replace: true, reset: false, refreshAll: true });
+					await applyAction(result);
 					pressed = null;
-					if (result.type === 'failure') await refreshAll();
-				}
+				} else await update({ reset: false });
 			} finally {
 				await arrive();
 			}
@@ -204,13 +205,14 @@
 			{#if refused?.errors?.form}
 				<Notice tone="error" text={errorText(refused.errors.form)} />
 			{/if}
-			<p class={['vouched', confirmed || 'none']} role="status">
-				{#if confirmed}
-					<Icon name="done" size={20} /><Text of={statusLabel(word.status)} />
+			<p class={['settled', done ? word.status : 'none']} role="status">
+				{#if done}
+					{#if word.status !== 'rejected'}<Icon name="done" size={20} />{/if}
+					<Text of={statusLabel(word.status)} />
 				{/if}
 			</p>
 			{#if confirms}
-				{#if !confirmed}
+				{#if !done}
 					<form method="POST" action="{to}/confirm" bind:this={form} use:enhance={send}>
 						<input type="hidden" name="n" value={shown.word.id} />
 						<input type="hidden" name="version" value={shown.version} />
@@ -224,7 +226,7 @@
 						{@render key('Enter')}
 					</form>
 				{/if}
-				{#if several && !confirmed}
+				{#if several && !done}
 					<a class="act" href={localize(`/w/${word.id}/split`)}><Text of={m.admin_split} /></a>
 				{/if}
 				<a class="act" href={edit} aria-keyshortcuts="Delete">
@@ -307,25 +309,29 @@
 	}
 
 	form,
-	.vouched {
+	.settled {
 		display: flex;
 		align-items: center;
 		gap: 0.75rem;
 	}
 
 	/* As tall as the button it stands in the place of. */
-	.vouched {
+	.settled {
 		gap: 0.375rem;
 		min-height: 2.75rem;
 		color: var(--color-acc);
 		font-weight: 600;
 	}
 
+	.rejected {
+		color: var(--color-danger);
+	}
+
 	.none {
 		display: contents;
 	}
 
-	.h :is(form, .vouched),
+	.h :is(form, .settled),
 	.h .today {
 		flex-basis: 100%;
 	}
@@ -403,13 +409,13 @@
 		font-weight: 400;
 	}
 
-	.v .vouched {
+	.v .settled {
 		flex-direction: column;
 		min-width: 3rem;
 		font-size: 1.375rem;
 	}
 
-	.v :is(.act, .link, .around, .today, .vouched) :global(.mongol) {
+	.v :is(.act, .link, .around, .today, .settled) :global(.mongol) {
 		--leading: 1.3;
 	}
 
@@ -491,7 +497,7 @@
 			background: var(--color-paper);
 		}
 
-		.h .ready :is(form, .vouched) {
+		.h .ready :is(form, .settled) {
 			flex-basis: auto;
 		}
 

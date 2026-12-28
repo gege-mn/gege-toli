@@ -47,12 +47,19 @@ it('tells words of another Cyrillic by that, and of one kind by what they mean',
 });
 
 it('has a caption for each, even of words that differ in nothing', () => {
-	expect(captions([word(1), word(2), word(3), word(4)])).toEqual([
-		'шалгаагүй',
-		'qar',
-		'№ 3',
-		'№ 4'
-	]);
+	expect(captions([word(1), word(2), word(3), word(4)])).toEqual(['qar', '№ 2', '№ 3', '№ 4']);
+});
+
+it('calls a word unchecked only beside one that is not, and a person’s name never', () => {
+	const checked = word(1, { roman: 'qar-a', status: 'checked' });
+	expect(captions([checked, word(2), word(3)])).toEqual(['qar-a', 'шалгаагүй', 'qar']);
+	const name = { cyrillic: ['Абу'], kind: 'name' as const, names: ['person' as const] };
+	expect(
+		captions([word(1, { ...name, roman: 'abu' }), word(2, { ...name, roman: 'abw' })])
+	).toEqual(['хүний нэр', 'abw']);
+	expect(
+		captions([word(1, { ...name, status: 'checked' }), word(2, { ...name, roman: 'abw' })])
+	).toEqual(['хүний нэр', 'abw']);
 });
 
 it('speaks the page’s language, and Cyrillic on the bichig site', () => {

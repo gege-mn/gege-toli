@@ -3,6 +3,7 @@
 	// one press about this one word: the page stays where it is, and no other word is brought up
 	// after it, so that each is vouched for because somebody meant to.
 	import { enhance } from '$app/forms';
+	import { refreshAll } from '$app/navigation';
 	import { errorText, type Refused } from '#lib/editorial/errors.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
@@ -27,6 +28,11 @@
 
 	const vertical = isVertical();
 	const post = $derived(`${here}${here.includes('?') ? '&' : '?'}/confirm`);
+	const send = sent({
+		to: () => shows(),
+		// Refused, it was changed meanwhile: the next press is about the word as it is now.
+		after: ({ result }) => (result.type === 'failure' ? refreshAll() : undefined)
+	});
 </script>
 
 <div class={['vouch', vertical && 'v']}>
@@ -34,7 +40,7 @@
 		<Notice tone="error" text={errorText(refused.errors.form)} />
 	{/if}
 	{#if fresh}
-		<form method="POST" action={post} use:enhance={sent({ to: shows })}>
+		<form method="POST" action={post} use:enhance={send}>
 			<input type="hidden" name="version" value={version} />
 			<p><Text of={m.admin_confirmText} /></p>
 			<Button label={m.admin_confirm} type="submit" />

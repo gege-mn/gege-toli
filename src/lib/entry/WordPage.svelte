@@ -8,7 +8,7 @@
 	// another, between that and what they open.
 	import { tick, type Snippet } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
-	import type { Refused } from '#lib/editorial/errors.ts';
+	import { errorText, type Refused } from '#lib/editorial/errors.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { EntryPage } from '#lib/server/entry-page.ts';
 	import { atLeast, type SessionUser } from '#lib/session.ts';
@@ -20,6 +20,7 @@
 	import { longestPart } from '#lib/ui/hyphen.ts';
 	import { lengthOf } from '#lib/ui/length.ts';
 	import Icon from '#lib/ui/Icon.svelte';
+	import Notice from '#lib/ui/Notice.svelte';
 	import TabLinks from '#lib/ui/TabLinks.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import { say, spoken } from '#lib/ui/words.ts';
@@ -152,6 +153,13 @@
 	{/if}
 {/snippet}
 
+{#snippet written()}
+	{#if refused?.errors?.form && !asks}
+		<Notice tone="error" text={errorText(refused.errors.form)} />
+	{/if}
+	<Written page={data} {editor} act={asks ? asked : undefined} />
+{/snippet}
+
 <article
 	class={['entry', vertical ? 'v' : 'h', tabbed ? 'tabbed' : 'light', open, long && 'long']}
 	aria-labelledby="headword"
@@ -208,7 +216,7 @@
 				<Phrases id={word.id} {groups} entries={data.phraseEntries} />
 			{:else if open === 'spelling'}
 				<div class="parts">
-					<Written page={data} {editor} act={asks ? asked : undefined} />
+					{@render written()}
 					<CopyRow label={m.word_roman} text={word.roman} lang="mn-Latn" what={m.word_copyRoman} />
 				</div>
 			{:else if tabbed}
@@ -237,10 +245,18 @@
 					</div>
 				{/if}
 				<div class="parts">
-					<Written page={data} {editor} act={asks ? asked : undefined} />
+					{@render written()}
+					{#if vertical}
+						<CopyRow
+							label={m.word_roman}
+							text={word.roman}
+							lang="mn-Latn"
+							what={m.word_copyRoman}
+						/>
+					{/if}
 					<div class="quiet">
 						{@render edits()}
-						<Copy text={word.roman} label={m.word_copyRoman} />
+						{#if !vertical}<Copy text={word.roman} label={m.word_copyRoman} />{/if}
 						<Copy text={cited.text} label={m.word_cite} />
 						<a href={localize(tabPath(word.id, 'history'))}><Text of={m.word_history} /></a>
 					</div>

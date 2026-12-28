@@ -244,8 +244,8 @@
 			</EmptyState>
 		{/if}
 
-		<!-- Under a word that was vouched for no other is held out: the next one is asked for. -->
-		{#if !data.entry?.vouched}
+		<!-- Under a word that is seen to no other is held out: the next one is asked for. -->
+		{#if !data.entry?.settled}
 			{#if data.queue.length > 1}
 				<nav aria-label={spoken(part.label)}>
 					<ol>

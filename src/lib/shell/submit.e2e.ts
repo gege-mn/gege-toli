@@ -397,7 +397,7 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await press(page, page.locator('main .quick form button'));
 			await page.keyboard.press('Enter');
 			await page.keyboard.press('Enter');
-			await expect(page.locator('main .quick .vouched')).toBeInViewport({ ratio: 1 });
+			await expect(page.locator('main .quick .settled')).toBeInViewport({ ratio: 1 });
 			await expect(page.locator('main .quick form')).toHaveCount(0);
 			await settled(page);
 			await expect(shown).toHaveText(first);
@@ -423,6 +423,41 @@ const FORMS: { id: string; run: (c: Ctx) => Promise<void> }[] = [
 			await expect(page).toHaveURL(/\/review\?tab=unchecked&at=\d+/);
 			await expect(page.locator('main .quick')).toContainText('туршилт-үг');
 			expect(confirmedBy(me)).toHaveLength(2);
+		}
+	},
+	{
+		id: 'an entry confirmed in another tab meanwhile: refused, it stays, and no other comes up',
+		run: async ({ page, open }) => {
+			const me = person('editor');
+			const form = page.locator('main form[action$="/confirm"]');
+			const elsewhere = async () => {
+				const other = await page.context().newPage();
+				await other.goto(page.url());
+				await settled(other);
+				await press(other, other.locator('main form[action$="/confirm"] button[type="submit"]'));
+				await other.close();
+			};
+			const { id } = word();
+			await open(`/w/${id}`, me);
+			await elsewhere();
+			await press(page, form.locator('button[type="submit"]'));
+			await expect(error(page)).toBeInViewport({ ratio: 1 });
+			await expect(form).toHaveCount(0);
+
+			const from = word();
+			await open(`/review?tab=unchecked&at=${from.id}`, me);
+			const shown = await page.locator('main .quick h2').innerText();
+			await elsewhere();
+			await press(page, form.locator('button[type="submit"]'));
+			await expect(page.locator('main .quick .notice.error')).toBeInViewport({ ratio: 1 });
+			await expect(page.locator('main .quick .settled')).toBeInViewport({ ratio: 1 });
+			await expect(form).toHaveCount(0);
+			await page.keyboard.press('Enter');
+			await settled(page);
+			await expect(page.locator('main .quick h2')).toHaveText(shown);
+			expect(confirmedBy(me).toSorted((a, b) => a - b)).toEqual(
+				[id, from.id].toSorted((a, b) => a - b)
+			);
 		}
 	},
 	{

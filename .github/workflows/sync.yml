@@ -109,6 +109,11 @@ jobs:
           cp -R "$EXPORT/data/." data/
           cp "$EXPORT/head.json" data/head.json
 
+      # An entry found wrong meanwhile defines nothing any more, and a new one may.
+      - name: Tie the definitions to the entries again
+        if: steps.head.outputs.changed == 'true'
+        run: pnpm run definitions
+
       - if: steps.head.outputs.changed == 'true'
         run: pnpm run check:data
 
@@ -118,7 +123,7 @@ jobs:
           EVENT: ${{ steps.head.outputs.event }}
         run: |
           set -euo pipefail
-          git add -A data
+          git add -A data definitions/definitions.jsonl
           if git diff --cached --quiet; then
             echo "data/ is already the same as the export."
             exit 0

@@ -52,7 +52,7 @@ export async function relatedTo(db: D1Database, word: Word): Promise<Related> {
 				foldCyrillic(word.cyrillic[0])
 			)
 		],
-		['homographs', others('bichig = ?', word.bichig)]
+		['homographs', others(`${live} AND bichig = ?`, word.bichig)]
 	];
 	if (word.code !== undefined)
 		asked.push(['sameCountry', others(`${live} AND ${CODE} = ?`, word.code)]);

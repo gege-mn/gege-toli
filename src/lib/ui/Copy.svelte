@@ -1,8 +1,8 @@
 <script lang="ts">
 	// Copies a piece of text: a plain word to press, which says so for a moment once it has. Both
 	// of its words are laid in one place, so nothing beside it moves. It appears once the page
-	// runs; until then the text itself is there to select. Where copying is what a page is for, it
-	// is a button filled as the kit's primary one is.
+	// runs; until then the text can be selected where it stands, a citation on the word's history.
+	// Where copying is what a page is for, it is a button filled as the kit's primary one is.
 	import { onMount } from 'svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';

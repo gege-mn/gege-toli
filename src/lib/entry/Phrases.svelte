@@ -137,7 +137,11 @@
 	{/if}
 </div>
 
-<p class="vh" role="status">{spoken(say(m.entry_phraseCount, { count: found.length }))}</p>
+<p class="vh" role="status">
+	{spoken(
+		say(found.length === 1 ? m.entry_phraseOne : m.entry_phraseCount, { count: found.length })
+	)}
+</p>
 {#if words.length > 0}<Row {words} columns={3} />{/if}
 {#if listed.length > 0}
 	<ul class={[words.length > 0 && 'after']}>

@@ -132,7 +132,7 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 | `/kinds/[kind]`           | everyone  | the paired words, idioms or proverbs (`pair`, `idiom`, `proverb`), a letter at a time                         |
 | `/abbreviations`          | everyone  | abbreviations, each with what it stands for                                                                   |
 | `/s/[spelling]`           | everyone  | one entry → redirect to it; several → "which one?" list                                                       |
-| `/w/[id]`                 | everyone  | an entry on its shelf, much of it in tabs (`?tab=`); a `rejected` one points to its replacement               |
+| `/w/[id]`                 | everyone  | an entry on its shelf, in tabs (`?tab=`) if it has much to say; a `rejected` one points to its replacement    |
 | `/w/[id]/history`         | everyone  | every event of the entry, newest first, in plain words; hashes are in `/log/[n]`                              |
 | `/w/[id]/suggest`         | signed in | suggest a change to the entry                                                                                 |
 | `/w/[id]/split`           | editor    | split an entry that holds several words; `/w/[id]` links it for editors and the owner                         |
@@ -1057,10 +1057,10 @@ cyrillic, match, text?, names?, short?, en?, gist? }] }`, `cyrillic`
   names, by what the entry is there), `inside` (what lies in it: its soums, its rivers,
   a list for each kind of thing), `alike` (another word
   with the same headword, at most 12) and `homographs` (the same bichig, another
-  headword). An entry that lies in itself, one that is both an aimag and a soum
+  headword), neither of them a spelling found wrong. An entry that lies in itself, one that is both an aimag and a soum
   of it, is not listed on its own page.
-- `src/lib/server/phrases.ts` ties set phrases to entries, comparing what it finds in
-  script: `phraseEntries`, the entry that a phrase among the definitions has of its own;
+- `src/lib/server/phrases.ts` ties set phrases to entries, a phrase by its Cyrillic, which
+  is all it has, and the words of an entry by its script too: `phraseEntries`, the entry that a phrase among the definitions has of its own;
   and for an entry of several words `parts`, the words it is made of as far as the
   dictionary has them (`stemsOf` takes the endings off, `likeness` says which entry is
   the word), and, where it has no definition, `said`, what the phrase of one of them
@@ -1240,7 +1240,8 @@ text or bytes; the cron handler reads D1, calls them, and writes R2.
   every listed file, checks each size and
   SHA-256, checks that the export continues the committed log
   (`scripts/check-sync.ts`, `src/lib/events/sync.ts`), replaces `data/words/`,
-  `data/events/`, `data/contributors.jsonl` and `data/head.json`, runs
+  `data/events/`, `data/contributors.jsonl` and `data/head.json`, ties the
+  definitions to the entries again (`scripts/definitions.ts`), runs
   `check:data`, and commits `Sync from <host>: event N` as
   `github-actions[bot]`.
 - The continuation check fails the run, naming each problem, unless the
@@ -1506,16 +1507,16 @@ the history.
   read, and nothing has to be ticked.
 - **What nobody has checked** waits for editors in a part of that queue
   (`/review?tab=unchecked`, `QuickCheck`). Enter says that the word is right as it stands.
-  It then stays, with «Шалгасан» where the button was and no list of the others under it
-  (`&done=confirmed`, which counts only for a word that is confirmed), and Enter
-  does nothing more: the next comes when it is asked for, by its link or the right arrow.
-  The page holds that one already, so it is there at once. A word that somebody changed
-  meanwhile is refused beside it as it is
-  now. Delete opens the entry's own form, which comes back to the queue.
+  It then stays, with «Шалгасан» where the button was and no list of the others under it,
+  and Enter does nothing more: the next comes when it is asked for, by its link or the right
+  arrow. The page holds that one already, so it is there at once. Any word that `?at=` names
+  stays the same way once it waits no more, whether it was confirmed or rejected on the
+  entry's own form, which Delete opens and which comes back to the queue, or by somebody
+  else. A press on a word that somebody saw to meanwhile is refused beside it as it is now.
   `uncheckedFrom` (`unchecked.ts`) reads three sets, each along an index: the words in the
   order of the script, where those of one root come together, people's names, the most
   borne first, and the other names by number. The tab goes on from the entry the editor
-  confirmed last (`lastConfirmed`), `?set=` starts a set, `?at=` opens at one entry.
+  confirmed last (`lastConfirmed`), here or on the word's own page, `?set=` starts a set, `?at=` opens at one entry.
   Entries that may hold several words (`?tab=split`) are gone
   through the same way, with a link to split one.
 - A split is picked on a panel beside both entries as they would then be, which follow
@@ -1600,7 +1601,7 @@ the history.
   phrases, under at least one sense that says something): what it means, its phrases, how
   it is written, its history. Each is a link with an address (`tabs.ts`: `?tab=phrases`,
   `?tab=spelling`, `/history`), so all of it works without JavaScript, can be shared and
-  gone back through; they are one page to a search engine. A sense says how many phrases
+  gone back through; the first three are one page to a search engine. A sense says how many phrases
   it has and leads to them. The phrases (`Phrases`) are found by typing (`q`) and narrowed
   by sense or to those with an entry of their own (`of`), in the address too, which
   narrowing replaces rather than adds to. On a word without tabs `?tab=` says nothing.
@@ -1610,11 +1611,12 @@ the history.
   where there are tabs, which «Шалгах» leads to from the others; the queue is not offered.
   Of a person's name it is said how many bear it and, but to an editor, nothing of trust;
   it is never framed: a framed name can read as a death notice.
-- A rejected spelling stands dim and struck beside the right one, which it leads to, has
-  no tabs and is copied by nothing.
+- A rejected spelling stands in red with the button that leads to the right one where
+  others have the one that copies the word, and has no tabs.
 - **The home page** shows today's word the same way (`src/lib/entry/Entry.svelte`): the
   word, its name and the first three of its senses.
-- **The shelf** (`src/lib/shelf/Shelf.svelte`) stands at the foot of the window: the
+- **The shelf** (`src/lib/shelf/Shelf.svelte`) stands at the foot of the window at home
+  and at the end of a word's page: the
   words either side of this one, read on from `/api/shelf` at both ends, moved
   along by touch, trackpad, wheel and a pull of the mouse (`strip.ts`). It is open at the
   word of the page, or at the right one of a rejected spelling (`at`), in the middle of

@@ -15,6 +15,8 @@ const WORDS: Word[] = [
 	madeUp(6, 'qari', { cyrillic: ['хар'], status: 'rejected', reviews: [review], replacedBy: 1 }),
 	// Spelled as 1 is, but another word.
 	madeUp(7, 'qara', { cyrillic: ['хара'] }),
+	// Spelled as 1 is too, and wrong for what it was to say.
+	madeUp(9, 'qara', { cyrillic: ['хараа'], status: 'rejected', reviews: [review] }),
 	madeUp(8, 'aγula', { cyrillic: ['уул', 'хар'] }),
 	madeUp(10, 'dalai', { cyrillic: ['Франц'], names: ['country'], code: 'FR' }),
 	madeUp(11, 'dalai ulus', { cyrillic: ['Франц Улс'], names: ['country'], code: 'FR' }),

@@ -107,35 +107,32 @@ async function entryAt(db: D1Database, id: number) {
 	return entry && { word: entry.word, version: entry.version, definitions };
 }
 
-/** How the address says that the entry it is open at has just been vouched for. */
-const VOUCHED = 'confirmed';
-
-/** The entry that was vouched for just now: it stays on the page until another is asked for. */
-async function vouchedAt(db: D1Database, url: URL) {
-	const id = url.searchParams.get('done') === VOUCHED ? numberQuery(url, 'at') : null;
+/** The entry asked for, once it is seen to: it stays on the page until another is asked for. */
+async function settledAt(db: D1Database, url: URL) {
+	const id = numberQuery(url, 'at');
 	const entry = id === null ? null : await entryAt(db, id);
-	return entry && ['checked', 'verified'].includes(entry.word.status) ? entry : null;
+	return entry?.word.status === 'unchecked' ? null : entry;
 }
 
 type EntryAt = Awaited<ReturnType<typeof entryAt>>;
 
-/** An entry to be checked, or `vouched` for, with the one after it, which the page holds ready. */
+/** An entry to be checked, or one that is `settled`, with the one after it, which the page holds ready. */
 async function checking(
 	event: GuardEvent,
 	db: D1Database,
 	user: SessionUser,
-	vouched: EntryAt,
+	settled: EntryAt,
 	ids: number[]
 ) {
 	const [[first, second], today] = await Promise.all([
-		Promise.all(ids.slice(0, vouched ? 1 : 2).map((id) => entryAt(db, id))),
+		Promise.all(ids.slice(0, settled ? 1 : 2).map((id) => entryAt(db, id))),
 		checkedToday(db, user.id)
 	]);
-	const [one, upcoming] = vouched ? [vouched, first] : [first, second];
+	const [one, upcoming] = settled ? [settled, first] : [first, second];
 	return (
 		one && {
 			one,
-			vouched: vouched !== null,
+			settled: settled !== null,
 			upcoming: upcoming ?? null,
 			today,
 			passkeyHref: user.passkeyFresh ? null : andBack(event.url, PASSKEY_CHECK)
@@ -152,9 +149,9 @@ export const load = (async (event) => {
 	const { before } = part;
 	const tab = part.tab === 'unchecked' && !editor ? 'open' : part.tab;
 	const entries = tab === 'split' || tab === 'unchecked';
-	const [counts, vouched, { items, ...list }] = await Promise.all([
+	const [counts, settled, { items, ...list }] = await Promise.all([
 		queueCounts(db, user.id),
-		entries ? vouchedAt(db, event.url) : null,
+		entries ? settledAt(db, event.url) : null,
 		tab === 'unchecked'
 			? uncheckedOf(db, user, event.url).then((found) => ({ ...found, next: null }))
 			: queueOf(db, user, tab, before).then((found) => ({ ...found, set: null, back: null }))
@@ -163,8 +160,9 @@ export const load = (async (event) => {
 	const asked = numberQuery(event.url, 'at');
 	const later =
 		tab === 'unchecked' ? 0 : items.findIndex((one) => asked !== null && one.id <= asked);
-	const place = Math.max(0, later);
-	const at = vouched?.word.id ?? items[place]?.id ?? null;
+	// Past the last of them there is none after it, and not the first again.
+	const place = later < 0 ? (settled ? items.length : 0) : later;
+	const at = settled?.word.id ?? items[place]?.id ?? null;
 	return {
 		tab,
 		before,
@@ -177,7 +175,7 @@ export const load = (async (event) => {
 		next: list.next,
 		at,
 		/** Where in the queue the ones after it begin. */
-		rest: vouched ? place : place + 1,
+		rest: settled ? place : place + 1,
 		suggestion: at === null || entries ? null : await suggestionAt(db, event, at),
 		entry:
 			at === null || !entries
@@ -186,7 +184,7 @@ export const load = (async (event) => {
 						event,
 						db,
 						user,
-						vouched,
+						settled,
 						items.slice(place).map((one) => one.id)
 					),
 		done: event.url.searchParams.get('done')
@@ -205,6 +203,6 @@ export const actions: Actions = {
 	// An unchecked entry is right as it stands. It stays on the page, which says so.
 	...confirming({
 		...inQueue,
-		back: (event, n) => listPath('/review', { ...partOf(event.url), at: n, done: VOUCHED })
+		back: (event, n) => listPath('/review', { ...partOf(event.url), at: n })
 	})
 };
