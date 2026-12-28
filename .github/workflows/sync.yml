@@ -93,6 +93,9 @@ jobs:
           node-version: 24
           cache: pnpm
 
+      - if: steps.head.outputs.changed == 'true'
+        run: pnpm install --frozen-lockfile
+
       # A site whose log was rewritten or cut short must not take the mirror with it.
       - name: Check that the export continues the committed log
         if: steps.head.outputs.changed == 'true'
@@ -106,8 +109,6 @@ jobs:
           cp -R "$EXPORT/data/." data/
           cp "$EXPORT/head.json" data/head.json
 
-      - if: steps.head.outputs.changed == 'true'
-        run: pnpm install --frozen-lockfile
       - if: steps.head.outputs.changed == 'true'
         run: pnpm run check:data
 
