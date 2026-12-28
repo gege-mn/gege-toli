@@ -32,6 +32,10 @@ What is open. A line goes when it is done or decided.
 - **урд** (3258) is `eurd1`, a slip, while every phrase has `urdu`; тарваган and сувдан show no н where
   the phrases do (`tarbaγan`, `subudun`).
 - More spellings, each with what else is met: [spellings-to-check.md](spellings-to-check.md).
+- **The reason "Out of scope"** for turning a suggestion down says that phrases do not go in
+  (`src/lib/content/reasons.ts`), while the policy says that set phrases do. Which is meant?
+- **Words written alike**: of two that nobody has checked beside one that is, only one is called
+  unchecked (дуу, 41648). Calling neither so would change what stands under хар (19786) too.
 
 ## The bichig of the site
 
@@ -59,9 +63,9 @@ What is open. A line goes when it is done or decided.
 
 ## The definitions
 
-- They reach the database with the seed alone. Before the first change to them, a way
-  to load them again without it; and the nightly sync does not run
-  `pnpm run definitions`, so entries added on the site have none until someone does.
+- They reach the database with the seed alone. The nightly sync ties them to the entries
+  again, but only in this repository: an entry added on the site has none there until there
+  is a way to load them again without the seed.
 - 82 could be of any of several words written alike, so each of those words has them
   (`null` in `definitions/letters.json`).
 - Slips of the typing left as they stand, since what was meant is a guess: бодлоготом
@@ -78,5 +82,6 @@ What is open. A line goes when it is done or decided.
 - Watch the first runs of the nightly export and the monthly snapshot in production:
   they were measured only on a developer's machine, at 81 and 105 of the 128 MiB a
   Worker has.
+- Watch the first nightly sync after 2026-12-29: it brings the event log, about 78 MB.
 - The checks by eye, on real phones and in Safari and Firefox:
   [browser-checks.md](browser-checks.md).
