@@ -1558,7 +1558,7 @@
 {"id":108359,"lang":"mn","bichig":"ᠶᠡᠷᠦᠩᠬᠡᠢ ᠪᠣᠯᠪᠠᠰᠤᠷᠠᠯ\u180Eᠤᠨ ᠰᠤᠷᠭᠠᠭᠤᠯᠢ","roman":"yerüngkei bolbasural-un surγaγuli","cyrillic":["ерөнхий боловсролын сургууль"],"short":["ЕБС"],"en":"general education school","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":222577,"lang":"mn","bichig":"ᠶᠡᠷᠦᠩᠬᠡᠢ ᠬᠤᠪᠢᠶᠠᠷᠢ","roman":"yerüngkei qubiyari","cyrillic":["ерөнхий хуваарь"],"en":"common denominator","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":222578,"lang":"mn","bichig":"ᠶᠡᠷᠦᠩᠬᠡᠢ ᠮᠡᠨᠡᠵᠡᠷ","roman":"yerüngkei meneǰer","cyrillic":["ерөнхий менежер"],"en":"general manager","kind":"phrase","pos":["noun"],"status":"unchecked"}
-{"id":109344,"lang":"mn","bichig":"ᠶᠡᠷᠦᠩᠬᠡᠢ ᠰᠠᠢᠳ","roman":"yerüngkei said","cyrillic":["Ерөнхий сайд"],"en":"Prime Minister of Mongolia","kind":"name","names":["body"],"status":"unchecked"}
+{"id":109344,"lang":"mn","bichig":"ᠶᠡᠷᠦᠩᠬᠡᠢ ᠰᠠᠢᠳ","roman":"yerüngkei said","cyrillic":["Ерөнхий сайд"],"en":"Prime Minister of Mongolia","kind":"name","names":["body"],"status":"checked","reviews":[{"by":1,"date":"2026-12-28","basis":"reviewed"}]}
 {"id":109345,"lang":"mn","bichig":"ᠶᠡᠷᠦᠩᠬᠡᠢ ᠰᠠᠢᠳ\u180Eᠤᠨ ᠠᠵᠢᠯ\u180Eᠤᠨ ᠠᠯᠪᠠ","roman":"yerüngkei said-un aǰil-un alba","cyrillic":["Ерөнхий сайдын Ажлын алба"],"en":"Prime Minister’s Office","kind":"name","names":["body"],"status":"unchecked"}
 {"id":222579,"lang":"mn","bichig":"ᠶᠡᠷᠦᠩᠬᠡᠢ ᠳᠡᠪᠲᠡᠷ","roman":"yerüngkei debter","cyrillic":["ерөнхий дэвтэр"],"en":"general ledger","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":222580,"lang":"mn","bichig":"ᠶᠡᠷᠦᠩᠬᠡᠢ ᠵᠠᠬᠢᠷᠤᠯ","roman":"yerüngkei ǰaqirul","cyrillic":["ерөнхий захирал"],"en":"general director","kind":"phrase","pos":["noun"],"status":"unchecked"}

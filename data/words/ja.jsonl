@@ -3315,7 +3315,7 @@
 {"id":103294,"lang":"mn","bichig":"ᠵᠠᠰᠠᠭ ᠴᠠᠭᠠᠵᠠ","roman":"ǰasaγ čaγaǰa","cyrillic":["засаг цааз"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":103291,"lang":"mn","bichig":"ᠵᠠᠰᠠᠭ ᠵᠠᠬᠢᠷᠭ\u180Eᠠ","roman":"ǰasaγ ǰaqirγ-a","cyrillic":["засаг захиргаа"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":48977,"lang":"mn","bichig":"ᠵᠠᠰᠠᠭ\u180Eᠠ","roman":"ǰasaγ-a","cyrillic":["засаа"],"kind":"word","pos":["noun"],"status":"unchecked"}
-{"id":109341,"lang":"mn","bichig":"ᠵᠠᠰᠠᠭ\u180Eᠤᠨ ᠭᠠᠵᠠᠷ","roman":"ǰasaγ-un γaǰar","cyrillic":["Засгийн газар"],"short":["ЗГ"],"en":"Government of Mongolia","kind":"name","names":["body"],"status":"unchecked"}
+{"id":109341,"lang":"mn","bichig":"ᠵᠠᠰᠠᠭ\u180Eᠤᠨ ᠭᠠᠵᠠᠷ","roman":"ǰasaγ-un γaǰar","cyrillic":["Засгийн газар"],"short":["ЗГ"],"en":"Government of Mongolia","kind":"name","names":["body"],"status":"checked","reviews":[{"by":1,"date":"2026-12-28","basis":"reviewed"}]}
 {"id":108326,"lang":"mn","bichig":"ᠵᠠᠰᠠᠭ\u180Eᠤᠨ ᠭᠠᠵᠠᠷ\u180Eᠤᠨ ᠦᠨᠡᠳᠦ ᠴᠠᠭᠠᠰᠤ","roman":"ǰasaγ-un γaǰar-un ünedü čaγasu","cyrillic":["засгийн газрын үнэт цаас"],"short":["ЗГҮЦ"],"en":"government securities","kind":"phrase","pos":["noun"],"status":"unchecked"}
 {"id":109346,"lang":"mn","bichig":"ᠵᠠᠰᠠᠭ\u180Eᠤᠨ ᠭᠠᠵᠠᠷ\u180Eᠤᠨ ᠬᠡᠷᠡᠭ ᠡᠷᠬᠢᠯᠡᠬᠦ ᠭᠠᠵᠠᠷ","roman":"ǰasaγ-un γaǰar-un kereg erkilekü γaǰar","cyrillic":["Засгийн газрын Хэрэг эрхлэх газар"],"short":["ЗГХЭГ"],"en":"Cabinet Secretariat of Government of Mongolia","kind":"name","names":["body"],"status":"unchecked"}
 {"id":48978,"lang":"mn","bichig":"ᠵᠠᠰᠠᠭᠤᠯ","roman":"ǰasaγul","cyrillic":["засуул"],"kind":"word","pos":["noun"],"status":"unchecked"}
