@@ -19,7 +19,11 @@ import {
 } from '../entries.ts';
 import { seed } from '../seed.ts';
 
-const contributors = join(import.meta.dirname, '../../../../data/contributors.jsonl');
+/** The owner alone: more people join on the site, and the nightly sync brings them. */
+const OWNER_LINE =
+	readFileSync(join(import.meta.dirname, '../../../../data/contributors.jsonl'), 'utf8').split(
+		'\n'
+	)[0] + '\n';
 
 /** A made-up entry, spelled as its romanization says, and of the kind that the rest of it makes it. */
 export const madeUp = (id: number, roman: string, over: Partial<Word> = {}): Word => ({
@@ -53,7 +57,7 @@ export function realWords(ids: readonly number[], starts: readonly string[] = []
 
 /**
  * Seeds a migrated database with these real entries as the seed seeds the whole repository:
- * one import event an entry, in file order. With the real contributors unless `people` is
+ * one import event an entry, in file order. With contributor 1 unless `people` is
  * false, for tests that bring their own.
  */
 export async function seedReal(db: D1Database, ids: readonly number[], { people = true } = {}) {
@@ -62,7 +66,7 @@ export async function seedReal(db: D1Database, ids: readonly number[], { people 
 		const file = shardOf(w.bichig);
 		files.set(file, (files.get(file) ?? '') + formatWord(w) + '\n');
 	}
-	const { statements } = await seed(files, readFileSync(contributors, 'utf8'));
+	const { statements } = await seed(files, OWNER_LINE);
 	const rows = people
 		? statements
 		: statements.filter((sql) => !sql.startsWith('INSERT INTO users'));

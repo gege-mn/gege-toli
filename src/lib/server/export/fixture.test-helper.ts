@@ -17,6 +17,7 @@ export function repositoryData() {
 /**
  * A small slice of data/: from a few files, their first lines and some of each status, with every
  * entry one of them points to, each file keeping its lines in the repository's order.
+ * Contributor 1 alone: more people join on the site, and the nightly sync brings them.
  */
 export function fixture(perFile = 25) {
 	const all = repositoryData();
@@ -48,7 +49,7 @@ export function fixture(perFile = 25) {
 	for (const l of lines) {
 		if (chosen.has(l.id)) words.set(l.file, (words.get(l.file) ?? '') + l.line + '\n');
 	}
-	return { words, contributors: all.contributors };
+	return { words, contributors: all.contributors.split('\n')[0] + '\n' };
 }
 
 /** Seeds an empty migrated database with word files and contributors, as `db:seed` does. */
