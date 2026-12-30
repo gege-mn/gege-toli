@@ -105,7 +105,10 @@ describe('the history of an entry', () => {
 		const { data } = await open('3230');
 		const phrases = Array.from({ length: 7 }, (_, i) => ({ text: `ийм хэлц${i + 1}` }));
 		const senses = [{ text: 'энэ мэт', phrases }];
-		const defined = { ...data, definitions: [{ n: 1, cyrillic: ['ийм'], words: [3230], senses }] };
+		const defined = {
+			...data,
+			definitions: [{ n: 1, version: 1, writers: [], cyrillic: ['ийм'], words: [3230], senses }]
+		};
 		const { body } = show('en', defined);
 		expect(body).toMatch(/<a href="\/en\/w\/3230\/history" aria-current="page"[^>]*>History/);
 		expect(body).toContain('href="/en/w/3230?tab=phrases"');

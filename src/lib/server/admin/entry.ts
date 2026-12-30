@@ -1,7 +1,7 @@
 import type { SessionUser } from '../../session.ts';
 import type { Word } from '../../words.ts';
 import { getEntry } from '../entries.ts';
-import { listSuggestions } from '../editorial/index.ts';
+import { listSuggestions, type Kind } from '../editorial/index.ts';
 import { confirmedByOthers, needsSecondEditor } from '../policy.ts';
 import { namesOf, type Name } from './people.ts';
 
@@ -9,7 +9,7 @@ import { namesOf, type Name } from './people.ts';
 
 export interface Waiting {
 	id: number;
-	kind: 'new' | 'edit' | 'split';
+	kind: Kind;
 	/** The editor who accepted it, waiting for a second. */
 	by: number | null;
 	at: string;

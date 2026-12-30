@@ -1,6 +1,9 @@
+import type { DefinitionDoc, DefinitionVersion } from '../../definitions.ts';
+import type { DefinitionEvent } from '../../events/changes.ts';
 import { GENESIS } from '../../events/hash.ts';
 import type { Word } from '../../words.ts';
 import { all, first } from '../db.ts';
+import { DEFINITION_CHANGES, typesIn } from '../events.ts';
 import type { UserRow } from './contributors.ts';
 import type { EventRow } from './events.ts';
 import { compareWords } from './shards.ts';
@@ -153,6 +156,73 @@ export async function* eventsTo(
 		yield rows;
 		after = rows[rows.length - 1].id;
 	}
+}
+
+/** Versions of definitions per query: each may be some 40 KB, where an entry is a few hundred bytes. */
+const CHANGES_PAGE = 200;
+
+/** A version made by an event, and what that event says of it. */
+export interface MadeVersion {
+	event: DefinitionEvent;
+	made: DefinitionVersion;
+}
+
+/**
+ * The versions of definitions made by the events up to and including `head`, in the order of the
+ * events, a page at a time. One from before the log has no event, and is not among them.
+ */
+export async function* changesTo(
+	db: D1Database,
+	head: ExportHead,
+	size = CHANGES_PAGE
+): AsyncGenerator<MadeVersion[]> {
+	let after = 0;
+	for (;;) {
+		const rows = await all<{
+			n: number;
+			version: number;
+			event: number;
+			writers: string;
+			doc: string;
+			type: string | null;
+			data: string | null;
+		}>(
+			db,
+			`SELECT v.n, v.version, v.event, v.writers, v.doc, e.type, e.data
+			 FROM definition_versions v LEFT JOIN events e ON e.id = v.event
+			 WHERE v.event > ? AND v.event <= ? ORDER BY v.event LIMIT ?`,
+			after,
+			head.id,
+			size
+		);
+		if (rows.length > 0) {
+			yield rows.map(({ n, version, event, writers, doc, type, data }) => {
+				if (type === null || data === null) throw new Error(`event ${event} is not in the log`);
+				const said = JSON.parse(data) as Pick<DefinitionEvent, 'n' | 'version' | 'sha256'>;
+				return {
+					event: { ...said, id: event, type },
+					made: {
+						...(JSON.parse(doc) as DefinitionDoc),
+						n,
+						version,
+						writers: JSON.parse(writers) as number[]
+					}
+				};
+			});
+		}
+		if (rows.length < size) return;
+		after = rows[rows.length - 1].event;
+	}
+}
+
+/** How many `definition.*` events there are up to and including `head`. */
+export async function countChanges(db: D1Database, head: ExportHead): Promise<number> {
+	const row = await first<{ n: number }>(
+		db,
+		`SELECT COUNT(*) AS n FROM events WHERE type IN ${typesIn(DEFINITION_CHANGES)} AND id <= ?`,
+		head.id
+	);
+	return row?.n ?? 0;
 }
 
 /** Every user, by number; only the columns the export may read. */

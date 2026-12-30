@@ -1,15 +1,20 @@
-// What the sync workflow checks before it replaces data/ with the site's
-// export: that the export continues the log the repository already has. A
+// What the sync workflow checks before it replaces data/ and the changes to the
+// definitions with the site's export: that the export continues the log the
+// repository already has, and definitions/changes.jsonl, which grows with it. A
 // site that rewrote or shortened its log (by a bug, a restore from an old
 // backup, or someone with the database) would otherwise have the repository
 // follow it, and the mirror would stop being a witness.
 
 import { eventFile } from './event.ts';
 
-/** One side: `head.json` as text (null when there is none) and the event files by name. */
+/**
+ * One side: `head.json` as text (null when there is none), the event files by name, and
+ * `definitions/changes.jsonl` (null while no definition has changed).
+ */
 export interface SyncSide {
 	head: string | null;
 	events: ReadonlyMap<string, string>;
+	changes: string | null;
 }
 
 function readHead(text: string | null, which: string, out: string[]) {
@@ -38,16 +43,23 @@ function lineOf(events: ReadonlyMap<string, string>, id: number) {
 /**
  * What stops the export from replacing the repository's copy: the new head
  * behind the committed one, the committed head's event missing or changed, a
- * file before its own changed in any byte or gone, or its own not continued.
- * Empty when the export only adds to the log.
+ * file before its own changed in any byte or gone, or its own not continued,
+ * and the same of the changes to the definitions. Empty when the export only
+ * adds to both.
  */
 export function checkSync(committed: SyncSide, incoming: SyncSide): string[] {
 	const out: string[] = [];
 	const ours = readHead(committed.head, 'the committed', out);
 	const theirs = readHead(incoming.head, "the site's", out);
 	if (incoming.head === null) out.push("the site's export has no head.json");
-	if (out.length > 0 || ours === null || theirs === null) return out;
-	if (ours.event === 0) return out;
+	if (out.length > 0) return out;
+	if (committed.changes !== null) {
+		if (incoming.changes === null) out.push("changes.jsonl is gone from the site's export");
+		else if (!incoming.changes.startsWith(committed.changes)) {
+			out.push('changes.jsonl does not continue the committed file');
+		}
+	}
+	if (ours === null || theirs === null || ours.event === 0) return out;
 
 	if (theirs.event < ours.event) {
 		out.push(`the site is at event ${theirs.event}, behind the committed event ${ours.event}`);

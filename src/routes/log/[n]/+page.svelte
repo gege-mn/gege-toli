@@ -4,6 +4,7 @@
 	// hash was taken of are folded under it, for whoever checks.
 	import Fold from '#lib/ui/Fold.svelte';
 	import Line from '#lib/editorial/Line.svelte';
+	import SensesDiff from '#lib/editorial/SensesDiff.svelte';
 	import { REASONS } from '#lib/content/reasons.ts';
 	import { eventFile } from '#lib/events/event.ts';
 	import { m } from '#lib/paraglide/messages.js';
@@ -103,6 +104,11 @@
 						right={data.entries[data.event.wordId ?? 0]}
 						by={{ id: data.event.actor, at: event.at }}
 					/>
+				</Line>
+			{/if}
+			{#if event.definition}
+				<Line label={m.ed_meaning}>
+					<SensesDiff before={event.definition.before} after={event.definition.after} />
 				</Line>
 			{/if}
 			<Line label={m.log_actor}>

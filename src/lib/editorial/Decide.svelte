@@ -6,9 +6,9 @@
 	import type { Snippet } from 'svelte';
 	import { enhance } from '$app/forms';
 	import Fold from '#lib/ui/Fold.svelte';
-	import { REASONS } from '#lib/content/reasons.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { deciding } from '#lib/server/editorial/deciding.ts';
+	import type { Kind } from '#lib/server/editorial/suggestions.ts';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
@@ -19,11 +19,14 @@
 	import Text from '#lib/ui/Text.svelte';
 	import TextArea from '#lib/ui/TextArea.svelte';
 	import { errorText, type FieldErrors, type Refused } from './errors.ts';
+	import { reasonsFor } from './words.ts';
 
 	type Props = {
+		/** What is suggested: a new word, a change to one, a meaning. */
+		kind: Kind;
 		/** What this person may do, and what stands in the way. */
 		offer: ReturnType<typeof deciding>;
-		/** The entry has changed since: the version the decision is taken against. */
+		/** The entry or the meaning has changed since: the version the decision is taken against. */
 		version?: number | null;
 		refused?: Refused | null;
 		/** Where the forms post to, before the action's name. */
@@ -34,7 +37,7 @@
 		keys?: boolean;
 	};
 
-	let { offer, version = null, refused, to = '?', extra, keys = false }: Props = $props();
+	let { kind, offer, version = null, refused, to = '?', extra, keys = false }: Props = $props();
 
 	const vertical = isVertical();
 	const may = $derived(offer.may);
@@ -58,10 +61,9 @@
 	const errorsOf = (action: string): FieldErrors =>
 		refused?.action === action ? (refused.errors ?? {}) : {};
 	const reasons = $derived(
-		REASONS.filter((r) => offer.editor || r.reviewer).map((r) => ({
-			value: r.code,
-			label: termLabel(r)
-		}))
+		reasonsFor(kind)
+			.filter((r) => offer.editor || r.reviewer)
+			.map((r) => ({ value: r.code, label: termLabel(r) }))
 	);
 
 	let ahead = $state<HTMLFormElement>();

@@ -34,12 +34,12 @@ const wrangler = (...rest: string[]) =>
 	});
 
 const read = (path: string) => readFileSync(join(root, path), 'utf8');
+const readAny = (path: string) => (existsSync(join(root, path)) ? read(path) : undefined);
 const sources = {
 	words: new Map(readdirSync(join(root, 'data/words')).map((f) => [f, read(`data/words/${f}`)])),
 	contributors: read('data/contributors.jsonl'),
-	definitions: existsSync(join(root, 'definitions/definitions.jsonl'))
-		? read('definitions/definitions.jsonl')
-		: undefined
+	definitions: readAny('definitions/definitions.jsonl'),
+	changes: readAny('definitions/changes.jsonl')
 };
 
 /** Writes the SQL to files, each executed by a wrangler run of its own, short and small. */

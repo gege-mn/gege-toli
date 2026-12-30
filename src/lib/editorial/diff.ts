@@ -1,3 +1,4 @@
+import type { DefinitionProposal } from '../definitions.ts';
 import { onEarth } from '../names.ts';
 import { lies, placesOf, type Lies } from '../within.ts';
 import { canonicalWord, FIELDS, type Names, type Origin, type Pos, type Word } from '../words.ts';
@@ -11,9 +12,16 @@ export interface SplitProposal {
 	into: Proposal;
 }
 
-/** The word a suggestion is about: what it proposes, or of a split what the entry keeps. */
-export const subjectOf = ({ proposal }: { proposal: Proposal | SplitProposal }): Proposal =>
-	'keep' in proposal ? proposal.keep : proposal;
+type Spelled = Pick<Proposal, 'bichig' | 'roman' | 'cyrillic'>;
+
+/**
+ * The word a suggestion is about: what it proposes, of a split what the entry keeps, and of a
+ * meaning, which does not say its own word, the entry's (`entry`).
+ */
+export const subjectOf = <T extends Spelled = Proposal>(
+	{ proposal }: { proposal: Proposal | SplitProposal | DefinitionProposal },
+	entry?: T | null
+): Proposal | T => ('senses' in proposal ? entry! : 'keep' in proposal ? proposal.keep : proposal);
 
 const PROPOSAL_FIELDS = FIELDS.filter(
 	(f): f is Exclude<typeof f, 'id' | 'status' | 'reviews'> =>

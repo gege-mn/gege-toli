@@ -8,12 +8,19 @@
 	import { subjectOf } from '#lib/editorial/diff.ts';
 	import { errorText, type FieldErrors, type Refused } from '#lib/editorial/errors.ts';
 	import Proposed from '#lib/editorial/Proposed.svelte';
-	import { DONE, KIND_LABEL, seoText, STATE_LABEL, STATE_NEXT } from '#lib/editorial/words.ts';
+	import {
+		DONE,
+		kindOfSuggestion,
+		seoText,
+		STATE_LABEL,
+		STATE_NEXT
+	} from '#lib/editorial/words.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { numbered } from '#lib/people.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
 	import Byline from '#lib/ui/Byline.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import { EVENT_LABEL } from '#lib/ui/events.ts';
 	import { langOf } from '#lib/ui/html.ts';
 	import Notice from '#lib/ui/Notice.svelte';
 	import Part from '#lib/ui/Part.svelte';
@@ -32,8 +39,9 @@
 	const s = $derived(view.suggestion);
 	const who = (id: number) => data.people[id] ?? { id, name: null };
 	const title = $derived(
-		`${seoText(KIND_LABEL[s.kind])}: ${subjectOf(s).cyrillic[0] ?? ''} ${numbered(s.id)}`
+		`${seoText(kindOfSuggestion(s))}: ${subjectOf(s, view.entry?.word).cyrillic[0] ?? ''} ${numbered(s.id)}`
 	);
+	const now = $derived(view.definition ? view.definition.version : view.entry?.version);
 	const refused = $derived(form as Refused | null);
 	const errorsOf = (action: string): FieldErrors =>
 		refused?.action === action ? (refused.errors ?? {}) : {};
@@ -48,7 +56,10 @@
 		'suggestion.propose': STATE_LABEL.proposed,
 		'suggestion.accept': STATE_LABEL.accepted,
 		'suggestion.reject': STATE_LABEL.rejected,
-		'suggestion.withdraw': STATE_LABEL.withdrawn
+		'suggestion.withdraw': STATE_LABEL.withdrawn,
+		'definition.add': EVENT_LABEL['definition.add'],
+		'definition.edit': EVENT_LABEL['definition.edit'],
+		'definition.remove': EVENT_LABEL['definition.remove']
 	};
 	const lastComment = () => document.querySelector<HTMLElement>('.thread > li:last-child');
 	const hiding = (id: number) => sent({ to: () => document.getElementById(`comment-${id}`) });
@@ -79,11 +90,7 @@
 					<p><Text of={STATE_NEXT[s.state]} /></p>
 					{#if data.needsSecond}<p><Text of={m.ed_confirmedNote} /></p>{/if}
 				</div>
-				<Decide
-					offer={data}
-					version={view.stale ? (view.entry?.version ?? null) : null}
-					{refused}
-				/>
+				<Decide kind={s.kind} offer={data} version={view.stale ? (now ?? null) : null} {refused} />
 				{@render failed(errorsOf('vote').form)}
 				<div class="votes">
 					{#if data.may.vote}

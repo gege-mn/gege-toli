@@ -12,6 +12,7 @@
 	import { m } from '#lib/paraglide/messages.js';
 	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
+	import { MEANINGS } from '#lib/shell/site.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Checkbox from '#lib/ui/Checkbox.svelte';
 	import Figure from '#lib/ui/Figure.svelte';
@@ -25,6 +26,7 @@
 	import Seo from '#lib/ui/Seo.svelte';
 	import { sent } from '#lib/ui/submit.ts';
 	import Text from '#lib/ui/Text.svelte';
+	import { say } from '#lib/ui/words.ts';
 	import type { PageProps } from './$types';
 	import { DISPLAY_OPTIONS } from '../display.ts';
 
@@ -95,8 +97,16 @@
 			<Panel step={3} title={m.account_termsShort} class="terms">
 				<div class="accept">
 					<ul>
-						<li><Text of={m.account_termsLicence} /></li>
+						<li>
+							<Text
+								of={say(m.account_termsLicence, {
+									site: MEANINGS.name,
+									set: MEANINGS.licence.name
+								})}
+							/>
+						</li>
 						<li><Text of={m.account_termsHistory} /></li>
+						<li><Text of={m.account_termsName} /></li>
 					</ul>
 					<!-- Beside this one: what has been typed here would be lost. -->
 					<a href={localize('/terms')} target="_blank"><Text of={m.account_termsRead} /></a>

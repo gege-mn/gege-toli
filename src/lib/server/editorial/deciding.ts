@@ -48,6 +48,7 @@ export function deciding(event: GuardEvent, s: Suggestion, entry: Entry | null) 
 		needsSecond:
 			undecided &&
 			entry !== null &&
+			s.kind !== 'definition' &&
 			needsSecondEditor(entry.word, user ?? { id: 0, role: 'contributor' }),
 		passkeyFresh: user?.passkeyFresh ?? false,
 		passkeyHref: andBack(event.url, PASSKEY_CHECK)

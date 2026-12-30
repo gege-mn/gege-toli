@@ -61,6 +61,11 @@ describe('every page', () => {
 			'>MIT<'
 		])
 			expect(foot).toContain(credit);
+		// Some of the meanings are people's own.
+		const meanings = foot.slice(foot.indexOf('>toli.query.mn<'));
+		expect(meanings).toMatch(
+			/>CC BY-NC-SA 3\.0<[\s\S]*href="\/en\/contributors"[\s\S]*>CC BY 4\.0</
+		);
 	});
 
 	it('gives screen readers no bichig, but its Cyrillic', () => {

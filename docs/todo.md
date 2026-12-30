@@ -32,16 +32,15 @@ What is open. A line goes when it is done or decided.
 - **урд** (3258) is `eurd1`, a slip, while every phrase has `urdu`; тарваган and сувдан show no н where
   the phrases do (`tarbaγan`, `subudun`).
 - More spellings, each with what else is met: [spellings-to-check.md](spellings-to-check.md).
-- **The reason "Out of scope"** for turning a suggestion down says that phrases do not go in
-  (`src/lib/content/reasons.ts`), while the policy says that set phrases do. Which is meant?
 - **Words written alike**: of two that nobody has checked beside one that is, only one is called
   unchecked (дуу, 41648). Calling neither so would change what stands under хар (19786) too.
 
 ## The bichig of the site
 
-- Every interface text and the long texts (`/about`, `/policy`, `/terms`, `/privacy`) were
-  converted and checked against the dictionary on 2026-12-27. The owner has not read them
-  through.
+- Every interface text was converted and checked against the dictionary on 2026-12-27. The
+  long texts (`/about`, `/policy`, `/terms`, `/privacy`) were written anew on 2026-12-30 and
+  their bichig checked word by word, against the dictionary and the official rules of 2026.
+  The owner has not read either through.
 
 ## The data
 
@@ -54,6 +53,9 @@ What is open. A line goes when it is done or decided.
   that is not a name in lower case.
 - The state register of place names would settle the rivers, springs and mountains of Mongolia, which
   are written here as the maps have them. The mapping agency has to be asked for it.
+- **Data sent by email** (word lists, spreadsheets, databases, scans): the new editorial policy invites
+  it, and nothing takes it in yet. What is needed: reading each format into proposals, leaving out what
+  is there already, crediting the sender by number, and a way for editors to go through many at once.
 - Entries of a kind that has few so far: streets, stars, caves, passes, villages.
 - Abbreviations the format has no place for: `-р`, `°C`, `см²`, `м²`, `км²`, `см³`, `м³`.
 - No form sets `within`, `code`, `origin`, `bearers` or `variantOf`, or a second thing
@@ -63,9 +65,20 @@ What is open. A line goes when it is done or decided.
 
 ## The definitions
 
-- They reach the database with the seed alone. The nightly sync ties them to the entries
-  again, but only in this repository: an entry added on the site has none there until there
-  is a way to load them again without the seed.
+- Those of toli.query.mn reach the database with the seed alone. The nightly sync ties them
+  to the entries again, but only in this repository: an entry added on the site has none of
+  them there until there is a way to load them again without the seed.
+- A database seeded again starts a new log, with no events for the versions that
+  `definitions/changes.jsonl` already holds, and the next export then refuses. Seeding
+  production again would mean starting that file and the log anew by hand.
+- A meaning once accepted stays in `definitions/changes.jsonl` for good, even after it is
+  taken out: the records are kept, by the owner's decision of 2026-12-30, for now. So nothing
+  can remove one that was copied from a book or that has somebody's personal details in it.
+- What is typed as a new meaning is held against those of toli.query.mn, so that their text
+  does not come under CC BY 4.0. Two kinds get through under another word: texts of one or
+  two words, and the 4,748 definitions tied to no entry, which are not in the database.
+- An editor whose passkey confirmation runs out while a form is open loses what was typed:
+  a meaning, an entry and a split all redirect to the confirmation first.
 - 82 could be of any of several words written alike, so each of those words has them
   (`null` in `definitions/letters.json`).
 - Slips of the typing left as they stand, since what was meant is a guess: бодлоготом
@@ -82,6 +95,5 @@ What is open. A line goes when it is done or decided.
 - Watch the first runs of the nightly export and the monthly snapshot in production:
   they were measured only on a developer's machine, at 81 and 105 of the 128 MiB a
   Worker has.
-- Watch the first nightly sync after 2026-12-29: it brings the event log, about 78 MB.
 - The checks by eye, on real phones and in Safari and Firefox:
   [browser-checks.md](browser-checks.md).

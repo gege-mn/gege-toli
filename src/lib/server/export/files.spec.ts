@@ -126,4 +126,32 @@ describe('head', () => {
 			'head.json: not in canonical form'
 		]);
 	});
+
+	it('names the changes to the definitions apart, once there are some', async () => {
+		const changes = '{"event":3}\n';
+		const plain = renderHead(await make());
+		const sum = await fileSum('definitions/changes.jsonl', changes);
+		const named = (over: object = {}) =>
+			make().then((head) => renderHead({ ...head, definitions: { ...sum, lines: 1, ...over } }));
+		const text = await named();
+		expect(text.startsWith(plain.slice(0, -'\n}\n'.length) + ',\n\t"definitions": {')).toBe(true);
+
+		const problems = (head: string, file: string | null) =>
+			checkHead(head, files, counts, last, file);
+		expect(await problems(text, changes)).toEqual([]);
+		expect(await problems(plain, null)).toEqual([]);
+		expect(await problems(plain, changes)).toEqual([
+			'head.json: does not name definitions/changes.jsonl'
+		]);
+		expect(await problems(text, null)).toEqual([
+			'head.json: names definitions/changes.jsonl, which is missing'
+		]);
+		for (const head of [text, await named({ lines: 2 })])
+			expect(await problems(head, head === text ? changes + changes : changes)).toEqual([
+				'head.json: definitions/changes.jsonl does not match its lines, size and SHA-256'
+			]);
+		expect(await problems(await named({ name: 'x' }), changes)).toEqual([
+			'head.json: definitions is not of its file'
+		]);
+	});
 });

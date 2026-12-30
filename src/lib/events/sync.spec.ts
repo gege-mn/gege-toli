@@ -23,11 +23,13 @@ const committed: SyncSide = {
 	events: new Map([
 		[FIRST, full],
 		[SECOND, open]
-	])
+	]),
+	changes: null
 };
 const site = (events: [string, string][], at = 100_001): SyncSide => ({
 	head: head(at),
-	events: new Map(events)
+	events: new Map(events),
+	changes: null
 });
 const longer = open + file(line(50_003), line(100_000));
 const next = file(line(100_001));
@@ -45,8 +47,26 @@ describe('checkSync', () => {
 
 	it('takes the first export when nothing is committed yet', () => {
 		const first = site([[FIRST, full]], 50_000);
-		expect(checkSync({ head: null, events: new Map() }, first)).toEqual([]);
-		expect(checkSync({ head: head(0), events: new Map() }, first)).toEqual([]);
+		const none = { events: new Map<string, string>(), changes: null };
+		expect(checkSync({ head: null, ...none }, first)).toEqual([]);
+		expect(checkSync({ head: head(0), ...none }, first)).toEqual([]);
+	});
+
+	it('lets the changes to the definitions begin and go on, and refuses them rewritten or gone', () => {
+		const grown = site([
+			[FIRST, full],
+			[SECOND, longer],
+			[THIRD, next]
+		]);
+		const changes = file('{"event":50001}');
+		const ours = { ...committed, changes };
+		const theirs = (text: string | null) => checkSync(ours, { ...grown, changes: text });
+		expect(checkSync(committed, { ...grown, changes })).toEqual([]);
+		expect(theirs(changes)).toEqual([]);
+		expect(theirs(changes + file('{"event":50003}'))).toEqual([]);
+		expect(theirs(null)).toEqual(["changes.jsonl is gone from the site's export"]);
+		for (const text of ['', file('{"event":50001,"n":7}'), file('{"event":50003}') + changes])
+			expect(theirs(text)).toEqual(['changes.jsonl does not continue the committed file']);
 	});
 
 	it('refuses a head behind the committed one', () => {
@@ -104,7 +124,7 @@ describe('checkSync', () => {
 	});
 
 	it('continues a committed log that ends with a full file in the next one', () => {
-		const whole: SyncSide = { head: head(50_000), events: new Map([[FIRST, full]]) };
+		const whole: SyncSide = { head: head(50_000), events: new Map([[FIRST, full]]), changes: null };
 		expect(checkSync(whole, committed)).toEqual([]);
 		const changed = { ...committed, events: new Map(committed.events).set(FIRST, open) };
 		expect(checkSync(whole, changed)).toEqual([
@@ -149,10 +169,11 @@ describe('checkSync', () => {
 	});
 
 	it('refuses a head that is not one', () => {
-		expect(checkSync(committed, { head: '{"event":"x"}', events: new Map() })).toEqual([
+		const none = { events: new Map<string, string>(), changes: null };
+		expect(checkSync(committed, { head: '{"event":"x"}', ...none })).toEqual([
 			"the site's head.json is not a head"
 		]);
-		expect(checkSync(committed, { head: null, events: new Map() })).toEqual([
+		expect(checkSync(committed, { head: null, ...none })).toEqual([
 			"the site's export has no head.json"
 		]);
 	});
@@ -162,18 +183,19 @@ describe('scripts/check-sync.ts', () => {
 	const script = join(import.meta.dirname, '../../../scripts/check-sync.ts');
 	function run(committed: SyncSide, incoming: SyncSide) {
 		const root = mkdtempSync(join(tmpdir(), 'check-sync-'));
-		const write = (dir: string, side: SyncSide) => {
-			mkdirSync(join(dir, 'events'), { recursive: true });
-			if (side.head !== null) writeFileSync(join(dir, 'head.json'), side.head);
-			for (const [f, text] of side.events) writeFileSync(join(dir, 'events', f), text);
+		const write = (dir: string, side: SyncSide, head: string) => {
+			mkdirSync(join(dir, 'data/events'), { recursive: true });
+			mkdirSync(join(dir, 'definitions'));
+			if (side.head !== null) writeFileSync(join(dir, head), side.head);
+			for (const [f, text] of side.events) writeFileSync(join(dir, 'data/events', f), text);
+			if (side.changes !== null)
+				writeFileSync(join(dir, 'definitions/changes.jsonl'), side.changes);
 		};
-		write(join(root, 'data'), committed);
-		write(join(root, 'export', 'data'), { head: null, events: incoming.events });
-		if (incoming.head !== null) writeFileSync(join(root, 'export', 'head.json'), incoming.head);
+		write(join(root, 'repository'), committed, 'data/head.json');
+		write(join(root, 'export'), incoming, 'head.json');
 		try {
-			const out = spawnSync(process.execPath, [script, join(root, 'data'), join(root, 'export')], {
-				encoding: 'utf8'
-			});
+			const args = [script, join(root, 'repository'), join(root, 'export')];
+			const out = spawnSync(process.execPath, args, { encoding: 'utf8' });
 			return { status: out.status, said: out.stdout + out.stderr };
 		} finally {
 			rmSync(root, { recursive: true, force: true });
@@ -191,6 +213,11 @@ describe('scripts/check-sync.ts', () => {
 		expect(short.status).toBe(1);
 		expect(short.said).toContain(
 			'::error::the site is at event 50000, behind the committed event 50002'
+		);
+		const changes = file('{"event":50001}');
+		expect(run({ ...committed, changes }, { ...grown, changes }).status).toBe(0);
+		expect(run({ ...committed, changes }, grown).said).toContain(
+			"::error::changes.jsonl is gone from the site's export"
 		);
 	});
 });

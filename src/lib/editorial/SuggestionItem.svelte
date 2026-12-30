@@ -4,6 +4,8 @@
 	// list that holds several.
 	import { m } from '#lib/paraglide/messages.js';
 	import { facts } from '#lib/entry/facts.ts';
+	import { cut } from '#lib/cut.ts';
+	import type { DefinitionProposal } from '#lib/definitions.ts';
 	import type { Suggestion } from '#lib/server/editorial/suggestions.ts';
 	import Spelling from '#lib/shelf/Spelling.svelte';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
@@ -13,21 +15,29 @@
 	import type { Word } from '#lib/words.ts';
 	import Compared from './Compared.svelte';
 	import { subjectOf } from './diff.ts';
-	import type { Changes, PersonView } from './types.ts';
-	import { FIELD_NAME, KIND_LABEL, STATE_LABEL, STATE_TONE } from './words.ts';
+	import type { Changes, EntryLine, PersonView } from './types.ts';
+	import { FIELD_NAME, kindOfSuggestion, STATE_LABEL, STATE_TONE } from './words.ts';
 
 	type Props = {
 		item: Suggestion;
 		changes: Changes;
 		people: Readonly<Record<number, PersonView>>;
+		/** The entry whose meaning it is of, which such a suggestion does not say itself. */
+		entry?: EntryLine;
 		/** Says its state. */
 		state?: boolean;
 	};
 
-	let { item, changes, people, state = false }: Props = $props();
+	let { item, changes, people, entry, state = false }: Props = $props();
 
 	const vertical = isVertical();
-	const word = $derived(subjectOf(item));
+	const word = $derived(subjectOf(item, entry));
+	/** What a meaning would say, its first sense for them all. */
+	const says = $derived.by(() => {
+		if (item.kind !== 'definition') return '';
+		const [first] = (item.proposal as DefinitionProposal).senses;
+		return cut(first?.text || first?.phrases?.[0].text || '', 160);
+	});
 	/** Of a new word, what it is; the romanization waits on its own page. */
 	const is = $derived(
 		item.kind === 'new' ? facts(word as Word).filter((fact) => fact.lang !== 'mn-Latn') : []
@@ -39,11 +49,12 @@
 		{#if changes.was}<Compared before={changes.was} after={word} latin={false} />
 		{:else}<Spelling text={word.bichig} columns={2} />{/if}
 	</div>
-	<p class="kind"><Text of={KIND_LABEL[item.kind]} /></p>
+	<p class="kind"><Text of={kindOfSuggestion(item)} /></p>
 	<div class="what">
 		<a class="headword" href={localize(`/suggestions/${item.id}`)} lang="mn-Cyrl">
 			{word.cyrillic[0]}
 		</a>
+		{#if says}<p class="words" lang="mn-Cyrl">{says}</p>{/if}
 		{#if changes.added.length + changes.removed.length > 0}
 			<p class="words" lang="mn-Cyrl">
 				{#each changes.added as c (c)}

@@ -20,8 +20,14 @@ them, credit the office as well; in Mongolian:
 ## Definitions
 
 The definitions (`definitions/`) are not part of that data, nor of its exports
-and downloads, and their licence is another:
-[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). They are
-from [toli.query.mn](https://toli.query.mn), here put in order and tied to this
-dictionary's entries. Credit toli.query.mn, do not use them commercially, and
-share what you make of them under the same licence.
+and downloads. A definition's number, `n`, says whose it is.
+
+Those up to 30901 are from [toli.query.mn](https://toli.query.mn), here put in
+order and tied to this dictionary's entries. Their licence is
+[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/), also
+where contributors have changed them: credit toli.query.mn, say what was
+changed, do not use them commercially, and share what you make of them under the
+same licence.
+
+Those from 100001 were written by this dictionary's contributors, and are
+CC BY 4.0 with the credit above.

@@ -89,6 +89,7 @@
 						{item}
 						changes={data.changes[item.id]}
 						people={data.people}
+						entry={data.defined[item.wordId ?? 0]}
 						state={data.tab === 'decided'}
 					/>
 				{/each}

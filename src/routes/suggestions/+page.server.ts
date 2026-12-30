@@ -1,6 +1,12 @@
 import { getEntry } from '#lib/server/entries.ts';
 import { changesIn } from '#lib/server/editorial/changes.ts';
-import { isListTab, peopleOf, suggestionsIn, type ListTab } from '#lib/server/editorial/pages.ts';
+import {
+	definedIn,
+	isListTab,
+	peopleOf,
+	suggestionsIn,
+	type ListTab
+} from '#lib/server/editorial/pages.ts';
 import { people } from '#lib/server/people.ts';
 import { numberQuery } from '#lib/server/params.ts';
 import { publicPage } from '#lib/server/cache.ts';
@@ -24,10 +30,11 @@ export const load: PageServerLoad = async (event) => {
 		{ before, limit: PAGE_SIZE }
 	);
 	// A filter is named by its word or its person, not by the number in the address.
-	const [entry, found, changes] = await Promise.all([
+	const [entry, found, changes, defined] = await Promise.all([
 		wordId !== null ? getEntry(db, wordId) : null,
 		peopleOf(db, list.items),
-		changesIn(db, list.items)
+		changesIn(db, list.items),
+		definedIn(db, list.items)
 	]);
 	const all =
 		actor !== null && !(actor in found) ? { ...found, ...(await people(db, [actor])) } : found;
@@ -43,6 +50,8 @@ export const load: PageServerLoad = async (event) => {
 		before,
 		items: list.items,
 		changes,
+		/** The words the suggested meanings are of, by number. */
+		defined,
 		next: list.next,
 		people: all
 	};

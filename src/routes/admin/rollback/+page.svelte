@@ -12,6 +12,7 @@
 	import Rows from '#lib/admin/Rows.svelte';
 	import { ulaanbaatarField } from '#lib/admin/time.ts';
 	import { REASONS } from '#lib/content/reasons.ts';
+	import SensesDiff from '#lib/editorial/SensesDiff.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { FullName } from '#lib/people.ts';
 	import { isVertical, localize } from '#lib/shell/locale.ts';
@@ -49,8 +50,21 @@
 		view
 			? [
 					{ id: 'restore', label: m.admin_rollbackRestore, count: view.restore.length },
-					{ id: 'skipped', label: m.admin_rollbackSkipped, count: view.skipped.length },
-					{ id: 'unchanged', label: m.admin_rollbackUnchanged, count: view.unchanged.length },
+					{
+						id: 'meanings',
+						label: m.admin_rollbackMeanings,
+						count: view.definitions.restore.length
+					},
+					{
+						id: 'skipped',
+						label: m.admin_rollbackSkipped,
+						count: view.skipped.length + view.definitions.skipped.length
+					},
+					{
+						id: 'unchanged',
+						label: m.admin_rollbackUnchanged,
+						count: view.unchanged.length + view.definitions.unchanged.length
+					},
 					{ id: 'suggestions', label: m.admin_rollbackSuggestions, count: view.suggestions.length },
 					{ id: 'comments', label: m.admin_rollbackComments, count: view.comments },
 					{ id: 'requests', label: m.admin_rollbackRequests, count: view.requests }
@@ -88,6 +102,12 @@
 	<p class="events"><Text of={label} />{@render numbers(ids, 'log')}</p>
 {/snippet}
 
+{#snippet left(theirs: readonly number[], later: readonly number[], why: Message)}
+	<p><Text of={why} /></p>
+	{@render events(m.admin_rollbackLeaves, theirs)}
+	{#if later.length > 0}{@render events(m.admin_rollbackLater, later)}{/if}
+{/snippet}
+
 {#snippet hint(text: Message)}<p class="hint"><Text of={text} /></p>{/snippet}
 
 <div class={['steps', vertical ? 'v' : 'h']}>
@@ -100,6 +120,7 @@
 				<Facts
 					facts={[
 						{ label: m.admin_rollbackEntriesChanged, count: done.entries.length },
+						{ label: m.admin_rollbackMeaningsChanged, count: done.definitions.length },
 						{ label: m.admin_rollbackSuggestionsRejected, count: done.suggestions.length },
 						{ label: m.admin_rollbackCommentsHidden, count: done.comments },
 						{ label: m.admin_rollbackRequestsCancelled, count: done.requests },
@@ -114,6 +135,18 @@
 								<li>
 									{@render numbers([e.id], 'w')}
 									{@render events(m.history_event, [e.event])}
+								</li>
+							{/each}
+						</ul>
+					</Part>
+				{/if}
+				{#if done.definitions.length > 0}
+					<Part title={m.admin_rollbackMeaningsChanged} level={3} small>
+						<ul class="numbers">
+							{#each done.definitions as d (d.n)}
+								<li>
+									{@render numbers([d.entry], 'w')}
+									{@render events(m.history_event, [d.event])}
 								</li>
 							{/each}
 						</ul>
@@ -247,23 +280,40 @@
 											</li>
 										{/each}
 									</Rows>
+								{:else if part.id === 'meanings'}
+									{@render hint(m.admin_rollbackMeaningsHint)}
+									<Rows beside>
+										{#each view.definitions.restore as r (r.n)}
+											<li>
+												<PlanItem now={r.entry}>
+													{#if r.created}<p><Text of={m.admin_rollbackMeaningCreated} /></p>{/if}
+													<SensesDiff before={r.now} after={r.after} brief />
+													{@render events(m.admin_rollbackUndoes, r.events)}
+												</PlanItem>
+											</li>
+										{/each}
+									</Rows>
 								{:else if part.id === 'skipped'}
 									{@render hint(m.admin_rollbackSkippedHint)}
 									<Rows beside>
 										{#each view.skipped as s, i (i)}
 											<li>
 												<PlanItem now={s.now}>
-													<p>
-														<Text
-															of={s.why === 'confirmed'
-																? m.admin_rollbackWhyConfirmed
-																: m.admin_rollbackWhyLater}
-														/>
-													</p>
-													{@render events(m.admin_rollbackLeaves, s.events)}
-													{#if s.later.length > 0}
-														{@render events(m.admin_rollbackLater, s.later)}
-													{/if}
+													{@render left(
+														s.events,
+														s.later,
+														s.why === 'confirmed'
+															? m.admin_rollbackWhyConfirmed
+															: m.admin_rollbackWhyLater
+													)}
+												</PlanItem>
+											</li>
+										{/each}
+										{#each view.definitions.skipped as s (s.n)}
+											<li>
+												<PlanItem now={s.entry}>
+													<p><Text of={m.ed_meaning} /></p>
+													{@render left(s.events, s.later, m.admin_rollbackWhyLater)}
 												</PlanItem>
 											</li>
 										{/each}
@@ -274,6 +324,14 @@
 										{#each view.unchanged as u, i (i)}
 											<li>
 												<PlanItem now={u.now}>
+													<p class="events">{@render numbers(u.events, 'log')}</p>
+												</PlanItem>
+											</li>
+										{/each}
+										{#each view.definitions.unchanged as u (u.n)}
+											<li>
+												<PlanItem now={u.entry}>
+													<p><Text of={m.ed_meaning} /></p>
 													<p class="events">{@render numbers(u.events, 'log')}</p>
 												</PlanItem>
 											</li>

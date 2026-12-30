@@ -225,6 +225,12 @@ export const eventsBySubject = (db: D1Database, subject: number, options: PageOp
 
 /** What changes an entry, as `/changes` and its feed list them; imports are the seed, not changes. */
 export const WORD_CHANGES = ['word.create', 'word.edit', 'word.confirm', 'word.split'] as const;
+/** What changes a definition: no version of the entry it stands under, whose doc it does not carry. */
+export const DEFINITION_CHANGES = [
+	'definition.add',
+	'definition.edit',
+	'definition.remove'
+] as const;
 /** The events that carry an entry's whole doc: each is one of its versions. */
 export const WORD_EVENTS = ['word.import', ...WORD_CHANGES] as const;
 /** Event types as an SQL list, `('a', 'b')`: constants, never input. */
@@ -232,8 +238,8 @@ export const typesIn = (types: readonly EventType[]) =>
 	`(${types.map((t) => `'${t}'`).join(', ')})`;
 
 /**
- * The latest changes to entries, newest first. One indexed read per type, so that a log of
- * imports with few changes after them is not scanned to find them.
+ * The latest changes to entries and their definitions, newest first. One indexed read per type, so
+ * that a log of imports with few changes after them is not scanned to find them.
  */
 export async function recentWordChanges(
 	db: D1Database,
@@ -242,7 +248,7 @@ export async function recentWordChanges(
 	const limit = Math.max(1, Math.min(options.limit ?? 50, 1000));
 	const before = options.before ?? Number.MAX_SAFE_INTEGER;
 	const results = await db.batch<EventRow>(
-		WORD_CHANGES.map((type) =>
+		[...WORD_CHANGES, ...DEFINITION_CHANGES].map((type) =>
 			db
 				.prepare(`${SELECT} WHERE type = ? AND id < ? ORDER BY id DESC LIMIT ?`)
 				.bind(type, before, limit + 1)
@@ -256,6 +262,26 @@ export async function recentWordChanges(
 /** Every event of a word, newest first. */
 export const allEventsOfWord = async (db: D1Database, wordId: number) =>
 	(await all<EventRow>(db, `${SELECT} WHERE word_id = ? ORDER BY id DESC`, wordId)).map(fromRow);
+
+/**
+ * The changes to a word's definitions that were made from the page of another word they are of,
+ * newest first: those that stand under it, and those since taken out.
+ */
+export const definitionEventsBeside = async (db: D1Database, wordId: number) =>
+	(
+		await all<EventRow>(
+			db,
+			`${SELECT} WHERE word_id <> ?1 AND id IN (
+				SELECT event FROM definition_versions WHERE n IN (
+					SELECT n FROM definitions WHERE word_id = ?1
+					UNION SELECT v.n FROM events AS e JOIN definition_versions AS v ON v.event = e.id
+					WHERE e.type = 'definition.remove'
+						AND EXISTS (SELECT 1 FROM json_each(v.doc, '$.words') WHERE value = ?1)
+				)
+			) ORDER BY id DESC`,
+			wordId
+		)
+	).map(fromRow);
 
 export type Verdict =
 	| { ok: true; checked: number; head: Head }

@@ -8,6 +8,7 @@
 	// another, between that and what they open.
 	import { tick, type Snippet } from 'svelte';
 	import { afterNavigate } from '$app/navigation';
+	import type { CreditedDefinition } from '#lib/definitions.ts';
 	import { errorText, type Refused } from '#lib/editorial/errors.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import type { EntryPage } from '#lib/server/entry-page.ts';
@@ -27,9 +28,10 @@
 	import { FEW, toldApart } from './alike.ts';
 	import { citation } from './cite.ts';
 	import CopyRow from './CopyRow.svelte';
+	import MeaningEdits from './MeaningEdits.svelte';
 	import Meanings from './Meanings.svelte';
 	import Phrases from './Phrases.svelte';
-	import { groupsOf, isTabbed, lettered, meaningsOf, phrasesOf } from './senses.ts';
+	import { creditOf, groupsOf, isTabbed, lettered, meaningsOf, phrasesOf } from './senses.ts';
 	import { tabOf, tabPath, type Tab } from './tabs.ts';
 	import Title from './Title.svelte';
 	import Vouch from './Vouch.svelte';
@@ -37,7 +39,11 @@
 	import Written from './Written.svelte';
 
 	type Props = {
-		data: EntryPage & { user: SessionUser | null };
+		data: EntryPage & {
+			user: SessionUser | null;
+			/** The definition that what another word says of this one is from. */
+			saidIn?: Pick<CreditedDefinition, 'n' | 'writers'> | null;
+		};
 		/** What its page was asked for; a word without tabs has all but its history in one. */
 		tab: Tab;
 		/** What came of vouching for it. */
@@ -79,7 +85,10 @@
 			? [
 					{
 						form: word.cyrillic[0],
-						senses: lettered(data.said.phrase.meaning).map((text) => ({ text }))
+						senses: lettered(data.said.phrase.meaning).map((text) => ({
+							text,
+							...(data.saidIn && { credit: creditOf(data.saidIn) })
+						}))
 					}
 				]
 			: []
@@ -137,6 +146,10 @@
 	{:else if !rejected && !asks}
 		<a href={localize(`/w/${word.id}/suggest`)}><Text of={m.word_suggest} /></a>
 	{/if}
+{/snippet}
+
+{#snippet meaningEdits()}
+	{#if !rejected}<MeaningEdits id={word.id} definitions={data.definitions} />{/if}
 {/snippet}
 
 {#snippet asked()}
@@ -213,7 +226,7 @@
 				{@render children()}
 				<CopyRow label={m.word_cite} text={cited.text} lang={cited.lang} />
 			{:else if open === 'phrases'}
-				<Phrases id={word.id} {groups} entries={data.phraseEntries} />
+				<Phrases id={word.id} {groups} entries={data.phraseEntries} people={data.people} />
 			{:else if open === 'spelling'}
 				<div class="parts">
 					{@render written()}
@@ -224,13 +237,20 @@
 					{groups}
 					headword={word.cyrillic[0]}
 					phrasesAt={(of) => localize(tabPath(word.id, 'phrases', { of: String(of) }))}
+					people={data.people}
 				/>
+				<div class="quiet">{@render meaningEdits()}</div>
 			{:else}
 				{#if groups.length > 0}
-					<Meanings {groups} headword={word.cyrillic[0]} entries={data.phraseEntries} />
+					<Meanings
+						{groups}
+						headword={word.cyrillic[0]}
+						entries={data.phraseEntries}
+						people={data.people}
+					/>
 				{:else if data.said}
 					<div class="borrowed">
-						<Meanings groups={borrowed} headword={word.cyrillic[0]} />
+						<Meanings groups={borrowed} headword={word.cyrillic[0]} people={data.people} />
 						<a
 							class={['source', borrowed[0]?.senses.length > 1 && 'inset']}
 							href={localize(tabPath(data.said.by.id, 'phrases'))}
@@ -256,6 +276,7 @@
 					{/if}
 					<div class="quiet">
 						{@render edits()}
+						{@render meaningEdits()}
 						{#if !vertical}<Copy text={word.roman} label={m.word_copyRoman} />{/if}
 						<Copy text={cited.text} label={m.word_cite} />
 						<a href={localize(tabPath(word.id, 'history'))}><Text of={m.word_history} /></a>

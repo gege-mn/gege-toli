@@ -16,6 +16,7 @@ import {
 	text,
 	type Options
 } from './common.ts';
+import { allowWords, planAccepted } from './definitions.ts';
 import {
 	changeFor,
 	loadSuggestion,
@@ -40,6 +41,7 @@ export async function markProposed(
 			const s = await loadSuggestion(db, id);
 			allow(can(me, 'mark-proposed', { owner: s.actor }), 'mark it proposed');
 			if (s.state !== 'open') throw new EditorialError('state', [`suggestion ${id} is ${s.state}`]);
+			if (s.kind === 'definition') await allowWords(db, s, words);
 			return {
 				events: [
 					{
@@ -64,9 +66,9 @@ export async function markProposed(
 export interface AcceptInput {
 	words?: string | null;
 	/**
-	 * The entry's version the editor compared the proposal with. Defaults to the version it was
-	 * written against; an entry that has moved since is refused until the editor passes its
-	 * current version, having looked again.
+	 * The version of the entry, or of the definition, that the editor compared the proposal with.
+	 * Defaults to the one it was written against; what has moved since is refused until the editor
+	 * passes its current version, having looked again.
 	 */
 	version?: number;
 }
@@ -84,7 +86,8 @@ const stale = (wordId: number, now: number, against: number) =>
  * An editor accepts an open or proposed suggestion, and so confirms the entry it makes: the
  * proposal is applied in the batch that records the acceptance. A change by anyone but the owner
  * to an entry that another editor has confirmed is not applied yet: the suggestion becomes
- * `pending`, waiting for a second editor (`agree`).
+ * `pending`, waiting for a second editor (`agree`). One of a definition is always applied, and says
+ * nothing of the entry.
  */
 export async function accept(
 	db: D1Database,
@@ -95,7 +98,7 @@ export async function accept(
 ): Promise<Accepted> {
 	const words = text(input.words, LIMITS.words, 'words');
 	const { result } = await entryErrors(() =>
-		transact(
+		transact<number | null>(
 			db,
 			async () => {
 				const me = await acting(db, user);
@@ -106,6 +109,9 @@ export async function accept(
 				}
 				if (s.state !== 'open' && s.state !== 'proposed') {
 					throw new EditorialError('state', [`suggestion ${id} is ${s.state}`]);
+				}
+				if (s.kind === 'definition') {
+					return planAccepted(db, me, s, { words, version: input.version });
 				}
 				const at = nowOf(options);
 				const decided = { ...s, decision: words };
@@ -307,6 +313,7 @@ export async function reject(
 					throw new EditorialError('forbidden', ['an editor has accepted it']);
 				}
 			}
+			if (s.kind === 'definition') await allowWords(db, s, words);
 			return {
 				events: [
 					{

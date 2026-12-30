@@ -4,6 +4,7 @@ export * from './suggestions.ts';
 export * from './discussion.ts';
 export * from './decisions.ts';
 export * from './direct.ts';
+export * from './definitions.ts';
 export * from './people.ts';
 export * from './rollback.ts';
 export * from './stats.ts';

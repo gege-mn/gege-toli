@@ -44,6 +44,7 @@ const NONE: Changes = {
 };
 
 export function changesOf(s: Suggestion, base: Word | undefined): Changes {
+	if (s.kind === 'definition') return NONE;
 	if (s.kind === 'split') return { ...NONE, added: (s.proposal as SplitProposal).into.cyrillic };
 	if (s.kind === 'new') return { ...NONE, added: (s.proposal as Proposal).cyrillic.slice(1) };
 	if (!base) return NONE;

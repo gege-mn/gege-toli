@@ -6,6 +6,7 @@ import { eventHash, GENESIS, hashInput } from '../events/hash.ts';
 import type { Role } from '../session.ts';
 import type { Word } from '../words.ts';
 import { all, first } from './db.ts';
+import { definitionVersions, versionKey } from './definitions.ts';
 import {
 	entriesByBichig,
 	entriesReplacedBy,
@@ -16,6 +17,8 @@ import {
 } from './entries.ts';
 import {
 	COLUMNS,
+	DEFINITION_CHANGES,
+	definitionEventsBeside,
 	recentEvents,
 	WORD_CHANGES,
 	WORD_EVENTS,
@@ -30,7 +33,35 @@ const docOf = (e: StoredEvent): Word | null => {
 	return (WORD_EVENTS as readonly string[]).includes(e.type) && data?.doc ? data.doc : null;
 };
 
-function view(e: StoredEvent, before: Word | null | undefined): EventView {
+const changesDefinition = (e: StoredEvent) =>
+	(DEFINITION_CHANGES as readonly string[]).includes(e.type);
+
+/** What each of the events that change a definition changed in it, by event: its log has no text. */
+async function definitionsIn(db: D1Database, events: readonly StoredEvent[]) {
+	const made = events.filter(changesDefinition).map((e) => {
+		const { n, version } = e.data as { n: number; version: number };
+		return { id: e.id, n, version };
+	});
+	const versions = await definitionVersions(
+		db,
+		made.flatMap(({ n, version }) => [[n, version] as const, [n, version - 1] as const])
+	);
+	return new Map(
+		made.flatMap(({ id, n, version }): [number, EventView['definition']][] => {
+			const after = versions.get(versionKey(n, version));
+			const before = versions.get(versionKey(n, version - 1));
+			return after ? [[id, { n, version, before: before?.senses ?? [], after: after.senses }]] : [];
+		})
+	);
+}
+
+type Definitions = Awaited<ReturnType<typeof definitionsIn>>;
+
+function view(
+	e: StoredEvent,
+	before: Word | null | undefined,
+	definitions: Definitions
+): EventView {
 	const data = (e.data ?? {}) as Record<string, unknown>;
 	const doc = docOf(e);
 	const out: EventView = {
@@ -46,6 +77,8 @@ function view(e: StoredEvent, before: Word | null | undefined): EventView {
 		hash: e.hash
 	};
 	if (doc && before !== undefined) out.changes = diffWords(before, doc);
+	const definition = definitions.get(e.id);
+	if (definition) out.definition = definition;
 	if (e.type === 'word.split' && typeof data.into === 'number') out.into = data.into;
 	if (e.type === 'word.create' && typeof data.from === 'number') out.from = data.from;
 	if (e.type === 'role.change') out.role = { from: data.from as Role, to: data.to as Role };
@@ -73,17 +106,22 @@ async function links(db: D1Database, ids: Iterable<number | null | undefined>) {
 const actorsOf = (events: readonly EventView[]) =>
 	events.flatMap((e) => [e.actor, e.subject]).filter((id): id is number => id !== null);
 
-/** Every event of an entry, newest first, each with what it changed from the state before it. */
+/**
+ * Every event of an entry, newest first, each with what it changed from the state before it; and
+ * those of its definitions that were changed from another entry they are of.
+ */
 export async function entryHistory(db: D1Database, id: number) {
-	const events = await history(db, id);
+	const [own, beside] = await Promise.all([history(db, id), definitionEventsBeside(db, id)]);
+	const events = [...own, ...beside].sort((a, b) => b.id - a.id);
+	const definitions = await definitionsIn(db, events);
 	let before: Word | null = null;
 	const views: EventView[] = [];
 	for (const e of [...events].reverse()) {
-		views.push(view(e, before));
+		views.push(view(e, before, definitions));
 		before = docOf(e) ?? before;
 	}
 	views.reverse();
-	const related = views.flatMap((v) => [v.into, v.from]);
+	const related = views.flatMap((v) => [v.into, v.from, v.wordId === id ? null : v.wordId]);
 	return {
 		events: views,
 		people: await people(db, actorsOf(views)),
@@ -96,7 +134,7 @@ export type ChangeFilter = (typeof CHANGE_FILTERS)[number];
 
 /** What each filter of `/changes` lists. The import is the seed of the dictionary, not a change. */
 const FILTER_TYPES: Readonly<Record<ChangeFilter, readonly EventType[]>> = {
-	entries: [...WORD_CHANGES, 'rollback'],
+	entries: [...WORD_CHANGES, ...DEFINITION_CHANGES, 'rollback'],
 	suggestions: [
 		'suggestion.open',
 		'suggestion.propose',
@@ -107,6 +145,7 @@ const FILTER_TYPES: Readonly<Record<ChangeFilter, readonly EventType[]>> = {
 	roles: ['role.change'],
 	all: [
 		...WORD_CHANGES,
+		...DEFINITION_CHANGES,
 		'rollback',
 		'suggestion.open',
 		'suggestion.propose',
@@ -176,7 +215,10 @@ export async function recentChanges(
 			return [e.id, row ? ((JSON.parse(row.data) as { doc: Word }).doc ?? null) : null];
 		})
 	);
-	const views = events.map((e) => view(e, docOf(e) ? (befores.get(e.id) ?? null) : undefined));
+	const definitions = await definitionsIn(db, events);
+	const views = events.map((e) =>
+		view(e, docOf(e) ? (befores.get(e.id) ?? null) : undefined, definitions)
+	);
 	return {
 		events: views,
 		next,
@@ -191,7 +233,8 @@ export async function recentChanges(
 /** The log itself, newest first: every event, imports too, with who made each and its entry. */
 export async function logPage(db: D1Database, before: number | null, limit = 50) {
 	const page = await recentEvents(db, { before, limit });
-	const views = page.items.map((e) => view(e, undefined));
+	const definitions = await definitionsIn(db, page.items);
+	const views = page.items.map((e) => view(e, undefined, definitions));
 	return {
 		events: views,
 		next: page.next,
@@ -290,7 +333,8 @@ export async function logEvent(db: D1Database, id: number) {
 		first<{ id: number }>(db, 'SELECT id FROM events WHERE id > ? ORDER BY id LIMIT 1', id)
 	]);
 	const expectedPrev = prev?.hash ?? GENESIS;
-	const event = view(fromRow(row), undefined);
+	const stored = fromRow(row);
+	const event = view(stored, undefined, await definitionsIn(db, [stored]));
 	return {
 		event,
 		/** The line of `data/events` that holds it. */

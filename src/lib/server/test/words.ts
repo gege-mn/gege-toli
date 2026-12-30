@@ -79,6 +79,7 @@ export const clear = (db: D1Database) =>
 			'search_keys',
 			'search_text',
 			'definitions',
+			'definition_versions',
 			'day_words',
 			'users'
 		].map((t) => db.prepare(`DELETE FROM ${t}`))

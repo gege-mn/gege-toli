@@ -48,9 +48,17 @@
 			</li>
 			<li>
 				<span class="what"><Text of={m.foot_meanings} /></span>
-				<span>
-					<a href={MEANINGS.href} lang="en">{MEANINGS.name}</a>,
-					<a href={MEANINGS.licence.href} rel="license" lang="en">{MEANINGS.licence.name}</a>
+				<span class="both">
+					<span>
+						<a href={MEANINGS.href} lang="en">{MEANINGS.name}</a>,
+						<a href={MEANINGS.licence.href} rel="license" lang="en">{MEANINGS.licence.name}</a>
+					</span>
+					<span>
+						<a href={localize('/contributors')}>
+							<Text of={m.info_peopleTitle} />
+						</a>{#if !vertical},{/if}
+						<a href={DATA_LICENCE.href} rel="license" lang="en">{DATA_LICENCE.name}</a>
+					</span>
 				</span>
 			</li>
 			<li>
@@ -160,6 +168,20 @@
 	.v :global(.mongol) {
 		--leading: 1.4;
 		white-space: nowrap;
+	}
+
+	.both {
+		display: grid;
+	}
+
+	.v .both {
+		gap: 0.5rem;
+	}
+
+	.v .both > span {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.5rem;
 	}
 
 	.credits a[rel='license'] {

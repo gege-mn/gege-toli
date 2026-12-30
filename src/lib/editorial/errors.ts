@@ -54,7 +54,11 @@ export const ERROR_KEYS = [
 	'invalid',
 	'confirm',
 	'other',
-	'draft'
+	'draft',
+	'inCyrillic',
+	'repeats',
+	'copied',
+	'quotes'
 ] as const;
 export type ErrorKey = (typeof ERROR_KEYS)[number];
 
@@ -94,6 +98,7 @@ const PROBLEMS: [RegExp, FieldName, ErrorKey][] = [
 	[/^comment is required/, 'comment', 'required'],
 	[/^(words|reason) is over/, 'words', 'long'],
 	[/^reason is required/, 'words', 'required'],
+	[/^the reason quotes the definition/, 'words', 'quotes'],
 	[/"other" needs words/, 'words', 'other'],
 	[/unknown reason code/, 'code', 'choose']
 ];
@@ -119,7 +124,8 @@ const CODES: Record<string, ErrorKey> = {
 	unchanged: 'unchanged',
 	duplicate: 'duplicate',
 	'same-editor': 'sameEditor',
-	'too-large': 'long'
+	'too-large': 'long',
+	limited: 'rate'
 };
 
 /** The field errors for any editorial refusal. */
@@ -157,7 +163,11 @@ const MESSAGES: Record<ErrorKey, Message> = {
 	invalid: m.ed_errInvalid,
 	confirm: m.ed_errConfirm,
 	other: m.ed_errOther,
-	draft: m.ed_errDraft
+	draft: m.ed_errDraft,
+	inCyrillic: m.ed_errInCyrillic,
+	repeats: m.ed_errRepeats,
+	copied: m.ed_errCopied,
+	quotes: m.ed_errQuotes
 };
 
 /** The message for an error key, or undefined for none. */

@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+	canonicalSenses,
 	checkDefinitions,
+	DEFINITION_LIMITS,
 	definitionProblems,
 	formatDefinition,
 	lettersOf,
 	linker,
+	sensesProblems,
 	type Definition,
 	type Letters
 } from './definitions.ts';
@@ -72,6 +75,85 @@ it('escapes invisible characters and rejects them raw', () => {
 	expect(line).toContain('ном\\u200Dнууд');
 	expect(checkDefinitions(line + '\n', live)).toEqual([]);
 	expect(check(joined)).toEqual(['definitions.jsonl:1: not in canonical form']);
+});
+
+describe('sensesProblems', () => {
+	const L = DEFINITION_LIMITS;
+	const FULL = {
+		text: 'бичиг зохиол',
+		tags: ['шилжсэн'],
+		examples: ['ном унших'],
+		phrases: [{ text: 'ном эрдэм', meaning: 'боловсрол', examples: ['ном эрдэмтэй хүн'] }]
+	};
+
+	it('takes senses as they may be, and none at all', () => {
+		for (const senses of [[], [FULL], [{ text: '', phrases: [{ text: 'ном эрдэм' }] }]])
+			expect(sensesProblems(senses)).toEqual([]);
+	});
+
+	it.each<[string, unknown, string]>([
+		['no list', { text: 'ном' }, 'senses are not a list'],
+		['nothing', undefined, 'senses are not a list'],
+		['no object', ['ном'], 'sense 1 is not an object'],
+		['a field there is not', [{ text: 'ном', note: 'x' }], 'sense 1 does not have note'],
+		['no text', [{ tags: ['шилжсэн'] }], 'sense 1 text is not text'],
+		['a sense that says nothing', [FULL, { text: '' }], 'sense 2 says nothing'],
+		['blank text', [{ text: '  ' }], 'sense 1 text is empty'],
+		['a space at an end', [{ text: 'ном ' }], 'sense 1 text has a space at an end'],
+		['a line break', [{ text: 'ном\nдэвтэр' }], 'sense 1 text has a line break'],
+		['another line break', [{ text: 'ном\u2028дэвтэр' }], 'sense 1 text has a line break'],
+		['Mongolian script', [{ text: 'ном \u1828' }], 'sense 1 text has Mongolian script'],
+		['a joiner', [{ text: 'ном\u200Dнууд' }], 'sense 1 text has a character that does not show'],
+		[
+			'a narrow space',
+			[{ text: 'ном\u202Fын' }],
+			'sense 1 text has a character that does not show'
+		],
+		['a control', [{ text: 'ном\u0000' }], 'sense 1 text has a character that does not show'],
+		[
+			'a tag there is not',
+			[{ text: 'ном', tags: ['сайн'] }],
+			'sense 1 tag 1 is not one of the tags'
+		],
+		['a tag twice', [{ text: 'ном', tags: ['шилжсэн', 'шилжсэн'] }], 'sense 1 has a tag twice'],
+		['no tags in a list', [{ text: 'ном', tags: [] }], 'sense 1 tags are an empty list'],
+		['an empty example', [{ text: 'ном', examples: [''] }], 'sense 1 example 1 is empty'],
+		[
+			'an empty meaning',
+			[{ text: '', phrases: [{ text: 'ном эрдэм', meaning: '' }] }],
+			'sense 1 phrase 1 meaning is empty'
+		]
+	])('refuses %s', (_, senses, problem) => expect(sensesProblems(senses)).toEqual([problem]));
+
+	it('holds to every limit, and takes what is just within', () => {
+		const long = (n: number) => 'н'.repeat(n);
+		const many = <T>(n: number, one: T) => Array.from({ length: n }, () => one);
+		const at = (more: number) => [
+			[{ text: long(L.text + more) }],
+			[{ text: 'ном', examples: [long(L.example + more)] }],
+			[{ text: 'ном', examples: many(L.examples + more, 'ном') }],
+			[{ text: '', phrases: [{ text: long(L.phrase + more) }] }],
+			[{ text: '', phrases: [{ text: 'ном', meaning: long(L.meaning + more) }] }],
+			[{ text: '', phrases: many(L.phrases + more, { text: 'ном' }) }],
+			many(L.senses + more, { text: 'ном' })
+		];
+		for (const senses of at(0)) expect(sensesProblems(senses)).toEqual([]);
+		for (const senses of at(1)) {
+			expect(sensesProblems(senses)).toEqual([expect.stringContaining('over')]);
+		}
+		expect(sensesProblems(many(6, { text: long(L.text) }))).toEqual([
+			`the senses are over ${L.whole} characters together`
+		]);
+	});
+
+	it('are kept in one form, whatever order and letters they came in', () => {
+		const { text, tags, examples, phrases } = FULL;
+		const senses = canonicalSenses([
+			{ phrases, examples, tags, text },
+			{ text: 'и\u0306', tags: undefined }
+		]);
+		expect(JSON.stringify(senses)).toBe(JSON.stringify([FULL, { text: '\u0439' }]));
+	});
 });
 
 describe('linker', () => {

@@ -1,13 +1,24 @@
 import { createHash } from 'node:crypto';
+import { formatChange, SET_SIZE } from '../../definitions.ts';
+import { definitionDataProblems, mismatch } from '../../events/changes.ts';
 import { eventFile, formatEvent } from '../../events/event.ts';
 import { GENESIS, hashInput } from '../../events/hash.ts';
 import { shardOf } from '../../words.ts';
 import { renderContributors } from './contributors.ts';
 import { publicEvent } from './events.ts';
-import { EXPORT_PATH, renderHead, type Head } from './head.ts';
-import { EXPORT_PREFIX, HEAD_KEY } from './keys.ts';
+import { EXPORT_PATH, renderHead, type ChangesSum, type Head } from './head.ts';
+import { CHANGES_NAME, EXPORT_PREFIX, HEAD_KEY } from './keys.ts';
 import { deleteAll, listAll, R2FileWriter, readText, type Written } from './r2.ts';
-import { eventsTo, exportHead, Moved, readUsers, wordsAsOf, type ExportHead } from './read.ts';
+import {
+	changesTo,
+	countChanges,
+	eventsTo,
+	exportHead,
+	Moved,
+	readUsers,
+	wordsAsOf,
+	type ExportHead
+} from './read.ts';
 import { wordLine } from './shards.ts';
 import { fileSum, type FileSum } from './sums.ts';
 
@@ -36,6 +47,9 @@ export interface ExportResult {
 	words: number;
 	contributors: number;
 	events: number;
+	/** Versions of definitions made on the site. */
+	definitions: number;
+	/** The files of `data/`, and their size together. */
 	files: number;
 	bytes: number;
 	/** Keys under `export/` that the new export no longer has, deleted after its head. */
@@ -54,7 +68,8 @@ const lineCount = (text: string) => text.split('\n').length - 1;
 async function current(
 	bucket: R2Bucket,
 	head: ExportHead,
-	contributors: FileSum
+	contributors: FileSum,
+	changes: number
 ): Promise<Head | null> {
 	const text = await readText(bucket, HEAD_KEY);
 	if (text === null) return null;
@@ -68,16 +83,19 @@ async function current(
 	if (!Array.isArray(previous.files)) return null;
 	const listed = previous.files.find((f) => f.name === 'contributors.jsonl');
 	if (listed?.sha256 !== contributors.sha256) return null;
+	// A release from before definitions could be changed leaves them out, at the same event.
+	if ((previous.definitions?.lines ?? 0) !== changes) return null;
 	const present = await listAll(bucket, EXPORT_PREFIX);
-	for (const f of previous.files) {
+	for (const f of [...previous.files, ...(previous.definitions ? [previous.definitions] : [])]) {
 		if (present.get(EXPORT_PREFIX + f.name)?.size !== f.bytes) return null;
 	}
 	return previous;
 }
 
 /**
- * The nightly export: every file of `data/` as of the last event, written to `export/` in R2 from
- * paged reads of D1, the head last, so that a reader who finds a head finds every file it names.
+ * The nightly export: every file of `data/` as of the last event, and the changes to the
+ * definitions, written to `export/` in R2 from paged reads of D1, the head last, so that a reader
+ * who finds a head finds every file it names.
  */
 export async function runExport(env: ExportEnv, options: ExportOptions = {}) {
 	const attempts = options.attempts ?? 3;
@@ -99,9 +117,10 @@ async function exportOnce(env: ExportEnv, options: ExportOptions): Promise<Expor
 	// A database not yet seeded has nothing to say; publishing that would empty the repository.
 	if (head.id === 0) {
 		const none = { event: 0, hash: head.hash, words: 0, contributors: 0, events: 0, files: 0 };
-		return { skipped: true, ...none, bytes: 0, removed: [] };
+		return { skipped: true, ...none, definitions: 0, bytes: 0, removed: [] };
 	}
-	const previous = await current(bucket, head, contributorsSum);
+	const changes = await countChanges(db, head);
+	const previous = await current(bucket, head, contributorsSum, changes);
 	if (previous) {
 		return {
 			skipped: true,
@@ -110,6 +129,7 @@ async function exportOnce(env: ExportEnv, options: ExportOptions): Promise<Expor
 			words: previous.words,
 			contributors: previous.contributors,
 			events: previous.events,
+			definitions: previous.definitions?.lines ?? 0,
 			files: previous.files.length,
 			bytes: previous.files.reduce((n, f) => n + f.bytes, 0),
 			removed: []
@@ -128,6 +148,8 @@ async function exportOnce(env: ExportEnv, options: ExportOptions): Promise<Expor
 	const written = new Map<string, Written>();
 
 	try {
+		// First, so that one that does not match its event stops the export before any file is up.
+		const definitions = await writeChanges(db, head, changes, options.pageSize, open);
 		const words = await writeWords(db, head, options.pageSize, open, written);
 		const events = await writeEvents(db, head, options.pageSize, open, written);
 		const people = open('contributors.jsonl');
@@ -147,7 +169,8 @@ async function exportOnce(env: ExportEnv, options: ExportOptions): Promise<Expor
 			words,
 			contributors: lineCount(contributors),
 			events,
-			files
+			files,
+			definitions
 		});
 		await bucket.put(HEAD_KEY, text, {
 			httpMetadata: { contentType: JSON_TYPE },
@@ -155,6 +178,7 @@ async function exportOnce(env: ExportEnv, options: ExportOptions): Promise<Expor
 		});
 
 		const keep = new Set([HEAD_KEY, ...files.map((f) => EXPORT_PREFIX + f.name)]);
+		if (definitions) keep.add(EXPORT_PREFIX + definitions.name);
 		const removed = [...(await listAll(bucket, EXPORT_PREFIX)).keys()].filter((k) => !keep.has(k));
 		await deleteAll(bucket, removed);
 
@@ -165,6 +189,7 @@ async function exportOnce(env: ExportEnv, options: ExportOptions): Promise<Expor
 			words,
 			contributors: lineCount(contributors),
 			events,
+			definitions: definitions?.lines ?? 0,
 			files: files.length,
 			bytes: files.reduce((n, f) => n + f.bytes, 0),
 			removed
@@ -173,6 +198,47 @@ async function exportOnce(env: ExportEnv, options: ExportOptions): Promise<Expor
 		await Promise.all(opened.map((w) => w.abort()));
 		throw e;
 	}
+}
+
+/**
+ * The changes to the definitions up to the head, each held to the hash in its event. An event is
+ * of one version at most, so where there are as many as events, none is missing.
+ */
+async function writeChanges(
+	db: D1Database,
+	head: ExportHead,
+	events: number,
+	pageSize: number | undefined,
+	open: (name: string) => R2FileWriter
+): Promise<ChangesSum | undefined> {
+	let writer: R2FileWriter | undefined;
+	let lines = 0;
+	const versions = new Map<number, number>();
+	for await (const page of changesTo(db, head, pageSize)) {
+		writer ??= open(CHANGES_NAME);
+		let text = '';
+		for (const { event, made } of page) {
+			const wrong = mismatch(event, made);
+			if (wrong) throw new Error(`version ${made.version} of definition ${made.n}: ${wrong}`);
+			// A database seeded again has the versions from before without their events.
+			const before = versions.get(made.n) ?? (made.n <= SET_SIZE ? 1 : 0);
+			if (made.version !== before + 1) {
+				throw new Error(
+					`version ${made.version} of definition ${made.n} does not follow version ${before}`
+				);
+			}
+			versions.set(made.n, made.version);
+			text += formatChange(event.id, made) + '\n';
+		}
+		await writer.write(text);
+		lines += page.length;
+	}
+	if (lines !== events) {
+		throw new Error(`the log changes definitions ${events} times, and ${lines} versions are kept`);
+	}
+	if (!writer) return undefined;
+	const { bytes, sha256 } = await writer.close();
+	return { name: CHANGES_NAME, lines, bytes, sha256 };
 }
 
 /**
@@ -218,8 +284,9 @@ async function writeWords(
 }
 
 /**
- * The log up to the head, one file after another, checking every link and hash as it goes: an
- * export never publishes a chain that `check:data` would refuse.
+ * The log up to the head, one file after another, checking every link and hash as it goes, and
+ * that no definition's text is in it: an export never publishes a chain that `check:data` would
+ * refuse.
  */
 async function writeEvents(
 	db: D1Database,
@@ -252,7 +319,10 @@ async function writeEvents(
 				writer = open(name);
 				file = name;
 			}
-			lines.push(formatEvent(publicEvent(row)) + '\n');
+			const event = publicEvent(row);
+			const problems = definitionDataProblems(event.type, event.data);
+			if (problems.length > 0) throw new Error(`event ${row.id}: ${problems.join('; ')}`);
+			lines.push(formatEvent(event) + '\n');
 			prev = { id: row.id, hash: row.hash };
 		}
 		await flush();

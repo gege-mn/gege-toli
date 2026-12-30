@@ -11,6 +11,8 @@ beforeAll(async () => {
 	await files.put('export/head.json', '{"event":1}\n');
 	await files.put('export/words/a.jsonl', '{"id":1}\n');
 	await files.put('export/events/0000001.jsonl', '{"id":1}\n');
+	await files.put('export/definitions/changes.jsonl', '{"n":1}\n');
+	await files.put('export/definitions/definitions.jsonl', 'no');
 	await files.put('export/secret.txt', 'no');
 	await files.put('snapshots/manifest.json', '{"snapshots":[]}\n');
 	await files.put('snapshots/2026-12/gege-toli-2026-12-01.csv.gz', '0123456789');
@@ -45,6 +47,9 @@ describe('/data', () => {
 		expect(head.headers.get('content-type')).toBe('application/json; charset=utf-8');
 		expect(head.headers.get('cache-control')).toBe('public, max-age=60');
 		expect((await getData('events/0000001.jsonl')).status).toBe(200);
+		const changes = await getData('definitions/changes.jsonl');
+		expect(changes.headers.get('content-type')).toBe('application/jsonl; charset=utf-8');
+		expect(await changes.text()).toBe('{"n":1}\n');
 	});
 
 	it('answers a matching If-None-Match with 304 and no body', async () => {
@@ -81,6 +86,9 @@ describe('/data', () => {
 			'events/0050001.jsonl',
 			'words/%2e%2e/secret.txt',
 			'words\\a.jsonl',
+			'definitions/definitions.jsonl',
+			'definitions/',
+			'changes.jsonl',
 			'',
 			'words/b.jsonl'
 		]) {

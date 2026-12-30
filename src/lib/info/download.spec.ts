@@ -80,6 +80,23 @@ describe('/download', () => {
 		expect(body).not.toContain('main.zip');
 	});
 
+	it('says where the changes to the meanings are, once there are any, and under which licences', async () => {
+		const name = 'definitions/changes.jsonl';
+		const definitions = { name, lines: 3, bytes: 4_200, sha256: sum('5') };
+		const head = JSON.stringify({ ...JSON.parse(HEAD), definitions });
+		for (const locale of LOCALES) {
+			const { body } = await open(locale, { ...FULL, 'export/head.json': head });
+			const shown = body.slice(0, body.indexOf('<details'));
+			expect(links(shown), locale).toContain(`/data/${name}`);
+			expect(shown, locale).toMatch(/4\.2 (KB|КБ)/);
+			for (const licence of ['by-nc-sa/3.0', 'by/4.0'])
+				expect(links(shown).join(' '), locale).toContain(licence);
+			const before = (await open(locale, FULL)).body;
+			expect(before, locale).not.toContain(name);
+			expect(before, locale).toContain('definitions.jsonl');
+		}
+	});
+
 	it('folds what few look for: the sums, the earlier months, the daily files, the fields', async () => {
 		const { body } = await open('en', FULL);
 		const { 'Checking a download': check, 'Earlier months': older, ...rest } = folds(body);

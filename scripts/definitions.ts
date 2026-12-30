@@ -1,5 +1,7 @@
 // Ties the definitions to the entries of data/ anew: rewrites the `words` of every line of
 // definitions/definitions.jsonl, and nothing else in it. Run it whenever the word list changes.
+// definitions/changes.jsonl is only ever added to, each line under a hash in the log: the seed
+// ties one of the set as it is tied here, and one written on the site to the entries it names.
 //
 //   pnpm run definitions
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';

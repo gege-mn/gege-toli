@@ -7,12 +7,15 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { m } from '#lib/paraglide/messages.js';
+	import type { Person } from '#lib/server/people.ts';
 	import Row from '#lib/shelf/Row.svelte';
 	import { getLocale, isBichig, isVertical, localize, SPOKEN } from '#lib/shell/locale.ts';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { say, spoken } from '#lib/ui/words.ts';
+	import Credit from './Credit.svelte';
 	import {
+		creditOfPhrases,
 		meaningsOf,
 		nameOf,
 		narrow,
@@ -33,9 +36,11 @@
 		groups: readonly Group[];
 		/** The entries they have of their own. */
 		entries: PhraseEntries;
+		/** The contributors by number. */
+		people: Readonly<Record<number, Person>>;
 	};
 
-	let { id, groups, entries }: Props = $props();
+	let { id, groups, entries, people }: Props = $props();
 
 	const vertical = isVertical();
 	// The ways are named by the senses, so the bichig site names the others in Cyrillic too.
@@ -47,6 +52,7 @@
 	};
 
 	const phrases = $derived(phrasesOf(groups));
+	const credit = $derived(creditOfPhrases(groups));
 	const meanings = $derived(meaningsOf(groups));
 	const ways = $derived(
 		[{ value: '', count: phrases.length }, ...waysToNarrow(phrases, entries)].map((way) => {
@@ -151,6 +157,7 @@
 	</ul>
 {/if}
 {#if found.length === 0}<EmptyState quiet title={m.entry_noPhrase} />{/if}
+{#if credit}<Credit {credit} {people} />{/if}
 
 <style>
 	.narrow {

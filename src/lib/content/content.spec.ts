@@ -111,11 +111,12 @@ describe('pages', () => {
 		}
 	});
 
-	it('writes no email address', () => {
+	it('writes no email address but the dictionary’s own', () => {
 		for (const name of PAGE_NAMES) {
 			for (const locale of TEXT_LOCALES) {
-				const text = JSON.stringify(PAGES[name][locale]);
-				expect(text).not.toMatch(/[^\s@]+@[^\s@]+\.[a-z]{2,}/i);
+				const text = Object.values(PAGES[name][locale]).join('\n');
+				const found = text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) ?? [];
+				expect(new Set(found), `${name} ${locale}`).toEqual(new Set(['toli@gege.mn']));
 				expect(text).not.toMatch(/mailto:/i);
 			}
 		}

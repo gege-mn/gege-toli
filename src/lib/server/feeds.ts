@@ -2,8 +2,11 @@ import { STATUS_TERMS } from '../content/glossary.ts';
 import { fullName, type Contributor } from '../contributors.ts';
 import { m } from '../paraglide/messages.js';
 import { numbered } from '../people.ts';
+import { EVENT_LABEL } from '../ui/events.ts';
+import type { Message } from '../ui/words.ts';
 import type { Status, Word } from '../words.ts';
 import { all } from './db.ts';
+import { getEntries } from './entries.ts';
 import { head, recentWordChanges, type StoredEvent } from './events.ts';
 
 export const FEED_SIZE = 50;
@@ -29,7 +32,7 @@ export const xml = (text: string) =>
 		.replace(/"/g, '&quot;')
 		.replace(/'/g, '&apos;');
 
-const both = (message: (inputs: object, options: { locale: 'mn-MN' | 'en' }) => string) =>
+const both = (message: Message) =>
 	[message({}, { locale: 'mn-MN' }), message({}, { locale: 'en' })] as [string, string];
 const joined = (pair: [string, string]) => pair.join(' · ');
 /** Its Cyrillic forms, a semicolon between two: a form may have a comma of its own. */
@@ -44,13 +47,6 @@ const FEED_TEXT = {
 	rights: 'CC BY 4.0',
 	reason: joined(both(m.history_reason)),
 	into: joined(both(m.history_splitInto))
-};
-
-const ACTION: Record<string, [string, string]> = {
-	'word.create': both(m.log_typeCreate),
-	'word.edit': both(m.log_typeEdit),
-	'word.confirm': both(m.log_typeConfirm),
-	'word.split': both(m.log_typeSplit)
 };
 
 const STATUS = Object.fromEntries(
@@ -76,15 +72,19 @@ export function authorName(row: UserRow | undefined, id: number): string {
 
 export interface FeedItem {
 	event: StoredEvent;
+	/** The entry as the event left it, or, as a change to a definition does not say, as it stands. */
+	word: Word;
 	author: string;
 }
 
-/** The Atom feed of the latest changes to entries, in Cyrillic and English. */
+/**
+ * The Atom feed of the latest changes to entries, in Cyrillic and English. It is all under CC BY
+ * 4.0, which not every definition is: of a change to one it says that there was one, and not what.
+ */
 function atomFeed(origin: string, items: readonly FeedItem[], updated: string): string {
-	const entries = items.map(({ event, author }) => {
-		const data = event.data as { doc: Word; into?: number };
-		const w = data.doc;
-		const [mn, en] = ACTION[event.type] ?? [event.type, event.type];
+	const entries = items.map(({ event, word: w, author }) => {
+		const data = event.data as { into?: number };
+		const [mn, en] = both(EVENT_LABEL[event.type]);
 		const [statusMn, statusEn] = STATUS[w.status] ?? [w.status, w.status];
 		const lines = [w.bichig, `${forms(w)} · ${w.roman}`, `${statusMn} · ${statusEn}`];
 		if (event.reason) lines.push(`${FEED_TEXT.reason}: ${event.reason}`);
@@ -137,10 +137,18 @@ export async function changesFeed(db: D1Database, origin: string): Promise<strin
 					...ids
 				);
 	const byId = new Map(users.map((u) => [u.id, u]));
+	const docOf = (e: StoredEvent) => (e.data as { doc?: Word }).doc;
+	const standing = await getEntries(
+		db,
+		items.flatMap((e) => (docOf(e) || e.wordId === null ? [] : [e.wordId]))
+	);
 	const updated = items[0]?.at ?? (await head(db)).at ?? new Date(0).toISOString();
 	return atomFeed(
 		origin,
-		items.map((event) => ({ event, author: authorName(byId.get(event.actor), event.actor) })),
+		items.flatMap((event) => {
+			const word = docOf(event) ?? standing.get(event.wordId ?? 0)?.word;
+			return word ? [{ event, word, author: authorName(byId.get(event.actor), event.actor) }] : [];
+		}),
 		updated
 	);
 }

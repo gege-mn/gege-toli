@@ -1,5 +1,10 @@
 import { GENESIS, sha256Hex } from '../../events/hash.ts';
+import { CHANGES_NAME } from './keys.ts';
 import { fileSum, toBytes, type FileSum } from './sums.ts';
+
+export interface ChangesSum extends FileSum {
+	lines: number;
+}
 
 /** `data/head.json`: what an export holds, so a copy can be checked against it. */
 export interface Head {
@@ -16,6 +21,8 @@ export interface Head {
 	events: number;
 	/** Every file of the export but head.json, by its path under `data/`, sorted. */
 	files: FileSum[];
+	/** `definitions/changes.jsonl`, which is not of `data/`; absent while no definition has changed. */
+	definitions?: ChangesSum;
 }
 
 export interface HeadInput {
@@ -57,18 +64,41 @@ export const renderHead = (head: Head) =>
 			words: head.words,
 			contributors: head.contributors,
 			events: head.events,
-			files: head.files.map(({ name, bytes, sha256 }) => ({ name, bytes, sha256 }))
+			files: head.files.map(({ name, bytes, sha256 }) => ({ name, bytes, sha256 })),
+			...(head.definitions && {
+				definitions: {
+					name: head.definitions.name,
+					lines: head.definitions.lines,
+					bytes: head.definitions.bytes,
+					sha256: head.definitions.sha256
+				}
+			})
 		},
 		null,
 		'\t'
 	) + '\n';
 
-/** Problems with `data/head.json` against the files beside it and the event log's end. */
+async function changesProblems(named: ChangesSum | null | undefined, text: string | null) {
+	if (named === undefined) return text === null ? [] : [`head.json: does not name ${CHANGES_NAME}`];
+	if (named?.name !== CHANGES_NAME) return ['head.json: definitions is not of its file'];
+	if (text === null) return [`head.json: names ${CHANGES_NAME}, which is missing`];
+	const { bytes, sha256 } = await fileSum(CHANGES_NAME, text);
+	const same = named.bytes === bytes && named.sha256 === sha256;
+	return same && named.lines === text.split('\n').length - 1
+		? []
+		: [`head.json: ${CHANGES_NAME} does not match its lines, size and SHA-256`];
+}
+
+/**
+ * Problems with `data/head.json` against the files beside it, the event log's end, and
+ * `definitions/changes.jsonl`, null when there is none.
+ */
 export async function checkHead(
 	text: string,
 	files: ReadonlyMap<string, string | Uint8Array>,
 	counts: { words: number; contributors: number; events: number },
-	last: { id: number; hash: string } | null
+	last: { id: number; hash: string } | null,
+	changes: string | null = null
 ): Promise<string[]> {
 	let head: Head;
 	try {
@@ -90,6 +120,7 @@ export async function checkHead(
 	for (const name of files.keys()) {
 		if (!listed.has(name)) out.push(`head.json: does not list ${name}`);
 	}
+	out.push(...(await changesProblems(head.definitions, changes)));
 	await Promise.all(
 		head.files.map(async (f) => {
 			const data = files.get(f.name);

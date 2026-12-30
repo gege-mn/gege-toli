@@ -1,9 +1,12 @@
 import { isReasonCode, type ReasonCode } from '../../content/reasons.ts';
 import type { SessionUser } from '../../session.ts';
+import { versionText, type DefinitionVersion } from '../../definitions.ts';
 import { canonicalWord, type Word } from '../../words.ts';
 import { all, first } from '../db.ts';
+import { definitionVersions, planVersion, versionKey } from '../definitions.ts';
 import { EntryError, getEntries, planEntryChanges, type Change } from '../entries.ts';
 import {
+	DEFINITION_CHANGES,
 	transact,
 	typesIn,
 	WORD_CHANGES,
@@ -26,7 +29,10 @@ import {
 import { judged, proposalOf } from './proposal.ts';
 import { LIVE, updateSuggestion, type State } from './suggestions.ts';
 
-/** A rollback is one batch: at most this many entries restored and suggestions rejected. */
+/**
+ * A rollback is one batch: at most this many entries and definitions restored, and suggestions
+ * rejected.
+ */
 const ROLLBACK_MAX_ENTRIES = 100;
 const ROLLBACK_MAX_SUGGESTIONS = 300;
 const ROLLBACK_MAX_COMMENTS = 300;
@@ -74,6 +80,28 @@ export interface Skip {
 	later: number[];
 }
 
+export interface DefinitionRestore {
+	/** The definition's number, and the entry from whose page they first changed it in the window. */
+	n: number;
+	wordId: number;
+	/** Their events on it in the window, undone. */
+	events: number[];
+	/** It as it stands; no senses, taken out. */
+	now: DefinitionVersion;
+	/** The version the restore makes: what stood before their first change, or none if they made it. */
+	next: DefinitionVersion;
+	/** They made it, so there is nothing before to go back to. */
+	created: boolean;
+}
+
+export interface DefinitionPlan {
+	restore: DefinitionRestore[];
+	/** Those already as they were before: nothing to write. */
+	unchanged: { n: number; wordId: number; events: number[] }[];
+	/** Those someone else changed after their first change, or they did after the window. */
+	skipped: { n: number; wordId: number; events: number[]; why: 'changed-later'; later: number[] }[];
+}
+
 export interface RollbackPlan {
 	of: number;
 	from: string;
@@ -82,6 +110,7 @@ export interface RollbackPlan {
 	/** Entries already as they were before (their changes cancelled out): nothing to write. */
 	unchanged: { wordId: number; events: number[] }[];
 	skipped: Skip[];
+	definitions: DefinitionPlan;
 	/**
 	 * Suggestions to be rejected: their undecided ones opened in the window, and those they
 	 * accepted in it that still wait for a second editor.
@@ -96,7 +125,6 @@ export interface RollbackPlan {
 }
 
 const VERSIONS = typesIn(WORD_EVENTS);
-const CHANGES = typesIn(WORD_CHANGES);
 
 const instant = (iso: string, what: string) => {
 	const t = Date.parse(iso);
@@ -107,10 +135,81 @@ const instant = (iso: string, what: string) => {
 };
 
 /**
- * Their word events count as theirs when they appended them, opened the suggestion they came
- * from, or accepted it.
+ * Their events on entries and definitions count as theirs when they appended them, opened the
+ * suggestion they came from, or accepted it.
  */
 const THEIRS = '(e.actor = ?1 OR s.actor = ?1 OR s.decided_by = ?1)';
+
+const eventsOf = (
+	db: D1Database,
+	types: Parameters<typeof typesIn>[0],
+	of: number,
+	from: string,
+	to: string
+) =>
+	all<{ id: number; word_id: number; type: string; data: string }>(
+		db,
+		`SELECT e.id, e.word_id, e.type, e.data FROM events e
+		LEFT JOIN suggestions s ON s.id = e.suggestion_id
+		WHERE e.type IN ${typesIn(types)} AND e.at >= ?2 AND e.at < ?3 AND ${THEIRS}
+		ORDER BY e.id`,
+		of,
+		from,
+		to
+	);
+
+/** What becomes of the definitions they changed in the window. */
+async function definitionsBack(
+	db: D1Database,
+	of: number,
+	from: string,
+	to: string
+): Promise<DefinitionPlan> {
+	const mine = (await eventsOf(db, DEFINITION_CHANGES, of, from, to)).map((e) => ({
+		id: e.id,
+		wordId: e.word_id,
+		...(JSON.parse(e.data) as { n: number; version: number })
+	}));
+	const theirs = new Set(mine.map((e) => e.id));
+	const byNumber = Map.groupBy(mine, (e) => e.n);
+	const made = Map.groupBy(
+		await all<{ n: number; version: number; event: number }>(
+			db,
+			`SELECT n, version, event FROM definition_versions
+			WHERE n IN (SELECT value FROM json_each(?)) AND event IS NOT NULL ORDER BY n, version`,
+			JSON.stringify([...byNumber.keys()])
+		),
+		(e) => e.n
+	);
+	const latest = [...made].map(([n, versions]) => [n, versions.at(-1)!.version] as const);
+	const firsts = [...byNumber].map(([n, [e]]) => [n, e.version - 1] as const);
+	const versions = await definitionVersions(db, [...latest, ...firsts]);
+	const standing = new Map(latest.map(([n, version]) => [n, versions.get(versionKey(n, version))]));
+
+	const plan: DefinitionPlan = { restore: [], unchanged: [], skipped: [] };
+	for (const [n, list] of byNumber) {
+		const [{ wordId, version }] = list;
+		const events = list.map((e) => e.id);
+		const later = (made.get(n) ?? [])
+			.map((e) => e.event)
+			.filter((event) => event > events[0] && !theirs.has(event));
+		if (later.length > 0) {
+			plan.skipped.push({ n, wordId, events, why: 'changed-later', later });
+			continue;
+		}
+		const now = standing.get(n);
+		if (!now) continue;
+		const before = versions.get(versionKey(n, version - 1));
+		const { senses, writers } = before ?? { senses: [], writers: now.writers };
+		const same = JSON.stringify([senses, writers]) === JSON.stringify([now.senses, now.writers]);
+		if (same) plan.unchanged.push({ n, wordId, events });
+		else {
+			const next = { ...now, version: now.version + 1, senses, writers };
+			plan.restore.push({ n, wordId, events, now, next, created: !before });
+		}
+	}
+	return plan;
+}
 
 async function compute(
 	db: D1Database,
@@ -128,16 +227,7 @@ async function compute(
 	if (subject.role === 'owner')
 		throw new EditorialError('forbidden', ['not the changes of the owner']);
 
-	const mine = await all<{ id: number; word_id: number; type: string; data: string }>(
-		db,
-		`SELECT e.id, e.word_id, e.type, e.data FROM events e
-		LEFT JOIN suggestions s ON s.id = e.suggestion_id
-		WHERE e.type IN ${CHANGES} AND e.at >= ?2 AND e.at < ?3 AND ${THEIRS}
-		ORDER BY e.id`,
-		of,
-		from,
-		to
-	);
+	const mine = await eventsOf(db, WORD_CHANGES, of, from, to);
 	const byWord = new Map<number, { ids: number[]; first: { type: string; data: string } }>();
 	for (const e of mine) {
 		const w = byWord.get(e.word_id);
@@ -218,6 +308,8 @@ async function compute(
 		if (target && target.status !== 'rejected') r.doc = { ...r.doc, replacedBy: was };
 	}
 
+	const definitions = await definitionsBack(db, of, from, to);
+
 	const suggestions = (
 		await all<{ id: number }>(
 			db,
@@ -255,8 +347,10 @@ async function compute(
 	).map((r) => r.id);
 
 	const problems: string[] = [];
-	if (restore.length > ROLLBACK_MAX_ENTRIES) {
-		problems.push(`${restore.length} entries is over ${ROLLBACK_MAX_ENTRIES}: narrow the window`);
+	const changed = restore.length + definitions.restore.length;
+	if (changed > ROLLBACK_MAX_ENTRIES) {
+		const what = definitions.restore.length > 0 ? 'entries and definitions' : 'entries';
+		problems.push(`${changed} ${what} is over ${ROLLBACK_MAX_ENTRIES}: narrow the window`);
 	} else if (restore.length > 0) {
 		try {
 			await planEntryChanges(db, changesOf(restore, me.id, null));
@@ -275,15 +369,27 @@ async function compute(
 			`${comments.length} comments is over ${ROLLBACK_MAX_COMMENTS}: narrow the window`
 		);
 	}
-	return { of, from, to, restore, unchanged, skipped, suggestions, comments, requests, problems };
+	return {
+		of,
+		from,
+		to,
+		restore,
+		unchanged,
+		skipped,
+		definitions,
+		suggestions,
+		comments,
+		requests,
+		problems
+	};
 }
 
 const hex = (bytes: ArrayBuffer) =>
 	[...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 /**
- * The plan's fingerprint: every entry with its version and what it becomes, every skip, every
- * suggestion, comment and request.
+ * The plan's fingerprint: every entry and definition with its version and what it becomes, every
+ * skip, every suggestion, comment and request.
  */
 export async function planDigest(plan: RollbackPlan): Promise<string> {
 	const canonical = JSON.stringify({
@@ -293,6 +399,11 @@ export async function planDigest(plan: RollbackPlan): Promise<string> {
 		restore: plan.restore.map((r) => [r.wordId, r.version, r.events, r.created, r.doc]),
 		unchanged: plan.unchanged.map((u) => [u.wordId, u.events]),
 		skipped: plan.skipped.map((s) => [s.wordId, s.events, s.why, s.later]),
+		definitions: [
+			plan.definitions.restore.map((d) => [d.wordId, d.events, d.created, versionText(d.next)]),
+			plan.definitions.unchanged.map((d) => [d.n, d.events]),
+			plan.definitions.skipped.map((d) => [d.n, d.events, d.why, d.later])
+		],
 		suggestions: plan.suggestions,
 		comments: plan.comments,
 		requests: plan.requests,
@@ -333,11 +444,12 @@ export async function planRollback(
  * Rolls back one person's changes over a time window: every entry they changed in it goes back to
  * how it was before their first change there (one they made is rejected), unless someone changed
  * it after them, or it would undo what another editor confirmed and this one is not the owner:
- * those are skipped and listed.
+ * those are skipped and listed. Every definition they changed goes back likewise, or is taken out
+ * if they made it.
  * Their undecided suggestions opened in the window, and those they accepted in it that wait for
  * a second editor, are rejected; their comments in it are hidden and their requests in it that wait
- * for a second editor cancelled. One `rollback` event, then the entries' `word.edit` events, then
- * the rejections, in one batch with the comments and requests. History keeps everything. With
+ * for a second editor cancelled. One `rollback` event, then the entries' `word.edit` events, the
+ * definitions' and the rejections, in one batch with the comments and requests. History keeps everything. With
  * `expect`, it refuses (`stale`) a plan that is not the dry run shown.
  */
 export async function rollback(
@@ -361,6 +473,7 @@ export async function rollback(
 			if (plan.problems.length > 0) throw new EditorialError('invalid', plan.problems);
 			if (
 				plan.restore.length === 0 &&
+				plan.definitions.restore.length === 0 &&
 				plan.suggestions.length === 0 &&
 				plan.comments.length === 0 &&
 				plan.requests.length === 0
@@ -371,6 +484,11 @@ export async function rollback(
 				plan.restore.length > 0
 					? await planEntryChanges(db, changesOf(plan.restore, me.id, reason))
 					: null;
+			const definitions = await Promise.all(
+				plan.definitions.restore.map(({ now, next, wordId }) =>
+					planVersion(db, now, next, { actor: me.id, wordId, reason })
+				)
+			);
 			const states = new Map<number, { id: number; state: State; word_id: number | null }>();
 			for (const ids of chunks(plan.suggestions)) {
 				const rows = await all<{ id: number; state: State; word_id: number | null }>(
@@ -381,6 +499,14 @@ export async function rollback(
 				for (const r of rows) states.set(r.id, r);
 			}
 			const n = entries?.events.length ?? 0;
+			const rejections = 1 + n + definitions.length;
+			const undone = [
+				...plan.restore,
+				...plan.unchanged,
+				...plan.definitions.restore,
+				...plan.definitions.unchanged
+			];
+			const left = [...plan.skipped, ...plan.definitions.skipped];
 			const drafts: EventDraft[] = [
 				{
 					actor: me.id,
@@ -390,14 +516,13 @@ export async function rollback(
 						of: plan.of,
 						from: plan.from,
 						to: plan.to,
-						events: [...plan.restore, ...plan.unchanged]
-							.flatMap((r) => r.events)
-							.sort((a, b) => a - b),
-						skipped: plan.skipped.flatMap((s) => s.events).sort((a, b) => a - b)
+						events: undone.flatMap((r) => r.events).sort((a, b) => a - b),
+						skipped: left.flatMap((s) => s.events).sort((a, b) => a - b)
 					},
 					reason
 				},
 				...(entries?.events ?? []),
+				...definitions.map((d) => d.event),
 				...plan.suggestions.map((id): EventDraft => ({
 					actor: me.id,
 					type: 'suggestion.reject',
@@ -411,8 +536,9 @@ export async function rollback(
 				events: drafts,
 				statements: (evs: StoredEvent[]) => [
 					...(entries ? entries.statements(evs.slice(1, 1 + n)) : []),
+					...definitions.flatMap((d, i) => d.statements(evs[1 + n + i])),
 					...plan.suggestions.map((id, i) => {
-						const at = evs[1 + n + i].at;
+						const at = evs[rejections + i].at;
 						return updateSuggestion(db, id, states.get(id)!.state, {
 							state: 'rejected',
 							reason_code: code,

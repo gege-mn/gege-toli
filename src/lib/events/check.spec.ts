@@ -53,7 +53,12 @@ describe('checkEventFiles', () => {
 	});
 
 	it('accepts no events at all', () => {
-		expect(checkEventFiles(new Map(), refs)).toEqual({ problems: [], count: 0, last: null });
+		expect(checkEventFiles(new Map(), refs)).toEqual({
+			problems: [],
+			count: 0,
+			last: null,
+			definitions: []
+		});
 	});
 
 	it('finds a changed field by its hash', async () => {

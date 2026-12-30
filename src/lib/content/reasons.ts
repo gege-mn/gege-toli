@@ -2,11 +2,13 @@ import type { TextLocale } from './types.ts';
 
 export const REASON_CODES = [
 	'incorrect',
+	'wrong-meaning',
 	'no-evidence',
 	'contradicts-confirmed',
 	'duplicate',
 	'not-a-word',
 	'out-of-scope',
+	'copied',
 	'machine-generated',
 	'spam',
 	'other'
@@ -30,8 +32,18 @@ export const REASONS: readonly Reason[] = [
 		label: { 'mn-MN': 'Бичлэг буруу', en: 'Wrong spelling' },
 		roman: 'bičilγe buruγu',
 		meaning: {
-			'mn-MN': 'Санал болгосон бичлэг буруу.',
+			'mn-MN': 'Санал болгосон бичлэг зөв биш.',
 			en: 'The suggested spelling is not right.'
+		}
+	},
+	{
+		code: 'wrong-meaning',
+		reviewer: false,
+		label: { 'mn-MN': 'Утга буруу', en: 'Wrong meaning' },
+		roman: 'udq-a buruγu',
+		meaning: {
+			'mn-MN': 'Үг ийм утгагүй, эсвэл юу гэж тайлбарласан нь ойлгомжгүй.',
+			en: 'The word does not mean this, or what it says is not clear.'
 		}
 	},
 	{
@@ -40,8 +52,8 @@ export const REASONS: readonly Reason[] = [
 		label: { 'mn-MN': 'Нотолгоогүй', en: 'No evidence' },
 		roman: 'notalaγ-a üγei',
 		meaning: {
-			'mn-MN': 'Хаана бичсэнийг дурдаагүй, эсвэл дурдсан эхийг шалгах арга алга.',
-			en: 'It does not say where the spelling is written, or that place cannot be checked.'
+			'mn-MN': 'Хаанаас олж харснаа дурдаагүй, эсвэл дурдсан баримтыг шалгах боломжгүй.',
+			en: 'It does not say where this was seen, or that place cannot be checked.'
 		}
 	},
 	{
@@ -50,7 +62,7 @@ export const REASONS: readonly Reason[] = [
 		label: { 'mn-MN': 'Баталсан үгтэй зөрчилдсөн', en: 'Against a confirmed entry' },
 		roman: 'batulaγsan üge-tei ǰöričeldügsen',
 		meaning: {
-			'mn-MN': 'Редактор баталсан үгтэй зөрчилдөж байгаа ч шинэ нотолгоо алга.',
+			'mn-MN': 'Редакторын баталсан үгтэй зөрчилдсөн боловч дахин хэлэлцэх шинэ нотолгоо байхгүй.',
 			en: 'It goes against an entry an editor has confirmed, with no new evidence to reopen it.'
 		}
 	},
@@ -60,7 +72,7 @@ export const REASONS: readonly Reason[] = [
 		label: { 'mn-MN': 'Давхардсан', en: 'Duplicate' },
 		roman: 'dabqardsan',
 		meaning: {
-			'mn-MN': 'Ийм санал өмнө нь орсон, эсвэл үг аль хэдийн ийм болсон.',
+			'mn-MN': 'Ижил өөрчлөлтийг өмнө нь санал болгосон, эсвэл аль хэдийн хийсэн.',
 			en: 'The same change is already suggested, or already made.'
 		}
 	},
@@ -70,7 +82,8 @@ export const REASONS: readonly Reason[] = [
 		label: { 'mn-MN': 'Үг биш', en: 'Not a word' },
 		roman: 'üγe bisi',
 		meaning: {
-			'mn-MN': 'Үсгийн алдаа, үгийн хэсэг эсвэл зохиомол хэлбэр: хүмүүсийн бичдэг үг биш.',
+			'mn-MN':
+				'Хүмүүсийн бичиж хэрэглэдэг үг биш, харин бичих явцад гарсан алдаа, үгийн тасархай, эсвэл зохиомол хэлбэр.',
 			en: 'A typo, a fragment or a made-up form, not a word people write.'
 		}
 	},
@@ -80,8 +93,18 @@ export const REASONS: readonly Reason[] = [
 		label: { 'mn-MN': 'Толинд хамаарахгүй', en: 'Out of scope' },
 		roman: 'tolin-du qamiyarqu üγei',
 		meaning: {
-			'mn-MN': 'Хэллэг, өгүүлбэр, өөр хэлний үг толинд орохгүй.',
-			en: 'Not something the dictionary keeps: a phrase, a sentence or a word of another language.'
+			'mn-MN': 'Зохиомол өгүүлбэр, өөр хэлний үг зэрэг толинд оруулахгүй зүйл.',
+			en: 'Not something the dictionary keeps: a made-up sentence or a word of another language.'
+		}
+	},
+	{
+		code: 'copied',
+		reviewer: false,
+		label: { 'mn-MN': 'Хуулсан', en: 'Copied' },
+		roman: 'qaγuluγsan',
+		meaning: {
+			'mn-MN': 'Хуулахыг зөвшөөрдөггүй толь, ном, вэб сайтаас авсан.',
+			en: 'Taken from a dictionary, a book or a website that does not allow it.'
 		}
 	},
 	{
@@ -90,7 +113,8 @@ export const REASONS: readonly Reason[] = [
 		label: { 'mn-MN': 'Машины бичлэг', en: 'Machine spelling' },
 		roman: 'mašin1-u bičilγe',
 		meaning: {
-			'mn-MN': 'Хөрвүүлэгч, хиймэл оюуны гаргасан бичлэгийг өөрийн дүгнэлт мэт илгээсэн.',
+			'mn-MN':
+				'Хөрвүүлэгч, хиймэл оюун ухаанаар үүсгэсэн бичлэгийг оролцогч өөрийн дүгнэлт мэт илгээсэн.',
 			en: 'A spelling made by a converter or an AI, sent as the contributor’s own judgement.'
 		}
 	},
@@ -100,7 +124,7 @@ export const REASONS: readonly Reason[] = [
 		label: { 'mn-MN': 'Спам', en: 'Spam' },
 		roman: 'spam',
 		meaning: {
-			'mn-MN': 'Зар, утгагүй зүйл эсвэл доромжлол: санал биш.',
+			'mn-MN': 'Санал биш, харин зар сурталчилгаа, утга учиргүй зүйл, эсвэл зүй бус агуулга.',
 			en: 'Advertising, nonsense or abuse, not a suggestion.'
 		}
 	},
@@ -110,8 +134,8 @@ export const REASONS: readonly Reason[] = [
 		label: { 'mn-MN': 'Бусад', en: 'Other' },
 		roman: 'busud',
 		meaning: {
-			'mn-MN': 'Өөр шалтгаан. Шийдсэн хүний тайлбарт бичсэн.',
-			en: 'Another reason, given in the decision’s own words.'
+			'mn-MN': 'Өөр үндэслэлээр татгалзсан бөгөөд үүнийг тайлбарт тодорхой бичнэ.',
+			en: 'Another reason, explained in the note.'
 		}
 	}
 ];

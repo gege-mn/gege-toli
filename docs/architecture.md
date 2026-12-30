@@ -135,6 +135,7 @@ choice is remembered in a cookie. `reroute` maps `/en/w/5` to the route
 | `/w/[id]`                 | everyone  | an entry on its shelf, in tabs (`?tab=`) if it has much to say; a `rejected` one points to its replacement    |
 | `/w/[id]/history`         | everyone  | every event of the entry, newest first, in plain words; hashes are in `/log/[n]`                              |
 | `/w/[id]/suggest`         | signed in | suggest a change to the entry                                                                                 |
+| `/w/[id]/meaning`         | signed in | add a meaning to the entry, or with `?n=` change or take out that definition of it                            |
 | `/w/[id]/split`           | editor    | split an entry that holds several words; `/w/[id]` links it for editors and the owner                         |
 | `/new`                    | signed in | suggest a new entry                                                                                           |
 | `/suggestions`            | everyone  | suggestions by their state, the newest first; `?entry=` and `?person=` those of one                           |
@@ -213,7 +214,8 @@ The texts, the downloads and the contributors:
   (`src/lib/server/downloads.ts`). It offers the newest snapshot in each format in
   plain words, or, before the first, the repository's data as a ZIP and on GitHub;
   the credit line; and the definitions, which are apart from the data and under a
-  licence of their own. Sums, checksum commands, older snapshots, the nightly export
+  licence of their own, with the file of those changed on the site once `head.json` names
+  it. Sums, checksum commands, older snapshots, the nightly export
   and `git clone` are folded. A snapshot file is served at `/dl/<month>/<name>`, which
   is `snapshots/<month>/<name>` in R2, and `/dl/<month>/SHA256SUMS` beside it.
 - `/contributors` and `/u/[n]` read `src/lib/server/people.ts`. Its counts are
@@ -267,19 +269,20 @@ cookie` either way; it is the one helper for this. `/account`,
 
 ### Not localized
 
-| path                         | what                                                                                                      |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `/data/words/[shard].jsonl`  | last night's export, from R2                                                                              |
-| `/data/contributors.jsonl`   | last night's contributors                                                                                 |
-| `/data/events/[first].jsonl` | last night's event log, 50,000 events a file, each named for its first event's number                     |
-| `/data/head.json`            | what that export holds, below                                                                             |
-| `/dl/[...path]`              | monthly snapshots from R2, `manifest.json` lists them; `/dl/<month>/<name>` is `snapshots/<month>/<name>` |
-| `/sitemap.xml`               | the sitemap index; `?page=n` the sitemaps, below                                                          |
-| `/robots.txt`                |                                                                                                           |
-| `/changes.atom`              | the latest changes to entries, in Cyrillic and English                                                    |
-| `/api/suggest?q=`            | suggestions as a query is typed, below                                                                    |
-| `/api/shelf?set=`            | words along a shelf, from an entry or the set's start, below                                              |
-| `/og/w/[id].png`             | an entry's share card, "Share cards" below                                                                |
+| path                              | what                                                                                                      |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `/data/words/[shard].jsonl`       | last night's export, from R2                                                                              |
+| `/data/contributors.jsonl`        | last night's contributors                                                                                 |
+| `/data/events/[first].jsonl`      | last night's event log, 50,000 events a file, each named for its first event's number                     |
+| `/data/definitions/changes.jsonl` | the definitions changed on the site, as of last night                                                     |
+| `/data/head.json`                 | what that export holds, below                                                                             |
+| `/dl/[...path]`                   | monthly snapshots from R2, `manifest.json` lists them; `/dl/<month>/<name>` is `snapshots/<month>/<name>` |
+| `/sitemap.xml`                    | the sitemap index; `?page=n` the sitemaps, below                                                          |
+| `/robots.txt`                     |                                                                                                           |
+| `/changes.atom`                   | the latest changes to entries, in Cyrillic and English                                                    |
+| `/api/suggest?q=`                 | suggestions as a query is typed, below                                                                    |
+| `/api/shelf?set=`                 | words along a shelf, from an entry or the set's start, below                                              |
+| `/og/w/[id].png`                  | an entry's share card, "Share cards" below                                                                |
 
 ## Data
 
@@ -321,8 +324,36 @@ definition is of by number (`Definition` in `src/lib/definitions.ts`). After any
 change to `data/words`, `pnpm run definitions` finds those numbers anew: by the
 Cyrillic headword, and where several entries share one, by `letters.json`, which
 keeps the letters of the word each definition is of. `check:data` checks the file
-and that every entry it names is there and not rejected. The definitions reach
-the database with the seed alone, and nobody edits them on the site.
+and that every entry it names is there and not rejected.
+
+People change them on the site. `definitions.jsonl` stays as it came from
+toli.query.mn, and what the site adds or changes is a second file beside it,
+`changes.jsonl`: every version, one a line, in the order of their events, only ever
+added to (`DefinitionChange` in `src/lib/definitions.ts`):
+
+```json
+{"event":177305,"n":3322,"version":2,"writers":[12],"licence":"CC-BY-NC-SA-3.0","words":[16032],"cyrillic":["булаг"],"homonym":1,"senses":[…]}
+```
+
+- **Whose it is.** A number up to `SET_SIZE` (30,901) is toli.query.mn's: whatever is
+  done to it stays under CC BY-NC-SA 3.0, with toli.query.mn's credit and the
+  contributors who changed it. One written here is numbered from `FIRST_OWN`
+  (100,001), is its writers' and is under CC BY 4.0. `licenceOf(n)` says which, and
+  the line says it again for who reads the file alone. So that none of the set's texts
+  comes under CC BY, one written here may not take them in ("Definitions" under the
+  editorial rules).
+- **`writers`** are the contributors whose words it has, in the order they first
+  wrote: the author of a suggestion, not the editor who accepted it. One put back by
+  a rollback has the writers it had then. Who takes one out has written nothing, so the
+  version without senses has the writers of the one before it.
+- **`cyrillic`** of one written here is its entry's, as it was then.
+- **Version 1** of a definition of the set is its line in `definitions.jsonl`, and
+  is in no line of `changes.jsonl`. One taken out is a version without senses.
+- **The text is never in the event log, nor in `data/`**, which are under CC BY 4.0.
+  An event says which version it made and the SHA-256 of `versionText`: the JSON of
+  `n`, `version`, `writers`, `words`, `cyrillic`, `homonym`, `senses`, invisible
+  characters raw. `check:data` holds the two files together: every `definition.*`
+  event has its line and every line its event, with the same number, version and hash.
 
 ### Tables
 
@@ -569,8 +600,9 @@ thing it names. `shelf` and `weight` are written with an entry, from its
 entry says of itself. `search_keys` and `search_text` are made anew, with each
 entry's standing (see "Search"), and start empty: a database from before it is
 rebuilt with `pnpm run db:reset`. `definitions` and `day_words` are written by
-the seed alone. A definition is no part of the entry it stands under, so it has
-no events and is not in the export.
+the seed, and `definitions` by a change to one too (`0011_definitions.sql`). A
+definition is no part of the entry it stands under: a change to it is an event of its
+own (`definition.*`) and never a version of the entry.
 
 ```sql
 ALTER TABLE words ADD COLUMN shelf TEXT NOT NULL DEFAULT 'words'; -- words | people | places | bodies | others
@@ -612,6 +644,26 @@ CREATE TABLE day_words (                     -- the words fit to be the word of 
   n       INTEGER PRIMARY KEY,               -- from 0
   word_id INTEGER NOT NULL
 );
+```
+
+`0011_definitions.sql`, for definitions changed on the site: `definitions` has what
+each entry's page reads, the latest version under every entry it is of, and
+`definition_versions` every version of those that were changed or added here. When
+one of the set is first changed, the batch writes its version 1 there too, with no
+event, so that every change has what stood before it.
+
+```sql
+CREATE TABLE definition_versions (
+  n       INTEGER NOT NULL,                  -- its number in the set; from 100001 for those written here
+  version INTEGER NOT NULL,                  -- from 1
+  event   INTEGER UNIQUE,                    -- the definition.* event that made it; NULL for one from before this log
+  writers TEXT NOT NULL,                     -- JSON array of contributor numbers, in the order they first wrote
+  doc     TEXT NOT NULL,                     -- JSON: words, cyrillic, homonym, senses; no senses once taken out
+  PRIMARY KEY (n, version)
+) WITHOUT ROWID;
+ALTER TABLE definitions ADD COLUMN version INTEGER NOT NULL DEFAULT 1;
+ALTER TABLE definitions ADD COLUMN writers TEXT NOT NULL DEFAULT '[]';
+CREATE INDEX definitions_n ON definitions (n);
 ```
 
 `0010_name_requests.sql`, for a name that changes only with proof (see "A checked
@@ -669,6 +721,15 @@ and an entry's `version` check cannot be outrun.
 | `suggestion.withdraw` | maybe | `{}`                                                     |
 | `role.change`         | no    | `{ from, to, first? }`, `subject` is the person          |
 | `rollback`            | no    | `{ of, from, to, events: [ids], skipped: [ids] }`        |
+| `definition.add`      | yes   | `{ n, version, sha256 }`: a new one, under this entry    |
+| `definition.edit`     | yes   | `{ n, version, sha256 }`: its next version               |
+| `definition.remove`   | yes   | `{ n, version, sha256 }`: a version without senses       |
+
+`word` of a `definition.*` event is the entry whose page it was changed from; the history
+of another entry it is of lists it too (`definitionEventsBeside`). The
+`suggestion.open` of one is `{ kind: 'definition', n?, version?, sha256 }`, with the
+hash of the suggestion's `proposal` as the database has it, and no text: `n` and
+`version` are those of the definition it would change, absent for a new one.
 
 A split appends two events in one batch: `word.split` on the entry that
 stays, then `word.create` with `from` for the new one.
@@ -681,7 +742,7 @@ editor, whose acceptance applies it. Applying a suggestion appends the entry's
 events first and the `suggestion.accept` after them, in one batch.
 `role.change` carries `first`, the editor who asked, when a second editor
 carried out the request. `rollback` has the person as `subject`; `events` are
-their word events it undid, `skipped` those it left (see "Editorial flow").
+their word and definition events it undid, `skipped` those it left (see "Editorial flow").
 
 The seed imports every entry of `data/words` as a `word.import` event by
 contributor 1, with `data` `{"doc":<the line, parsed and re-serialized>}`:
@@ -695,7 +756,10 @@ seeds it; `db:migrate` and `db:seed` do each step. `writeSeed`
 (`src/lib/server/seed.ts`) gives the SQL a statement at a time: the
 contributors, the entries with their events and search rows, the definitions
 when `definitions/definitions.jsonl` is there, and the words fit to be the word
-of the day. The local database is written straight into its SQLite file, in one
+of the day. Each definition is as its last line in `changes.jsonl` has it, one of
+the set under the entries `definitions.jsonl` gives it now and one written here
+under those of its own that are live; `definition_versions` gets every version,
+with no event, since the seed begins a new log. The local database is written straight into its SQLite file, in one
 transaction, which takes 163,000 entries in under a minute and about 430 MB of
 memory. Production is seeded once, on an empty migrated database, with
 `node scripts/seed.ts --remote`: that writes the same SQL to `.wrangler/seed/`
@@ -718,7 +782,10 @@ this field order:
 Absent values are left out; invisible characters are `\uXXXX` escapes, as in the
 word files. `src/lib/events/check.ts` checks the files: canonical form, each
 event in the file of its number, ids rising, every `prev` the hash before it
-across files, every hash recomputed, `actor`, `subject` and `word` resolving.
+across files, every hash recomputed, `actor`, `subject` and `word` resolving. An
+event of a definition with any field but those above is refused, since it could be
+text. `src/lib/events/changes.ts` checks `definitions/changes.jsonl`, and holds
+its lines and the `definition.*` events to each other.
 
 ## Roles
 
@@ -1080,8 +1147,8 @@ cyrillic, match, text?, names?, short?, en?, gist? }] }`, `cyrillic`
   not marked old or coarse and does not only send the reader to another word;
   the verified ones, and those of the next standing too while there are fewer than
   1,000. Each Ulaanbaatar day (`dayOf`) takes the next, so that none comes
-  twice until all have; a word rejected since the seed gives its day to one an
-  eighth of the list further on.
+  twice until all have; a word rejected since the seed, or left without a meaning,
+  gives its day to one an eighth of the list further on.
 
 ### The search pages
 
@@ -1116,10 +1183,11 @@ cyrillic, match, text?, names?, short?, en?, gist? }] }`, `cyrillic`
 
 ## Feeds and crawlers
 
-- `/changes.atom`: the latest 50 `word.create`, `word.edit` and `word.split`
-  events (`recentWordChanges`; the seed's imports are not changes), each
-  titled in Cyrillic and English, linking the entry in its three languages,
-  by its contributor's name or number. Cached five minutes.
+- `/changes.atom`: the latest 50 `word.create`, `word.edit`, `word.confirm`,
+  `word.split` and `definition.*` events (`recentWordChanges`; the seed's imports are
+  not changes), each titled in Cyrillic and English, linking the entry in its three
+  languages, by its contributor's name or number. The feed is under CC BY 4.0, so of a
+  changed definition it says that it changed, and never what it says. Cached five minutes.
 - `/sitemap.xml` is an index of sitemaps, one per 2,000 entry numbers that
   hold a live entry, at `/sitemap.xml?page=n` (the same address, which the
   language prefixes leave alone). No entry is numbered between 53,652 and
@@ -1169,6 +1237,14 @@ text or bytes; the cron handler reads D1, calls them, and writes R2.
     2,000 rows, writes 37 files (100 MB) in 5 to 9 s, and peaks at about 81 MiB
     of the isolate's memory, half of it garbage not yet collected (V8 heap and
     buffers, read through the inspector under `wrangler dev`).
+- `definitions/changes.jsonl` is the versions of definitions made by events up to the
+  head. It goes to `export/definitions/changes.jsonl` and is not one of `files`, which
+  are those of `data/`: `head.json` names it apart, last, as `definitions`:
+  `{ name, lines, bytes, sha256 }`, and leaves that out while there are none; `name` is
+  `definitions/changes.jsonl`. It is written before any other file, 200 versions at a
+  time, and a version that is not what its event says, or an event without its version,
+  stops the export there. The sync puts it in `definitions/`, and refuses one that does
+  not begin with the committed file.
 - Contributors: `{ "id", "name" }` for those shown by name, `{ "id" }` for
   those shown by number or without a name yet; never an email. Only `id`,
   `name` and `display` of a user row are read. A number with no row is listed
@@ -1237,22 +1313,24 @@ text or bytes; the cron handler reads D1, calls them, and writes R2.
   `/data/head.json` from `vars.TOLI_ORIGIN` (default `https://toli.gege.mn`),
   stops quietly if the site gives no head, and if its event, hash or list of
   files (names, sizes, SHA-256) differs from `data/head.json` it downloads
-  every listed file, checks each size and
-  SHA-256, checks that the export continues the committed log
+  every listed file, and `definitions/changes.jsonl` if the head names it, checks
+  each size and SHA-256, checks that the export continues the committed log
   (`scripts/check-sync.ts`, `src/lib/events/sync.ts`), replaces `data/words/`,
-  `data/events/`, `data/contributors.jsonl` and `data/head.json`, ties the
-  definitions to the entries again (`scripts/definitions.ts`), runs
-  `check:data`, and commits `Sync from <host>: event N` as
+  `data/events/`, `data/contributors.jsonl`, `data/head.json` and
+  `definitions/changes.jsonl`, ties `definitions.jsonl` to the entries again
+  (`scripts/definitions.ts`; what was written here stays with the entries its lines
+  name), runs `check:data`, and commits `Sync from <host>: event N` as
   `github-actions[bot]`.
 - The continuation check fails the run, naming each problem, unless the
   site's head event is at or after the committed one; the committed head's
   event is in the site's event files with the same hash, in the file of its
   number and written byte for byte the same; every committed file before that
   one is byte-identical on the site and none is missing; and the head's own
-  file starts with the committed one. So a site that rewrote, reordered or
-  cut short its log (a restore from an old backup, a bug, a hand on the
-  database) cannot take the mirror with it: the run stops, and a person looks.
-  With nothing committed yet (no head, or event 0) it takes the first export.
+  file starts with the committed one, as `definitions/changes.jsonl` does with
+  its own. So a site that rewrote, reordered or cut short its log (a restore from
+  an old backup, a bug, a hand on the database) cannot take the mirror with it:
+  the run stops, and a person looks. With nothing committed yet (no head, or
+  event 0) it takes the first export.
 
 - `/data/<path>` serves `export/<path>` and `/dl/<path>` `snapshots/<path>`
   (`serve.ts`), only for paths of the export's and the snapshots' shapes (a
@@ -1266,8 +1344,8 @@ text or bytes; the cron handler reads D1, calls them, and writes R2.
   files are `Content-Disposition: attachment` and take one byte range (206,
   416 past the end, `If-Range` by ETag).
 - `pnpm run export:local` runs the export against the local D1 and R2 (those
-  of `pnpm run dev`), writes it into `export-local/data/` (ignored by git) and
-  checks it as `check:data` would; with `--snapshot` it takes the month's
+  of `pnpm run dev`), writes it into `export-local/data/` and
+  `export-local/definitions/` (ignored by git) and checks it as `check:data` would; with `--snapshot` it takes the month's
   snapshot too, into `export-local/snapshots/`.
 
 ## Editorial flow
@@ -1356,6 +1434,56 @@ States:
   as it was at `base_version` (from its history: version _n_ is its _n_th word
   event), and, for an undecided one whose entry has moved, against the entry
   as it stands.
+
+### Definitions
+
+A definition is suggested, decided and changed as an entry is, by the same roles, in
+`src/lib/server/editorial/definitions.ts`, with these differences:
+
+- A suggestion of one has `kind` `definition`, its entry as `word_id`, and for
+  `proposal` a `DefinitionProposal`: `{ n?, senses }`, without `n` for a new one and
+  with no senses to take one out. `base_version` is the definition's version. A
+  person has at most one undecided suggestion per definition, and one new one per
+  entry; it does not stand in the way of a suggestion on the entry itself.
+- One editor decides: a definition has no confirmations, so `pending` never happens,
+  `verdict` stays NULL, and accepting one confirms nothing about the entry and does not
+  touch its version. If the definition has moved since, it is `stale`.
+- An editor adds, changes or takes one out without a suggestion (`changeDefinition`),
+  with a reason and the version they looked at.
+- The senses must pass `sensesProblems` and `DEFINITION_LIMITS`; a new one goes under
+  a live entry only, and so does one that was taken out, which a change brings back. A
+  definition of several entries changes under all of them.
+- One written here may not come to say what is said already. Of a sense's text, what its
+  phrases mean and the examples of both, each that is new to the definition is compared,
+  by its letters and digits alone, with whole texts in whatever place, phrases' names
+  too:
+  - under the same entry, with every version of the set's definitions, and with those
+    written here as they stand (`sense 1 repeats definition 7: change that one`);
+  - if it has three words or more, with every version of the set's under any entry
+    (`sense 1 copies definition 7`).
+
+  A shorter one may be anybody's, and part of a text is not the text. The set's
+  definitions of no entry are not in the database, so nothing is held to those.
+  Accepting a suggestion checks again. The set is read once for all the texts of a
+  proposal, in some 40 ms for one and never much over 350 (`setWith`).
+
+- The words of a decision, of marking one proposed and of a direct change go into the
+  log and the feed, under CC BY 4.0. If a text of three words or more is in them, from
+  the definition as it stands or as it would be, they are refused:
+  `the reason quotes the definition`. A phrase may be named. The reason of a rollback,
+  which is of many things, is not checked.
+- `getSuggestion` gives its page `definition`, the senses before and after, in place of
+  the `diff` of an entry; `definition.version`, as it stands, is what a stale one is
+  accepted with.
+- A rollback takes back a person's `definition.*` events as it does their word events:
+  to the version before their first in the window, or taken out if they added it, and
+  skipped (`changed-later`) if somebody else changed it since. They count against the
+  same 100. It puts back what stood there and asks nothing more of it, so it alone may
+  bring a definition back under an entry that was rejected since.
+
+`/w/[id]/meaning` is the form ("The editorial pages" below): a new one, or with `?n=` a
+change to one. It sends a suggestion, or changes it at once for an editor with a fresh
+passkey check.
 
 ### Statuses
 
@@ -1454,16 +1582,16 @@ returning what would be done, changing nothing; `rollback` recomputes it
 inside the transaction and refuses unless it can do all of it (the rules
 across entries judge the restored entries together), and, given `expect`
 (`planDigest` of the dry run shown), unless the plan is that one (`stale`).
-One batch: the `rollback` event, the entries' `word.edit` events, the
-`suggestion.reject` events, all with the rollback's reason, and the comments'
-and requests' rows. At most 100 entries, 300 suggestions and 300 comments;
-past that, narrow the window. Nothing is deleted: every undone event stays in
+One batch: the `rollback` event, the entries' `word.edit` events, the definitions'
+`definition.*` events, the `suggestion.reject` events, all with the rollback's
+reason, and the comments' and requests' rows. At most 100 entries and definitions
+together, 300 suggestions and 300 comments; past that, narrow the window. Nothing is deleted: every undone event stays in
 the history.
 
 ### The editorial pages
 
-`/w/[id]/suggest`, `/new`, `/suggestions`, `/suggestions/[n]`, `/review` and
-`/w/[id]/split` load and post through `src/lib/server/editorial/`
+`/w/[id]/suggest`, `/w/[id]/meaning`, `/new`, `/suggestions`, `/suggestions/[n]`,
+`/review` and `/w/[id]/split` load and post through `src/lib/server/editorial/`
 (`pages.ts` for the queue, the people named and the duplicate check,
 `post.ts` for reading the word form and turning refusals into field errors).
 
@@ -1489,6 +1617,24 @@ the history.
   a form has an input for each, and the feed uses semicolons). A list with no
   rows posts nothing, so `en`, which is always posted, tells the server that the
   form shows `short` (`readWordPost` in `post.ts`).
+- **The form of a meaning** (`MeaningForm`) has a panel to each sense, with its text, its
+  kinds (`KindPicks`), examples a line each, and all its set phrases (`PhraseRows`), and
+  beside them what changes, how the person knows, the licence and the way to send it. Every
+  field is posted under a name that says its sense and phrase (`s0-p3-meaning`:
+  `meaning.ts`), and nothing is hidden, so a form cannot drop what it did not show. The
+  buttons that add, move and take out a row post it to `?/arrange` without JavaScript,
+  which writes nothing and gives it back so arranged. A form given back, so or refused,
+  goes on from the version it was made of, and only once it was told that it is `stale` from
+  the newest: nobody's change is undone unseen. A sense that said something cannot be left
+  with its phrases alone, since a page shows no kinds or examples of such a one; one of the
+  set that never had a text goes on without (`errorsIn`). A text that is there already leads
+  to the definition that has it, or had it before it was taken out. Taking the whole
+  definition out is a form of its own under it: a form sent empty is a mistake, never a
+  removal.
+- **What changes in a definition** (`SensesDiff`, `senses-diff.ts`) is shown by sense and
+  phrase, with the words that changed marked in the text and what stays counted; in a list
+  of events, only the first changes, cut to what is around them.
+- A meaning is turned down for other reasons than a spelling (`reasonsFor` in `words.ts`).
 - The diff the suggestion page shows is computed by `getSuggestion`; the
   form's live preview runs the same `diffProposal`, which therefore lives in
   `src/lib/editorial/diff.ts` (re-exported by the server's `proposal.ts`). In a list
@@ -1524,7 +1670,8 @@ the history.
 - A refusal comes back as `{ errors: { field: key } }`, shown beside the
   field in the page's language (`src/lib/editorial/errors.ts`).
 - Every decision on a suggestion has a box to tick that the change and its
-  evidence were read; accepting a stale suggestion posts the entry's version as it stands,
+  evidence were read; accepting a stale suggestion posts the version of the entry, or of
+  the definition, as it stands,
   so it is accepted only against what the editor saw. After an action the
   page comes back with `?done=` and says what happened.
 - Suggestions, comments and votes count against `limitUser`; past the limit
@@ -1557,7 +1704,7 @@ the history.
   globe and ᠮᠣ, MN or EN, which opens the three); on a phone the field has a line of
   its own. `Foot` lists the parts of
   the dictionary and the pages of the site (`nav.ts`), and says whose the words,
-  the meanings and the counts are (`site.ts`), with the choice of the script's typeface
+  the meanings (toli.query.mn's, and the contributors') and the counts are (`site.ts`), with the choice of the script's typeface
   under it (`Faces`). Every page scrolls down, in both
   modes; nothing scrolls sideways but the shelf.
 - **The offer of another language** (`LanguageOffer`) is made only on the
@@ -1596,7 +1743,17 @@ the history.
   spellings, the words it is made of; and at the end, in one quiet line, what few look
   for: a change to it, its romanization, how to cite it, its history. Nothing is folded.
   Where the dictionary does not define it and the phrase of another word says what it
-  means, it says that, with the word it is from.
+  means, it says that, with the word it is from and the credit of the definition that has
+  the phrase (`saidIn`).
+- **A definition written here** has no number to say which of several words written alike it
+  is of. It stands with the word that the dictionary's definitions under the entry are of, if
+  they are all of one, and else apart, after them (`groupsOf` in `senses.ts`).
+- **Whose a meaning is** stands under the senses it is for (`Credit`): toli.query.mn; the
+  same, changed by the people named; or the people who wrote it here; each with its licence.
+  Senses in a row with the same credit have it once, under the last of them, and one that
+  two definitions share has the credit of both (`creditLines` in `senses.ts`). The quiet
+  line has a link that adds a meaning and one that changes each definition
+  (`MeaningEdits`), but on a rejected entry.
 - **A word with much to say has tabs** (`isTabbed` in `senses.ts`: more than six set
   phrases, under at least one sense that says something): what it means, its phrases, how
   it is written, its history. Each is a link with an address (`tabs.ts`: `?tab=phrases`,
@@ -1776,23 +1933,23 @@ they test; `*.full.spec.ts` run over all of `data/` (`test:seed`,
 | `src/hooks.ts`                                      | `reroute`: a language prefix off the path; the files that are the same in every language have no address under one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `src/app.html`, `app.d.ts`                          | the page skeleton; `Locals` and `Platform`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `src/lib/words.ts`, `contributors.ts`               | the public formats (an entry, a contributor), their canonical form and their checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `src/lib/sets.ts`, `shelf.ts`, `definitions.ts`     | the parts of the dictionary; a shelf as it is read; the format of `definitions/definitions.jsonl`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `src/lib/sets.ts`, `shelf.ts`, `definitions.ts`     | the parts of the dictionary; a shelf as it is read; the format of the files of `definitions/`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `src/lib/session.ts`                                | `SessionUser`, the roles in order, `rank`, `atLeast`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `src/lib/day.ts`                                    | the day and the time of day a moment is in Ulaanbaatar                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | `src/lib/cut.ts`                                    | a text cut short between two words                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | `src/lib/people.ts`                                 | a person's name in the page's script, with fallbacks; `numbered` (`№ n`); `givenName` for the account menu                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `src/lib/diff.ts`, `history.ts`                     | an entry's changes field by field; the event views the history, changes and log pages are given                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `src/lib/events/`                                   | `event.ts` the event types and the public line, `hash.ts` the chain's hash, `check.ts` the checker of `data/events`, `sync.ts` what the sync workflow checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `src/lib/events/`                                   | `event.ts` the event types and the public line, `hash.ts` the chain's hash, `check.ts` the checker of `data/events`, `changes.ts` that of `definitions/changes.jsonl`, `sync.ts` what the sync workflow checks                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `src/lib/search/`                                   | `fold.ts` folding (shared with the browser), `keys.ts` an entry's search keys, `standing.ts` the order of entries matched equally well, `latin.ts` Latin-typed Cyrillic, `sql.ts` the search statement, `results.ts` the groups of a results page; `test/words.ts` reads `data/words` for tests (`loadWords`) and an in-memory search database                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | `src/lib/bichig/`                                   | `roman.ts` romanization, `codepoints.ts` code points, `findings.ts` the checks, `draft.ts` drafts from Cyrillic, `keyboard.ts` a bichig keyboard laid out as the real one, `labels.ts` ScriptInput's words                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `src/lib/content/`                                  | the long texts (`about`, `policy`, `terms`, `privacy`: Markdown in `.ts`), `markdown.ts` their renderer, `reasons.ts` rejection reasons, `glossary.ts` the terms (statuses, roles, kinds, parts of speech, bases); `index.ts` a text in a locale                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `src/lib/shell/`                                    | `locale.ts` the languages and their addresses (`localize`, `localizeAt`, `delocalize`), `text.ts` bichig interface text as romanization, `numbers.ts` counts, days and moments, `nav.ts` the places, `site.ts` the site's address and whose its contents are, `mark.ts` the outline of the site's mark, `faces.ts` the script's typefaces; `Shell`, `Head`, `Mark`, `Foot`, `Faces`, `Shortcuts`, `AccountMenu`, `LanguageMenu`, `LanguageOffer`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `src/lib/ui/`                                       | the components, each laid out in either mode (`Page` and its `Part`s, `Panel`, `Panels` and `Gate`, `Field` and what goes in one, a file too); `words.ts` the `Label` they take (`say`, `spoken`), `format.ts` numbers, dates, sizes and their twins (`sayNumber`, `sayNumbered`, `sayDate`, …) and glossary labels (`termLabel`, `statusLabel`, `roleLabel`, `kindLabel`, `posLabel`), `length.ts` how long a word runs (`lengths.json`), `hyphen.ts` where a Cyrillic word may break, `events.ts` what each event and field is called, `changed.ts` and `differ.ts` what a change did and where two spellings part, `entry.ts` an entry in a list, `html.ts` `escapeHtml` and invisibles as references, `icons.ts`, `card.ts` the share card, `submit.ts` what comes of a form, `validity.ts` what the browser finds wrong, `pagination.ts`, `combobox.ts`, `caret.ts` the caret in a column, `copy.ts`, `in-sight.ts` what stays in sight beside a longer column, `spine.ts`, `script-labels.ts` |
 | `src/lib/shelf/`                                    | words standing side by side: `Shelf` and `strip.ts` that moves it, `Rack`, `Row`, `Found`, each word a `Column` or a `Spelling`, `caption.ts` how wide its caption is; `Index` and `letters.ts` the letters a list opens at, `Parts` the parts of a long page                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `src/lib/entry/`                                    | an entry's page: `WordPage` its frame, `tabs.ts` its tabs and their addresses, `Title` and `facts.ts` its name and what it is in a line, `Which` and `alike.ts` the words written like it told apart, `Alike` a long list of them, `Meanings`, `Phrases`, `SetPhrase` and `senses.ts` what it means, `Written` how it is written and how far that is sure, `Vouch` an editor's word for it, `CopyRow` and `cite.ts` what is copied; `Entry` the word on the home page                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `src/lib/entry/`                                    | an entry's page: `WordPage` its frame, `tabs.ts` its tabs and their addresses, `Title` and `facts.ts` its name and what it is in a line, `Which` and `alike.ts` the words written like it told apart, `Alike` a long list of them, `Meanings`, `Phrases`, `SetPhrase` and `senses.ts` what it means, `Credit` whose that is, `MeaningEdits` the ways to change it, `Written` how it is written and how far that is sure, `Vouch` an editor's word for it, `CopyRow` and `cite.ts` what is copied; `Entry` the word on the home page                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | `src/lib/info/`                                     | `TextPage.svelte`, the about, policy, terms and privacy pages' one layout                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | `src/lib/account/`                                  | `name.ts` and `NameFields.svelte` the name form, `spell.ts` a name's bichig from its Cyrillic, `OwnName` the name as it is shown, `passkeys.ts` and `PasskeyAction.svelte` the passkey ceremonies' browser side                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `src/lib/editorial/`                                | what the editorial pages share with the browser: `diff.ts` the proposal and its diff, `form.ts` the word form, `split.ts` a split, `marked.ts` where two spellings part, `errors.ts` field errors, `words.ts` reasons and suggestion states in words, `paths.ts` list addresses, `types.ts`; `WordForm` with `SpellingInput`, `TextRows` and `MisspellingRows`; `LargeWord`, `Proposed`, `Compared` and `DiffView` what is proposed; `Decide` and `Decision`; `QuickCheck` an unchecked entry, the next when it is asked for; `SuggestionItem`, `Person`, `Tally`, `Older`, `Line`                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `src/lib/editorial/`                                | what the editorial pages share with the browser: `diff.ts` the proposal and its diff, `form.ts` the word form, `split.ts` a split, `marked.ts` where two spellings part, `meaning.ts` the form of a meaning, `senses-diff.ts` what changes in one, `errors.ts` field errors, `words.ts` reasons and suggestion states in words, `paths.ts` list addresses, `types.ts`; `WordForm` with `SpellingInput`, `TextRows` and `MisspellingRows`; `MeaningForm` with `KindPicks` and `PhraseRows`; `LargeWord`, `Proposed`, `Compared`, `DiffView` and `SensesDiff` what is proposed; `Decide` and `Decision`; `QuickCheck` an unchecked entry, the next when it is asked for; `SuggestionItem`, `Person`, `Tally`, `Older`, `Line`                                                                                                                                                                                                                                                                         |
 | `src/lib/admin/`                                    | the admin pages' components (`Confirm`, `Facts`, `FreeText`, `PersonName`, `PlanItem`, `Refusal`, `RequestItem`, `RoleChangeItem`, `RoleStep`, `Rows`), `labels.ts` threshold and refusal words, `problems.ts` a refusal's details, `steps.ts` and `confirmations.ts` each action's steps and what it asks, `time.ts` a moment in a form                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `src/lib/server/db.ts`                              | D1 helpers: typed queries, batches, paging                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `src/lib/server/events.ts`                          | the event log: append, read, verify the chain; `WORD_CHANGES`, `WORD_EVENTS`, `typesIn`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |

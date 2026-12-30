@@ -16,6 +16,8 @@
 		id?: string;
 		/** Its place among the steps of a form. */
 		step?: number;
+		/** Its title does not tell it from the others: a screen reader is told its place too. */
+		counted?: boolean;
 		/** Beside the title: a count, a state, a link. */
 		aside?: Snippet;
 		children: Snippet;
@@ -30,6 +32,7 @@
 		level = 2,
 		id = own,
 		step,
+		counted = false,
 		aside,
 		children,
 		foot,
@@ -49,7 +52,11 @@
 			{#if step !== undefined}
 				<span class="step" aria-hidden="true"><span class="figure">{step}</span></span>
 			{/if}
-			<svelte:element this={`h${level}`} {id}><Text of={title} /></svelte:element>
+			<svelte:element this={`h${level}`} {id}>
+				<Text of={title} />{#if counted && step !== undefined}<span class="vh">
+						{` ${step}`}
+					</span>{/if}
+			</svelte:element>
 			{@render aside?.()}
 		</div>
 	{/if}

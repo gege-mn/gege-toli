@@ -211,7 +211,15 @@
 							{:else if !acts}
 								<p class="note"><Text of={STATE_NEXT[s.state]} /></p>
 							{/if}
-							<Decide bind:this={decide} {offer} {version} refused={here} to={post} keys>
+							<Decide
+								bind:this={decide}
+								kind={s.kind}
+								{offer}
+								{version}
+								refused={here}
+								to={post}
+								keys
+							>
 								{#snippet extra()}
 									<input type="hidden" name="n" value={s.id} />
 									{#if after}<input type="hidden" name="next" value={after.id} />{/if}

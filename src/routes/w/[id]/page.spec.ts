@@ -1,4 +1,6 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { toScript } from '#lib/bichig/roman.ts';
+import { FIRST_OWN } from '#lib/definitions.ts';
 import { insertSuggestion } from '#lib/server/editorial/suggestions.ts';
 import { changeEntry, getEntry } from '#lib/server/entries.ts';
 import { freshDb } from '#lib/server/test/db.ts';
@@ -44,10 +46,15 @@ const as = (role: SessionUser['role'], passkeyFresh = false): SessionUser => ({
 	passkeyFresh
 });
 
+/** A definition of ийм from toli.query.mn as it came; those written here count from FIRST_OWN. */
+const SET = { n: 1, version: 1, writers: [], cyrillic: ['ийм'], words: [3230] };
+
 /** Definitions of ийм with more set phrases than one page holds beside them. */
 const MANY = [
 	{
 		n: 1,
+		version: 1,
+		writers: [],
 		cyrillic: ['ийм'],
 		words: [3230],
 		senses: [
@@ -191,7 +198,7 @@ describe('the page of an entry', () => {
 			text: `утга ${i + 1}`,
 			examples: [`жишээ ${i + 1}`]
 		}));
-		const defined = { ...data, definitions: [{ n: 1, cyrillic: ['ийм'], words: [3230], senses }] };
+		const defined = { ...data, definitions: [{ ...SET, senses }] };
 		const { body } = show('en', defined);
 		for (const { text, examples } of senses) {
 			expect(body).toContain(text);
@@ -200,6 +207,95 @@ describe('the page of an entry', () => {
 		expect(body).toMatch(/<span class="n[^"]*" aria-hidden="true">7<\/span>/);
 		expect(body).not.toContain('<details');
 		expect(show('en', data).body).not.toContain('class="meanings');
+	});
+
+	describe('whose each meaning is', () => {
+		const people = {
+			2: {
+				id: 2,
+				name: { bichig: { given: toScript('dorǰi') }, cyrillic: { given: 'Дорж' } }
+			},
+			3: { id: 3, name: null }
+		};
+		const said = (n: number, writers: number[], text: string) => ({
+			...SET,
+			n,
+			writers,
+			senses: [{ text }]
+		});
+		const page = async (locale: 'en' | 'mn-MN' | 'mn-Mong', ...definitions: Shown['definitions']) =>
+			show(locale, { ...(await open('3230')).data, people, definitions }).body;
+		const credits = (body: string) =>
+			[...body.matchAll(/<p class="credit[^>]*>([\s\S]*?)<\/p>/g)].map(([, line]) =>
+				line
+					.replace(/<[^>]*>/g, ' ')
+					.replace(/\s+/g, ' ')
+					.trim()
+			);
+
+		it('is said of the set, of the set changed by people, and of people', async () => {
+			const body = await page(
+				'en',
+				said(1, [], 'энэ мэт'),
+				said(2, [2, 3], 'тийм биш'),
+				said(FIRST_OWN, [2], 'иймэрхүү')
+			);
+			const [set, changed, own] = credits(body);
+			expect(set).toMatch(/^toli\.query\.mn .*CC BY-NC-SA 3\.0$/);
+			expect(changed).toMatch(/^toli\.query\.mn .*Дорж.*№ 3.*CC BY-NC-SA 3\.0$/);
+			expect(own).toMatch(/^Дорж .*CC BY 4\.0$/);
+			expect(own).not.toContain('toli.query.mn');
+			expect(body).toContain('href="/en/u/2"');
+			expect(body).toContain('href="/en/u/3"');
+		});
+
+		it('is said of what another word’s phrase says of this one', async () => {
+			const { data } = await open('3230');
+			const meaning = 'а. элдэв; б. янз бүрийн';
+			const borrowed = (saidIn: Data['saidIn']): Data => ({
+				...data,
+				people,
+				definitions: [],
+				said: {
+					by: { ...data.word, id: 45355, cyrillic: ['цаас'] },
+					phrase: { text: 'ийм', meaning }
+				},
+				saidIn
+			});
+			for (const locale of ['en', 'mn-MN', 'mn-Mong'] as const) {
+				const { body } = show(locale, borrowed({ n: 1, writers: [3] }));
+				expect(body).toContain('янз бүрийн');
+				expect(body).not.toMatch(RAW_INVISIBLE);
+				const [line, ...more] = credits(body);
+				expect(line, locale).toMatch(/^toli\.query\.mn .*№ ?3.*CC BY-NC-SA 3\.0$/);
+				expect(more).toEqual([]);
+			}
+			const own = credits(show('en', borrowed({ n: FIRST_OWN, writers: [2] })).body);
+			expect(own).toEqual([expect.stringMatching(/^Дорж .*CC BY 4\.0$/)]);
+		});
+
+		it('is said once where it is the same of all', async () => {
+			for (const locale of ['en', 'mn-MN', 'mn-Mong'] as const) {
+				const body = await page(locale, said(1, [2], 'энэ мэт'), said(2, [2], 'тийм биш'));
+				expect(credits(body), locale).toHaveLength(1);
+				expect(body.indexOf('class="credit'), locale).toBeGreaterThan(body.indexOf('тийм биш'));
+				expect(body).not.toMatch(RAW_INVISIBLE);
+			}
+		});
+	});
+
+	it('leads to a change to each meaning, and to a new one', async () => {
+		const { data } = await open('3230');
+		const links = (body: string) =>
+			[...body.matchAll(/href="([^"]*\/meaning[^"]*)"/g)].map(([, href]) => href);
+		expect(links(show('en', data).body)).toEqual(['/en/w/3230/meaning']);
+		for (const [locale, prefix] of LANGUAGES)
+			expect(links(show(locale, { ...data, definitions: MANY }).body), locale).toEqual([
+				...MANY.map(({ n }) => `${prefix}/w/3230/meaning?n=${n}`),
+				`${prefix}/w/3230/meaning`
+			]);
+		// Nothing is added to a word that is rejected.
+		expect(links(show('en', (await open('4786')).data).body)).toEqual([]);
 	});
 
 	it('says beside the name how far it was checked, sure of what editors have confirmed', async () => {

@@ -2,15 +2,25 @@
 	// What a word means: its senses, numbered, each with its examples dim under it and the set
 	// phrases it stands in, or, where those have a place of their own, how many there are and the
 	// way to them. Words that share an entry (хар, хар², хар³) follow one another under a line,
-	// each named, and so do phrases that stand under no sense. Always Cyrillic, in every language
-	// of the site, and so always written across.
+	// each named, and so do phrases that stand under no sense. Whose they are is said under the last
+	// of those that are of the same people. Always Cyrillic, in every language of the site, and so
+	// always written across.
 	import type { Phrase } from '#lib/definitions.ts';
 	import { m } from '#lib/paraglide/messages.js';
 	import { isVertical } from '#lib/shell/locale.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Text from '#lib/ui/Text.svelte';
 	import { say } from '#lib/ui/words.ts';
-	import { meaningsOf, phrasesOf, type Group, type Meaning, type PhraseEntries } from './senses.ts';
+	import type { Person } from '#lib/server/people.ts';
+	import Credit from './Credit.svelte';
+	import {
+		creditLines,
+		meaningsOf,
+		phrasesOf,
+		type Group,
+		type Meaning,
+		type PhraseEntries
+	} from './senses.ts';
 	import SetPhrase from './SetPhrase.svelte';
 
 	type Props = {
@@ -25,9 +35,11 @@
 		open?: number;
 		/** Only the senses themselves: no examples, phrases or line for the rest. */
 		brief?: boolean;
+		/** The contributors by number, where the page says whose the meanings are. */
+		people?: Readonly<Record<number, Person>>;
 	};
 
-	let { groups, headword, entries = {}, phrasesAt, open, brief = false }: Props = $props();
+	let { groups, headword, entries = {}, phrasesAt, open, brief = false, people }: Props = $props();
 
 	/** How many phrases stand under a sense before the rest are left to its own line. */
 	const PHRASES = 4;
@@ -37,6 +49,7 @@
 	const first = $derived(meanings.slice(0, open));
 	const rest = $derived(brief || open === undefined ? [] : meanings.slice(open));
 	const loose = $derived(brief || phrasesAt ? [] : phrasesOf(groups).filter(({ of }) => !of));
+	const credits = $derived(people ? creditLines(groups, !phrasesAt) : []);
 	const numbered = $derived(meanings.length > 1);
 	/** Whether a word's name fits where the numbers stand: a short one, of a single sense. */
 	const beside = $derived(
@@ -67,6 +80,11 @@
 	{/if}
 {/snippet}
 
+{#snippet credit(i: number)}
+	{@const one = credits[i]}
+	{#if one && people}<Credit credit={one} {people} />{/if}
+{/snippet}
+
 {#snippet meaning({ sense, of, n, word }: Meaning)}
 	{@const phrases = brief ? [] : (sense.phrases ?? [])}
 	<li class={[word && of > 1 && 'begins', word && beside && 'named']}>
@@ -83,6 +101,7 @@
 			</p>
 			{#if !brief && sense.examples}<p class="examples">{sense.examples.join('; ')}</p>{/if}
 			{#if phrases.length > 0 && !phrasesAt}{@render list(phrases)}{/if}
+			{@render credit(of - 1)}
 		</div>
 		{#if phrases.length > 0 && phrasesAt}
 			<a class="phrases" href={phrasesAt(of)}>
@@ -115,7 +134,10 @@
 			</details>
 		{/if}
 		{#if loose.length > 0}
-			<div class={['loose', first.length > 0 && 'begins']}>{@render list(loose)}</div>
+			<div class={['loose', first.length > 0 && 'begins']}>
+				{@render list(loose)}
+				{@render credit(meanings.length)}
+			</div>
 		{/if}
 	</div>
 {/if}

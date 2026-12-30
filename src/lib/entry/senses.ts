@@ -1,9 +1,29 @@
 // What a word means, made ready for its page from the definitions of its entry: the words they
-// tell apart, the senses of each, and the set phrases that stand under those.
+// tell apart, the senses of each, whose those are, and the set phrases that stand under them.
 
 import { cut } from '#lib/cut.ts';
-import type { Definition, Phrase, Sense } from '#lib/definitions.ts';
+import {
+	FIRST_OWN,
+	licenceOf,
+	type CreditedDefinition,
+	type Definition,
+	type Phrase,
+	type Sense
+} from '#lib/definitions.ts';
 import { classify, foldBichig, foldCyrillic } from '#lib/search/fold.ts';
+
+/** Whose something is: of toli.query.mn's set, of the contributors who write here, or of both. */
+export interface Credit {
+	/** Who has changed what is toli.query.mn's; null where nothing of theirs is in it. */
+	changed: number[] | null;
+	/** Who wrote what was written here. */
+	wrote: number[];
+}
+
+/** A sense, with whose it is; of one shared by several definitions, whose all of them are. */
+export interface CreditedSense extends Sense {
+	credit?: Credit;
+}
 
 /** One of the words that share an entry (хар, хар², хар³), or the only one. */
 export interface Group {
@@ -11,7 +31,7 @@ export interface Group {
 	form: string;
 	/** Its number among those written alike. */
 	homonym?: number;
-	senses: Sense[];
+	senses: CreditedSense[];
 }
 
 /** Whether two set phrases are one: written alike, and neither says something else than the other. */
@@ -19,46 +39,95 @@ const isOne = (a: Phrase, b: Phrase) =>
 	a.text === b.text &&
 	(a.meaning === b.meaning || a.meaning === undefined || b.meaning === undefined);
 
-const union = (a: readonly string[] = [], b: readonly string[] = []) => [...new Set([...a, ...b])];
+const union = <T>(a: readonly T[] = [], b: readonly T[] = []) => [...new Set([...a, ...b])];
+
+/** A definition as a page is given it; one that does not say who wrote in it, nobody has changed. */
+type Given = Definition & Partial<Pick<CreditedDefinition, 'writers'>>;
+
+export const creditOf = ({ n, writers = [] }: Pick<Given, 'n' | 'writers'>): Credit =>
+	licenceOf(n) === 'CC-BY-4.0'
+		? { changed: null, wrote: writers }
+		: { changed: writers, wrote: [] };
+
+const joined = (a: Credit, b: Credit): Credit => ({
+	changed: a.changed || b.changed ? union(a.changed ?? [], b.changed ?? []) : null,
+	wrote: union(a.wrote, b.wrote)
+});
+
+const keyOf = ({ changed, wrote }: Credit) => [
+	changed?.toSorted((a, b) => a - b) ?? null,
+	wrote.toSorted((a, b) => a - b)
+];
+const isSame = (a: Credit, b?: Credit) =>
+	b !== undefined && JSON.stringify(keyOf(a)) === JSON.stringify(keyOf(b));
+
+/** A word the dictionary defines: as it is written, and its number among those written alike. */
+type Defined = Pick<Definition, 'cyrillic' | 'homonym'>;
+
+const nameIn = ({ cyrillic: [form], homonym }: Defined) => `${form.toLowerCase()} ${homonym ?? ''}`;
+
+/**
+ * Which word a definition written here is of, since it does not say: the one the dictionary has
+ * under its entry in the first of its forms that is defined there. Where that is several words, it
+ * is not known which.
+ */
+function wordOf({ cyrillic }: Definition, set: readonly Definition[]): Defined | undefined {
+	const alike = cyrillic
+		.map((form) => set.filter((d) => d.cyrillic[0].toLowerCase() === form.toLowerCase()))
+		.find((found) => found.length > 0);
+	return new Set(alike?.map(nameIn)).size === 1 ? alike![0] : undefined;
+}
 
 /**
  * What an entry means, from all its definitions. Words the dictionary defines apart may share an
  * entry, and it gives some of them one sense: that sense stands once, under the first of them,
- * with the examples and phrases of all. So does a phrase that stands under several senses.
+ * with the examples and phrases of all. So does a phrase that stands under several senses. What is
+ * written here stands with the dictionary's word where it has one, and else after its words.
  */
-export function groupsOf(definitions: readonly Definition[]): Group[] {
+export function groupsOf(definitions: readonly Given[]): Group[] {
 	const groups = new Map<string, Group>();
-	const senses = new Map<string, Sense>();
-	const phrases: Phrase[] = [];
+	const senses = new Map<string, CreditedSense>();
+	const phrases: { phrase: Phrase; under: CreditedSense }[] = [];
 
 	/** Puts a phrase under a sense, unless it stands in the entry already. */
-	function stand(phrase: Phrase, sense: Sense) {
-		const same = phrases.find((other) => isOne(other, phrase));
-		if (!same) {
+	function stand(phrase: Phrase, sense: CreditedSense, credit: Credit) {
+		const found = phrases.find((other) => isOne(other.phrase, phrase));
+		if (!found) {
 			const own = { ...phrase };
-			phrases.push(own);
+			phrases.push({ phrase: own, under: sense });
 			(sense.phrases ??= []).push(own);
 			return;
 		}
+		const { phrase: same, under } = found;
+		under.credit = joined(under.credit!, credit);
 		if (phrase.meaning !== undefined) same.meaning = phrase.meaning;
 		const examples = union(same.examples, phrase.examples);
 		if (examples.length > 0) same.examples = examples;
 	}
 
-	for (const { cyrillic, homonym, senses: given } of definitions) {
-		const [form] = cyrillic;
-		const name = `${form} ${homonym ?? ''}`;
+	const set = definitions.filter(({ n }) => n < FIRST_OWN);
+	for (const definition of definitions) {
+		const credit = creditOf(definition);
+		const word = definition.n < FIRST_OWN ? definition : wordOf(definition, set);
+		const name = word ? nameIn(word) : 'apart';
+		const {
+			cyrillic: [form],
+			homonym
+		} = word ?? definition;
 		const group: Group = groups.get(name) ?? { form, ...(homonym && { homonym }), senses: [] };
 		groups.set(name, group);
-		for (const { text, tags, examples, phrases: under = [] } of given) {
+		for (const { text, tags, examples, phrases: under = [] } of definition.senses) {
 			const key = text && JSON.stringify([text, tags]);
 			let sense = key ? senses.get(key) : undefined;
 			if (!sense) {
-				sense = { text, ...(tags && { tags }), ...(examples && { examples }) };
+				sense = { text, ...(tags && { tags }), ...(examples && { examples }), credit };
 				group.senses.push(sense);
 				if (key) senses.set(key, sense);
-			} else if (examples) sense.examples = union(sense.examples, examples);
-			for (const phrase of under) stand(phrase, sense);
+			} else {
+				if (examples) sense.examples = union(sense.examples, examples);
+				sense.credit = joined(sense.credit!, credit);
+			}
+			for (const phrase of under) stand(phrase, sense, credit);
 		}
 	}
 	return [...groups.values()]
@@ -68,6 +137,28 @@ export function groupsOf(definitions: readonly Definition[]): Group[] {
 		}))
 		.filter((group) => group.senses.length > 0);
 }
+
+/**
+ * Whose the meanings of an entry are, for a line under the last of each run that is of the same
+ * people: by the meanings' order, and after them for the phrases that stand under none, where the
+ * page has those there. Null where the next is of the same.
+ */
+export function creditLines(groups: readonly Group[], loose = true): (Credit | null)[] {
+	const senses = groups.flatMap((group) => group.senses);
+	const credits = senses.filter(({ text }) => text !== '').map(({ credit }) => credit);
+	if (loose) credits.push(creditOfAll(senses.filter(({ text }) => text === '')));
+	const said = credits.filter((credit) => credit !== undefined);
+	return said.map((credit, i) => (isSame(credit, said[i + 1]) ? null : credit));
+}
+
+const creditOfAll = (senses: readonly CreditedSense[]): Credit | undefined =>
+	senses
+		.map(({ credit }) => credit)
+		.reduce((all, credit) => (all && credit ? joined(all, credit) : (all ?? credit)), undefined);
+
+/** Whose the set phrases of an entry are, in one. */
+export const creditOfPhrases = (groups: readonly Group[]): Credit | undefined =>
+	creditOfAll(groups.flatMap(({ senses }) => senses).filter(({ phrases }) => phrases));
 
 /** A sense that says something, as it stands among the others. */
 export interface Meaning {

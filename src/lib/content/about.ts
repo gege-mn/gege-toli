@@ -4,66 +4,66 @@ export const about: Record<'mn-MN' | 'en', Page> = {
 	'mn-MN': {
 		title: 'Гэгэ толийн тухай',
 		description:
-			'Монгол бичгийн нээлттэй толь: юу багтсан, хэн хянаж засдаг, юуг нь яаж ашиглаж болох вэ.',
-		updated: '2026-12-25',
-		body: `Гэгэ толь бол монгол бичгийн нээлттэй толь. Үг, нэрийг монгол бичгээр яаж бичдэгийг кирилл бичлэг, латин галигтай нь харуулна. Кирилл, галиг, монгол бичгээр хайж болно. Одоогоор {words} үг, нэр бий.
+			'Монгол бичгийн нээлттэй толинд юу багтдаг, хэн хянаж засварладаг, хэрхэн ашиглаж болох тухай.',
+		updated: '2026-12-30',
+		body: `Гэгэ толь бол монгол бичгийн нээлттэй толь юм. Үг, нэрийг монгол бичгээр хэрхэн бичдэгийг кирилл бичлэг, латин галигийн хамт харуулдаг. Эдгээр гурван хэлбэрийн алинаар нь ч хайж болно. Одоогоор толинд {words} үг, нэр бүртгэгдсэн байна.
 
-## Юу багтсан бэ?
+## Толинд юу багтдаг вэ?
 
-- **Үг**: хүмүүсийн түгээмэл алддаг бичлэгийг нь хамт харуулна. Үгсийн аймаг, олон үгийн утга, жишээ ч бий.
-- **Хоршоо, хэлц, зүйр цэцэн үг**: ах дүү, гар татах, явсан нохой яс зууна.
-- **Хүний нэр**: 100 мянга гаруй нэр. Ийм нэртэй хэдэн хүн байгааг ч харуулна.
-- **Газар, усны нэр**: улс орон, аймаг, сум, хот, гол, нуур, уул.
-- **Бусад оноосон нэр**: байгууллага, баяр, ном, од, түүхэн хүн, үйл явдал.
-- **Товчлол**: ХХК, НӨАТ гэх мэт түгээмэл товчлол, бүтэн бичлэгтэйгээ.
+- **Үг**: хүмүүсийн бичихдээ түгээмэл гаргадаг алдаатай хувилбар, үгсийн аймгийн хамт. Олон үг утгын тайлбар, жишээтэй.
+- **Хоршоо үг, холбоо үг, хэлц үг, зүйр цэцэн үг**: ах дүү, төмөр зам, гар татах, явсан нохой яс зууна.
+- **Хүний нэр**: 100,000 гаруй нэр, тухайн нэртэй хүний тооны хамт.
+- **Газар усны нэр**: улс, аймаг, сум, хот, гол, нуур, уулын нэр.
+- **Бусад оноосон нэр**: байгууллага, баяр, ном, од, түүхэн хүн, үйл явдлын нэр.
+- **Товчилсон үг**: ХХК, НӨАТ зэрэг түгээмэл товчлол, тэдгээрийн дэлгэрэнгүй нэрийн хамт.
 
-## Үгэнд хэр итгэх вэ?
+## Үгийн бичлэг хэр найдвартай вэ?
 
-Үг бүр дөрвөн төлвийн нэгтэй.
+Үг бүр дараах дөрвөн төлөвийн аль нэгтэй байна.
 
-- **Баталгаажсан**: гурваас доошгүй редактор шалгаж баталсан.
-- **Шалгасан**: нэг эсвэл хоёр редактор шалгаж баталсан.
-- **Шалгаагүй**: хараахан хэн ч шалгаагүй. Ихэнхдээ зөв байдаг ч баталсан бичлэг биш, сайн таамаг гэж л хараарай.
-- **Хүчингүй**: редактор буруу гэж хассан бичлэг. Оронд нь орсон үгийг заана.
+- **Баталгаажсан**: гурваас доошгүй редактор шалгаж, зөв гэж баталсан.
+- **Шалгасан**: нэг эсвэл хоёр редактор шалгаж, зөв гэж баталсан.
+- **Шалгаагүй**: хэн ч шалгаагүй байгаа. Ихэнхдээ зөв байдаг ч баталсан бичлэг биш тул сайн таамаг гэж үзнэ үү.
+- **Хүчингүй**: редактор буруу гэж тогтоосон бичлэг. Түүнийг орлосон үг байвал холбоосыг нь өгнө.
 
-Редактор баталсан үгийг өөр нэг редактор зөвшөөрсөн үед л өөрчилнө.
+Редакторын баталсан үгийг өөр редактор засахдаа заавал хоёр дахь редакторын зөвшөөрлийг авна.
 
-## Хэн засаж болох вэ?
+## Хэн засварлаж болох вэ?
 
-Хэн ч засвар, шинэ үг санал болгож болно. И-мэйлээрээ [нэвтрээд](/signin) үгийн хуудаснаас нь засвар, эсвэл [шинэ үг](/new) санал болгоорой. Үгийг хаана бичсэн байхыг харснаа заавал дурдана: ном, сонин, хаягийн самбар гэх мэт.
+Хэн ч үг засах, шинээр үг нэмэх санал гаргаж болно. Цахим шуудангийн хаягаараа [нэвтэрч](/signin), тухайн үгийн хуудаснаас засварын санал, эсвэл [шинэ үгийн санал](/new) илгээнэ үү. Тухайн бичлэгийг хаана харснаа, тухайлбал ямар ном, сонин, хаяг самбарт байсныг заавал бичээрэй. Үгийн утга нэмэх, засах санал ч үгийн хуудаснаас илгээж болно. Бүтэн жагсаалт, файл байгаа бол toli@gege.mn хаягаар илгээнэ үү.
 
-Санал бүрийг хянагч, редактор уншиж, редактор шийднэ. [Саналуудыг](/suggestions) хэн ч харж, дэмжиж эсвэл эсэргүүцэж, сэтгэгдэл бичиж болно. Яаж шийддэгийг [редакцийн бодлогоос](/policy) уншаарай.
+Хянагч, редакторууд санал бүрийг уншиж, редактор шийдвэр гаргана. Хэн ч [саналуудыг](/suggestions) үзэж, дэмжиж эсвэл эсэргүүцэж, сэтгэгдэл бичиж болно. Саналыг хэрхэн шийдвэрлэхийг [редакцийн бодлогод](/policy) заасан.
 
-Өөрчлөлт бүр хийсэн хүнийхээ нэр, эсвэл дугаартай [өөрчлөлтийн бүртгэлд](/log) үлдэнэ. Нууцаар юу ч өөрчлөхгүй. Бүртгэлийг хэн ч татаж аваад шалгаж болно.
+Засвар бүр [өөрчлөлтийн бүртгэлд](/log) засвар хийсэн хүний нэрээр, эсвэл тухайн хүний хүсэлтээр оролцогчийн дугаараар үлдэнэ. Нууцаар юу ч өөрчлөхгүй. Хэн ч бүртгэлийг татаж авч, шалгаж болно.
 
 ## Юу нь хэнийх вэ?
 
-- **Толийн өгөгдөл** оролцогчдынх. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) лицензтэй: нэрийг нь дурдсан л бол хуулж, өөрчилж, арилжааны зорилгоор ч ашиглаж болно.
-- **Үгийн утга** [toli.query.mn](https://toli.query.mn/) сайтынх. Толийн өгөгдөлд ордоггүй, энд засдаггүй тусдаа багц, [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) лицензтэй: нэрийг нь дурдаж, арилжаанаас өөр зорилгоор, ижил лицензтэйгээр л ашиглана.
-- **Ижил нэртэй хүний тоо** [Үндэсний Статистикийн Хорооных](https://www.1212.mn/), мөн CC BY 4.0 лицензтэй.
-- **Сайтын код** [GitHub дээр](https://github.com/gege-mn/gege-toli) нээлттэй, MIT лицензтэй.
+- **Толийн өгөгдөл** нь оролцогчдынх. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) лицензийн дагуу оролцогчдыг дурдсан нөхцөлд өгөгдлийг хуулбарлах, өөрчлөх, арилжааны болон бусад ямар ч зорилгоор ашиглах боломжтой.
+- **Үгийн утга** нь толийн өгөгдлөөс тусдаа багц бөгөөд утга бүр хэнийх болох нь үгийн хуудсанд харагдана. [toli.query.mn](https://toli.query.mn/) сайтаас авсан утга, түүнд манай оролцогчдын оруулсан засвар [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) лицензтэй: нэрийг нь дурдаж, арилжааны бус зорилгоор, ижил лицензийн нөхцөлөөр ашиглана. Оролцогчдын өөрсдөө бичсэн утга CC BY 4.0 лицензтэй.
+- **Нэр тус бүрээр гаргасан хүний тоо** нь [Үндэсний статистикийн хорооны](https://www.1212.mn/) мэдээлэл бөгөөд мөн CC BY 4.0 лицензтэй.
+- **Сайтын код** [GitHub-д](https://github.com/gege-mn/gege-toli) MIT лицензээр нээлттэй байрладаг.
 
-Толийг дурдахдаа ингэж бичнэ үү:
+Толийг ашиглахдаа доорх мөрийг бичнэ үү:
 
 > Gege Toli contributors, CC BY 4.0, <https://github.com/gege-mn/gege-toli>
 
-Бүх файлыг [татаж авах хуудаснаас](/download) аваарай.
+Бүх файлыг [татаж авах хуудаснаас](/download) авна уу.
 `
 	},
 	en: {
 		title: 'About Gege Toli',
 		description:
 			'The open dictionary of Mongol bichig: what it holds, who checks and changes it, and how you may use it.',
-		updated: '2026-12-25',
+		updated: '2026-12-30',
 		body: `Gege Toli is an open dictionary of Mongol bichig, the traditional Mongolian script. It shows how words and names are written in bichig, beside their Cyrillic spelling and their romanization, and you can search it in any of the three. It now holds {words} words and names.
 
 ## What it holds
 
 - **Words**: with the misspellings people commonly type and their parts of speech. Many also have their meanings, with examples.
-- **Paired words, idioms and proverbs**: ах дүү, гар татах, явсан нохой яс зууна.
+- **Paired words, phrases, idioms and proverbs**: ах дүү, төмөр зам, гар татах, явсан нохой яс зууна.
 - **Personal names**: over 100,000 of them, with how many people bear each.
-- **Places and waters**: countries, aimags, soums, cities, rivers, lakes, mountains.
-- **Other proper nouns**: organizations, holidays, books, stars, people and events of history.
+- **Places**: countries, aimags, soums, cities, rivers, lakes, mountains.
+- **Other proper nouns**: organizations, holidays, books, stars, historical people and events.
 - **Abbreviations**: common ones such as ХХК and НӨАТ, with what they are short for.
 
 ## How far to trust a word
@@ -73,13 +73,13 @@ Every entry has one of four statuses.
 - **Verified**: at least three editors checked it and confirmed it.
 - **Checked**: one or two editors checked it and confirmed it.
 - **Unchecked**: nobody has checked it yet. It is usually right; treat it as a good guess, not an authority.
-- **Rejected**: a spelling an editor found wrong. It points to the word that replaced it.
+- **Rejected**: a spelling an editor found wrong. It points to the word that replaced it, if there is one.
 
-An entry that an editor has confirmed changes only with a second editor's agreement.
+Once an editor has confirmed an entry, another editor can change it only if a second editor agrees.
 
 ## Who may change it
 
-Anyone may suggest a fix or a new word. [Sign in](/signin) with your email address, then suggest a fix on the word's own page, or [a new word](/new). Always say where you have seen it written: a book, a newspaper, a sign.
+Anyone may suggest a fix or a new word. [Sign in](/signin) with your email address, then suggest a fix on the word's own page, or [a new word](/new). Always say where you have seen it written: a book, a newspaper, a sign. You can suggest a meaning, or a fix to one, on the word's page too. If you have a whole list or a file, send it to toli@gege.mn.
 
 Reviewers and editors read every suggestion, and an editor decides. Anyone can see the [suggestions](/suggestions), vote on them and comment. The [editorial policy](/policy) says how they are decided.
 
@@ -87,8 +87,8 @@ Every change stays in the [log](/log) with the name of the person who made it, o
 
 ## Whose it is
 
-- **The dictionary's data** is its contributors'. Under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) you may copy it, change it and use it for anything, commercial use included, as long as you credit it.
-- **The meanings** are from [toli.query.mn](https://toli.query.mn/). They are a set of their own, not part of the dictionary's data and not edited here, under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/): use them with credit, not commercially, and under the same licence.
+- **The dictionary's data** belongs to its contributors. Under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) you may copy it, change it and use it for anything, commercial use included, as long as you credit it.
+- **The meanings** are a set of their own, apart from the dictionary's data, and a word's page shows whose each one is. Those from [toli.query.mn](https://toli.query.mn/), with the changes our contributors have made to them, are under [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/): use them with credit, not commercially, and under the same licence. Those our contributors wrote themselves are under CC BY 4.0.
 - **The counts of people by name** are the [National Statistics Office's](https://www.1212.mn/), also under CC BY 4.0.
 - **The site's code** is open [on GitHub](https://github.com/gege-mn/gege-toli), under the MIT licence.
 

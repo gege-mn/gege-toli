@@ -33,7 +33,9 @@ const open = async (id: number) =>
 
 it('gives an entry its definitions, its place on the shelf and the entries around it', async () => {
 	const data = await open(1);
-	expect(data.definitions).toEqual([{ n: 1, cyrillic: ['уул'], words: [1], senses: SENSES }]);
+	expect(data.definitions).toEqual([
+		{ n: 1, version: 1, writers: [], cyrillic: ['уул'], words: [1], senses: SENSES }
+	]);
 	expect(data.shelf).toMatchObject({ set: 'words', at: 0, before: false, after: true });
 	expect(data.shelf.words.slice(0, 4).map((w) => w.id)).toEqual([1, 2, 3, 10]);
 	expect(data.shelf.words).toHaveLength(25);
@@ -64,6 +66,8 @@ it('gives an entry of several words those it is made of, and what one of them sa
 	expect(data.definitions).toEqual([]);
 	expect(data.parts).toMatchObject([{ id: 1, cyrillic: ['уул'], gist: SENSES[0].text }]);
 	expect(data.said).toMatchObject({ by: { id: 1 }, phrase: PEAK });
+	expect(data.saidIn).toEqual({ n: 1, writers: [] });
+	expect((await open(1)).saidIn).toBeNull();
 	expect(JSON.parse(JSON.stringify(data))).toEqual(data);
 });
 

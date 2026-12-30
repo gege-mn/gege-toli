@@ -394,7 +394,7 @@ describe.each(locales)('the account pages in %s', (locale) => {
 		expect(body).toContain('action="?/delete"');
 		expect(body).toContain('name="sure"');
 		expect(body).not.toContain('id="editor-title"');
-		expect(body).toContain('CC BY 4.0');
+		expect(body).toContain(m.account_deleteStays({}, { locale: locale === 'en' ? 'en' : SPOKEN }));
 	});
 
 	it('go down their headings one level at a time', () => {

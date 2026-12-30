@@ -6,6 +6,7 @@ import { first } from '#lib/server/db.ts';
 import { getEntry } from '#lib/server/entries.ts';
 import {
 	addComment,
+	changeDefinition,
 	demote,
 	editEntry,
 	openRequests,
@@ -743,6 +744,50 @@ describe('/admin/rollback', () => {
 		expect(done).toMatchObject({ event: id, of: EVE, actor: ED });
 		expect(done.entries.map((e) => e.id)).toEqual([entry]);
 		expect((await getEntry(db, entry))?.word.pos).toBeUndefined();
+	});
+
+	it('shows what their meanings go back to, which it leaves, and which it changed when done', async () => {
+		await db.batch(
+			['definitions', 'definition_versions'].map((t) => db.prepare(`DELETE FROM ${t}`))
+		);
+		const other = await seed(db, word('dalai'));
+		const change = (by: number, wordId: number, text: string, n?: number) =>
+			changeDefinition(
+				db,
+				as(by),
+				{
+					wordId,
+					proposal: { senses: [{ text }], ...(n && { n }) },
+					version: n && 1,
+					reason: 'r'
+				},
+				at(`2026-11-27T${n ? 13 : 12}:00:00.000Z`)
+			);
+		const added = await change(EVE, entry, 'өндөр газар');
+		const left = await change(EVE, other, 'том ус');
+		await change(ED, other, 'том нуур', left.n);
+		for (const locale of LOCALES) {
+			const page = await view(`/admin/rollback${ask}`, rollbackLoad, { user: as(ED), locale });
+			const { body } = renderIn(locale, Rollback, { data: page, form: null } as never, {
+				path: '/admin/rollback'
+			});
+			const part = (id: string) =>
+				body.slice(body.indexOf(`id="${id}-title"`)).split('</section>')[0];
+			expect(part('meanings'), locale).toMatch(/<del[^>]*>[\s\S]*?өндөр газар/);
+			expect(part('meanings'), locale).toContain(`/w/${entry}"`);
+			expect(part('skipped'), locale).toContain(`/w/${other}"`);
+			expect(body, locale).not.toMatch(RAW_INVISIBLE);
+		}
+		const r = await run(as(ED), await sealed());
+		const id = (r as { location: string }).location.split('done=')[1];
+		const page = await view(`/admin/rollback?done=${id}`, rollbackLoad, { user: as(ED) });
+		const done = (page as { done: NonNullable<RollbackData['done']> }).done;
+		expect(done.definitions).toMatchObject([{ n: added.n, entry }]);
+		const { body } = renderIn('en', Rollback, { data: page, form: null } as never, {
+			path: '/admin/rollback'
+		});
+		expect(body).toContain('Meanings changed');
+		expect(body).toContain(`href="/en/log/${done.definitions[0].event}"`);
 	});
 
 	it('shows and hides their comments in the window, and counts them when done', async () => {

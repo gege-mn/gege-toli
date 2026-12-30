@@ -722,7 +722,7 @@ describe('/suggestions/[n]', () => {
 		expect(data.view.stale).toBe(true);
 		expect(data.view.current?.map((d) => d.field)).toContain('pos');
 		const { body } = show('en', OnePage, data, `/suggestions/${s.id}`, '/suggestions/[n]');
-		expect(body).toContain('Against the entry as it is now');
+		expect(body).toContain('Against how it is now');
 		expect(body).toContain(`name="version" value="${entry.version + 1}"`);
 		const blind = await act(onePage, 'accept', {
 			db,

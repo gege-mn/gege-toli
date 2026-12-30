@@ -13,7 +13,10 @@ export const EVENT_TYPES = [
 	'suggestion.reject',
 	'suggestion.withdraw',
 	'role.change',
-	'rollback'
+	'rollback',
+	'definition.add',
+	'definition.edit',
+	'definition.remove'
 ] as const;
 export type EventType = (typeof EVENT_TYPES)[number];
 

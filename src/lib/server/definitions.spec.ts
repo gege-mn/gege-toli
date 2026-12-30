@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Definition } from '../definitions.ts';
-import { definitionsOf, gists } from './definitions.ts';
+import { definitionAt, definitionsOf, gists, latestDefinition } from './definitions.ts';
 import { freshDb } from './test/db.ts';
 import { putDefinitions } from './test/words.ts';
 
@@ -33,11 +33,22 @@ afterAll(() => dispose());
 describe('definitionsOf', () => {
 	it('gives an entry its definitions in the order of the set', async () => {
 		expect(await definitionsOf(db, 4)).toEqual([
-			{ ...DEFINITIONS[1], words: [4] },
-			{ ...DEFINITIONS[0], words: [4] }
+			{ ...DEFINITIONS[1], words: [4], version: 1, writers: [] },
+			{ ...DEFINITIONS[0], words: [4], version: 1, writers: [] }
 		]);
-		expect(await definitionsOf(db, 5)).toEqual([{ ...DEFINITIONS[1], words: [5] }]);
+		expect(await definitionsOf(db, 5)).toMatchObject([{ n: 7, words: [5] }]);
 		expect(await definitionsOf(db, 7)).toEqual([]);
+	});
+});
+
+describe('definitionAt', () => {
+	it('gives one of the set that nobody has changed, with all its entries', async () => {
+		const first = { ...DEFINITIONS[1], version: 1, writers: [] };
+		expect(await definitionAt(db, 7, 1)).toEqual(first);
+		expect(await latestDefinition(db, 7)).toEqual(first);
+		expect(await definitionAt(db, 7, 2)).toBeNull();
+		expect(await definitionAt(db, 99, 1)).toBeNull();
+		expect(await latestDefinition(db, 99)).toBeNull();
 	});
 });
 

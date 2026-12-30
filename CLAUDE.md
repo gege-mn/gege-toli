@@ -2,8 +2,8 @@
 
 The open dictionary of Mongol bichig: the data (`data/`, CC BY 4.0) and the
 site toli.gege.mn (SvelteKit on Cloudflare, MIT). **This repository is
-public**: nothing private goes in it, no email address, secret, private
-repository's name or internal note.
+public**: nothing private goes in it, no email address (but toli@gege.mn, the
+dictionary's own), secret, private repository's name or internal note.
 
 `docs/architecture.md` is the contract: tables, event log, routes, roles,
 layout. Read it before changing code, and change it with the code.

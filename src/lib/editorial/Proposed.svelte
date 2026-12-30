@@ -1,7 +1,7 @@
 <script lang="ts">
 	// What a suggestion proposes, large: a new word as an entry shows one, a correction as what the
-	// spelling was and what it becomes, a split as what stays and what goes; under it what else
-	// changes, field by field, and what the person wrote for it.
+	// spelling was and what it becomes, a split as what stays and what goes, a meaning beside the
+	// word it is of; under it what else changes, field by field, and what the person wrote for it.
 	import type { Snippet } from 'svelte';
 	import type { Definition } from '#lib/definitions.ts';
 	import { facts } from '#lib/entry/facts.ts';
@@ -17,11 +17,15 @@
 	import DiffView from './DiffView.svelte';
 	import LargeWord from './LargeWord.svelte';
 	import Line from './Line.svelte';
+	import SensesDiff from './SensesDiff.svelte';
 	import type { PersonView } from './types.ts';
-	import { KIND_LABEL, STATE_LABEL, STATE_TONE } from './words.ts';
+	import { kindOfSuggestion, STATE_LABEL, STATE_TONE } from './words.ts';
 
 	type Props = {
-		view: Pick<SuggestionView, 'suggestion' | 'diff' | 'split' | 'stale' | 'current' | 'was'>;
+		view: Pick<
+			SuggestionView,
+			'suggestion' | 'diff' | 'split' | 'stale' | 'current' | 'was' | 'definition'
+		> & { entry: { word: Word } | null };
 		people: Readonly<Record<number, PersonView>>;
 		/** Of the headword's heading. */
 		level?: 1 | 2;
@@ -48,7 +52,9 @@
 
 	const s = $derived(view.suggestion);
 	const fresh = $derived(s.kind === 'new');
-	const word = $derived(subjectOf(s));
+	const word = $derived(subjectOf(s, view.entry?.word));
+	/** What else the word means; the meaning it is about is shown as it changes. */
+	const beside = $derived(definitions?.filter(({ n }) => n !== view.definition?.n));
 	const respelled = $derived(view.diff.some((d) => d.field === 'bichig' && d.change === 'changed'));
 	const was = $derived(respelled ? spellingIn(view.diff, 'before') : undefined);
 	// Letters drawn alike are told apart by the romanization, on the bichig site too.
@@ -63,9 +69,9 @@
 	const others = $derived(view.diff.some((d) => d.change !== 'same' && !SHOWN.includes(d.field)));
 </script>
 
-<LargeWord {word} {was} facts={line} {level} {definitions} {aside} {more}>
+<LargeWord {word} {was} facts={line} {level} definitions={beside} {aside} {more}>
 	{#snippet over()}
-		<span><Text of={KIND_LABEL[s.kind]} /></span>
+		<span><Text of={kindOfSuggestion(s)} /></span>
 		{#if state}
 			<span class={STATE_TONE[s.state]}><Text of={STATE_LABEL[s.state]} /></span>
 		{/if}
@@ -74,7 +80,11 @@
 	{#if view.stale}
 		<Notice tone="warning" title={m.ed_staleTitle} text={m.ed_staleText} />
 	{/if}
-	{#if view.split}
+	{#if view.definition}
+		{@const { before, after, current } = view.definition}
+		<SensesDiff before={before ?? []} {after} title={current ? m.ed_againstThen : undefined} />
+		{#if current}<SensesDiff before={current} {after} title={m.ed_againstNow} />{/if}
+	{:else if view.split}
 		<DiffView diff={view.split.keep} title={m.ed_splitKeep} fresh skip={['bichig']} />
 		<DiffView
 			diff={view.split.into}

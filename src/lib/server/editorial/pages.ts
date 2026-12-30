@@ -6,7 +6,7 @@ import type { Duplicate, EntryLine } from '../../editorial/types.ts';
 import { atLeast, type SessionUser } from '../../session.ts';
 import type { Word } from '../../words.ts';
 import { first, page, type Page } from '../db.ts';
-import { entriesByBichig } from '../entries.ts';
+import { entriesByBichig, getEntries } from '../entries.ts';
 import { people } from '../people.ts';
 import { lookupSpelling } from '../search.ts';
 import {
@@ -32,6 +32,18 @@ const lineOf = (w: Word): EntryLine => ({
 	cyrillic: w.cyrillic,
 	status: w.status
 });
+
+/** The words that suggested definitions are of, by number: such a suggestion does not say its own. */
+export async function definedIn(
+	db: D1Database,
+	items: readonly Pick<SuggestionSummary, 'kind' | 'wordId'>[]
+): Promise<Record<number, EntryLine>> {
+	const ids = items.flatMap((s) =>
+		s.kind === 'definition' && s.wordId !== null ? [s.wordId] : []
+	);
+	const found = await getEntries(db, ids);
+	return Object.fromEntries([...found].map(([id, { word }]) => [id, lineOf(word)]));
+}
 
 /** Entries that may hold several words, by number, newest first. */
 export async function needsSplitEntries(

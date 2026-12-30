@@ -1,7 +1,8 @@
 // The words the editorial pages show for data: rejection reasons, suggestion states and kinds,
 // each in the page's language.
 
-import { REASONS } from '#lib/content/reasons.ts';
+import { REASONS, type Reason, type ReasonCode } from '#lib/content/reasons.ts';
+import type { DefinitionProposal } from '#lib/definitions.ts';
 import { m } from '#lib/paraglide/messages.js';
 import { isBichig, SPOKEN } from '#lib/shell/locale.ts';
 import { termLabel, termMeaning } from '#lib/ui/format.ts';
@@ -17,6 +18,20 @@ export const reasonMeaning = (code: string): string | null => {
 	const r = REASONS.find((r) => r.code === code);
 	return r ? termMeaning(r) : null;
 };
+
+/** What a meaning is not turned down for: these are about a spelling. */
+const OF_SPELLING: readonly ReasonCode[] = [
+	'incorrect',
+	'contradicts-confirmed',
+	'not-a-word',
+	'machine-generated'
+];
+
+/** The reasons there are to turn a suggestion of this kind down. */
+export const reasonsFor = (kind: string): Reason[] =>
+	REASONS.filter(({ code }) =>
+		kind === 'definition' ? !OF_SPELLING.includes(code) : code !== 'wrong-meaning'
+	);
 
 export const STATE_LABEL: Record<string, Message> = {
 	open: m.ed_stateOpen,
@@ -46,11 +61,19 @@ export const STATE_NEXT: Record<string, Message> = {
 	withdrawn: m.ed_nextWithdrawn
 };
 
-export const KIND_LABEL: Record<string, Message> = {
+const KIND_LABEL: Record<string, Message> = {
 	new: m.ed_kindNew,
 	edit: m.ed_kindEdit,
 	split: m.ed_kindSplit
 };
+
+/** What a suggestion asks for, in a word or two. */
+export function kindOfSuggestion({ kind, proposal }: { kind: string; proposal: object }): Message {
+	if (kind !== 'definition') return KIND_LABEL[kind];
+	const { n, senses } = proposal as DefinitionProposal;
+	if (n === undefined) return m.ed_kindMeaningNew;
+	return senses.length === 0 ? m.ed_meaningOut : m.ed_kindMeaningEdit;
+}
 
 /** What each field of an entry is called where a suggestion changes it. */
 export const FIELD_NAME: Record<FieldDiff['field'], Message> = {

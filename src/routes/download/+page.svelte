@@ -149,6 +149,24 @@
 						<li><a href={MEANINGS.href}>{MEANINGS.name}</a></li>
 						<li><a href={MEANINGS.licence.href} rel="license">{MEANINGS.licence.name}</a></li>
 					</ul>
+					{#if data.changes}
+						<p>
+							<Text
+								of={say(m.info_dlMeaningChanges, {
+									site: MEANINGS.name,
+									set: MEANINGS.licence.name,
+									own: DATA_LICENCE.name
+								})}
+							/>
+						</p>
+						<ul class="own" lang="en">
+							<li>
+								<a href={data.changes.href} download>{data.changes.href.split('/').at(-1)}</a>
+								<span class="size">{formatBytes(data.changes.bytes)}</span>
+							</li>
+							<li><a href={DATA_LICENCE.href} rel="license">{DATA_LICENCE.name}</a></li>
+						</ul>
+					{/if}
 				</div>
 			</Part>
 		</div>

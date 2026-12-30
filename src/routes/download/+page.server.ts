@@ -16,6 +16,10 @@ export const load = (async (event) => {
 	return {
 		snapshots: snapshotViews(manifest),
 		today: exportView(head),
+		/** What was changed in the definitions on the site; null until something is. */
+		changes: head?.definitions
+			? { href: `/data/${head.definitions.name}`, bytes: head.definitions.bytes }
+			: null,
 		next: nextSnapshotDay(new Date())
 	};
 }) satisfies PageServerLoad;

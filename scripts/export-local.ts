@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { getPlatformProxy } from 'wrangler';
 import { checkExport, readExport } from '../src/lib/server/export/check.ts';
-import { SNAPSHOT_PREFIX } from '../src/lib/server/export/keys.ts';
+import { CHANGES_NAME, SNAPSHOT_PREFIX } from '../src/lib/server/export/keys.ts';
 import { runSnapshot } from '../src/lib/server/export/monthly.ts';
 import { listAll } from '../src/lib/server/export/r2.ts';
 import { runExport } from '../src/lib/server/export/run.ts';
@@ -33,13 +33,13 @@ try {
 	console.log(
 		result.skipped
 			? `unchanged since the last export, at event ${result.event} (${took} s)`
-			: `exported event ${result.event}: ${result.words} entries, ${result.contributors} contributors, ${result.events} events in ${result.files} files, ${mb(result.bytes)} (${took} s)`
+			: `exported event ${result.event}: ${result.words} entries, ${result.contributors} contributors, ${result.events} events in ${result.files} files, ${mb(result.bytes)}, and ${result.definitions} changes to definitions (${took} s)`
 	);
 
 	const { files, head } = await readExport(env.FILES);
 	rmSync(out, { recursive: true, force: true });
 	for (const [name, text] of [...files, ['head.json', head ?? ''] as const]) {
-		const path = join(out, 'data', name);
+		const path = name === CHANGES_NAME ? join(out, name) : join(out, 'data', name);
 		mkdirSync(dirname(path), { recursive: true });
 		writeFileSync(path, text);
 	}

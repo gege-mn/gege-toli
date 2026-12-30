@@ -1,4 +1,5 @@
-# Mirrors the site's nightly export (written at 03:00 UTC, head.json last) into data/ and commits it.
+# Mirrors the site's nightly export (written at 03:00 UTC, head.json last) into data/, and the
+# definitions changed there into definitions/changes.jsonl, and commits them.
 name: sync
 
 on:
@@ -41,7 +42,7 @@ jobs:
             exit 0
           fi
           # A contributor's name can change with no event, so the files are compared too.
-          same='[.event, .hash, [.files[] | [.name, .bytes, .sha256]]]'
+          same='[.event, .hash, [.files[] | [.name, .bytes, .sha256]], .definitions]'
           theirs=$(jq -c "$same" "$EXPORT/head.json")
           ours=$(jq -c "$same" data/head.json 2> /dev/null || echo none)
           at=$(jq -r .event "$EXPORT/head.json")
@@ -61,29 +62,45 @@ jobs:
           set -euo pipefail
           jq -e '[.files[].name] | length == (unique | length)' "$EXPORT/head.json" > /dev/null \
             || { echo "::error::head.json lists a file twice"; exit 1; }
+          # fetch <path under /data/> <bytes> <sha256> <where to put it>
+          fetch() {
+            local name=$1 bytes=$2 sha=$3 to=$4 got_bytes got_sha
+            if ! [[ $bytes =~ ^[0-9]+$ && $sha =~ ^[0-9a-f]{64}$ ]]; then
+              echo "::error::head.json gives no size and SHA-256 for $name"
+              exit 1
+            fi
+            mkdir -p "$(dirname "$to")"
+            curl --fail --silent --show-error --location --compressed --max-time 300 \
+              --retry 3 --retry-delay 10 --output "$to" "$ORIGIN/data/$name"
+            got_bytes=$(wc -c < "$to" | tr -d " ")
+            got_sha=$(sha256sum "$to" | cut -d ' ' -f 1)
+            if [ "$got_bytes" != "$bytes" ] || [ "$got_sha" != "$sha" ]; then
+              echo "::error::$name is $got_bytes bytes, SHA-256 $got_sha; head.json says $bytes, $sha"
+              exit 1
+            fi
+          }
           words=0
           while IFS=$'\t' read -r name bytes sha; do
             if ! [[ $name =~ ^(words/[a-z]+\.jsonl|contributors\.jsonl|events/[0-9]{7}\.jsonl)$ ]]; then
               echo "::error::head.json lists $name, which is not an export file"
               exit 1
             fi
-            if ! [[ $bytes =~ ^[0-9]+$ && $sha =~ ^[0-9a-f]{64}$ ]]; then
-              echo "::error::head.json gives no size and SHA-256 for $name"
-              exit 1
-            fi
-            mkdir -p "$(dirname "$EXPORT/data/$name")"
-            curl --fail --silent --show-error --location --compressed --max-time 300 \
-              --retry 3 --retry-delay 10 --output "$EXPORT/data/$name" "$ORIGIN/data/$name"
-            got_bytes=$(wc -c < "$EXPORT/data/$name" | tr -d " ")
-            got_sha=$(sha256sum "$EXPORT/data/$name" | cut -d ' ' -f 1)
-            if [ "$got_bytes" != "$bytes" ] || [ "$got_sha" != "$sha" ]; then
-              echo "::error::$name is $got_bytes bytes, SHA-256 $got_sha; head.json says $bytes, $sha"
-              exit 1
-            fi
+            fetch "$name" "$bytes" "$sha" "$EXPORT/data/$name"
             if [[ $name == words/* ]]; then words=$((words + 1)); fi
           done < <(jq -r '.files[] | [.name, (.bytes | tostring), .sha256] | @tsv' "$EXPORT/head.json")
           [ "$words" -gt 0 ] || { echo "::error::head.json lists no word files"; exit 1; }
           [ -f "$EXPORT/data/contributors.jsonl" ] || { echo "::error::head.json lists no contributors.jsonl"; exit 1; }
+
+          # Named apart, since it is not of data/; not named at all while no definition has changed.
+          changes=$(jq -r '.definitions // empty | [.name, (.bytes | tostring), .sha256] | @tsv' "$EXPORT/head.json")
+          if [ -n "$changes" ]; then
+            IFS=$'\t' read -r name bytes sha <<< "$changes"
+            if [ "$name" != definitions/changes.jsonl ]; then
+              echo "::error::head.json names $name for the changes to the definitions"
+              exit 1
+            fi
+            fetch "$name" "$bytes" "$sha" "$EXPORT/$name"
+          fi
 
       - if: steps.head.outputs.changed == 'true'
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
@@ -99,15 +116,18 @@ jobs:
       # A site whose log was rewritten or cut short must not take the mirror with it.
       - name: Check that the export continues the committed log
         if: steps.head.outputs.changed == 'true'
-        run: node scripts/check-sync.ts data "$EXPORT"
+        run: node scripts/check-sync.ts . "$EXPORT"
 
-      - name: Replace data/ with the export
+      - name: Replace data/ and the changes to the definitions with the export
         if: steps.head.outputs.changed == 'true'
         run: |
           set -euo pipefail
           rm -rf data/words data/events data/contributors.jsonl data/head.json
           cp -R "$EXPORT/data/." data/
           cp "$EXPORT/head.json" data/head.json
+          if [ -f "$EXPORT/definitions/changes.jsonl" ]; then
+            cp "$EXPORT/definitions/changes.jsonl" definitions/changes.jsonl
+          fi
 
       # An entry found wrong meanwhile defines nothing any more, and a new one may.
       - name: Tie the definitions to the entries again
@@ -123,9 +143,9 @@ jobs:
           EVENT: ${{ steps.head.outputs.event }}
         run: |
           set -euo pipefail
-          git add -A data definitions/definitions.jsonl
+          git add -A data definitions
           if git diff --cached --quiet; then
-            echo "data/ is already the same as the export."
+            echo "data/ and definitions/ are already the same as the export."
             exit 0
           fi
           host=${ORIGIN#*://}

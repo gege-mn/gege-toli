@@ -3,7 +3,7 @@ import type { Definition, Sense } from '../definitions.ts';
 import type { Word } from '../words.ts';
 import { insertRows } from './db.ts';
 import { freshDb } from './test/db.ts';
-import { clear, madeUp, putWords } from './test/words.ts';
+import { clear, madeUp, putDefinitions, putWords } from './test/words.ts';
 import { dayWords, wordOfDay } from './today.ts';
 
 const review = { by: 1, date: '2026-11-28', basis: 'reviewed' } as const;
@@ -81,6 +81,10 @@ describe('wordOfDay', () => {
 			db,
 			Array.from({ length: 24 }, (_, i) => madeUp(i + 1, 'aγula'))
 		);
+		await putDefinitions(
+			db,
+			Array.from({ length: 24 }, (_, i) => defined(i + 1, GOOD))
+		);
 		await db.batch(
 			insertRows(
 				db,
@@ -109,6 +113,14 @@ describe('wordOfDay', () => {
 	it('gives the day of a word rejected since to one far from it', async () => {
 		const before = await days(4);
 		await db.prepare("UPDATE words SET status = 'rejected' WHERE id = ?").bind(before[1]).run();
+		const after = await days(4);
+		expect([after[0], after[2], after[3]]).toEqual([before[0], before[2], before[3]]);
+		expect(before).not.toContain(after[1]);
+	});
+
+	it('gives the day of a word whose meaning was taken out to one far from it', async () => {
+		const before = await days(4);
+		await db.prepare('DELETE FROM definitions WHERE word_id = ?').bind(before[1]).run();
 		const after = await days(4);
 		expect([after[0], after[2], after[3]]).toEqual([before[0], before[2], before[3]]);
 		expect(before).not.toContain(after[1]);

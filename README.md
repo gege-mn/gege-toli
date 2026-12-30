@@ -10,10 +10,12 @@ editors have confirmed it and the misspellings people commonly type.
   and link here; see [ATTRIBUTION.md](ATTRIBUTION.md). How many people bear a
   name is from the National Statistics Office of Mongolia
   ([1212.mn](https://www.1212.mn), CC BY 4.0).
-- **Definitions** (`definitions/`): not part of the data. They are from
-  [toli.query.mn](https://toli.query.mn), under
+- **Definitions** (`definitions/`): not part of the data. Those from
+  [toli.query.mn](https://toli.query.mn), changed here or not, are under
   [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/): credit
-  it, share alike, no commercial use. The exports and downloads leave them out.
+  it, share alike, no commercial use. Those contributors wrote are CC BY 4.0.
+  The exports and downloads of the words leave both out; see
+  [definitions/README.md](definitions/README.md).
 - **Code**: [MIT](LICENSE). The typefaces in `static/fonts/` have licences of their own:
   see [the note beside them](static/fonts/README.md).
 - **Site**: [toli.gege.mn](https://toli.gege.mn), where anyone can suggest a word

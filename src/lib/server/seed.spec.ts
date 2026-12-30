@@ -1,6 +1,7 @@
 import { toScript } from '@gege-mn/mongol-bichig';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { formatContributor } from '../contributors';
+import { formatChange, type DefinitionVersion } from '../definitions';
 import { formatWord, type Word } from '../words';
 import { all } from './db';
 import { definitionsOf } from './definitions';
@@ -167,13 +168,78 @@ describe('seed', () => {
 		await clear(db);
 		await db.batch(statements.map((s) => db.prepare(s)));
 		expect(await definitionsOf(db, 3)).toEqual([
-			{ n: 1, cyrillic: ['гэр'], words: [3], senses: [{ text: meaning, examples: ['гэр барих'] }] },
-			{ n: 7, cyrillic: ['гэр'], words: [3], senses: [{ text: 'айл', examples: ['гэр барих'] }] }
+			{
+				n: 1,
+				cyrillic: ['гэр'],
+				words: [3],
+				senses: [{ text: meaning, examples: ['гэр барих'] }],
+				version: 1,
+				writers: []
+			},
+			{
+				n: 7,
+				cyrillic: ['гэр'],
+				words: [3],
+				senses: [{ text: 'айл', examples: ['гэр барих'] }],
+				version: 1,
+				writers: []
+			}
 		]);
+		expect(await all(db, 'SELECT n FROM definition_versions')).toEqual([]);
 		expect(await definitionsOf(db, 100_001)).toHaveLength(1);
 		expect(await all(db, 'SELECT n, word_id FROM day_words ORDER BY word_id')).toEqual([
 			{ n: expect.any(Number) as number, word_id: 3 },
 			{ n: expect.any(Number) as number, word_id: 100_001 }
+		]);
+	});
+
+	it('puts the last version of a changed definition, and those written on the site, in their places', async () => {
+		const definitions = definition(1, [3], 'айл') + definition(2, [3], 'орон гэр');
+		const version = (n: number, v: number, over: Partial<DefinitionVersion> = {}) => ({
+			n,
+			version: v,
+			writers: [2],
+			words: [3],
+			cyrillic: ['гэр'],
+			senses: [{ text: `${n} ${v}` }],
+			...over
+		});
+		const made = [
+			version(1, 2, { words: [1] }),
+			version(1, 3),
+			version(100_001, 1, { words: [3, 4] }),
+			version(2, 2, { senses: [] }),
+			version(100_002, 1, { words: [4] })
+		];
+		const changes = made.map((v, i) => formatChange(i + 5, v) + '\n').join('');
+		const { statements, definitions: count } = await seed(
+			files,
+			contributors,
+			definitions,
+			changes
+		);
+		expect(count).toBe(3);
+		await clear(db);
+		await db.prepare('DELETE FROM definition_versions').run();
+		await db.batch(statements.map((s) => db.prepare(s)));
+		const rows = 'SELECT word_id, n, version, writers FROM definitions ORDER BY word_id, n';
+		expect(await all(db, rows)).toEqual([
+			{ word_id: 3, n: 1, version: 3, writers: '[2]' },
+			{ word_id: 3, n: 100_001, version: 1, writers: '[2]' }
+		]);
+		expect((await definitionsOf(db, 3)).map((d) => d.senses[0].text)).toEqual(['1 3', '100001 1']);
+		const kept = await all<{ n: number; version: number; event: null; writers: string }>(
+			db,
+			'SELECT n, version, event, writers FROM definition_versions ORDER BY n, version'
+		);
+		expect(kept.map((k) => [k.n, k.version, k.event, k.writers])).toEqual([
+			[1, 1, null, '[]'],
+			[1, 2, null, '[2]'],
+			[1, 3, null, '[2]'],
+			[2, 1, null, '[]'],
+			[2, 2, null, '[2]'],
+			[100_001, 1, null, '[2]'],
+			[100_002, 1, null, '[2]']
 		]);
 	});
 

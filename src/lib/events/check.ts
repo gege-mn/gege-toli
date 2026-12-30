@@ -1,6 +1,12 @@
 import { createHash } from 'node:crypto';
 import { hasRawInvisible } from '../words.ts';
 import {
+	definitionDataProblems,
+	isDefinitionEvent,
+	isOfDefinition,
+	type DefinitionEvent
+} from './changes.ts';
+import {
 	EVENT_FIELDS,
 	EVENT_TYPES,
 	EVENTS_PER_FILE,
@@ -22,6 +28,8 @@ export interface EventCheck {
 	count: number;
 	/** The last event, or null when there are none. */
 	last: { id: number; hash: string; at: string } | null;
+	/** The versions of definitions the log says were made, to hold `definitions/changes.jsonl` to. */
+	definitions: DefinitionEvent[];
 }
 
 const AT = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):[0-5]\d:[0-5]\d\.\d{3}Z$/;
@@ -67,6 +75,10 @@ function lineProblems(e: Record<string, unknown>, refs: EventRefs): string[] {
 		if (!isObject(doc) || doc.id !== e.word)
 			out.push(`${e.type} whose data.doc is not word ${String(e.word)}`);
 	}
+	if (isObject(e.data) && isOfDefinition(e.type, e.data)) {
+		if (e.word === undefined) out.push(`${String(e.type)} without word`);
+		out.push(...definitionDataProblems(String(e.type), e.data));
+	}
 	if (e.type === 'role.change' && e.subject === undefined) out.push('role.change without subject');
 	return out;
 }
@@ -74,6 +86,7 @@ function lineProblems(e: Record<string, unknown>, refs: EventRefs): string[] {
 /** Problems in data/events: file name → contents. The files together are one hash chain. */
 export function checkEventFiles(files: ReadonlyMap<string, string>, refs: EventRefs): EventCheck {
 	const problems: string[] = [];
+	const definitions: DefinitionEvent[] = [];
 	let last: EventCheck['last'] = null;
 	let count = 0;
 	let prev = { id: 0, hash: GENESIS };
@@ -117,6 +130,10 @@ export function checkEventFiles(files: ReadonlyMap<string, string>, refs: EventR
 						.update(hashInput(hashFields(e)))
 						.digest('hex');
 					if (hash !== e.hash) at(n, `hash of event ${e.id} is wrong`);
+					if (isDefinitionEvent(e.type)) {
+						const made = e.data as Pick<DefinitionEvent, 'n' | 'version' | 'sha256'>;
+						definitions.push({ ...made, id: e.id, type: e.type });
+					}
 				}
 				if (e.id <= prev.id) at(n, `id ${e.id} does not follow ${prev.id}`);
 				if (e.prev !== prev.hash) {
@@ -131,5 +148,5 @@ export function checkEventFiles(files: ReadonlyMap<string, string>, refs: EventR
 				last = { id: e.id, hash: e.hash, at: e.at };
 			});
 	}
-	return { problems, count, last };
+	return { problems, count, last, definitions };
 }

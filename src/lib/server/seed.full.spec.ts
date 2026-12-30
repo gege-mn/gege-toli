@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { FIRST_OWN, type Definition } from '../definitions';
 import { all } from './db';
 import { counts } from './entries';
 import { verifyChain } from './events';
@@ -11,8 +12,10 @@ const root = join(import.meta.dirname, '../../..');
 const dir = join(root, 'data/words');
 const files = new Map(readdirSync(dir).map((f) => [f, readFileSync(join(dir, f), 'utf8')]));
 const contributors = readFileSync(join(root, 'data/contributors.jsonl'), 'utf8');
-const defined = join(root, 'definitions/definitions.jsonl');
-const definitions = existsSync(defined) ? readFileSync(defined, 'utf8') : '';
+const readAny = (path: string) =>
+	existsSync(join(root, path)) ? readFileSync(join(root, path), 'utf8') : '';
+const definitions = readAny('definitions/definitions.jsonl');
+const changes = readAny('definitions/changes.jsonl');
 const lineCount = [...files.values()].reduce((n, t) => n + t.split('\n').length - 1, 0);
 
 let db: D1Database;
@@ -22,7 +25,7 @@ afterAll(() => dispose());
 
 describe('seeding the whole of data/ and definitions/', () => {
 	it('loads every entry with a chain that verifies end to end', { timeout: 300_000 }, async () => {
-		const result = await seed(files, contributors, definitions);
+		const result = await seed(files, contributors, definitions, changes || undefined);
 		for (let i = 0; i < result.statements.length; i += 50) {
 			await db.batch(result.statements.slice(i, i + 50).map((s) => db.prepare(s)));
 		}
@@ -38,8 +41,29 @@ describe('seeding the whole of data/ and definitions/', () => {
 		expect(await all(db, 'SELECT COUNT(DISTINCT word_id) AS n FROM search_keys')).toEqual([
 			{ n: lineCount }
 		]);
+		const parsed = (text: string) =>
+			text
+				.split('\n')
+				.filter(Boolean)
+				.map((l) => JSON.parse(l) as Definition);
+		const rejected = new Set(
+			[...files.values()].flatMap((t) =>
+				[...t.matchAll(/^\{"id":(\d+),.*"status":"rejected"/gm)].map((m) => Number(m[1]))
+			)
+		);
+		const tied = new Set(
+			parsed(definitions)
+				.filter((d) => d.words.length > 0)
+				.map((d) => d.n)
+		);
+		const set = new Set(tied);
+		for (const { n, words, senses } of parsed(changes)) {
+			const under = n < FIRST_OWN ? set.has(n) : words.some((id) => !rejected.has(id));
+			if (senses.length > 0 && under) tied.add(n);
+			else tied.delete(n);
+		}
 		expect(await all(db, 'SELECT COUNT(DISTINCT n) AS n FROM definitions')).toEqual([
-			{ n: definitions.split('\n').filter((l) => l !== '' && !l.includes('"words":[]')).length }
+			{ n: tied.size }
 		]);
 		const byStatus = [...files.values()]
 			.flatMap((t) => t.trimEnd().split('\n'))

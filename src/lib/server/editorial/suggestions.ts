@@ -1,6 +1,8 @@
 import { atLeast, type SessionUser } from '../../session.ts';
+import type { DefinitionProposal, Sense } from '../../definitions.ts';
 import type { Status, Word } from '../../words.ts';
 import { all, first, page, prepare, type Page, type Value } from '../db.ts';
+import { definitionAt, latestDefinition } from '../definitions.ts';
 import { getEntry, planEntryChanges, type Change, type Entry } from '../entries.ts';
 import { eventsBySuggestion, transact, typesIn, WORD_EVENTS, type StoredEvent } from '../events.ts';
 import { can } from '../policy.ts';
@@ -31,15 +33,17 @@ export const STATES = ['open', 'proposed', 'pending', 'accepted', 'rejected', 'w
 export type State = (typeof STATES)[number];
 /** Not yet decided: open, marked proposed by a reviewer, or accepted and waiting for a second editor. */
 export const LIVE: readonly State[] = ['open', 'proposed', 'pending'];
-export type Kind = 'new' | 'edit' | 'split';
+/** All but `definition`, which is of what an entry means, are of the entry itself. */
+export type Kind = 'new' | 'edit' | 'split' | 'definition';
 
 export interface Suggestion {
 	id: number;
 	wordId: number | null;
 	kind: Kind;
 	actor: number;
+	/** The version it was written against: the entry's, or of a `definition` that definition's. */
 	baseVersion: number | null;
-	proposal: Proposal | SplitProposal;
+	proposal: Proposal | SplitProposal | DefinitionProposal;
 	evidence: string | null;
 	comment: string | null;
 	state: State;
@@ -100,7 +104,7 @@ export const toSuggestion = (r: SuggestionRow): Suggestion => ({
 	kind: r.kind as Kind,
 	actor: r.actor,
 	baseVersion: r.base_version,
-	proposal: JSON.parse(r.proposal) as Proposal | SplitProposal,
+	proposal: JSON.parse(r.proposal) as Suggestion['proposal'],
 	evidence: r.evidence,
 	comment: r.comment,
 	state: r.state as State,
@@ -125,13 +129,14 @@ export async function loadSuggestion(db: D1Database, id: number): Promise<Sugges
 export const nextSuggestionId = async (db: D1Database) =>
 	((await first<{ n: number | null }>(db, 'SELECT MAX(id) AS n FROM suggestions'))?.n ?? 0) + 1;
 
-const IN_LIVE = `state IN (${LIVE.map((s) => `'${s}'`).join(', ')})`;
+export const IN_LIVE = `state IN (${LIVE.map((s) => `'${s}'`).join(', ')})`;
 
-/** The person's suggestion on the entry that is not yet decided, if any. */
+/** The person's suggestion on the entry itself that is not yet decided, if any. */
 export const liveSuggestionOn = (db: D1Database, actor: number, wordId: number) =>
 	first<{ id: number }>(
 		db,
-		`SELECT id FROM suggestions WHERE actor = ? AND word_id = ? AND ${IN_LIVE} LIMIT 1`,
+		`SELECT id FROM suggestions WHERE actor = ? AND word_id = ? AND kind <> 'definition'
+		AND ${IN_LIVE} LIMIT 1`,
 		actor,
 		wordId
 	);
@@ -448,6 +453,19 @@ export interface Votes {
 	mine: -1 | 0 | 1;
 }
 
+export interface DefinitionView {
+	/** The definition it would change; null for a new one. */
+	n: number | null;
+	/** Its version as it stands now, for accepting a stale one. */
+	version: number | null;
+	/** As it was when the suggestion was written; null for a new one. */
+	before: Sense[] | null;
+	/** As it would be; no senses, taken out. */
+	after: Sense[];
+	/** For a stale suggestion, as it stands now. */
+	current: Sense[] | null;
+}
+
 export interface SuggestionView {
 	suggestion: Suggestion;
 	/** The entry as it stands now; null for a new entry not yet accepted. */
@@ -458,14 +476,69 @@ export interface SuggestionView {
 	split: { keep: FieldDiff[]; into: FieldDiff[] } | null;
 	/** The status of the entry it was written against. */
 	was: Status | null;
-	/** Undecided, and the entry has changed since: the decider must compare again. */
+	/** Undecided, and the entry, or the definition, has changed since: the decider must compare again. */
 	stale: boolean;
 	/** For a stale suggestion, what it would change in the entry as it stands now. */
 	current: FieldDiff[] | null;
+	/** Of a suggested definition, which `diff` says nothing of. */
+	definition: DefinitionView | null;
 	votes: Votes;
 	comments: CommentView[];
 	/** The suggestion's events, oldest first. */
 	events: StoredEvent[];
+}
+
+type Compared = Pick<SuggestionView, 'diff' | 'split' | 'was' | 'stale' | 'current' | 'definition'>;
+
+/** What a suggested definition changes. */
+async function definitionCompared(db: D1Database, s: Suggestion): Promise<Compared> {
+	const { n, senses: after } = s.proposal as DefinitionProposal;
+	const now = n === undefined ? null : await latestDefinition(db, n);
+	const was = n === undefined ? null : await definitionAt(db, n, s.baseVersion!);
+	const stale = LIVE.includes(s.state) && now !== null && now.version !== s.baseVersion;
+	return {
+		diff: [],
+		split: null,
+		was: null,
+		stale,
+		current: null,
+		definition: {
+			n: n ?? null,
+			version: now?.version ?? null,
+			before: was?.senses ?? null,
+			after,
+			current: stale ? now.senses : null
+		}
+	};
+}
+
+/** What a suggestion on an entry itself changes in it. */
+async function entryCompared(
+	db: D1Database,
+	s: Suggestion,
+	entry: Entry | null
+): Promise<Compared> {
+	const base =
+		s.wordId !== null && s.baseVersion !== null
+			? await docAtVersion(db, s.wordId, s.baseVersion)
+			: null;
+	const live = LIVE.includes(s.state);
+	const stale = live && entry !== null && s.baseVersion !== null && entry.version !== s.baseVersion;
+	const common = { was: base?.status ?? null, stale, definition: null };
+	const before = base ? proposalOf(base) : null;
+	if (s.kind === 'split') {
+		const { keep, into } = s.proposal as SplitProposal;
+		const split = { keep: diffProposal(before, keep), into: diffProposal(null, into) };
+		return { ...common, diff: [], split, current: null };
+	}
+	const p = s.proposal as Proposal;
+	return {
+		...common,
+		diff: diffProposal(before, p),
+		split: null,
+		current:
+			stale && entry ? diffProposal(proposalOf(entry.word), keepUnshown(p, entry.word)) : null
+	};
 }
 
 /** One suggestion with everything its page shows. `viewer` may be null. */
@@ -476,29 +549,9 @@ export async function getSuggestion(
 ): Promise<SuggestionView> {
 	const s = await loadSuggestion(db, id);
 	const entry = s.wordId !== null ? await getEntry(db, s.wordId) : null;
-	const base =
-		s.wordId !== null && s.baseVersion !== null
-			? await docAtVersion(db, s.wordId, s.baseVersion)
-			: null;
-	const live = LIVE.includes(s.state);
-	const stale = live && entry !== null && s.baseVersion !== null && entry.version !== s.baseVersion;
-
-	let diff: FieldDiff[] = [];
-	let split: SuggestionView['split'] = null;
-	let current: FieldDiff[] | null = null;
-	if (s.kind === 'split') {
-		const { keep, into } = s.proposal as SplitProposal;
-		split = {
-			keep: diffProposal(base ? proposalOf(base) : null, keep),
-			into: diffProposal(null, into)
-		};
-	} else {
-		const p = s.proposal as Proposal;
-		diff = diffProposal(base ? proposalOf(base) : null, p);
-		if (stale && entry) {
-			current = diffProposal(proposalOf(entry.word), keepUnshown(p, entry.word));
-		}
-	}
+	const compared = await (s.kind === 'definition'
+		? definitionCompared(db, s)
+		: entryCompared(db, s, entry));
 
 	const [votes, mine, comments, events] = await Promise.all([
 		first<{ up: number; down: number }>(
@@ -535,11 +588,7 @@ export async function getSuggestion(
 	return {
 		suggestion: s,
 		entry,
-		diff,
-		split,
-		was: base?.status ?? null,
-		stale,
-		current,
+		...compared,
 		votes: { up: votes?.up ?? 0, down: votes?.down ?? 0, mine: mine?.value ?? 0 },
 		comments: comments.map((c) => ({
 			id: c.id,

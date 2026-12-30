@@ -4,7 +4,9 @@ import { waitingFor } from './editorial/pages.ts';
 import { insertSuggestion } from './editorial/suggestions.ts';
 import { checkedToday, lastConfirmed, UNCHECKED, uncheckedFrom } from './editorial/unchecked.ts';
 import { insertRows } from './db.ts';
+import { latestDefinition, planVersion } from './definitions.ts';
 import { getEntry } from './entries.ts';
+import { transact } from './events.ts';
 import * as lists from './lists.ts';
 import { freshDb } from './test/db.ts';
 import { fakeFiles } from './test/page.ts';
@@ -34,6 +36,16 @@ beforeAll(async () => {
 			senses: [{ text: 'энэ мэт', phrases: [{ text: 'ах дүү' }] }]
 		}
 	]);
+	await transact(db, async () => {
+		const before = (await latestDefinition(db, 1))!;
+		const next = { ...before, version: 2, writers: [1], senses: [{ text: 'өөр' }] };
+		const { event, statements } = await planVersion(db, before, next, {
+			actor: 1,
+			wordId: 3230,
+			reason: 'r'
+		});
+		return { events: [event], statements: ([e]) => statements(e), result: null };
+	});
 	await db.batch(insertRows(db, 'day_words', ['n', 'word_id'], [[0, 3230]]));
 	const entry = await getEntry(db, 3230);
 	const proposal = JSON.stringify(entry?.word);
@@ -158,7 +170,7 @@ const plans = (sent: ReturnType<typeof recorded>['sent']) =>
 
 /** A whole table read row by row: not one of an index's rows, nor the one at its end. */
 const FULL =
-	/^SCAN (words|reviews|events|search_keys|definitions|day_words|w|r|e|o|a|s|d)\b(?! USING )/;
+	/^SCAN (words|reviews|events|search_keys|definitions|definition_versions|day_words|w|r|e|o|a|s|d|v)\b(?! USING )/;
 const LAST_ONE = /ORDER BY id DESC LIMIT 1$/;
 
 describe('the queries of the public pages', () => {

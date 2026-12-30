@@ -18,6 +18,9 @@ export const EVENT_LABEL: Readonly<Record<EventType, Message>> = {
 	'word.edit': m.log_typeEdit,
 	'word.confirm': m.log_typeConfirm,
 	'word.split': m.log_typeSplit,
+	'definition.add': m.log_typeMeaningAdd,
+	'definition.edit': m.log_typeMeaningEdit,
+	'definition.remove': m.log_typeMeaningRemove,
 	'suggestion.open': m.log_typeOpen,
 	'suggestion.propose': m.log_typePropose,
 	'suggestion.accept': m.log_typeAccept,
@@ -75,6 +78,8 @@ export interface ListedEvent {
 	suggestion?: number | null;
 	/** What it changed in the entry, field by field. */
 	changes?: readonly FieldChange[];
+	/** What it changed in a definition of the entry. */
+	definition?: EventView['definition'];
 	/** The entry as it was left, every field it has. */
 	state?: readonly FieldChange[];
 	/** The code of what a suggestion was turned down for. */
@@ -117,6 +122,7 @@ export const listed = (event: EventView, people: People, entries: Entries): List
 	role: event.role,
 	suggestion: event.suggestionId,
 	changes: event.changes,
+	definition: event.definition,
 	code: event.code,
 	reason: event.reason,
 	split: splitOf(event, entries)

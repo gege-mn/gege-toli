@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import type { Definition, Sense } from '#lib/definitions.ts';
+import { FIRST_OWN, type Definition, type Sense } from '#lib/definitions.ts';
 import {
+	creditLines,
+	creditOfPhrases,
 	groupsOf,
 	isTabbed,
 	lettered,
@@ -18,7 +20,9 @@ const definition = (n: number, form: string | [string, number], ...senses: Sense
 	return { n, cyrillic: [headword], ...(homonym && { homonym }), words: [1], senses };
 };
 const sensesOf = (...definitions: Definition[]) =>
-	groupsOf(definitions).flatMap(({ senses }) => senses);
+	groupsOf(definitions).flatMap(({ senses }) =>
+		senses.map((sense) => ({ ...sense, credit: undefined }))
+	);
 
 describe('the senses of an entry', () => {
 	it('stand once where two definitions share one, with what each says of it', () => {
@@ -96,6 +100,127 @@ describe('the senses of an entry', () => {
 		const before = structuredClone(given);
 		groupsOf(given);
 		expect(given).toEqual(before);
+	});
+});
+
+describe('a definition written here', () => {
+	const sense = (text: string) => ({ text });
+	const own = (n: number, ...cyrillic: string[]): Definition => ({
+		n: FIRST_OWN + n,
+		cyrillic,
+		words: [1],
+		senses: [sense(`өөрийн${n}`)]
+	});
+	const words = (...definitions: Definition[]) =>
+		groupsOf(definitions).map(({ form, homonym = '', senses }) => [
+			`${form}${homonym}`,
+			senses.map(({ text }) => text).join()
+		]);
+
+	it('stands with the word the dictionary has, though that has a number', () => {
+		const authority = definition(1, ['авга', 3], sense('эрх'));
+		expect(words(authority, own(0, 'авга'), own(1, 'авга'))).toEqual([
+			['авга3', 'эрх,өөрийн0,өөрийн1']
+		]);
+		expect(meaningsOf(groupsOf([authority, own(0, 'авга')]), 'авга')).toMatchObject([
+			{ n: 1, sense: { text: 'эрх' } },
+			{ n: 2, sense: { text: 'өөрийн0' } }
+		]);
+		// Two definitions of one word are of one word.
+		const more = definition(2, ['авга', 3], sense('ах'));
+		expect(words(authority, more, own(0, 'авга'))).toEqual([['авга3', 'эрх,ах,өөрийн0']]);
+	});
+
+	it('stands apart, after them, where the dictionary has several words', () => {
+		const set = [definition(1, ['авга', 1], sense('эрх')), definition(2, ['авга', 2], sense('ах'))];
+		expect(words(...set, own(0, 'авга'), own(1, 'авга'))).toEqual([
+			['авга1', 'эрх'],
+			['авга2', 'ах'],
+			['авга', 'өөрийн0,өөрийн1']
+		]);
+		const [unnumbered] = [definition(1, 'авга', sense('эрх'))];
+		expect(words(unnumbered, set[1], own(0, 'авга'))).toHaveLength(3);
+	});
+
+	it('finds its word under a capital letter and in the entry’s other forms', () => {
+		expect(words(definition(1, 'монгол', sense('улс')), own(0, 'Монгол'))).toEqual([
+			['монгол', 'улс,өөрийн0']
+		]);
+		const other = definition(1, 'аариг', sense('ааруул'));
+		expect(words(other, own(0, 'аараг', 'аариг'))).toEqual([['аариг', 'ааруул,өөрийн0']]);
+		// Of two forms, each defined, its own comes first.
+		expect(words(other, definition(2, 'аараг', sense('хурууд')), own(0, 'аараг', 'аариг'))).toEqual(
+			[
+				['аариг', 'ааруул'],
+				['аараг', 'хурууд,өөрийн0']
+			]
+		);
+	});
+
+	it('is a word of its own where the dictionary has none', () => {
+		expect(words(own(0, 'Монгол'), own(1, 'Монгол'))).toEqual([['Монгол', 'өөрийн0,өөрийн1']]);
+	});
+});
+
+describe('whose the meanings are', () => {
+	const by = (writers: number[], of: Definition) => ({ ...of, writers });
+	const SET = { changed: [], wrote: [] };
+	const lines = (...definitions: Definition[]) => creditLines(groupsOf(definitions));
+	const [their, own] = [1, FIRST_OWN];
+
+	it('is said once, under the last of them, where all are of the same', () => {
+		const senses = [{ text: 'өнгө' }, { text: 'муу' }, { text: '', phrases: [{ text: 'хар ус' }] }];
+		expect(lines(definition(their, 'хар', ...senses))).toEqual([null, null, SET]);
+		expect(lines(definition(1, 'хар', senses[0]), definition(2, 'хар', senses[1]))).toEqual([
+			null,
+			SET
+		]);
+	});
+
+	it('is told apart: toli.query.mn’s, changed here, or written here', () => {
+		expect(
+			lines(
+				definition(1, 'хар', { text: 'өнгө' }),
+				by([12, 5], definition(2, 'хар', { text: 'муу' }, { text: 'сэжиг' })),
+				by([7], definition(own, 'хар', { text: 'хар цай' }))
+			)
+		).toEqual([SET, null, { changed: [12, 5], wrote: [] }, { changed: null, wrote: [7] }]);
+	});
+
+	it('is of everyone whose definitions share a sense', () => {
+		const shared = { text: 'тоо үлэмж, их' };
+		expect(
+			lines(
+				by([5], definition(1, 'олон', shared)),
+				by([5, 12], definition(2, 'олон', { ...shared, examples: ['олон хонь'] })),
+				by([7], definition(own, 'олон', shared))
+			)
+		).toEqual([{ changed: [5, 12], wrote: [7] }]);
+	});
+
+	it('goes with a phrase to where it stands', () => {
+		const groups = groupsOf([
+			definition(1, 'хар', { text: 'өнгө', phrases: [{ text: 'хар цай' }] }, { text: 'муу' }),
+			by(
+				[7],
+				definition(own, 'хар', {
+					text: '',
+					phrases: [{ text: 'хар цай', meaning: 'сүүгүй цай' }]
+				})
+			)
+		]);
+		expect(creditLines(groups)).toEqual([{ changed: [], wrote: [7] }, SET]);
+		expect(creditOfPhrases(groups)).toEqual({ changed: [], wrote: [7] });
+	});
+
+	it('leaves out the phrases under no sense where they stand elsewhere', () => {
+		const groups = groupsOf([
+			definition(1, 'хар', { text: 'өнгө' }),
+			by([7], definition(own, 'хар', { text: '', phrases: [{ text: 'хар ус' }] }))
+		]);
+		expect(creditLines(groups)).toEqual([SET, { changed: null, wrote: [7] }]);
+		expect(creditLines(groups, false)).toEqual([SET]);
+		expect(creditOfPhrases(groups)).toEqual({ changed: null, wrote: [7] });
 	});
 });
 

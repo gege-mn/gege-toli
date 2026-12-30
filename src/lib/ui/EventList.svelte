@@ -6,6 +6,7 @@
 	import Fold from '#lib/ui/Fold.svelte';
 	import { REASONS } from '#lib/content/reasons.ts';
 	import { dayOf } from '#lib/day.ts';
+	import SensesDiff from '#lib/editorial/SensesDiff.svelte';
 	import { m } from '#lib/paraglide/messages.js';
 	import { numbered } from '#lib/people.ts';
 	import Column from '#lib/shelf/Column.svelte';
@@ -77,7 +78,7 @@
 	/** Whether it says more than a word or two, which on the bichig site takes a row of its own. */
 	const isLong = (event: ListedEvent) =>
 		changed(event).some((change) => change.field !== 'reviews') ||
-		Boolean(event.split || event.state || event.reason);
+		Boolean(event.split || event.definition || event.state || event.reason);
 	/** The word's own spelling, which its misspellings are marked against. */
 	const rightOf = ({ entry }: ListedEvent) =>
 		about ?? (entry?.roman ? { bichig: entry.bichig, roman: entry.roman } : undefined);
@@ -144,6 +145,9 @@
 			right={rightOf(event)}
 			by={event.actor && { id: event.actor.id, at: event.at }}
 		/>
+	{/if}
+	{#if event.definition}
+		<SensesDiff before={event.definition.before} after={event.definition.after} brief />
 	{/if}
 	{#if event.split}
 		<p class="split">

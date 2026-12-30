@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkContributors } from '../src/lib/contributors.ts';
 import { checkDefinitions } from '../src/lib/definitions.ts';
+import { checkChanges } from '../src/lib/events/changes.ts';
 import { checkEventFiles } from '../src/lib/events/check.ts';
 import { checkHead } from '../src/lib/server/export/head.ts';
 import { checkWordFiles, hasRawInvisible } from '../src/lib/words.ts';
@@ -23,6 +24,9 @@ for (const text of files.values()) {
 	for (const m of text.matchAll(/^\{"id":(\d+),/gm)) wordIds.add(Number(m[1]));
 }
 
+const changesFile = join(root, 'definitions/changes.jsonl');
+const changes = existsSync(changesFile) ? readFileSync(changesFile, 'utf8') : null;
+
 let events: ReturnType<typeof checkEventFiles> | null = null;
 const eventFiles = existsSync(join(data, 'events')) ? read(join(data, 'events')) : null;
 if (eventFiles) {
@@ -39,8 +43,15 @@ if (existsSync(join(data, 'head.json'))) {
 		events: events?.count ?? 0
 	};
 	const head = readFileSync(join(data, 'head.json'), 'utf8');
-	report(await checkHead(head, exported, counts, events?.last ?? null));
+	report(await checkHead(head, exported, counts, events?.last ?? null, changes));
 }
+report(
+	checkChanges(changes, {
+		contributors: contributors.ids,
+		words: wordIds,
+		events: events?.definitions ?? []
+	})
+);
 
 const definitions = join(root, 'definitions/definitions.jsonl');
 if (existsSync(definitions)) {

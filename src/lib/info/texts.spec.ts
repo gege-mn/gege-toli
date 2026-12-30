@@ -37,7 +37,7 @@ describe('/about', () => {
 		// The fixture holds five entries, none rejected.
 		const said = {
 			en: 'It now holds 5 words and names',
-			'mn-MN': 'Одоогоор 5 үг, нэр бий',
+			'mn-MN': 'Одоогоор толинд 5 үг, нэр бүртгэгдсэн байна',
 			'mn-Mong': /[\u1820-\u1842] 5 [\u1820-\u1842]/
 		};
 		for (const locale of LOCALES) {

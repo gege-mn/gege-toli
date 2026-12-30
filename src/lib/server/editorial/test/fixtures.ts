@@ -45,7 +45,9 @@ const TABLES = [
 	'role_requests',
 	'blocks',
 	'name_requests',
-	'limits'
+	'limits',
+	'definitions',
+	'definition_versions'
 ];
 
 export async function reset(db: D1Database) {

@@ -159,10 +159,33 @@ describe('GET /changes.atom', () => {
 	});
 });
 
+describe('a changed definition in the feed', () => {
+	it('is said to have changed, by the entry it is of, and never what it says', async () => {
+		const data = { n: 7, version: 2, sha256: 'f'.repeat(64) };
+		await appendEvents(db, [
+			{ actor: 1, type: 'definition.edit', wordId: 3230, data, reason: 'r' },
+			{ actor: 1, type: 'definition.remove', wordId: 4786, data: { ...data, version: 3 } }
+		]);
+		const { items } = await recentWordChanges(db, { limit: 2 });
+		expect(items.map((e) => e.type)).toEqual(['definition.remove', 'definition.edit']);
+		const body = await (await atomGET(event('/changes.atom'))).text();
+		const [removed, edited] = body.split('<entry>').slice(1);
+		expect(removed).toContain(`${ORIGIN}/w/4786`);
+		expect(edited).toContain(`${ORIGIN}/w/3230`);
+		expect(edited).toMatch(/<title>[^<]+: ийм · [^<]+: eimü<\/title>/);
+		expect(edited).not.toContain('undefined');
+		expect(edited).not.toContain('definition.edit');
+	});
+});
+
 describe('recentWordChanges', () => {
 	it('pages the changes newest first, across their types', async () => {
 		const first = await recentWordChanges(db, { limit: 3 });
-		expect(first.items.map((e) => e.type)).toEqual(['word.edit', 'word.edit', 'word.edit']);
+		expect(first.items.map((e) => e.type)).toEqual([
+			'definition.remove',
+			'definition.edit',
+			'word.edit'
+		]);
 		const ids: number[] = [];
 		for (let before: number | null = null; ;) {
 			const p = await recentWordChanges(db, { limit: 7, before });
@@ -173,11 +196,11 @@ describe('recentWordChanges', () => {
 		const want = (
 			await all<{ id: number }>(
 				db,
-				"SELECT id FROM events WHERE type IN ('word.create', 'word.edit', 'word.split') ORDER BY id DESC"
+				"SELECT id FROM events WHERE type NOT IN ('word.import', 'suggestion.open') ORDER BY id DESC"
 			)
 		).map((r) => r.id);
 		expect(ids).toEqual(want);
-		expect(want.length).toBe(FEED_SIZE + 8);
+		expect(want.length).toBe(FEED_SIZE + 10);
 	});
 });
 

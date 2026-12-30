@@ -2,6 +2,7 @@
 // (`day_words`), and each Ulaanbaatar day takes the next.
 
 import type { Definition } from '../definitions.ts';
+import { senseOf } from '../search/sql.ts';
 import type { Status, Word } from '../words.ts';
 import { first } from './db.ts';
 
@@ -60,8 +61,8 @@ export function dayWords(
 }
 
 /**
- * The word of a day, `2026-12-24`. A word rejected since the seed gives its day to one far down
- * the list, so that tomorrow's does not come twice.
+ * The word of a day, `2026-12-24`. A word rejected since the seed, or whose meaning was taken out,
+ * gives its day to one far down the list, so that tomorrow's does not come twice.
  */
 export async function wordOfDay(db: D1Database, day: string): Promise<Word | null> {
 	const row = await first<{ doc: string }>(
@@ -69,6 +70,7 @@ export async function wordOfDay(db: D1Database, day: string): Promise<Word | nul
 		`SELECT w.doc FROM (SELECT MAX(n) + 1 AS size FROM day_words) AS list, json_each(?) AS try
 		JOIN day_words AS d ON d.n = (? + try.value * MAX(1, list.size / 8)) % list.size
 		JOIN words AS w ON w.id = d.word_id AND w.status <> 'rejected'
+			AND ${senseOf('w.id')} IS NOT NULL
 		ORDER BY try.value LIMIT 1`,
 		JSON.stringify([0, 1, 2, 3, 4, 5, 6, 7]),
 		Date.parse(day) / 86_400_000

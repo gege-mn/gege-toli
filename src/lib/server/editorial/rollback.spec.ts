@@ -1,9 +1,14 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import type { Definition, Sense } from '../../definitions.ts';
 import type { Word } from '../../words.ts';
+import { rollbackDone, viewPlan } from '../admin/rollback.ts';
+import { definitionsOf, latestDefinition, planVersion } from '../definitions.ts';
 import { changeEntry, getEntry, history } from '../entries.ts';
-import { getEvent } from '../events.ts';
+import { getEvent, transact } from '../events.ts';
 import { freshDb } from '../test/db.ts';
+import { putDefinitions } from '../test/words.ts';
 import { accept, agree } from './decisions.ts';
+import { changeDefinition, openDefinitionSuggestion } from './definitions.ts';
 import { addComment, hideComment } from './discussion.ts';
 import { editEntry, rejectEntry, splitEntry } from './direct.ts';
 import { block, openRequests } from './people.ts';
@@ -471,5 +476,235 @@ describe('rollback', () => {
 			'invalid'
 		);
 		expect(await getEvent(db, 2)).toBeNull();
+	});
+});
+
+describe('rolling back definitions', () => {
+	const SET: Definition[] = [
+		{ n: 7, cyrillic: ['уул'], words: [1, 2], senses: [{ text: 'өндөр газар' }] },
+		{ n: 8, cyrillic: ['уул'], words: [1], senses: [{ text: 'хоёр дахь' }] },
+		{ n: 9, cyrillic: ['уул'], words: [2], senses: [{ text: 'гурав дахь' }] }
+	];
+	beforeEach(async () => {
+		await seed(db, word('aγula'));
+		await seed(db, word('dalai'));
+		await putDefinitions(db, SET);
+	});
+
+	const said = (text: string): Sense[] => (text ? [{ text }] : []);
+	const change = (
+		by: number,
+		hour: number,
+		text: string,
+		n?: number,
+		version?: number,
+		wordId = 1
+	) =>
+		changeDefinition(
+			db,
+			as(by),
+			{
+				wordId,
+				proposal: { ...(n !== undefined && { n }), senses: said(text) },
+				version,
+				reason: 'r'
+			},
+			t(hour)
+		);
+
+	it('takes each back to what stood before her first change to it', async () => {
+		// By several, hers last; from the page of the second entry it is of.
+		await change(ED, 1, 'нэг', 7, 1);
+		await change(EVE, 2, 'хоёр', 7, 2, 2);
+		await change(EVE, 3, 'гурав', 7, 3);
+		// Hers, and changed by her since.
+		const own = await change(EVE, 4, 'дөрөв');
+		await change(EVE, 5, 'тав', own.n, 1);
+		// Taken out by her.
+		await change(EVE, 6, '', 8, 1);
+
+		const dry = await planRollback(db, as(ED), input, LATER);
+		expect(dry).toMatchObject({ restore: [], unchanged: [], skipped: [], problems: [] });
+		expect(dry.definitions).toMatchObject({
+			restore: [
+				{
+					n: 7,
+					wordId: 2,
+					created: false,
+					next: { version: 5, writers: [ED], senses: said('нэг') }
+				},
+				{ n: own.n, wordId: 1, created: true, next: { version: 3, senses: [] } },
+				{
+					n: 8,
+					wordId: 1,
+					created: false,
+					next: { version: 3, writers: [], senses: SET[1].senses }
+				}
+			],
+			unchanged: [],
+			skipped: []
+		});
+		expect(dry.definitions.restore.map((d) => d.events.length)).toEqual([2, 2, 1]);
+		const view = await viewPlan(db, dry);
+		expect(view.definitions.restore[0]).toMatchObject({
+			n: 7,
+			entry: { id: 2 },
+			now: said('гурав'),
+			after: said('нэг')
+		});
+
+		const entry = await getEntry(db, 1);
+		const { events, event } = await rollback(db, as(ED), input, LATER);
+		expect(events.map((e) => [e.type, e.wordId, e.actor, e.reason])).toEqual([
+			['rollback', null, ED, 'vandalism'],
+			['definition.edit', 2, ED, 'vandalism'],
+			['definition.remove', 1, ED, 'vandalism'],
+			['definition.edit', 1, ED, 'vandalism']
+		]);
+		expect(event.data).toEqual({
+			of: EVE,
+			...WINDOW,
+			events: dry.definitions.restore.flatMap((d) => d.events).sort((a, b) => a - b),
+			skipped: []
+		});
+		expect(await definitionsOf(db, 1)).toEqual([
+			{ ...SET[0], words: [1], senses: said('нэг'), version: 5, writers: [ED] },
+			{ ...SET[1], version: 3, writers: [] }
+		]);
+		expect(await definitionsOf(db, 2)).toMatchObject([
+			{ n: 7, version: 5 },
+			{ n: 9, version: 1 }
+		]);
+		expect(await getEntry(db, 1)).toEqual(entry);
+		expect((await rollbackDone(db, event.id))?.definitions).toEqual([
+			{ n: 7, entry: 2, event: events[1].id },
+			{ n: own.n, entry: 1, event: events[2].id },
+			{ n: 8, entry: 1, event: events[3].id }
+		]);
+		await chainOk(db);
+
+		const again = await planRollback(db, as(ED), input, LATER);
+		expect(again.definitions.restore).toEqual([]);
+		expect(again.definitions.skipped.map((d) => d.n)).toEqual([7, own.n, 8]);
+		expect((await fails(rollback(db, as(ED), input, LATER))).code).toBe('unchanged');
+	});
+
+	it('leaves one that somebody else, or she after the window, has changed since', async () => {
+		await change(EVE, 1, 'нэг', 7, 1);
+		await change(ED, 2, 'хоёр', 7, 2);
+		await change(EVE, 3, 'гурав', 7, 3);
+		await change(EVE, 4, 'нэг', 8, 1);
+		const after = await changeDefinition(
+			db,
+			as(EVE),
+			{ wordId: 1, proposal: { n: 8, senses: said('хоёр') }, version: 2, reason: 'r' },
+			at('2030-01-03T00:00:00.000Z')
+		);
+		const plan = await planRollback(db, as(ED), input, LATER);
+		expect(plan.definitions.restore).toEqual([]);
+		expect(plan.definitions.skipped).toMatchObject([
+			{ n: 7, why: 'changed-later', later: [expect.any(Number)] },
+			{ n: 8, why: 'changed-later', later: [expect.any(Number)] }
+		]);
+		expect(plan.definitions.skipped[0].events).toHaveLength(2);
+		expect((await getEvent(db, plan.definitions.skipped[1].later[0]))?.data).toMatchObject({
+			n: 8,
+			version: after.version
+		});
+	});
+
+	it('writes nothing where her changes cancel out, but gives back who wrote it', async () => {
+		const own = await change(EVE, 1, 'нэг');
+		await change(EVE, 2, '', own.n, 1);
+		await change(EVE, 3, 'хоёр', 8, 1);
+		await change(EVE, 4, 'хоёр дахь', 8, 2);
+		const { definitions } = await planRollback(db, as(ED), input, LATER);
+		expect(definitions.unchanged).toMatchObject([{ n: own.n, wordId: 1 }]);
+		expect(definitions.restore).toMatchObject([{ n: 8, next: { version: 4, writers: [] } }]);
+	});
+
+	it('takes back what a contributor suggested and an editor accepted, and rejects the open', async () => {
+		const suggested = (n: number, hour: number) =>
+			openDefinitionSuggestion(
+				db,
+				as(CARA),
+				{ wordId: 1, proposal: { n, senses: said('нэг') } },
+				t(hour)
+			);
+		const taken = await suggested(7, 1);
+		await accept(db, as(EVE), taken.id, {}, t(2));
+		const open = await suggested(8, 3);
+		const { plan } = await rollback(db, as(ED), { ...input, of: CARA }, LATER);
+		expect(plan.definitions.restore.map((d) => d.n)).toEqual([7]);
+		expect(plan.suggestions).toEqual([open.id]);
+		expect(await latestDefinition(db, 7)).toMatchObject({ version: 3, senses: SET[0].senses });
+	});
+
+	it('puts one back under an entry rejected since, where a change could not', async () => {
+		await change(EVE, 1, '', 8, 1);
+		const { version } = (await getEntry(db, 1))!;
+		await rejectEntry(db, as(OWNER), 1, { reason: 'r', version }, LATER);
+		await rollback(db, as(ED), input, LATER);
+		expect(await latestDefinition(db, 8)).toMatchObject({ version: 3, senses: SET[1].senses });
+		expect((await definitionsOf(db, 1)).map((d) => d.n)).toEqual([7, 8]);
+		expect((await getEntry(db, 1))?.word.status).toBe('rejected');
+	});
+
+	it('is another plan once a definition in it has moved', async () => {
+		await change(EVE, 1, 'нэг', 7, 1);
+		const shown = await planDigest(await planRollback(db, as(ED), input, LATER));
+		await change(EVE, 2, 'хоёр', 7, 2);
+		expect((await fails(rollback(db, as(ED), { ...input, expect: shown }, LATER))).code).toBe(
+			'stale'
+		);
+		expect(await latestDefinition(db, 7)).toMatchObject({ version: 3 });
+	});
+
+	it('counts entries and definitions against one limit', async () => {
+		await transact(
+			db,
+			async () => {
+				const made = await Promise.all(
+					Array.from({ length: 100 }, (_, i) =>
+						planVersion(
+							db,
+							null,
+							{
+								n: 100_001 + i,
+								version: 1,
+								writers: [EVE],
+								words: [1],
+								cyrillic: ['уул'],
+								senses: said(`${i}`)
+							},
+							{ actor: EVE, wordId: 1, reason: 'r' }
+						)
+					)
+				);
+				return {
+					events: made.map((d) => d.event),
+					statements: (evs) => made.flatMap((d, i) => d.statements(evs[i])),
+					result: null
+				};
+			},
+			t(1)
+		);
+		expect((await planRollback(db, as(ED), input, LATER)).problems).toEqual([]);
+		const doc = proposal('dalai', { pos: ['noun'] });
+		await editEntry(
+			db,
+			as(EVE),
+			2,
+			{ proposal: doc, confirm: false, reason: 'r', version: 1 },
+			t(2)
+		);
+		const problems = ['101 entries and definitions is over 100: narrow the window'];
+		expect((await planRollback(db, as(ED), input, LATER)).problems).toEqual(problems);
+		expect((await fails(rollback(db, as(ED), input, LATER))).problems).toEqual(problems);
+
+		const definitionsOnly = { ...input, to: '2030-01-01T01:30:00.000Z' };
+		await rollback(db, as(ED), definitionsOnly, LATER);
+		expect((await definitionsOf(db, 1)).map((d) => d.n)).toEqual([7, 8]);
+		await chainOk(db);
 	});
 });

@@ -7,6 +7,7 @@ import { confirming, deciding, decisions, type Place } from '#lib/server/editori
 import { getSuggestion } from '#lib/server/editorial/index.ts';
 import {
 	awaitingSecondFor,
+	definedIn,
 	needsSplitEntries,
 	queueCounts,
 	suggestionsIn
@@ -63,29 +64,39 @@ async function queueOf(
 		const { items, next } = await needsSplitEntries(db, options);
 		return { items: items.map((entry) => waiting(entry.id, entry)), next };
 	}
-	const { items, next }: Page<Pick<Suggestion, 'id' | 'proposal'>> =
+	const { items, next }: Page<Pick<Suggestion, 'id' | 'kind' | 'wordId' | 'proposal'>> =
 		tab === 'pending'
 			? await awaitingSecondFor(db, user.id, options)
 			: await suggestionsIn(db, tab, {}, options);
-	return { items: items.map((s) => waiting(s.id, subjectOf(s))), next };
+	const defined = await definedIn(db, items);
+	return { items: items.map((s) => waiting(s.id, subjectOf(s, defined[s.wordId ?? 0]))), next };
 }
 
 /** A suggestion with all there is to decide it by, and what this person may do with it. */
 async function suggestionAt(db: D1Database, event: GuardEvent, n: number) {
-	const { suggestion, diff, split, stale, current, was, entry, votes, comments } =
+	const { suggestion, diff, split, stale, current, was, definition, entry, votes, comments } =
 		await getSuggestion(db, event.locals.user, n);
 	const [people, definitions] = await Promise.all([
 		peopleByIds(db, [suggestion.actor, suggestion.decidedBy, suggestion.secondBy]),
 		suggestion.wordId === null ? [] : definitionsOf(db, suggestion.wordId)
 	]);
 	return {
-		view: { suggestion, diff, split, stale, current, was },
+		view: {
+			suggestion,
+			diff,
+			split,
+			stale,
+			current,
+			was,
+			definition,
+			entry: entry && { word: entry.word }
+		},
 		people,
 		definitions,
 		votes,
 		comments: comments.filter((c) => !c.hidden).length,
-		/** The entry's version now, where it has changed since. */
-		version: stale ? (entry?.version ?? null) : null,
+		/** The version now of the entry, or of the meaning, where it has changed since. */
+		version: stale ? ((definition ?? entry)?.version ?? null) : null,
 		offer: deciding(event, suggestion, entry)
 	};
 }
