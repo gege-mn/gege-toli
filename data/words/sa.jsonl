@@ -10175,7 +10175,7 @@
 {"id":34455,"lang":"mn","bichig":"ᠰᠢᠷᠬᠢᠷᠡᠬᠦ","roman":"sirqireqü","cyrillic":["ширхрэх"],"kind":"word","pos":["verb"],"status":"unchecked"}
 {"id":34456,"lang":"mn","bichig":"ᠰᠢᠷᠬᠤᠨᠠᠪᠴᠢ","roman":"sirqunabči","cyrillic":["шархнавч","шархуунавч","шурхнавч"],"kind":"word","pos":["noun"],"status":"unchecked"}
 {"id":34457,"lang":"mn","bichig":"ᠰᠢᠷᠬᠤᠨᠠᠭ","roman":"sirqunaγ","cyrillic":["шархнаг","шархуунаг","шурхнаг"],"kind":"word","pos":["noun"],"status":"unchecked"}
-{"id":34458,"lang":"mn","bichig":"ᠰᠢᠷᠭ\u180Eᠠ","roman":"sirγ-a","cyrillic":["шарга"],"kind":"word","pos":["adjective"],"status":"unchecked"}
+{"id":34458,"lang":"mn","bichig":"ᠰᠢᠷᠭ\u180Eᠠ","roman":"sirγ-a","cyrillic":["шарга"],"kind":"word","pos":["adjective"],"status":"checked","reviews":[{"by":1,"date":"2026-12-30","basis":"reviewed"}]}
 {"id":108539,"lang":"mn","bichig":"ᠰᠢᠷᠭ\u180Eᠠ","roman":"sirγ-a","cyrillic":["Шарга"],"en":"Sharga","kind":"name","names":["soum"],"within":{"soum":[108454]},"status":"unchecked"}
 {"id":135901,"lang":"mn","bichig":"ᠰᠢᠷᠭ\u180Eᠠ","roman":"sirγ-a","cyrillic":["Шарга"],"kind":"name","names":["person"],"status":"unchecked"}
 {"id":141266,"lang":"mn","bichig":"ᠰᠢᠷᠭ\u180Eᠠ","roman":"sirγ-a","cyrillic":["Шаргаа"],"kind":"name","names":["person"],"bearers":10,"status":"unchecked"}

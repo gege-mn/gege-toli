@@ -3753,7 +3753,7 @@
 {"id":142433,"lang":"mn","bichig":"ᠪᠠᠲᠤᠮᠠᠷᠭᠠᠳ","roman":"batumarγad","cyrillic":["Батмаргад"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
 {"id":166242,"lang":"mn","bichig":"ᠪᠠᠲᠤᠮᠠᠷᠲ\u180B","roman":"batumart1","cyrillic":["Батмарта"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":166251,"lang":"mn","bichig":"ᠪᠠᠲᠤᠮᠡᠨᠳᠤᠯᠠᠭᠥ","roman":"batumendulaγö","cyrillic":["Батмэндлэх"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":112721,"lang":"mn","bichig":"ᠪᠠᠲᠤᠮᠡᠨᠳᠦ","roman":"batumendü","cyrillic":["Батмэнд"],"kind":"name","names":["person"],"bearers":530,"status":"unchecked"}
+{"id":112721,"lang":"mn","bichig":"ᠪᠠᠲᠤᠮᠡᠨᠳᠦ","roman":"batumendü","cyrillic":["Батмэнд"],"kind":"name","names":["person"],"bearers":530,"status":"checked","reviews":[{"by":1,"date":"2026-12-30","basis":"reviewed"}]}
 {"id":166252,"lang":"mn","bichig":"ᠪᠠᠲᠤᠮᠡᠨᠳᠦᠰᠠᠢᠨ","roman":"batumendüsain","cyrillic":["Батмэндсайн"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":166250,"lang":"mn","bichig":"ᠪᠠᠲᠤᠮᠡᠨᠳᠦᠵᠢᠷᠭᠠᠯ","roman":"batumendüǰirγal","cyrillic":["Батмэнджаргал"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":166237,"lang":"mn","bichig":"ᠪᠠᠲᠤᠮᠡᠭᠠᠳᠴᠡᠩᠭᠡᠯ","roman":"batumeγadčengγel","cyrillic":["Батмагадцэнгэл"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
@@ -10163,7 +10163,7 @@
 {"id":14995,"lang":"mn","bichig":"ᠪᠢᠳᠠᠷᠬᠠᠤ","roman":"bidarqau","cyrillic":["бядархуу"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":14996,"lang":"mn","bichig":"ᠪᠢᠳᠠᠷᠬᠠᠭ","roman":"bidarqaγ","cyrillic":["бядархаг"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":169327,"lang":"mn","bichig":"ᠪᠢᠳᠠᠷᠮ\u180Eᠠ","roman":"bidarm-a","cyrillic":["Бядармаа"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":14997,"lang":"mn","bichig":"ᠪᠢᠳᠡ","roman":"bide","cyrillic":["бид","бидэ"],"kind":"word","pos":["pronoun"],"status":"unchecked"}
+{"id":14997,"lang":"mn","bichig":"ᠪᠢᠳᠡ","roman":"bide","cyrillic":["бид","бидэ"],"kind":"word","pos":["pronoun"],"status":"checked","reviews":[{"by":1,"date":"2026-12-30","basis":"reviewed"}]}
 {"id":167660,"lang":"mn","bichig":"ᠪᠢᠳᠡᠢ","roman":"bidei","cyrillic":["Битэй"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":14998,"lang":"mn","bichig":"ᠪᠢᠳᠡᠨ","roman":"biden","cyrillic":["бидэн"],"kind":"form","pos":["pronoun"],"status":"unchecked"}
 {"id":14999,"lang":"mn","bichig":"ᠪᠢᠳᠡᠨ\u180Eᠦ","roman":"biden-ü","cyrillic":["бидний"],"kind":"form","pos":["pronoun"],"status":"checked","reviews":[{"by":1,"date":"2026-08-10","basis":"reviewed"}]}
@@ -12630,7 +12630,7 @@
 {"id":168452,"lang":"mn","bichig":"ᠪᠤᠢᠽᠠᠸᠤᠢᠪᠠᠢ","roman":"buizawuibai","cyrillic":["Бузаубай"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":142485,"lang":"mn","bichig":"ᠪᠤᠣᠶ\u180Eᠠ","roman":"buoy-a","cyrillic":["Бууяа"],"kind":"name","names":["person"],"bearers":7,"status":"unchecked"}
 {"id":141860,"lang":"mn","bichig":"ᠪᠤᠣᠸᠠᠢ","roman":"buowai","cyrillic":["Бууваа"],"kind":"name","names":["person"],"bearers":8,"status":"unchecked"}
-{"id":15806,"lang":"mn","bichig":"ᠪᠤᠤ","roman":"buu","cyrillic":["буу"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":15806,"lang":"mn","bichig":"ᠪᠤᠤ","roman":"buu","cyrillic":["буу"],"kind":"word","pos":["noun"],"status":"checked","reviews":[{"by":1,"date":"2026-12-30","basis":"reviewed"}]}
 {"id":102419,"lang":"mn","bichig":"ᠪᠤᠤ ᠰᠠᠭᠠᠳᠠᠭ","roman":"buu saγadaγ","cyrillic":["буу саадаг"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":102420,"lang":"mn","bichig":"ᠪᠤᠤ ᠰᠡᠯᠡᠮ\u180Eᠡ","roman":"buu selem-e","cyrillic":["буу сэлэм"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":102422,"lang":"mn","bichig":"ᠪᠤᠤ ᠰᠢᠳᠡᠮ","roman":"buu sidem","cyrillic":["буу шийдэм"],"kind":"pair","pos":["noun"],"status":"unchecked"}

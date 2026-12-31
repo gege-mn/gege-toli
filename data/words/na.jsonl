@@ -6608,7 +6608,7 @@
 {"id":188630,"lang":"mn","bichig":"ᠨᠣᠮᠢ","roman":"nomi","cyrillic":["Ноомий"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":141538,"lang":"mn","bichig":"ᠨᠣᠮᠢᠤ","roman":"nomiu","cyrillic":["Номио"],"kind":"name","names":["person"],"bearers":9,"status":"unchecked"}
 {"id":188457,"lang":"mn","bichig":"ᠨᠣᠮᠢᠤᠩᠬᠠᠩᠳᠤ","roman":"nomiungqangdu","cyrillic":["Номиунханд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":12291,"lang":"mn","bichig":"ᠨᠣᠮᠢᠨ","roman":"nomin","cyrillic":["номин"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":12291,"lang":"mn","bichig":"ᠨᠣᠮᠢᠨ","roman":"nomin","cyrillic":["номин"],"kind":"word","pos":["noun"],"status":"checked","reviews":[{"by":1,"date":"2026-12-30","basis":"reviewed"}]}
 {"id":124788,"lang":"mn","bichig":"ᠨᠣᠮᠢᠨ","roman":"nomin","cyrillic":["Номин"],"kind":"name","names":["person"],"bearers":7988,"status":"unchecked"}
 {"id":149682,"lang":"mn","bichig":"ᠨᠣᠮᠢᠨ","roman":"nomin","cyrillic":["Номинаа"],"kind":"name","names":["person"],"bearers":3,"status":"unchecked"}
 {"id":213778,"lang":"mn","bichig":"ᠨᠣᠮᠢᠨ ᠨᠣᠭᠤᠭᠠᠨ","roman":"nomin noγuγan","cyrillic":["номин ногоон"],"en":"bluish green","kind":"phrase","pos":["adjective"],"status":"unchecked"}

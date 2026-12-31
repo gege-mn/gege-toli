@@ -12138,7 +12138,7 @@
 {"id":175969,"lang":"mn","bichig":"ᠳᠦᠷᠢᠨᠢᠮᠪᠤᠤ","roman":"dürinimbuu","cyrillic":["Дүүрийнямбуу"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":175964,"lang":"mn","bichig":"ᠳᠦᠷᠢᠪᠠᠰᠠᠩ","roman":"düribasang","cyrillic":["Дүүрийбаасан"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
 {"id":175911,"lang":"mn","bichig":"ᠳᠦᠷᠢᠭᠠᠷᠤᠳᠢ","roman":"dürigarudi","cyrillic":["Дүргарьд"],"kind":"name","names":["person"],"bearers":1,"status":"unchecked"}
-{"id":45012,"lang":"mn","bichig":"ᠳᠦᠷᠢᠮ","roman":"dürim","cyrillic":["дүрэм"],"kind":"word","pos":["noun"],"status":"unchecked"}
+{"id":45012,"lang":"mn","bichig":"ᠳᠦᠷᠢᠮ","roman":"dürim","cyrillic":["дүрэм"],"kind":"word","pos":["noun"],"status":"checked","reviews":[{"by":1,"date":"2026-12-30","basis":"reviewed"}]}
 {"id":100378,"lang":"mn","bichig":"ᠳᠦᠷᠢᠮ ᠦᠭᠡᠢ","roman":"dürim ügei","cyrillic":["дүрэмгүй"],"kind":"word","pos":["adjective"],"status":"unchecked"}
 {"id":103078,"lang":"mn","bichig":"ᠳᠦᠷᠢᠮ ᠬᠡᠮᠵᠢᠶ\u180Eᠡ","roman":"dürim kemǰiy-e","cyrillic":["дүрэм хэмжээ"],"kind":"pair","pos":["noun"],"status":"unchecked"}
 {"id":103077,"lang":"mn","bichig":"ᠳᠦᠷᠢᠮ ᠵᠢᠭᠠᠪᠤᠷᠢ","roman":"dürim ǰiγaburi","cyrillic":["дүрэм заавар"],"kind":"pair","pos":["noun"],"status":"unchecked"}
